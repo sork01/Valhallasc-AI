@@ -5,6 +5,45 @@ The owner requested installation of the new SpriteMaker enemy projects in
 Greenmeadow, Emberfall Crags, Rimeveil, Gloamfen and the Undervault.
 This branch prepares the client update; it has not been deployed.
 
+## Manual test server
+
+Available at **https://gunning.se/ValhallaSprites/** from 2026-11-28.
+Use the usual game login and copied characters. Test progress is independent
+and never transfers back to production.
+
+- Unit: `valhalla-sprite-test.service`, Docker bridge `172.18.0.1:8084`.
+- Runtime: `/media/raid/valhallasc-data/spritemaker-enemies-test/`.
+- Frozen client: this branch's `795127cb` client (1.16.0).
+- Executable: a copy of production's running executable, `f953d954`; no rebuild
+  is needed for this art change. Production PID `2264282` was untouched.
+- Database: consistent SQLite backup of production with all ten saved characters
+  and existing accounts. Initial backup and vhost backup are in `setup-backup/`.
+  Never replace this database after tester progress begins.
+- Normal game rules; no debug/test flags, god mode or login notifications.
+  The service has a 1.5 GiB memory cap, no swap and one CPU.
+
+The source unit and proxy block are in `deploy/valhalla-sprite-test.service`
+and `deploy/sprite-test-apache.conf`. The installed proxy block is
+`www/Valhalla/sprite-test-apache.conf`, included with `IncludeOptional` directly
+after the main Valhalla Include in `~/webserver/sites/000-default.conf`.
+The vhost is bind-mounted into Apache; configtest and graceful reload passed.
+A later public client release cannot remove this separate test Include.
+
+Verified the HTTPS page and all 51 relevant client files (including 38 PNGs),
+the HTTPS WebSocket upgrade, copied character preservation, SQLite integrity,
+exact running executable and unchanged production PID/client. Detailed setup
+receipt: `spritemaker-enemies-test/setup-receipt.json` (local only).
+
+```sh
+systemctl --user status valhalla-sprite-test.service
+systemctl --user stop valhalla-sprite-test.service
+```
+
+When closing the test, stop only this unit and remove only its separate vhost
+Include, then configtest and gracefully reload Apache. Preserve the database and
+runtime for any requested follow-up. Do not restart the older fishing or
+transmogrify test services.
+
 ## Imported artwork
 
 | Bank | Sheets |

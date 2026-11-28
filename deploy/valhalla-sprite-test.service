@@ -1,0 +1,25 @@
+[Unit]
+Description=Valhalla SpriteMaker enemy art manual test
+After=network.target
+RequiresMountsFor=/media/raid
+
+[Service]
+Type=simple
+WorkingDirectory=/media/raid/valhallasc-data/spritemaker-enemies-test
+ExecStart=/media/raid/valhallasc-data/spritemaker-enemies-test/valhalla-server
+Environment=VALHALLA_BIND=172.18.0.1:8084
+Environment=VALHALLA_DB=/media/raid/valhallasc-data/spritemaker-enemies-test/data/valhalla.sqlite
+Environment=VALHALLA_CLIENT_DIR=/media/raid/valhallasc-data/spritemaker-enemies-test/client
+Environment=VALHALLA_ORIGIN=https://gunning.se
+Environment=VALHALLA_AMBIENT_PLAYERS=0
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+MemoryMax=1536M
+MemorySwapMax=0
+CPUQuota=100%
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target
