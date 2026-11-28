@@ -4078,14 +4078,20 @@
     }).catch(() => {});
   }
   function slimeFrame(s, t) {                               // -> [clip, frame index]; priority: dying, hurt, attack, airborne/landing, idle
-    const C = enemySource(s).meta.clips;
+    const meta = enemySource(s).meta, C = meta.clips;
     if (s.dead) return ['die', Math.min(C.die.n - 1, Math.floor(s.dieT * C.die.fps))];
     if (s.hurtT > 0) return ['hurt', Math.min(C.hurt.n - 1, Math.floor((.4 - s.hurtT) * C.hurt.fps))];
     if (s.state === 'windup') return ['attack', clamp(Math.floor((1 - s.st / (s.windupTime || .45)) * 3), 0, 2)];
     if (s.state === 'lunge') return ['attack', 3 + Math.min(2, Math.floor((1 - s.st / .3) * 3))];
     if (s.recT > 0) return ['attack', 6 + Math.min(1, Math.floor((1 - s.recT / .22) * 2))];
-    if (s.hop > 0 || s.hopV > 0) return ['walk', s.hopV > 0 ? (s.hop < .25 ? 2 : 3) : 4];
-    if (s.landT > 0) return ['walk', 5 + Math.min(2, Math.floor((1 - s.landT / .25) * 3))];
+    if (meta.walkCycles?.[s.kind]) {
+      // Authored walk loops play in the same order as SpriteMaker. The legacy
+      // hop clock is a movement cue here; it must not skip between three keys.
+      if (s.hop > 0 || s.hopV > 0) return ['walk', Math.floor(t * C.walk.fps + s.seed) % C.walk.n];
+    } else {
+      if (s.hop > 0 || s.hopV > 0) return ['walk', s.hopV > 0 ? (s.hop < .25 ? 2 : 3) : 4];
+      if (s.landT > 0) return ['walk', 5 + Math.min(2, Math.floor((1 - s.landT / .25) * 3))];
+    }
     if (s.blink < 0) return ['idle', 3];
     return ['idle', [0, 1, 2, 1, 0, 5][Math.floor(t * C.idle.fps + s.seed) % 6]];
   }

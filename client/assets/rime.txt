@@ -103,27 +103,33 @@
   "spritemakerProjects": {
     "crab": {
       "id": "spr_mx0lfvj0_qdyla",
-      "updatedAt": "2026-11-28T16:07:57.943Z",
+      "updatedAt": "2026-11-28T18:44:55.248Z",
       "name": "Valhalla Rime Crab — Rimeveil Redraw (112×96)",
       "variant": null
     },
     "wolf": {
       "id": "spr_mx0lfvmq_qlhp4",
-      "updatedAt": "2026-11-28T16:05:12.746Z",
+      "updatedAt": "2026-11-28T18:44:55.496Z",
       "name": "Valhalla Frostfang Wolf — Rimeveil Redraw (112×96)",
       "variant": null
     },
     "wyrm": {
       "id": "spr_mx0lfvtc_e6v3h",
-      "updatedAt": "2026-11-28T16:07:58.395Z",
+      "updatedAt": "2026-11-28T18:44:55.681Z",
       "name": "Valhalla Rime Wyrm — Rimeveil Redraw (144×96)",
       "variant": null
     },
     "yeti": {
       "id": "spr_mx0lfvpo_lh04o",
-      "updatedAt": "2026-11-28T16:05:13.055Z",
+      "updatedAt": "2026-11-28T18:44:56.256Z",
       "name": "Valhalla Glacier Yeti — Rimeveil Redraw (112×112)",
       "variant": null
     }
+  },
+  "walkCycles": {
+    "crab": true,
+    "wolf": true,
+    "wyrm": true,
+    "yeti": true
   }
 }

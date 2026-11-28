@@ -90,21 +90,26 @@
   "spritemakerProjects": {
     "oldtusker": {
       "id": "spr_mx0fvzpz_llkjg",
-      "updatedAt": "2026-11-28T13:30:04.120Z",
+      "updatedAt": "2026-11-28T18:44:53.592Z",
       "name": "Valhalla Old Tusker — Elite Redraw (176×112)",
       "variant": null
     },
     "orchardqueen": {
       "id": "spr_mx0huw6a_isbhu",
-      "updatedAt": "2026-11-28T14:30:04.679Z",
+      "updatedAt": "2026-11-28T18:44:54.377Z",
       "name": "Valhalla Orchard Queen — Elite Redraw (160×188)",
       "variant": null
     },
     "tidecrusher": {
       "id": "spr_mx0dws9o_3l3ge",
-      "updatedAt": "2026-11-28T12:30:17.682Z",
+      "updatedAt": "2026-11-28T18:44:54.668Z",
       "name": "Valhalla Tidecrusher — Elite Redraw (186×134)",
       "variant": null
     }
+  },
+  "walkCycles": {
+    "oldtusker": true,
+    "orchardqueen": true,
+    "tidecrusher": true
   }
 }

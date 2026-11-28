@@ -1871,9 +1871,12 @@
   "spritemakerProjects": {
     "ember_firelord": {
       "id": "spr_mx0i3yzw_95lhx",
-      "updatedAt": "2026-11-28T14:30:13.173Z",
+      "updatedAt": "2026-11-28T18:44:48.546Z",
       "name": "Valhalla Ashwarden — Ember Key Raid Elite Redraw (176×172)",
       "variant": null
     }
+  },
+  "walkCycles": {
+    "ember_firelord": true
   }
 }

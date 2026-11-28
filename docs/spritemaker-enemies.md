@@ -1,4 +1,4 @@
-# SpriteMaker enemy artwork — 1.16.0 candidate
+# SpriteMaker enemy artwork — 1.16.1 candidate
 
 Branch `feat/spritemaker-zone-enemies`, based on `83a697bc` (1.15.16).
 The owner requested installation of the new SpriteMaker enemy projects in
@@ -13,7 +13,8 @@ and never transfers back to production.
 
 - Unit: `valhalla-sprite-test.service`, Docker bridge `172.18.0.1:8084`.
 - Runtime: `/media/raid/valhallasc-data/spritemaker-enemies-test/`.
-- Frozen client: this branch's `795127cb` client (1.16.0).
+- Initial frozen client: `795127cb` (1.16.0). The walk correction updates only
+  this test client's files to 1.16.1; the current commit is in the setup receipt.
 - Executable: a copy of production's running executable, `f953d954`; no rebuild
   is needed for this art change. Production PID `2264282` was untouched.
 - Database: consistent SQLite backup of production with all ten saved characters
@@ -61,6 +62,45 @@ There are 35 editable source projects and 38 sheets: the regular slime project
 also supplies its saved blue, pink and yellow palette variants. Each sheet has
 34 native cells. The latest saved projects include the owner's Gloamfen arm/neck
 and Haldor sword-hand corrections. No artwork was redrawn during installation.
+
+## Walk correction after manual feedback
+
+The owner reported abrupt jumping in the walk loops, visible both in the test
+game and in SpriteMaker. The source poses had whole-body crouch/rise changes of
+roughly 8–11 model pixels and concentrated the gait on keys 2/3/4, with startup
+and settling poses elsewhere. The renderer repeated those three keys while
+moving. Correct export/selector checks alone had not established good motion.
+
+All 33 non-slime projects now have a repeating eight-key locomotion loop:
+steady torso height/pitch, smaller connected hand/weapon swings, backward travel
+for planted soles and lifted forward recovery. Quadrupeds and many-legged
+creatures retain alternate supporting feet; hovering creatures have restrained
+body movement with their wing/glide motion. The slime projects retain their
+intentional hopping. Every idle, attack, hurt and death pixel is byte-identical
+to `795127cb`.
+
+The saved SpriteMaker projects were checked for intervening edits, checkpointed
+as **Before steady eight-key walk correction**, updated through atomic operator
+batches and then re-imported as the pinned sources. Palette, canvas, anchor,
+clip counts/rates and non-walk artwork remain unchanged. The new motion is ready
+for owner review; it has not received a new general artwork-quality approval.
+
+The manifest's optional `walkCycles[kind]: true` makes the production selector
+play all eight walk keys at the authored rate while the existing movement cue
+is active. Its clock does not reset with each server hop. That kind returns to
+idle when movement ends; it does not consume legacy landing poses. All other
+kinds keep the prior hop selector. Combat/hurt/death priorities are unchanged.
+
+`tests/spritemaker-walk.cjs` checks 2,112 consecutive selected walk keys across
+launch/rise/fall snapshots, stable body transforms including the 7→0 transition,
+supporting feet and backward stance travel. Both the original selector and an
+original Thrall pose table are failing controls. The atlas check compares every
+non-walk row with the pre-correction commit. Bounded compositor checks cover the
+new full loops in both facings, in addition to the other animation states.
+
+Native frame sheets were visually checked, and six before/after editor-loop
+GIFs were prepared. Local evidence: `test-results/spritemaker-walk/`; previews are in
+SpriteMaker's `data/exports/walk-correction-20261128/`.
 
 The Ashwarden is shared by the Ember Key crosses in multiple regions. Its atlas
 remains neutral and the existing per-region tint still applies. Story enemies

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Installed SpriteMaker contracts, legacy routing, shared manifests and alias safety."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -34,6 +35,17 @@ for e in entries:
     assert hashlib.sha256(png.read_bytes()).hexdigest() == e['atlasSha256']
     atlas = Image.open(png).convert('RGBA')
     w, h = e['frame']; assert atlas.size == (8*w, 5*h)
+    if e.get('walkCycle'):
+        assert meta['walkCycles'][e['kind']] is True
+        original = Image.open(io.BytesIO(subprocess.check_output(
+            ['git', 'show', '795127cb:client/assets/' + e['atlas']], cwd=ROOT))).convert('RGBA')
+        for row in (0, 2, 3, 4):
+            box = (0, row*h, 8*w, (row+1)*h)
+            assert atlas.crop(box).tobytes() == original.crop(box).tobytes(), (e['kind'], 'non-walk artwork changed')
+        if e['kind'] not in ('wisp', 'wraith', 'ashwing', 'orchardqueen', 'whitewail', 'choir'):
+            for n in range(8):
+                bottom = atlas.crop((n*w, h, (n+1)*w, 2*h)).getbbox()[3] - 1
+                assert e['anchor'][1] - 1 <= bottom <= e['anchor'][1] + 1, (e['kind'], n, 'airborne or sunken walking key')
     top = h
     for name, spec in meta['clips'].items():
         seen = set()

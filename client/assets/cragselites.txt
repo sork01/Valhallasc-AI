@@ -77,15 +77,19 @@
   "spritemakerProjects": {
     "ashwing": {
       "id": "spr_mx0jkl3v_h399i",
-      "updatedAt": "2026-11-28T15:16:36.385Z",
+      "updatedAt": "2026-11-28T18:44:50.272Z",
       "name": "Valhalla Ashwing — Emberfall Crags Redraw (176×174)",
       "variant": null
     },
     "slagmaw": {
       "id": "spr_mx0jkkyp_jtelj",
-      "updatedAt": "2026-11-28T15:19:29.841Z",
+      "updatedAt": "2026-11-28T18:44:50.726Z",
       "name": "Valhalla Slagmaw — Emberfall Crags Redraw (192×112)",
       "variant": null
     }
+  },
+  "walkCycles": {
+    "ashwing": true,
+    "slagmaw": true
   }
 }

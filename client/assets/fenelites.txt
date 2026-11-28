@@ -77,15 +77,19 @@
   "spritemakerProjects": {
     "bellowmaw": {
       "id": "spr_mx0nji2f_z4rgt",
-      "updatedAt": "2026-11-28T17:09:12.382Z",
+      "updatedAt": "2026-11-28T18:44:52.817Z",
       "name": "Valhalla Bellowmaw — Gloamfen Redraw (164×80)",
       "variant": null
     },
     "rustmarshal": {
       "id": "spr_mx0nji5x_3jy5k",
-      "updatedAt": "2026-11-28T17:37:42.577Z",
+      "updatedAt": "2026-11-28T18:44:53.175Z",
       "name": "Valhalla Rustmarshal — Gloamfen Redraw (146×145)",
       "variant": null
     }
+  },
+  "walkCycles": {
+    "bellowmaw": true,
+    "rustmarshal": true
   }
 }

@@ -7,8 +7,8 @@
       "atlas": "cathedral_ember_firelord.png",
       "project": "spr_mx0i3yzw_95lhx",
       "variant": null,
-      "updatedAt": "2026-11-28T14:30:13.173Z",
-      "projectSha256": "e2ae33374ce235b7a9a10448e19261863c35db027c82c9a0019818f281182c18",
+      "updatedAt": "2026-11-28T18:44:48.546Z",
+      "projectSha256": "6ecd814bf446332c54ef0779b90472eb94e0d056d86e3fa1e234a939baa347b2",
       "frame": [
         176,
         172
@@ -49,7 +49,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "185602c912326300bc2f77ebb0db3887ef8ea1f8739b86c7d1b805d6a588f0b3"
+      "atlasSha256": "d2099951953c0e22ae4eb13f7161a68ec51b27e76b2cd43d8760f9dd4ea30036",
+      "walkCycle": true
     },
     {
       "bank": "crags",
@@ -57,8 +58,8 @@
       "atlas": "crags_cinderlord.png",
       "project": "spr_mx0jkkum_g1mxt",
       "variant": null,
-      "updatedAt": "2026-11-28T15:20:28.424Z",
-      "projectSha256": "dbbf883b2012bc3f0178ff3b45ae940c56f3b2798d5fa37b6d8f66218fc0ef42",
+      "updatedAt": "2026-11-28T18:44:48.894Z",
+      "projectSha256": "3a9323715cbf15186b498fc3ea74f52aa8e0faabcd4830b473fad75a46ca0d65",
       "frame": [
         96,
         96
@@ -99,7 +100,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "51c234889c669e1f6ba150ad399fa8c369d852ad30723ea597906e94379eb81f"
+      "atlasSha256": "c36d6a3f9829041245a5c6dba8322b81284bb0063a5418b8ed24e59bba005508",
+      "walkCycle": true
     },
     {
       "bank": "crags",
@@ -107,8 +109,8 @@
       "atlas": "crags_golem.png",
       "project": "spr_mx0jkkrm_tsz78",
       "variant": null,
-      "updatedAt": "2026-11-28T15:20:28.299Z",
-      "projectSha256": "2d36a5a2cca3530c51b4542df9b7fc9f24491c530401d24f924fb308724e4486",
+      "updatedAt": "2026-11-28T18:44:49.293Z",
+      "projectSha256": "0c8dc22ed87533667ac04e22e27a03b716c767e8f5cfa3a58929145269aa706d",
       "frame": [
         96,
         96
@@ -149,7 +151,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "9e0fd5d255ce6b4d76053b66620a3e1f2e66d506a4f5b2ea31f4d2f9d956b52f"
+      "atlasSha256": "72e61f45b9cb9a361fd9e5086f5c79e37f9836a7942fa93f574a1f214fd80e35",
+      "walkCycle": true
     },
     {
       "bank": "crags",
@@ -157,8 +160,8 @@
       "atlas": "crags_spider.png",
       "project": "spr_mx0jkklb_aa7b1",
       "variant": null,
-      "updatedAt": "2026-11-28T15:20:28.619Z",
-      "projectSha256": "f4b1bb0bb761fda6f41190fdf8cc65c449b69db67d6ae64c1f874f2c86badc6f",
+      "updatedAt": "2026-11-28T18:44:49.486Z",
+      "projectSha256": "081e9b92bad2b85ddc8e5fc1d1a7d8e9f5a860c2ee42d8ccce87b70a419d37cd",
       "frame": [
         96,
         96
@@ -199,7 +202,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "d85975cec25e5df7f019c91bdac01cc0fc957eea0c326154e8fcd5e7a18fa4e8"
+      "atlasSha256": "980e76330bfd54fc8326b7039a4875aa44236ec1fa3b46cb46255ca8076226e3",
+      "walkCycle": true
     },
     {
       "bank": "crags",
@@ -207,8 +211,8 @@
       "atlas": "crags_wisp.png",
       "project": "spr_mx0jkkhe_kilu9",
       "variant": null,
-      "updatedAt": "2026-11-28T15:13:03.587Z",
-      "projectSha256": "cbef4c4bb79f18763d2ba6ad05e2be961389c9ad284e8208893e4fa2e7573cc9",
+      "updatedAt": "2026-11-28T18:44:49.710Z",
+      "projectSha256": "5a6643317f5f304f5478a2fca67e0c6229119d276d7946061ed705d0e56c4855",
       "frame": [
         96,
         96
@@ -249,7 +253,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "37be45a45a36fa4d495a705c672d92cc08b815ba0307504a83f75d710c6d5da9"
+      "atlasSha256": "8a363badd511e46224275481e2412015aaf6f2a86b705fd5d0b7a20e62e16edf",
+      "walkCycle": true
     },
     {
       "bank": "crags",
@@ -257,8 +262,8 @@
       "atlas": "crags_wraith.png",
       "project": "spr_mx0jkkoj_eglqg",
       "variant": null,
-      "updatedAt": "2026-11-28T15:20:28.749Z",
-      "projectSha256": "4c3dfec6d03d362c33518955f0d23a87ace744533d44985e0877a77ab8ca369b",
+      "updatedAt": "2026-11-28T18:44:50.013Z",
+      "projectSha256": "d3328d6dce7a65969461c6e56634f48fe6ede9678393b3daf207a662776cb073",
       "frame": [
         96,
         96
@@ -299,7 +304,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "8ba11495a0cdbfc1344cff506e17094f5885ee2e23668b63c79673dc75c0239a"
+      "atlasSha256": "4bda9336067883d2f8ee06ebd233d11dc35eb4342f609d6c6f285b47214f165f",
+      "walkCycle": true
     },
     {
       "bank": "cragselites",
@@ -307,8 +313,8 @@
       "atlas": "cragselites_ashwing.png",
       "project": "spr_mx0jkl3v_h399i",
       "variant": null,
-      "updatedAt": "2026-11-28T15:16:36.385Z",
-      "projectSha256": "e813c448fdacae7b7f1f09f04f35dcdff62a60777e6b402e91708b387551a367",
+      "updatedAt": "2026-11-28T18:44:50.272Z",
+      "projectSha256": "70d32d733023afe0dee7193fbdb62d4ac344852e78051e605342217044a11bc4",
       "frame": [
         176,
         174
@@ -349,7 +355,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "8859b13f18c60f317a179071827a28a284feef7f8210b3c352f52dd415b1add1"
+      "atlasSha256": "569329e1426bcf3adbfd89a76753a02fe6661a29807088c8c1d4abb0f7b0787c",
+      "walkCycle": true
     },
     {
       "bank": "cragselites",
@@ -357,8 +364,8 @@
       "atlas": "cragselites_slagmaw.png",
       "project": "spr_mx0jkkyp_jtelj",
       "variant": null,
-      "updatedAt": "2026-11-28T15:19:29.841Z",
-      "projectSha256": "ac9eee0273670638a08fe37d9ebf56151de627d73b34f01a3923116b3a06cd08",
+      "updatedAt": "2026-11-28T18:44:50.726Z",
+      "projectSha256": "355d74c20fb1202a82da5ea2a65c69a01f46433619065eff461fe1288299aa86",
       "frame": [
         192,
         112
@@ -399,7 +406,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "70d65311fb7b244052dde8f03c94ce04e397d907d0e57a05f33708727901c93f"
+      "atlasSha256": "2566b4b8b7959b63d8a7faa2b1f39408c17a6a24c53ea94aa10d2a37a64af6e8",
+      "walkCycle": true
     },
     {
       "bank": "fen",
@@ -407,8 +415,8 @@
       "atlas": "fen_croc.png",
       "project": "spr_mx0njhli_ynxlu",
       "variant": null,
-      "updatedAt": "2026-11-28T17:09:09.922Z",
-      "projectSha256": "19d2e70d99d02d9499a9a162e53f6b9f4ded927490e6242bf8b448137eff8a7b",
+      "updatedAt": "2026-11-28T18:44:51.325Z",
+      "projectSha256": "f92cb322f6b8aaee42a55c8ae2b3d16498a71402aeaa14019cb589311d8cebc8",
       "frame": [
         120,
         96
@@ -449,7 +457,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "b166e705434829fa3ae58eaa7fd084b847cb5b977f71823c9544e1adc77c2396"
+      "atlasSha256": "022a9e2902d334188dffde654905e44cfaefef33832cf8fe96bb9d13582c1d4f",
+      "walkCycle": true
     },
     {
       "bank": "fen",
@@ -457,8 +466,8 @@
       "atlas": "fen_gloomroot.png",
       "project": "spr_mx0njhxg_5dzer",
       "variant": null,
-      "updatedAt": "2026-11-28T17:09:12.190Z",
-      "projectSha256": "b9f8fec99f1294ca588f16835c7c9a16191d2a67e9e4568e81d4ae9cd6701a93",
+      "updatedAt": "2026-11-28T18:44:51.528Z",
+      "projectSha256": "75b5fc9a9650f1b52a468fa8348757f06d5ec30333921a335ea981fa8da21311",
       "frame": [
         112,
         116
@@ -499,7 +508,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "01f2d555bfe75a033673092dc59121d4d44868f94bed06996d466316f532ce1a"
+      "atlasSha256": "05c755f7a68d2e2c76725d3da88e44a656aae002ddc6f0f2036ba8008c545e40",
+      "walkCycle": true
     },
     {
       "bank": "fen",
@@ -507,8 +517,8 @@
       "atlas": "fen_hydra.png",
       "project": "spr_mx0njht8_dnb6g",
       "variant": null,
-      "updatedAt": "2026-11-28T17:37:42.288Z",
-      "projectSha256": "332b39dc1ac09c52b250451b5a92a3fa0d93720bf4277d3127f750eafed2335c",
+      "updatedAt": "2026-11-28T18:44:51.947Z",
+      "projectSha256": "f97e4c067a00a51593dbe3e77a1f39d26e9645ac0c0eb57cbec59839323e72ef",
       "frame": [
         128,
         108
@@ -549,7 +559,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "0b5a8b5b26425979bd87b6faa14ee6c755332681ef900a472e6d3b1112addcb3"
+      "atlasSha256": "771b6c826eafbf3125c9b9d10bb428fda6102c878c0a5cbfb70d3db4c5fd7717",
+      "walkCycle": true
     },
     {
       "bank": "fen",
@@ -557,8 +568,8 @@
       "atlas": "fen_knight.png",
       "project": "spr_mx0njhoy_2ul49",
       "variant": null,
-      "updatedAt": "2026-11-28T17:37:41.985Z",
-      "projectSha256": "f25939e74bf1e7518e24083c0c40d69010d506c7b234a14fe7bbd2b2416911d3",
+      "updatedAt": "2026-11-28T18:44:52.363Z",
+      "projectSha256": "eb0427468bc342b2b92faa0e01b47e0969434a5b3a143727a249b18304c165aa",
       "frame": [
         120,
         108
@@ -599,7 +610,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "9314b43f1d54cfa3c5393f69ee5a7c98da70464376432f99257985a0e1097867"
+      "atlasSha256": "763ac56309b4000b2cb8da02b9b191a975f25d64bef74fdb0063dcd5f9a62784",
+      "walkCycle": true
     },
     {
       "bank": "fen",
@@ -607,8 +619,8 @@
       "atlas": "fen_toad.png",
       "project": "spr_mx0njhi1_xpyh4",
       "variant": null,
-      "updatedAt": "2026-11-28T17:09:09.746Z",
-      "projectSha256": "e95e64b39c3f49d27030e8c852621ceab44ae8a1d6f1706cf8989e2bdcec90c5",
+      "updatedAt": "2026-11-28T18:44:52.647Z",
+      "projectSha256": "c8ddd0d0b889fa607f4603258ebc30a6e53061055e3716a6ca3f620e0d08e408",
       "frame": [
         112,
         96
@@ -649,7 +661,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "4d87ce461761a63baa2cb37b6f8b77cc4ecdee24b7280d1d7a2458445bdcd40b"
+      "atlasSha256": "57951415bafb2e01b8232bb913194d1f910dec22c8ad5ac1783c475af1f6edf5",
+      "walkCycle": true
     },
     {
       "bank": "fenelites",
@@ -657,8 +670,8 @@
       "atlas": "fenelites_bellowmaw.png",
       "project": "spr_mx0nji2f_z4rgt",
       "variant": null,
-      "updatedAt": "2026-11-28T17:09:12.382Z",
-      "projectSha256": "d4ba885ad612bfae02d758d4099f52e9fc65f42418047ee56ffd7fd502ffd552",
+      "updatedAt": "2026-11-28T18:44:52.817Z",
+      "projectSha256": "f9df0e8dfca2473a64fd3d732fa6a779d4f1c7b252616879b071a22eb8a1e632",
       "frame": [
         164,
         80
@@ -699,7 +712,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "ec6d12e3ceb8aac2e0d8f572bc2776a0d86ddc1960b90d0f4f8b71d76272db79"
+      "atlasSha256": "15e7302ad5141015606d3d9f8e41aa6ef78d67a69156b57ab2a2ac5888100a60",
+      "walkCycle": true
     },
     {
       "bank": "fenelites",
@@ -707,8 +721,8 @@
       "atlas": "fenelites_rustmarshal.png",
       "project": "spr_mx0nji5x_3jy5k",
       "variant": null,
-      "updatedAt": "2026-11-28T17:37:42.577Z",
-      "projectSha256": "8de61a67ec544815a78007506bbde08f779b711c747d666a525976412e97c68e",
+      "updatedAt": "2026-11-28T18:44:53.175Z",
+      "projectSha256": "e498694e1354f9bdcdf7f57098c6d728d47df1cbec681596ef444b267586a156",
       "frame": [
         146,
         145
@@ -749,7 +763,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "642988741b8464157b38fc46bccdb634b0c6feb66d0e78d81a70b3418b296587"
+      "atlasSha256": "4f87e78ac1144420146afddd379225f71c79e8b35b1f1a4513942de797e37e60",
+      "walkCycle": true
     },
     {
       "bank": "greenmeadow",
@@ -757,8 +772,8 @@
       "atlas": "greenmeadow_oldtusker.png",
       "project": "spr_mx0fvzpz_llkjg",
       "variant": null,
-      "updatedAt": "2026-11-28T13:30:04.120Z",
-      "projectSha256": "47d926a7afcd95e952406ca0d0ded8b752ff46239c9961019b211c39e9f6b896",
+      "updatedAt": "2026-11-28T18:44:53.592Z",
+      "projectSha256": "1c875867770fcd21e2e7d0a70a9cbaa1259066c3763ad6881dc8753e7a27cb38",
       "frame": [
         176,
         112
@@ -799,7 +814,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "5e00f67fb30afabea78ca777b829efe0cd55284aaa4a98a419f2511f18076b3c"
+      "atlasSha256": "71d5d76f8a4c55e02346a238ad9e52065e8bf748def4a90b2f8f356b4a8e5c88",
+      "walkCycle": true
     },
     {
       "bank": "greenmeadow",
@@ -807,8 +823,8 @@
       "atlas": "greenmeadow_orchardqueen.png",
       "project": "spr_mx0huw6a_isbhu",
       "variant": null,
-      "updatedAt": "2026-11-28T14:30:04.679Z",
-      "projectSha256": "6a1296ed57a910a567a65d48bad3bb2f06a6a9f846733b6e5ac6c478f3a948db",
+      "updatedAt": "2026-11-28T18:44:54.377Z",
+      "projectSha256": "a01a53131215362cbcf6814ec1a26a0b0cfd078fcd3a5bc77e6b463d383f7345",
       "frame": [
         160,
         188
@@ -849,7 +865,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "6930d72c40ac8ab25bdf3c596641e6a0d6491aa15562bf013b814da7990e80d3"
+      "atlasSha256": "b71be2046a68d7b4ba0ddd141c4b150c8fdf39240c69544e147b2472b02b909f",
+      "walkCycle": true
     },
     {
       "bank": "greenmeadow",
@@ -857,8 +874,8 @@
       "atlas": "greenmeadow_tidecrusher.png",
       "project": "spr_mx0dws9o_3l3ge",
       "variant": null,
-      "updatedAt": "2026-11-28T12:30:17.682Z",
-      "projectSha256": "1c9f60309a97206adeff81fc317b4df4d19aee7ee798fc34bb5e2208fbf05b66",
+      "updatedAt": "2026-11-28T18:44:54.668Z",
+      "projectSha256": "cec8c6445223fb14069c6283d367d5e2ffbf2d67b96293874fdf929a68bf3a5b",
       "frame": [
         186,
         134
@@ -899,7 +916,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "dc314fb7be27db321388b1c1dda900c19a6e340e107d37b3998e2cfc4de9ffab"
+      "atlasSha256": "f86c68a6fffe40d20a6d5c46f9875d9f9e79e9fe7170b1233452fe193e0ade55",
+      "walkCycle": true
     },
     {
       "bank": "ironhide",
@@ -907,8 +925,8 @@
       "atlas": "ironhide.png",
       "project": "spr_mx06gyg8_wp6m1",
       "variant": null,
-      "updatedAt": "2026-11-28T10:04:05.037Z",
-      "projectSha256": "179381395ee0f39315c64e8e39eb167d8f717748a9bf50fb3580ba6b7459513a",
+      "updatedAt": "2026-11-28T18:44:55.012Z",
+      "projectSha256": "fc47c8daa8dfc8c00e2209340e80ba8d3000e4f18ff9b4ab4ccd2f4aa1fc9601",
       "frame": [
         96,
         78
@@ -949,7 +967,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "5fb9296c938139c774653338ff09537a1dc09408638e56d732773b2c9f9fb7d0"
+      "atlasSha256": "4efded0a4ec0cfe6301b76f770470cbcab210be7131816472e9b2069dd6b2989",
+      "walkCycle": true
     },
     {
       "bank": "rime",
@@ -957,8 +976,8 @@
       "atlas": "rime_crab.png",
       "project": "spr_mx0lfvj0_qdyla",
       "variant": null,
-      "updatedAt": "2026-11-28T16:07:57.943Z",
-      "projectSha256": "6d7fd66b47b7a63e4001ca57c5afa95f5c74b7ee622452e5360ec14935264b4b",
+      "updatedAt": "2026-11-28T18:44:55.248Z",
+      "projectSha256": "e4c75a00e25acacb9328059465412308183c37cc6c724901e1888150b275e3fe",
       "frame": [
         112,
         96
@@ -999,7 +1018,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "e5e3868e25de9858bbc47d4d8c37b5ef4ada42178ae6e8aff952d5c75472a541"
+      "atlasSha256": "a43b94ab8fedea343bebbc48c4c3143ee54718a3bc0d3d127b8d156247bc81ae",
+      "walkCycle": true
     },
     {
       "bank": "rime",
@@ -1007,8 +1027,8 @@
       "atlas": "rime_wolf.png",
       "project": "spr_mx0lfvmq_qlhp4",
       "variant": null,
-      "updatedAt": "2026-11-28T16:05:12.746Z",
-      "projectSha256": "b1445ac42fe265fd422c75b529711a8062579a50fbd1d831d6797d3c4d83e46e",
+      "updatedAt": "2026-11-28T18:44:55.496Z",
+      "projectSha256": "7301a6d9e5db0a9821ae6fac418d9519549efa4b68f1020d8b77e06559ff7492",
       "frame": [
         112,
         96
@@ -1049,7 +1069,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "ecc7d0e664ba817ddf45144fcbcbd43b215a7f24f9bd45b03270ad8266535a46"
+      "atlasSha256": "afac380c722f2385220097fdbb634e04f7bf05a051a8021449d375131405d74a",
+      "walkCycle": true
     },
     {
       "bank": "rime",
@@ -1057,8 +1078,8 @@
       "atlas": "rime_wyrm.png",
       "project": "spr_mx0lfvtc_e6v3h",
       "variant": null,
-      "updatedAt": "2026-11-28T16:07:58.395Z",
-      "projectSha256": "f073e44b8353904a1b27ddb26688984f272ac8fa16433e6ab8e48be601fa547d",
+      "updatedAt": "2026-11-28T18:44:55.681Z",
+      "projectSha256": "20bd49efcfe287ee9e5561d8cbc569c394725f1206b17e50658d7c07b5cc395a",
       "frame": [
         144,
         96
@@ -1099,7 +1120,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "a141f0ea05a1681f958acf96c90527cec6221aa05bcccb92cbb35f6f140db481"
+      "atlasSha256": "cccd4e5388d5cc80cec2ff050b7d6f3aca17d7cc1e6fa70bbfbe3b15fe97d9f6",
+      "walkCycle": true
     },
     {
       "bank": "rime",
@@ -1107,8 +1129,8 @@
       "atlas": "rime_yeti.png",
       "project": "spr_mx0lfvpo_lh04o",
       "variant": null,
-      "updatedAt": "2026-11-28T16:05:13.055Z",
-      "projectSha256": "5bb8aeee83256fd41784ff68f6c7df7f8e35f7ec068ac8b2d34a15d51bf5ccf2",
+      "updatedAt": "2026-11-28T18:44:56.256Z",
+      "projectSha256": "ba97dc3319cd5f80d065e5dac91c4a1b055315e53936497d632f0a4077ef8337",
       "frame": [
         112,
         112
@@ -1149,7 +1171,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "9198500a0bedd4cacd517d65552a84b4c45ce8d3fd2ae16b7af534805236e568"
+      "atlasSha256": "034fc4bfafe03200acd54ef6f973bb24c8b2058c0a8b793cb9fef293f483dde9",
+      "walkCycle": true
     },
     {
       "bank": "rimeelites",
@@ -1157,8 +1180,8 @@
       "atlas": "rimeelites_hoarhorn.png",
       "project": "spr_mx0lfvyq_e2cxd",
       "variant": null,
-      "updatedAt": "2026-11-28T16:09:54.195Z",
-      "projectSha256": "80650e95e8e9a7f30775ca3d6b58729e115cfe78d4d5fe38bfcbe25bac363bd1",
+      "updatedAt": "2026-11-28T18:44:56.523Z",
+      "projectSha256": "cb9738c8c9fae8d39ef31c309431e50b6893e71bc93f955de6604b94631ba0f0",
       "frame": [
         176,
         106
@@ -1199,7 +1222,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "54ff7d169c6302ef38f394a2f52ca80a0c4f388f3de128d7f43031423100214e"
+      "atlasSha256": "743d798b419b236469108ca07bc70d8b0aa51bc47526c21583e7cee3a22de9b8",
+      "walkCycle": true
     },
     {
       "bank": "rimeelites",
@@ -1207,8 +1231,8 @@
       "atlas": "rimeelites_shardback.png",
       "project": "spr_mx0lfw9y_bxgnh",
       "variant": null,
-      "updatedAt": "2026-11-28T16:05:14.952Z",
-      "projectSha256": "b8d79883f6eaacba30c1dcf27ac5d92fda2abef7936cf496fe1d47e7766ec0e1",
+      "updatedAt": "2026-11-28T18:44:57.181Z",
+      "projectSha256": "478a73cbb0e04ae0ae9d3805e0f6a34847891a1deb01e9717dbc553fb732a855",
       "frame": [
         168,
         112
@@ -1249,7 +1273,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "6691395c5f800a0cae269c50aaf7b749d69f11c520293b4087b524641f935562"
+      "atlasSha256": "f9f66a387abff06ddf78c991a06776cc62faa61e8f2414e31e1add2908a2774f",
+      "walkCycle": true
     },
     {
       "bank": "rimeelites",
@@ -1257,8 +1282,8 @@
       "atlas": "rimeelites_whitewail.png",
       "project": "spr_mx0lfw4p_zc9za",
       "variant": null,
-      "updatedAt": "2026-11-28T16:07:58.703Z",
-      "projectSha256": "6593a78e432f528a1063307265034a9391640295f69ee9a8884bde728924812c",
+      "updatedAt": "2026-11-28T18:44:57.589Z",
+      "projectSha256": "410d962893424fc860ff0497a6e1e7fb0213d37134cf65983ff39938c8ac23d6",
       "frame": [
         138,
         154
@@ -1299,7 +1324,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "075913b663449f12ff91e2f70bc926c4a15a528042f5936ecd53389c63728fd2"
+      "atlasSha256": "b8c65034ba6c4c9c08cf5440052f4aebdf02cb65533686b2d06ee3d520139ddb",
+      "walkCycle": true
     },
     {
       "bank": "slimes",
@@ -1532,8 +1558,8 @@
       "atlas": "vault_acolyte.png",
       "project": "spr_mx0pn9ic_tafes",
       "variant": null,
-      "updatedAt": "2026-11-28T18:04:45.827Z",
-      "projectSha256": "a53096f5ffc33861d041c97487ae6cba18841928eceb3ddb5263f76a2a2c6600",
+      "updatedAt": "2026-11-28T18:44:58.042Z",
+      "projectSha256": "80d35c1b16bc1c0ff2ddeef865008b0693d1190accd471a96da326efcd4c9832",
       "frame": [
         116,
         104
@@ -1574,7 +1600,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "f52d9d8564f5d9adc26e306f3beefebe81b8c711ae5c7874667570285048be73"
+      "atlasSha256": "5c4761fecea908125655cb470c2db3af8e734164a93fc0199578f5341b86cf17",
+      "walkCycle": true
     },
     {
       "bank": "vault",
@@ -1582,8 +1609,8 @@
       "atlas": "vault_archer.png",
       "project": "spr_mx0pn9eh_q6m4l",
       "variant": null,
-      "updatedAt": "2026-11-28T18:03:00.872Z",
-      "projectSha256": "798beeee5603851d69133d783749d513c1f38f69e0de06b3fe519ca7f74d530a",
+      "updatedAt": "2026-11-28T18:44:58.339Z",
+      "projectSha256": "551941e665e522443412dc7f5513ef0489b5d0a97e4f7f07bdd9e37d0c645f85",
       "frame": [
         114,
         88
@@ -1624,7 +1651,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "b2b76f6203ea3f006adcf4b12331374c32d9b5bbd7487f309eeb4bb1c91b9fc6"
+      "atlasSha256": "f428b83f50108a88371137cfefe13a7be67033d20725b520476a5677d6e4de0e",
+      "walkCycle": true
     },
     {
       "bank": "vault",
@@ -1632,8 +1660,8 @@
       "atlas": "vault_choir.png",
       "project": "spr_mx0pn9qk_u6ivs",
       "variant": null,
-      "updatedAt": "2026-11-28T18:03:05.246Z",
-      "projectSha256": "eeb8e10a5bf9ff2de44492be27226040f62e87f5d9541b4c33b0b2a0b974e629",
+      "updatedAt": "2026-11-28T18:44:58.596Z",
+      "projectSha256": "5caa3eada38c38fb53f05d50b818a805eb71e64c329737ab2aec6efd45d3efd3",
       "frame": [
         104,
         96
@@ -1674,7 +1702,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "2289954b2fda24f9e947b38d83c035ba0ac59b2f625b1cda57d255030e13a177"
+      "atlasSha256": "ec625a2443ffc3e4a7ae2a9dc1cff6e537cba596530689e94c8136e4089ec09a",
+      "walkCycle": true
     },
     {
       "bank": "vault",
@@ -1682,8 +1711,8 @@
       "atlas": "vault_colossus.png",
       "project": "spr_mx0pn9un_17hnx",
       "variant": null,
-      "updatedAt": "2026-11-28T18:03:05.766Z",
-      "projectSha256": "8daee73ed49b0769b24bc1ae7bca14b32980eefb6c898229a072f70144d92fbf",
+      "updatedAt": "2026-11-28T18:44:58.946Z",
+      "projectSha256": "d1c6361ae11837147a0698fb2c264333b3b5353e4c46f8a185c2c8e447c77cac",
       "frame": [
         126,
         114
@@ -1724,7 +1753,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "7f97e837cf42c3f48cb56f5c1019d90e0aa66d4cb221e2e74a003901da00c90d"
+      "atlasSha256": "2bae1d2c081dd6b457b91941c9423ec5024312e068b0528beacc478306782ad2",
+      "walkCycle": true
     },
     {
       "bank": "vault",
@@ -1732,8 +1762,8 @@
       "atlas": "vault_gatewarden.png",
       "project": "spr_mx0pn9mh_taesp",
       "variant": null,
-      "updatedAt": "2026-11-28T18:03:02.699Z",
-      "projectSha256": "e54e4dcae3d657ee9c9c48327860f3dbd77d7a9ce1a8a0e9d671c018a9b07542",
+      "updatedAt": "2026-11-28T18:44:59.176Z",
+      "projectSha256": "f5922bf78fa6fcb256992d7237cf45e1e2bd0e1c5d65defa0bec76b80bcb93ca",
       "frame": [
         124,
         102
@@ -1774,7 +1804,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "1839346b5cbab772bff58e021b6a04184611e36a8c078fe4ceaf10fcb36cb9ac"
+      "atlasSha256": "fbbb3ac7cf3c866ac9980f8bb9317cec421db45ab7839cfff0be519113dec5be",
+      "walkCycle": true
     },
     {
       "bank": "vault",
@@ -1782,8 +1813,8 @@
       "atlas": "vault_hollowking.png",
       "project": "spr_mx0pn9xq_vd1yx",
       "variant": null,
-      "updatedAt": "2026-11-28T18:10:02.927Z",
-      "projectSha256": "2f54459ea73d85dc3f98d4db6e1cab6883e4849e819398ed5e0956a65c5e62f0",
+      "updatedAt": "2026-11-28T18:44:59.504Z",
+      "projectSha256": "33fa6ff230e7d9987a2d83d5f9123faf2d844bb8dbbc535abb6721f11b7f12a0",
       "frame": [
         114,
         98
@@ -1824,7 +1855,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "8a03884f72a6c42b9e0b68c6b9d0fad47aa8f42d2b791ecc8f19da651017afe9"
+      "atlasSha256": "4d2830915f627237f9c0b106b7251cb275fbb74c0ce300115fd5969d3409d50a",
+      "walkCycle": true
     },
     {
       "bank": "vault",
@@ -1832,8 +1864,8 @@
       "atlas": "vault_thrall.png",
       "project": "spr_mx0pn9a3_yymfl",
       "variant": null,
-      "updatedAt": "2026-11-28T18:02:27.719Z",
-      "projectSha256": "5d01d61379fe0654a13d29175f078ddb50c5c0991f4f19b2c82689ffd2985ef0",
+      "updatedAt": "2026-11-28T18:44:59.747Z",
+      "projectSha256": "f9d6e70eb2ce12bcce9dc3be1a8cca02de8f0b355ae511e579e670a947a5448f",
       "frame": [
         114,
         92
@@ -1874,7 +1906,8 @@
           "editorStart": 26
         }
       },
-      "atlasSha256": "d32d6213a65b35b0e038fc2c36e3e58f5484a941101a5e888cc86230e3f663ec"
+      "atlasSha256": "b9a2ea6bdac1faad99cae68e3e8deae8173ab4984252fec4f6144f6aea54fd28",
+      "walkCycle": true
     }
   ]
 }

@@ -58,8 +58,13 @@ module.exports = async function run(banks = []) {
           const states = [];
           for (const [i, t] of [0, 1, 2, 5].map((n, i) => [n, (i === 3 ? 5 : i) / src.meta.clips.idle.fps])) states.push({ clip: 'idle', n: i, t });
           states.push({ clip: 'idle', n: 3, blink: -1 });
-          states.push({ clip: 'walk', n: 2, hop: .1, hopV: 1 }, { clip: 'walk', n: 3, hop: .4, hopV: 1 }, { clip: 'walk', n: 4, hop: .2, hopV: -1 });
-          for (let n = 5; n < 8; n++) states.push({ clip: 'walk', n, landT: .25 * (1 - (n - 5 + .1) / 3) });
+          if (src.meta.walkCycles?.[kind]) {
+            for (let n = 0; n < 8; n++) states.push({ clip: 'walk', n, hop: .2, t: (n + .1) / src.meta.clips.walk.fps });
+            states.push({ clip: 'idle', n: 0, landT: .1 });
+          } else {
+            states.push({ clip: 'walk', n: 2, hop: .1, hopV: 1 }, { clip: 'walk', n: 3, hop: .4, hopV: 1 }, { clip: 'walk', n: 4, hop: .2, hopV: -1 });
+            for (let n = 5; n < 8; n++) states.push({ clip: 'walk', n, landT: .25 * (1 - (n - 5 + .1) / 3) });
+          }
           for (let n = 0; n < 8; n++) states.push(n < 3 ? { clip: 'attack', n, state: 'windup', st: .45 * (1 - (n + .1) / 3) } : n < 6 ? { clip: 'attack', n, state: 'lunge', st: .3 * (1 - (n - 3 + .1) / 3) } : { clip: 'attack', n, recT: .22 * (1 - (n - 6 + .1) / 2) });
           for (let n = 0; n < 4; n++) states.push({ clip: 'hurt', n, hurtT: .4 - (n + .1) / src.meta.clips.hurt.fps });
           for (let n = 0; n < 8; n++) states.push({ clip: 'die', n, dead: true, dieT: (n + .1) / src.meta.clips.die.fps });

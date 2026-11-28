@@ -74,6 +74,7 @@ export async function run(command = 'verify', banks = [], kinds = []) {
     meta.sprites ||= {}; meta.sprites[e.kind] = e.project;
     meta.spritemakerProjects ||= {};
     meta.spritemakerProjects[e.kind] = { id: e.project, updatedAt: e.updatedAt, name: p.name, variant: e.variant };
+    if (e.walkCycle) { meta.walkCycles ||= {}; meta.walkCycles[e.kind] = true; }
     if (entries.filter(x => x.bank === e.bank).length === meta.kinds.length) meta.artStyle = 'spritemaker';
     pending.push([path.join(assets, e.atlas), Buffer.from(packed.pngBuffer)]);
     report.push({ kind: e.kind, bank: e.bank, project: e.project, variant: e.variant, frame: e.frame,

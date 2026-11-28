@@ -52,9 +52,12 @@
   "spritemakerProjects": {
     "beetle": {
       "id": "spr_mx06gyg8_wp6m1",
-      "updatedAt": "2026-11-28T10:04:05.037Z",
+      "updatedAt": "2026-11-28T18:44:55.012Z",
       "name": "Valhalla Ironhide Beetle — Game Fit (96×78)",
       "variant": null
     }
+  },
+  "walkCycles": {
+    "beetle": true
   }
 }

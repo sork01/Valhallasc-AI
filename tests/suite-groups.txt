@@ -136,7 +136,8 @@
    "zones16-21-sprites-ui",
    "zones22-39-sprites-ui",
    "spritemaker-enemies-ui",
-   "spritemaker-enemies"
+   "spritemaker-enemies",
+   "spritemaker-walk"
   ],
   "triggers": [
    "client/assets/*",

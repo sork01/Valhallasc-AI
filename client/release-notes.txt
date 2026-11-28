@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.16.1",
+    "date": "2026-11-28",
+    "new": [],
+    "changed": [
+      "The new enemy walk animations use repeating steps with steadier body height. Ground creatures no longer jump between crouching and raised poses while walking."
+    ],
+    "removed": []
+  },
+  {
     "version": "1.16.0",
     "date": "2026-11-28",
     "new": [],
