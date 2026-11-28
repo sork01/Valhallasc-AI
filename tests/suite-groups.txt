@@ -134,7 +134,9 @@
    "zones1-8-sprites-ui",
    "zones13-15-sprites-ui",
    "zones16-21-sprites-ui",
-   "zones22-39-sprites-ui"
+   "zones22-39-sprites-ui",
+   "spritemaker-enemies-ui",
+   "spritemaker-enemies"
   ],
   "triggers": [
    "client/assets/*",
@@ -150,7 +152,10 @@
    "scripts/build_*_gear.py",
    "scripts/*art*.py",
    "scripts/cel_*.py",
-   "world/gear-art.txt"
+   "world/gear-art.txt",
+   "scripts/spritemaker-*",
+   "scripts/export_spritemaker_enemies.mjs",
+   "scripts/spritemaker_enemy_export.py"
   ],
   "ignore": [
    "client/assets/music_*",

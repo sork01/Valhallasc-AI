@@ -1,0 +1,300 @@
+{
+  "format": "spritemaker-project",
+  "version": 1,
+  "id": "spr_mx0jkkhe_kilu9",
+  "name": "Valhalla Cinder Wisp — Emberfall Crags Redraw (96×96)",
+  "archetype": "custom",
+  "styleBibleId": null,
+  "tags": [
+    "valhalla",
+    "emberfall-crags",
+    "wisp",
+    "cel-shaded",
+    "game-fit",
+    "96x96"
+  ],
+  "createdAt": "2026-11-28T15:04:59.570Z",
+  "updatedAt": "2026-11-28T15:13:03.587Z",
+  "canvas": {
+    "width": 96,
+    "height": 96,
+    "anchor": [
+      48,
+      90
+    ],
+    "supersample": 1,
+    "directions": [
+      "E"
+    ],
+    "camera": {
+      "projection": "orthographic",
+      "pitchDeg": 12
+    }
+  },
+  "palette": {
+    "preset": "valhalla_cel",
+    "ramps": {
+      "skin": [
+        "#8d5034",
+        "#c27a52",
+        "#e8a67d",
+        "#ffd0ad"
+      ],
+      "armor": [
+        "#334155",
+        "#526582",
+        "#7c93b5",
+        "#b4c8e6"
+      ],
+      "accent": [
+        "#7c2028",
+        "#b8323d",
+        "#e0535d",
+        "#ff9494"
+      ],
+      "wood": [
+        "#4f2f1c",
+        "#7a4b2c",
+        "#a36a40",
+        "#cf9361"
+      ],
+      "gold": [
+        "#755314",
+        "#b08220",
+        "#e5b83b",
+        "#fae37c"
+      ],
+      "hair": [
+        "#2a1f36",
+        "#463459",
+        "#674e82",
+        "#9577b3"
+      ]
+    },
+    "colors": [
+      "#18182a",
+      "#2b2d42",
+      "#4a5568",
+      "#8d99ae",
+      "#edf2f4",
+      "#fefefe",
+      "#4f6d9a",
+      "#7c9ec9",
+      "#b2c8e8",
+      "#e2ecf8",
+      "#7c482b",
+      "#a8673d",
+      "#d28a56",
+      "#f0b880",
+      "#7c2d2d",
+      "#b83d3d",
+      "#e05b5b",
+      "#f29b88",
+      "#7b5b1e",
+      "#b5892a",
+      "#e8ba42",
+      "#fae078",
+      "#2a5c3d",
+      "#3e8c58",
+      "#68be7b",
+      "#a6e3ab"
+    ],
+    "variants": {}
+  },
+  "rig": {
+    "template": "item_prop",
+    "proportions": {
+      "scale": 1,
+      "headSize": 1,
+      "torsoWidth": 1,
+      "limbLength": 1,
+      "bulk": 1
+    },
+    "parts": {},
+    "equipmentSets": {
+      "default": [
+        "body",
+        "head",
+        "armor",
+        "weapon"
+      ]
+    },
+    "bones": [],
+    "attachments": []
+  },
+  "layers": [
+    {
+      "id": "wisp_cel",
+      "name": "Cinder Wisp — editable cel model",
+      "type": "procedural",
+      "slot": "body",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "normal",
+      "zOrder": 0,
+      "script": "// Cel kit shared by the Emberfall Crags redraws: hard bands, 1px ink rings, rigid parts.\n// Coordinates: x right, y UP from the foot anchor. Faces east (the game mirrors it for west).\nconst W = g.width, H = g.height, C = g.clip, F = g.frame, AX = g.anchor[0], AY = g.anchor[1] + 1;\nconst GROUND_CLIP = true;\nconst INK = '#100a10';\nconst buf = new Array(W * H).fill(null);\nconst clamp = (v, a, b) => (v < a ? a : v > b ? b : v);\nconst lerp = (a, b, t) => a + (b - a) * t;\nconst lp = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];\nconst frac = (v) => v - Math.floor(v);\nconst add = (p, q) => [p[0] + q[0], p[1] + q[1]];\nconst norm = (v) => { const l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };\nconst LIGHT = norm([-0.42, 0.74, 0.52]);\nconst lum = (n) => n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];\n// ramps are 6 steps dark to light: [crease, shadow, mid-dark, mid, light, glint]\nfunction band(n, ramp, bias) { const d = lum(n) + (bias || 0); return ramp[d < 0.24 ? 1 : d < 0.58 ? 2 : d < 0.88 ? 3 : 4]; }\nlet MK = 1, MOX = 0; // model scale and x offset, set by each enemy\nconst sx = (x) => AX + MOX + x * MK, sy = (y) => AY - y * MK;\n// Paint a part: test(x,y) -> colour or null. ink: undefined = 1px ink ring, false = none, string = ring colour,\n// function(x,y) = ink over painted pixels only where it returns true.\nfunction part(box, test, ink) {\n  const x0 = Math.max(0, Math.floor(sx(box[0]) - 2)), x1 = Math.min(W - 1, Math.ceil(sx(box[2]) + 2));\n  const y0 = Math.max(0, Math.floor(sy(box[3]) - 2)), y1 = Math.min(H - 1, Math.ceil(sy(box[1]) + 2));\n  const lx = (a) => (a + 0.5 - AX - MOX) / MK, ly = (b) => (AY - b - 0.5) / MK;\n  const hit = new Map();\n  for (let py = y0; py <= y1; py++) for (let px = x0; px <= x1; px++) {\n    const c = test(lx(px), ly(py));\n    if (c) hit.set(py * W + px, c);\n  }\n  if (ink !== false) {\n    const col = typeof ink === 'string' ? ink : INK;\n    for (const i of hit.keys()) {\n      const px = i % W, py = (i - px) / W;\n      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n        const qx = px + dx, qy = py + dy, q = qy * W + qx;\n        if (qx < 0 || qy < 0 || qx >= W || qy >= H || hit.has(q)) continue;\n        if (typeof ink === 'function' && buf[q] !== null && !ink(lx(qx), ly(qy))) continue;\n        buf[q] = col;\n      }\n    }\n  }\n  for (const [i, c] of hit) buf[i] = c;\n}\nfunction inside(x, y, pts) {\n  let on = false;\n  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {\n    const a = pts[i], b = pts[j];\n    if ((a[1] > y) !== (b[1] > y) && x < a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])) on = !on;\n  }\n  return on;\n}\nfunction edgeInfo(x, y, pts) {\n  let best = 1e9, nx = 0, ny = 0;\n  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {\n    const a = pts[j], b = pts[i], vx = b[0] - a[0], vy = b[1] - a[1];\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1), 0, 1);\n    const cx = a[0] + vx * t, cy = a[1] + vy * t, d = Math.hypot(cx - x, cy - y);\n    if (d < best) { best = d; const l = d || 1; nx = (cx - x) / l; ny = (cy - y) / l; }\n  }\n  return [best, nx, ny];\n}\nconst boxOf = (pts) => [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];\n// bevelled flat plate\nfunction plate(pts, ramp, o) {\n  o = o || {};\n  const bevel = o.bevel || 2.5, face = norm(o.face || [-0.1, 0.25, 1]);\n  part(boxOf(pts), (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    const [d, ex, ey] = edgeInfo(x, y, pts);\n    let n = face;\n    if (d < bevel) { const k = 1 - d / bevel; n = norm([lerp(n[0], ex, k * 0.85), lerp(n[1], ey, k * 0.85), lerp(n[2], 0.35, k)]); }\n    return band(n, ramp, o.bias);\n  }, o.ink);\n}\n// faceted stone: a front face with a ring of angled side facets, each one flat tone\nfunction rock(pts, ramp, o) {\n  o = o || {};\n  const n = pts.length, box = boxOf(pts);\n  const c = o.c || [pts.reduce((s, p) => s + p[0], 0) / n, pts.reduce((s, p) => s + p[1], 0) / n];\n  const k = o.k === undefined ? 0.56 : o.k, off = o.off || [-0.6, 0.8];\n  const top = pts.map((p) => [c[0] + (p[0] - c[0]) * k + off[0], c[1] + (p[1] - c[1]) * k + off[1]]);\n  const cols = pts.map((p, i) => {\n    const q = pts[(i + 1) % n], mx = (p[0] + q[0]) / 2 - c[0], my = (p[1] + q[1]) / 2 - c[1], l = Math.hypot(mx, my) || 1;\n    return band(norm([(mx / l) * 0.9, (my / l) * 0.9, 0.5]), ramp, o.bias);\n  });\n  const front = band(norm([-0.15, 0.3, 1]), ramp, (o.bias || 0) + (o.front || -0.12));\n  part(box, (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    if (k > 0 && inside(x, y, top)) return front;\n    for (let i = 0; i < n; i++) {\n      const j = (i + 1) % n;\n      if (inside(x, y, [pts[i], pts[j], top[j], top[i]])) return cols[i];\n    }\n    return front;\n  }, o.ink);\n}\nfunction flat(pts, c, ink) { part(boxOf(pts), (x, y) => (inside(x, y, pts) ? c : null), ink); }\nfunction ball(cx, cy, rx, ry, ramp, bias, ink) {\n  part([cx - rx, cy - ry, cx + rx, cy + ry], (x, y) => {\n    const u = (x - cx) / rx, v = (y - cy) / ry, r = u * u + v * v;\n    return r > 1 ? null : band([u, v, Math.sqrt(1 - r)], ramp, bias);\n  }, ink);\n}\nfunction limb(a, b, r0, r1, ramp, bias, ink) {\n  const m = Math.max(r0, r1), vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;\n  part([Math.min(a[0], b[0]) - m, Math.min(a[1], b[1]) - m, Math.max(a[0], b[0]) + m, Math.max(a[1], b[1]) + m], (x, y) => {\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / L2, 0, 1), r = lerp(r0, r1, t);\n    const dx = x - a[0] - vx * t, dy = y - a[1] - vy * t, d = Math.hypot(dx, dy);\n    if (d > r) return null;\n    const u = dx / r, v = dy / r;\n    return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], ramp, bias);\n  }, ink);\n}\n// Catmull-Rom path through control points\nfunction spline(pts) {\n  const path = [];\n  for (let i = 0; i + 1 < pts.length; i++) {\n    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];\n    for (let k = 0; k < 8; k++) {\n      const t = k / 8, t2 = t * t, t3 = t2 * t;\n      path.push([0, 1].map((a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t2 + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t3)));\n    }\n  }\n  path.push(pts[pts.length - 1]);\n  return path;\n}\nfunction nearest(x, y, path) {\n  let best = 1e9, at = 0, nx = 0, ny = 0;\n  const n = path.length;\n  for (let i = 0; i + 1 < n; i++) {\n    const a = path[i], b = path[i + 1], vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / L2, 0, 1);\n    const dx = x - a[0] - vx * t, dy = y - a[1] - vy * t, d = Math.hypot(dx, dy);\n    if (d < best) { best = d; at = (i + t) / (n - 1); nx = dx; ny = dy; }\n  }\n  return [best, at, nx, ny];\n}\n// tapered curved horn / claw / tail\nfunction horn(pts, r0, ramp, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path), r1 = o.r1 === undefined ? 0.5 : o.r1;\n  part([box[0] - r0, box[1] - r0, box[2] + r0, box[3] + r0], (x, y) => {\n    const [d, s, dx, dy] = nearest(x, y, path), r = Math.max(0.55, lerp(r0, r1, s));\n    if (d > r) return null;\n    const side = (dx * LIGHT[0] + dy * LIGHT[1]) / r;\n    let k = side > 0.28 ? 4 : side > -0.22 ? 3 : 2;\n    if (o.rings && s > 0.1 && s < 0.7 && frac(s * o.rings) < 0.17 && k > 2) k -= 1;\n    return ramp[clamp(k + (o.bias || 0), 1, 5)];\n  }, o.ink);\n}\n// layered flame tongue along a path: cols = [outer, middle, inner]\nfunction flame(pts, r0, cols, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path);\n  part([box[0] - r0, box[1] - r0, box[2] + r0, box[3] + r0], (x, y) => {\n    const [d, s] = nearest(x, y, path), r = Math.max(0.5, r0 * Math.pow(1 - s * 0.96, o.pow || 0.8));\n    if (d > r) return null;\n    const k = d / r;\n    if (cols[2] && k < 0.36 && s < 0.5) return cols[2];\n    if (cols[1] && k < 0.7 && s < 0.76) return cols[1];\n    return cols[0];\n  }, o.ink === undefined ? false : o.ink);\n}\nconst px = (x, y) => [Math.floor(sx(x)), Math.floor(sy(y) - 0.5)];\nfunction dot(x, y, c) { const [a, b] = px(x, y); if (a >= 0 && b >= 0 && a < W && b < H) buf[b * W + a] = c; }\nfunction line(pts, fn) {\n  const seen = new Set();\n  for (let i = 0; i + 1 < pts.length; i++) {\n    const a = pts[i], b = pts[i + 1], n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]))) || 1;\n    for (let k = 0; k <= n; k++) {\n      const [x, y] = px(lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)), q = y * W + x;\n      if (x < 0 || y < 0 || x >= W || y >= H || seen.has(q)) continue;\n      seen.add(q); const c = fn(buf[q]); if (c !== undefined) buf[q] = c;\n    }\n  }\n}\n// draw only on painted, non-ink pixels\nconst stroke = (pts, c) => line(pts, (old) => (old === null || old === INK ? undefined : c));\n// draw anywhere\nconst wire = (pts, c) => line(pts, () => c);\n// move painted colours along their own ramp (creases, scratches)\nconst shade = (ramps, pts, d) => line(pts, (old) => {\n  for (const r of ramps) { const i = r.indexOf(old); if (i >= 0) return r[clamp(i + d, 1, 5)]; }\n  return undefined;\n});\n// molten crack: dark lip, hot line, bright heart on the first segment\nfunction crack(pts, heat, hot) {\n  if (heat <= 0) { stroke(pts, '#2a1a1e'); return; }\n  stroke(pts.map((p) => [p[0] + 1, p[1] - 0.2]), '#3a141a');\n  stroke(pts, heat > 1 ? hot[2] : hot[1]);\n  if (heat > 0) stroke([pts[0], lp(pts[0], pts[1], 0.6)], heat > 1 ? hot[3] : hot[2]);\n}\n// ember: a small rising teardrop (hot base, cooler tail)\nfunction spark(x, y, c, big) {\n  dot(x, y, c); dot(x - 0.4, y + 1.1, c);\n  if (big) { dot(x + 0.8, y, c); dot(x - 1.2, y + 2.4, c); }\n}\n// ragged breaking dust: a loose cluster of small clods, no outline. ramp [dark, mid, light]\nfunction puff(x, y, r, ramp) {\n  if (r < 0.8) return;\n  const bits = [[-1.35, -0.35, 0.42], [-0.7, 0.15, 0.55], [0.05, -0.2, 0.6], [0.75, 0.25, 0.46], [1.4, -0.4, 0.34], [-0.25, 0.85, 0.3], [0.5, 1.05, 0.2], [-1.6, 0.6, 0.18], [1.75, 0.45, 0.16]];\n  part([x - r * 2.1, y - r * 1.2, x + r * 2.1, y + r * 1.6], (a, b) => {\n    for (const [dx, dy, s] of bits) {\n      const u = a - x - dx * r, v = b - y - dy * r, q = Math.max(0.7, s * r);\n      if (Math.abs(u) + Math.abs(v) * 1.25 <= q * 1.35) return v > q * 0.25 ? ramp[2] : v < -q * 0.35 ? ramp[0] : ramp[1];\n    }\n    return null;\n  }, false);\n}\n// rigid transform about a pivot, then offset\nfunction xf(piv, ang, dx, dy) {\n  const c = Math.cos(ang), s = Math.sin(ang);\n  return (p) => { const x = p[0] - piv[0], y = p[1] - piv[1]; return [piv[0] + x * c - y * s + (dx || 0), piv[1] + x * s + y * c + (dy || 0)]; };\n}\n// two-bone joint; bend +1 puts it counter-clockwise from the root->tip line\nfunction ik(a, b, l1, l2, bend) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;\n  const s = Math.max(1, d / (l1 + l2 - 0.2)), p = l1 * s, q = l2 * s;\n  const dd = clamp(d, Math.abs(p - q) + 0.1, p + q - 0.1), ux = dx / d, uy = dy / d;\n  const m = (p * p - q * q + dd * dd) / (2 * dd), k = Math.sqrt(Math.max(0, p * p - m * m)) * bend;\n  return [a[0] + ux * m - uy * k, a[1] + uy * m + ux * k];\n}\n// three-phase gait: u in 0..1 -> [x in -1..1, lift 0..1]; planted for 60% while sliding back\nfunction gait(u) {\n  u = frac(u);\n  if (u < 0.6) return [1 - (2 * u) / 0.6, 0];\n  const t = (u - 0.6) / 0.4;\n  return [-1 + 2 * t, Math.sin(Math.PI * clamp(t, 0.08, 0.92))];\n}\nfunction finish(flash, rest, tint) {\n  const wash = (c) => {\n    if (c === INK) return '#4a2c2a';\n    const n = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), to = tint || [255, 246, 220];\n    return '#' + n.map((v, i) => Math.round(lerp(v, to[i], 0.6)).toString(16).padStart(2, '0')).join('');\n  };\n  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {\n    const c = buf[y * W + x];\n    if (c === null || x <= 0 || y <= 0 || x >= W - 1 || y >= H - 1 || (GROUND_CLIP && y >= AY)) continue;\n    let near = 0;\n    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const qy = y + dy; if ((!GROUND_CLIP || qy < AY) && buf[qy * W + x + dx] != null) near++; }\n    // the ground row of a part cut by the floor closes with ink\n    const floor = GROUND_CLIP && rest && y === AY - 1 && buf[(y + 1) * W + x] != null && buf[(y + 1) * W + x] !== INK;\n    if (near > 0) g.pixel(x, y, flash ? wash(c) : floor ? INK : c);\n  }\n}\n\n// Cinder Wisp: a hovering, snarling flame spirit with swept horn-tongues, hollow slit eyes,\n// a white-hot fanged maw, clawed flame hands and orbiting basalt coals. Live palette (cream, orange, red).\nconst OUT = '#4a1018';\nconst RED = '#b8331f', ORANGE = '#ee6a1c', AMBER = '#ffa32c', GOLD = '#ffd05a', CREAM = '#fff4b8', WHITE = '#fffdf0';\nconst COAL = ['#120a10', '#241820', '#3a2a34', '#544250', '#74606c', '#968090'];\nconst ASH = ['#241c28', '#3c3444', '#584e64', '#7a7088', '#a098ac', '#c8c2d0'];\nconst SMOKE = ['#3a3042', '#5a5066', '#7c7288'];\n\n// x,y core centre; sx,sy stretch; sweep = how far tongues trail back; ph flicker phase; mouth 0..4; arms [dx,dy]\nconst P = { x: -3, y: 33, kx: 1, ky: 1, sweep: 0, ph: 0, tall: 1, mouth: 1, eye: 'glare', a: [0, 0], b: [0, 0], coal: 0, jet: 0, flash: 0, die: 0, gather: 0, burst: 0 };\nconst POSES = {\n  idle: [\n    { ph: 0, coal: 0 }, { y: 35, ph: 1, coal: 1 }, { y: 36, ph: 2, coal: 2, mouth: 2 },\n    { y: 35, ph: 3, coal: 3, eye: 'shut' }, { y: 33, ph: 4, coal: 4 }, { y: 31, ph: 5, coal: 5, mouth: 0 },\n  ],\n  walk: [\n    { x: -3, y: 33, sweep: 4, ph: 0, coal: 1 }, { x: -2, y: 31, sweep: 7, ph: 1, coal: 2 },\n    { x: 0, y: 30, sweep: 12, ph: 2, ky: 0.92, kx: 1.08, a: [-5, -2], b: [-6, 0], coal: 3, mouth: 2 },\n    { x: -1, y: 36, sweep: 8, ph: 4, ky: 1.08, kx: 0.95, a: [-2, 3], b: [-2, 4], coal: 5, mouth: 2 },\n    { x: -1, y: 33, sweep: 13, ph: 6, ky: 1.0, a: [-7, 4], b: [-8, 5], coal: 7, mouth: 2 },\n    { x: -2, y: 32, sweep: 6, ph: 3, coal: 8 }, { x: -3, y: 34, sweep: 3, ph: 4, coal: 9 }, { x: -3, y: 33, sweep: 1, ph: 5, coal: 10 },\n  ],\n  attack: [\n    { x: -6, y: 34, kx: 0.96, tall: 1.08, ph: 1, mouth: 0, a: [-4, 4], b: [-4, 5], eye: 'rage', coal: 2, gather: 1 },\n    { x: -9, y: 36, kx: 0.9, ky: 0.94, tall: 1.18, sweep: -3, ph: 3, mouth: 0, a: [-9, 9], b: [-9, 11], eye: 'rage', coal: 4, gather: 2 },\n    { x: -11, y: 36, kx: 1.1, ky: 1.1, tall: 1.2, sweep: -6, ph: 5, mouth: 1, a: [-10, 12], b: [-11, 15], eye: 'rage', coal: 6, gather: 3 },\n    { x: 12, y: 31, kx: 1.08, ky: 0.9, sweep: 15, tall: 0.9, ph: 2, mouth: 4, a: [8, -3], b: [9, 4], eye: 'rage', jet: 3, coal: 8 },\n    { x: 9, y: 30, kx: 1.05, ky: 0.93, sweep: 14, tall: 0.85, ph: 4, mouth: 4, a: [10, -6], b: [11, 1], eye: 'rage', jet: 2, coal: 9 },\n    { x: 10, y: 30, sweep: 8, ph: 6, mouth: 3, a: [4, -6], b: [5, -2], eye: 'rage', jet: 1, coal: 10 },\n    { x: 3, y: 33, sweep: -4, ph: 1, mouth: 2, a: [0, -2], eye: 'glare', coal: 11 },\n    { x: -2, y: 33, sweep: 0, ph: 0, coal: 0 },\n  ],\n  hurt: [\n    { x: -10, y: 34, kx: 0.88, ky: 1.1, sweep: -14, tall: 1.2, ph: 2, mouth: 4, eye: 'pain', flash: 1, a: [-6, 10], b: [-8, 12], coal: 3, burst: 1 },\n    { x: -13, y: 31, kx: 1.15, ky: 0.82, sweep: -9, tall: 0.7, ph: 5, mouth: 3, eye: 'pain', a: [-4, 6], b: [-3, 8], coal: 5, burst: 2 },\n    { x: -8, y: 31, kx: 0.98, ky: 0.96, sweep: -3, tall: 0.86, ph: 1, mouth: 2, eye: 'pain', coal: 7 },\n    { x: -4, y: 33, sweep: 1, ph: 3, mouth: 1, eye: 'rage', coal: 9 },\n  ],\n  die: [\n    { x: -9, y: 36, kx: 0.9, ky: 1.15, tall: 1.3, sweep: -8, ph: 3, mouth: 4, eye: 'pain', flash: 1, a: [-7, 12], b: [-8, 14], coal: 2, burst: 1 },\n    { x: -6, y: 34, kx: 1.18, ky: 1.02, tall: 0.95, ph: 5, mouth: 4, eye: 'pain', a: [-8, 2], b: [6, 6], coal: 4, burst: 2 },\n    { die: 1, x: -5, y: 27, kx: 0.95, ky: 0.9, tall: 0.62, ph: 2, mouth: 3, eye: 'pain', a: [-2, -8], b: [-1, -8], coal: 6 },\n    { die: 2, x: -4, y: 20, kx: 0.84, ky: 0.8, tall: 0.34, ph: 6, mouth: 2, eye: 'dead', coal: 8 },\n    { die: 3, x: -3, y: 11 }, { die: 4, x: -3, y: 9 }, { die: 5, x: -3, y: 8 }, { die: 6, x: -3, y: 8 },\n  ],\n};\nObject.assign(P, POSES[C][F]);\n\nMK = 0.86; MOX = -1;\nif (P.die < 3) P.y += 3;\nif (P.jet || P.sweep > 10) P.x -= 4;\nconst T = (x, y) => [P.x + x * P.kx, P.y + y * P.ky];\nconst wob = (i, a) => Math.sin(P.ph * 1.35 + i * 2.1) * a;\n\n// ---- orbiting coals --------------------------------------------------------\nfunction coals(front) {\n  if (P.die >= 3) return;\n  const n = 3;\n  for (let i = 0; i < n; i++) {\n    const a = (P.coal * Math.PI) / 6 + (i * 2 * Math.PI) / n;\n    if ((Math.sin(a) < 0) !== front) continue;\n    const spread = P.burst ? 1 + P.burst * 0.22 : P.gather ? 1.12 - P.gather * 0.16 : 1;\n    const x = P.x + Math.cos(a) * 27 * spread, y = Math.max(5, P.y + (front ? -22 : -8) - Math.sin(a) * 5 * spread - (P.die ? P.die * 6 : 0)), r = front ? 3.6 : 3;\n    rock([[x - r, y - 0.5], [x - r * 0.35, y + r], [x + r * 0.85, y + r * 0.45], [x + r * 0.7, y - r * 0.7], [x - r * 0.3, y - r * 0.9]], COAL, { k: 0.4 });\n    crack([[x - r * 0.4, y + 0.6], [x + 0.4, y - 0.4], [x + r * 0.5, y - 1.4]], 1, ['', ORANGE, GOLD, CREAM]);\n  }\n}\n// ---- flame body ------------------------------------------------------------\nfunction tongues(back) {\n  const s = P.sweep, t = P.tall;\n  // [root x, root y, mid dx, mid dy, tip dx, tip dy, radius]\n  const list = back ? [\n    [-9, 6, -10, 8, -13, 24, 7],\n    [-12, -3, -13, 2, -19, 12, 5.5],\n    [8, 10, 4, 11, 1, 22, 4.6],\n  ] : [\n    [-2, 10, -4, 14, -2, 32, 8],\n    [-3, -9, -9, -11, -22, -14, 9.4],\n  ];\n  list.forEach((q, i) => {\n    const k = i + (back ? 0 : 5), a = T(q[0], q[1]);\n    const mid = [a[0] + q[2] * P.kx - s * 0.5 + wob(k, 2.2), a[1] + q[3] * t * P.ky];\n    const tip = [a[0] + q[4] * P.kx - s * 1.15 + wob(k + 1, 3.6), a[1] + q[5] * t * P.ky + wob(k + 2, 1.8) - s * 0.12];\n    flame([a, mid, tip], q[6] + 1, [OUT, OUT], { pow: 0.7 });\n    flame([a, lp(mid, a, 0.04), lp(tip, mid, 0.09)], q[6] - 0.2, back ? [RED, ORANGE] : [ORANGE, AMBER, GOLD], { pow: 0.75 });\n  });\n}\nfunction body() {\n  const outer = [[-15, 1], [-16, 8], [-11, 14], [-5, 12], [-1, 18], [4, 12], [10, 15], [11, 8], [17, 4], [16, -4], [11, -11], [3, -15], [-6, -14], [-13, -8]].map((p, i) => T(p[0] + (i > 1 && i < 8 ? wob(i, 1.1) - P.sweep * 0.18 : 0), p[1]));\n  part(boxOf(outer), (x, y) => {\n    if (!inside(x, y, outer)) return null;\n    const u = (x - P.x) / P.kx, v = (y - P.y) / P.ky;\n    // hard-edged concentric cel bands around a low-forward hot core\n    const lick = Math.sin(u * 0.75 + P.ph * 1.1) * 1.5 * (v > 0 ? 1 : 0.3);\n    const d = Math.hypot((u + 1) / 1.1, (v + 11 - lick) / 0.82);\n    if (v < -9 && d > 10) return RED;\n    if (d < 4.5) return CREAM;\n    if (d < 8.5) return GOLD;\n    if (d < 15) return AMBER;\n    if (d < 21) return ORANGE;\n    return RED;\n  }, OUT);\n}\nfunction face() {\n  if (P.die >= 3) return;\n  const m = P.mouth;\n  // two narrow slanted ember slits in charred sockets\n  const br = P.eye === 'pain' ? 1.8 : P.eye === 'rage' ? -1 : 0;\n  const L = [[-9.5, 5.5 + br * 0.4], [2, 1 + br * 0.4], [0.5, -2.2], [-5, -2], [-9, 1]];\n  const R = [[4.5, 1 + br * 0.4], [14, 5.8 + br * 0.4], [13.5, 2], [10, -1.8], [6, -2.2]];\n  flat(L.map((p) => T(p[0], p[1])), '#220610', OUT);\n  flat(R.map((p) => T(p[0], p[1])), '#220610', OUT);\n  if (P.eye === 'shut' || P.eye === 'dead') {\n    wire([T(-7, 1.6), T(-0.5, -0.4)], RED); wire([T(6, -0.4), T(12, 1.8)], RED);\n  } else {\n    const hot = P.eye === 'rage' ? WHITE : CREAM;\n    flat([T(-7.4, 2.6 + br * 0.4), T(-0.4, 0.2), T(-1.2, -1), T(-6, 0.4)], hot, false);\n    flat([T(6, 0.2), T(12.4, 2.8 + br * 0.4), T(11.4, 0.6), T(7, -1)], hot, false);\n  }\n  // heavy charred brow\n  flat([T(-12, 8.5 + br * 0.3), T(-5, 7), T(2.6, 1.8), T(2, 5.4), T(-6, 11)], '#4a1018', false);\n  flat([T(4, 1.8), T(10, 6.8), T(16, 8.6), T(13, 10.8), T(5, 5.6)], '#4a1018', false);\n  // wide maw: deep red rim, white-gold furnace inside, four long fangs\n  const open = [1.6, 3, 4.6, 6.8, 10.5][m];\n  const top = [[-8, -4], [-3, -6.4], [3, -5.4], [9, -6.6], [14, -3.4]];\n  const bottom = [[11, -6.5 - open * 0.7], [5, -7.6 - open], [-1, -7 - open * 0.9], [-5, -5.6 - open * 0.55]];\n  flat(top.concat(bottom).map((p) => T(p[0], p[1])), '#6e1016', OUT);\n  flat([[-4, -6.6], [3, -6.2], [9.5, -7], [6, -6.8 - open * 0.7], [1, -6.8 - open * 0.75], [-2.5, -6.4 - open * 0.5]].map((p) => T(p[0], p[1])), m > 2 ? CREAM : m ? GOLD : AMBER, false);\n  if (m > 3) flat([T(-1, -8), T(6, -8.4), T(3, -11.5)], WHITE, false);\n  for (const [fx, fy, d, k] of [[-4, -5.4, -1, 1], [8.8, -5.8, -1, 1.15], [-1, -7 - open * 0.9, 1, 0.85], [6, -7.4 - open * 0.9, 1, 1]]) {\n    flat([T(fx - 1.7, fy), T(fx + 1.8, fy), T(fx + 0.2, fy + d * (1.8 + open * 0.38) * k)], WHITE, '#4a1018');\n  }\n}\nfunction hand(o, root, far) {\n  if (P.die >= 3) return;\n  const a = T(root[0], root[1]);\n  const h = [a[0] + (far ? 19 : 4) + o[0], a[1] - (far ? 9 : 11) + o[1]];\n  const elbow = [lerp(a[0], h[0], 0.45) - 1, lerp(a[1], h[1], 0.45) - 4];\n  flame([h, elbow, a], far ? 3.6 : 4.4, [OUT, OUT], { pow: 0.25 });\n  flame([h, elbow, a], far ? 2.4 : 3.2, far ? [RED, ORANGE] : [ORANGE, AMBER], { pow: 0.25 });\n  const ang = Math.atan2(h[1] - elbow[1], h[0] - elbow[0]);\n  for (const [d, len] of [[1.0, 8.5], [0, 10], [-1.0, 8]]) {\n    const m = [h[0] + Math.cos(ang + d) * len * 0.62, h[1] + Math.sin(ang + d) * len * 0.62];\n    const t = [h[0] + Math.cos(ang + d * 0.45) * len, h[1] + Math.sin(ang + d * 0.45) * len];\n    horn([h, m, t], 2.2, far ? [OUT, OUT, '#8a2018', RED, RED, ORANGE] : [OUT, OUT, ORANGE, AMBER, GOLD, CREAM], { r1: 0.5, ink: OUT });\n  }\n  ball(h[0], h[1], far ? 2.6 : 3.2, far ? 2.6 : 3.2, far ? [OUT, OUT, '#8a2018', RED, ORANGE, AMBER] : [OUT, OUT, RED, ORANGE, AMBER, GOLD], far ? -0.2 : 0.05, OUT);\n}\nfunction jet() {\n  if (!P.jet) return;\n  const o = T(11, -10), L = P.jet;\n  if (L === 3) {\n    const c = [o[0] + 2, o[1] + 1];\n    part([c[0] - 24, c[1] - 24, c[0] + 24, c[1] + 24], (x, y) => { const dx = x - c[0], dy = y - c[1], d = Math.hypot(dx, dy), an = Math.atan2(dy, dx); if (an < -0.9 || an > 1.25) return null; const u = (an + 0.9) / 2.15, th = 5.5 * Math.sin(Math.PI * (0.08 + u * 0.84)); return d > 21 || d < 21 - th ? null : d > 21 - th * 0.4 ? WHITE : GOLD; }, false);\n  }\n  if (L >= 2) {\n    const len = L === 3 ? 17 : 14;\n    flame([o, [o[0] + len * 0.55, o[1] - 3], [o[0] + len, o[1] - 1 - (3 - L) * 2]], L === 3 ? 6.4 : 5, [RED, ORANGE, CREAM], { pow: 0.45, ink: OUT });\n    spark(o[0] + len + 3, o[1] + 4, GOLD, true); spark(o[0] + len - 4, o[1] + 8, ORANGE); spark(o[0] + len, o[1] - 9, AMBER, true);\n  } else {\n    spark(o[0] + 8, o[1] - 1, GOLD, true); spark(o[0] + 15, o[1] + 4, ORANGE); spark(o[0] + 13, o[1] - 6, AMBER);\n  }\n}\nfunction embers() {\n  const base = [[-17, -23], [-6, -27], [7, -22], [-23, -13]];\n  base.forEach(([x, y], i) => {\n    const fall = frac((P.ph + i * 1.7) / 6);\n    spark(P.x + x - P.sweep * (0.4 + fall * 0.7) + wob(i, 1.5), Math.max(2, P.y + y - fall * 7 + 3), i % 2 ? ORANGE : GOLD, i === 0 || i === 2);\n  });\n}\n// charring creeps over the flame before it breaks\nfunction charring() {\n  if (!P.die) return;\n  const n = P.die === 1 ? 2 : 5;\n  [[-8, 6], [9, -7], [-5, -9], [11, 8], [1, 13]].slice(0, n).forEach(([dx, dy], i) => {\n    const c = T(dx, dy), r = P.die === 1 ? 3 : 4.4 - (i % 2);\n    rock([[c[0] - r, c[1]], [c[0] - 1, c[1] + r], [c[0] + r, c[1] + 1], [c[0] + 1, c[1] - r]], COAL, { k: 0.4 });\n    crack([[c[0] - r * 0.6, c[1]], [c[0] + r * 0.5, c[1] - 1]], 1, ['', ORANGE, GOLD, CREAM]);\n  });\n  if (P.die === 2) for (const [dx, dy] of [[-16, 4], [15, 6], [-9, 1]]) rock([[P.x + dx - 2.5, dy], [P.x + dx, dy + 4], [P.x + dx + 3, dy + 1], [P.x + dx + 1, dy - 2]], COAL, { k: 0 });\n}\n// ---- death: guttering into a cold clinker ----------------------------------\nfunction clinker() {\n  const d = P.die, x = P.x, y = P.y;\n  const glow = d === 3 ? 2 : d === 4 ? 1 : 0;\n  if (d === 3) {\n    for (const [dx, h, r] of [[-9, 11, 4], [1, 15, 5], [9, 8, 3.4]]) flame([[x + dx, y + 2], [x + dx - 2, y + h * 0.6], [x + dx - 4, y + h]], r, [RED, ORANGE, GOLD], { ink: OUT });\n  }\n  if (d <= 4) {\n    rock([[x - 14, y - 4], [x - 11, y + 6], [x - 3, y + 10], [x + 8, y + 8], [x + 14, y], [x + 10, y - 7], [x - 5, y - 8]], d === 3 ? COAL : ASH, { k: 0.55 });\n    const hot = ['', ORANGE, GOLD, CREAM];\n    crack([[x - 9, y + 2], [x - 3, y - 1], [x - 1, y + 5], [x + 5, y + 2]], glow, hot);\n    crack([[x + 3, y - 3], [x + 8, y - 1], [x + 10, y + 3]], glow, hot);\n    wire([[x - 6, y + 4], [x - 2, y + 2]], INK); wire([[x + 3, y + 4.5], [x + 7, y + 5.5]], INK);\n  } else {\n    const split = d === 5 ? 0 : 3;\n    rock([[x - 15 - split, 0], [x - 13 - split, 9], [x - 6 - split, 12 - split], [x - 1 - split, 6], [x - 2 - split, 0]], ASH, { k: 0.45 });\n    rock([[x + 1 + split, 0], [x + split, 7], [x + 8 + split, 10 - split], [x + 14 + split, 4], [x + 12 + split, 0]], ASH, { k: 0.45 });\n    rock([[x - 5, 0], [x - 3, 5 - split], [x + 3, 6 - split], [x + 5, 0]], COAL, { k: 0.4 });\n    if (d === 5) { spark(x, 3, GOLD, true); crack([[x - 9, 6], [x - 5, 3], [x - 6, 1]], 1, ['', ORANGE, GOLD, CREAM]); }\n    else { dot(x, 2, ORANGE); dot(x + 1, 2, RED); }\n    for (const [dx, h] of [[-24, 1], [21, 2], [26, 1]]) rock([[x + dx, 0], [x + dx + 1, h + 2], [x + dx + 4, h + 1], [x + dx + 4, 0]], ASH, { k: 0 });\n  }\n  const rise = (d - 3) * 10;\n  if (d < 6) { puff(x - 3 - (d - 3) * 3, y + 19 + rise, 4.6 - (d - 3) * 1.1, SMOKE); puff(x + 7 + (d - 3) * 2, y + 14 + rise * 0.5, 3.6 - (d - 3) * 0.9, SMOKE); }\n  if (d === 3) { spark(x - 19, 20, ORANGE, true); spark(x + 18, 24, GOLD); spark(x + 20, 8, RED); }\n}\n\nif (P.die >= 3) {\n  clinker();\n} else {\n  coals(false);\n  hand(P.b, [8, -2], true);\n  tongues(true);\n  body();\n  tongues(false);\n  face();\n  jet();\n  hand(P.a, [-12, -5], false);\n  charring();\n  coals(true);\n  embers();\n  if (P.die) { puff(P.x - 8 - P.die * 3, P.y + 24 + P.die * 6, 3 + P.die, SMOKE); }\n  if (P.die === 2) puff(P.x + 10, P.y + 20, 3.6, SMOKE);\n}\nfinish(P.flash, P.die >= 5);\n"
+    }
+  ],
+  "clips": [
+    {
+      "id": "idle",
+      "name": "idle",
+      "fps": 6,
+      "loop": "forward",
+      "frameCount": 6,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {
+        "intensity": 1
+      },
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -33,
+          -68,
+          55,
+          65
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "walk",
+      "name": "walk",
+      "fps": 10,
+      "loop": "forward",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -33,
+          -68,
+          55,
+          65
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "attack",
+      "name": "attack",
+      "fps": 12,
+      "loop": "once",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [
+        {
+          "frame": 3,
+          "name": "attack_contact"
+        }
+      ],
+      "boxes": {
+        "hurtbox": [
+          -33,
+          -68,
+          55,
+          65
+        ]
+      },
+      "frameBoxes": {
+        "3": {
+          "hitbox": [
+            1,
+            -52,
+            46,
+            48
+          ]
+        },
+        "4": {
+          "hitbox": [
+            1,
+            -52,
+            46,
+            48
+          ]
+        }
+      },
+      "smear": null
+    },
+    {
+      "id": "hurt",
+      "name": "hurt",
+      "fps": 10,
+      "loop": "once",
+      "frameCount": 4,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -33,
+          -68,
+          55,
+          65
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "die",
+      "name": "die",
+      "fps": 8,
+      "loop": "once",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {},
+      "frameBoxes": {},
+      "smear": null
+    }
+  ],
+  "postProcess": {
+    "outline": {
+      "mode": "none",
+      "connectivity": 4,
+      "color": "#18182a",
+      "crease": true
+    },
+    "shading": {
+      "dither": "none",
+      "rimLight": false,
+      "lightDir": [
+        -0.55,
+        -0.7,
+        0.45
+      ]
+    },
+    "cleanup": {
+      "removeOrphans": false,
+      "removeJaggies": false
+    },
+    "quantize": {
+      "enabled": false,
+      "maxColors": 64
+    },
+    "seamlessTile": false
+  },
+  "packId": null,
+  "brief": "Valhalla Emberfall Crags (level 5-10) enemy Cinder Wisp: a hovering, snarling flame spirit: swept horn-like flame tongues, hollow slit eyes, white-hot fanged maw, clawed flame hands, orbiting basalt coals; palette cream, gold, orange, deep red. Mean and unique, never cute, no blush.\nDESIGN reference: the live Cinder Wisp (keep its identity and palette; its glossy round-blob look is not a quality target). STYLE reference: the saved Valhalla human assassin (crisp dark contours, hard cel bands, sculpted forms, restrained highlights), a style target only, never a color source.\nNative game fit: 96x96, anchor (48,90), east only (the game mirrors it for west), idle6/walk8/attack8/hurt4/die8 at 6/10/12/10/8 fps. Runtime selector: idle plays 0,1,2,1,0,5 and key 3 is the blink; a moving enemy shows walk 2,3,4 on repeat and 6,7 when it stops; attack windup 0-2, contact at 3, lunge 3-5, recovery 6-7; hurt key 0 is a hit flash; death: flares, gutters, chars to a coal and breaks into cold clinker with smoke; die key 7 holds through the corpse fade. Saved in SpriteMaker only; not installed in the game."
+}

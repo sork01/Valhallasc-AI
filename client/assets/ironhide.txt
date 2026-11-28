@@ -43,10 +43,18 @@
     }
   },
   "sprites": {
-    "beetle": "dfe4da1671317338"
+    "beetle": "spr_mx06gyg8_wp6m1"
   },
   "tops": {
-    "beetle": 52
+    "beetle": 50
   },
-  "artStyle": "greenmeadow-slime-rigid-shell"
+  "artStyle": "spritemaker",
+  "spritemakerProjects": {
+    "beetle": {
+      "id": "spr_mx06gyg8_wp6m1",
+      "updatedAt": "2026-11-28T10:04:05.037Z",
+      "name": "Valhalla Ironhide Beetle — Game Fit (96×78)",
+      "variant": null
+    }
+  }
 }

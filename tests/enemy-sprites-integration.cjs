@@ -11,6 +11,9 @@ const root = path.resolve(__dirname, '..');
 const groups = ['frostwake', 'cairn', 'yearwheel', 'eye', 'elder', 'pavilion', 'raincrown', 'seedvault', 'astrolabe', 'thunderheart', 'blooming', 'crucible', 'amber', 'solstice', 'nornroot', 'span', 'longship', 'foundry', 'emberwake', 'forge', 'shared'];
 const registries = groups.map(group => JSON.parse(fs.readFileSync(path.join(root, `scripts/${group}_slime_sources.txt`))));
 const sources = Object.assign({}, ...registries);
+// Firelord now has an independent pinned SpriteMaker redraw.
+for (const e of JSON.parse(fs.readFileSync(path.join(root, 'scripts/spritemaker-enemies.json'))).entries)
+  if (e.kind in sources) sources[e.kind] = e.project;
 const assets = path.join(root, 'client/assets');
 const banks = ['frostwake', 'cairn', 'yearwheel', 'cathedral', 'halloween', 'christmas', 'easter', 'solstice', 'valentines', 'newyear'];
 let entries = [];

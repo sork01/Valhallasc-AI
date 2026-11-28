@@ -1,1 +1,96 @@
-{"frame": [64, 60], "anchor": [32, 56], "kinds": ["green", "blue", "pink", "yellow", "big"], "clips": {"idle": {"fps": 6, "n": 6, "row": 0}, "walk": {"fps": 10, "n": 8, "row": 1}, "attack": {"fps": 12, "n": 8, "row": 2}, "hurt": {"fps": 10, "n": 4, "row": 3}, "die": {"fps": 8, "n": 8, "row": 4}}, "sprites": {"slime_walk": "039425882a467d1b", "slime_die": "425d7c2ab554ac26", "slime_attack": "450b6976f1521028", "slime_hurt": "be1ef3285dcfa672", "slime_idle": "effdc4b90a7ef7c9"}}
+{
+  "frame": [
+    64,
+    60
+  ],
+  "anchor": [
+    32,
+    56
+  ],
+  "kinds": [
+    "green",
+    "blue",
+    "pink",
+    "yellow",
+    "big"
+  ],
+  "clips": {
+    "idle": {
+      "fps": 6,
+      "n": 6,
+      "row": 0
+    },
+    "walk": {
+      "fps": 10,
+      "n": 8,
+      "row": 1
+    },
+    "attack": {
+      "fps": 12,
+      "n": 8,
+      "row": 2
+    },
+    "hurt": {
+      "fps": 10,
+      "n": 4,
+      "row": 3
+    },
+    "die": {
+      "fps": 8,
+      "n": 8,
+      "row": 4
+    }
+  },
+  "sprites": {
+    "slime_walk": "039425882a467d1b",
+    "slime_die": "425d7c2ab554ac26",
+    "slime_attack": "450b6976f1521028",
+    "slime_hurt": "be1ef3285dcfa672",
+    "slime_idle": "effdc4b90a7ef7c9",
+    "big": "spr_mx09o0f3_01588",
+    "blue": "spr_mx066z94_yc6qf",
+    "green": "spr_mx066z94_yc6qf",
+    "pink": "spr_mx066z94_yc6qf",
+    "yellow": "spr_mx066z94_yc6qf"
+  },
+  "tops": {
+    "big": 32,
+    "blue": 27,
+    "green": 27,
+    "pink": 27,
+    "yellow": 27
+  },
+  "spritemakerProjects": {
+    "big": {
+      "id": "spr_mx09o0f3_01588",
+      "updatedAt": "2026-11-28T10:34:04.019Z",
+      "name": "Valhalla King Slime — Human Cel Style (64×60)",
+      "variant": null
+    },
+    "blue": {
+      "id": "spr_mx066z94_yc6qf",
+      "updatedAt": "2026-11-28T10:42:21.464Z",
+      "name": "Valhalla Slime — Greenmeadow Game Fit (64×60)",
+      "variant": "blue"
+    },
+    "green": {
+      "id": "spr_mx066z94_yc6qf",
+      "updatedAt": "2026-11-28T10:42:21.464Z",
+      "name": "Valhalla Slime — Greenmeadow Game Fit (64×60)",
+      "variant": null
+    },
+    "pink": {
+      "id": "spr_mx066z94_yc6qf",
+      "updatedAt": "2026-11-28T10:42:21.464Z",
+      "name": "Valhalla Slime — Greenmeadow Game Fit (64×60)",
+      "variant": "pink"
+    },
+    "yellow": {
+      "id": "spr_mx066z94_yc6qf",
+      "updatedAt": "2026-11-28T10:42:21.464Z",
+      "name": "Valhalla Slime — Greenmeadow Game Fit (64×60)",
+      "variant": "yellow"
+    }
+  },
+  "artStyle": "spritemaker"
+}

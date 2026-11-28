@@ -100,6 +100,8 @@ def build(kinds=None):
     assert '--replace' not in sys.argv,'Use refresh KIND to overwrite candidate editor frames'
     saved=registry()
     for k in kinds or KINDS:
+        if k == 'ember_firelord':
+            print(k, 'preserved pinned SpriteMaker source');continue
         if k in saved:
             sp=old.api('get?sprite_id='+saved[k])['sprite'];assert (sp['width'],sp['height'],len(sp['frames']))==(*KIND_FRAMES[k][:2],34)
             print(k,'preserved existing source',saved[k],flush=True);continue
@@ -111,6 +113,9 @@ def build(kinds=None):
 
 
 def refresh(kinds):
+    if 'ember_firelord' in kinds:
+        from spritemaker_enemy_export import preserve
+        preserve()
     assert kinds and all(k in KINDS for k in kinds),'Name candidate kinds explicitly'
     for k in kinds:
         data=frames(k);write_frames(registry()[k],data)
@@ -119,9 +124,12 @@ def refresh(kinds):
 
 
 def export():
+    from spritemaker_enemy_export import run
+    run('export', 'cathedral', 'ember_firelord')
     saved=registry();assert set(saved)==set(KINDS)
     proof={}
     for k in KINDS:
+        if k == 'ember_firelord':continue
         path=manifest_path(k);meta=json.loads(path.read_text());before=json.loads(json.dumps(meta))
         w,h,ax,ay=KIND_FRAMES[k];sp=old.api('get?sprite_id='+saved[k])['sprite'];assert (sp['width'],sp['height'],len(sp['frames']))==(w,h,34)
         atlas=Image.new('RGBA',(w*8,h*5));rows=[];offset=0
@@ -144,7 +152,10 @@ def export():
 
 
 def verify():
+    from spritemaker_enemy_export import run
+    run('verify', 'cathedral', 'ember_firelord')
     for k in KINDS:
+        if k == 'ember_firelord':continue
         meta=json.loads(manifest_path(k).read_text());w,h,ax,ay=KIND_FRAMES[k];assert kindframe.frame_of(meta,k)==(w,h,ax,ay)
         sp=old.api('get?sprite_id='+registry()[k])['sprite'];atlas=Image.open(atlas_path(k)).convert('RGBA');assert atlas.size==(w*8,h*5)
         offset=0

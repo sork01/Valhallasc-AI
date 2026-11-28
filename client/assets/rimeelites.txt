@@ -45,16 +45,16 @@
     }
   },
   "sprites": {
-    "hoarhorn": "cd9ae30d48c7cfff",
-    "whitewail": "d39dd6f92d4a0543",
-    "shardback": "164df3642d6f0e9a"
+    "hoarhorn": "spr_mx0lfvyq_e2cxd",
+    "whitewail": "spr_mx0lfw4p_zc9za",
+    "shardback": "spr_mx0lfw9y_bxgnh"
   },
   "tops": {
-    "hoarhorn": 85,
-    "whitewail": 138,
-    "shardback": 68
+    "hoarhorn": 86,
+    "whitewail": 141,
+    "shardback": 73
   },
-  "artStyle": "rime-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "hoarhorn": {
       "frame": [
@@ -85,6 +85,26 @@
         64,
         104
       ]
+    }
+  },
+  "spritemakerProjects": {
+    "hoarhorn": {
+      "id": "spr_mx0lfvyq_e2cxd",
+      "updatedAt": "2026-11-28T16:09:54.195Z",
+      "name": "Valhalla Hoarhorn — Rimeveil Redraw (176×106)",
+      "variant": null
+    },
+    "shardback": {
+      "id": "spr_mx0lfw9y_bxgnh",
+      "updatedAt": "2026-11-28T16:05:14.952Z",
+      "name": "Valhalla Shardback — Rimeveil Redraw (168×112)",
+      "variant": null
+    },
+    "whitewail": {
+      "id": "spr_mx0lfw4p_zc9za",
+      "updatedAt": "2026-11-28T16:07:58.703Z",
+      "name": "Valhalla Whitewail — Rimeveil Redraw (138×154)",
+      "variant": null
     }
   }
 }

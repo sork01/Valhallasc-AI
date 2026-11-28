@@ -26,6 +26,9 @@ def main():
             source = enemy.get('artFrom')
             if not source:
                 continue
+            # Independently authored SpriteMaker art keeps its own atlas and measured top.
+            if enemy['kind'] in atlas.get('spritemakerProjects', {}):
+                continue
             assert source in atlas['sprites'], (enemy['kind'], 'borrows from a kind with no sprite', source)
             if enemy['kind'] not in atlas['kinds']:
                 atlas['kinds'].append(enemy['kind'])

@@ -1365,5 +1365,6 @@
   "Edda the Summoner",
   "Runa the Recruiter",
   "Saga the Class Mentor",
-  "Torvald the Quartermaster"
+  "Torvald the Quartermaster",
+  "1.16.0"
 ]

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Production export/verify now use pinned SpriteMaker projects; drawings below are historical.
 """Greenmeadow Ironhide Beetle, slime style, rigid shell (redo): preview | build | export | verify.
 
 The shell, head and horn never squash or stretch: they translate and tilt as solid parts on six jointed legs.
@@ -234,40 +235,15 @@ def registry():
 
 
 def build():
-    if '--replace' in sys.argv:
-        raise SystemExit('--replace is refused; edit the saved source and export.')
-    saved = registry()
-    if KIND in saved:
-        print('Preserving saved source', saved[KIND], flush=True)
-        return
-    existing = {s['name']: s['sprite_id'] for s in api('list')['sprites']}
-    name = PREFIX+'all'
-    assert name not in existing, 'Unregistered source already exists: '+name
-    data = frames()                                       # validate every frame before saving anything
-    np.savez_compressed(ROOT/'scripts/meadow_slime_redo_raw.npz', **data)
-    sid = api('create', dict(name=name, width=FW, height=FH, frames=34, layers=1, fps=10, palette=PALETTE,
-                             persist=True, ops=[dict(op='set_layer', layer=0, name='ironhide')]))['sprite_id']
-    saved[KIND] = sid
-    REGISTRY.write_text(json.dumps(saved, indent=2)+'\n')
-    offset = 0
-    for clip, grids in data.items():
-        for n, grid in enumerate(grids):
-            api('draw', dict(sprite_id=sid, frame=offset+n, ops=[dict(op='grid', rows=grid.tolist(), x=0, y=0, layer=0)]))
-        offset += len(grids)
-    print(KIND, sid, offset, 'frames saved', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
 
 def refresh():
-    """Rewrite the saved source's frames from the drawer (same ID). Overwrites editor edits: candidate only."""
-    sid = registry()[KIND]
-    data = frames()
-    np.savez_compressed(ROOT/'scripts/meadow_slime_redo_raw.npz', **data)
-    offset = 0
-    for clip, grids in data.items():
-        for n, grid in enumerate(grids):
-            api('draw', dict(sprite_id=sid, frame=offset+n, ops=[dict(op='grid', rows=grid.tolist(), x=0, y=0, layer=0)]))
-        offset += len(grids)
-    print('Refreshed', sid, offset, 'frames', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
 
 def cel_grid(cel):
@@ -278,45 +254,15 @@ def cel_grid(cel):
 
 
 def export():
-    sid = registry()[KIND]
-    sp = api('get?sprite_id='+sid)['sprite']
-    assert (sp['width'], sp['height'], len(sp['frames'])) == (FW, FH, 34)
-    atlas = Image.new('RGBA', (8*FW, 5*FH))
-    meta = dict(frame=[FW, FH], anchor=[AX, AY], kinds=[KIND], clips={}, sprites={KIND: sid}, tops={},
-                artStyle='greenmeadow-slime-rigid-shell')
-    rows = []
-    offset = 0
-    for row, (clip, (fps, count)) in enumerate(CLIPS.items()):
-        meta['clips'][clip] = dict(fps=fps, n=count, row=row, editorStart=offset)
-        for n in range(count):
-            im = rgba(cel_grid(sp['frames'][offset+n]['cels'][0]), sp['palette'])
-            bounds = im.getbbox()
-            assert bounds and bounds[0] > 0 and bounds[1] > 0 and bounds[2] < FW and bounds[3] < FH
-            atlas.alpha_composite(im, (n*FW, row*FH))
-            rows.append(dict(clip=clip, n=n, sha256=hashlib.sha256(im.tobytes()).hexdigest(), bounds=bounds))
-        offset += count
-    meta['tops'][KIND] = int(AY-min(r['bounds'][1] for r in rows if r['clip'] == 'idle'))
-    atlas.save(ASSETS/'ironhide.png', optimize=True)
-    (ASSETS/'ironhide.txt').write_text(json.dumps(meta, indent=2)+'\n')
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT/'editor-export-proof.json').write_text(json.dumps(dict(source=sid, frames=rows), indent=2)+'\n')
-    print('Exported 34 saved PixelFlow frames and derived the health-bar top.', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'ironhide')
 
 
 def verify():
-    """Compare the installed atlas directly to the saved editor frames, not to the drawer."""
-    meta = json.loads((ASSETS/'ironhide.txt').read_text())
-    sid = registry()[KIND]
-    assert meta['sprites'][KIND] == sid
-    sp = api('get?sprite_id='+sid)['sprite']
-    atlas = Image.open(ASSETS/'ironhide.png').convert('RGBA')
-    offset = 0
-    for row, (clip, (_, count)) in enumerate(CLIPS.items()):
-        for n in range(count):
-            cell = atlas.crop((n*FW, row*FH, (n+1)*FW, (row+1)*FH))
-            assert cell.tobytes() == rgba(cel_grid(sp['frames'][offset+n]['cels'][0]), sp['palette']).tobytes(), (clip, n, 'editor mismatch')
-        offset += count
-    print('34 saved editor frames equal the exported atlas', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('verify', 'ironhide')
 
 
 def preview():

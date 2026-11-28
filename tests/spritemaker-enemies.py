@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Installed SpriteMaker contracts, legacy routing, shared manifests and alias safety."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+entries = json.loads((ROOT / 'scripts/spritemaker-enemies.json').read_text())['entries']
+assert len(entries) == 38 and len({e['project'] for e in entries}) == 35
+assert len({e['kind'] for e in entries}) == len(entries)
+for e in entries:
+    raw = (ROOT / 'scripts/spritemaker-projects' / (e['project'] + '.json')).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == e['projectSha256']
+    p = json.loads(raw)
+    assert p['id'] == e['project'] and p['updatedAt'] == e['updatedAt']
+    assert p['canvas']['directions'] == ['E']
+    meta = json.loads((ROOT / 'client/assets' / (e['bank'] + '.txt')).read_text())
+    old = json.loads(subprocess.check_output(['git', 'show', '83a697bc:client/assets/' + e['bank'] + '.txt'], cwd=ROOT))
+    assert (meta['frame'], meta['anchor'], meta['clips'], meta['kinds']) == (old['frame'], old['anchor'], old['clips'], old['kinds'])
+    profile = meta.get('kindFrames', {}).get(e['kind'], meta)
+    assert profile['frame'] == e['frame'] and profile['anchor'] == e['anchor']
+    assert meta['sprites'][e['kind']] == e['project']
+    assert meta['spritemakerProjects'][e['kind']]['variant'] == e['variant']
+    for key in ('tops', 'sprites', 'kindFrames', 'atlases'):
+        changed = {x['kind'] for x in entries if x['bank'] == e['bank']}
+        assert {k: v for k, v in meta.get(key, {}).items() if k not in changed} == {k: v for k, v in old.get(key, {}).items() if k not in changed}, (e['bank'], key, 'unrelated entries')
+    png = ROOT / 'client/assets' / e['atlas']
+    assert hashlib.sha256(png.read_bytes()).hexdigest() == e['atlasSha256']
+    atlas = Image.open(png).convert('RGBA')
+    w, h = e['frame']; assert atlas.size == (8*w, 5*h)
+    top = h
+    for name, spec in meta['clips'].items():
+        seen = set()
+        for n in range(8):
+            cell = atlas.crop((n*w, spec['row']*h, (n+1)*w, (spec['row']+1)*h))
+            bounds = cell.getbbox()
+            if n >= spec['n']:
+                assert bounds is None; continue
+            assert bounds and 0 < bounds[0] < bounds[2] < w and 0 < bounds[1] < bounds[3] < h
+            if name == 'idle': top = min(top, bounds[1])
+            seen.add(cell.tobytes())
+        if name in ('attack', 'die'):
+            # Native Ironhide recovery and King Slime's settled puddle each hold one key.
+            expected = 7 if (e['kind'], name) in [('beetle', 'attack'), ('big', 'die')] else 8
+            assert len(seen) == expected, (e['kind'], name, len(seen))
+    assert meta['tops'][e['kind']] == e['anchor'][1] - top
+print('38 pinned atlases: geometry, 1,292 cells, authored attack/death keys, tops and shared metadata pass')
+
+routes = dict(meadow_slime_redraw='ironhide', meadow_elite_redraw='greenmeadow', crags_slime_redraw='crags',
+              crags_elite_redraw='cragselites', rime_slime_redraw='rime', rime_elite_redraw='rimeelites',
+              fen_slime_redraw='fen', fen_elite_redraw='fenelites', vault_slime_redraw='vault')
+# The historical makers extend a shared 256-colour palette on import; isolate them.
+route_check = r"""
+import importlib, inspect, sys
+from unittest.mock import patch
+sys.path.insert(0, sys.argv[3])
+module = importlib.import_module(sys.argv[1]); bank = sys.argv[2]
+for command in ('export', 'verify'):
+    with patch('spritemaker_enemy_export.run') as run:
+        getattr(module, command)(); run.assert_called_once_with(command, bank)
+for command in ('build', 'refresh'):
+    with patch('spritemaker_enemy_export.preserve', side_effect=SystemExit('preserved')) as preserve:
+        try:
+            fn = getattr(module, command)
+            required = [p for p in inspect.signature(fn).parameters.values() if p.default is inspect.Parameter.empty]
+            fn(*([[]] * len(required)))
+        except SystemExit: pass
+        else: raise AssertionError('legacy overwrite was allowed')
+        preserve.assert_called_once()
+"""
+for name, bank in routes.items():
+    subprocess.run([sys.executable, '-c', route_check, name, bank, str(ROOT / 'scripts')], check=True)
+print('Nine maintained maker routes use SpriteMaker and refuse legacy build/refresh')
+
+import boss_add_art_aliases as aliases
+with tempfile.TemporaryDirectory() as temp:
+    root = Path(temp); (root / 'world').mkdir()
+    atlas = root / 'cathedral.txt'
+    meta = json.loads((ROOT / 'client/assets/cathedral.txt').read_text()); atlas.write_text(json.dumps(meta))
+    for catalog in aliases.CATALOGS:
+        (root / 'world' / (catalog + '.txt')).write_bytes((ROOT / 'world' / (catalog + '.txt')).read_bytes())
+    with patch.object(aliases, 'ROOT', root), patch.object(aliases, 'ATLAS', atlas):
+        aliases.main(); once = atlas.read_bytes(); aliases.main(); assert atlas.read_bytes() == once
+    after = json.loads(once)
+    for key in ('sprites', 'tops', 'kindFrames', 'atlases', 'spritemakerProjects'):
+        assert after[key]['ember_firelord'] == meta[key]['ember_firelord'], key
+print('Boss helper alias overlay preserves independent Ashwarden art, frame and top; idempotent')

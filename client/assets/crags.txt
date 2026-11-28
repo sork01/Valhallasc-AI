@@ -47,18 +47,50 @@
     }
   },
   "sprites": {
-    "wisp": "d71b7b89d70a0514",
-    "spider": "169e0020da4ee5b4",
-    "wraith": "c9b03ccf9f28c050",
-    "golem": "4cd5fa7f505aa992",
-    "cinderlord": "1c369d8ecbc5e531"
+    "wisp": "spr_mx0jkkhe_kilu9",
+    "spider": "spr_mx0jkklb_aa7b1",
+    "wraith": "spr_mx0jkkoj_eglqg",
+    "golem": "spr_mx0jkkrm_tsz78",
+    "cinderlord": "spr_mx0jkkum_g1mxt"
   },
   "tops": {
-    "wisp": 81,
-    "spider": 43,
-    "wraith": 68,
-    "golem": 71,
-    "cinderlord": 85
+    "wisp": 68,
+    "spider": 51,
+    "wraith": 73,
+    "golem": 73,
+    "cinderlord": 84
   },
-  "artStyle": "greenmeadow-slime"
+  "artStyle": "spritemaker",
+  "spritemakerProjects": {
+    "cinderlord": {
+      "id": "spr_mx0jkkum_g1mxt",
+      "updatedAt": "2026-11-28T15:20:28.424Z",
+      "name": "Valhalla Cinderlord — Emberfall Crags Redraw (96×96)",
+      "variant": null
+    },
+    "golem": {
+      "id": "spr_mx0jkkrm_tsz78",
+      "updatedAt": "2026-11-28T15:20:28.299Z",
+      "name": "Valhalla Basalt Golem — Emberfall Crags Redraw (96×96)",
+      "variant": null
+    },
+    "spider": {
+      "id": "spr_mx0jkklb_aa7b1",
+      "updatedAt": "2026-11-28T15:20:28.619Z",
+      "name": "Valhalla Magma Spider — Emberfall Crags Redraw (96×96)",
+      "variant": null
+    },
+    "wisp": {
+      "id": "spr_mx0jkkhe_kilu9",
+      "updatedAt": "2026-11-28T15:13:03.587Z",
+      "name": "Valhalla Cinder Wisp — Emberfall Crags Redraw (96×96)",
+      "variant": null
+    },
+    "wraith": {
+      "id": "spr_mx0jkkoj_eglqg",
+      "updatedAt": "2026-11-28T15:20:28.749Z",
+      "name": "Valhalla Ash Wraith — Emberfall Crags Redraw (96×96)",
+      "variant": null
+    }
+  }
 }

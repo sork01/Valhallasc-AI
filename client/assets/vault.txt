@@ -49,24 +49,24 @@
     }
   },
   "sprites": {
-    "thrall": "4073280c9ba0d192",
-    "archer": "fb7634836d417787",
-    "acolyte": "c0051be6fe0e6dd7",
-    "gatewarden": "70dab6be632a6e04",
-    "choir": "e48f5d62c668806c",
-    "colossus": "686de128f06bb5ee",
-    "hollowking": "a09229aeca7e27a6"
+    "thrall": "spr_mx0pn9a3_yymfl",
+    "archer": "spr_mx0pn9eh_q6m4l",
+    "acolyte": "spr_mx0pn9ic_tafes",
+    "gatewarden": "spr_mx0pn9mh_taesp",
+    "choir": "spr_mx0pn9qk_u6ivs",
+    "colossus": "spr_mx0pn9un_17hnx",
+    "hollowking": "spr_mx0pn9xq_vd1yx"
   },
   "tops": {
-    "thrall": 72,
-    "archer": 79,
-    "acolyte": 80,
-    "gatewarden": 86,
+    "thrall": 74,
+    "archer": 77,
+    "acolyte": 83,
+    "gatewarden": 90,
     "choir": 86,
-    "colossus": 86,
-    "hollowking": 84
+    "colossus": 91,
+    "hollowking": 88
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "thrall": {
       "frame": [
@@ -137,6 +137,50 @@
         39,
         92
       ]
+    }
+  },
+  "spritemakerProjects": {
+    "acolyte": {
+      "id": "spr_mx0pn9ic_tafes",
+      "updatedAt": "2026-11-28T18:04:45.827Z",
+      "name": "Valhalla Hollow Acolyte — Undervault Redraw (116×104)",
+      "variant": null
+    },
+    "archer": {
+      "id": "spr_mx0pn9eh_q6m4l",
+      "updatedAt": "2026-11-28T18:03:00.872Z",
+      "name": "Valhalla Bone Archer — Undervault Redraw (114×88)",
+      "variant": null
+    },
+    "choir": {
+      "id": "spr_mx0pn9qk_u6ivs",
+      "updatedAt": "2026-11-28T18:03:05.246Z",
+      "name": "Valhalla Valka, the Hollow Choir — Undervault Redraw (104×96)",
+      "variant": null
+    },
+    "colossus": {
+      "id": "spr_mx0pn9un_17hnx",
+      "updatedAt": "2026-11-28T18:03:05.766Z",
+      "name": "Valhalla Ironwake, the Vault Colossus — Undervault Redraw (126×114)",
+      "variant": null
+    },
+    "gatewarden": {
+      "id": "spr_mx0pn9mh_taesp",
+      "updatedAt": "2026-11-28T18:03:02.699Z",
+      "name": "Valhalla Hrolf Bonegate — Undervault Redraw (124×102)",
+      "variant": null
+    },
+    "hollowking": {
+      "id": "spr_mx0pn9xq_vd1yx",
+      "updatedAt": "2026-11-28T18:10:02.927Z",
+      "name": "Valhalla Haldor, the Hollow King — Undervault Redraw (114×98)",
+      "variant": null
+    },
+    "thrall": {
+      "id": "spr_mx0pn9a3_yymfl",
+      "updatedAt": "2026-11-28T18:02:27.719Z",
+      "name": "Valhalla Vault Thrall — Undervault Redraw (114×92)",
+      "variant": null
     }
   }
 }

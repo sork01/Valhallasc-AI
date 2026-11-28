@@ -323,7 +323,7 @@
     "cf_orm": "80dce1443154bc07",
     "cf_hildr": "1501d542b9ba4767",
     "cf_eldmarr": "b0df23f76b809be7",
-    "ember_firelord": "e96f0eceb385fe8a",
+    "ember_firelord": "spr_mx0i3yzw_95lhx",
     "es_foe_02": "5f11db244fed6262",
     "es_foe_04": "5f11db244fed6262",
     "es_foe_06": "5f11db244fed6262",
@@ -471,7 +471,7 @@
     "cf_orm": 60,
     "cf_hildr": 74,
     "cf_eldmarr": 59,
-    "ember_firelord": 57,
+    "ember_firelord": 74,
     "es_foe_02": 58,
     "es_foe_04": 58,
     "es_foe_06": 58,
@@ -1867,5 +1867,13 @@
   },
   "atlases": {
     "ember_firelord": "cathedral_ember_firelord.png"
+  },
+  "spritemakerProjects": {
+    "ember_firelord": {
+      "id": "spr_mx0i3yzw_95lhx",
+      "updatedAt": "2026-11-28T14:30:13.173Z",
+      "name": "Valhalla Ashwarden — Ember Key Raid Elite Redraw (176×172)",
+      "variant": null
+    }
   }
 }

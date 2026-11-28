@@ -44,14 +44,14 @@
     }
   },
   "sprites": {
-    "bellowmaw": "57a64472b4e71593",
-    "rustmarshal": "306e43dae551a1b7"
+    "bellowmaw": "spr_mx0nji2f_z4rgt",
+    "rustmarshal": "spr_mx0nji5x_3jy5k"
   },
   "tops": {
-    "bellowmaw": 62,
-    "rustmarshal": 120
+    "bellowmaw": 61,
+    "rustmarshal": 126
   },
-  "artStyle": "fen-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "bellowmaw": {
       "frame": [
@@ -72,6 +72,20 @@
         58,
         138
       ]
+    }
+  },
+  "spritemakerProjects": {
+    "bellowmaw": {
+      "id": "spr_mx0nji2f_z4rgt",
+      "updatedAt": "2026-11-28T17:09:12.382Z",
+      "name": "Valhalla Bellowmaw — Gloamfen Redraw (164×80)",
+      "variant": null
+    },
+    "rustmarshal": {
+      "id": "spr_mx0nji5x_3jy5k",
+      "updatedAt": "2026-11-28T17:37:42.577Z",
+      "name": "Valhalla Rustmarshal — Gloamfen Redraw (146×145)",
+      "variant": null
     }
   }
 }

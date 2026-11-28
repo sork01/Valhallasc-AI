@@ -19,6 +19,12 @@ def count(grid,ramp):return int(np.isin(grid,ramp).sum())
 
 baseline=json.loads((BACKUP/'manifest.txt').read_text())
 for k in R.KINDS:
+ if k == 'ember_firelord':
+  meta=json.loads(R.manifest_path(k).read_text())
+  pinned=json.loads((R.ROOT/'scripts/spritemaker-enemies.json').read_text())['entries']
+  entry=next(e for e in pinned if e['kind']==k)
+  check(meta['sprites'][k]==entry['project'] and meta['spritemakerProjects'][k]['id']==entry['project'],'Firelord uses the pinned SpriteMaker project')
+  continue
  meta=json.loads(R.manifest_path(k).read_text());bank=R.BANKS[k];old=json.loads((BACKUP/f'client/assets/{bank}.txt').read_text())
  check(meta['frame']==old['frame'] and meta['anchor']==old['anchor'] and meta['clips']==old['clips'] and meta['kinds']==old['kinds'],k+': shared timing, fallback geometry and kind IDs unchanged')
  for key in ('sprites','tops','kindFrames','atlases'):

@@ -46,18 +46,18 @@
     }
   },
   "sprites": {
-    "crab": "02bc13f91cc5aa2a",
-    "wolf": "9d1075e53372ade6",
-    "yeti": "b8f3b5f515ed7d1a",
-    "wyrm": "04ce35e47b927205"
+    "crab": "spr_mx0lfvj0_qdyla",
+    "wolf": "spr_mx0lfvmq_qlhp4",
+    "yeti": "spr_mx0lfvpo_lh04o",
+    "wyrm": "spr_mx0lfvtc_e6v3h"
   },
   "tops": {
-    "crab": 54,
-    "wolf": 67,
-    "yeti": 84,
-    "wyrm": 84
+    "crab": 57,
+    "wolf": 65,
+    "yeti": 85,
+    "wyrm": 83
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "crab": {
       "frame": [
@@ -98,6 +98,32 @@
         56,
         90
       ]
+    }
+  },
+  "spritemakerProjects": {
+    "crab": {
+      "id": "spr_mx0lfvj0_qdyla",
+      "updatedAt": "2026-11-28T16:07:57.943Z",
+      "name": "Valhalla Rime Crab — Rimeveil Redraw (112×96)",
+      "variant": null
+    },
+    "wolf": {
+      "id": "spr_mx0lfvmq_qlhp4",
+      "updatedAt": "2026-11-28T16:05:12.746Z",
+      "name": "Valhalla Frostfang Wolf — Rimeveil Redraw (112×96)",
+      "variant": null
+    },
+    "wyrm": {
+      "id": "spr_mx0lfvtc_e6v3h",
+      "updatedAt": "2026-11-28T16:07:58.395Z",
+      "name": "Valhalla Rime Wyrm — Rimeveil Redraw (144×96)",
+      "variant": null
+    },
+    "yeti": {
+      "id": "spr_mx0lfvpo_lh04o",
+      "updatedAt": "2026-11-28T16:05:13.055Z",
+      "name": "Valhalla Glacier Yeti — Rimeveil Redraw (112×112)",
+      "variant": null
     }
   }
 }

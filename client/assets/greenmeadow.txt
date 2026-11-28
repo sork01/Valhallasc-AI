@@ -45,16 +45,16 @@
     }
   },
   "sprites": {
-    "oldtusker": "639f96e057a20c8c",
-    "tidecrusher": "e440d202480143d7",
-    "orchardqueen": "536e64854ddf7e37"
+    "oldtusker": "spr_mx0fvzpz_llkjg",
+    "tidecrusher": "spr_mx0dws9o_3l3ge",
+    "orchardqueen": "spr_mx0huw6a_isbhu"
   },
   "tops": {
-    "oldtusker": 83,
-    "tidecrusher": 82,
-    "orchardqueen": 127
+    "oldtusker": 86,
+    "tidecrusher": 94,
+    "orchardqueen": 129
   },
-  "artStyle": "meadow-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "oldtusker": {
       "frame": [
@@ -85,6 +85,26 @@
         86,
         178
       ]
+    }
+  },
+  "spritemakerProjects": {
+    "oldtusker": {
+      "id": "spr_mx0fvzpz_llkjg",
+      "updatedAt": "2026-11-28T13:30:04.120Z",
+      "name": "Valhalla Old Tusker — Elite Redraw (176×112)",
+      "variant": null
+    },
+    "orchardqueen": {
+      "id": "spr_mx0huw6a_isbhu",
+      "updatedAt": "2026-11-28T14:30:04.679Z",
+      "name": "Valhalla Orchard Queen — Elite Redraw (160×188)",
+      "variant": null
+    },
+    "tidecrusher": {
+      "id": "spr_mx0dws9o_3l3ge",
+      "updatedAt": "2026-11-28T12:30:17.682Z",
+      "name": "Valhalla Tidecrusher — Elite Redraw (186×134)",
+      "variant": null
     }
   }
 }

@@ -47,20 +47,20 @@
     }
   },
   "sprites": {
-    "toad": "c9f2500768e0086c",
-    "croc": "b45c848cc65ed92d",
-    "knight": "9fe2f23b14e9b9dc",
-    "hydra": "74f7f2e45ef00f4f",
-    "gloomroot": "ed49cdd88e2c5ff2"
+    "toad": "spr_mx0njhi1_xpyh4",
+    "croc": "spr_mx0njhli_ynxlu",
+    "knight": "spr_mx0njhoy_2ul49",
+    "hydra": "spr_mx0njht8_dnb6g",
+    "gloomroot": "spr_mx0njhxg_5dzer"
   },
   "tops": {
-    "toad": 48,
-    "croc": 42,
-    "knight": 85,
-    "hydra": 86,
-    "gloomroot": 82
+    "toad": 46,
+    "croc": 37,
+    "knight": 87,
+    "hydra": 87,
+    "gloomroot": 91
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "toad": {
       "frame": [
@@ -111,6 +111,38 @@
         52,
         110
       ]
+    }
+  },
+  "spritemakerProjects": {
+    "croc": {
+      "id": "spr_mx0njhli_ynxlu",
+      "updatedAt": "2026-11-28T17:09:09.922Z",
+      "name": "Valhalla Mire Crocodile — Gloamfen Redraw (120×96)",
+      "variant": null
+    },
+    "gloomroot": {
+      "id": "spr_mx0njhxg_5dzer",
+      "updatedAt": "2026-11-28T17:09:12.190Z",
+      "name": "Valhalla Gloomroot Colossus — Gloamfen Redraw (112×116)",
+      "variant": null
+    },
+    "hydra": {
+      "id": "spr_mx0njht8_dnb6g",
+      "updatedAt": "2026-11-28T17:37:42.288Z",
+      "name": "Valhalla Mire Hydra — Gloamfen Redraw (128×108)",
+      "variant": null
+    },
+    "knight": {
+      "id": "spr_mx0njhoy_2ul49",
+      "updatedAt": "2026-11-28T17:37:41.985Z",
+      "name": "Valhalla Drowned Knight — Gloamfen Redraw (120×108)",
+      "variant": null
+    },
+    "toad": {
+      "id": "spr_mx0njhi1_xpyh4",
+      "updatedAt": "2026-11-28T17:09:09.746Z",
+      "name": "Valhalla Fen Toad — Gloamfen Redraw (112×96)",
+      "variant": null
     }
   }
 }
