@@ -14,9 +14,12 @@
   const assignment = n => meta?.npcs[n.id];
   // Which manifest and atlas draw a person: the player-style one when their species is switched over and it has the design.
   function art(n) {
-    const who = assignment(n); if (!who) return null;
-    const isNew = !!fresh && !!fresh.sprites[who.art], m = isNew ? fresh : meta;
-    return { who, m, isNew, art: who.art, key: (isNew ? 'npcp_' : 'npc_') + who.art };
+    const who = assignment(n), override = fresh?.npcOverrides?.[n.id];
+    // A named redraw must not replace a shared archetype in other towns.
+    const design = override && fresh.sprites[override] ? override : who?.art;
+    if (!design) return null;
+    const isNew = !!fresh && !!fresh.sprites[design], m = isNew ? fresh : meta;
+    return { who, m, isNew, art: design, key: (isNew ? 'npcp_' : 'npc_') + design };
   }
   function source(key) {
     if (!sources.has(key)) { const img = new Image(); img.src = `assets/${key}.png`; sources.set(key, img); }

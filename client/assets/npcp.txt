@@ -347,7 +347,33 @@
     "reuse_treefolk_courier": "348c7264ad7144b5",
     "reuse_treefolk_sentinel": "057a320c02cd5664",
     "reuse_treefolk_steward": "ec6cc3095ce8a21c",
-    "fisher_rod": "031e3fed395b7b5b"
+    "fisher_rod": "031e3fed395b7b5b",
+    "spritemaker_meadow_gatekeeper": "spr_mx0vb2kg_jhg2m",
+    "spritemaker_meadow_smith": "spr_mx0vb2lq_extl4",
+    "spritemaker_meadow_fold_hild": "spr_mx0vb2ms_zdk4q",
+    "spritemaker_meadow_healer": "spr_mx0vdhyn_ftjun",
+    "spritemaker_meadow_apothecary": "spr_mx0vdhzq_v3uup",
+    "spritemaker_meadow_innkeeper": "spr_mx0vdi0x_2vnum",
+    "spritemaker_meadow_baker": "spr_mx0vdi1t_kfoe2",
+    "spritemaker_meadow_merchant": "spr_mx0vdi2k_qj1t6",
+    "spritemaker_meadow_guide": "spr_mx0vdi3c_1sio8",
+    "spritemaker_meadow_banker_alderhaven": "spr_mx0vdi41_0ueoc",
+    "spritemaker_meadow_travel_master": "spr_mx0vdi4r_njpni",
+    "spritemaker_meadow_gearwright": "spr_mx0vdi5g_deelz",
+    "spritemaker_meadow_fold_torvald": "spr_mx0vdi6k_jrwic",
+    "spritemaker_meadow_fold_trader": "spr_mx0vdi7c_od4vt",
+    "spritemaker_meadow_salt_ragna": "spr_mx0vdi81_o6a8u",
+    "spritemaker_meadow_salt_odd": "spr_mx0vdi8q_igjdl",
+    "spritemaker_meadow_salt_trader": "spr_mx0vdi9e_lfdjx",
+    "spritemaker_meadow_apple_maren": "spr_mx0vdia2_p5r5u",
+    "spritemaker_meadow_apple_sten": "spr_mx0vdiar_30j0r",
+    "spritemaker_meadow_apple_trader": "spr_mx0vdibg_0wz6u",
+    "spritemaker_meadow_apple_lotta": "spr_mx0vdic4_jfq6s",
+    "spritemaker_meadow_dock_skipper": "spr_mx0vdict_andgg",
+    "spritemaker_meadow_alchemy_alderhaven": "spr_mx0vdidg_fmzfp",
+    "spritemaker_meadow_alder_enchanting": "spr_mx0vdie6_woe4z",
+    "spritemaker_meadow_fisher": "spr_mx0vdiet_54onv",
+    "spritemaker_meadow_spirit": "spr_mx0veeuo_ig9gj"
   },
   "designs": {
     "sentinel": {
@@ -371,19 +397,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -409,19 +435,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -447,19 +473,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -485,19 +511,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -523,19 +549,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -561,19 +587,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -599,19 +625,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -637,19 +663,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -675,19 +701,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -713,19 +739,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -751,19 +777,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -789,19 +815,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -827,19 +853,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -865,19 +891,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -903,19 +929,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -941,19 +967,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -979,19 +1005,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -1017,19 +1043,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -1055,19 +1081,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -1093,19 +1119,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -1131,19 +1157,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -1169,19 +1195,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -1207,19 +1233,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -1245,19 +1271,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -6542,19 +6568,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -6580,19 +6606,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
@@ -6618,19 +6644,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       },
@@ -6657,19 +6683,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       },
@@ -6696,19 +6722,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       },
@@ -6735,19 +6761,19 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       },
@@ -6774,22 +6800,483 @@
         "skin": [
           0.62,
           0.82,
-          1.0,
+          1,
           1.2
         ],
         "hair": [
           0.5,
           0.75,
-          1.0,
+          1,
           1.3
         ],
         "cloth": [
           0.45,
           0.7,
-          1.0,
+          1,
           1.45
         ]
       }
+    },
+    "spritemaker_meadow_gatekeeper": {
+      "general": false,
+      "name": "Greenmeadow NPC — Captain Rowan",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#2c3748",
+        "cloth1": "#45566f",
+        "cloth2": "#627b9f",
+        "cloth3": "#a9b6ca"
+      }
+    },
+    "spritemaker_meadow_smith": {
+      "general": false,
+      "name": "Greenmeadow NPC — Bram Emberforge",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#453328",
+        "hair1": "#684c3c",
+        "hair2": "#8a6550",
+        "hair3": "#ad9385",
+        "cloth0": "#4d3524",
+        "cloth1": "#785338",
+        "cloth2": "#ac7650",
+        "cloth3": "#d1b49f"
+      }
+    },
+    "spritemaker_meadow_fold_hild": {
+      "general": false,
+      "name": "Greenmeadow NPC — Hild Ewesward",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#584525",
+        "hair1": "#846838",
+        "hair2": "#b08a4a",
+        "hair3": "#c8ad80",
+        "cloth0": "#53583e",
+        "cloth1": "#828961",
+        "cloth2": "#b9c48a",
+        "cloth3": "#d8dfbf"
+      }
+    },
+    "spritemaker_meadow_healer": {
+      "general": false,
+      "name": "Greenmeadow NPC — Sister Elara",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#757470",
+        "hair1": "#b0aea7",
+        "hair2": "#eae8df",
+        "hair3": "#f0efe9",
+        "cloth0": "#686662",
+        "cloth1": "#a29f99",
+        "cloth2": "#e7e3da",
+        "cloth3": "#f2f0eb"
+      }
+    },
+    "spritemaker_meadow_apothecary": {
+      "general": false,
+      "name": "Greenmeadow NPC — Mira Moonleaf",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#45334d",
+        "cloth1": "#6c4f77",
+        "cloth2": "#9a71aa",
+        "cloth3": "#c7b1d0"
+      }
+    },
+    "spritemaker_meadow_innkeeper": {
+      "general": false,
+      "name": "Greenmeadow NPC — Tessa Amber",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#354b48",
+        "cloth1": "#537470",
+        "cloth2": "#76a6a0",
+        "cloth3": "#b4cecb"
+      }
+    },
+    "spritemaker_meadow_baker": {
+      "general": false,
+      "name": "Greenmeadow NPC — Pip",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#685536",
+        "cloth1": "#a28454",
+        "cloth2": "#e8bd78",
+        "cloth3": "#f2dbb5"
+      }
+    },
+    "spritemaker_meadow_merchant": {
+      "general": false,
+      "name": "Greenmeadow NPC — Linden",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#3c432d",
+        "cloth1": "#5d6845",
+        "cloth2": "#859563",
+        "cloth3": "#bcc5a9"
+      }
+    },
+    "spritemaker_meadow_guide": {
+      "general": false,
+      "name": "Greenmeadow NPC — Wren",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#5c383b",
+        "cloth1": "#8f585c",
+        "cloth2": "#cc7d83",
+        "cloth3": "#e3b8bb"
+      }
+    },
+    "spritemaker_meadow_banker_alderhaven": {
+      "general": false,
+      "name": "Greenmeadow NPC — Brenna Coinwright",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3d2515",
+        "hair1": "#5c3820",
+        "hair2": "#7a4a2a",
+        "hair3": "#a2806a",
+        "cloth0": "#5a4922",
+        "cloth1": "#8d7134",
+        "cloth2": "#c9a24b",
+        "cloth3": "#e1cc9c"
+      }
+    },
+    "spritemaker_meadow_travel_master": {
+      "general": false,
+      "name": "Greenmeadow NPC — Travel Master",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      }
+    },
+    "spritemaker_meadow_gearwright": {
+      "general": false,
+      "name": "Greenmeadow NPC — Alda Copperhand",
+      "materials": {
+        "skin0": "#755c46",
+        "skin1": "#9b795d",
+        "skin2": "#bd9471",
+        "skin3": "#caa98d",
+        "hair0": "#43372d",
+        "hair1": "#655243",
+        "hair2": "#866d59",
+        "hair3": "#aa998b",
+        "cloth0": "#604a34",
+        "cloth1": "#957351",
+        "cloth2": "#d5a474",
+        "cloth3": "#e8cdb3"
+      }
+    },
+    "spritemaker_meadow_fold_torvald": {
+      "general": false,
+      "name": "Greenmeadow NPC — Torvald Stonereader",
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#6c6c6c",
+        "hair1": "#a2a2a2",
+        "hair2": "#d8d8d8",
+        "hair3": "#e4e4e4",
+        "cloth0": "#45454c",
+        "cloth1": "#6c6c76",
+        "cloth2": "#9a9aa8",
+        "cloth3": "#c7c7cf"
+      }
+    },
+    "spritemaker_meadow_fold_trader": {
+      "general": false,
+      "name": "Greenmeadow NPC — Asa Woolgood",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#352515",
+        "hair1": "#503820",
+        "hair2": "#6a4a2a",
+        "hair3": "#97806a",
+        "cloth0": "#374529",
+        "cloth1": "#556c3f",
+        "cloth2": "#7a9a5a",
+        "cloth3": "#b6c7a4"
+      }
+    },
+    "spritemaker_meadow_salt_ragna": {
+      "general": false,
+      "name": "Greenmeadow NPC — Ragna Netmender",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#1d1715",
+        "hair1": "#2c2220",
+        "hair2": "#3a2e2a",
+        "hair3": "#756d6a",
+        "cloth0": "#394c54",
+        "cloth1": "#597682",
+        "cloth2": "#7fa8ba",
+        "cloth3": "#b9cfd9"
+      }
+    },
+    "spritemaker_meadow_salt_odd": {
+      "general": false,
+      "name": "Greenmeadow NPC — Odd Longline",
+      "materials": {
+        "skin0": "#735642",
+        "skin1": "#987157",
+        "skin2": "#b98a6a",
+        "skin3": "#c7a188",
+        "hair0": "#45453d",
+        "hair1": "#68685c",
+        "hair2": "#8a8a7a",
+        "hair3": "#adada2",
+        "cloth0": "#2b3e48",
+        "cloth1": "#426170",
+        "cloth2": "#5f8aa0",
+        "cloth3": "#a7bfcb"
+      }
+    },
+    "spritemaker_meadow_salt_trader": {
+      "general": false,
+      "name": "Greenmeadow NPC — Gudrun Saltcask",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#502d15",
+        "hair1": "#784420",
+        "hair2": "#a05a2a",
+        "hair3": "#bd8c6a",
+        "cloth0": "#2b3e48",
+        "cloth1": "#436170",
+        "cloth2": "#5f8aa0",
+        "cloth3": "#a7bfcb"
+      }
+    },
+    "spritemaker_meadow_apple_maren": {
+      "general": false,
+      "name": "Greenmeadow NPC — Maren Applewick",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#502815",
+        "hair1": "#783c20",
+        "hair2": "#a0502a",
+        "hair3": "#bc846a",
+        "cloth0": "#583728",
+        "cloth1": "#89553f",
+        "cloth2": "#c47a5a",
+        "cloth3": "#dfb6a4"
+      }
+    },
+    "spritemaker_meadow_apple_sten": {
+      "general": false,
+      "name": "Greenmeadow NPC — Sten Honeyhand",
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#2d251d",
+        "hair1": "#44382c",
+        "hair2": "#5a4a3a",
+        "hair3": "#8c8075",
+        "cloth0": "#5f511a",
+        "cloth1": "#947e29",
+        "cloth2": "#d4b43a",
+        "cloth3": "#e7d693"
+      }
+    },
+    "spritemaker_meadow_apple_trader": {
+      "general": false,
+      "name": "Greenmeadow NPC — Liv Ciderfield",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#655028",
+        "hair1": "#97783c",
+        "hair2": "#c9a050",
+        "hair3": "#d9bd85",
+        "cloth0": "#522921",
+        "cloth1": "#7f4034",
+        "cloth2": "#b65b4a",
+        "cloth3": "#d7a59b"
+      }
+    },
+    "spritemaker_meadow_apple_lotta": {
+      "general": false,
+      "name": "Greenmeadow NPC — Lotta Millward",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#6c5830",
+        "hair1": "#a28448",
+        "hair2": "#d8b060",
+        "hair3": "#e4c890",
+        "cloth0": "#615a48",
+        "cloth1": "#978c70",
+        "cloth2": "#d8c8a0",
+        "cloth3": "#eae1cb"
+      }
+    },
+    "spritemaker_meadow_dock_skipper": {
+      "general": false,
+      "name": "Greenmeadow NPC — Skipper Halvard",
+      "materials": {
+        "skin0": "#77563f",
+        "skin1": "#9d7154",
+        "skin2": "#c08a66",
+        "skin3": "#cda185",
+        "hair0": "#6c6962",
+        "hair1": "#a29e93",
+        "hair2": "#d8d2c4",
+        "hair3": "#e4e0d6",
+        "cloth0": "#24313e",
+        "cloth1": "#374c61",
+        "cloth2": "#4f6d8a",
+        "cloth3": "#9eafbf"
+      }
+    },
+    "spritemaker_meadow_alchemy_alderhaven": {
+      "general": false,
+      "name": "Greenmeadow NPC — Maera Petalbrook",
+      "materials": {
+        "skin0": "#8d6c51",
+        "skin1": "#ba8f6b",
+        "skin2": "#e3ae83",
+        "skin3": "#e9be9c",
+        "hair0": "#382629",
+        "hair1": "#54383d",
+        "hair2": "#704b51",
+        "hair3": "#9b8185",
+        "cloth0": "#23342f",
+        "cloth1": "#37514a",
+        "cloth2": "#4e7469",
+        "cloth3": "#9eb3ad"
+      }
+    },
+    "spritemaker_meadow_alder_enchanting": {
+      "general": false,
+      "name": "Greenmeadow NPC — Enchanting Master",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#45334d",
+        "cloth1": "#6c4f77",
+        "cloth2": "#9a71aa",
+        "cloth3": "#c7b1d0"
+      }
+    },
+    "spritemaker_meadow_fisher": {
+      "general": false,
+      "name": "Greenmeadow NPC — Fisher",
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#25393e",
+        "cloth1": "#395860",
+        "cloth2": "#527e89",
+        "cloth3": "#a0b8be"
+      }
+    },
+    "spritemaker_meadow_spirit": {
+      "general": false,
+      "name": "Greenmeadow NPC — Spirit Guide",
+      "materials": {
+        "skin0": "#081a2c",
+        "skin1": "#102b40",
+        "skin2": "#193a50",
+        "skin3": "#254a60"
+      },
+      "species": "spirit"
     }
   },
   "tops": {
@@ -7111,7 +7598,33 @@
     "reuse_treefolk_courier": 87,
     "reuse_treefolk_sentinel": 86,
     "reuse_treefolk_steward": 86,
-    "fisher_rod": 86
+    "fisher_rod": 86,
+    "spritemaker_meadow_gatekeeper": 89,
+    "spritemaker_meadow_smith": 72,
+    "spritemaker_meadow_fold_hild": 83,
+    "spritemaker_meadow_healer": 82,
+    "spritemaker_meadow_apothecary": 82,
+    "spritemaker_meadow_innkeeper": 76,
+    "spritemaker_meadow_baker": 82,
+    "spritemaker_meadow_merchant": 78,
+    "spritemaker_meadow_guide": 82,
+    "spritemaker_meadow_banker_alderhaven": 76,
+    "spritemaker_meadow_travel_master": 71,
+    "spritemaker_meadow_gearwright": 73,
+    "spritemaker_meadow_fold_torvald": 82,
+    "spritemaker_meadow_fold_trader": 78,
+    "spritemaker_meadow_salt_ragna": 73,
+    "spritemaker_meadow_salt_odd": 79,
+    "spritemaker_meadow_salt_trader": 78,
+    "spritemaker_meadow_apple_maren": 78,
+    "spritemaker_meadow_apple_sten": 82,
+    "spritemaker_meadow_apple_trader": 78,
+    "spritemaker_meadow_apple_lotta": 74,
+    "spritemaker_meadow_dock_skipper": 76,
+    "spritemaker_meadow_alchemy_alderhaven": 80,
+    "spritemaker_meadow_alder_enchanting": 82,
+    "spritemaker_meadow_fisher": 79,
+    "spritemaker_meadow_spirit": 81
   },
   "bounds": {
     "sentinel": [
@@ -9027,11 +9540,360 @@
       4,
       76,
       95
+    ],
+    "spritemaker_meadow_gatekeeper": [
+      29,
+      1,
+      75,
+      91
+    ],
+    "spritemaker_meadow_smith": [
+      29,
+      18,
+      72,
+      91
+    ],
+    "spritemaker_meadow_fold_hild": [
+      29,
+      7,
+      71,
+      91
+    ],
+    "spritemaker_meadow_healer": [
+      29,
+      8,
+      67,
+      91
+    ],
+    "spritemaker_meadow_apothecary": [
+      29,
+      8,
+      67,
+      91
+    ],
+    "spritemaker_meadow_innkeeper": [
+      29,
+      14,
+      72,
+      91
+    ],
+    "spritemaker_meadow_baker": [
+      31,
+      8,
+      65,
+      91
+    ],
+    "spritemaker_meadow_merchant": [
+      29,
+      12,
+      75,
+      91
+    ],
+    "spritemaker_meadow_guide": [
+      29,
+      8,
+      69,
+      91
+    ],
+    "spritemaker_meadow_banker_alderhaven": [
+      31,
+      14,
+      65,
+      91
+    ],
+    "spritemaker_meadow_travel_master": [
+      29,
+      19,
+      69,
+      91
+    ],
+    "spritemaker_meadow_gearwright": [
+      29,
+      17,
+      72,
+      91
+    ],
+    "spritemaker_meadow_fold_torvald": [
+      31,
+      8,
+      65,
+      91
+    ],
+    "spritemaker_meadow_fold_trader": [
+      31,
+      12,
+      65,
+      91
+    ],
+    "spritemaker_meadow_salt_ragna": [
+      31,
+      17,
+      65,
+      91
+    ],
+    "spritemaker_meadow_salt_odd": [
+      29,
+      11,
+      65,
+      91
+    ],
+    "spritemaker_meadow_salt_trader": [
+      31,
+      12,
+      65,
+      91
+    ],
+    "spritemaker_meadow_apple_maren": [
+      31,
+      12,
+      65,
+      91
+    ],
+    "spritemaker_meadow_apple_sten": [
+      31,
+      8,
+      65,
+      91
+    ],
+    "spritemaker_meadow_apple_trader": [
+      29,
+      12,
+      67,
+      91
+    ],
+    "spritemaker_meadow_apple_lotta": [
+      31,
+      16,
+      65,
+      91
+    ],
+    "spritemaker_meadow_dock_skipper": [
+      29,
+      14,
+      71,
+      91
+    ],
+    "spritemaker_meadow_alchemy_alderhaven": [
+      29,
+      10,
+      74,
+      91
+    ],
+    "spritemaker_meadow_alder_enchanting": [
+      29,
+      8,
+      69,
+      91
+    ],
+    "spritemaker_meadow_fisher": [
+      29,
+      11,
+      73,
+      91
+    ],
+    "spritemaker_meadow_spirit": [
+      29,
+      9,
+      73,
+      87
     ]
   },
   "sourceHistory": {
     "named_yo_wm_orm": [
       "7f7d413bf76b1d54"
     ]
+  },
+  "npcOverrides": {
+    "gatekeeper": "spritemaker_meadow_gatekeeper",
+    "smith": "spritemaker_meadow_smith",
+    "fold_hild": "spritemaker_meadow_fold_hild",
+    "healer": "spritemaker_meadow_healer",
+    "apothecary": "spritemaker_meadow_apothecary",
+    "innkeeper": "spritemaker_meadow_innkeeper",
+    "baker": "spritemaker_meadow_baker",
+    "merchant": "spritemaker_meadow_merchant",
+    "guide": "spritemaker_meadow_guide",
+    "banker_alderhaven": "spritemaker_meadow_banker_alderhaven",
+    "travel_alderhaven": "spritemaker_meadow_travel_master",
+    "travel_stonefold": "spritemaker_meadow_travel_master",
+    "travel_saltby": "spritemaker_meadow_travel_master",
+    "travel_applewick": "spritemaker_meadow_travel_master",
+    "gearwright": "spritemaker_meadow_gearwright",
+    "fold_torvald": "spritemaker_meadow_fold_torvald",
+    "fold_trader": "spritemaker_meadow_fold_trader",
+    "salt_ragna": "spritemaker_meadow_salt_ragna",
+    "salt_odd": "spritemaker_meadow_salt_odd",
+    "salt_trader": "spritemaker_meadow_salt_trader",
+    "apple_maren": "spritemaker_meadow_apple_maren",
+    "apple_sten": "spritemaker_meadow_apple_sten",
+    "apple_trader": "spritemaker_meadow_apple_trader",
+    "apple_lotta": "spritemaker_meadow_apple_lotta",
+    "dock_skipper": "spritemaker_meadow_dock_skipper",
+    "alchemy_alderhaven": "spritemaker_meadow_alchemy_alderhaven",
+    "alder_enchanting": "spritemaker_meadow_alder_enchanting",
+    "fisher_meadow_0": "spritemaker_meadow_fisher",
+    "fisher_meadow_1": "spritemaker_meadow_fisher",
+    "spirit_guide_0_0": "spritemaker_meadow_spirit",
+    "spirit_guide_0_1": "spritemaker_meadow_spirit",
+    "spirit_guide_0_2": "spritemaker_meadow_spirit",
+    "spirit_guide_0_3": "spritemaker_meadow_spirit"
+  },
+  "spritemakerProjects": {
+    "spritemaker_meadow_gatekeeper": {
+      "id": "spr_mx0vb2kg_jhg2m",
+      "updatedAt": "2026-11-28T20:44:01.638Z",
+      "sourceSha256": "98b3856204a73ad8e7b642b0281cf80d99b1546cee80a0fb6f78d8a53a5e2dd3",
+      "atlasSha256": "fd0413ab0a2a099d0b81983c1a64fe0e73fc7fd0bc7fee55030cd0d1540df6ca"
+    },
+    "spritemaker_meadow_smith": {
+      "id": "spr_mx0vb2lq_extl4",
+      "updatedAt": "2026-11-28T20:44:02.053Z",
+      "sourceSha256": "6066dd56b3324c62093f82e7a66dcc5c692e235d91e4a21787fd056fe815678e",
+      "atlasSha256": "4778be9afdb16020c89ac7e80f20c467f934050a85d3a80f89ea813f98b6de6a"
+    },
+    "spritemaker_meadow_fold_hild": {
+      "id": "spr_mx0vb2ms_zdk4q",
+      "updatedAt": "2026-11-28T20:44:02.926Z",
+      "sourceSha256": "d6ac31923b5f5e7e83ccd24b0327a29b7edeb855401c0b620e2818477f2de8f7",
+      "atlasSha256": "29ca9474f5cfc7e50b43ecac142e39d7f763cce7a158540000158bcb715a3252"
+    },
+    "spritemaker_meadow_healer": {
+      "id": "spr_mx0vdhyn_ftjun",
+      "updatedAt": "2026-11-28T20:44:01.789Z",
+      "sourceSha256": "c04c4fffcf957d6fdb451b3282136c9a151f2aa2acb89f34dde6249f0d0111ed",
+      "atlasSha256": "4e468d076bc698c8f9b971a18fdaf7aa066bc8d5368a34216d0844d5759d2edd"
+    },
+    "spritemaker_meadow_apothecary": {
+      "id": "spr_mx0vdhzq_v3uup",
+      "updatedAt": "2026-11-28T20:44:01.924Z",
+      "sourceSha256": "7c4638e2fb378ee2277cba4238f26f1a7c6c107c7c9651ec800f18ebf2cc1f75",
+      "atlasSha256": "fa4ff94794e3c885bfa97a0d6e5eacb1c558697086289cd864ef4080d77fe1c1"
+    },
+    "spritemaker_meadow_innkeeper": {
+      "id": "spr_mx0vdi0x_2vnum",
+      "updatedAt": "2026-11-28T20:44:02.146Z",
+      "sourceSha256": "1611c2d3a1f4751f8ba409279cbe5413f090acca4fc070215e464cb24b5c0344",
+      "atlasSha256": "029dc9b4ce95ff42337a2638a8ad958ea45d5bbf1e9abeaa69856fa2ec0b591c"
+    },
+    "spritemaker_meadow_baker": {
+      "id": "spr_mx0vdi1t_kfoe2",
+      "updatedAt": "2026-11-28T20:44:02.260Z",
+      "sourceSha256": "65284d8ab0e464eddfe62114e244acccb6f1bf261c10be1abd199a89200af936",
+      "atlasSha256": "8d4e2881b8d54501ccb583d849ad3a3fba4ab7c33820b701b3be61639a07ce3c"
+    },
+    "spritemaker_meadow_merchant": {
+      "id": "spr_mx0vdi2k_qj1t6",
+      "updatedAt": "2026-11-28T20:44:02.373Z",
+      "sourceSha256": "f1ba9207813299fbfb05c6915b8a53f39c90c7c50b90170fa75b082ca9294310",
+      "atlasSha256": "0587739050db54a15a54dd4af3574fc7e53e47a96b03f51c99cc72264e7b3362"
+    },
+    "spritemaker_meadow_guide": {
+      "id": "spr_mx0vdi3c_1sio8",
+      "updatedAt": "2026-11-28T20:44:02.496Z",
+      "sourceSha256": "284e7319c366cefc4254e52390e5b725a6f5a8283cb1a1e6ab83cd378e90def5",
+      "atlasSha256": "99453072c14faff2c5bda8f354655d23f8a0366939e8f502508421aded949e37"
+    },
+    "spritemaker_meadow_banker_alderhaven": {
+      "id": "spr_mx0vdi41_0ueoc",
+      "updatedAt": "2026-11-28T20:44:02.619Z",
+      "sourceSha256": "775a57bb5576d1637877911f8f088794be064b3710b54ce3452ffcb8a75c7eb7",
+      "atlasSha256": "109b2e31eb2f9f8bbcba1e354fc526ce31abb4fbf02b4f48b7673c860f7b48a4"
+    },
+    "spritemaker_meadow_travel_master": {
+      "id": "spr_mx0vdi4r_njpni",
+      "updatedAt": "2026-11-28T20:44:02.729Z",
+      "sourceSha256": "f299c34eb5bc5ccee9b358e915c477cbe718b06b80c5ac22f762b27acfa7ea3e",
+      "atlasSha256": "7f39606cd6289c4ef120a333a369446f481f9fe847b1a67f38e7aba21cc79cdb"
+    },
+    "spritemaker_meadow_gearwright": {
+      "id": "spr_mx0vdi5g_deelz",
+      "updatedAt": "2026-11-28T20:44:02.823Z",
+      "sourceSha256": "ebde43ebdacada7c15c5898f6b0ab6baa0d0ab4e7222af64085c7eb9870a3b13",
+      "atlasSha256": "dd6a3b99979cb6784bdefbeca2f1aca25c4907726abb322ee8465057b8d49df1"
+    },
+    "spritemaker_meadow_fold_torvald": {
+      "id": "spr_mx0vdi6k_jrwic",
+      "updatedAt": "2026-11-28T20:44:03.068Z",
+      "sourceSha256": "982db2591e42e87610a4c17725060e3c2a89a5c8525addd803dc7188047bc881",
+      "atlasSha256": "766eb4d102faf42e7ee7c11b6f61ed7e54cd843fc7369279cd840b5b7768a5a3"
+    },
+    "spritemaker_meadow_fold_trader": {
+      "id": "spr_mx0vdi7c_od4vt",
+      "updatedAt": "2026-11-28T20:44:03.181Z",
+      "sourceSha256": "4364829bd876d82014e0e07bd16e30b1918a174b37bde9c9ac0c11db7283ad01",
+      "atlasSha256": "e4feadab2ffe2a9d96bc1b4511a3a043d934999833694e3be7277a2c07c75467"
+    },
+    "spritemaker_meadow_salt_ragna": {
+      "id": "spr_mx0vdi81_o6a8u",
+      "updatedAt": "2026-11-28T20:44:03.290Z",
+      "sourceSha256": "38b8be83be13d77e9e04fbc1e1f2fb4177be01d05972c10e5888cc048457fd85",
+      "atlasSha256": "6cb25f6ce7e7d48298f961512a9737bf40c1b1f0fa46f44c038177e49243f777"
+    },
+    "spritemaker_meadow_salt_odd": {
+      "id": "spr_mx0vdi8q_igjdl",
+      "updatedAt": "2026-11-28T20:44:03.386Z",
+      "sourceSha256": "b93efacaa9aaddb4275d075573d0c02c3ca2b637c6b61e1d3b241a226dc02f07",
+      "atlasSha256": "bbe5e7eb7487cfe4a908e0629cf01934b5fbebb1f6e203b2eab5f98a81a67152"
+    },
+    "spritemaker_meadow_salt_trader": {
+      "id": "spr_mx0vdi9e_lfdjx",
+      "updatedAt": "2026-11-28T20:44:03.500Z",
+      "sourceSha256": "8e4ef3363686e735594970341404d345cee2997b8bf3006af66729715799c355",
+      "atlasSha256": "1afebd70df69c0a8d5c847f008a3053bf0b59cc6b068b160a9510dfc53567bbe"
+    },
+    "spritemaker_meadow_apple_maren": {
+      "id": "spr_mx0vdia2_p5r5u",
+      "updatedAt": "2026-11-28T20:44:03.601Z",
+      "sourceSha256": "c37a5bd21224ae002c5946b22db6646a55d929ebf577ff7c9277674c5d0011ec",
+      "atlasSha256": "cc2d9b020d9e0821ad2169be5a06ad321ea0e6b56dea3659f4abe83859831a31"
+    },
+    "spritemaker_meadow_apple_sten": {
+      "id": "spr_mx0vdiar_30j0r",
+      "updatedAt": "2026-11-28T20:44:03.697Z",
+      "sourceSha256": "951b935a13bf93e19f16ada4d92b36ce884c7a7b847ea067dd618c501ad0085b",
+      "atlasSha256": "93ee03e0f9d4a4f0e66154bc6cea802e751983a53acf4319a0a0373881b8b72f"
+    },
+    "spritemaker_meadow_apple_trader": {
+      "id": "spr_mx0vdibg_0wz6u",
+      "updatedAt": "2026-11-28T20:44:03.810Z",
+      "sourceSha256": "7810d4315eac00f81f3bfdfe32fa55b53fce027b4ca186bdc14cdeba37fccb3c",
+      "atlasSha256": "ccfc8fb176219fed453570d10a6403e13420a44fceb019d1817d78ecbda5d0bd"
+    },
+    "spritemaker_meadow_apple_lotta": {
+      "id": "spr_mx0vdic4_jfq6s",
+      "updatedAt": "2026-11-28T20:44:03.913Z",
+      "sourceSha256": "3a94a59dea01b394a1c0ca6bb8e3c0dd778a98ecbfa938588aeaa65c50148fe2",
+      "atlasSha256": "e8febe5eec1c13da4d63880c3787308f0b2aff0d8b5f8fd8c8bbfbdaa7dee315"
+    },
+    "spritemaker_meadow_dock_skipper": {
+      "id": "spr_mx0vdict_andgg",
+      "updatedAt": "2026-11-28T20:44:04.010Z",
+      "sourceSha256": "a967882bfdd5de08ea07d171b59d892958ef3cd0c2483f71cf0d4a37dce751b8",
+      "atlasSha256": "ac4c6362f5ebda040568b7c04aa8c2e92e37096a68c7ed29bbf06b9e68b0939c"
+    },
+    "spritemaker_meadow_alchemy_alderhaven": {
+      "id": "spr_mx0vdidg_fmzfp",
+      "updatedAt": "2026-11-28T20:44:04.160Z",
+      "sourceSha256": "a69fdebdcd041eef240df4284a5d78ffb9b86fc7dc031613550e990380f087df",
+      "atlasSha256": "71c6ba36f22a925ab3bf2270298bbe8a1219d7ee3347a4408f85537865fc777c"
+    },
+    "spritemaker_meadow_alder_enchanting": {
+      "id": "spr_mx0vdie6_woe4z",
+      "updatedAt": "2026-11-28T20:44:04.278Z",
+      "sourceSha256": "f04dcc2458a5d5bc08b46bd01910081d485bfb0c67f867d5e68eee3b8eb461b9",
+      "atlasSha256": "1fe8e9d54f067e5a5f9f348e14b05ea79826a4c365f34c9c8e5eeaf91c519b3c"
+    },
+    "spritemaker_meadow_fisher": {
+      "id": "spr_mx0vdiet_54onv",
+      "updatedAt": "2026-11-28T20:44:04.402Z",
+      "sourceSha256": "3cb3e5c2979797d913ad3ba31a06f5ccfc8384a4b2b8a7f776f868e377dd14e8",
+      "atlasSha256": "4825e15ad277e42a3d730d55ef92ecf06ca40144cbcf1819ffd27fca8ac91d09"
+    },
+    "spritemaker_meadow_spirit": {
+      "id": "spr_mx0veeuo_ig9gj",
+      "updatedAt": "2026-11-28T20:40:37.187Z",
+      "sourceSha256": "d6ee56574a5aa1f10b5758b4debd440b5e030547f8ca937d6eca88a9246ff2a2",
+      "atlasSha256": "e01eb778f0331478eb4e9725ad31ff8afd70fb1dd8463989ceb7a2cfb8d30c0b"
+    }
   }
 }

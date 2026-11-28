@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.16.2",
+    "date": "2026-11-28",
+    "new": [],
+    "changed": [
+      "The people and Spirit Guides of Greenmeadow have new artwork, with straight standing poses and new walking and talking animations."
+    ],
+    "removed": []
+  },
+  {
     "version": "1.16.1",
     "date": "2026-11-28",
     "new": [],

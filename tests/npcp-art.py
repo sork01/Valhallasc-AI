@@ -82,6 +82,8 @@ def socket(frame, skin):
 
 idle_masks = {}
 for key, spec in META['sprites'].items():
+    if key in META.get('spritemakerProjects', {}):
+        continue  # Pinned native redraws: tests/spritemaker-npcs.cjs and its browser suite.
     if FOCUSED and not key.startswith(ART_GROUP + '_'):
         continue
     mats = META['designs'][key]['materials']
@@ -134,7 +136,8 @@ if not FOCUSED:
 named_plan = ROOT / 'docs/npc-named-plan.txt'
 named_count = json.loads(named_plan.read_text())['counts']['namedDesigns'] if named_plan.exists() else 0
 reuse_count = len([k for k in META['sprites'] if k.startswith('reuse_')])
-check(len(META['sprites']) == 165 + named_count + reuse_count, f"{len(META['sprites'])} designs in total, want {165 + named_count + reuse_count}")
+legacy_count = len(META['sprites']) - len(META.get('spritemakerProjects', {}))
+check(legacy_count == 165 + named_count + reuse_count, f"{legacy_count} legacy designs in total, want {165 + named_count + reuse_count}")
 if NAMED_ONLY:
     check(len(keys) == named_count, f'{len(keys)} named designs, want {named_count}')
 elif ART_GROUP == 'reuse':

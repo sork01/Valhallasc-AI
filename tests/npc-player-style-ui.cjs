@@ -59,7 +59,7 @@ const errors = [], map = JSON.parse(fs.readFileSync(path.join(root, 'world/map.t
         if (opaque < 300) out.blank.push(n.id);
         if (!NpcArt.head(n, 0.37, false)) out.noHead.push(n.id);
         if (NpcArt.top(n) == null) out.noTop.push(n.id);
-        const design = man.designs[who.art];
+        const design = man.designs[NpcArt.frame(n, 0.37)?.art || who.art];
         if (design.general) {
           out.general++;
           // A person whose colours are not the design's own base: none of the base ramp's lightest steps may remain.

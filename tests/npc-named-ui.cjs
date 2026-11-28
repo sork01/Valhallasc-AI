@@ -28,7 +28,10 @@ let browser;
     await page.goto(world.url);
     await page.evaluate(() => NpcArt.ready);
     await page.evaluate(people => {
-      for (const p of people) NpcArt.manifest.npcs[p.id] = { art: p.designKey, identity: p.identity, color: p.color };
+      for (const p of people) {
+        if (NpcArt.fresh.npcOverrides) delete NpcArt.fresh.npcOverrides[p.id]; // This fixture previews the older unassigned named designs.
+        NpcArt.manifest.npcs[p.id] = { art: p.designKey, identity: p.identity, color: p.color };
+      }
     }, people);
     assert.equal(await page.evaluate(p => NpcArt.styleOf({ id: p.id }), people[0]), 'player', 'Named candidate selects player-style art');
     const report = [];

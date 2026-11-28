@@ -1367,5 +1367,6 @@
   "Saga the Class Mentor",
   "Torvald the Quartermaster",
   "1.16.0",
-  "1.16.1"
+  "1.16.1",
+  "1.16.2"
 ]

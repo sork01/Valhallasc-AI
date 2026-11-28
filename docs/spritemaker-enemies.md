@@ -179,3 +179,11 @@ After merging or selecting this exact branch commit, use
 `bash scripts/release_client.sh` to publish the client. No executable update or
 restart is needed. Until that happens, the previous public release remains live.
 For client rollback, select the release recorded as previous by the helper.
+
+## Greenmeadow NPC follow-up — 1.16.2
+
+The same branch and manual test client now include the owner's requested
+26 Greenmeadow NPC redraws, scoped to 33 placements through per-person
+manifest overrides. The enemy artwork and sequential walk changes remain.
+See `docs/spritemaker-npcs.md` for native NPC contracts, provenance, Spirit
+Guide routing, focused checks and rollback. The public game is unchanged.

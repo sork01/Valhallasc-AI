@@ -318,7 +318,7 @@
     }
   }
   // Distance from the feet to the top of each NPC's head gear (the guard's banner, the baker's hat), so the nameplate sits just above it.
-  const baseHeadTop=n=>n.art==='mailbox'?96:n.art==='spirit_guide'?112:window.NpcArt?.top(n) || (n.art==='stone'?330:n.art==='scenery'?90:n.art?.startsWith('sun_')?113:n.look?.species==='merfolk'?120:n.look?(n.look.prop?145:n.look.hat?(n.look.hat==='straw'||n.look.hat==='feather'?112:108):98)*(n.look.scale||1)+4:n.id==='gatekeeper'?125:n.id==='baker'?114:101);
+  const baseHeadTop=n=>n.art==='mailbox'?96:n.art==='spirit_guide'?(window.NpcArt?.top(n)||112):window.NpcArt?.top(n) || (n.art==='stone'?330:n.art==='scenery'?90:n.art?.startsWith('sun_')?113:n.look?.species==='merfolk'?120:n.look?(n.look.prop?145:n.look.hat?(n.look.hat==='straw'||n.look.hat==='feather'?112:108):98)*(n.look.scale||1)+4:n.id==='gatekeeper'?125:n.id==='baker'?114:101);
   const headTop=n=>window.Seasonal?.headTop?.(n,baseHeadTop(n))??baseHeadTop(n);
   // World of Warcraft nameplate: yellow name over a <Role> line, both in a heavy black outline, with the quest mark above them.
   function plate(g,value,y,size,color) {
@@ -403,7 +403,7 @@
     g.save();g.scale(sc,sc);if(n.art!=='mailbox'&&!window.NpcArt?.frame(n,t,current?.id===n.id))g.translate(0,-bob);
     if(n.art==='stone'||n.art==='scenery'){}    // a speaking stone or tablet is drawn as an object
     else if(n.art==='mailbox'){window.Mail?.draw(g);}
-    else if(n.art==='spirit_guide'){drawSpiritGuide(g,n,t);}
+    else if(n.art==='spirit_guide'){if(!window.NpcArt?.draw(g,n,t,current?.id===n.id,portrait))drawSpiritGuide(g,n,t);}
     else if(window.NpcArt?.draw(g,n,t,current?.id===n.id,portrait)){}
     else if(n.art?.startsWith('sun_') && Field.sunwardSprites?.img[n.art]){
       const src=Field.sunwardSprites,{frame:[w,h],clips}=src.meta,step=Math.floor(t*6)%clips.idle.n;

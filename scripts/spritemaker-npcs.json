@@ -1,0 +1,738 @@
+{
+  "frame": [
+    96,
+    96
+  ],
+  "anchor": [
+    48,
+    90
+  ],
+  "scale": 1.4,
+  "directions": [
+    "S",
+    "SE"
+  ],
+  "clips": {
+    "idle": {
+      "row": 0,
+      "n": 6,
+      "fps": 6,
+      "direction": "S"
+    },
+    "walk": {
+      "row": 1,
+      "n": 8,
+      "fps": 10,
+      "direction": "SE"
+    },
+    "talk": {
+      "row": 2,
+      "n": 6,
+      "fps": 6,
+      "direction": "S"
+    }
+  },
+  "entries": [
+    {
+      "key": "gatekeeper",
+      "design": "spritemaker_meadow_gatekeeper",
+      "project": "spr_mx0vb2kg_jhg2m",
+      "name": "Greenmeadow NPC \u2014 Captain Rowan",
+      "updatedAt": "2026-11-28T20:44:01.638Z",
+      "projectSha256": "98b3856204a73ad8e7b642b0281cf80d99b1546cee80a0fb6f78d8a53a5e2dd3",
+      "atlasRgbaSha256": "389cc9094e8d1e57c8b4747d3ecf442bbdccc467d35a40d153c5a00836212fb8",
+      "npcIds": [
+        "gatekeeper"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#2c3748",
+        "cloth1": "#45566f",
+        "cloth2": "#627b9f",
+        "cloth3": "#a9b6ca"
+      },
+      "spirit": false
+    },
+    {
+      "key": "smith",
+      "design": "spritemaker_meadow_smith",
+      "project": "spr_mx0vb2lq_extl4",
+      "name": "Greenmeadow NPC \u2014 Bram Emberforge",
+      "updatedAt": "2026-11-28T20:44:02.053Z",
+      "projectSha256": "6066dd56b3324c62093f82e7a66dcc5c692e235d91e4a21787fd056fe815678e",
+      "atlasRgbaSha256": "0d81f573ffabb89ba87a2445b0a7fd9cdd99773f37fe6713a2c9cc4cc637880a",
+      "npcIds": [
+        "smith"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#453328",
+        "hair1": "#684c3c",
+        "hair2": "#8a6550",
+        "hair3": "#ad9385",
+        "cloth0": "#4d3524",
+        "cloth1": "#785338",
+        "cloth2": "#ac7650",
+        "cloth3": "#d1b49f"
+      },
+      "spirit": false
+    },
+    {
+      "key": "fold_hild",
+      "design": "spritemaker_meadow_fold_hild",
+      "project": "spr_mx0vb2ms_zdk4q",
+      "name": "Greenmeadow NPC \u2014 Hild Ewesward",
+      "updatedAt": "2026-11-28T20:44:02.926Z",
+      "projectSha256": "d6ac31923b5f5e7e83ccd24b0327a29b7edeb855401c0b620e2818477f2de8f7",
+      "atlasRgbaSha256": "10367fcaafd6f66cf31d5775274e9ab7a687dc24010fdcba1c759d063be8c00c",
+      "npcIds": [
+        "fold_hild"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#584525",
+        "hair1": "#846838",
+        "hair2": "#b08a4a",
+        "hair3": "#c8ad80",
+        "cloth0": "#53583e",
+        "cloth1": "#828961",
+        "cloth2": "#b9c48a",
+        "cloth3": "#d8dfbf"
+      },
+      "spirit": false
+    },
+    {
+      "key": "healer",
+      "design": "spritemaker_meadow_healer",
+      "project": "spr_mx0vdhyn_ftjun",
+      "name": "Greenmeadow NPC \u2014 Sister Elara",
+      "updatedAt": "2026-11-28T20:44:01.789Z",
+      "projectSha256": "c04c4fffcf957d6fdb451b3282136c9a151f2aa2acb89f34dde6249f0d0111ed",
+      "atlasRgbaSha256": "363916003256633ce2fa39c59f93230d9e110852a480b04e6de4ed883e004aea",
+      "npcIds": [
+        "healer"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#757470",
+        "hair1": "#b0aea7",
+        "hair2": "#eae8df",
+        "hair3": "#f0efe9",
+        "cloth0": "#686662",
+        "cloth1": "#a29f99",
+        "cloth2": "#e7e3da",
+        "cloth3": "#f2f0eb"
+      },
+      "spirit": false
+    },
+    {
+      "key": "apothecary",
+      "design": "spritemaker_meadow_apothecary",
+      "project": "spr_mx0vdhzq_v3uup",
+      "name": "Greenmeadow NPC \u2014 Mira Moonleaf",
+      "updatedAt": "2026-11-28T20:44:01.924Z",
+      "projectSha256": "7c4638e2fb378ee2277cba4238f26f1a7c6c107c7c9651ec800f18ebf2cc1f75",
+      "atlasRgbaSha256": "d0200ff7cae9f061c31808de27bbe31e528e07a964a1a7edcac40e4adabcb3dc",
+      "npcIds": [
+        "apothecary"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#45334d",
+        "cloth1": "#6c4f77",
+        "cloth2": "#9a71aa",
+        "cloth3": "#c7b1d0"
+      },
+      "spirit": false
+    },
+    {
+      "key": "innkeeper",
+      "design": "spritemaker_meadow_innkeeper",
+      "project": "spr_mx0vdi0x_2vnum",
+      "name": "Greenmeadow NPC \u2014 Tessa Amber",
+      "updatedAt": "2026-11-28T20:44:02.146Z",
+      "projectSha256": "1611c2d3a1f4751f8ba409279cbe5413f090acca4fc070215e464cb24b5c0344",
+      "atlasRgbaSha256": "400c24428d3d0a9c087f99faa1b2e43b1d798d2498e1d4e9932aa91f91ea351b",
+      "npcIds": [
+        "innkeeper"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#354b48",
+        "cloth1": "#537470",
+        "cloth2": "#76a6a0",
+        "cloth3": "#b4cecb"
+      },
+      "spirit": false
+    },
+    {
+      "key": "baker",
+      "design": "spritemaker_meadow_baker",
+      "project": "spr_mx0vdi1t_kfoe2",
+      "name": "Greenmeadow NPC \u2014 Pip",
+      "updatedAt": "2026-11-28T20:44:02.260Z",
+      "projectSha256": "65284d8ab0e464eddfe62114e244acccb6f1bf261c10be1abd199a89200af936",
+      "atlasRgbaSha256": "e45b480bfa98b7fcbfd1b083e160575b66db467efe8aed7cd3138fc0ee4c3268",
+      "npcIds": [
+        "baker"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#685536",
+        "cloth1": "#a28454",
+        "cloth2": "#e8bd78",
+        "cloth3": "#f2dbb5"
+      },
+      "spirit": false
+    },
+    {
+      "key": "merchant",
+      "design": "spritemaker_meadow_merchant",
+      "project": "spr_mx0vdi2k_qj1t6",
+      "name": "Greenmeadow NPC \u2014 Linden",
+      "updatedAt": "2026-11-28T20:44:02.373Z",
+      "projectSha256": "f1ba9207813299fbfb05c6915b8a53f39c90c7c50b90170fa75b082ca9294310",
+      "atlasRgbaSha256": "ab0c8e5db40e10890ab453a814fb0d662442957bba21eb38b5942eb8a61a092f",
+      "npcIds": [
+        "merchant"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#3c432d",
+        "cloth1": "#5d6845",
+        "cloth2": "#859563",
+        "cloth3": "#bcc5a9"
+      },
+      "spirit": false
+    },
+    {
+      "key": "guide",
+      "design": "spritemaker_meadow_guide",
+      "project": "spr_mx0vdi3c_1sio8",
+      "name": "Greenmeadow NPC \u2014 Wren",
+      "updatedAt": "2026-11-28T20:44:02.496Z",
+      "projectSha256": "284e7319c366cefc4254e52390e5b725a6f5a8283cb1a1e6ab83cd378e90def5",
+      "atlasRgbaSha256": "3bb629d115dd12dcae71b3045a7ed2dc5b6b7f4982dc971420dad22a30d87f22",
+      "npcIds": [
+        "guide"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#5c383b",
+        "cloth1": "#8f585c",
+        "cloth2": "#cc7d83",
+        "cloth3": "#e3b8bb"
+      },
+      "spirit": false
+    },
+    {
+      "key": "banker_alderhaven",
+      "design": "spritemaker_meadow_banker_alderhaven",
+      "project": "spr_mx0vdi41_0ueoc",
+      "name": "Greenmeadow NPC \u2014 Brenna Coinwright",
+      "updatedAt": "2026-11-28T20:44:02.619Z",
+      "projectSha256": "775a57bb5576d1637877911f8f088794be064b3710b54ce3452ffcb8a75c7eb7",
+      "atlasRgbaSha256": "d5ebc96d9f53499e028bc2cd90bf2b5e2b5a08fbdcc2269fb3daa25cb45a5fca",
+      "npcIds": [
+        "banker_alderhaven"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3d2515",
+        "hair1": "#5c3820",
+        "hair2": "#7a4a2a",
+        "hair3": "#a2806a",
+        "cloth0": "#5a4922",
+        "cloth1": "#8d7134",
+        "cloth2": "#c9a24b",
+        "cloth3": "#e1cc9c"
+      },
+      "spirit": false
+    },
+    {
+      "key": "travel_master",
+      "design": "spritemaker_meadow_travel_master",
+      "project": "spr_mx0vdi4r_njpni",
+      "name": "Greenmeadow NPC \u2014 Travel Master",
+      "updatedAt": "2026-11-28T20:44:02.729Z",
+      "projectSha256": "f299c34eb5bc5ccee9b358e915c477cbe718b06b80c5ac22f762b27acfa7ea3e",
+      "atlasRgbaSha256": "39c6c24eca18e7096f033b75adc9cf2313c4b3a9c7f038fa67488131e1c3be5f",
+      "npcIds": [
+        "travel_alderhaven",
+        "travel_stonefold",
+        "travel_saltby",
+        "travel_applewick"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      },
+      "spirit": false
+    },
+    {
+      "key": "gearwright",
+      "design": "spritemaker_meadow_gearwright",
+      "project": "spr_mx0vdi5g_deelz",
+      "name": "Greenmeadow NPC \u2014 Alda Copperhand",
+      "updatedAt": "2026-11-28T20:44:02.823Z",
+      "projectSha256": "ebde43ebdacada7c15c5898f6b0ab6baa0d0ab4e7222af64085c7eb9870a3b13",
+      "atlasRgbaSha256": "ee5f7378307c8b4a25bd434f113c2d3b0edd2642fb0753f78755bf00deaefd95",
+      "npcIds": [
+        "gearwright"
+      ],
+      "materials": {
+        "skin0": "#755c46",
+        "skin1": "#9b795d",
+        "skin2": "#bd9471",
+        "skin3": "#caa98d",
+        "hair0": "#43372d",
+        "hair1": "#655243",
+        "hair2": "#866d59",
+        "hair3": "#aa998b",
+        "cloth0": "#604a34",
+        "cloth1": "#957351",
+        "cloth2": "#d5a474",
+        "cloth3": "#e8cdb3"
+      },
+      "spirit": false
+    },
+    {
+      "key": "fold_torvald",
+      "design": "spritemaker_meadow_fold_torvald",
+      "project": "spr_mx0vdi6k_jrwic",
+      "name": "Greenmeadow NPC \u2014 Torvald Stonereader",
+      "updatedAt": "2026-11-28T20:44:03.068Z",
+      "projectSha256": "982db2591e42e87610a4c17725060e3c2a89a5c8525addd803dc7188047bc881",
+      "atlasRgbaSha256": "3b3b29ac7ab68b152b5e68aed15376b4db878ca5133e72f3f53aedc37464e4d4",
+      "npcIds": [
+        "fold_torvald"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#6c6c6c",
+        "hair1": "#a2a2a2",
+        "hair2": "#d8d8d8",
+        "hair3": "#e4e4e4",
+        "cloth0": "#45454c",
+        "cloth1": "#6c6c76",
+        "cloth2": "#9a9aa8",
+        "cloth3": "#c7c7cf"
+      },
+      "spirit": false
+    },
+    {
+      "key": "fold_trader",
+      "design": "spritemaker_meadow_fold_trader",
+      "project": "spr_mx0vdi7c_od4vt",
+      "name": "Greenmeadow NPC \u2014 Asa Woolgood",
+      "updatedAt": "2026-11-28T20:44:03.181Z",
+      "projectSha256": "4364829bd876d82014e0e07bd16e30b1918a174b37bde9c9ac0c11db7283ad01",
+      "atlasRgbaSha256": "a12619e63ea6dcb91b1ea06a633fb2e13cdaef103a18313cf34f1eb231e1e159",
+      "npcIds": [
+        "fold_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#352515",
+        "hair1": "#503820",
+        "hair2": "#6a4a2a",
+        "hair3": "#97806a",
+        "cloth0": "#374529",
+        "cloth1": "#556c3f",
+        "cloth2": "#7a9a5a",
+        "cloth3": "#b6c7a4"
+      },
+      "spirit": false
+    },
+    {
+      "key": "salt_ragna",
+      "design": "spritemaker_meadow_salt_ragna",
+      "project": "spr_mx0vdi81_o6a8u",
+      "name": "Greenmeadow NPC \u2014 Ragna Netmender",
+      "updatedAt": "2026-11-28T20:44:03.290Z",
+      "projectSha256": "38b8be83be13d77e9e04fbc1e1f2fb4177be01d05972c10e5888cc048457fd85",
+      "atlasRgbaSha256": "07922f34938c4af294c786557d7cf49df94e39b07b1f332f2c7fce5faf37fcc9",
+      "npcIds": [
+        "salt_ragna"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#1d1715",
+        "hair1": "#2c2220",
+        "hair2": "#3a2e2a",
+        "hair3": "#756d6a",
+        "cloth0": "#394c54",
+        "cloth1": "#597682",
+        "cloth2": "#7fa8ba",
+        "cloth3": "#b9cfd9"
+      },
+      "spirit": false
+    },
+    {
+      "key": "salt_odd",
+      "design": "spritemaker_meadow_salt_odd",
+      "project": "spr_mx0vdi8q_igjdl",
+      "name": "Greenmeadow NPC \u2014 Odd Longline",
+      "updatedAt": "2026-11-28T20:44:03.386Z",
+      "projectSha256": "b93efacaa9aaddb4275d075573d0c02c3ca2b637c6b61e1d3b241a226dc02f07",
+      "atlasRgbaSha256": "ec9223ed9d5349a8e991488f21215e68fa3e7a71de1f5d643d6639f244aff184",
+      "npcIds": [
+        "salt_odd"
+      ],
+      "materials": {
+        "skin0": "#735642",
+        "skin1": "#987157",
+        "skin2": "#b98a6a",
+        "skin3": "#c7a188",
+        "hair0": "#45453d",
+        "hair1": "#68685c",
+        "hair2": "#8a8a7a",
+        "hair3": "#adada2",
+        "cloth0": "#2b3e48",
+        "cloth1": "#426170",
+        "cloth2": "#5f8aa0",
+        "cloth3": "#a7bfcb"
+      },
+      "spirit": false
+    },
+    {
+      "key": "salt_trader",
+      "design": "spritemaker_meadow_salt_trader",
+      "project": "spr_mx0vdi9e_lfdjx",
+      "name": "Greenmeadow NPC \u2014 Gudrun Saltcask",
+      "updatedAt": "2026-11-28T20:44:03.500Z",
+      "projectSha256": "8e4ef3363686e735594970341404d345cee2997b8bf3006af66729715799c355",
+      "atlasRgbaSha256": "18728682cbb6c123918a49e8a2566c061af5f9e77fa6b75745deb2b8f67e410d",
+      "npcIds": [
+        "salt_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#502d15",
+        "hair1": "#784420",
+        "hair2": "#a05a2a",
+        "hair3": "#bd8c6a",
+        "cloth0": "#2b3e48",
+        "cloth1": "#436170",
+        "cloth2": "#5f8aa0",
+        "cloth3": "#a7bfcb"
+      },
+      "spirit": false
+    },
+    {
+      "key": "apple_maren",
+      "design": "spritemaker_meadow_apple_maren",
+      "project": "spr_mx0vdia2_p5r5u",
+      "name": "Greenmeadow NPC \u2014 Maren Applewick",
+      "updatedAt": "2026-11-28T20:44:03.601Z",
+      "projectSha256": "c37a5bd21224ae002c5946b22db6646a55d929ebf577ff7c9277674c5d0011ec",
+      "atlasRgbaSha256": "9a640cc5c74e286d2f5ff0ae73aecc50be575fb276b662a8fc3a1067a9a9d48b",
+      "npcIds": [
+        "apple_maren"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#502815",
+        "hair1": "#783c20",
+        "hair2": "#a0502a",
+        "hair3": "#bc846a",
+        "cloth0": "#583728",
+        "cloth1": "#89553f",
+        "cloth2": "#c47a5a",
+        "cloth3": "#dfb6a4"
+      },
+      "spirit": false
+    },
+    {
+      "key": "apple_sten",
+      "design": "spritemaker_meadow_apple_sten",
+      "project": "spr_mx0vdiar_30j0r",
+      "name": "Greenmeadow NPC \u2014 Sten Honeyhand",
+      "updatedAt": "2026-11-28T20:44:03.697Z",
+      "projectSha256": "951b935a13bf93e19f16ada4d92b36ce884c7a7b847ea067dd618c501ad0085b",
+      "atlasRgbaSha256": "bd32436e659288eae912bc751265ccb992416ee620643906b24bd140ca4b3d5b",
+      "npcIds": [
+        "apple_sten"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#2d251d",
+        "hair1": "#44382c",
+        "hair2": "#5a4a3a",
+        "hair3": "#8c8075",
+        "cloth0": "#5f511a",
+        "cloth1": "#947e29",
+        "cloth2": "#d4b43a",
+        "cloth3": "#e7d693"
+      },
+      "spirit": false
+    },
+    {
+      "key": "apple_trader",
+      "design": "spritemaker_meadow_apple_trader",
+      "project": "spr_mx0vdibg_0wz6u",
+      "name": "Greenmeadow NPC \u2014 Liv Ciderfield",
+      "updatedAt": "2026-11-28T20:44:03.810Z",
+      "projectSha256": "7810d4315eac00f81f3bfdfe32fa55b53fce027b4ca186bdc14cdeba37fccb3c",
+      "atlasRgbaSha256": "92f6a6fe989830143426796504a8c3a6db8923dbe237211ffbeafc7e75d582dc",
+      "npcIds": [
+        "apple_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#655028",
+        "hair1": "#97783c",
+        "hair2": "#c9a050",
+        "hair3": "#d9bd85",
+        "cloth0": "#522921",
+        "cloth1": "#7f4034",
+        "cloth2": "#b65b4a",
+        "cloth3": "#d7a59b"
+      },
+      "spirit": false
+    },
+    {
+      "key": "apple_lotta",
+      "design": "spritemaker_meadow_apple_lotta",
+      "project": "spr_mx0vdic4_jfq6s",
+      "name": "Greenmeadow NPC \u2014 Lotta Millward",
+      "updatedAt": "2026-11-28T20:44:03.913Z",
+      "projectSha256": "3a94a59dea01b394a1c0ca6bb8e3c0dd778a98ecbfa938588aeaa65c50148fe2",
+      "atlasRgbaSha256": "26aeb8762dda7415e3ee0a7241128dfc396d4cc7bc0c46d87772fa8d6d09a2bf",
+      "npcIds": [
+        "apple_lotta"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#6c5830",
+        "hair1": "#a28448",
+        "hair2": "#d8b060",
+        "hair3": "#e4c890",
+        "cloth0": "#615a48",
+        "cloth1": "#978c70",
+        "cloth2": "#d8c8a0",
+        "cloth3": "#eae1cb"
+      },
+      "spirit": false
+    },
+    {
+      "key": "dock_skipper",
+      "design": "spritemaker_meadow_dock_skipper",
+      "project": "spr_mx0vdict_andgg",
+      "name": "Greenmeadow NPC \u2014 Skipper Halvard",
+      "updatedAt": "2026-11-28T20:44:04.010Z",
+      "projectSha256": "a967882bfdd5de08ea07d171b59d892958ef3cd0c2483f71cf0d4a37dce751b8",
+      "atlasRgbaSha256": "5431dbdbca0c8bd4e442b47952370dc3288926f829fc9f62d720c78cd657cb67",
+      "npcIds": [
+        "dock_skipper"
+      ],
+      "materials": {
+        "skin0": "#77563f",
+        "skin1": "#9d7154",
+        "skin2": "#c08a66",
+        "skin3": "#cda185",
+        "hair0": "#6c6962",
+        "hair1": "#a29e93",
+        "hair2": "#d8d2c4",
+        "hair3": "#e4e0d6",
+        "cloth0": "#24313e",
+        "cloth1": "#374c61",
+        "cloth2": "#4f6d8a",
+        "cloth3": "#9eafbf"
+      },
+      "spirit": false
+    },
+    {
+      "key": "alchemy_alderhaven",
+      "design": "spritemaker_meadow_alchemy_alderhaven",
+      "project": "spr_mx0vdidg_fmzfp",
+      "name": "Greenmeadow NPC \u2014 Maera Petalbrook",
+      "updatedAt": "2026-11-28T20:44:04.160Z",
+      "projectSha256": "a69fdebdcd041eef240df4284a5d78ffb9b86fc7dc031613550e990380f087df",
+      "atlasRgbaSha256": "9f825bd9495f3cc5d81e579b64ffe1f95c4e2bd12510cc2461b8e6a0da89a7a2",
+      "npcIds": [
+        "alchemy_alderhaven"
+      ],
+      "materials": {
+        "skin0": "#8d6c51",
+        "skin1": "#ba8f6b",
+        "skin2": "#e3ae83",
+        "skin3": "#e9be9c",
+        "hair0": "#382629",
+        "hair1": "#54383d",
+        "hair2": "#704b51",
+        "hair3": "#9b8185",
+        "cloth0": "#23342f",
+        "cloth1": "#37514a",
+        "cloth2": "#4e7469",
+        "cloth3": "#9eb3ad"
+      },
+      "spirit": false
+    },
+    {
+      "key": "alder_enchanting",
+      "design": "spritemaker_meadow_alder_enchanting",
+      "project": "spr_mx0vdie6_woe4z",
+      "name": "Greenmeadow NPC \u2014 Enchanting Master",
+      "updatedAt": "2026-11-28T20:44:04.278Z",
+      "projectSha256": "f04dcc2458a5d5bc08b46bd01910081d485bfb0c67f867d5e68eee3b8eb461b9",
+      "atlasRgbaSha256": "04b949bdb7a034798722c7c6a86de742b73986ae11650ad8744be4267721b9f7",
+      "npcIds": [
+        "alder_enchanting"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#45334d",
+        "cloth1": "#6c4f77",
+        "cloth2": "#9a71aa",
+        "cloth3": "#c7b1d0"
+      },
+      "spirit": false
+    },
+    {
+      "key": "fisher",
+      "design": "spritemaker_meadow_fisher",
+      "project": "spr_mx0vdiet_54onv",
+      "name": "Greenmeadow NPC \u2014 Fisher",
+      "updatedAt": "2026-11-28T20:44:04.402Z",
+      "projectSha256": "3cb3e5c2979797d913ad3ba31a06f5ccfc8384a4b2b8a7f776f868e377dd14e8",
+      "atlasRgbaSha256": "9099447c60793b967f44e4c21c72e11d9345b7d1a23937d84f4462eb1c49d576",
+      "npcIds": [
+        "fisher_meadow_0",
+        "fisher_meadow_1"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#25393e",
+        "cloth1": "#395860",
+        "cloth2": "#527e89",
+        "cloth3": "#a0b8be"
+      },
+      "spirit": false
+    },
+    {
+      "key": "spirit",
+      "design": "spritemaker_meadow_spirit",
+      "project": "spr_mx0veeuo_ig9gj",
+      "name": "Greenmeadow NPC \u2014 Spirit Guide",
+      "updatedAt": "2026-11-28T20:40:37.187Z",
+      "projectSha256": "d6ee56574a5aa1f10b5758b4debd440b5e030547f8ca937d6eca88a9246ff2a2",
+      "atlasRgbaSha256": "ac3041012e36151f969e7a2569184b570b890fa23c3af7fc03cad77c11b36f70",
+      "npcIds": [
+        "spirit_guide_0_0",
+        "spirit_guide_0_1",
+        "spirit_guide_0_2",
+        "spirit_guide_0_3"
+      ],
+      "materials": {
+        "skin0": "#081a2c",
+        "skin1": "#102b40",
+        "skin2": "#193a50",
+        "skin3": "#254a60"
+      },
+      "spirit": true
+    }
+  ]
+}
