@@ -50,8 +50,8 @@ const server = http.createServer((req, res) => {
         const faults = {
           features: ['if (showFeatures && features', 'if (false && features'],
           antennae: ['if (showFeatures && features', 'if (false && features'],
-          scale: ['g.scale(...this.bodyScale);', 'g.scale(1, 1);'],
-          mount: ['h.mountTint || 0, this.bodyScale);', 'h.mountTint || 0);'],
+          scale: ['g.scale(...frame._scale);', 'g.scale(1, 1);'],
+          mount: ['h.mountTint || 0, rider._scale);', 'h.mountTint || 0);'],
         };
         const fault = faults[process.env.MUTATE];
         if (fault) {
@@ -115,7 +115,7 @@ const server = http.createServer((req, res) => {
               if (g.imageSmoothingEnabled) fail(race + ' scaling blurred the sprite');
               draws++;
             };
-            sprite.set({ ...look, race });
+            attached({ ...look, race });
             const states = [{}, { moving: true, walk: 3 }, { atkT: .22 }, { hurtT: .12 }, { isCorpse: true }];
             for (let dir = 0; dir < 8; dir++) for (const state of states) sprite.draw(g, hero(dir, state), 0, 1);
             if (draws !== 40) fail(race + ' did not draw all five clips in all eight directions');
@@ -127,7 +127,7 @@ const server = http.createServer((req, res) => {
             const pixels = canvas => new Uint32Array(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.buffer);
             const topOfRider = (bare, composite) => Math.floor(composite.findIndex((value, i) => value !== bare[i]) / fw);
             let checked = 0;
-            sprite.set({ ...look, race: design.race });
+            attached({ ...look, race: design.race });
             for (const id of ['horse', 'seahorse']) {
               const start = performance.now();
               while (!art.ready(id)) {

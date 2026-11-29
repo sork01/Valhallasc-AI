@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.18.0",
+    "date": "2026-11-29",
+    "new": [],
+    "changed": [
+      "Gnomes have been drawn again for every class, with a bigger head, a stocky body and short arms and legs.",
+      "Gnomes now stand, walk, attack and fall in the same poses as Humans, and wear the same equipment resized to fit them."
+    ],
+    "removed": []
+  },
+  {
     "version": "1.17.0",
     "date": "2026-11-29",
     "new": [],

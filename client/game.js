@@ -1234,13 +1234,19 @@
     clearTimeout(rarePickupTimer);
     rarePickupTimer = setTimeout(() => { rarePickupBox.hidden = true; rarePickupBox.classList.remove('show'); }, rarity === 'legendary' ? 4800 : 3200);
   }
+  // The hero's face in the HUD, painted again when a drawn race body arrives after the first picture.
+  function paintPortrait(sprite) {
+    const p = $('hud-portrait'), draw = () => { p.style.backgroundImage = `url(${sprite.portrait()})`; }, arriving = sprite.arriving;
+    draw();
+    arriving?.then(() => { if (sprite.arriving === arriving) draw(); });
+  }
   function enterGame() {
     primeMiningSound();
     if (save.sound && save.combatSounds === 'recorded') { const c = audio(); if (c) window.RecordedCombat?.prime(c); }
     const c = save.char || cfg, p = $('hud-portrait');
     if (modular(c)) {
       p.style.backgroundImage = ''; p.style.backgroundSize = 'cover'; p.style.backgroundPosition = 'center';
-      ensureMage(c.class, c.gender).then(sprite => { if (scene === 'game' && save.char && viewKey(save.char) === viewKey(c)) { sprite.set(save.char); p.style.backgroundImage = `url(${sprite.portrait()})`; } }).catch(() => showToast(t(c.class + 'Error')));
+      ensureMage(c.class, c.gender).then(sprite => { if (scene === 'game' && save.char && viewKey(save.char) === viewKey(c)) { sprite.set(save.char); paintPortrait(sprite); } }).catch(() => showToast(t(c.class + 'Error')));
     } else if (view.ok && view.loaded) {
       view.set(c); p.style.backgroundImage = `url(${view.snapshot()})`; p.style.backgroundSize = '200% auto'; p.style.backgroundPosition = '57% 26%';
     } else { p.style.backgroundImage = 'url(assets/warrior.webp)'; p.style.backgroundSize = '250% auto'; p.style.backgroundPosition = '57% 8%'; }
@@ -1250,7 +1256,7 @@
       onCharacter: look => {
         save.char = { ...look }; persist(); $('hud-name').textContent = look.name;
         const sprite = currentSprite(look);
-        if (sprite) { sprite.set(look); p.style.backgroundImage = `url(${sprite.portrait()})`; }
+        if (sprite) { sprite.set(look); paintPortrait(sprite); }
         if (!$('equipment').hidden) renderEquipment();
       },
       slimeSprites: { png: 'assets/slimes_%k.png', json: 'assets/slimes.txt' } });
@@ -1320,7 +1326,7 @@
     window.Attributes?.render();
     window.Mounts?.render();
     window.Rebirth?.render();
-    $('hud-portrait').style.backgroundImage = `url(${mage.portrait()})`;
+    paintPortrait(mage);
     Inventory.render(document.getElementById('inventory-list'));
     Inventory.renderEquipped(document.getElementById('equipped-slots'));
     Inventory.renderSets();

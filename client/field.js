@@ -3695,7 +3695,8 @@
       if (remote?.sprite) {
         const sprite = remote.sprite, frame = sprite.frame('idle', 0, 0); // direction 0 faces the camera
         g.imageSmoothingEnabled = false;
-        g.drawImage(frame, ...(sprite.meta.portrait || [56, 18, 48, 48]), 0, 0, 96, 96);
+        const head = frame._head;      // a Gnome's head sits much lower than the class portrait window
+        g.drawImage(frame, ...(head ? [Math.round(head[0]) - 24, Math.round(head[1]) - 27, 48, 48] : sprite.meta.portrait || [56, 18, 48, 48]), 0, 0, 96, 96);
         return true;
       }
       g.fillStyle='#352c49'; g.fillRect(0,0,96,96); g.fillStyle='#f8e0a4'; g.font='bold 50px sans-serif'; g.textAlign='center'; g.fillText(target.name.slice(0,1).toUpperCase(),48,65); return false;
@@ -5324,8 +5325,9 @@
     for (const e of effects) if (e.kind === 'slash' || e.kind === 'dualSlash') continue; else if (e.kind === 'shadow' && mageSpr && isAssassin()) {
       const [sx, sy] = w2s(e.x, e.y), [ax, ay] = mageSpr.meta.anchor;
       g.save(); g.globalAlpha = Math.max(0, .35 * (1 - e.t / .32)); g.imageSmoothingEnabled = false;
-      g.translate(sx, sy); g.scale(1.3, 1.3); g.scale(...mageSpr.bodyScale);
-      g.drawImage(mageSpr.frame('walk', e.dir, e.frame), -ax, -ay); g.restore();
+      const ghost = mageSpr.frame('walk', e.dir, e.frame);
+      g.translate(sx, sy); g.scale(1.3, 1.3); g.scale(...(ghost._scale || mageSpr.bodyScale));
+      g.drawImage(ghost, -ax, -ay); g.restore();
     } else if (e.kind === 'chestOpen') {
       if (!chestSrc) continue;
       const [sx, sy] = w2s(e.x, e.y), fade = Math.min(1, (e.life - e.t) / .4);   // the lid swings back, the pile shimmers, then it is gone

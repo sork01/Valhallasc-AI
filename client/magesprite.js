@@ -98,7 +98,9 @@
   const RACE_APPEARANCE = {
     mothkin: { skin: ['#776183', '#676b92', '#906d93', '#54526e'], portraitAbove: 39, body: 'mothkin', over: 'wings', fall: 'mothkin' },
     tidekin: { skin: ['#559d86', '#448c91', '#82ad8d', '#426c70'], portraitAbove: 29, body: 'tidekin', over: 'tail', fall: 'mothkin', tucked: true },
-    gnome: { scale: [.76, .67], portraitAbove: 29 },
+    // `fit`: the body is not on the Human rig, so each worn picture is moved onto it (fitGear). `scale` is only for the
+    // attachment figure shown until that body has loaded.
+    gnome: { scale: [.76, .67], portraitAbove: 29, body: 'gnome', fall: 'human', fit: true },
   };
   // Humans have their own drawn body and fall too, but none of the racial trait art: kept out of RACE_APPEARANCE so that
   // `loadTraits` never asks for it. A look without a race is Human.
@@ -384,8 +386,26 @@
       } else if (!background) promote(entry);
       return entry.promise;
     };
+    const fits = {}, fitJobs = new Map();
+    const ensureFit = race => {
+      if (fits[race]) return Promise.resolve();
+      if (!fitJobs.has(race)) fitJobs.set(race, fetch(url.replace(/_sprites\.txt$/, `_${race}_fit.txt`))
+        .then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(data => { fits[race] = data; })
+        .catch(error => { fitJobs.delete(race); console.warn('Equipment art could not be loaded', race + ' fit', error); }));
+      return fitJobs.get(race);
+    };
+    // Moved pictures are kept per part and pose, shared by everyone wearing the piece.
+    const moved = new Map();
+    const fitted = (race, id, key, part, frame) => {
+      let out = moved.get(id);
+      if (!out) {
+        if (moved.size >= 1500) moved.delete(moved.keys().next().value);
+        moved.set(id, out = fitGear(fits[race], key, part, frame, ...meta.frame));
+      }
+      return out;
+    };
     const traits = new Map(await Promise.all(RACIAL_ART.map(async race => [race, await loadTraits(race)])));
-    return { meta, parts, ensure, ensureDie, traits };
+    return { meta, parts, ensure, ensureDie, ensureFit, fits, fitted, traits };
   }
   // The catalog names every worn piece by a unique variant. An original piece is drawn as itself; a recolouring (items
   // with `art` and `tint`, built by scripts/gear_levels.py) is its base drawing painted with the tint, which uses the
@@ -440,6 +460,125 @@
   // A race with its own body: `<race>_body`, `<race>_body_hat` (under headgear) and the race's `over` layer (wings or tail,
   // painted over a worn cloak), drawn on the class rig. `fall` names the death art worn pieces use; races may share one.
   const raceParts = race => ['body', 'body_hat', raceArt(race).over].filter(Boolean);
+  // The Gnome stands in the Human's pose with shorter limbs and a barrel body, so it wears the Human's equipment pictures,
+  // moved and scaled region by region (torso, below the waist, each upper arm, forearm, thigh, shin, hand, shoulder and the
+  // head). `<stem>_<race>_fit.txt` gives, per pose, the Human's limb segments and each region's affine move (docs/race-characters.md).
+  const FIT_SEGMENT = { upperL: 0, foreL: 1, thighL: 2, shinL: 3, upperR: 4, foreR: 5, thighR: 6, shinR: 7 };
+  const FIT_REGION = { ...FIT_SEGMENT, torso: 8, lower: 9, head: 10, capL: 11, capR: 12, handL: 13, handR: 14, floor: 15 };
+  const FIT_ORDER = Object.keys(FIT_REGION).sort().map(name => FIT_REGION[name]);      // who wins an equal depth
+  // Worn pieces ride this many rig units nearer than the plain move, so the broad body never pokes through them.
+  const FIT_NEARER = { armor: 4.5, pants: 3, shoulders: 3, gloves: 2, necklace: 4, accessory: 3 };
+  const FIT_CRUMB = { necklace: 2, accessory: 2 };      // smallest island kept, in pixels (8 for everything else)
+  function fitLabels(fit, pose, part) {
+    const slot = part.split('_')[0], R = FIT_REGION, S = FIT_SEGMENT;
+    const [capLx, capLy, capRx, capRy, handLx, handLy, handRx, handRy] = pose.p, [wx, wy] = pose.w, [ux, uy] = pose.u;
+    const away = (x, y, ax, ay, bx, by) => {
+      const dx = bx - ax, dy = by - ay;
+      let t = ((x - ax) * dx + (y - ay) * dy) / Math.max(dx * dx + dy * dy, .01); t = t < 0 ? 0 : t > 1 ? 1 : t;
+      return Math.hypot(x - (ax + dx * t), y - (ay + dy * t));
+    };
+    let best = 0, name = -1;
+    const limbs = (x, y, list) => {
+      best = Infinity; name = -1;
+      for (const n of list) { const q = pose.s[n], d = away(x, y, q[0], q[1], q[2], q[3]) / q[4]; if (d < best) { best = d; name = n; } }
+    };
+    const arms = [S.upperL, S.upperR, S.foreL, S.foreR], shins = [S.shinL, S.shinR], legs = [S.thighL, S.thighR, S.shinL, S.shinR], fores = [S.foreL, S.foreR];
+    return (x, y) => {
+      const above = (x - wx) * ux + (y - wy) * uy >= 0, base = above ? R.torso : R.lower;
+      if (slot === 'head') return R.head;
+      if (slot === 'necklace') return R.torso;
+      if (slot === 'shoulders') return Math.hypot(x - capLx, y - capLy) <= Math.hypot(x - capRx, y - capRy) ? R.capL : R.capR;
+      if (slot === 'gloves') { limbs(x, y, fores); return name; }
+      if (slot === 'weapon') {
+        if (pose.d) return R.floor;
+        const left = Math.hypot(x - handLx, y - handLy), right = Math.hypot(x - handRx, y - handRy);
+        if (fit.class === 'assassin') return left <= right ? R.handL : R.handR;
+        if (fit.class === 'warrior') {      // the sword in the right hand, the shield on the left forearm
+          const q = pose.s[S.foreL];
+          return away(x, y, q[0], q[1], q[2], q[3]) < Math.min(13, right) ? S.foreL : R.handR;
+        }
+        if (fit.class === 'hunter') return left <= 34 || away(x, y, handLx, handLy, handRx, handRy) <= 7 ? R.handL : R.torso;      // bow and arrow; the quiver rides the back
+        return fit.grip[part] === 'L' ? R.handL : R.handR;
+      }
+      if (slot === 'armor') {      // sleeves go with the arms, boots with the shins
+        limbs(x, y, arms); if (best < 1) return name;
+        limbs(x, y, shins); return best < 1 && !above ? name : base;
+      }
+      if (slot === 'pants') { limbs(x, y, legs); return best < 1.5 ? name : base; }
+      return base;
+    };
+  }
+  // Erases islands of fewer than `limit` pixels (8-connected) and returns the box of what is left.
+  function dropCrumbs(pixels, z, fw, fh, limit) {
+    const seen = new Uint8Array(fw * fh), island = new Int32Array(fw * fh);
+    let left = fw, top = fh, right = 0, bottom = 0;
+    for (let start = 0; start < seen.length; start++) {
+      if (seen[start] || !pixels[start * 4 + 3]) continue;
+      let size = 1; island[0] = start; seen[start] = 1;
+      for (let n = 0; n < size; n++) {
+        const k = island[n], x = k % fw, y = (k - x) / fw;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const ax = x + dx, ay = y + dy; if (ax < 0 || ay < 0 || ax >= fw || ay >= fh) continue;
+          const a = ay * fw + ax; if (!seen[a] && pixels[a * 4 + 3]) { seen[a] = 1; island[size++] = a; }
+        }
+      }
+      for (let n = 0; n < size; n++) {
+        const k = island[n];
+        if (size < limit) { pixels.fill(0, k * 4, k * 4 + 4); z[k] = 65535; continue; }
+        const x = k % fw, y = (k - x) / fw; if (x < left) left = x; if (x >= right) right = x + 1; if (y < top) top = y; if (y >= bottom) bottom = y + 1;
+      }
+    }
+    return [left, top, right, bottom];
+  }
+  const FIT_LOOSE = 16;      // in the dressed Gnome, bits this small that touch nothing are leftovers of the move
+  function fitGear(fit, key, part, f, fw, fh) {
+    const pose = fit.frames[key], slot = part.split('_')[0], nearer = FIT_NEARER[slot] || 0;
+    const label = new Int8Array(f.w * f.h).fill(-1), boxes = [];
+    const labelOf = fitLabels(fit, pose, part);
+    for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) {
+      const k = y * f.w + x; if (!f.pixels[k * 4 + 3]) continue;
+      const px = f.x + x, py = f.y + y, region = labelOf(px + .5, py + .5), box = boxes[region];
+      label[k] = region;
+      if (!box) boxes[region] = [px, py, px + 1, py + 1];
+      else { if (px < box[0]) box[0] = px; if (py < box[1]) box[1] = py; if (px >= box[2]) box[2] = px + 1; if (py >= box[3]) box[3] = py + 1; }
+    }
+    const pixels = new Uint8ClampedArray(fw * fh * 4), z = new Uint16Array(fw * fh).fill(65535);
+    for (const region of FIT_ORDER) {
+      const box = boxes[region]; if (!box) continue;
+      const t = pose.t[region], shift = Math.floor((t[12] - nearer) * 64 + .5);
+      let x0 = fw, y0 = fh, x1 = 0, y1 = 0;      // where this region's pixels can land
+      for (const [cx, cy] of [[box[0], box[1]], [box[2], box[1]], [box[0], box[3]], [box[2], box[3]]]) {
+        const ex = t[6] * cx + t[7] * cy + t[8], ey = t[9] * cx + t[10] * cy + t[11];
+        x0 = Math.min(x0, Math.floor(ex) - 2); y0 = Math.min(y0, Math.floor(ey) - 2); x1 = Math.max(x1, Math.ceil(ex) + 2); y1 = Math.max(y1, Math.ceil(ey) + 2);
+      }
+      for (let y = Math.max(0, y0); y < Math.min(fh, y1); y++) for (let x = Math.max(0, x0); x < Math.min(fw, x1); x++) {
+        const X = x + .5, Y = y + .5;
+        const sx = Math.floor(t[0] * X + t[1] * Y + t[2]) - f.x, sy = Math.floor(t[3] * X + t[4] * Y + t[5]) - f.y;
+        if (sx < 0 || sy < 0 || sx >= f.w || sy >= f.h) continue;
+        const from = sy * f.w + sx; if (label[from] !== region) continue;
+        const to = y * fw + x, depth = Math.max(0, Math.min(65534, f.z[from] + shift));
+        if (depth >= z[to]) continue;
+        z[to] = depth; const a = from * 4, b = to * 4;
+        pixels[b] = f.pixels[a]; pixels[b + 1] = f.pixels[a + 1]; pixels[b + 2] = f.pixels[a + 2]; pixels[b + 3] = f.pixels[a + 3];
+      }
+    }
+    // Close the one-pixel seams where two regions part, then drop crumbs that touch nothing.
+    const solid = new Uint8Array(fw * fh);
+    for (let k = 0; k < solid.length; k++) solid[k] = pixels[k * 4 + 3] ? 1 : 0;
+    for (let y = 1; y < fh - 1; y++) for (let x = 1; x < fw - 1; x++) {
+      const k = y * fw + x; if (solid[k]) continue;
+      const from = solid[k - 1] && solid[k + 1] ? k - 1 : solid[k - fw] && solid[k + fw] ? k - fw : -1;
+      if (from >= 0) { pixels.copyWithin(k * 4, from * 4, from * 4 + 4); z[k] = z[from]; }
+    }
+    const [left, top, right, bottom] = dropCrumbs(pixels, z, fw, fh, FIT_CRUMB[slot] || 8);
+    if (right <= left) return { x: fw, y: fh, w: 0, h: 0, pixels: new Uint8ClampedArray(0), z: new Uint16Array(0) };
+    const w = right - left, h = bottom - top, out = { x: left, y: top, w, h, pixels: new Uint8ClampedArray(w * h * 4), z: new Uint16Array(w * h) };
+    for (let y = 0; y < h; y++) {
+      const row = (top + y) * fw + left;
+      out.pixels.set(pixels.subarray(row * 4, (row + w) * 4), y * w * 4); out.z.set(z.subarray(row, row + w), y * w);
+    }
+    return out;
+  }
   const SLOT_ORDER = ['cloak', 'armor', 'pants', 'shoulders', 'gloves', 'head', 'necklace', 'accessory', 'weapon'];
   // A dungeon set needs a silhouette at field scale, not only a different tint on
   // the same 160px equipment rig. These marks sit behind the animated figure and
@@ -817,10 +956,15 @@
         const part = slot + '_' + this.equipment[slot], key = this.raceFall + '_die/' + part;
         if (!this.source.parts[key]) this.source.ensureDie?.(this.raceFall, part, this.background).then(() => { if (this.source.parts[key]) this.cache.clear(); });
       }
+      // `arriving` settles once the drawn body (and for the Gnome its fit) is in: a portrait painted earlier is repainted then.
+      const arriving = [];
+      const moves = this.raceBody, fits = raceArt(look.race)?.fit;
+      if (fits && !this.source.fits?.[moves]) arriving.push(this.source.ensureFit?.(moves).then(() => { if (this.source.fits[moves]) this.cache.clear(); }));
       if (this.raceBody) for (const name of raceParts(this.raceBody)) {
         const part = this.raceBody + '_' + name;
-        if (this.source.meta.parts[part] && !this.source.parts[part]) this.source.ensure?.(part, this.background).then(() => { if (this.source.parts[part]) this.cache.clear(); });
+        if (this.source.meta.parts[part] && !this.source.parts[part]) arriving.push(this.source.ensure?.(part, this.background).then(() => { if (this.source.parts[part]) this.cache.clear(); }));
       }
+      this.arriving = arriving.length ? Promise.all(arriving) : null;
       if (this.equipment.head !== 'none' && this.source.meta.parts.body_hat && !this.source.parts.body_hat) this.source.ensure?.('body_hat', this.background).then(() => { if (this.source.parts.body_hat) this.cache.clear(); });
       this.tint = new Map();
       const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -855,11 +999,13 @@
       for (const slot of SLOT_ORDER) if (this.equipment[slot] && this.equipment[slot] !== 'none' && this.source.parts[slot + '_' + this.equipment[slot]]) chosen.push(slot + '_' + this.equipment[slot]);
       // Until all three racial layers have arrived the class body (with the head attachments) is shown. The race falls
       // differently, so its death also waits for the death art of every worn piece: never a new fall under old equipment.
-      let race = this.raceBody && raceParts(this.raceBody).every(name => this.source.parts[this.raceBody + '_' + name]) ? this.raceBody : null;
+      let race = this.raceBody && raceParts(this.raceBody).every(name => this.source.parts[this.raceBody + '_' + name])
+        && (!raceArt(this.raceBody).fit || this.source.fits?.[this.raceBody]) ? this.raceBody : null;
       const fallen = race && this.raceFall + '_die/';
       if (race && clip === 'die' && !chosen.slice(1).every(part => this.source.parts[fallen + part])) race = null;
       const worn = race && clip === 'die' ? new Set(chosen.slice(1)) : null;
       const overPart = race && raceArt(race).over ? race + '_' + raceArt(race).over : null;
+      const fit = !!race && !!raceArt(race).fit;
       if (race) {
         const covered = this.equipment.head !== 'none' && this.source.parts['head_' + this.equipment.head];
         chosen[0] = race + (covered ? '_body_hat' : '_body');
@@ -873,7 +1019,10 @@
       // the hair keeps its place over a shoulder piece that is only just nearer (`hairKeeps`). Hair clearly in front stays.
       const tracked = FRONT_DIRS.includes(dir) || BACK_DIRS.includes(dir), hairAt = tracked ? new Uint8Array(fw * fh) : null;
       for (const part of chosen) {
-        const f = this.source.parts[worn?.has(part) ? fallen + part : part][key], tie = isBody(part) || !tracked ? 0 : hairTie(dir, part), keeps = !isBody(part) && tracked && hairKeeps(dir, part);
+        const drawn = worn?.has(part) ? fallen + part : part;
+        let f = this.source.parts[drawn][key];
+        if (fit && !isBody(part)) f = this.source.fitted(race, race + '/' + drawn + '/' + key, key, part, f);
+        const tie = isBody(part) || !tracked ? 0 : hairTie(dir, part), keeps = !isBody(part) && tracked && hairKeeps(dir, part);
         const markWeapon = weaponMask && part === weaponPart; // The weapon is last in SLOT_ORDER.
         for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) {
           const pixel = y * f.w + x, src = pixel * 4, dst = (f.y + y) * fw + f.x + x;
@@ -903,6 +1052,7 @@
         if (part === 'body' && traitPose)
           paintTraits(out.data, nearest, fw, fh, traitPose, this.traits[dir], this.skinColours, this.equipment.head === 'none');
       }
+      if (fit) dropCrumbs(out.data, nearest, fw, fh, FIT_LOOSE);
       g.putImageData(out, 0, 0);
       if (weaponMask) canvas._enchant = window.WeaponEnchantArt.prepare(out, weaponMask, this.weaponTheme);
       if (this.equipment.weapon === 'regearchainforged') {
@@ -910,6 +1060,8 @@
         glow.getContext('2d').putImageData(new ImageData(forge, fw, fh), 0, 0); canvas._forge = glow;
       }
       canvas._px = out.data; canvas._z = nearest;     // the colours and depths, for MountArt to lay the rider into a mount
+      canvas._scale = fit ? NORMAL_BODY_SCALE : this.bodyScale;      // a drawn Gnome body is already Gnome sized
+      canvas._head = fit ? this.source.fits[race].portrait : null;
       if (this.cache.size >= 96) this.cache.delete(this.cache.keys().next().value);
       this.cache.set(stored, canvas); return canvas;
     }
@@ -941,13 +1093,13 @@
         const mi = moving ? Math.floor(h.walk) % MC.n : Math.floor(t * MC.fps) % MC.n, ri = moving && this.equipment.cloak !== 'none' ? Math.floor(h.walk) % C.idle.n : moving ? 0 : Math.floor(t * C.idle.fps) % C.idle.n;
         const key = `mount/${h.mount}/${h.mountTint || 0}/${mclip}/${dir}/${mi}/${ri}`;
         let seat = this.cache.get(key);
-        if (!seat) { seat = art.compose(this.frame('idle', dir, ri, true), h.mount, mclip, dir, mi, h.mountTint || 0, this.bodyScale); if (this.cache.size >= 96) this.cache.delete(this.cache.keys().next().value); this.cache.set(key, seat); }
+        if (!seat) { const rider = this.frame('idle', dir, ri, true); seat = art.compose(rider, h.mount, mclip, dir, mi, h.mountTint || 0, rider._scale); if (this.cache.size >= 96) this.cache.delete(this.cache.keys().next().value); this.cache.set(key, seat); }
         g.fillStyle = 'rgba(9, 11, 15, .28)'; g.beginPath(); g.ellipse(0, 1, M.shadow[0], M.shadow[1], 0, 0, 6.283); g.fill();
         g.drawImage(seat, -ax, -ay - art.SHIFT);
         if (seat._enchant) enchantArt.draw(g, seat._enchant, -ax, -ay - art.SHIFT, t, false);
       } else {
         const frame = this.frame(clip, dir, i);
-        g.scale(...this.bodyScale);
+        g.scale(...frame._scale);
         g.drawImage(frame, -ax, -ay);
         if (frame._forge) {
           g.save(); g.globalCompositeOperation = 'screen';
@@ -962,10 +1114,11 @@
     portrait() {
       const c = document.createElement('canvas'); c.width = c.height = 128;
       const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
-      const head = this.traits && this.equipment.head === 'none' && this.meta.headFrames?.['idle/0/0'];
+      const frame = this.frame();
+      const head = frame._head || (this.traits && this.equipment.head === 'none' && this.meta.headFrames?.['idle/0/0']);
       const crop = head ? [Math.round(head[0]) - 31, Math.round(head[1]) - RACE_APPEARANCE[this.look.race].portraitAbove, 62, 62]
         : this.meta.portrait || [56, 18, 48, 48];
-      g.drawImage(this.frame(), ...crop, 0, 0, 128, 128); return c.toDataURL();
+      g.drawImage(frame, ...crop, 0, 0, 128, 128); return c.toDataURL();
     }
     static dancePose(h, look = h.look) {
       if (!Number.isFinite(h.danceT) || h.dead || h.isCorpse || h.hurtT > 0 || h.atkT > 0 || h.moving || h.mounted) return null;

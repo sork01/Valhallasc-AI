@@ -1,7 +1,8 @@
-// The drawn Human, Mothkin and Tidekin bodies and their deaths (docs/race-characters.md), in a real browser.
+// The drawn Human, Mothkin, Tidekin and Gnome bodies and their deaths (docs/race-characters.md), in a real browser. The
+// Gnome wears the Human's equipment pictures, moved onto its body by magesprite's fitGear.
 //   bash scripts/test-touch-bounded.sh tests/race-characters.cjs
 // tests/fixtures/race-characters.txt pins every frame of each class's starting look; it was recorded (RECORD=1) after the
-// same compositor drew all 30 saved SpriteMaker characters pixel for pixel. MUTATE=gate|human|over must fail.
+// same compositor drew all 30 saved SpriteMaker characters pixel for pixel. MUTATE=gate|human|over|fit|gnome must fail.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -19,6 +20,8 @@ const faults = {
   gate: ["if (race && clip === 'die' && !chosen.slice(1).every(part => this.source.parts[fallen + part])) race = null;", ''],
   human: ["const raceArt = race => !race || race === 'human' ? HUMAN_APPEARANCE : RACE_APPEARANCE[race];", 'const raceArt = race => RACE_APPEARANCE[race];'],
   over: ['if (overPart && !tuck) chosen.splice(', 'if (false) chosen.splice('],
+  fit: ["if (fit && !isBody(part)) f = this.source.fitted(", 'if (false) f = this.source.fitted('],
+  gnome: ["portraitAbove: 29, body: 'gnome', fall: 'human', fit: true },", 'portraitAbove: 29 },'],
 };
 const server = http.createServer((req, res) => {
   if (req.url === '/') {
@@ -57,11 +60,13 @@ const server = http.createServer((req, res) => {
         const sprite = await Base.variant(look).load(look);
         const worn = () => Object.entries(sprite.equipment).filter(([, id]) => id !== 'none').map(([slot, id]) => slot + '_' + id);
         const over = { mothkin: 'wings', tidekin: 'tail' };
+        const drawn = ['human', 'mothkin', 'tidekin', 'gnome'];
         const bodies = async race => {
           for (const part of worn()) await sprite.source.ensure(part);
-          if (race !== 'gnome') for (const part of ['body', 'body_hat', over[race]].filter(Boolean)) await sprite.source.ensure(race + '_' + part);
+          for (const part of ['body', 'body_hat', over[race]].filter(Boolean)) await sprite.source.ensure(race + '_' + part);
+          if (race === 'gnome') await sprite.source.ensureFit(race);
         };
-        const fall = race => race === 'human' ? 'human' : 'mothkin';
+        const fall = race => race === 'human' || race === 'gnome' ? 'human' : 'mothkin';
         const die = () => Array.from({ length: 8 }, (_, dir) => Array.from(sprite.frame('die', dir, 7)._px).join());
         // 1. Never the new fall under old equipment: while the worn pieces' death art is missing, the released death shows.
         const ensureDie = sprite.source.ensureDie;
@@ -71,7 +76,7 @@ const server = http.createServer((req, res) => {
         for (const key of Object.keys(sprite.source.parts)) if (key.includes('_die/')) { held[key] = sprite.source.parts[key]; delete sprite.source.parts[key]; }
         if (!Object.keys(held).length) fail('no Human death art was loaded to hold back');
         sprite.source.ensureDie = () => new Promise(() => {});
-        for (const race of ['human', 'mothkin', 'tidekin']) {
+        for (const race of drawn) {
           sprite.set({ ...look, race }); await bodies(race); sprite.cache.clear();
           if (!sprite.source.parts[race + '_body']) fail(race + ' body did not load');
           const waiting = die();
@@ -83,9 +88,9 @@ const server = http.createServer((req, res) => {
         Object.assign(sprite.source.parts, held);
         // 2. Every frame of each race, once everything has arrived.
         const hashes = {}, sheet = [];
-        for (const race of ['human', 'mothkin', 'tidekin', 'gnome']) {
+        for (const race of drawn) {
           sprite.set({ ...look, race }); await bodies(race);
-          if (race !== 'gnome') for (const part of worn()) await sprite.source.ensureDie(fall(race), part);
+          for (const part of worn()) await sprite.source.ensureDie(fall(race), part);
           sprite.cache.clear();
           const chunks = [];
           let frames = 0;
@@ -98,10 +103,18 @@ const server = http.createServer((req, res) => {
           }
           const bytes = await new Blob(chunks).arrayBuffer();
           hashes[race] = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), v => v.toString(16).padStart(2, '0')).join('');
-          if (race !== 'gnome') {
-            const fallen = die(); sprite.raceBody = null; sprite.cache.clear();
-            if (die().every((px, dir) => px === fallen[dir])) fail(race + ' still shows the released death');
-            sprite.set({ ...look, race }); sprite.cache.clear();
+          const fallen = die(), scale = sprite.frame()._scale.join();
+          sprite.raceBody = null; sprite.cache.clear();
+          if (die().every((px, dir) => px === fallen[dir])) fail(race + ' still shows the released death');
+          // The drawn Gnome is Gnome sized already; only the attachment figure it replaces is shrunk when drawn.
+          if (scale !== '1,1') fail(race + ' drawn body is scaled again: ' + scale);
+          if (race === 'gnome' && sprite.frame()._scale.join() !== '0.76,0.67') fail('the loading Gnome lost its size');
+          sprite.set({ ...look, race }); sprite.cache.clear();
+          if (race === 'gnome') {      // without its fit table the Gnome must stay the old figure, never wear unmoved gear
+            const table = sprite.source.fits.gnome; delete sprite.source.fits.gnome; sprite.cache.clear();
+            const waiting = die(); sprite.raceBody = null; sprite.cache.clear();
+            if (die().some((px, dir) => px !== waiting[dir])) fail('the Gnome body was drawn before its fit table');
+            sprite.source.fits.gnome = table; sprite.set({ ...look, race }); sprite.cache.clear();
           }
           // Portrait and mounted rider, for the eye (test-results/race-characters-*.png).
           const picture = document.createElement('canvas'); picture.width = 460; picture.height = 260;

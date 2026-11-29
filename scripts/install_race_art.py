@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Install the reconstructed Human, Mothkin and Tidekin characters from the SpriteMaker exports into client/assets.
+"""Install the drawn Human, Mothkin, Tidekin and Gnome characters from the SpriteMaker exports into client/assets.
 
     python3 scripts/install_race_art.py [--exports DIR] [--check]
 
-Only new files are added (race bodies and each worn piece's death atlas under the race's own names); the released class
-bodies and worn atlases are not touched. The ten <stem>_sprites.txt and _bounds.txt gain the race bodies' entries.
+Only race files are written (bodies, each worn piece's death atlas for the Human and Mothkin falls, and the Gnome's fit
+tables); the released class bodies and worn atlases are not touched. The Gnome has no equipment art of its own. The ten <stem>_sprites.txt and _bounds.txt gain the race bodies' entries.
 The compositor change that draws them is client/magesprite.js (docs/race-characters.md). --check writes nothing and
 fails if an installed file differs from its source.
 """
@@ -20,6 +20,7 @@ ASSETS = ROOT / 'client' / 'assets'
 EXPORTS = Path(sys.argv[sys.argv.index('--exports') + 1] if '--exports' in sys.argv
                else '/home/serveperry/webserver/www/spritemaker/data/exports')
 HUMAN = EXPORTS / 'human-race-20261129' / 'valhalla'
+GNOME = EXPORTS / 'gnome-gear-20261129' / 'game'      # export_gnome.py
 PACKAGES = (EXPORTS / 'mothkin-race-20261128' / 'mothkin-valhalla-prepared.zip',
             EXPORTS / 'tidekin-race-20261129' / 'tidekin-valhalla-prepared.zip')      # Tidekin last: it lists both races
 STEMS = [c + g for g in ('', '_f') for c in ('assassin', 'mage', 'hunter', 'warrior_layered', 'priest')]
@@ -50,6 +51,15 @@ def wanted():
             meta['parts'][name] = {'png': f'{stem}_{name}.png', 'depth': f'{stem}_{name}_depth.png'}
             meta['lazyParts'] = [*[p for p in meta['lazyParts'] if p != name], name]
             bounds['parts'][name] = export['bounds'][part]
+        gnome = json.loads((GNOME / f'{stem}_gnome_bounds.json').read_text())
+        files[f'{stem}_gnome_fit.txt'] = (GNOME / f'{stem}_gnome_fit.txt').read_bytes()
+        for part in ('body', 'body_hat'):
+            name = f'gnome_{part}'
+            for tail in ('', '_depth'):
+                files[f'{stem}_{name}{tail}.png'] = (GNOME / f'{stem}_{name}{tail}.png').read_bytes()
+            meta['parts'][name] = {'png': f'{stem}_{name}.png', 'depth': f'{stem}_{name}_depth.png'}
+            meta['lazyParts'] = [*[p for p in meta['lazyParts'] if p != name], name]
+            bounds['parts'][name] = gnome[name]
         files[f'{stem}_sprites.txt'] = (json.dumps(meta, separators=(',', ':')) + '\n').encode()
         files[f'{stem}_bounds.txt'] = (json.dumps(bounds, separators=(',', ':')) + '\n').encode()
     return files
@@ -63,7 +73,7 @@ def main():
         print(len(files), 'race files checked;', len(wrong), 'missing or different', wrong[:5])
         return 1 if wrong else 0
     changed = [n for n, data in files.items() if (ASSETS / n).exists() and (ASSETS / n).read_bytes() != data and n not in metadata]
-    assert not changed, ('refusing to replace existing art', changed[:5])
+    assert not changed or '--update' in sys.argv, ('refusing to replace existing art (--update after an intended change)', changed[:5])
     # The metadata may only gain entries: every released part, bound and field stays as it is.
     for name in metadata:
         before, after = json.loads((ASSETS / name).read_text()), json.loads(files[name])
