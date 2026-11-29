@@ -96,10 +96,14 @@
   const bytesOf = text => { const raw = atob(text), out = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; };
   const loadImages = files => Promise.all([bitmap('assets/' + files.png), bitmap('assets/' + files.depth)]);
   const RACE_APPEARANCE = {
-    mothkin: { skin: ['#776183', '#676b92', '#906d93', '#54526e'], portraitAbove: 39 },
-    tidekin: { skin: ['#559d86', '#448c91', '#82ad8d', '#426c70'], portraitAbove: 29 },
+    mothkin: { skin: ['#776183', '#676b92', '#906d93', '#54526e'], portraitAbove: 39, body: 'mothkin', over: 'wings', fall: 'mothkin' },
+    tidekin: { skin: ['#559d86', '#448c91', '#82ad8d', '#426c70'], portraitAbove: 29, body: 'tidekin', over: 'tail', fall: 'mothkin', tucked: true },
     gnome: { scale: [.76, .67], portraitAbove: 29 },
   };
+  // Humans have their own drawn body and fall too, but none of the racial trait art: kept out of RACE_APPEARANCE so that
+  // `loadTraits` never asks for it. A look without a race is Human.
+  const HUMAN_APPEARANCE = { body: 'human', fall: 'human' };
+  const raceArt = race => !race || race === 'human' ? HUMAN_APPEARANCE : RACE_APPEARANCE[race];
   const NORMAL_BODY_SCALE = [1, 1];
   const RACIAL_ART = Object.keys(RACE_APPEARANCE);
   const TRAIT_CELL = 48, TRAIT_X = 24, TRAIT_Y = 36;
@@ -297,7 +301,7 @@
     const hair = rgb(meta.ramps.hair[2]), skin = rgb(meta.ramps.skin[2]);
     const parts = {};
     for (const part of Object.keys(meta.parts)) {
-      if (part === 'body_hat') continue;      // the stub figure has no hair to hide
+      if (part === 'body_hat' || /_(body|body_hat|wings|tail)$/.test(part)) continue;      // the stub figure has no hair to hide
       const frame = part === 'body' ? solid(ax - 3, ay - 14, 6, 14, row => row < 4 ? hair : skin, 1000)
         : part.startsWith('cloak_') ? solid(ax - 5, ay - 11, 10, 10, () => colour(part), 1500)
         : part.startsWith('armor_') ? solid(ax - 3, ay - 9, 6, 6, () => colour(part), 500)
@@ -355,8 +359,33 @@
       } else if (!background) promote(entry);
       return entry.promise;
     };
+    // A race with its own death: `<stem>_<race>_die.txt` lists a die-only atlas (8 frames x 8 facings) for each worn part, with the
+    // head poses of that fall. Frames land in `parts['<race>_die/<part>']`, so other races keep the class's own die rows.
+    const dieLists = new Map();
+    const dieList = race => {
+      if (!dieLists.has(race)) dieLists.set(race, fetch(url.replace(/_sprites\.txt$/, `_${race}_die.txt`)).then(r => r.ok ? r.json() : { parts: {} })
+        .catch(error => { dieLists.delete(race); throw error; }));
+      return dieLists.get(race);
+    };
+    const ensureDie = (race, part, background = false) => {
+      const key = `${race}_die/${part}`;
+      if (parts[key] || !meta.parts[part]) return Promise.resolve();
+      let entry = loading.get(key);
+      if (!entry) {
+        entry = createJob(background, async slicer => {
+          try {
+            const list = await dieList(race), info = list.parts[part];
+            if (!info) return;
+            const only = { ...meta, clips: { die: { ...meta.clips.die, row0: 0 } }, headFrames: list.headFrames };
+            parts[key] = await decodePart(only, bytesOf(info.bounds), await loadImages(info), slicer, part);
+          } catch (error) { console.warn('Death art could not be loaded', key, error); loading.delete(key); }
+        });
+        loading.set(key, entry);
+      } else if (!background) promote(entry);
+      return entry.promise;
+    };
     const traits = new Map(await Promise.all(RACIAL_ART.map(async race => [race, await loadTraits(race)])));
-    return { meta, parts, ensure, traits };
+    return { meta, parts, ensure, ensureDie, traits };
   }
   // The catalog names every worn piece by a unique variant. An original piece is drawn as itself; a recolouring (items
   // with `art` and `tint`, built by scripts/gear_levels.py) is its base drawing painted with the tint, which uses the
@@ -407,7 +436,10 @@
   // from `body_hat`: the same body without the long hair (scripts/export_character_body.py --hat-hair). Until the head piece and
   // that atlas have loaded she keeps her ordinary body (no bald flash). Men, and sets without the extra part, always use `body`.
   const bodyPart = (parts, equipment) => parts.body_hat && equipment.head && equipment.head !== 'none' && parts['head_' + equipment.head] ? 'body_hat' : 'body';
-  const isBody = part => part === 'body' || part === 'body_hat';
+  const isBody = part => part === 'body' || part === 'body_hat' || part.endsWith('_body') || part.endsWith('_body_hat');
+  // A race with its own body: `<race>_body`, `<race>_body_hat` (under headgear) and the race's `over` layer (wings or tail,
+  // painted over a worn cloak), drawn on the class rig. `fall` names the death art worn pieces use; races may share one.
+  const raceParts = race => ['body', 'body_hat', raceArt(race).over].filter(Boolean);
   const SLOT_ORDER = ['cloak', 'armor', 'pants', 'shoulders', 'gloves', 'head', 'necklace', 'accessory', 'weapon'];
   // A dungeon set needs a silhouette at field scale, not only a different tint on
   // the same 160px equipment rig. These marks sit behind the animated figure and
@@ -778,6 +810,17 @@
         const part = slot + '_' + this.equipment[slot];
         if (this.equipment[slot] !== 'none' && !this.source.parts[part]) this.source.ensure?.(part, this.background).then(() => { if (this.source.parts[part]) this.cache.clear(); });
       }
+      this.raceBody = raceArt(look.race)?.body;
+      this.raceFall = raceArt(look.race)?.fall;
+      if (this.raceBody) for (const slot of SLOT_ORDER) {      // death art for what is worn, fetched before it is needed
+        if (this.equipment[slot] === 'none') continue;
+        const part = slot + '_' + this.equipment[slot], key = this.raceFall + '_die/' + part;
+        if (!this.source.parts[key]) this.source.ensureDie?.(this.raceFall, part, this.background).then(() => { if (this.source.parts[key]) this.cache.clear(); });
+      }
+      if (this.raceBody) for (const name of raceParts(this.raceBody)) {
+        const part = this.raceBody + '_' + name;
+        if (this.source.meta.parts[part] && !this.source.parts[part]) this.source.ensure?.(part, this.background).then(() => { if (this.source.parts[part]) this.cache.clear(); });
+      }
       if (this.equipment.head !== 'none' && this.source.meta.parts.body_hat && !this.source.parts.body_hat) this.source.ensure?.('body_hat', this.background).then(() => { if (this.source.parts.body_hat) this.cache.clear(); });
       this.tint = new Map();
       const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -798,10 +841,11 @@
         }
       }
     }
-    frame(clip = 'idle', dir = 0, i = 0) {
+    frame(clip = 'idle', dir = 0, i = 0, seated = false) {
       const C = this.meta.clips[clip]; i = Math.max(0, Math.min(C.n - 1, i)); dir = ((dir % 8) + 8) % 8;
-      const key = `${clip}/${dir}/${i}`;
-      if (this.cache.has(key)) return this.cache.get(key);
+      const tuck = seated && !!RACE_APPEARANCE[this.look.race]?.tucked;
+      const key = `${clip}/${dir}/${i}`, stored = tuck ? key + '/seated' : key;
+      if (this.cache.has(stored)) return this.cache.get(stored);
       const [fw, fh] = this.meta.frame, canvas = document.createElement('canvas'); canvas.width = fw; canvas.height = fh;
       const g = canvas.getContext('2d'), out = g.createImageData(fw, fh), nearest = new Uint16Array(fw * fh); nearest.fill(65535);
       const forge = this.equipment.weapon === 'regearchainforged' ? new Uint8ClampedArray(out.data.length) : null;
@@ -809,25 +853,42 @@
       const weaponMask = this.weaponTheme && this.source.parts[weaponPart] ? new Uint8Array(fw * fh) : null;
       const chosen = [bodyPart(this.source.parts, this.equipment)];
       for (const slot of SLOT_ORDER) if (this.equipment[slot] && this.equipment[slot] !== 'none' && this.source.parts[slot + '_' + this.equipment[slot]]) chosen.push(slot + '_' + this.equipment[slot]);
-      const traitPose = this.traits && this.meta.headFrames?.[key];
+      // Until all three racial layers have arrived the class body (with the head attachments) is shown. The race falls
+      // differently, so its death also waits for the death art of every worn piece: never a new fall under old equipment.
+      let race = this.raceBody && raceParts(this.raceBody).every(name => this.source.parts[this.raceBody + '_' + name]) ? this.raceBody : null;
+      const fallen = race && this.raceFall + '_die/';
+      if (race && clip === 'die' && !chosen.slice(1).every(part => this.source.parts[fallen + part])) race = null;
+      const worn = race && clip === 'die' ? new Set(chosen.slice(1)) : null;
+      const overPart = race && raceArt(race).over ? race + '_' + raceArt(race).over : null;
+      if (race) {
+        const covered = this.equipment.head !== 'none' && this.source.parts['head_' + this.equipment.head];
+        chosen[0] = race + (covered ? '_body_hat' : '_body');
+        if (overPart && !tuck) chosen.splice(chosen[1]?.startsWith('cloak_') ? 2 : 1, 0, overPart);      // after the cloak, which it lies over
+      }
+      const cloaked = overPart && chosen.some(part => part.startsWith('cloak_')) ? new Uint8Array(fw * fh) : null;
+      const traitPose = !race && this.traits && this.meta.headFrames?.[key];
       // Hair that lies almost flush on a worn piece (a depth tie) flickered through the cloth. In the front views the worn piece
       // wins over hair that is only just nearer (`hairTie`): sleeves, chest and hands. From the back quarters the shoulder piece
       // includes a mantle across the upper back that the hair hangs over, and the walk cycle swung it in and out of the hair: there
       // the hair keeps its place over a shoulder piece that is only just nearer (`hairKeeps`). Hair clearly in front stays.
       const tracked = FRONT_DIRS.includes(dir) || BACK_DIRS.includes(dir), hairAt = tracked ? new Uint8Array(fw * fh) : null;
       for (const part of chosen) {
-        const f = this.source.parts[part][key], tie = isBody(part) || !tracked ? 0 : hairTie(dir, part), keeps = !isBody(part) && tracked && hairKeeps(dir, part);
+        const f = this.source.parts[worn?.has(part) ? fallen + part : part][key], tie = isBody(part) || !tracked ? 0 : hairTie(dir, part), keeps = !isBody(part) && tracked && hairKeeps(dir, part);
         const markWeapon = weaponMask && part === weaponPart; // The weapon is last in SLOT_ORDER.
         for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) {
           const pixel = y * f.w + x, src = pixel * 4, dst = (f.y + y) * fw + f.x + x;
           if (!f.pixels[src + 3]) continue;
-          if (f.z[pixel] > nearest[dst]) {
+          // Wings or a tail are painted on the cloak wherever the cloak is what shows, and take the cloak's depth, so
+          // everything worn later meets them exactly as it meets the cloak.
+          const overCloak = cloaked !== null && part === overPart && cloaked[dst] === 1;
+          if (!overCloak && f.z[pixel] > nearest[dst]) {
             if (!(tie && hairAt[dst] && f.z[pixel] - nearest[dst] < tie)) continue;
           } else if (keeps && hairAt[dst] && nearest[dst] - f.z[pixel] < BACK_HAIR_TIE) continue;
+          if (cloaked && part.startsWith('cloak_')) cloaked[dst] = 1;
           if (hairAt) hairAt[dst] = isBody(part) && this.hairColours.has(f.pixels[src] * 65536 + f.pixels[src + 1] * 256 + f.pixels[src + 2]) ? 1 : 0;
-          nearest[dst] = f.z[pixel];
+          nearest[dst] = overCloak ? Math.min(f.z[pixel], nearest[dst]) : f.z[pixel];
           const packed = f.pixels[src] * 65536 + f.pixels[src + 1] * 256 + f.pixels[src + 2];
-          const tint = isBody(part) && this.tint.get(packed);
+          const tint = (isBody(part) || part === overPart) && this.tint.get(packed);      // the tail is skin too
           const lut = this.tintLut.get(part);
           if (lut) {   // a recoloured piece: every colour is painted once and remembered
             let painted = lut.colours.get(packed);
@@ -850,7 +911,7 @@
       }
       canvas._px = out.data; canvas._z = nearest;     // the colours and depths, for MountArt to lay the rider into a mount
       if (this.cache.size >= 96) this.cache.delete(this.cache.keys().next().value);
-      this.cache.set(key, canvas); return canvas;
+      this.cache.set(stored, canvas); return canvas;
     }
     draw(g, h, t, scale = 1.3) {
       const enchantArt = window.WeaponEnchantArt;
@@ -880,7 +941,7 @@
         const mi = moving ? Math.floor(h.walk) % MC.n : Math.floor(t * MC.fps) % MC.n, ri = moving && this.equipment.cloak !== 'none' ? Math.floor(h.walk) % C.idle.n : moving ? 0 : Math.floor(t * C.idle.fps) % C.idle.n;
         const key = `mount/${h.mount}/${h.mountTint || 0}/${mclip}/${dir}/${mi}/${ri}`;
         let seat = this.cache.get(key);
-        if (!seat) { seat = art.compose(this.frame('idle', dir, ri), h.mount, mclip, dir, mi, h.mountTint || 0, this.bodyScale); if (this.cache.size >= 96) this.cache.delete(this.cache.keys().next().value); this.cache.set(key, seat); }
+        if (!seat) { seat = art.compose(this.frame('idle', dir, ri, true), h.mount, mclip, dir, mi, h.mountTint || 0, this.bodyScale); if (this.cache.size >= 96) this.cache.delete(this.cache.keys().next().value); this.cache.set(key, seat); }
         g.fillStyle = 'rgba(9, 11, 15, .28)'; g.beginPath(); g.ellipse(0, 1, M.shadow[0], M.shadow[1], 0, 0, 6.283); g.fill();
         g.drawImage(seat, -ax, -ay - art.SHIFT);
         if (seat._enchant) enchantArt.draw(g, seat._enchant, -ax, -ay - art.SHIFT, t, false);

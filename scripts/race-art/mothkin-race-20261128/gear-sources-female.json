@@ -1,0 +1,1408 @@
+{
+ "found": {
+  "assassin_f/weapon_daggers": "HEAD",
+  "assassin_f/weapon_moonfang": "HEAD",
+  "assassin_f/armor_regearvault": "7e452455",
+  "assassin_f/armor_regearmoonwell": "7e452455",
+  "mage_f/armor_regearvault": "7e452455",
+  "mage_f/armor_regearmoonwell": "7e452455",
+  "hunter_f/armor_regearvault": "7e452455",
+  "hunter_f/armor_regearmoonwell": "7e452455",
+  "warrior_layered_f/armor_regearvault": "7e452455",
+  "warrior_layered_f/armor_regearmoonwell": "7e452455",
+  "priest_f/armor_regearvault": "7e452455",
+  "priest_f/armor_regearmoonwell": "7e452455",
+  "assassin_f/armor_regearl50": "97ee64de",
+  "assassin_f/armor_regearl25": "97ee64de",
+  "assassin_f/armor_regearl30": "97ee64de",
+  "assassin_f/armor_regearl35": "97ee64de",
+  "assassin_f/armor_regearl40": "97ee64de",
+  "assassin_f/armor_regearl45": "97ee64de",
+  "assassin_f/armor_regearcloister": "97ee64de",
+  "assassin_f/armor_regearreliquary": "97ee64de",
+  "assassin_f/armor_regearnave": "97ee64de",
+  "assassin_f/armor_regearl60": "97ee64de",
+  "assassin_f/armor_regearl65": "97ee64de",
+  "assassin_f/armor_regearl70": "97ee64de",
+  "assassin_f/armor_regearl75": "97ee64de",
+  "assassin_f/armor_regearl80": "97ee64de",
+  "assassin_f/armor_regearl85": "97ee64de",
+  "assassin_f/armor_regearl90": "97ee64de",
+  "assassin_f/armor_regearl95": "97ee64de",
+  "assassin_f/armor_regeareye": "97ee64de",
+  "assassin_f/armor_regearelder": "97ee64de",
+  "assassin_f/armor_regearpavilion": "97ee64de",
+  "assassin_f/armor_regearrain": "97ee64de",
+  "assassin_f/armor_regearseed": "97ee64de",
+  "assassin_f/armor_regearastro": "97ee64de",
+  "assassin_f/armor_regearthunder": "97ee64de",
+  "assassin_f/armor_regearbloom": "97ee64de",
+  "assassin_f/armor_regearsolar": "97ee64de",
+  "assassin_f/armor_regearamber": "97ee64de",
+  "assassin_f/armor_regearsolstice": "97ee64de",
+  "mage_f/armor_regearl25": "97ee64de",
+  "mage_f/armor_regearl30": "97ee64de",
+  "mage_f/armor_regearl35": "97ee64de",
+  "mage_f/armor_regearl40": "97ee64de",
+  "mage_f/armor_regearl45": "97ee64de",
+  "mage_f/armor_regearl50": "97ee64de",
+  "mage_f/armor_regearcloister": "97ee64de",
+  "mage_f/armor_regearreliquary": "97ee64de",
+  "mage_f/armor_regearnave": "97ee64de",
+  "mage_f/armor_regearl60": "97ee64de",
+  "mage_f/armor_regearl65": "97ee64de",
+  "mage_f/armor_regearl70": "97ee64de",
+  "mage_f/armor_regearl75": "97ee64de",
+  "mage_f/armor_regearl80": "97ee64de",
+  "mage_f/armor_regearl85": "97ee64de",
+  "mage_f/armor_regearl90": "97ee64de",
+  "mage_f/armor_regearl95": "97ee64de",
+  "mage_f/armor_regeareye": "97ee64de",
+  "mage_f/armor_regearelder": "97ee64de",
+  "mage_f/armor_regearpavilion": "97ee64de",
+  "mage_f/armor_regearrain": "97ee64de",
+  "mage_f/armor_regearseed": "97ee64de",
+  "mage_f/armor_regearastro": "97ee64de",
+  "mage_f/armor_regearthunder": "97ee64de",
+  "mage_f/armor_regearbloom": "97ee64de",
+  "mage_f/armor_regearsolar": "97ee64de",
+  "mage_f/armor_regearamber": "97ee64de",
+  "mage_f/armor_regearsolstice": "97ee64de",
+  "hunter_f/armor_regearl25": "97ee64de",
+  "hunter_f/armor_regearl30": "97ee64de",
+  "hunter_f/armor_regearl35": "97ee64de",
+  "hunter_f/armor_regearl40": "97ee64de",
+  "hunter_f/armor_regearl45": "97ee64de",
+  "hunter_f/armor_regearl50": "97ee64de",
+  "hunter_f/armor_regearcloister": "97ee64de",
+  "hunter_f/armor_regearreliquary": "97ee64de",
+  "hunter_f/armor_regearnave": "97ee64de",
+  "hunter_f/armor_regearl60": "97ee64de",
+  "hunter_f/armor_regearl65": "97ee64de",
+  "hunter_f/armor_regearl70": "97ee64de",
+  "hunter_f/armor_regearl75": "97ee64de",
+  "hunter_f/armor_regearl80": "97ee64de",
+  "hunter_f/armor_regearl85": "97ee64de",
+  "hunter_f/armor_regearl90": "97ee64de",
+  "hunter_f/armor_regearl95": "97ee64de",
+  "hunter_f/armor_regeareye": "97ee64de",
+  "hunter_f/armor_regearelder": "97ee64de",
+  "hunter_f/armor_regearpavilion": "97ee64de",
+  "hunter_f/armor_regearrain": "97ee64de",
+  "hunter_f/armor_regearseed": "97ee64de",
+  "hunter_f/armor_regearastro": "97ee64de",
+  "hunter_f/armor_regearthunder": "97ee64de",
+  "hunter_f/armor_regearbloom": "97ee64de",
+  "hunter_f/armor_regearsolar": "97ee64de",
+  "hunter_f/armor_regearamber": "97ee64de",
+  "hunter_f/armor_regearsolstice": "97ee64de",
+  "warrior_layered_f/armor_regearl25": "97ee64de",
+  "warrior_layered_f/armor_regearl30": "97ee64de",
+  "warrior_layered_f/armor_regearl35": "97ee64de",
+  "warrior_layered_f/armor_regearl40": "97ee64de",
+  "warrior_layered_f/armor_regearl45": "97ee64de",
+  "warrior_layered_f/armor_regearl50": "97ee64de",
+  "warrior_layered_f/armor_regearcloister": "97ee64de",
+  "warrior_layered_f/armor_regearreliquary": "97ee64de",
+  "warrior_layered_f/armor_regearnave": "97ee64de",
+  "warrior_layered_f/armor_regearl60": "97ee64de",
+  "warrior_layered_f/armor_regearl65": "97ee64de",
+  "warrior_layered_f/armor_regearl70": "97ee64de",
+  "warrior_layered_f/armor_regearl75": "97ee64de",
+  "warrior_layered_f/armor_regearl80": "97ee64de",
+  "warrior_layered_f/armor_regearl85": "97ee64de",
+  "warrior_layered_f/armor_regearl90": "97ee64de",
+  "warrior_layered_f/armor_regearl95": "97ee64de",
+  "warrior_layered_f/armor_regeareye": "97ee64de",
+  "warrior_layered_f/armor_regearelder": "97ee64de",
+  "warrior_layered_f/armor_regearpavilion": "97ee64de",
+  "warrior_layered_f/armor_regearrain": "97ee64de",
+  "warrior_layered_f/armor_regearseed": "97ee64de",
+  "warrior_layered_f/armor_regearastro": "97ee64de",
+  "warrior_layered_f/armor_regearthunder": "97ee64de",
+  "warrior_layered_f/armor_regearbloom": "97ee64de",
+  "warrior_layered_f/armor_regearsolar": "97ee64de",
+  "warrior_layered_f/armor_regearamber": "97ee64de",
+  "warrior_layered_f/armor_regearsolstice": "97ee64de",
+  "priest_f/armor_regearl25": "97ee64de",
+  "priest_f/armor_regearl30": "97ee64de",
+  "priest_f/armor_regearl35": "97ee64de",
+  "priest_f/armor_regearl40": "97ee64de",
+  "priest_f/armor_regearl45": "97ee64de",
+  "priest_f/armor_regearl50": "97ee64de",
+  "priest_f/armor_regearcloister": "97ee64de",
+  "priest_f/armor_regearreliquary": "97ee64de",
+  "priest_f/armor_regearnave": "97ee64de",
+  "priest_f/armor_regearl60": "97ee64de",
+  "priest_f/armor_regearl65": "97ee64de",
+  "priest_f/armor_regearl70": "97ee64de",
+  "priest_f/armor_regearl75": "97ee64de",
+  "priest_f/armor_regearl80": "97ee64de",
+  "priest_f/armor_regearl85": "97ee64de",
+  "priest_f/armor_regearl90": "97ee64de",
+  "priest_f/armor_regearl95": "97ee64de",
+  "priest_f/armor_regeareye": "97ee64de",
+  "priest_f/armor_regearelder": "97ee64de",
+  "priest_f/armor_regearpavilion": "97ee64de",
+  "priest_f/armor_regearrain": "97ee64de",
+  "priest_f/armor_regearseed": "97ee64de",
+  "priest_f/armor_regearastro": "97ee64de",
+  "priest_f/armor_regearthunder": "97ee64de",
+  "priest_f/armor_regearbloom": "97ee64de",
+  "priest_f/armor_regearsolar": "97ee64de",
+  "priest_f/armor_regearamber": "97ee64de",
+  "priest_f/armor_regearsolstice": "97ee64de",
+  "assassin_f/armor_fatewoven": "aecb80ad",
+  "assassin_f/armor_regearspan": "aecb80ad",
+  "mage_f/armor_fatewoven": "aecb80ad",
+  "mage_f/armor_regearspan": "aecb80ad",
+  "hunter_f/armor_fatewoven": "aecb80ad",
+  "hunter_f/armor_regearspan": "aecb80ad",
+  "warrior_layered_f/armor_fatewoven": "aecb80ad",
+  "warrior_layered_f/armor_regearspan": "aecb80ad",
+  "priest_f/armor_fatewoven": "aecb80ad",
+  "priest_f/armor_regearspan": "aecb80ad",
+  "assassin_f/armor_regearkeel": "23f21171",
+  "mage_f/armor_regearkeel": "23f21171",
+  "hunter_f/armor_regearkeel": "23f21171",
+  "warrior_layered_f/armor_regearkeel": "23f21171",
+  "priest_f/armor_regearkeel": "23f21171",
+  "assassin_f/armor_regearnull": "f5e11a38",
+  "mage_f/armor_regearnull": "f5e11a38",
+  "hunter_f/armor_regearnull": "f5e11a38",
+  "warrior_layered_f/armor_regearnull": "f5e11a38",
+  "priest_f/armor_regearnull": "f5e11a38",
+  "assassin_f/armor_regearchainforged": "4c0defea",
+  "mage_f/armor_regearchainforged": "4c0defea",
+  "hunter_f/armor_regearchainforged": "4c0defea",
+  "warrior_layered_f/armor_regearchainforged": "4c0defea",
+  "priest_f/armor_regearchainforged": "4c0defea"
+ },
+ "left": {
+  "assassin_f/head_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     61,
+     53,
+     709
+    ],
+    [
+     50,
+     46,
+     712
+    ],
+    [
+     51,
+     47,
+     939
+    ],
+    [
+     61,
+     53,
+     711
+    ]
+   ]
+  },
+  "assassin_f/head_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     62,
+     127,
+     710
+    ],
+    [
+     62,
+     123,
+     699
+    ],
+    [
+     68,
+     149,
+     933
+    ],
+    [
+     56,
+     121,
+     708
+    ]
+   ]
+  },
+  "assassin_f/head_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     127,
+     144,
+     779
+    ],
+    [
+     127,
+     142,
+     773
+    ],
+    [
+     147,
+     157,
+     1002
+    ],
+    [
+     127,
+     144,
+     779
+    ]
+   ]
+  },
+  "assassin_f/head_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     164,
+     146,
+     755
+    ],
+    [
+     173,
+     145,
+     740
+    ],
+    [
+     199,
+     168,
+     967
+    ],
+    [
+     155,
+     133,
+     750
+    ]
+   ]
+  },
+  "assassin_f/shoulders_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     65,
+     49,
+     75
+    ],
+    [
+     42,
+     37,
+     55
+    ],
+    [
+     63,
+     36,
+     67
+    ],
+    [
+     73,
+     47,
+     83
+    ]
+   ]
+  },
+  "assassin_f/shoulders_regearl45": {
+   "source": "progression",
+   "frames": [
+    [
+     81,
+     75,
+     81
+    ],
+    [
+     50,
+     54,
+     58
+    ],
+    [
+     79,
+     67,
+     76
+    ],
+    [
+     90,
+     74,
+     90
+    ]
+   ]
+  },
+  "assassin_f/shoulders_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     56,
+     15,
+     90
+    ],
+    [
+     32,
+     57,
+     62
+    ],
+    [
+     42,
+     66,
+     75
+    ],
+    [
+     50,
+     89,
+     95
+    ]
+   ]
+  },
+  "assassin_f/shoulders_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     71,
+     64,
+     87
+    ],
+    [
+     50,
+     41,
+     59
+    ],
+    [
+     61,
+     53,
+     74
+    ],
+    [
+     75,
+     61,
+     92
+    ]
+   ]
+  },
+  "assassin_f/shoulders_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     54,
+     82,
+     83
+    ],
+    [
+     24,
+     58,
+     59
+    ],
+    [
+     34,
+     37,
+     79
+    ],
+    [
+     51,
+     88,
+     91
+    ]
+   ]
+  },
+  "hunter_f/head_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     61,
+     53,
+     709
+    ],
+    [
+     50,
+     46,
+     712
+    ],
+    [
+     51,
+     47,
+     939
+    ],
+    [
+     57,
+     50,
+     712
+    ]
+   ]
+  },
+  "hunter_f/head_regearl45": {
+   "source": "progression",
+   "frames": [
+    [
+     143,
+     157,
+     748
+    ],
+    [
+     161,
+     168,
+     726
+    ],
+    [
+     150,
+     154,
+     942
+    ],
+    [
+     147,
+     159,
+     738
+    ]
+   ]
+  },
+  "hunter_f/head_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     62,
+     127,
+     710
+    ],
+    [
+     62,
+     123,
+     699
+    ],
+    [
+     68,
+     149,
+     933
+    ],
+    [
+     55,
+     123,
+     714
+    ]
+   ]
+  },
+  "hunter_f/head_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     127,
+     144,
+     779
+    ],
+    [
+     127,
+     142,
+     773
+    ],
+    [
+     147,
+     157,
+     1002
+    ],
+    [
+     127,
+     144,
+     786
+    ]
+   ]
+  },
+  "hunter_f/head_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     164,
+     146,
+     755
+    ],
+    [
+     173,
+     145,
+     740
+    ],
+    [
+     199,
+     168,
+     967
+    ],
+    [
+     155,
+     134,
+     745
+    ]
+   ]
+  },
+  "hunter_f/shoulders_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     55,
+     68,
+     117
+    ],
+    [
+     50,
+     60,
+     91
+    ],
+    [
+     48,
+     65,
+     100
+    ],
+    [
+     81,
+     95,
+     152
+    ]
+   ]
+  },
+  "hunter_f/shoulders_regearl45": {
+   "source": "progression",
+   "frames": [
+    [
+     55,
+     77,
+     117
+    ],
+    [
+     44,
+     71,
+     91
+    ],
+    [
+     45,
+     82,
+     100
+    ],
+    [
+     79,
+     113,
+     152
+    ]
+   ]
+  },
+  "hunter_f/shoulders_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     71,
+     96,
+     117
+    ],
+    [
+     58,
+     88,
+     91
+    ],
+    [
+     77,
+     99,
+     100
+    ],
+    [
+     92,
+     148,
+     152
+    ]
+   ]
+  },
+  "hunter_f/shoulders_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     55,
+     92,
+     117
+    ],
+    [
+     39,
+     65,
+     91
+    ],
+    [
+     37,
+     77,
+     100
+    ],
+    [
+     59,
+     111,
+     152
+    ]
+   ]
+  },
+  "hunter_f/shoulders_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     63,
+     98,
+     117
+    ],
+    [
+     53,
+     89,
+     91
+    ],
+    [
+     68,
+     100,
+     100
+    ],
+    [
+     85,
+     149,
+     152
+    ]
+   ]
+  },
+  "mage_f/head_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     61,
+     60,
+     560
+    ],
+    [
+     50,
+     51,
+     571
+    ],
+    [
+     51,
+     52,
+     570
+    ],
+    [
+     57,
+     58,
+     566
+    ]
+   ]
+  },
+  "mage_f/head_regearl45": {
+   "source": "progression",
+   "frames": [
+    [
+     147,
+     153,
+     584
+    ],
+    [
+     163,
+     165,
+     579
+    ],
+    [
+     153,
+     156,
+     576
+    ],
+    [
+     140,
+     151,
+     588
+    ]
+   ]
+  },
+  "mage_f/head_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     122,
+     121,
+     561
+    ],
+    [
+     118,
+     118,
+     567
+    ],
+    [
+     144,
+     148,
+     569
+    ],
+    [
+     115,
+     116,
+     563
+    ]
+   ]
+  },
+  "mage_f/head_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     128,
+     144,
+     605
+    ],
+    [
+     129,
+     140,
+     606
+    ],
+    [
+     149,
+     157,
+     609
+    ],
+    [
+     124,
+     141,
+     609
+    ]
+   ]
+  },
+  "mage_f/head_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     169,
+     108,
+     584
+    ],
+    [
+     177,
+     108,
+     587
+    ],
+    [
+     203,
+     129,
+     585
+    ],
+    [
+     156,
+     96,
+     584
+    ]
+   ]
+  },
+  "mage_f/shoulders_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     110,
+     77,
+     150
+    ],
+    [
+     67,
+     54,
+     102
+    ],
+    [
+     92,
+     70,
+     132
+    ],
+    [
+     106,
+     68,
+     139
+    ]
+   ]
+  },
+  "mage_f/shoulders_regearl45": {
+   "source": "progression",
+   "frames": [
+    [
+     141,
+     99,
+     150
+    ],
+    [
+     103,
+     69,
+     102
+    ],
+    [
+     110,
+     87,
+     132
+    ],
+    [
+     158,
+     87,
+     139
+    ]
+   ]
+  },
+  "mage_f/shoulders_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     105,
+     115,
+     150
+    ],
+    [
+     61,
+     72,
+     102
+    ],
+    [
+     94,
+     103,
+     132
+    ],
+    [
+     113,
+     103,
+     139
+    ]
+   ]
+  },
+  "mage_f/shoulders_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     171,
+     98,
+     150
+    ],
+    [
+     132,
+     68,
+     102
+    ],
+    [
+     149,
+     78,
+     132
+    ],
+    [
+     187,
+     83,
+     139
+    ]
+   ]
+  },
+  "mage_f/shoulders_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     98,
+     109,
+     150
+    ],
+    [
+     60,
+     67,
+     102
+    ],
+    [
+     75,
+     93,
+     132
+    ],
+    [
+     82,
+     94,
+     139
+    ]
+   ]
+  },
+  "priest_f/head_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     62,
+     34,
+     629
+    ],
+    [
+     48,
+     26,
+     615
+    ],
+    [
+     50,
+     28,
+     609
+    ],
+    [
+     59,
+     32,
+     595
+    ]
+   ]
+  },
+  "priest_f/head_regearl45": {
+   "source": "progression",
+   "frames": [
+    [
+     147,
+     157,
+     655
+    ],
+    [
+     163,
+     169,
+     625
+    ],
+    [
+     153,
+     153,
+     608
+    ],
+    [
+     144,
+     153,
+     650
+    ]
+   ]
+  },
+  "priest_f/head_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     123,
+     128,
+     646
+    ],
+    [
+     120,
+     124,
+     633
+    ],
+    [
+     145,
+     150,
+     623
+    ],
+    [
+     120,
+     125,
+     610
+    ]
+   ]
+  },
+  "priest_f/head_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     127,
+     144,
+     718
+    ],
+    [
+     127,
+     140,
+     695
+    ],
+    [
+     142,
+     155,
+     682
+    ],
+    [
+     130,
+     146,
+     686
+    ]
+   ]
+  },
+  "priest_f/head_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     170,
+     142,
+     690
+    ],
+    [
+     177,
+     144,
+     662
+    ],
+    [
+     200,
+     167,
+     666
+    ],
+    [
+     170,
+     142,
+     651
+    ]
+   ]
+  },
+  "priest_f/shoulders_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     36,
+     117,
+     142
+    ],
+    [
+     29,
+     98,
+     113
+    ],
+    [
+     37,
+     97,
+     128
+    ],
+    [
+     43,
+     130,
+     160
+    ]
+   ]
+  },
+  "priest_f/shoulders_regearl45": {
+   "source": "progression",
+   "frames": [
+    [
+     168,
+     116,
+     142
+    ],
+    [
+     136,
+     105,
+     113
+    ],
+    [
+     167,
+     111,
+     128
+    ],
+    [
+     238,
+     141,
+     160
+    ]
+   ]
+  },
+  "priest_f/shoulders_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     223,
+     128,
+     142
+    ],
+    [
+     159,
+     108,
+     113
+    ],
+    [
+     190,
+     119,
+     128
+    ],
+    [
+     256,
+     149,
+     160
+    ]
+   ]
+  },
+  "priest_f/shoulders_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     115,
+     76,
+     142
+    ],
+    [
+     94,
+     85,
+     113
+    ],
+    [
+     106,
+     79,
+     128
+    ],
+    [
+     151,
+     110,
+     160
+    ]
+   ]
+  },
+  "priest_f/shoulders_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     146,
+     124,
+     142
+    ],
+    [
+     105,
+     106,
+     113
+    ],
+    [
+     128,
+     117,
+     128
+    ],
+    [
+     170,
+     147,
+     160
+    ]
+   ]
+  },
+  "warrior_layered_f/head_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     34,
+     44,
+     824
+    ],
+    [
+     33,
+     36,
+     794
+    ],
+    [
+     25,
+     41,
+     889
+    ],
+    [
+     39,
+     38,
+     791
+    ]
+   ]
+  },
+  "warrior_layered_f/head_regearl45": {
+   "source": "progression",
+   "frames": [
+    [
+     149,
+     148,
+     926
+    ],
+    [
+     164,
+     156,
+     878
+    ],
+    [
+     151,
+     139,
+     942
+    ],
+    [
+     146,
+     147,
+     896
+    ]
+   ]
+  },
+  "warrior_layered_f/head_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     121,
+     108,
+     855
+    ],
+    [
+     117,
+     112,
+     826
+    ],
+    [
+     142,
+     137,
+     906
+    ],
+    [
+     113,
+     106,
+     830
+    ]
+   ]
+  },
+  "warrior_layered_f/head_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     129,
+     134,
+     933
+    ],
+    [
+     130,
+     128,
+     888
+    ],
+    [
+     149,
+     143,
+     958
+    ],
+    [
+     131,
+     133,
+     903
+    ]
+   ]
+  },
+  "warrior_layered_f/head_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     166,
+     130,
+     888
+    ],
+    [
+     177,
+     130,
+     852
+    ],
+    [
+     200,
+     152,
+     929
+    ],
+    [
+     155,
+     114,
+     851
+    ]
+   ]
+  },
+  "warrior_layered_f/shoulders_regearcloister": {
+   "source": "progression",
+   "frames": [
+    [
+     54,
+     186,
+     219
+    ],
+    [
+     45,
+     131,
+     155
+    ],
+    [
+     60,
+     155,
+     183
+    ],
+    [
+     99,
+     217,
+     268
+    ]
+   ]
+  },
+  "warrior_layered_f/shoulders_regearl45": {
+   "source": "progression",
+   "frames": [
+    [
+     103,
+     208,
+     219
+    ],
+    [
+     106,
+     150,
+     155
+    ],
+    [
+     125,
+     174,
+     183
+    ],
+    [
+     170,
+     251,
+     268
+    ]
+   ]
+  },
+  "warrior_layered_f/shoulders_regearl50": {
+   "source": "progression",
+   "frames": [
+    [
+     72,
+     219,
+     219
+    ],
+    [
+     74,
+     155,
+     155
+    ],
+    [
+     86,
+     183,
+     183
+    ],
+    [
+     120,
+     268,
+     268
+    ]
+   ]
+  },
+  "warrior_layered_f/shoulders_regearnave": {
+   "source": "progression",
+   "frames": [
+    [
+     40,
+     217,
+     219
+    ],
+    [
+     34,
+     155,
+     155
+    ],
+    [
+     72,
+     180,
+     183
+    ],
+    [
+     84,
+     268,
+     268
+    ]
+   ]
+  },
+  "warrior_layered_f/shoulders_regearreliquary": {
+   "source": "progression",
+   "frames": [
+    [
+     115,
+     219,
+     219
+    ],
+    [
+     106,
+     155,
+     155
+    ],
+    [
+     131,
+     182,
+     183
+    ],
+    [
+     180,
+     267,
+     268
+    ]
+   ]
+  }
+ }
+}

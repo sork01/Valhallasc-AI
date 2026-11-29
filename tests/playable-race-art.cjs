@@ -72,9 +72,12 @@ const server = http.createServer((req, res) => {
             await sprite.source.ensure(part);
             if (!sprite.source.parts[part]) fail('missing starter layer ' + part);
           }
+          // The attachment figure: the released class body with racial traits. Gnomes always use it; the other races show it
+          // until their drawn body has loaded (tests/race-characters.cjs covers the drawn bodies).
+          const attached = wanted => { sprite.set(wanted); sprite.raceBody = null; sprite.cache.clear(); };
           const frames = (race, head = 'none') => {
             const pixels = [];
-            sprite.set({ ...look, race, head });
+            attached({ ...look, race, head });
             for (const [clip, info] of Object.entries(sprite.meta.clips)) {
               for (let dir = 0; dir < 8; dir++) for (let i = 0; i < info.n; i++)
                 pixels.push({ clip, dir, i, px: sprite.frame(clip, dir, i)._px });
@@ -91,7 +94,7 @@ const server = http.createServer((req, res) => {
           const helm = C.TIERS[0], headPart = 'head_' + helm;
           sprite.set({ ...look, race: 'human', head: helm });
           await sprite.source.ensure(headPart);
-          sprite.cache.clear();
+          attached({ ...look, race: 'human', head: helm });
           if (!sprite.source.parts[headPart]) fail('starter headgear did not load');
           const hattedHuman = sprite.frame()._px;
 
@@ -241,7 +244,7 @@ const server = http.createServer((req, res) => {
               if (added < 12) fail(race + ' ' + clip + '/' + dir + '/' + frame + ' has fewer than 12 visible trait pixels');
             }
             if (!marked) fail(race + ' frontal idle shows no pale markings');
-            sprite.set({ ...look, race, head: helm });
+            attached({ ...look, race, head: helm });
             const hatted = sprite.frame()._px;
             for (let j = 3; j < hatted.length; j += 4) {
               if (hatted[j] !== hattedHuman[j]) fail(race + ' traits protrude through equipped headgear');

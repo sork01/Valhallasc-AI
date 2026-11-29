@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.17.0",
+    "date": "2026-11-29",
+    "new": [],
+    "changed": [
+      "Humans, Mothkin and Tidekin have been drawn again for every class, with new bodies, faces and hair. Equipment fits them as before.",
+      "Humans now fall stiff and flat when defeated. Mothkin and Tidekin have a new flat fall of their own.",
+      "Mothkin now have drawn wings and Tidekin drawn tails, which stay over a worn cloak."
+    ],
+    "removed": []
+  },
+  {
     "version": "1.16.2",
     "date": "2026-11-28",
     "new": [],

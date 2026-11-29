@@ -98,6 +98,7 @@
    "orrery-slime-art",
    "pavilion-slime-art",
    "playable-race-art",
+   "race-characters",
    "priest-art",
    "prism-slime-art",
    "raid-pack-gear-art",
