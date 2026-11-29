@@ -30,8 +30,8 @@ In a desktop browser the first draw of a dressed Gnome frame with seven pieces t
 a Human; cached frames cost nothing.
 
 Until the Gnome body, its fit table and (for a death) the worn pieces' death art have arrived, the old attachment figure
-is shown at its old .76/.67 size. A drawn frame carries its own scale (`canvas._scale`) and Gnome head point
-(`canvas._head`, for portraits).
+is shown at its old .76/.67 size. A drawn frame carries its own scale (`canvas._scale`), Gnome head point
+(`canvas._head`, for portraits) and saddle lift (`canvas._seat`, rig units: MountArt raises the shorter-hipped rider).
 
 Regenerate on the project host with `spritemaker/data/exports/gnome-gear-20261129/export_gnome.py <class> [--female]`
 (archived in `scripts/race-art/gnome-gear-20261129/`), then `python3 scripts/install_race_art.py --update`.
@@ -58,7 +58,7 @@ the class bodies from `scripts/make_*_sprites.py` does not touch these race file
   pixel for pixel.
 - `bash scripts/test-touch-bounded.sh tests/race-characters.cjs` pins every frame of every class's starting look for
   the four races, the death and fit-table gates, and writes portrait and mounted pictures to `test-results/`.
-  `MUTATE=gate|human|over|fit|gnome` must fail. `RECORD=1` re-records after an intended art change.
+  `MUTATE=gate|human|over|fit|gnome|seat` must fail. `RECORD=1` re-records after an intended art change.
 - `tests/playable-race-art.cjs` covers the attachment figure (Gnomes, and the others while loading).
 
 ## Known limits

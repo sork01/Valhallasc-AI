@@ -2,7 +2,7 @@
 // Gnome wears the Human's equipment pictures, moved onto its body by magesprite's fitGear.
 //   bash scripts/test-touch-bounded.sh tests/race-characters.cjs
 // tests/fixtures/race-characters.txt pins every frame of each class's starting look; it was recorded (RECORD=1) after the
-// same compositor drew all 30 saved SpriteMaker characters pixel for pixel. MUTATE=gate|human|over|fit|gnome must fail.
+// same compositor drew all 30 saved SpriteMaker characters pixel for pixel. MUTATE=gate|human|over|fit|gnome|seat must fail.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -22,6 +22,7 @@ const faults = {
   over: ['if (overPart && !tuck) chosen.splice(', 'if (false) chosen.splice('],
   fit: ["if (fit && !isBody(part)) f = this.source.fitted(", 'if (false) f = this.source.fitted('],
   gnome: ["portraitAbove: 29, body: 'gnome', fall: 'human', fit: true },", 'portraitAbove: 29 },'],
+  seat: ['canvas._seat = fit ? FIT_SEAT : 0;', 'canvas._seat = 0;'],
 };
 const server = http.createServer((req, res) => {
   if (req.url === '/') {
@@ -127,6 +128,23 @@ const server = http.createServer((req, res) => {
           g.fillStyle = '#fff'; g.fillText(name + ' ' + gender + ' ' + race, 140, 14);
           sheet.push(picture.toDataURL('image/png').split(',')[1]);
         }
+        // A mounted Gnome sits on the saddle, not in the horse: its head shows only a little lower than a Human's.
+        const art = window.MountArt, [fw, fh] = sprite.meta.frame;
+        const blank = { _px: new Uint8ClampedArray(fw * fh * 4), _z: new Uint16Array(fw * fh) };
+        const pixels = canvas => new Uint32Array(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.buffer);
+        const tops = async race => {
+          sprite.set({ ...look, race }); await bodies(race); sprite.cache.clear();
+          return Array.from({ length: 8 }, (_, dir) => {
+            const rider = sprite.frame('idle', dir, 0);
+            const bare = pixels(art.compose(blank, 'horse', 'idle', dir, 0, 0)), ridden = pixels(art.compose(rider, 'horse', 'idle', dir, 0, 0, rider._scale));
+            const at = ridden.findIndex((value, i) => value !== bare[i]);
+            if (at < 0) fail(race + ' rider is hidden on the horse');
+            return Math.floor(at / fw);
+          });
+        };
+        const humanTops = await tops('human'), gnomeTops = await tops('gnome');
+        const lower = gnomeTops.map((row, dir) => row - humanTops[dir]);
+        if (lower.some(rows => rows < -4 || rows > 14)) fail('the mounted Gnome sits at the wrong height, rows below the Human: ' + lower.join());
         sprite.set({ ...look, race: undefined }); await bodies('human'); sprite.cache.clear();
         const legacy = die();
         sprite.set({ ...look, race: 'human' }); sprite.cache.clear();

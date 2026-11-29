@@ -74,12 +74,14 @@
     }
     const raise = m.raise + (m.bob[clip][i] || 0), shift = Math.round(raise * COSE * PX), lift = raise * 32;
     const px = rider._px, rz = rider._z;
+    // A rider whose hips sit lower than the saddle was built for (the drawn Gnome) is lifted whole, in rig units.
+    const seat = rider._seat || 0, rise = Math.round(seat * COSE * PX);
     // Resize just the rider about the saddle's cut plane. Keep color and depth on the same source pixel.
     const seatZ = m.cut - m.raise, seatY = AY - seatZ * COSE * PX, seatDepth = (512 - seatZ * .5) * 64;
     const columns = widthScale === 1 ? null :
       Int16Array.from({ length: FW }, (_, x) => Math.floor(AX + (x + .5 - AX) / widthScale));
     for (let y = 0; y < FH; y++) {
-      const ny = y + SHIFT - shift; if (ny < 0 || ny >= CH) continue;
+      const ny = y + SHIFT - shift - rise; if (ny < 0 || ny >= CH) continue;
       const sourceY = heightScale === 1 ? y : Math.floor(seatY + (y + .5 - seatY) / heightScale);
       if (sourceY < 0 || sourceY >= FH) continue;
       const up = (AY - y) / PX;
@@ -89,9 +91,9 @@
         const s = sourceY * FW + sourceX;
         if (!px[s * 4 + 3]) continue;
         const enc = seatDepth + (rz[s] - seatDepth) * heightScale;
-        const world = COSE * up - .5 * (enc / 64 - 512) + raise;
+        const world = COSE * up - .5 * (enc / 64 - 512) + raise + seat;
         if (world < m.cut) continue;
-        const dst = ny * FW + x, depth = enc - lift;
+        const dst = ny * FW + x, depth = enc - lift - seat * 32;
         if (depth > z[dst]) continue;
         z[dst] = depth;
         if (weaponMask) weaponMask[dst] = enchant.mask[s];

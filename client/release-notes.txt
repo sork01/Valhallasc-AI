@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.18.1",
+    "date": "2026-11-30",
+    "new": [],
+    "changed": [
+      "Mounted Gnomes now sit on top of the saddle instead of sinking into their mount."
+    ],
+    "removed": []
+  },
+  {
     "version": "1.18.0",
     "date": "2026-11-29",
     "new": [],

@@ -530,6 +530,8 @@
     }
     return [left, top, right, bottom];
   }
+  // The Gnome's hips are this many rig units below the Human's (37 against 18.14): MountArt lifts the rider by it.
+  const FIT_SEAT = 18.86;
   const FIT_LOOSE = 16;      // in the dressed Gnome, bits this small that touch nothing are leftovers of the move
   function fitGear(fit, key, part, f, fw, fh) {
     const pose = fit.frames[key], slot = part.split('_')[0], nearer = FIT_NEARER[slot] || 0;
@@ -1062,6 +1064,7 @@
       canvas._px = out.data; canvas._z = nearest;     // the colours and depths, for MountArt to lay the rider into a mount
       canvas._scale = fit ? NORMAL_BODY_SCALE : this.bodyScale;      // a drawn Gnome body is already Gnome sized
       canvas._head = fit ? this.source.fits[race].portrait : null;
+      canvas._seat = fit ? FIT_SEAT : 0;
       if (this.cache.size >= 96) this.cache.delete(this.cache.keys().next().value);
       this.cache.set(stored, canvas); return canvas;
     }
