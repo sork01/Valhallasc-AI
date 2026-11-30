@@ -289,12 +289,12 @@
     "span_warden": "spr_mx3aodfq_0lawn",
     "span_weaver": "spr_mx3aodtn_7r9f5",
     "span_archon": "spr_mx3aoe7x_z9ivl",
-    "keel_crab": "0d388beb96b65af8",
-    "keel_deckhand": "e679482c03191623",
-    "keel_lantern": "5d9c94921707e831",
-    "keel_cargomaw": "c05448b9243d4434",
-    "keel_bosun": "d5a9cd7f76fd59ac",
-    "keel_captain": "e0fbac39f1a9e736",
+    "keel_crab": "spr_mx3ccdjx_xz6vt",
+    "keel_deckhand": "spr_mx3cce8c_s00bj",
+    "keel_lantern": "spr_mx3cceum_uy04g",
+    "keel_cargomaw": "spr_mx3ccfnf_x129d",
+    "keel_bosun": "spr_mx3ccgfj_g6757",
+    "keel_captain": "spr_mx3cchcm_qp7eb",
     "null_hauler": "4fe1c5e26eb58f13",
     "null_breaker": "061f884379fa4fd7",
     "null_coil": "86e4febf8ac3bafe",
@@ -437,12 +437,12 @@
     "span_warden": 63,
     "span_weaver": 64,
     "span_archon": 67,
-    "keel_crab": 45,
-    "keel_deckhand": 52,
+    "keel_crab": 46,
+    "keel_deckhand": 54,
     "keel_lantern": 88,
-    "keel_cargomaw": 61,
-    "keel_bosun": 54,
-    "keel_captain": 53,
+    "keel_cargomaw": 65,
+    "keel_bosun": 57,
+    "keel_captain": 56,
     "null_hauler": 70,
     "null_breaker": 60,
     "null_coil": 74,
@@ -1946,6 +1946,42 @@
       "updatedAt": "2026-11-30T13:22:13.785Z",
       "name": "Valhalla Bifrost Archon Vaelor — Shattered Span Redraw (192×160)",
       "variant": null
+    },
+    "keel_crab": {
+      "id": "spr_mx3ccdjx_xz6vt",
+      "updatedAt": "2026-11-30T14:12:43.782Z",
+      "name": "Valhalla Copperclaw Scavenger — Longship Redraw (176×172)",
+      "variant": null
+    },
+    "keel_deckhand": {
+      "id": "spr_mx3cce8c_s00bj",
+      "updatedAt": "2026-11-30T14:06:00.230Z",
+      "name": "Valhalla Drowned Deckhand — Longship Redraw (176×172)",
+      "variant": null
+    },
+    "keel_lantern": {
+      "id": "spr_mx3cceum_uy04g",
+      "updatedAt": "2026-11-30T14:46:25.290Z",
+      "name": "Valhalla Bilge Lantern — Longship Redraw (176×172)",
+      "variant": null
+    },
+    "keel_cargomaw": {
+      "id": "spr_mx3ccfnf_x129d",
+      "updatedAt": "2026-11-30T14:06:02.273Z",
+      "name": "Valhalla Gullveig, the Cargo Maw — Longship Redraw (176×172)",
+      "variant": null
+    },
+    "keel_bosun": {
+      "id": "spr_mx3ccgfj_g6757",
+      "updatedAt": "2026-11-30T14:06:03.470Z",
+      "name": "Valhalla Bosun Brinehook — Longship Redraw (176×172)",
+      "variant": null
+    },
+    "keel_captain": {
+      "id": "spr_mx3cchcm_qp7eb",
+      "updatedAt": "2026-11-30T14:06:04.371Z",
+      "name": "Valhalla Captain Svala Nineknots — Longship Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -1961,6 +1997,12 @@
     "span_caster": true,
     "span_warden": true,
     "span_weaver": true,
-    "span_archon": true
+    "span_archon": true,
+    "keel_crab": true,
+    "keel_deckhand": true,
+    "keel_lantern": true,
+    "keel_cargomaw": true,
+    "keel_bosun": true,
+    "keel_captain": true
   }
 }

@@ -595,7 +595,9 @@
     "spritemaker_nornroot_barrow_witness": "spr_mx39ketu_v4jgh",
     "spritemaker_nornroot_dungeon_repair_41": "spr_mx39kev6_bfqzv",
     "spritemaker_span_witness": "spr_mx3awo9d_hthyj",
-    "spritemaker_span_dungeon_repair_42": "spr_mx3awoad_33mgb"
+    "spritemaker_span_dungeon_repair_42": "spr_mx3awoad_33mgb",
+    "spritemaker_keel_witness": "spr_mx3ci2xa_6ptex",
+    "spritemaker_keel_dungeon_repair_43": "spr_mx3ci2ym_0fqx1"
   },
   "designs": {
     "sentinel": {
@@ -12035,6 +12037,62 @@
         "cloth2": "#b96e45",
         "cloth3": "#d9af99"
       }
+    },
+    "spritemaker_keel_witness": {
+      "general": false,
+      "name": "Edda, the Last Lookout",
+      "materials": {
+        "skin0": "#768b83",
+        "skin1": "#9db8ae",
+        "skin2": "#bfe0d4",
+        "skin3": "#cce6dd",
+        "hair0": "#3b4e4a",
+        "hair1": "#58756f",
+        "hair2": "#759c94",
+        "hair3": "#9ebab4",
+        "cloth0": "#3c564c",
+        "cloth1": "#5e8676",
+        "cloth2": "#86bfa9",
+        "cloth3": "#bcdcd0"
+      },
+      "species": "merfolk",
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    "spritemaker_keel_dungeon_repair_43": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#677c6c",
+        "skin1": "#88a48f",
+        "skin2": "#a6c8ae",
+        "skin3": "#b8d3be",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "species": "merfolk",
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
     }
   },
   "tops": {
@@ -12604,7 +12662,9 @@
     "spritemaker_nornroot_barrow_witness": 80,
     "spritemaker_nornroot_dungeon_repair_41": 75,
     "spritemaker_span_witness": 89,
-    "spritemaker_span_dungeon_repair_42": 73
+    "spritemaker_span_dungeon_repair_42": 73,
+    "spritemaker_keel_witness": 89,
+    "spritemaker_keel_dungeon_repair_43": 73
   },
   "bounds": {
     "sentinel": [
@@ -16008,6 +16068,18 @@
       17,
       72,
       91
+    ],
+    "spritemaker_keel_witness": [
+      13,
+      1,
+      78,
+      90
+    ],
+    "spritemaker_keel_dungeon_repair_43": [
+      13,
+      17,
+      77,
+      90
     ]
   },
   "sourceHistory": {
@@ -16345,7 +16417,9 @@
     "barrow_witness": "spritemaker_nornroot_barrow_witness",
     "dungeon_repair_41": "spritemaker_nornroot_dungeon_repair_41",
     "span_witness": "spritemaker_span_witness",
-    "dungeon_repair_42": "spritemaker_span_dungeon_repair_42"
+    "dungeon_repair_42": "spritemaker_span_dungeon_repair_42",
+    "keel_witness": "spritemaker_keel_witness",
+    "dungeon_repair_43": "spritemaker_keel_dungeon_repair_43"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -17835,6 +17909,18 @@
       "updatedAt": "2026-11-30T13:25:46.373Z",
       "sourceSha256": "6823c0f08f6276e119c538cf724261a17dd368cdd80da22760c0d5c448ce6640",
       "atlasSha256": "192be3c870b2b75a3182698fd29fa510d3343f2100342bdb3c0ce47930f69f9c"
+    },
+    "spritemaker_keel_witness": {
+      "id": "spr_mx3ci2xa_6ptex",
+      "updatedAt": "2026-11-30T14:10:24.740Z",
+      "sourceSha256": "25f59e4f087d4c657cc930a9736c2b30597193300473375f0ffaa869b7fbb0b6",
+      "atlasSha256": "a07e79bf5dc817f06c6522ae010a015d0d419a868284cfc8506317431a1eb530"
+    },
+    "spritemaker_keel_dungeon_repair_43": {
+      "id": "spr_mx3ci2ym_0fqx1",
+      "updatedAt": "2026-11-30T14:10:24.786Z",
+      "sourceSha256": "600c76687ab4adb9bdcc3ba2fa6b3145ef6b77d48f6517ab882d97e1bac16f64",
+      "atlasSha256": "c476a11b85a69e218e33c6269ff3d4206610dde6492d91dd59f39446b35c2bed"
     }
   }
 }

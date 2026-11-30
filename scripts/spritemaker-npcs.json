@@ -7988,6 +7988,84 @@
       "zones": [
         42
       ]
+    },
+    {
+      "key": "keel_witness",
+      "design": "spritemaker_keel_witness",
+      "project": "spr_mx3ci2xa_6ptex",
+      "name": "Edda, the Last Lookout",
+      "updatedAt": "2026-11-30T14:10:24.740Z",
+      "projectSha256": "25f59e4f087d4c657cc930a9736c2b30597193300473375f0ffaa869b7fbb0b6",
+      "atlasRgbaSha256": "1b033d3a7bec1930b7dc255daeb50aa679815e5cc8fa392d7665986c5c6a1c05",
+      "npcIds": [
+        "keel_witness"
+      ],
+      "materials": {
+        "skin0": "#768b83",
+        "skin1": "#9db8ae",
+        "skin2": "#bfe0d4",
+        "skin3": "#cce6dd",
+        "hair0": "#3b4e4a",
+        "hair1": "#58756f",
+        "hair2": "#759c94",
+        "hair3": "#9ebab4",
+        "cloth0": "#3c564c",
+        "cloth1": "#5e8676",
+        "cloth2": "#86bfa9",
+        "cloth3": "#bcdcd0"
+      },
+      "spirit": false,
+      "zones": [
+        43
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "keel_dungeon_repair_43",
+      "design": "spritemaker_keel_dungeon_repair_43",
+      "project": "spr_mx3ci2ym_0fqx1",
+      "name": "Repair Smith",
+      "updatedAt": "2026-11-30T14:10:24.786Z",
+      "projectSha256": "600c76687ab4adb9bdcc3ba2fa6b3145ef6b77d48f6517ab882d97e1bac16f64",
+      "atlasRgbaSha256": "d4fed26d3e3cbb7fbd85e290f3fa080b6e6f675b8fe3f5358df7874a091d2fa5",
+      "npcIds": [
+        "dungeon_repair_43"
+      ],
+      "materials": {
+        "skin0": "#677c6c",
+        "skin1": "#88a48f",
+        "skin2": "#a6c8ae",
+        "skin3": "#b8d3be",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        43
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
     }
   ]
 }

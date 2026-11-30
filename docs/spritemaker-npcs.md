@@ -1,5 +1,25 @@
 # SpriteMaker townsfolk
 
+## The Drowned Longship (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
+stays 1.18.1). The public game is unchanged. **Both people inside the Longship are merfolk** (owner's answer,
+2026-11-30).
+
+250 pinned designs now serve 332 placements. This batch adds two: Edda, the Last Lookout (`keel_witness`) and the
+Longship's Repair Smith (`dungeon_repair_43`). The entrance guides Ragna and Orri already had merfolk art from the Rán's
+Deep batch. The Meeting Stone keeps its art.
+
+Anatomy and `swim` geometry match the Rán's Deep merfolk; skin and tail colours are new per person. Edda keeps the
+authored teal braid, hood colour and NPC cloth, and the small feather of her earlier art; a brass spyglass, a torn red
+signal pennant and a lookout's whistle set her apart from Ragna. The smith keeps the authored bald head, brown hair and
+rust cloth plus the goggles and hammer of the shared art, with a salvaged porthole on the back, one copper gauntlet, a
+dark leather apron and a coil of caulking rope. It is its own design: the other redrawn smiths keep theirs and the
+remaining dungeon smiths and the Chained Forge smith keep the shared `smith` art.
+
+In game both now float and wave their tails, like the Deep's people. World data and text are unchanged. Editable sources:
+SpriteMaker `data/exports/longship-npcs-20261130/`. Not reviewed in a hand-played session.
+
 ## The Shattered Span (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label

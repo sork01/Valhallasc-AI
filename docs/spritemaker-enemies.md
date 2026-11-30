@@ -1,5 +1,30 @@
 # SpriteMaker enemy artwork — 1.16.1 candidate
 
+## The Drowned Longship (2026-11-30, silent update)
+
+The six Longship enemies (Copperclaw Scavenger, Drowned Deckhand, Bilge Lantern, Gullveig, Bosun Brinehook and Captain
+Svala) are pinned SpriteMaker projects, bringing the registry to 95 sheets from 92 projects and 90 sequential walk
+cycles. They live in the shared `cathedral` bank, so only these six entries are exported (`cathedral kind:keel_...`).
+Native 176×172 frames, anchor (88,164) and the bank's per-clip rates (6/10/12/10/8 fps) are unchanged. Health-bar tops
+change: crab 45→46, deckhand 52→54, cargomaw 61→65, bosun 54→57, captain 53→56 (the lantern stays 88). Idle sizes stay
+within a few pixels of the earlier art; the earlier figures faced the viewer, the new ones face their target in
+three-quarter or side view, so idle hitboxes follow the new silhouettes. Names, stats, scales and encounter rules are
+unchanged. The Longship has no boss helpers.
+
+The Bilge Lantern is the only flyer: every living key stays at least 12 px above the anchor row, and its flame gutters
+out while the rigid cage lands on its side. The Bosun's line is drawn from his fist to the grapnel's eye ring in every
+key; he is rooted in game (speed 0), so his walk loop is installed but normally unseen. Captain Svala keeps both hands on
+her anchor's shank, and her braid is tied in nine knots. The Cargo Maw's lid now hinges at the back, so its jaws open
+toward its target.
+
+`longship_slime_redraw.py` (and so `make_longship_sprites.py` and `dungeon_cel.py longship`) exports and verifies only
+these six pinned sheets and refuses build/refresh. `tests/longship-slime-art.cjs` runs the shared SpriteMaker contract
+for the six sheets. `tests/longship-materials.py` was rewritten for the new art; `MUTATE_MATERIAL=<kind>` substitutes the
+living idle frame for that corpse and fails for each of the six. `rollback_longship_art.py` and `longship_slime_review.py`
+belong to the PixelFlow art and were not run; to undo this batch, revert its commit. A few keys lose up to three pixel
+rows at the floor line (Scavenger corpse, one Bosun cast key, four Captain keys). Editable sources: SpriteMaker
+`data/exports/longship-20261130/`.
+
 ## The Shattered Span (2026-11-30, silent update)
 
 The six Shattered Span enemies (Prism Lynx, Bifrost Sentinel, Arcane Refractor, Torstein, Sunniva and Vaelor) are pinned

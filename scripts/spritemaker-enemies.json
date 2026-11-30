@@ -4509,6 +4509,312 @@
       },
       "walkCycle": true,
       "atlasSha256": "3e2dbc5885291a6c9061a149f6aaab473857054491c1f071c859fd5e54b2cc6e"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "keel_crab",
+      "atlas": "cathedral_keel_crab.png",
+      "project": "spr_mx3ccdjx_xz6vt",
+      "variant": null,
+      "updatedAt": "2026-11-30T14:12:43.782Z",
+      "projectSha256": "c1190a4128c3f05af6ad594979398f660c445998990ed47bfd2ebad13a157d4d",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "0cdffb2998f8568ac4650ce844ac654e0c322ee507be3fd7c36523273d4de276"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "keel_deckhand",
+      "atlas": "cathedral_keel_deckhand.png",
+      "project": "spr_mx3cce8c_s00bj",
+      "variant": null,
+      "updatedAt": "2026-11-30T14:06:00.230Z",
+      "projectSha256": "dd8e3ccf6309ea884fb18d49b736d9d1f7594d5f7adc29d3572c3fd6d4f20428",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "83d9bf58b5202c51a6bb9b3b062944a8f486fad74b67b431c1ec27e4f0bbc459"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "keel_lantern",
+      "atlas": "cathedral_keel_lantern.png",
+      "project": "spr_mx3cceum_uy04g",
+      "variant": null,
+      "updatedAt": "2026-11-30T14:46:25.290Z",
+      "projectSha256": "3030bc0217cd2c9c440f62c24b1397969678f004cc4246753ef8e3481bf63d21",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "485157a68ebdaa8db9dd7f8dd98ab95625390097db9ddb30c57025b72aef737a"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "keel_cargomaw",
+      "atlas": "cathedral_keel_cargomaw.png",
+      "project": "spr_mx3ccfnf_x129d",
+      "variant": null,
+      "updatedAt": "2026-11-30T14:06:02.273Z",
+      "projectSha256": "375f71c9cf7728d4fd27a75138f7df7679cda1e2682cb42b84c0efdbe99ac1d5",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "80f5bc2b3c5256c4ee2996cac2c011a97e1cc54167f509153903580301415cf0"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "keel_bosun",
+      "atlas": "cathedral_keel_bosun.png",
+      "project": "spr_mx3ccgfj_g6757",
+      "variant": null,
+      "updatedAt": "2026-11-30T14:06:03.470Z",
+      "projectSha256": "a114b7a77c66ffb2d6105af6dd5e2d5ecd26b3be8454aabbeb352f95962d2886",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "62717dff8978c5a3627ef8fd30f8618e24ca1d104b254c1fa50ea24a53d73022"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "keel_captain",
+      "atlas": "cathedral_keel_captain.png",
+      "project": "spr_mx3cchcm_qp7eb",
+      "variant": null,
+      "updatedAt": "2026-11-30T14:06:04.371Z",
+      "projectSha256": "dd32e68dc132db1476ad17b48a1c98d3e3c7cdeb391846203d727474004bec83",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "0a063f08cd0beaa612dacb1e1aec49e9c39aea29390988680e94f8c59174f307"
     }
   ]
 }

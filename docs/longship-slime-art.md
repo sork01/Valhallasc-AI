@@ -1,5 +1,14 @@
 # Drowned Longship enemy artwork (private candidate)
 
+## SpriteMaker redraws (2026-11-30, ValhallaSprites test branch)
+
+On `feat/spritemaker-zone-enemies` the six Longship enemies are pinned SpriteMaker projects, replacing the art described
+below. Names, native 176×172 frames, anchor (88,164) and the Cathedral bank's clip rates are unchanged; see
+[spritemaker-enemies.md](spritemaker-enemies.md). `longship_slime_redraw.py` (and so `make_longship_sprites.py` and
+`dungeon_cel.py longship`) now only exports and verifies those pinned sheets and refuses build and refresh.
+`longship_slime_review.py` and `rollback_longship_art.py` belong to the PixelFlow art and were not run. Everything below is
+the history of that earlier art, still what the public game shows.
+
 Owner accepted all enemy sprites on 2026-11-12. Integrated for Beta 1.44.0; see
 [the combined release](enemy-sprites-release.md). The private-candidate status
 below records the original review stage and is superseded by that approval.

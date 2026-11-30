@@ -1,78 +1,90 @@
 #!/usr/bin/env python3
-"""Semantic material checks on exported Longship art, with idle-as-corpse mutations."""
-import hashlib,json,os,sys
-# Release-gate only: these compare against the pre-slice backup, which cannot hold once later art slices have shipped.
-GATE = __import__('os').environ.get('SLICE_RELEASE_GATE') == '1'
+"""Semantic deaths in the installed Drowned Longship SpriteMaker sheets: each corpse keeps what its material would keep and
+loses what died. MUTATE_MATERIAL=<kind> substitutes the living idle frame for that corpse and must fail."""
+import json
+import os
 from pathlib import Path
-import numpy as np
 from PIL import Image
-ROOT=Path(__file__).resolve().parents[1]
-BACKUP=Path('/media/raid/valhallasc-data/longship-slime-original-20261111')
-sys.path.insert(0,str(ROOT/'scripts'))
-import longship_slime_redraw as R
-from rollback_longship_art import without_longship
-meta=json.loads(R.MANIFEST.read_text())
-base=json.loads((BACKUP/'client/assets/cathedral.txt').read_text())
-checks=0
+
+ROOT = Path(__file__).resolve().parents[1]
+meta = json.loads((ROOT / 'client/assets/cathedral.txt').read_text())
+KINDS = ['keel_crab', 'keel_deckhand', 'keel_lantern', 'keel_cargomaw', 'keel_bosun', 'keel_captain']
+checks = 0
 
 
-def check(value,label):
+def check(value, label):
     global checks
-    assert value,label
-    checks+=1
+    assert value, label
+    checks += 1
     print(f'{checks}: {label}')
 
 
-def cell(kind,clip,n):
-    w,h,_,_=R.kindframe.frame_of(meta,kind)
-    row=meta['clips'][clip]['row']
-    return np.array(Image.open(R.atlas_path(kind)).convert('RGBA').crop((n*w,row*h,(n+1)*w,(row+1)*h)))
+def cell(kind, clip, n):
+    w, h = meta['kindFrames'][kind]['frame']
+    atlas = Image.open(ROOT / f'client/assets/cathedral_{kind}.png').convert('RGBA')
+    row = meta['clips'][clip]['row']
+    return atlas.crop((n * w, row * h, (n + 1) * w, (row + 1) * h))
 
 
-def material(im,ramp):
-    colors=np.array([list(bytes.fromhex(R.PALETTE[i][1:])) for i in ramp])
-    return (im[:,:,None,:3]==colors).all(-1).any(-1)&(im[:,:,3]>0)
+def count(image, colours):
+    wanted = {tuple(bytes.fromhex(c[1:])) for c in colours}
+    return sum(1 for p in image.getdata() if p[3] and p[:3] in wanted)
 
 
-def bounds(mask):
-    y,x=np.nonzero(mask)
-    assert len(y),'material vanished'
-    return int(x.min()),int(y.min()),int(x.max()),int(y.max())
+def size(image):
+    x0, y0, x1, y1 = image.getbbox()
+    return x1 - x0, y1 - y0
 
 
-if GATE: check(without_longship(meta)==without_longship(base),'all 140 unrelated Cathedral kinds and manifest fields preserved')
-hashes=json.loads((BACKUP/'manifest.txt').read_text())['unrelatedPngs']
-if GATE: check(all(hashlib.sha256((R.ASSETS/name).read_bytes()).hexdigest()==digest for name,digest in hashes.items()),f'all {len(hashes)} unrelated native PNGs unchanged')
-selected=os.environ.get('LONGSHIP_MATERIAL_KINDS',','.join(R.KINDS)).split(',')
-assert selected and all(k in R.KINDS for k in selected)
-for kind in selected:
-    w,h,ax,ay=R.kindframe.frame_of(meta,kind)
-    check((w,h,ax,ay)==R.kind_frame(kind),f'{kind}: declared frame and anchor')
-    attacks=[cell(kind,'attack',n) for n in range(8)]
-    deaths=[cell(kind,'die',n) for n in range(8)]
-    check(len({im.tobytes() for im in attacks})==len({im.tobytes() for im in deaths})==8,f'{kind}: eight distinct attacks and deaths')
-    lows=[bounds(im[:,:,3]>0)[3] for im in deaths]
-    check(lows[-1]==ay and all(a<=b for a,b in zip(lows,lows[1:])),f'{kind}: death grounded or descends monotonically')
-    idle,dead=cell(kind,'idle',0),deaths[-1]
-    if os.environ.get('MUTATE_MATERIAL')==kind:dead=idle.copy()
-    ib,db=bounds(idle[:,:,3]>0),bounds(dead[:,:,3]>0)
-    height=lambda bb:bb[3]-bb[1]+1
-    width=lambda bb:bb[2]-bb[0]+1
-    if kind=='keel_crab':
-        check(height(db)<height(ib)*.85,'Scavenger: shell tips sideways and jointed legs fold')
-        check(material(dead,R.models.COPPER).sum()>material(idle,R.models.COPPER).sum()*.65,'Scavenger: intact copper shell and pincers retain volume')
-        check(material(idle,R.AMBER).sum()>0 and material(dead,R.AMBER).sum()==0,'Scavenger: stalk eyes go dark')
-    elif kind=='keel_cargomaw':
-        check(width(db)<width(ib)*.92,'Cargo Maw: legs buckle inward around the tipped rigid chest')
-        check(material(dead,R.models.WOOD).sum()>material(idle,R.models.WOOD).sum()*.70,'Cargo Maw: wooden chest stays solid')
-        check(material(idle,R.TEAL).sum()>material(dead,R.TEAL).sum()*1.2,'Cargo Maw: lockhole eyes darken and limbs fold')
-    elif kind=='keel_lantern':
-        check(height(db)<height(ib)*.70 and width(db)>width(ib)*1.2,'Bilge Lantern: cage falls sideways onto the floor')
-        check(material(dead,R.models.COPPER).sum()>material(idle,R.models.COPPER).sum()*.65,'Bilge Lantern: rigid copper cage and handle remain intact')
-        glow=[int(material(im,R.TEAL+R.PEARL).sum()) for im in deaths]
-        check(glow[0]>100 and glow[-1]==0 and all(a>=b for a,b in zip(glow,glow[1:])) and material(dead,R.TEAL+R.PEARL).sum()==0,'Bilge Lantern: flame extinguishes monotonically, no glowing corpse')
+# Ramps and lights as authored in the pinned SpriteMaker sources.
+COPPER = ['#6a2c10', '#a04c1e', '#d87830', '#f8ac58', '#ffe0a8']
+AMBER_EYES = ['#b8600a', '#ffb024', '#fff2b4']
+SEA_EYES = ['#0c9c90', '#44f4d8', '#eafffa']
+NAVY = ['#101c46', '#1c3070', '#2c4c9e', '#4c78cc', '#a4c4f4']
+SALT_WOOD = ['#24100b', '#3e1e12', '#5c301a', '#824a26']
+FLAME = ['#0b6f7c', '#17b8b0', '#46f2d6', '#b2ffee', '#eefffb']
+GOLD_HOARD = ['#946410', '#cc941c', '#f4c440']
+TONGUE = ['#ae263a', '#e64852', '#ff7e6e']
+IVORY = ['#ac9466', '#dcc894', '#faecc0']
+
+for kind in KINDS:
+    check(meta['kindFrames'][kind] == {'frame': [176, 172], 'anchor': [88, 164]}, f'{kind}: declared frame and anchor')
+    for clip in ('attack', 'die'):
+        check(len({cell(kind, clip, n).tobytes() for n in range(8)}) == 8, f'{kind}: eight distinct {clip} keys')
+    idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
+    if os.environ.get('MUTATE_MATERIAL') == kind:
+        dead = idle.copy()
+    lows = [cell(kind, 'die', n).getbbox()[3] - 1 for n in range(8)]
+    check(lows[-1] == 164 and all(a <= b for a, b in zip(lows, lows[1:])), f'{kind}: the death only sinks and the corpse rests on the ground row')
+    (iw, ih), (dw, dh) = size(idle), size(dead)
+    if kind == 'keel_crab':
+        check(dh < ih * .8 and dw >= iw, 'Scavenger: it settles on its belly with the legs slid out, without rolling over')
+        check(count(dead, COPPER) > count(idle, COPPER) * .65, 'Scavenger: the rigid copper carapace and claws keep their volume')
+        check(count(idle, AMBER_EYES) > 0 and count(dead, AMBER_EYES) == 0, 'Scavenger: both stalk eyes go dark')
+    elif kind == 'keel_deckhand':
+        check(dh < ih * .5 and dw > iw * 1.4, 'Deckhand: the body lies flat on its back')
+        check(count(dead, NAVY) > count(idle, NAVY) * .45 and count(dead, COPPER) > count(idle, COPPER) * .7, 'Deckhand: the jumper and the cleaver remain')
+        check(count(idle, SEA_EYES) > 0 and count(dead, SEA_EYES) == 0, 'Deckhand: both socket lights go out')
+    elif kind == 'keel_lantern':
+        for clip, spec in meta['clips'].items():
+            if clip != 'die':
+                assert all(cell(kind, clip, n).getbbox()[3] - 1 <= 152 for n in range(spec['n'])), (clip, 'a living lantern touches down')
+        check(True, 'Lantern: every living key flies at least 12 pixels above the ground row')
+        # the first death key is the white hit flash, which recolours the whole sprite
+        glow = [count(cell(kind, 'die', n), FLAME) for n in range(1, 8)]
+        check(glow[0] > 100 and glow[-1] == 0 and all(a >= b for a, b in zip(glow, glow[1:])), 'Lantern: the flame only gutters down and goes out')
+        check(count(idle, FLAME) > 100 and count(dead, FLAME) == 0, 'Lantern: no living light is left in the corpse')
+        check(dh < ih * .7 and dw > iw * 1.3, 'Lantern: the rigid cage lands on its side')
+        check(count(dead, COPPER) > count(idle, COPPER) * .65, 'Lantern: the copper cage stays intact')
+    elif kind == 'keel_cargomaw':
+        check(dh < ih * .9 and dw > iw * 1.1, 'Cargo Maw: the legs give way and splay under the landed chest')
+        check(count(dead, SALT_WOOD) > count(idle, SALT_WOOD) * .7, 'Cargo Maw: the wooden chest stays solid')
+        check(count(idle, AMBER_EYES) > 0 and count(dead, AMBER_EYES) == 0, 'Cargo Maw: both keyhole eyes go dark')
+        check(count(idle, TONGUE) > 0 and count(dead, TONGUE) == 0 and count(dead, GOLD_HOARD) > count(idle, GOLD_HOARD), 'Cargo Maw: the lid shuts over the tongue and the hoard spills out')
     else:
-        check(height(db)<height(ib)*.80,f'{kind}: crew body and carried weapon lie sideways')
-        check(material(dead,R.models.NAVY).sum()>200 and len(set(map(tuple,dead[material(dead,R.models.NAVY),:3])))>=4,f'{kind}: coat and limbs retain shaded volume')
-        check(material(dead,R.models.SEA).sum()>material(idle,R.models.SEA).sum()*.65,f'{kind}: drowned face and articulated hands remain physical')
+        check(dh < ih * .6 and dw > iw * 1.4, f'{kind}: the body lies flat')
+        check(count(dead, NAVY) > count(idle, NAVY) * .6 and count(dead, COPPER) > count(idle, COPPER) * .7, f'{kind}: the navy coat and the copper weapon remain')
+        check(count(idle, SEA_EYES) > 0 and count(dead, SEA_EYES) == 0, f'{kind}: the eye light goes out')
+        if kind == 'keel_captain':
+            check(count(dead, IVORY) > count(idle, IVORY) * .8, 'Captain: the knotted braid and jabot stay readable')
 print(f'longship-materials: {checks} checks')
