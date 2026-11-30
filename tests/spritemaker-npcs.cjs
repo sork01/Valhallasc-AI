@@ -13,7 +13,15 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 26); assert.equal(Object.keys(meta.npcOverrides).length, 33);
+  assert.equal(catalog.entries.length, 97); assert.equal(Object.keys(meta.npcOverrides).length, 117);
+  // 26 Greenmeadow, 45 Skaldholm and 26 Wyrdwood designs; the Travel Master, Spirit Guide and Fisher also serve the later towns.
+  const world = read('world/map.txt'), expected = { 0: 33, 4: 47, 6: 37 };
+  for (const [zone, count] of Object.entries(expected)) {
+    const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
+    assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
+    assert.deepEqual(people.filter(n => !meta.npcOverrides[n.id] && !['mailbox', 'stone'].includes(n.art) && !n.id.startsWith('festival_')).map(n => n.id), [], 'zone ' + zone + ' people without a drawing');
+  }
+  assert(!meta.npcOverrides.spirit_guide_1_0, 'other zones keep their procedural Spirit Guide');
   let steady = 0, covered = 0, standing = 0;
   for (const e of catalog.entries) {
     const p = read('scripts/spritemaker-projects/' + e.project + '.json');

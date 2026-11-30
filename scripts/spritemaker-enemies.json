@@ -1,5 +1,5 @@
 {
-  "description": "Pinned SpriteMaker projects imported 2026-11-28; legacy PixelFlow sources are retained for history.",
+  "description": "Pinned SpriteMaker projects imported 2026-11-28; legacy PixelFlow sources are retained for history. Wyrdwood added 2026-11-30.",
   "entries": [
     {
       "bank": "cathedral",
@@ -1907,6 +1907,414 @@
         }
       },
       "atlasSha256": "b9a2ea6bdac1faad99cae68e3e8deae8173ab4984252fec4f6144f6aea54fd28",
+      "walkCycle": true
+    },
+    {
+      "bank": "wyrd",
+      "kind": "boar",
+      "atlas": "wyrd_boar.png",
+      "project": "spr_mx2sy7tf_195gn",
+      "variant": null,
+      "updatedAt": "2026-11-30T05:17:38.281Z",
+      "projectSha256": "1c3fbea67afb38e535bb0692fce326bd7b0bef6137313b9b335b1e3ae242c388",
+      "frame": [
+        110,
+        74
+      ],
+      "anchor": [
+        47,
+        68
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "atlasSha256": "bc48989c480c86bd6a4954dc4a1da3012f6cfc79ebb55330ccf5c02daec80dae",
+      "walkCycle": true
+    },
+    {
+      "bank": "wyrd",
+      "kind": "crow",
+      "atlas": "wyrd_crow.png",
+      "project": "spr_mx2sy81f_4g2k5",
+      "variant": null,
+      "updatedAt": "2026-11-30T05:03:05.763Z",
+      "projectSha256": "ba47bc81d604f9b9f7a9e74ccb7e9ddc70b8b244609ce1a5e159ff9b30a77ff7",
+      "frame": [
+        124,
+        76
+      ],
+      "anchor": [
+        50,
+        70
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "atlasSha256": "5c06dca9da2ce5eb48c579ab443597c6618dee536baddcacd48811c11c223c4c",
+      "walkCycle": true
+    },
+    {
+      "bank": "wyrd",
+      "kind": "troll",
+      "atlas": "wyrd_troll.png",
+      "project": "spr_mx2sy88e_j6dud",
+      "variant": null,
+      "updatedAt": "2026-11-30T05:03:05.991Z",
+      "projectSha256": "f02a86107f992b896d4e899be11d325dbcf488dd217ba03f779fc42346f04454",
+      "frame": [
+        144,
+        112
+      ],
+      "anchor": [
+        52,
+        106
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "atlasSha256": "8b28e1e0bc9755365255fc807fed80c8b4b464d1c14fb6225a904e468c9ed350",
+      "walkCycle": true
+    },
+    {
+      "bank": "wyrd",
+      "kind": "weaver",
+      "atlas": "wyrd_weaver.png",
+      "project": "spr_mx2sy8en_6i9t1",
+      "variant": null,
+      "updatedAt": "2026-11-30T05:17:39.033Z",
+      "projectSha256": "7f7b110258a91309fb7314a1a319b6879387ab8dfdb42c2c1d3eb92420a93c46",
+      "frame": [
+        144,
+        98
+      ],
+      "anchor": [
+        45,
+        92
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "atlasSha256": "46510f89448bb070f3b7e2b5caadc4109ddb9e4fcd495bee381a0a093644e602",
+      "walkCycle": true
+    },
+    {
+      "bank": "wyrd",
+      "kind": "ram",
+      "atlas": "wyrd_ram.png",
+      "project": "spr_mx2sy8ly_nw69r",
+      "variant": null,
+      "updatedAt": "2026-11-30T05:03:06.550Z",
+      "projectSha256": "129eb8b2475e5783a8bc0174abcde2618b9f1a435f393cef799f7e34c4567ce3",
+      "frame": [
+        130,
+        74
+      ],
+      "anchor": [
+        56,
+        68
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "atlasSha256": "7dd249ab0ea8ea5a9fcd79059008f22275aacbedce5f6928963428710d1a7a21",
+      "walkCycle": true
+    },
+    {
+      "bank": "wyrd",
+      "kind": "oakhorn",
+      "atlas": "wyrd_oakhorn.png",
+      "project": "spr_mx2sy8uc_ndlc5",
+      "variant": null,
+      "updatedAt": "2026-11-30T05:17:39.313Z",
+      "projectSha256": "f09cabadeaa777639e722e7f828b5666b711a275e9fbb82682199d674b3cdd06",
+      "frame": [
+        124,
+        104
+      ],
+      "anchor": [
+        45,
+        98
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "atlasSha256": "0505e8f34d287a469bc46a9d0d643341eac4dd424a74690c9cbdd05c10cb2829",
+      "walkCycle": true
+    },
+    {
+      "bank": "wyrd",
+      "kind": "hrungnir",
+      "atlas": "wyrd_hrungnir.png",
+      "project": "spr_mx2sy906_ndmve",
+      "variant": null,
+      "updatedAt": "2026-11-30T05:17:39.563Z",
+      "projectSha256": "dffcd90a66321e96e7671c299a18459ec9e2f69967aca20fc2c29a149ec6befb",
+      "frame": [
+        132,
+        108
+      ],
+      "anchor": [
+        58,
+        102
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "atlasSha256": "4023dab0381afa2e2f6418e7c7df05c7055ad05ed3f8f7d2e005098f5d2164bc",
+      "walkCycle": true
+    },
+    {
+      "bank": "wyrdelites",
+      "kind": "hangedking",
+      "atlas": "wyrdelites_hangedking.png",
+      "project": "spr_mx2sy95v_fl0d9",
+      "variant": null,
+      "updatedAt": "2026-11-30T05:03:07.322Z",
+      "projectSha256": "eab0489aaa8e3830ec9098fe10409b6ecda9e6d6e6c444172a54882e19669ed2",
+      "frame": [
+        184,
+        164
+      ],
+      "anchor": [
+        70,
+        156
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "atlasSha256": "93a9d5cc98f8d97ad8f8829c32ec95bda79af22e0ac012f6db7ddee331515662",
       "walkCycle": true
     }
   ]

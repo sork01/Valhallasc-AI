@@ -180,6 +180,20 @@ After merging or selecting this exact branch commit, use
 restart is needed. Until that happens, the previous public release remains live.
 For client rollback, select the release recorded as previous by the helper.
 
+## Wyrdwood (2026-11-30, silent update)
+
+No version bump or release note (owner); the label stays 1.18.1. The seven Wyrdwood monsters and the Hanged King are now pinned SpriteMaker projects (banks `wyrd`, `wyrdelites`),
+bringing the registry to 46 sheets from 43 projects and 41 sequential walk cycles. Native frames, anchors and clip
+rates are unchanged; health-bar tops and idle hitboxes follow the new silhouettes. `wyrd_slime_redraw.py` and
+`wyrd_elite_redraw.py` route export/verify to the pinned sources and refuse build/refresh; the first slime pass
+(`wyrd_slime_v1_redraw.py`, still imported as the Painter module) may no longer overwrite the manifest. The old
+`scripts/rollback_wyrd_art.py` restores pre-SpriteMaker art and was not rerun.
+
+The game plays idle keys 0,1,2,1,0,5 (3 = blink); walk effects have a period of 4 or 8. Known art criticism: dark
+against the forest ground (boar, crow, Oakhorn, Hrungnir most), weak stride reading on the troll and Hrungnir, a
+gliding Wyrdweaver, and a few action/death keys clipped by some pixels at the ground line. The Empty Seat foe
+`es_foe_06` standing in Wyrdwood still borrows Chained Forge art. Townsfolk: `docs/spritemaker-npcs.md`.
+
 ## Greenmeadow NPC follow-up — 1.16.2
 
 The same branch and manual test client now include the owner's requested

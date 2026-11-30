@@ -1333,8 +1333,7 @@ if __name__ == '__main__':
     command = sys.argv[1] if len(sys.argv) > 1 else 'preview'
     if '--replace' in sys.argv:
         raise SystemExit('--replace is refused; edit the saved sources and export.')
-    commands = dict(preview=current.preview, build=current.build,
-                    legs=current.repair_legs, export=current.export, verify=current.verify)
+    commands = dict(preview=current.preview, build=current.build, export=current.export, verify=current.verify)
     if command not in commands:
-        raise SystemExit('Usage: make_wyrd_sprites.py preview | build | legs | export | verify')
+        raise SystemExit('Usage: make_wyrd_sprites.py preview | build | export | verify')
     commands[command]()

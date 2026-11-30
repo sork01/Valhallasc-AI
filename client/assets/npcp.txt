@@ -373,7 +373,78 @@
     "spritemaker_meadow_alchemy_alderhaven": "spr_mx0vdidg_fmzfp",
     "spritemaker_meadow_alder_enchanting": "spr_mx0vdie6_woe4z",
     "spritemaker_meadow_fisher": "spr_mx0vdiet_54onv",
-    "spritemaker_meadow_spirit": "spr_mx0veeuo_ig9gj"
+    "spritemaker_meadow_spirit": "spr_mx0veeuo_ig9gj",
+    "spritemaker_skald_captain": "spr_mx2q5y88_2rvhl",
+    "spritemaker_skald_steward": "spr_mx2q5yh1_zuqz6",
+    "spritemaker_skald_banker_skaldholm": "spr_mx2q5yi0_e69hp",
+    "spritemaker_skald_herald": "spr_mx2q5yj4_1gui7",
+    "spritemaker_skald_alchemist": "spr_mx2q5ykw_me0g0",
+    "spritemaker_skald_guildmaster": "spr_mx2q5ym6_z2g25",
+    "spritemaker_skald_healer": "spr_mx2q5ynx_2c3id",
+    "spritemaker_skald_bard": "spr_mx2q5yox_6wnuc",
+    "spritemaker_skald_librarian": "spr_mx2q5ypw_nxrkc",
+    "spritemaker_skald_stonewarden": "spr_mx2q5yqr_gh5eh",
+    "spritemaker_skald_gate_guard_w": "spr_mx2q5yrn_okuaq",
+    "spritemaker_skald_gate_guard_e": "spr_mx2q5ysu_mm8fr",
+    "spritemaker_skald_baker": "spr_mx2q5ytm_iel84",
+    "spritemaker_skald_fishmonger": "spr_mx2q5yul_r666w",
+    "spritemaker_skald_flowers": "spr_mx2q5yvi_8ms8n",
+    "spritemaker_skald_cobbler": "spr_mx2q5ywf_4o7g6",
+    "spritemaker_skald_washer": "spr_mx2q5yxj_1fiym",
+    "spritemaker_skald_grandfather": "spr_mx2q5yyf_9q5aa",
+    "spritemaker_skald_scribe": "spr_mx2q5yze_2rxq3",
+    "spritemaker_skald_innkeeper": "spr_mx2q5z05_jkg52",
+    "spritemaker_skald_acolyte": "spr_mx2q5z15_fsih7",
+    "spritemaker_skald_drunk": "spr_mx2q5z25_z8efy",
+    "spritemaker_skald_lamp_boy": "spr_mx2q5z2r_169yc",
+    "spritemaker_skald_kid_lotta": "spr_mx2q5z3d_gkn52",
+    "spritemaker_skald_kid_pelle": "spr_mx2q5z4b_886mf",
+    "spritemaker_skald_kid_ebba": "spr_mx2q5z52_0nhom",
+    "spritemaker_skald_kid_anton": "spr_mx2q5z5x_c42ud",
+    "spritemaker_skald_watch_avenue": "spr_mx2q5z6m_y8ory",
+    "spritemaker_skald_watch_avenue2": "spr_mx2q5z78_ma14h",
+    "spritemaker_skald_couple_a": "spr_mx2q5z87_3833u",
+    "spritemaker_skald_couple_b": "spr_mx2q5z9a_2gbpe",
+    "spritemaker_skald_courier": "spr_mx2q5zab_p4te9",
+    "spritemaker_skald_peddler": "spr_mx2q5zbc_op8tm",
+    "spritemaker_skald_pilgrim": "spr_mx2q5zc4_tcsfd",
+    "spritemaker_skald_apprentice_bard": "spr_mx2q5zcs_3skhu",
+    "spritemaker_skald_smith": "spr_mx2q5zdg_vfive",
+    "spritemaker_skald_apprentice": "spr_mx2q5zec_7vh4i",
+    "spritemaker_skald_stable": "spr_mx2q5zfb_5htbo",
+    "spritemaker_skald_painter": "spr_mx2q5zg6_umxf0",
+    "spritemaker_skald_gardener": "spr_mx2q5zgs_pnhc4",
+    "spritemaker_skald_weaver": "spr_mx2q5zhg_w8coc",
+    "spritemaker_skald_watch_trade": "spr_mx2q5zi6_e7s5r",
+    "spritemaker_skald_watch_wall": "spr_mx2q5ziy_efy1i",
+    "spritemaker_skald_transmog": "spr_mx2q5zjm_dek0s",
+    "spritemaker_skald_enchanting": "spr_mx2q5zkd_naxkk",
+    "spritemaker_wyrd_warden": "spr_mx2t285p_it8r4",
+    "spritemaker_wyrd_healer": "spr_mx2t286k_1uefq",
+    "spritemaker_wyrd_trader": "spr_mx2t287h_azhpp",
+    "spritemaker_wyrd_forester": "spr_mx2t288l_lfo1h",
+    "spritemaker_wyrd_wright": "spr_mx2t289g_zu8bo",
+    "spritemaker_wyrd_bard": "spr_mx2t28a4_atssa",
+    "spritemaker_wyrd_beekeeper": "spr_mx2t28ar_v6vuy",
+    "spritemaker_wyrd_captain": "spr_mx2t28be_rluen",
+    "spritemaker_wyrd_beacon": "spr_mx2t28c2_x0f71",
+    "spritemaker_wyrd_mender": "spr_mx2t28cq_ngzvb",
+    "spritemaker_wyrd_quartermaster": "spr_mx2t28de_jnjsx",
+    "spritemaker_wyrd_loremaster": "spr_mx2t28e1_0ckjt",
+    "spritemaker_wyrd_windspeaker": "spr_mx2t28eq_elmv7",
+    "spritemaker_wyrd_smith": "spr_mx2t28fd_yet4r",
+    "spritemaker_wyrd_eydis": "spr_mx2t28g0_5sps8",
+    "spritemaker_wyrd_barrow_guide": "spr_mx2t28gm_0b9ey",
+    "spritemaker_wyrd_barrow_scribe": "spr_mx2t28h6_0qaap",
+    "spritemaker_wyrd_gf_hild": "spr_mx2t28hu_q1rp5",
+    "spritemaker_wyrd_gf_orm": "spr_mx2t28ik_8f9bi",
+    "spritemaker_wyrd_gf_trader": "spr_mx2t28j6_mlbuw",
+    "spritemaker_wyrd_rw_dagny": "spr_mx2t28js_vpsi2",
+    "spritemaker_wyrd_rw_fenn": "spr_mx2t28kd_r5arn",
+    "spritemaker_wyrd_rw_trader": "spr_mx2t28l5_ratkm",
+    "spritemaker_wyrd_hm_sunniva": "spr_mx2t28m5_kriz1",
+    "spritemaker_wyrd_hm_loom": "spr_mx2t28n4_d4r6p",
+    "spritemaker_wyrd_hm_trader": "spr_mx2t28o7_bolu6"
   },
   "designs": {
     "sentinel": {
@@ -7277,6 +7348,1284 @@
         "skin3": "#254a60"
       },
       "species": "spirit"
+    },
+    "spritemaker_skald_captain": {
+      "general": false,
+      "name": "Captain Ingrid Stormwatch",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#655125",
+        "hair1": "#977a38",
+        "hair2": "#c9a24a",
+        "hair3": "#d9be80",
+        "cloth0": "#283240",
+        "cloth1": "#3e4e64",
+        "cloth2": "#58708f",
+        "cloth3": "#a3b0c1"
+      }
+    },
+    "spritemaker_skald_steward": {
+      "general": false,
+      "name": "Steward Halden Voss",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#454545",
+        "hair1": "#686868",
+        "hair2": "#8a8a8a",
+        "hair3": "#adadad",
+        "cloth0": "#372948",
+        "cloth1": "#563f70",
+        "cloth2": "#7b5aa0",
+        "cloth3": "#b6a4cb"
+      }
+    },
+    "spritemaker_skald_banker_skaldholm": {
+      "general": false,
+      "name": "Hakon Vaultwarden",
+      "materials": {
+        "skin0": "#8d725c",
+        "skin1": "#ba977a",
+        "skin2": "#e3b895",
+        "skin3": "#e9c6aa",
+        "hair0": "#5d5952",
+        "hair1": "#8b867b",
+        "hair2": "#b9b2a4",
+        "hair3": "#cec9bf",
+        "cloth0": "#313946",
+        "cloth1": "#4c596d",
+        "cloth2": "#6d7f9c",
+        "cloth3": "#afb9c9"
+      }
+    },
+    "spritemaker_skald_herald": {
+      "general": false,
+      "name": "Herald Bran Oakenshield",
+      "materials": {
+        "skin0": "#907259",
+        "skin1": "#be9776",
+        "skin2": "#e8b890",
+        "skin3": "#edc6a6",
+        "hair0": "#352518",
+        "hair1": "#503824",
+        "hair2": "#6a4a30",
+        "hair3": "#97806e",
+        "cloth0": "#4f2121",
+        "cloth1": "#7b3434",
+        "cloth2": "#b04a4a",
+        "cloth3": "#d49b9b"
+      }
+    },
+    "spritemaker_skald_alchemist": {
+      "general": false,
+      "name": "Alchemist Orsolya Quill",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#6c6860",
+        "hair1": "#a29c90",
+        "hair2": "#d8d0c0",
+        "hair3": "#e4ded3",
+        "cloth0": "#243e37",
+        "cloth1": "#376155",
+        "cloth2": "#4f8a7a",
+        "cloth3": "#9ebfb6"
+      }
+    },
+    "spritemaker_skald_guildmaster": {
+      "general": false,
+      "name": "Guildmaster Tobias Greaves",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#2b2b2b",
+        "hair1": "#404040",
+        "hair2": "#555555",
+        "hair3": "#888888",
+        "cloth0": "#483a1d",
+        "cloth1": "#705a2d",
+        "cloth2": "#a08040",
+        "cloth3": "#cbb996"
+      }
+    },
+    "spritemaker_skald_healer": {
+      "general": false,
+      "name": "Sister Liv Ashdown",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#757470",
+        "hair1": "#b0aea7",
+        "hair2": "#eae8df",
+        "hair3": "#f0efe9",
+        "cloth0": "#67655f",
+        "cloth1": "#a09d94",
+        "cloth2": "#e4e0d4",
+        "cloth3": "#f0eee7"
+      }
+    },
+    "spritemaker_skald_bard": {
+      "general": false,
+      "name": "Bard Eira Songweaver",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#582815",
+        "hair1": "#843c20",
+        "hair2": "#b0502a",
+        "hair3": "#c8856a",
+        "cloth0": "#5a2f1a",
+        "cloth1": "#8c4929",
+        "cloth2": "#c8683a",
+        "cloth3": "#e1ac93"
+      }
+    },
+    "spritemaker_skald_librarian": {
+      "general": false,
+      "name": "Archivist Fenwick Dale",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#686868",
+        "hair1": "#9b9b9b",
+        "hair2": "#cfcfcf",
+        "hair3": "#dddddd",
+        "cloth0": "#30374f",
+        "cloth1": "#4a557b",
+        "cloth2": "#6a7ab0",
+        "cloth3": "#adb6d4"
+      }
+    },
+    "spritemaker_skald_stonewarden": {
+      "general": false,
+      "name": "Stonewarden Magnus Hale",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#747474",
+        "hair1": "#aeaeae",
+        "hair2": "#e8e8e8",
+        "hair3": "#efefef",
+        "cloth0": "#293745",
+        "cloth1": "#3f556c",
+        "cloth2": "#5a7a9a",
+        "cloth3": "#a4b6c7"
+      }
+    },
+    "spritemaker_skald_gate_guard_w": {
+      "general": false,
+      "name": "Guardsman Orm",
+      "materials": {
+        "skin0": "#87664e",
+        "skin1": "#b28667",
+        "skin2": "#d9a47e",
+        "skin3": "#e1b698",
+        "hair0": "#1d1511",
+        "hair1": "#2c201a",
+        "hair2": "#3a2a22",
+        "hair3": "#756a64",
+        "cloth0": "#283240",
+        "cloth1": "#3e4e64",
+        "cloth2": "#58708f",
+        "cloth3": "#a3b0c1"
+      }
+    },
+    "spritemaker_skald_gate_guard_e": {
+      "general": false,
+      "name": "Guardswoman Sigrun",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#452515",
+        "hair1": "#683820",
+        "hair2": "#8a4a2a",
+        "hair3": "#ad806a",
+        "cloth0": "#283240",
+        "cloth1": "#3e4e64",
+        "cloth2": "#58708f",
+        "cloth3": "#a3b0c1"
+      }
+    },
+    "spritemaker_skald_baker": {
+      "general": false,
+      "name": "Baker Hild",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#584528",
+        "hair1": "#84683c",
+        "hair2": "#b08a50",
+        "hair3": "#c8ad85",
+        "cloth0": "#66573e",
+        "cloth1": "#9f8761",
+        "cloth2": "#e3c18a",
+        "cloth3": "#f0ddbf"
+      }
+    },
+    "spritemaker_skald_fishmonger": {
+      "general": false,
+      "name": "Fishmonger Gunnar",
+      "materials": {
+        "skin0": "#87664e",
+        "skin1": "#b28667",
+        "skin2": "#d9a47e",
+        "skin3": "#e1b698",
+        "hair0": "#352518",
+        "hair1": "#503824",
+        "hair2": "#6a4a30",
+        "hair3": "#97806e",
+        "cloth0": "#30404c",
+        "cloth1": "#4a6476",
+        "cloth2": "#6a8fa8",
+        "cloth3": "#adc1cf"
+      }
+    },
+    "spritemaker_skald_flowers": {
+      "general": false,
+      "name": "Flower-girl Maja",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#655125",
+        "hair1": "#977a38",
+        "hair2": "#c9a24a",
+        "hair3": "#d9be80",
+        "cloth0": "#684851",
+        "cloth1": "#a1707e",
+        "cloth2": "#e6a0b4",
+        "cloth3": "#f1cbd6"
+      }
+    },
+    "spritemaker_skald_cobbler": {
+      "general": false,
+      "name": "Cobbler Wik",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#2b2b2b",
+        "hair1": "#404040",
+        "hair2": "#555555",
+        "hair3": "#888888",
+        "cloth0": "#3e3021",
+        "cloth1": "#614a34",
+        "cloth2": "#8a6a4a",
+        "cloth3": "#bfad9b"
+      }
+    },
+    "spritemaker_skald_washer": {
+      "general": false,
+      "name": "Washerwoman Berta",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#3d2d1e",
+        "hair1": "#5c442d",
+        "hair2": "#7a5a3c",
+        "hair3": "#a28c77",
+        "cloth0": "#454f58",
+        "cloth1": "#6c7b89",
+        "cloth2": "#9ab0c4",
+        "cloth3": "#c7d4df"
+      }
+    },
+    "spritemaker_skald_grandfather": {
+      "general": false,
+      "name": "Old Sten",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#747474",
+        "hair1": "#aeaeae",
+        "hair2": "#e8e8e8",
+        "hair3": "#efefef",
+        "cloth0": "#373e45",
+        "cloth1": "#55616c",
+        "cloth2": "#7a8a9a",
+        "cloth3": "#b6bfc7"
+      }
+    },
+    "spritemaker_skald_scribe": {
+      "general": false,
+      "name": "Scribe Tomas",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#452d15",
+        "hair1": "#684420",
+        "hair2": "#8a5a2a",
+        "hair3": "#ad8c6a",
+        "cloth0": "#3e4030",
+        "cloth1": "#61644a",
+        "cloth2": "#8a8f6a",
+        "cloth3": "#bfc1ad"
+      }
+    },
+    "spritemaker_skald_innkeeper": {
+      "general": false,
+      "name": "Innkeeper Dagny",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#582815",
+        "hair1": "#843c20",
+        "hair2": "#b0502a",
+        "hair3": "#c8856a",
+        "cloth0": "#563a21",
+        "cloth1": "#865a34",
+        "cloth2": "#c0804a",
+        "cloth3": "#dcb99b"
+      }
+    },
+    "spritemaker_skald_acolyte": {
+      "general": false,
+      "name": "Acolyte Ivar",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#352518",
+        "hair1": "#503824",
+        "hair2": "#6a4a30",
+        "hair3": "#97806e",
+        "cloth0": "#615e56",
+        "cloth1": "#979286",
+        "cloth2": "#d8d0c0",
+        "cloth3": "#eae5dc"
+      }
+    },
+    "spritemaker_skald_drunk": {
+      "general": false,
+      "name": "Rolf the Merry",
+      "materials": {
+        "skin0": "#907259",
+        "skin1": "#be9776",
+        "skin2": "#e8b890",
+        "skin3": "#edc6a6",
+        "hair0": "#452515",
+        "hair1": "#683820",
+        "hair2": "#8a4a2a",
+        "hair3": "#ad806a",
+        "cloth0": "#483729",
+        "cloth1": "#70553f",
+        "cloth2": "#a07a5a",
+        "cloth3": "#cbb6a4"
+      }
+    },
+    "spritemaker_skald_lamp_boy": {
+      "general": false,
+      "name": "Lamplighter Kjell",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#452d15",
+        "hair1": "#684420",
+        "hair2": "#8a5a2a",
+        "hair3": "#ad8c6a",
+        "cloth0": "#5a4c21",
+        "cloth1": "#8c7634",
+        "cloth2": "#c8a84a",
+        "cloth3": "#e1cf9b"
+      }
+    },
+    "spritemaker_skald_kid_lotta": {
+      "general": false,
+      "name": "Lotta",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#655125",
+        "hair1": "#977a38",
+        "hair2": "#c9a24a",
+        "hair3": "#d9be80",
+        "cloth0": "#684851",
+        "cloth1": "#a1707e",
+        "cloth2": "#e6a0b4",
+        "cloth3": "#f1cbd6"
+      }
+    },
+    "spritemaker_skald_kid_pelle": {
+      "general": false,
+      "name": "Pelle",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#452d15",
+        "hair1": "#684420",
+        "hair2": "#8a5a2a",
+        "hair3": "#ad8c6a",
+        "cloth0": "#37485e",
+        "cloth1": "#557092",
+        "cloth2": "#7aa0d0",
+        "cloth3": "#b6cbe5"
+      }
+    },
+    "spritemaker_skald_kid_ebba": {
+      "general": false,
+      "name": "Ebba",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#352518",
+        "hair1": "#503824",
+        "hair2": "#6a4a30",
+        "hair3": "#97806e",
+        "cloth0": "#615632",
+        "cloth1": "#97864e",
+        "cloth2": "#d8c070",
+        "cloth3": "#eadcb0"
+      }
+    },
+    "spritemaker_skald_kid_anton": {
+      "general": false,
+      "name": "Anton",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#1d1511",
+        "hair1": "#2c201a",
+        "hair2": "#3a2a22",
+        "hair3": "#756a64",
+        "cloth0": "#375641",
+        "cloth1": "#558665",
+        "cloth2": "#7ac090",
+        "cloth3": "#b6dcc2"
+      }
+    },
+    "spritemaker_skald_watch_avenue": {
+      "general": false,
+      "name": "Watchman Eskil",
+      "materials": {
+        "skin0": "#87664e",
+        "skin1": "#b28667",
+        "skin2": "#d9a47e",
+        "skin3": "#e1b698",
+        "hair0": "#1d1511",
+        "hair1": "#2c201a",
+        "hair2": "#3a2a22",
+        "hair3": "#756a64",
+        "cloth0": "#283240",
+        "cloth1": "#3e4e64",
+        "cloth2": "#58708f",
+        "cloth3": "#a3b0c1"
+      }
+    },
+    "spritemaker_skald_watch_avenue2": {
+      "general": false,
+      "name": "Watchwoman Rakel",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#582815",
+        "hair1": "#843c20",
+        "hair2": "#b0502a",
+        "hair3": "#c8856a",
+        "cloth0": "#283240",
+        "cloth1": "#3e4e64",
+        "cloth2": "#58708f",
+        "cloth3": "#a3b0c1"
+      }
+    },
+    "spritemaker_skald_couple_a": {
+      "general": false,
+      "name": "Merchant Ragna",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#3d2d1e",
+        "hair1": "#5c442d",
+        "hair2": "#7a5a3c",
+        "hair3": "#a28c77",
+        "cloth0": "#4f3241",
+        "cloth1": "#7b4e65",
+        "cloth2": "#b07090",
+        "cloth3": "#d4b0c2"
+      }
+    },
+    "spritemaker_skald_couple_b": {
+      "general": false,
+      "name": "Merchant Leif",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#454545",
+        "hair1": "#686868",
+        "hair2": "#8a8a8a",
+        "hair3": "#adadad",
+        "cloth0": "#303744",
+        "cloth1": "#4a556a",
+        "cloth2": "#6a7a98",
+        "cloth3": "#adb6c6"
+      }
+    },
+    "spritemaker_skald_courier": {
+      "general": false,
+      "name": "Courier Fia",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#655125",
+        "hair1": "#977a38",
+        "hair2": "#c9a24a",
+        "hair3": "#d9be80",
+        "cloth0": "#5e481d",
+        "cloth1": "#92702d",
+        "cloth2": "#d0a040",
+        "cloth3": "#e5cb96"
+      }
+    },
+    "spritemaker_skald_peddler": {
+      "general": false,
+      "name": "Peddler Joss",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#352518",
+        "hair1": "#503824",
+        "hair2": "#6a4a30",
+        "hair3": "#97806e",
+        "cloth0": "#453725",
+        "cloth1": "#6c5539",
+        "cloth2": "#9a7a52",
+        "cloth3": "#c7b6a0"
+      }
+    },
+    "spritemaker_skald_pilgrim": {
+      "general": false,
+      "name": "Pilgrim Ansgar",
+      "materials": {
+        "skin0": "#87664e",
+        "skin1": "#b28667",
+        "skin2": "#d9a47e",
+        "skin3": "#e1b698",
+        "hair0": "#686868",
+        "hair1": "#9b9b9b",
+        "hair2": "#cfcfcf",
+        "hair3": "#dddddd",
+        "cloth0": "#3e3730",
+        "cloth1": "#61554a",
+        "cloth2": "#8a7a6a",
+        "cloth3": "#bfb6ad"
+      }
+    },
+    "spritemaker_skald_apprentice_bard": {
+      "general": false,
+      "name": "Minstrel Pia",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#582815",
+        "hair1": "#843c20",
+        "hair2": "#b0502a",
+        "hair3": "#c8856a",
+        "cloth0": "#153e37",
+        "cloth1": "#216155",
+        "cloth2": "#2f8a7a",
+        "cloth3": "#8dbfb6"
+      }
+    },
+    "spritemaker_skald_smith": {
+      "general": false,
+      "name": "Master Smith Brunhild",
+      "materials": {
+        "skin0": "#87664e",
+        "skin1": "#b28667",
+        "skin2": "#d9a47e",
+        "skin3": "#e1b698",
+        "hair0": "#1d1511",
+        "hair1": "#2c201a",
+        "hair2": "#3a2a22",
+        "hair3": "#756a64",
+        "cloth0": "#3e3025",
+        "cloth1": "#614a39",
+        "cloth2": "#8a6a52",
+        "cloth3": "#bfada0"
+      }
+    },
+    "spritemaker_skald_apprentice": {
+      "general": false,
+      "name": "Smith’s apprentice Nils",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#1d1511",
+        "hair1": "#2c201a",
+        "hair2": "#3a2a22",
+        "hair3": "#756a64",
+        "cloth0": "#3e3730",
+        "cloth1": "#61554a",
+        "cloth2": "#8a7a6a",
+        "cloth3": "#bfb6ad"
+      }
+    },
+    "spritemaker_skald_stable": {
+      "general": false,
+      "name": "Stable-hand Greta",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3d2d15",
+        "hair1": "#5c4420",
+        "hair2": "#7a5a2a",
+        "hair3": "#a28c6a",
+        "cloth0": "#303e29",
+        "cloth1": "#4a613f",
+        "cloth2": "#6a8a5a",
+        "cloth3": "#adbfa4"
+      }
+    },
+    "spritemaker_skald_painter": {
+      "general": false,
+      "name": "Painter Lisbet",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#1d1511",
+        "hair1": "#2c201a",
+        "hair2": "#3a2a22",
+        "hair3": "#756a64",
+        "cloth0": "#4f3248",
+        "cloth1": "#7b4e70",
+        "cloth2": "#b070a0",
+        "cloth3": "#d4b0cb"
+      }
+    },
+    "spritemaker_skald_gardener": {
+      "general": false,
+      "name": "Gardener Olle",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#3d2d1e",
+        "hair1": "#5c442d",
+        "hair2": "#7a5a3c",
+        "hair3": "#a28c77",
+        "cloth0": "#2b3e2c",
+        "cloth1": "#436145",
+        "cloth2": "#5f8a62",
+        "cloth3": "#a7bfa9"
+      }
+    },
+    "spritemaker_skald_weaver": {
+      "general": false,
+      "name": "Weaver Astrid",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#2b2b2b",
+        "hair1": "#404040",
+        "hair2": "#555555",
+        "hair3": "#888888",
+        "cloth0": "#48293e",
+        "cloth1": "#703f61",
+        "cloth2": "#a05a8a",
+        "cloth3": "#cba4bf"
+      }
+    },
+    "spritemaker_skald_watch_trade": {
+      "general": false,
+      "name": "Watchman Torben",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#2b2b2b",
+        "hair1": "#404040",
+        "hair2": "#555555",
+        "hair3": "#888888",
+        "cloth0": "#283240",
+        "cloth1": "#3e4e64",
+        "cloth2": "#58708f",
+        "cloth3": "#a3b0c1"
+      }
+    },
+    "spritemaker_skald_watch_wall": {
+      "general": false,
+      "name": "Wallwatch Aslak",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#452d15",
+        "hair1": "#684420",
+        "hair2": "#8a5a2a",
+        "hair3": "#ad8c6a",
+        "cloth0": "#283240",
+        "cloth1": "#3e4e64",
+        "cloth2": "#58708f",
+        "cloth3": "#a3b0c1"
+      }
+    },
+    "spritemaker_skald_transmog": {
+      "general": false,
+      "name": "Transmog Master",
+      "materials": {
+        "skin0": "#87664e",
+        "skin1": "#b28667",
+        "skin2": "#d9a47e",
+        "skin3": "#e1b698",
+        "hair0": "#1d1511",
+        "hair1": "#2c201a",
+        "hair2": "#3a2a22",
+        "hair3": "#756a64",
+        "cloth0": "#3e3025",
+        "cloth1": "#614a39",
+        "cloth2": "#8a6a52",
+        "cloth3": "#bfada0"
+      }
+    },
+    "spritemaker_skald_enchanting": {
+      "general": false,
+      "name": "Enchanting Master",
+      "materials": {
+        "skin0": "#957c67",
+        "skin1": "#c5a488",
+        "skin2": "#f0c8a6",
+        "skin3": "#f3d3b8",
+        "hair0": "#6c6860",
+        "hair1": "#a29c90",
+        "hair2": "#d8d0c0",
+        "hair3": "#e4ded3",
+        "cloth0": "#243e37",
+        "cloth1": "#376155",
+        "cloth2": "#4f8a7a",
+        "cloth3": "#9ebfb6"
+      }
+    },
+    "spritemaker_wyrd_warden": {
+      "general": false,
+      "name": "Moot-Warden Bjorn Oakhand",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#452d1a",
+        "hair1": "#684427",
+        "hair2": "#8a5a34",
+        "hair3": "#ad8c71",
+        "cloth0": "#3e301a",
+        "cloth1": "#614a29",
+        "cloth2": "#8a6a3a",
+        "cloth3": "#bfad93"
+      }
+    },
+    "spritemaker_wyrd_healer": {
+      "general": false,
+      "name": "Hedgewife Groa",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#6c6962",
+        "hair1": "#a29e93",
+        "hair2": "#d8d2c4",
+        "hair3": "#e4e0d6",
+        "cloth0": "#2b3e2c",
+        "cloth1": "#436145",
+        "cloth2": "#5f8a62",
+        "cloth3": "#a7bfa9"
+      }
+    },
+    "spritemaker_wyrd_trader": {
+      "general": false,
+      "name": "Gunnhild Gearwright",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#453725",
+        "cloth1": "#6c5539",
+        "cloth2": "#9a7a52",
+        "cloth3": "#c7b6a0"
+      }
+    },
+    "spritemaker_wyrd_forester": {
+      "general": false,
+      "name": "Forester Ulf Longstride",
+      "materials": {
+        "skin0": "#7c5f47",
+        "skin1": "#a47e5d",
+        "skin2": "#c89a72",
+        "skin3": "#d3ae8e",
+        "hair0": "#251d15",
+        "hair1": "#382c20",
+        "hair2": "#4a3a2a",
+        "hair3": "#80756a",
+        "cloth0": "#2e3841",
+        "cloth1": "#475766",
+        "cloth2": "#667c91",
+        "cloth3": "#abb7c3"
+      }
+    },
+    "spritemaker_wyrd_wright": {
+      "general": false,
+      "name": "Ash-wright Hallveig",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#52311e",
+        "hair1": "#7b4a2d",
+        "hair2": "#a4623c",
+        "hair3": "#bf9177",
+        "cloth0": "#533423",
+        "cloth1": "#815137",
+        "cloth2": "#b8744e",
+        "cloth3": "#d8b39e"
+      }
+    },
+    "spritemaker_wyrd_bard": {
+      "general": false,
+      "name": "Starkad the Songbreaker",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#655125",
+        "hair1": "#977a38",
+        "hair2": "#c9a24a",
+        "hair3": "#d9be80",
+        "cloth0": "#4c2b30",
+        "cloth1": "#76434a",
+        "cloth2": "#a8606a",
+        "cloth3": "#cfa8ad"
+      }
+    },
+    "spritemaker_wyrd_beekeeper": {
+      "general": false,
+      "name": "Beekeeper Torunn",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#6c6962",
+        "hair1": "#a29e93",
+        "hair2": "#d8d2c4",
+        "hair3": "#e4e0d6",
+        "cloth0": "#58482b",
+        "cloth1": "#897043",
+        "cloth2": "#c4a060",
+        "cloth3": "#dfcba8"
+      }
+    },
+    "spritemaker_wyrd_captain": {
+      "general": false,
+      "name": "Warder-Captain Thyra Ironbrow",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#3d1d15",
+        "hair1": "#5c2c20",
+        "hair2": "#7a3a2a",
+        "hair3": "#a2756a",
+        "cloth0": "#283240",
+        "cloth1": "#3e4e64",
+        "cloth2": "#58708f",
+        "cloth3": "#a3b0c1"
+      }
+    },
+    "spritemaker_wyrd_beacon": {
+      "general": false,
+      "name": "Beaconkeeper Hakon",
+      "materials": {
+        "skin0": "#7c5f47",
+        "skin1": "#a47e5d",
+        "skin2": "#c89a72",
+        "skin3": "#d3ae8e",
+        "hair0": "#353535",
+        "hair1": "#505050",
+        "hair2": "#6a6a6a",
+        "hair3": "#979797",
+        "cloth0": "#623b1a",
+        "cloth1": "#985c29",
+        "cloth2": "#d9833a",
+        "cloth3": "#eabb93"
+      }
+    },
+    "spritemaker_wyrd_mender": {
+      "general": false,
+      "name": "Mother Sigrid",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#74726e",
+        "hair1": "#aeaba5",
+        "hair2": "#e8e4dc",
+        "hair3": "#efece7",
+        "cloth0": "#67655f",
+        "cloth1": "#a09d94",
+        "cloth2": "#e4e0d4",
+        "cloth3": "#f0eee7"
+      }
+    },
+    "spritemaker_wyrd_quartermaster": {
+      "general": false,
+      "name": "Quartermaster Ketil",
+      "materials": {
+        "skin0": "#7c5f47",
+        "skin1": "#a47e5d",
+        "skin2": "#c89a72",
+        "skin3": "#d3ae8e",
+        "hair0": "#251d15",
+        "hair1": "#382c20",
+        "hair2": "#4a3a2a",
+        "hair3": "#80756a",
+        "cloth0": "#453725",
+        "cloth1": "#6c5539",
+        "cloth2": "#9a7a52",
+        "cloth3": "#c7b6a0"
+      }
+    },
+    "spritemaker_wyrd_loremaster": {
+      "general": false,
+      "name": "Loremaster Vigdis Runecaller",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#454545",
+        "hair1": "#686868",
+        "hair2": "#8a8a8a",
+        "hair3": "#adadad",
+        "cloth0": "#4c3e56",
+        "cloth1": "#766186",
+        "cloth2": "#a88ac0",
+        "cloth3": "#cfbfdc"
+      }
+    },
+    "spritemaker_wyrd_windspeaker": {
+      "general": false,
+      "name": "Windspeaker Aud",
+      "materials": {
+        "skin0": "#7c5f47",
+        "skin1": "#a47e5d",
+        "skin2": "#c89a72",
+        "skin3": "#d3ae8e",
+        "hair0": "#6c6962",
+        "hair1": "#a29e93",
+        "hair2": "#d8d2c4",
+        "hair3": "#e4e0d6",
+        "cloth0": "#30404c",
+        "cloth1": "#4a6476",
+        "cloth2": "#6a8fa8",
+        "cloth3": "#adc1cf"
+      }
+    },
+    "spritemaker_wyrd_smith": {
+      "general": false,
+      "name": "Bolli Anvilbreaker",
+      "materials": {
+        "skin0": "#7c5f47",
+        "skin1": "#a47e5d",
+        "skin2": "#c89a72",
+        "skin3": "#d3ae8e",
+        "hair0": "#1d1d1d",
+        "hair1": "#2c2c2c",
+        "hair2": "#3a3a3a",
+        "hair3": "#757575",
+        "cloth0": "#3e3e42",
+        "cloth1": "#616166",
+        "cloth2": "#8a8a92",
+        "cloth3": "#bfbfc3"
+      }
+    },
+    "spritemaker_wyrd_eydis": {
+      "general": false,
+      "name": "Eydis Mapwright",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#452515",
+        "hair1": "#683820",
+        "hair2": "#8a4a2a",
+        "hair3": "#ad806a",
+        "cloth0": "#4c3e56",
+        "cloth1": "#766186",
+        "cloth2": "#a88ac0",
+        "cloth3": "#cfbfdc"
+      }
+    },
+    "spritemaker_wyrd_barrow_guide": {
+      "general": false,
+      "name": "Runa Threadreader",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#625a4d",
+        "hair1": "#938774",
+        "hair2": "#c4b49a",
+        "hair3": "#d6cbb8",
+        "cloth0": "#514560",
+        "cloth1": "#7f6b96",
+        "cloth2": "#b599d6",
+        "cloth3": "#d6c7e8"
+      }
+    },
+    "spritemaker_wyrd_barrow_scribe": {
+      "general": false,
+      "name": "Egil Spindlekeeper",
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#40332a",
+        "hair1": "#604d3e",
+        "hair2": "#806653",
+        "hair3": "#a69487",
+        "cloth0": "#56492f",
+        "cloth1": "#867249",
+        "cloth2": "#bfa368",
+        "cloth3": "#dcccac"
+      }
+    },
+    "spritemaker_wyrd_gf_hild": {
+      "general": false,
+      "name": "Gallows-Warden Hild Ropewalker",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#151519",
+        "hair1": "#202026",
+        "hair2": "#2a2a32",
+        "hair3": "#6a6a70",
+        "cloth0": "#37303e",
+        "cloth1": "#554a61",
+        "cloth2": "#7a6a8a",
+        "cloth3": "#b6adbf"
+      }
+    },
+    "spritemaker_wyrd_gf_orm": {
+      "general": false,
+      "name": "Orm Crowfriend",
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#3d3d3d",
+        "hair1": "#5c5c5c",
+        "hair2": "#7a7a7a",
+        "hair3": "#a2a2a2",
+        "cloth0": "#292930",
+        "cloth1": "#3f3f4a",
+        "cloth2": "#5a5a6a",
+        "cloth3": "#a4a4ad"
+      }
+    },
+    "spritemaker_wyrd_gf_trader": {
+      "general": false,
+      "name": "Sigrun Stitchwife",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#54341d",
+        "hair1": "#7e4e2c",
+        "hair2": "#a8683a",
+        "hair3": "#c29575",
+        "cloth0": "#4c371f",
+        "cloth1": "#765530",
+        "cloth2": "#a87a45",
+        "cloth3": "#cfb699"
+      }
+    },
+    "spritemaker_wyrd_rw_dagny": {
+      "general": false,
+      "name": "Warder Dagny Stormhand",
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#5c4d35",
+        "hair1": "#8a7450",
+        "hair2": "#b89a6a",
+        "hair3": "#cdb897",
+        "cloth0": "#293745",
+        "cloth1": "#3f556c",
+        "cloth2": "#5a7a9a",
+        "cloth3": "#a4b6c7"
+      }
+    },
+    "spritemaker_wyrd_rw_fenn": {
+      "general": false,
+      "name": "Fenn Ramsong",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1d15",
+        "hair1": "#442c20",
+        "hair2": "#5a3a2a",
+        "hair3": "#8c756a",
+        "cloth0": "#3e3729",
+        "cloth1": "#61553f",
+        "cloth2": "#8a7a5a",
+        "cloth3": "#bfb6a4"
+      }
+    },
+    "spritemaker_wyrd_rw_trader": {
+      "general": false,
+      "name": "Ragna Hornbuyer",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#452515",
+        "hair1": "#683820",
+        "hair2": "#8a4a2a",
+        "hair3": "#ad806a",
+        "cloth0": "#373e48",
+        "cloth1": "#556170",
+        "cloth2": "#7a8aa0",
+        "cloth3": "#b6bfcb"
+      }
+    },
+    "spritemaker_wyrd_hm_sunniva": {
+      "general": false,
+      "name": "Hold-Keeper Sunniva Coldhearth",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#686868",
+        "hair1": "#9b9b9b",
+        "hair2": "#cfcfcf",
+        "hair3": "#dddddd",
+        "cloth0": "#37374c",
+        "cloth1": "#555576",
+        "cloth2": "#7a7aa8",
+        "cloth3": "#b6b6cf"
+      }
+    },
+    "spritemaker_wyrd_hm_loom": {
+      "general": false,
+      "name": "Eirik Loomwatch",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#15151d",
+        "hair1": "#20202c",
+        "hair2": "#2a2a3a",
+        "hair3": "#6a6a75",
+        "cloth0": "#3e3045",
+        "cloth1": "#614a6c",
+        "cloth2": "#8a6a9a",
+        "cloth3": "#bfadc7"
+      }
+    },
+    "spritemaker_wyrd_hm_trader": {
+      "general": false,
+      "name": "Thorgrim Tindertrader",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1d25",
+        "hair1": "#442c38",
+        "hair2": "#5a3a4a",
+        "hair3": "#8c7580",
+        "cloth0": "#30303e",
+        "cloth1": "#4a4a61",
+        "cloth2": "#6a6a8a",
+        "cloth3": "#adadbf"
+      }
     }
   },
   "tops": {
@@ -7624,7 +8973,78 @@
     "spritemaker_meadow_alchemy_alderhaven": 80,
     "spritemaker_meadow_alder_enchanting": 82,
     "spritemaker_meadow_fisher": 79,
-    "spritemaker_meadow_spirit": 81
+    "spritemaker_meadow_spirit": 81,
+    "spritemaker_skald_captain": 89,
+    "spritemaker_skald_steward": 76,
+    "spritemaker_skald_banker_skaldholm": 81,
+    "spritemaker_skald_herald": 87,
+    "spritemaker_skald_alchemist": 74,
+    "spritemaker_skald_guildmaster": 76,
+    "spritemaker_skald_healer": 82,
+    "spritemaker_skald_bard": 87,
+    "spritemaker_skald_librarian": 73,
+    "spritemaker_skald_stonewarden": 89,
+    "spritemaker_skald_gate_guard_w": 89,
+    "spritemaker_skald_gate_guard_e": 89,
+    "spritemaker_skald_baker": 82,
+    "spritemaker_skald_fishmonger": 76,
+    "spritemaker_skald_flowers": 78,
+    "spritemaker_skald_cobbler": 71,
+    "spritemaker_skald_washer": 77,
+    "spritemaker_skald_grandfather": 76,
+    "spritemaker_skald_scribe": 74,
+    "spritemaker_skald_innkeeper": 74,
+    "spritemaker_skald_acolyte": 82,
+    "spritemaker_skald_drunk": 74,
+    "spritemaker_skald_lamp_boy": 83,
+    "spritemaker_skald_kid_lotta": 64,
+    "spritemaker_skald_kid_pelle": 67,
+    "spritemaker_skald_kid_ebba": 65,
+    "spritemaker_skald_kid_anton": 65,
+    "spritemaker_skald_watch_avenue": 89,
+    "spritemaker_skald_watch_avenue2": 89,
+    "spritemaker_skald_couple_a": 77,
+    "spritemaker_skald_couple_b": 76,
+    "spritemaker_skald_courier": 76,
+    "spritemaker_skald_peddler": 81,
+    "spritemaker_skald_pilgrim": 82,
+    "spritemaker_skald_apprentice_bard": 87,
+    "spritemaker_skald_smith": 74,
+    "spritemaker_skald_apprentice": 74,
+    "spritemaker_skald_stable": 78,
+    "spritemaker_skald_painter": 79,
+    "spritemaker_skald_gardener": 78,
+    "spritemaker_skald_weaver": 74,
+    "spritemaker_skald_watch_trade": 89,
+    "spritemaker_skald_watch_wall": 81,
+    "spritemaker_skald_transmog": 75,
+    "spritemaker_skald_enchanting": 74,
+    "spritemaker_wyrd_warden": 85,
+    "spritemaker_wyrd_healer": 77,
+    "spritemaker_wyrd_trader": 76,
+    "spritemaker_wyrd_forester": 87,
+    "spritemaker_wyrd_wright": 73,
+    "spritemaker_wyrd_bard": 87,
+    "spritemaker_wyrd_beekeeper": 78,
+    "spritemaker_wyrd_captain": 86,
+    "spritemaker_wyrd_beacon": 71,
+    "spritemaker_wyrd_mender": 82,
+    "spritemaker_wyrd_quartermaster": 76,
+    "spritemaker_wyrd_loremaster": 82,
+    "spritemaker_wyrd_windspeaker": 86,
+    "spritemaker_wyrd_smith": 73,
+    "spritemaker_wyrd_eydis": 82,
+    "spritemaker_wyrd_barrow_guide": 82,
+    "spritemaker_wyrd_barrow_scribe": 84,
+    "spritemaker_wyrd_gf_hild": 82,
+    "spritemaker_wyrd_gf_orm": 82,
+    "spritemaker_wyrd_gf_trader": 73,
+    "spritemaker_wyrd_rw_dagny": 89,
+    "spritemaker_wyrd_rw_fenn": 83,
+    "spritemaker_wyrd_rw_trader": 73,
+    "spritemaker_wyrd_hm_sunniva": 82,
+    "spritemaker_wyrd_hm_loom": 82,
+    "spritemaker_wyrd_hm_trader": 74
   },
   "bounds": {
     "sentinel": [
@@ -9696,6 +11116,432 @@
       9,
       73,
       87
+    ],
+    "spritemaker_skald_captain": [
+      29,
+      1,
+      75,
+      91
+    ],
+    "spritemaker_skald_steward": [
+      29,
+      14,
+      73,
+      91
+    ],
+    "spritemaker_skald_banker_skaldholm": [
+      31,
+      9,
+      65,
+      91
+    ],
+    "spritemaker_skald_herald": [
+      29,
+      3,
+      77,
+      91
+    ],
+    "spritemaker_skald_alchemist": [
+      29,
+      16,
+      74,
+      91
+    ],
+    "spritemaker_skald_guildmaster": [
+      29,
+      14,
+      75,
+      91
+    ],
+    "spritemaker_skald_healer": [
+      29,
+      8,
+      67,
+      91
+    ],
+    "spritemaker_skald_bard": [
+      31,
+      3,
+      71,
+      91
+    ],
+    "spritemaker_skald_librarian": [
+      31,
+      17,
+      65,
+      91
+    ],
+    "spritemaker_skald_stonewarden": [
+      29,
+      1,
+      67,
+      91
+    ],
+    "spritemaker_skald_gate_guard_w": [
+      26,
+      1,
+      66,
+      91
+    ],
+    "spritemaker_skald_gate_guard_e": [
+      29,
+      1,
+      75,
+      91
+    ],
+    "spritemaker_skald_baker": [
+      31,
+      8,
+      65,
+      91
+    ],
+    "spritemaker_skald_fishmonger": [
+      29,
+      14,
+      65,
+      91
+    ],
+    "spritemaker_skald_flowers": [
+      31,
+      12,
+      65,
+      91
+    ],
+    "spritemaker_skald_cobbler": [
+      27,
+      19,
+      73,
+      91
+    ],
+    "spritemaker_skald_washer": [
+      31,
+      13,
+      65,
+      91
+    ],
+    "spritemaker_skald_grandfather": [
+      29,
+      14,
+      65,
+      91
+    ],
+    "spritemaker_skald_scribe": [
+      25,
+      16,
+      75,
+      91
+    ],
+    "spritemaker_skald_innkeeper": [
+      29,
+      16,
+      72,
+      91
+    ],
+    "spritemaker_skald_acolyte": [
+      29,
+      8,
+      67,
+      91
+    ],
+    "spritemaker_skald_drunk": [
+      29,
+      16,
+      72,
+      91
+    ],
+    "spritemaker_skald_lamp_boy": [
+      29,
+      7,
+      76,
+      91
+    ],
+    "spritemaker_skald_kid_lotta": [
+      32,
+      26,
+      70,
+      91
+    ],
+    "spritemaker_skald_kid_pelle": [
+      32,
+      23,
+      71,
+      91
+    ],
+    "spritemaker_skald_kid_ebba": [
+      32,
+      25,
+      69,
+      91
+    ],
+    "spritemaker_skald_kid_anton": [
+      32,
+      25,
+      70,
+      91
+    ],
+    "spritemaker_skald_watch_avenue": [
+      29,
+      1,
+      75,
+      91
+    ],
+    "spritemaker_skald_watch_avenue2": [
+      26,
+      1,
+      66,
+      91
+    ],
+    "spritemaker_skald_couple_a": [
+      29,
+      13,
+      72,
+      91
+    ],
+    "spritemaker_skald_couple_b": [
+      29,
+      14,
+      71,
+      91
+    ],
+    "spritemaker_skald_courier": [
+      29,
+      14,
+      69,
+      91
+    ],
+    "spritemaker_skald_peddler": [
+      25,
+      9,
+      69,
+      91
+    ],
+    "spritemaker_skald_pilgrim": [
+      29,
+      8,
+      69,
+      91
+    ],
+    "spritemaker_skald_apprentice_bard": [
+      31,
+      3,
+      70,
+      91
+    ],
+    "spritemaker_skald_smith": [
+      29,
+      16,
+      72,
+      91
+    ],
+    "spritemaker_skald_apprentice": [
+      29,
+      16,
+      77,
+      91
+    ],
+    "spritemaker_skald_stable": [
+      29,
+      12,
+      70,
+      91
+    ],
+    "spritemaker_skald_painter": [
+      22,
+      11,
+      71,
+      91
+    ],
+    "spritemaker_skald_gardener": [
+      29,
+      12,
+      79,
+      91
+    ],
+    "spritemaker_skald_weaver": [
+      31,
+      16,
+      65,
+      91
+    ],
+    "spritemaker_skald_watch_trade": [
+      29,
+      1,
+      75,
+      91
+    ],
+    "spritemaker_skald_watch_wall": [
+      28,
+      9,
+      69,
+      91
+    ],
+    "spritemaker_skald_transmog": [
+      29,
+      15,
+      71,
+      91
+    ],
+    "spritemaker_skald_enchanting": [
+      29,
+      16,
+      69,
+      91
+    ],
+    "spritemaker_wyrd_warden": [
+      29,
+      5,
+      73,
+      91
+    ],
+    "spritemaker_wyrd_healer": [
+      29,
+      13,
+      72,
+      91
+    ],
+    "spritemaker_wyrd_trader": [
+      29,
+      14,
+      75,
+      91
+    ],
+    "spritemaker_wyrd_forester": [
+      28,
+      3,
+      69,
+      91
+    ],
+    "spritemaker_wyrd_wright": [
+      25,
+      17,
+      69,
+      91
+    ],
+    "spritemaker_wyrd_bard": [
+      31,
+      3,
+      71,
+      91
+    ],
+    "spritemaker_wyrd_beekeeper": [
+      31,
+      12,
+      71,
+      91
+    ],
+    "spritemaker_wyrd_captain": [
+      26,
+      4,
+      72,
+      91
+    ],
+    "spritemaker_wyrd_beacon": [
+      29,
+      19,
+      73,
+      91
+    ],
+    "spritemaker_wyrd_mender": [
+      29,
+      8,
+      73,
+      91
+    ],
+    "spritemaker_wyrd_quartermaster": [
+      31,
+      14,
+      65,
+      91
+    ],
+    "spritemaker_wyrd_loremaster": [
+      31,
+      8,
+      65,
+      91
+    ],
+    "spritemaker_wyrd_windspeaker": [
+      29,
+      4,
+      78,
+      91
+    ],
+    "spritemaker_wyrd_smith": [
+      29,
+      17,
+      76,
+      91
+    ],
+    "spritemaker_wyrd_eydis": [
+      31,
+      8,
+      66,
+      91
+    ],
+    "spritemaker_wyrd_barrow_guide": [
+      29,
+      8,
+      73,
+      91
+    ],
+    "spritemaker_wyrd_barrow_scribe": [
+      29,
+      6,
+      73,
+      91
+    ],
+    "spritemaker_wyrd_gf_hild": [
+      27,
+      8,
+      73,
+      91
+    ],
+    "spritemaker_wyrd_gf_orm": [
+      23,
+      8,
+      69,
+      91
+    ],
+    "spritemaker_wyrd_gf_trader": [
+      29,
+      17,
+      73,
+      91
+    ],
+    "spritemaker_wyrd_rw_dagny": [
+      26,
+      1,
+      75,
+      91
+    ],
+    "spritemaker_wyrd_rw_fenn": [
+      29,
+      7,
+      74,
+      91
+    ],
+    "spritemaker_wyrd_rw_trader": [
+      31,
+      17,
+      69,
+      91
+    ],
+    "spritemaker_wyrd_hm_sunniva": [
+      27,
+      8,
+      73,
+      91
+    ],
+    "spritemaker_wyrd_hm_loom": [
+      31,
+      8,
+      66,
+      91
+    ],
+    "spritemaker_wyrd_hm_trader": [
+      25,
+      16,
+      72,
+      91
     ]
   },
   "sourceHistory": {
@@ -9736,7 +11582,91 @@
     "spirit_guide_0_0": "spritemaker_meadow_spirit",
     "spirit_guide_0_1": "spritemaker_meadow_spirit",
     "spirit_guide_0_2": "spritemaker_meadow_spirit",
-    "spirit_guide_0_3": "spritemaker_meadow_spirit"
+    "spirit_guide_0_3": "spritemaker_meadow_spirit",
+    "travel_skaldholm": "spritemaker_meadow_travel_master",
+    "travel_hollowmoot": "spritemaker_meadow_travel_master",
+    "travel_skuldwatch": "spritemaker_meadow_travel_master",
+    "travel_gallowsfoot": "spritemaker_meadow_travel_master",
+    "travel_ridgewatch": "spritemaker_meadow_travel_master",
+    "travel_highmoor": "spritemaker_meadow_travel_master",
+    "fisher_wyrd_0": "spritemaker_meadow_fisher",
+    "spirit_guide_4_0": "spritemaker_meadow_spirit",
+    "spirit_guide_6_0": "spritemaker_meadow_spirit",
+    "spirit_guide_6_1": "spritemaker_meadow_spirit",
+    "spirit_guide_6_2": "spritemaker_meadow_spirit",
+    "spirit_guide_6_3": "spritemaker_meadow_spirit",
+    "spirit_guide_6_4": "spritemaker_meadow_spirit",
+    "city_captain": "spritemaker_skald_captain",
+    "city_steward": "spritemaker_skald_steward",
+    "banker_skaldholm": "spritemaker_skald_banker_skaldholm",
+    "city_herald": "spritemaker_skald_herald",
+    "city_alchemist": "spritemaker_skald_alchemist",
+    "city_guildmaster": "spritemaker_skald_guildmaster",
+    "city_healer": "spritemaker_skald_healer",
+    "city_bard": "spritemaker_skald_bard",
+    "city_librarian": "spritemaker_skald_librarian",
+    "city_stonewarden": "spritemaker_skald_stonewarden",
+    "city_gate_guard_w": "spritemaker_skald_gate_guard_w",
+    "city_gate_guard_e": "spritemaker_skald_gate_guard_e",
+    "city_baker": "spritemaker_skald_baker",
+    "city_fishmonger": "spritemaker_skald_fishmonger",
+    "city_flowers": "spritemaker_skald_flowers",
+    "city_cobbler": "spritemaker_skald_cobbler",
+    "city_washer": "spritemaker_skald_washer",
+    "city_grandfather": "spritemaker_skald_grandfather",
+    "city_scribe": "spritemaker_skald_scribe",
+    "city_innkeeper": "spritemaker_skald_innkeeper",
+    "city_acolyte": "spritemaker_skald_acolyte",
+    "city_drunk": "spritemaker_skald_drunk",
+    "city_lamp_boy": "spritemaker_skald_lamp_boy",
+    "city_kid_lotta": "spritemaker_skald_kid_lotta",
+    "city_kid_pelle": "spritemaker_skald_kid_pelle",
+    "city_kid_ebba": "spritemaker_skald_kid_ebba",
+    "city_kid_anton": "spritemaker_skald_kid_anton",
+    "city_watch_avenue": "spritemaker_skald_watch_avenue",
+    "city_watch_avenue2": "spritemaker_skald_watch_avenue2",
+    "city_couple_a": "spritemaker_skald_couple_a",
+    "city_couple_b": "spritemaker_skald_couple_b",
+    "city_courier": "spritemaker_skald_courier",
+    "city_peddler": "spritemaker_skald_peddler",
+    "city_pilgrim": "spritemaker_skald_pilgrim",
+    "city_apprentice_bard": "spritemaker_skald_apprentice_bard",
+    "city_smith": "spritemaker_skald_smith",
+    "city_apprentice": "spritemaker_skald_apprentice",
+    "city_stable": "spritemaker_skald_stable",
+    "city_painter": "spritemaker_skald_painter",
+    "city_gardener": "spritemaker_skald_gardener",
+    "city_weaver": "spritemaker_skald_weaver",
+    "city_watch_trade": "spritemaker_skald_watch_trade",
+    "city_watch_wall": "spritemaker_skald_watch_wall",
+    "city_transmog": "spritemaker_skald_transmog",
+    "city_enchanting": "spritemaker_skald_enchanting",
+    "wyrd_warden": "spritemaker_wyrd_warden",
+    "wyrd_healer": "spritemaker_wyrd_healer",
+    "wyrd_trader": "spritemaker_wyrd_trader",
+    "wyrd_forester": "spritemaker_wyrd_forester",
+    "wyrd_wright": "spritemaker_wyrd_wright",
+    "wyrd_bard": "spritemaker_wyrd_bard",
+    "wyrd_beekeeper": "spritemaker_wyrd_beekeeper",
+    "wyrd_captain": "spritemaker_wyrd_captain",
+    "wyrd_beacon": "spritemaker_wyrd_beacon",
+    "wyrd_mender": "spritemaker_wyrd_mender",
+    "wyrd_quartermaster": "spritemaker_wyrd_quartermaster",
+    "wyrd_loremaster": "spritemaker_wyrd_loremaster",
+    "wyrd_windspeaker": "spritemaker_wyrd_windspeaker",
+    "wyrd_smith": "spritemaker_wyrd_smith",
+    "wyrd_eydis": "spritemaker_wyrd_eydis",
+    "barrow_guide": "spritemaker_wyrd_barrow_guide",
+    "barrow_scribe": "spritemaker_wyrd_barrow_scribe",
+    "wyrd_gf_hild": "spritemaker_wyrd_gf_hild",
+    "wyrd_gf_orm": "spritemaker_wyrd_gf_orm",
+    "wyrd_gf_trader": "spritemaker_wyrd_gf_trader",
+    "wyrd_rw_dagny": "spritemaker_wyrd_rw_dagny",
+    "wyrd_rw_fenn": "spritemaker_wyrd_rw_fenn",
+    "wyrd_rw_trader": "spritemaker_wyrd_rw_trader",
+    "wyrd_hm_sunniva": "spritemaker_wyrd_hm_sunniva",
+    "wyrd_hm_loom": "spritemaker_wyrd_hm_loom",
+    "wyrd_hm_trader": "spritemaker_wyrd_hm_trader"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -9894,6 +11824,432 @@
       "updatedAt": "2026-11-28T20:40:37.187Z",
       "sourceSha256": "d6ee56574a5aa1f10b5758b4debd440b5e030547f8ca937d6eca88a9246ff2a2",
       "atlasSha256": "e01eb778f0331478eb4e9725ad31ff8afd70fb1dd8463989ceb7a2cfb8d30c0b"
+    },
+    "spritemaker_skald_captain": {
+      "id": "spr_mx2q5y88_2rvhl",
+      "updatedAt": "2026-11-30T03:52:44.026Z",
+      "sourceSha256": "5eeedf58fe2786767ad16e6bdd6cf9abd7dc873f0b63b9809f4b33f7c2d97bfb",
+      "atlasSha256": "95def1091b551d838f01dbbb18647ca2c8cbe1929a5adf32a5bd2190257fa766"
+    },
+    "spritemaker_skald_steward": {
+      "id": "spr_mx2q5yh1_zuqz6",
+      "updatedAt": "2026-11-30T03:52:47.745Z",
+      "sourceSha256": "0be472b204a79759fb5c57edf66772781ab3b4a1c6599700bbe4a6cecafbc958",
+      "atlasSha256": "afa27f540060f22a5b937f63e376cd9fbc77dd49277d3c307cb5e954efcabffb"
+    },
+    "spritemaker_skald_banker_skaldholm": {
+      "id": "spr_mx2q5yi0_e69hp",
+      "updatedAt": "2026-11-30T03:52:50.435Z",
+      "sourceSha256": "56f85f9d1d7407b817b2e66e343a116ca7bcd32ec655c3666b2e035951876983",
+      "atlasSha256": "0926792be50628c717341174d90e2295864eb661186488b02fa67b9d9d3bcfa8"
+    },
+    "spritemaker_skald_herald": {
+      "id": "spr_mx2q5yj4_1gui7",
+      "updatedAt": "2026-11-30T03:52:53.171Z",
+      "sourceSha256": "9c4d8e45f272a1fa2357d569e9a172240241140df182d79c68b25a4b128bdfa0",
+      "atlasSha256": "c1e623481961ccbe56071360b7597836ca6aa12247cc38accdb200c2009cb037"
+    },
+    "spritemaker_skald_alchemist": {
+      "id": "spr_mx2q5ykw_me0g0",
+      "updatedAt": "2026-11-30T03:52:55.766Z",
+      "sourceSha256": "64ea3d52b6ef9fd73b4eb83b7059bf1d8c0f845872a1db9410e94aa2cb7fce83",
+      "atlasSha256": "ad60ed2905ce03d66a32b7bdbf3c64d203a97c336e84e6ef3b82d92f4ec88d19"
+    },
+    "spritemaker_skald_guildmaster": {
+      "id": "spr_mx2q5ym6_z2g25",
+      "updatedAt": "2026-11-30T03:52:58.851Z",
+      "sourceSha256": "f68f008842a25b0618168959596a17418f2b45e7d2db0cd5372b34ca526a53dc",
+      "atlasSha256": "8b195627942b27221ef10a99a340ef502114cbcd53679dd1e482b850e6315d5d"
+    },
+    "spritemaker_skald_healer": {
+      "id": "spr_mx2q5ynx_2c3id",
+      "updatedAt": "2026-11-30T03:53:01.456Z",
+      "sourceSha256": "325a8ce45ae4fda2f16b180bc695c04eca557e98127ec284270853b0976f4781",
+      "atlasSha256": "8ac3f76cab549b0a00aa3f5fd2fe137ec2a665921c7556a44e3ea4f421507b73"
+    },
+    "spritemaker_skald_bard": {
+      "id": "spr_mx2q5yox_6wnuc",
+      "updatedAt": "2026-11-30T03:53:04.417Z",
+      "sourceSha256": "4743cb44ba67588acede7fc21e7b97a39bb1ab5593c5e1251af32c01433915db",
+      "atlasSha256": "43ad432bbdfe66f99e0d342d54d01e9de38b673ab57ef83f97112c1298856221"
+    },
+    "spritemaker_skald_librarian": {
+      "id": "spr_mx2q5ypw_nxrkc",
+      "updatedAt": "2026-11-30T03:53:07.013Z",
+      "sourceSha256": "a5325bfcaadbfddbe57063357515d4ab0ed33d9449b1b7ee7c5813b8eb5003ea",
+      "atlasSha256": "6cb0f556006fd62b2103fb6f4756bfee36dcdcd0d318f518ce4b8508153f3948"
+    },
+    "spritemaker_skald_stonewarden": {
+      "id": "spr_mx2q5yqr_gh5eh",
+      "updatedAt": "2026-11-30T03:53:09.544Z",
+      "sourceSha256": "357bd40b7e4a115ed5ab651491900595cdd5beae7c8902e9b163ac86c14bd73c",
+      "atlasSha256": "ef8cf9444aa6728ee59ef8fe026152e151bdf7af20dc6b1d762906cd3a87431c"
+    },
+    "spritemaker_skald_gate_guard_w": {
+      "id": "spr_mx2q5yrn_okuaq",
+      "updatedAt": "2026-11-30T03:53:12.107Z",
+      "sourceSha256": "ac548d145b7b3053d027ba33dbd4861452501362de50999353abb0121ca34593",
+      "atlasSha256": "86d976af3aa985928e86f5891ee8870468606f273f854213a906ca2921a1e589"
+    },
+    "spritemaker_skald_gate_guard_e": {
+      "id": "spr_mx2q5ysu_mm8fr",
+      "updatedAt": "2026-11-30T03:53:14.044Z",
+      "sourceSha256": "278cbb9069d65ebc8ab4a0777aed4a7ceb8edc682788b7a2bc7ac1c62479cb2f",
+      "atlasSha256": "508c7bb216d01f9aa312a6adbc603971ad60cb1e81ffd25904d5119c60863de1"
+    },
+    "spritemaker_skald_baker": {
+      "id": "spr_mx2q5ytm_iel84",
+      "updatedAt": "2026-11-30T03:53:16.153Z",
+      "sourceSha256": "0e1521cfb7570ef545e5272a2f42f8d49dbf0bea0347da575f7692d2ed9b8253",
+      "atlasSha256": "4e019208721986be2c226eeb987356aa7adff1c490fdf14b8547190da656b12a"
+    },
+    "spritemaker_skald_fishmonger": {
+      "id": "spr_mx2q5yul_r666w",
+      "updatedAt": "2026-11-30T03:53:18.575Z",
+      "sourceSha256": "cd7e13bebc2dde57f09a811177c36eccdaace41cb94431a62b59a1dc05a430e5",
+      "atlasSha256": "e5313d079e671324101bd7246c274cac13327985b9adeeba99a865586a087da5"
+    },
+    "spritemaker_skald_flowers": {
+      "id": "spr_mx2q5yvi_8ms8n",
+      "updatedAt": "2026-11-30T03:53:20.657Z",
+      "sourceSha256": "2098045315f48d03454b2118ab34228fb74f46b549083fb496f2cb65d68f5bd9",
+      "atlasSha256": "c18403635ca7b4bc1b263f1a118170a18927ce05352d3adb3bffc29e6f921587"
+    },
+    "spritemaker_skald_cobbler": {
+      "id": "spr_mx2q5ywf_4o7g6",
+      "updatedAt": "2026-11-30T03:53:22.855Z",
+      "sourceSha256": "aa3bf32255101d1dd4f23a2b62200250a087eebb22655f87463c52630749e687",
+      "atlasSha256": "119660bd6cfb19002e23bed6b7c80ae0e8067100e38ff742d6ca66702cfd3515"
+    },
+    "spritemaker_skald_washer": {
+      "id": "spr_mx2q5yxj_1fiym",
+      "updatedAt": "2026-11-30T03:53:25.176Z",
+      "sourceSha256": "7ac1406e6ac36141a6a276751fa249a3a5970207458bc6ebc9a098c38856b7ff",
+      "atlasSha256": "735c0d31f235a7d419be86fef2e005ab84aaa2bef817eea165c95cc591fcd098"
+    },
+    "spritemaker_skald_grandfather": {
+      "id": "spr_mx2q5yyf_9q5aa",
+      "updatedAt": "2026-11-30T03:53:27.551Z",
+      "sourceSha256": "10a77e0dd2e351e7ba9cdd4bde4a04d3c4fb659053a0d4fe7d2470f736356e8c",
+      "atlasSha256": "cad745d81623c6afc70d3b8f0cf462a47aa29eca847c2229bd681e1e98ab0c5e"
+    },
+    "spritemaker_skald_scribe": {
+      "id": "spr_mx2q5yze_2rxq3",
+      "updatedAt": "2026-11-30T03:53:30.392Z",
+      "sourceSha256": "8cf6efa74ae6151e192418ee2d18414b3133a894b6851f16dbf5b51ab8c7764e",
+      "atlasSha256": "898e72a94de5e2b78696786754e7cc60e41770748053bc61017ef288432b8c15"
+    },
+    "spritemaker_skald_innkeeper": {
+      "id": "spr_mx2q5z05_jkg52",
+      "updatedAt": "2026-11-30T03:53:32.397Z",
+      "sourceSha256": "278827b847fe79865e00c56e04b7714aaf65399bed7ca176e6ac1cef2f4eb6fb",
+      "atlasSha256": "59038fa3fef50b49c06c2d378b50ae765cd94a248daca25d541badcd0e3129be"
+    },
+    "spritemaker_skald_acolyte": {
+      "id": "spr_mx2q5z15_fsih7",
+      "updatedAt": "2026-11-30T03:53:34.691Z",
+      "sourceSha256": "b51cceb16de603eb99b41e0545202ee4454972b283da3302dbd168466e0086fd",
+      "atlasSha256": "7f4fc84930ca1e8898306109797ece0d90fae64c69ac5658ff07a038c495d23d"
+    },
+    "spritemaker_skald_drunk": {
+      "id": "spr_mx2q5z25_z8efy",
+      "updatedAt": "2026-11-30T03:53:37.342Z",
+      "sourceSha256": "480a044790c2f10289a07f94082e64bee39abb34784a4e34c1df620ba8889f79",
+      "atlasSha256": "706d244ed33d66afb5177414010160dc4903770c5767c45f1f48a98ffb4e7bd9"
+    },
+    "spritemaker_skald_lamp_boy": {
+      "id": "spr_mx2q5z2r_169yc",
+      "updatedAt": "2026-11-30T03:53:39.098Z",
+      "sourceSha256": "f66c9759cbd0428fa88a88d5ee31fbd600801dcbf2041cee07226ba5e0714319",
+      "atlasSha256": "4d083f1f307b64dd5d67d8f47f770e546e8dcce93c17c018f25838006fac609a"
+    },
+    "spritemaker_skald_kid_lotta": {
+      "id": "spr_mx2q5z3d_gkn52",
+      "updatedAt": "2026-11-30T03:53:41.014Z",
+      "sourceSha256": "842d75ff4eac526e9f9c075a373b0ea160fe01e371fa44421a8a8099f1684b26",
+      "atlasSha256": "56e484333b502271c9b8511b56ca0cbb46dcde00a366abf16857b64511bba91a"
+    },
+    "spritemaker_skald_kid_pelle": {
+      "id": "spr_mx2q5z4b_886mf",
+      "updatedAt": "2026-11-30T03:53:42.724Z",
+      "sourceSha256": "cf36c226c63195a75f76cc7ef8a6508de3f71e64401293a36c1c7ae1f315623b",
+      "atlasSha256": "aaafd04ec3f4f85fd7d140b30053c285de9612b3def5990a48cdc12d5d4d5685"
+    },
+    "spritemaker_skald_kid_ebba": {
+      "id": "spr_mx2q5z52_0nhom",
+      "updatedAt": "2026-11-30T03:53:44.210Z",
+      "sourceSha256": "2439cd80611eb96906852158ce847c02330700d062cf3831db3b0d88a9c8bbae",
+      "atlasSha256": "bd2949cc2e77eb7acd26116e38bdbbf352cc6d3bb376f4dc4cd0cfb2bf4a9a65"
+    },
+    "spritemaker_skald_kid_anton": {
+      "id": "spr_mx2q5z5x_c42ud",
+      "updatedAt": "2026-11-30T03:53:45.734Z",
+      "sourceSha256": "e7866a311365bf5f6b5ba3bfb23ad536cc01cf6d88eb6680c2eae898fb9960eb",
+      "atlasSha256": "e44d3cc08817b543440d99dfbbae696720168d8efd227cbdb54af9701d023e7f"
+    },
+    "spritemaker_skald_watch_avenue": {
+      "id": "spr_mx2q5z6m_y8ory",
+      "updatedAt": "2026-11-30T03:53:47.435Z",
+      "sourceSha256": "8fe6e9e700a41a52b9245315ea1d838d11966d3f6f81fc3aae263d7dca162c05",
+      "atlasSha256": "f8fb969c93702cc4d3c99e1aaa33c0a098e5911dbfa97bec62360fec8014049c"
+    },
+    "spritemaker_skald_watch_avenue2": {
+      "id": "spr_mx2q5z78_ma14h",
+      "updatedAt": "2026-11-30T03:53:49.710Z",
+      "sourceSha256": "ff7d56d10271642c741db6da592b63f02c3f4735cad2d7ad7a1688504f98ed4f",
+      "atlasSha256": "f717fd2d60767446e0d21b2dd748f93cdbf4c73bcc2e2f717e2ea6e9c8680fd4"
+    },
+    "spritemaker_skald_couple_a": {
+      "id": "spr_mx2q5z87_3833u",
+      "updatedAt": "2026-11-30T03:53:51.931Z",
+      "sourceSha256": "25a83975064d66da752856e61c48b4449d3bc0216ac096fff919df3663f307da",
+      "atlasSha256": "9b93b6c5190d5b08f80affee87412a5f41a9055846510391bcf65f9fa90e6464"
+    },
+    "spritemaker_skald_couple_b": {
+      "id": "spr_mx2q5z9a_2gbpe",
+      "updatedAt": "2026-11-30T03:53:54.211Z",
+      "sourceSha256": "c20cbca060b348bb8f3427478fa1dbd8003cf47d2f1c938c4f53b28cd19e94a6",
+      "atlasSha256": "99d1695145a91977aa8a6b2ceaeb32e41a2571534ca88aec382269d12c455ee5"
+    },
+    "spritemaker_skald_courier": {
+      "id": "spr_mx2q5zab_p4te9",
+      "updatedAt": "2026-11-30T03:53:56.694Z",
+      "sourceSha256": "367299bf84613b1d4e6ef25d64df7b0e5200bc45cbbc9743d7cf7504367f0ef3",
+      "atlasSha256": "9dbbf8d74e90fee35ecd90d0fe57c8eaf72d455cb241647ff029af1dc2e5f648"
+    },
+    "spritemaker_skald_peddler": {
+      "id": "spr_mx2q5zbc_op8tm",
+      "updatedAt": "2026-11-30T03:53:58.939Z",
+      "sourceSha256": "067716a35e725bb28dcf9aca7a3dcfea7662bffaf7084847577eb4166de1e10f",
+      "atlasSha256": "4afc401cd2ed0e42530cbe5260c94d2e638b1f9ddc8693e1be92f0f5d6132993"
+    },
+    "spritemaker_skald_pilgrim": {
+      "id": "spr_mx2q5zc4_tcsfd",
+      "updatedAt": "2026-11-30T03:54:01.841Z",
+      "sourceSha256": "8539957a96297b08f619b7166aac2803dc6b7056b4e4e7974c361ca751811f1b",
+      "atlasSha256": "fdaffc3a5a968ec24cf3f02b0aab487d69a473b780c06cb8ccaa8d93a972d6a4"
+    },
+    "spritemaker_skald_apprentice_bard": {
+      "id": "spr_mx2q5zcs_3skhu",
+      "updatedAt": "2026-11-30T03:54:04.539Z",
+      "sourceSha256": "461a3cf35c6f25ac714b95ca2eb4ac9c17e9319264136068e73ccd32c581cfb7",
+      "atlasSha256": "382d260421a4db381f89d4d8de1e3373e201d4bebe32fdadbcb5fb7fffd94a0f"
+    },
+    "spritemaker_skald_smith": {
+      "id": "spr_mx2q5zdg_vfive",
+      "updatedAt": "2026-11-30T03:54:07.055Z",
+      "sourceSha256": "cdf58cf23812711c3ffd56a569a5a64f874a800871027befce86ccf58d2141a6",
+      "atlasSha256": "906441b0d0bd26a2eb0341e77272eb5fe5c4bc9fcfbf40b0c07181a08c91a1e5"
+    },
+    "spritemaker_skald_apprentice": {
+      "id": "spr_mx2q5zec_7vh4i",
+      "updatedAt": "2026-11-30T03:54:09.138Z",
+      "sourceSha256": "9de683941d107289b1a32614077419a1b554e48fbbfa630acda4f16ed860af2c",
+      "atlasSha256": "ca98bc40152f5c05a68fb81eb24d0531e2a9d9c59beb94e197ed5a66970c1a88"
+    },
+    "spritemaker_skald_stable": {
+      "id": "spr_mx2q5zfb_5htbo",
+      "updatedAt": "2026-11-30T03:54:11.310Z",
+      "sourceSha256": "8cb4bfeeb0b6524e828b86a0346dc6e5b2a13643ceadc60986c089f4417b979f",
+      "atlasSha256": "7e1168ba655970c46fc763c503db9706013c84dbd2a9a5d5d2bf4de94ba2127e"
+    },
+    "spritemaker_skald_painter": {
+      "id": "spr_mx2q5zg6_umxf0",
+      "updatedAt": "2026-11-30T03:54:13.405Z",
+      "sourceSha256": "67d1ab8cb9f5ef3b964773b06463643f77fb8d658aea4e8d505ea127f547ab22",
+      "atlasSha256": "8f6d2b75e6b4cefc8901824375b9a2be7837f18aabeefe93f4ac6c5120193a99"
+    },
+    "spritemaker_skald_gardener": {
+      "id": "spr_mx2q5zgs_pnhc4",
+      "updatedAt": "2026-11-30T03:54:15.765Z",
+      "sourceSha256": "e86d182eddca7f4607cc4520ed9922886b0e886115f5ad484ff71575750ae138",
+      "atlasSha256": "282f19f79cb6df8b0c7cfcabc9d6c4c4b52e27ad23e91cda62bd7b536b374069"
+    },
+    "spritemaker_skald_weaver": {
+      "id": "spr_mx2q5zhg_w8coc",
+      "updatedAt": "2026-11-30T03:54:18.026Z",
+      "sourceSha256": "ba876d6db8791d698e688807df4c5c7fc9fd240deb34ef73b0f300b3d6328509",
+      "atlasSha256": "ed0e5590f4bb51553f9f2cfec8ff3d72d5f87daec8010c00db4467231dcddb03"
+    },
+    "spritemaker_skald_watch_trade": {
+      "id": "spr_mx2q5zi6_e7s5r",
+      "updatedAt": "2026-11-30T03:54:20.761Z",
+      "sourceSha256": "cf5726adb8ea2b4dce874334c1814ee6207a36168f6ba0912aeeacfad92234d9",
+      "atlasSha256": "dad3ddd2f5592d9f8db4394f8eb4e06681a3eb6530c21dab992a82df42a04172"
+    },
+    "spritemaker_skald_watch_wall": {
+      "id": "spr_mx2q5ziy_efy1i",
+      "updatedAt": "2026-11-30T03:54:23.026Z",
+      "sourceSha256": "a5ccf915b9a856143b960bd9c7ef7792938384bbc4d2271cde1fa52d3f02ddee",
+      "atlasSha256": "5fb21f5e5ba8b358c45a2d22f65ff37847a0783008f6f1a6308cd1e9dcac8944"
+    },
+    "spritemaker_skald_transmog": {
+      "id": "spr_mx2q5zjm_dek0s",
+      "updatedAt": "2026-11-30T03:54:23.283Z",
+      "sourceSha256": "037aa00bcf66563889a5436f8653724bc46a21779133c87756b7672d361a41f5",
+      "atlasSha256": "ded38afbebf3e7a408a99cf207bd1348441ed558689ba55094fb3c3983eff739"
+    },
+    "spritemaker_skald_enchanting": {
+      "id": "spr_mx2q5zkd_naxkk",
+      "updatedAt": "2026-11-30T03:54:26.114Z",
+      "sourceSha256": "69b5033d760da873cdd901e50598fcfd60dd61d31cb41257d7a1b89a56807dc0",
+      "atlasSha256": "94e14a51411d82aaa7659d45bca70929496f5242929d7febd0eea5ff645203a4"
+    },
+    "spritemaker_wyrd_warden": {
+      "id": "spr_mx2t285p_it8r4",
+      "updatedAt": "2026-11-30T05:06:12.316Z",
+      "sourceSha256": "f80d2c107e9f8f9eca5ddfa7e32b9618448f0976374342cb49151755a6a47ead",
+      "atlasSha256": "f6bc091de8772f11e5a9715971bf1b8e09b3d27a2d8bea84a4a462158c02fb38"
+    },
+    "spritemaker_wyrd_healer": {
+      "id": "spr_mx2t286k_1uefq",
+      "updatedAt": "2026-11-30T05:06:12.348Z",
+      "sourceSha256": "c13afde00c6dba0506667b61ca37ff285a5cc4c65aea5e8c5465eb41a3b0d0f1",
+      "atlasSha256": "11b2c67d9418ed0243a622707489a66e9cbdd4a85cd144ab2974c425ffd37f8a"
+    },
+    "spritemaker_wyrd_trader": {
+      "id": "spr_mx2t287h_azhpp",
+      "updatedAt": "2026-11-30T05:06:12.389Z",
+      "sourceSha256": "c2715b59df72fc3c85bc456091e158cbe8f6a933695b1a303e9f5de155a1239b",
+      "atlasSha256": "a4a0c6e04b7abb8d83c3f056fd98547d4df2d8798ecd8ad1b161adc785bc756f"
+    },
+    "spritemaker_wyrd_forester": {
+      "id": "spr_mx2t288l_lfo1h",
+      "updatedAt": "2026-11-30T05:06:12.422Z",
+      "sourceSha256": "eab9a5af0aaeb2c12aed92456f91e716c0fee60cc598d2970a958c75cbf90808",
+      "atlasSha256": "dcb3a9da784d1ca26ba671f1d63673b12f4d858ed65317a6ac5121aa27b835ce"
+    },
+    "spritemaker_wyrd_wright": {
+      "id": "spr_mx2t289g_zu8bo",
+      "updatedAt": "2026-11-30T05:06:12.450Z",
+      "sourceSha256": "c0a4578e00c4e76eb74e658b1d2c626ff82ee74a6427d46b0d96d885652391ef",
+      "atlasSha256": "86e691259c637e0822f1db535672b9700e96dcbd28d4350d2d1bb43323dc05bf"
+    },
+    "spritemaker_wyrd_bard": {
+      "id": "spr_mx2t28a4_atssa",
+      "updatedAt": "2026-11-30T05:06:12.472Z",
+      "sourceSha256": "63fc5ae80eaedc82f657b92a4acdaa10c97ccab456eb6855ba5dab3d37dad489",
+      "atlasSha256": "ca6fb66d5ac8bc78df04874f5576001ce5740292c3268d1ade8b75078583e603"
+    },
+    "spritemaker_wyrd_beekeeper": {
+      "id": "spr_mx2t28ar_v6vuy",
+      "updatedAt": "2026-11-30T05:06:12.495Z",
+      "sourceSha256": "55b13fdcf1f0ede434ef7590bdb096a49501d07c8feeab76012c17e80acc7d41",
+      "atlasSha256": "9c96e7fd1cae002683d3c9764a3fa738dc88a0be3a73891146ee5b060f888c2d"
+    },
+    "spritemaker_wyrd_captain": {
+      "id": "spr_mx2t28be_rluen",
+      "updatedAt": "2026-11-30T05:06:12.519Z",
+      "sourceSha256": "27a39c02e23b126bf6c13a318312a28412f3eab8a70c4c049295cbdbd191cec1",
+      "atlasSha256": "5228b7c43d0e89dfe3ebc701df0ac681c96b6e0dba8cede1fc06763816068411"
+    },
+    "spritemaker_wyrd_beacon": {
+      "id": "spr_mx2t28c2_x0f71",
+      "updatedAt": "2026-11-30T05:06:12.542Z",
+      "sourceSha256": "8b8df1fb5c7dab413af6cc64d1b22dc458a934c4df0a98e0ffb6132773144130",
+      "atlasSha256": "31458fa8a27d0d52c1114493533d72b7a35e22e93577e69efd42868f0af5bf46"
+    },
+    "spritemaker_wyrd_mender": {
+      "id": "spr_mx2t28cq_ngzvb",
+      "updatedAt": "2026-11-30T05:06:12.566Z",
+      "sourceSha256": "4e3b58b2185ef552d1f80f0bd86919d1935cbd9f19d2b77d5b34c30f358825ff",
+      "atlasSha256": "e60d2807ab344d8b5d603ee8ba65af42fc13954a1b0f916179d029ada382662b"
+    },
+    "spritemaker_wyrd_quartermaster": {
+      "id": "spr_mx2t28de_jnjsx",
+      "updatedAt": "2026-11-30T05:06:12.590Z",
+      "sourceSha256": "1d120f0b4e6eda78901199803a9a86d2425a3e9cdf6c4c4a3425e9ba87637b55",
+      "atlasSha256": "b5227cf021bb05e9609e421155ac420d99edf74b99835a23b0bd1a4ce6026593"
+    },
+    "spritemaker_wyrd_loremaster": {
+      "id": "spr_mx2t28e1_0ckjt",
+      "updatedAt": "2026-11-30T05:06:12.615Z",
+      "sourceSha256": "68dc2d44aae576e1a7d172ed2e392e93ca59fd7de8f0ede17b1834f0ae9ed27f",
+      "atlasSha256": "42ecaa4cea8c92f1799e0067a2410ed43ed12da692d13e106165891d2cb63298"
+    },
+    "spritemaker_wyrd_windspeaker": {
+      "id": "spr_mx2t28eq_elmv7",
+      "updatedAt": "2026-11-30T05:06:12.638Z",
+      "sourceSha256": "501e9f7a23f0a97974f196ad741740b4822bb31d38e857ffbc8695a27bf5b6a8",
+      "atlasSha256": "2e9c4c43ba625a840ece6d1e6154b45ca3b0db02425aef0afdfb5feda2fd51fd"
+    },
+    "spritemaker_wyrd_smith": {
+      "id": "spr_mx2t28fd_yet4r",
+      "updatedAt": "2026-11-30T05:06:12.660Z",
+      "sourceSha256": "883e63a2e4f1273c8e6f2462109101d559fe31b897732886acce6fc99c07f60a",
+      "atlasSha256": "650e98a168e6a33c69f8f434974e33761f763df3da291cc6b8c6494ef6c04704"
+    },
+    "spritemaker_wyrd_eydis": {
+      "id": "spr_mx2t28g0_5sps8",
+      "updatedAt": "2026-11-30T05:06:12.683Z",
+      "sourceSha256": "1e80afb86ea06ed4ed49468263ce746458cf86c856e3c75cbcf06670da60df6b",
+      "atlasSha256": "03ae93f6e4ae290db283d5677a05148265c5afed870aca767a111d1fd212e85b"
+    },
+    "spritemaker_wyrd_barrow_guide": {
+      "id": "spr_mx2t28gm_0b9ey",
+      "updatedAt": "2026-11-30T05:06:12.705Z",
+      "sourceSha256": "219db96ec7eeb316ac94b5a58a534b4bfe696f2bc02e5a854cc2e37573e46ea5",
+      "atlasSha256": "b2f0cb0ed327df86b209dbc2a927ad98d02c33c59a610b0445b945171944a3a6"
+    },
+    "spritemaker_wyrd_barrow_scribe": {
+      "id": "spr_mx2t28h6_0qaap",
+      "updatedAt": "2026-11-30T05:06:12.728Z",
+      "sourceSha256": "0560950ff4d3d56ce21ab54c6a61f71a7a27bca50741c9e950df0938379ee724",
+      "atlasSha256": "31303d896c28eb530ed824307eb6f016f5627d9dc5cf0905f06fb6ad56cc7d46"
+    },
+    "spritemaker_wyrd_gf_hild": {
+      "id": "spr_mx2t28hu_q1rp5",
+      "updatedAt": "2026-11-30T05:06:12.754Z",
+      "sourceSha256": "1dfcde82b25d13473db268f7d905105b46f8eea27ff81d02f1b334c8117cbde8",
+      "atlasSha256": "3d5fc3ef3f24a5b23a7502da2f6b84dd823894e52cb222eba44af8bf9c048930"
+    },
+    "spritemaker_wyrd_gf_orm": {
+      "id": "spr_mx2t28ik_8f9bi",
+      "updatedAt": "2026-11-30T05:06:12.775Z",
+      "sourceSha256": "a70dc1518838cf6de5d7ed04b18cba308d37f74dd14e8f672695182e95cec754",
+      "atlasSha256": "f05b2e9e5c7a94ac3b2ee3b7925ebfd84063d0e68ae335911dd20456d871f73c"
+    },
+    "spritemaker_wyrd_gf_trader": {
+      "id": "spr_mx2t28j6_mlbuw",
+      "updatedAt": "2026-11-30T05:06:12.797Z",
+      "sourceSha256": "2cd849b0ae7c19c4249b2e2b8a54b1662fc4e217c7abc5584c2d68abb2bd9f8d",
+      "atlasSha256": "fa4f65258ad943d5b6565916f91a686277de3d3576cb7863659246c52dae890c"
+    },
+    "spritemaker_wyrd_rw_dagny": {
+      "id": "spr_mx2t28js_vpsi2",
+      "updatedAt": "2026-11-30T05:06:12.819Z",
+      "sourceSha256": "cb2059c82fec99d05a43c80bcd6b650f667a1274cdd294be38861134edd23e00",
+      "atlasSha256": "f0c86e26719a9e4bb814e2933b905714d694e9f0d587ae77563242e5599077fd"
+    },
+    "spritemaker_wyrd_rw_fenn": {
+      "id": "spr_mx2t28kd_r5arn",
+      "updatedAt": "2026-11-30T05:06:12.844Z",
+      "sourceSha256": "99d7a93d53ac43a7f4bc41b17c97e77e70624d257ea0131be981ccc5427d33bc",
+      "atlasSha256": "fc07e484790f8b8998f61cbf209b201f51c00570ee172cd1888a4c1fd6fa08de"
+    },
+    "spritemaker_wyrd_rw_trader": {
+      "id": "spr_mx2t28l5_ratkm",
+      "updatedAt": "2026-11-30T05:06:12.877Z",
+      "sourceSha256": "7cd5310b18e22eec61c493de5bb85ce0c6c5c58e179200cb446281310982d6bb",
+      "atlasSha256": "568550b1d91a94c59a99bc4effb7b5d47413062d2e5e8bbe846105ce8160e775"
+    },
+    "spritemaker_wyrd_hm_sunniva": {
+      "id": "spr_mx2t28m5_kriz1",
+      "updatedAt": "2026-11-30T05:06:12.911Z",
+      "sourceSha256": "a9c8241404754b658b548cd8263a114d54c65e6fe7258d03dfc649d1e2e2a4ed",
+      "atlasSha256": "df6903c7fddd032279a7fbacfe5e9d3b55e364de7b471c40838382aa29ab5d44"
+    },
+    "spritemaker_wyrd_hm_loom": {
+      "id": "spr_mx2t28n4_d4r6p",
+      "updatedAt": "2026-11-30T05:06:12.947Z",
+      "sourceSha256": "12ed1475f8e4f23d0143f3ef795050394e43d687f57f32288ee6b69c722add9b",
+      "atlasSha256": "391da40b25379f807c10da116765ca343cdcc5be9d7759b4ac5e79b505c1c34a"
+    },
+    "spritemaker_wyrd_hm_trader": {
+      "id": "spr_mx2t28o7_bolu6",
+      "updatedAt": "2026-11-30T05:06:12.991Z",
+      "sourceSha256": "cc89047ea76d6abf6c95729f1d90554676d4c0906a7e8a00e4ae35da53e0cf9b",
+      "atlasSha256": "04f50561b4f11682407037afec93cf1ee118bb537795ecdc4ecf83c8def34bbc"
     }
   }
 }

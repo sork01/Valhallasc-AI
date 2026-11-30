@@ -1,4 +1,26 @@
-# Greenmeadow SpriteMaker NPCs — 1.16.2 candidate
+# SpriteMaker townsfolk
+
+## Skaldholm and Wyrdwood (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
+stays 1.18.1). The public game is unchanged.
+97 pinned designs now serve 117 placements: 26 Greenmeadow (33), 45 Skaldholm and 26 Wyrdwood designs.
+Skaldholm has 47 placements and Wyrdwood 37, because the Greenmeadow Travel Master, Spirit Guide and Fisher
+designs also serve those towns (the Fisher only in Wyrdwood). Mailboxes, Meeting Stones and seasonal scenery keep
+their art; so does every other zone's Spirit Guide. Fifteen Skaldholm people walk routes with the new walk loop.
+Eydis is redrawn as the waiting person only: while escorted she is still the player compositor's Mage.
+
+Catalog entries carry `zones`; the exporter checks every placement against them (`skald_*`, `wyrd_*` keys and
+design names keep same-named people of different towns apart). Sheets are `npcp_spritemaker_{skald,wyrd}_<person>.png`,
+same native contract as below. Costumes follow each person's authored world look, so some differ from the earlier art
+(mostly beards). Editable sources: SpriteMaker `data/exports/skaldholm-npcs-20261130/` and `wyrdwood-npcs-20261130/`.
+
+Checks: `tests/spritemaker-npcs.cjs` (placement counts per zone, steady walk heads, garment cover, pinned bytes);
+`ZONES=0|4|6 bash scripts/test-touch-bounded.sh tests/spritemaker-npcs-ui.cjs` (one town per run: 33/47/37 placements,
+exact pixels through NpcArt and City); `ZONES=4|6 tests/npc-player-style-ui.cjs`. Not reviewed as playing animation in
+a hand-played session.
+
+## Greenmeadow — 1.16.2
 
 Installed on `feat/spritemaker-zone-enemies`, the branch serving
 https://gunning.se/ValhallaSprites/. The public game remains 1.15.16.

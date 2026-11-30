@@ -21,8 +21,11 @@ export async function run(command = 'verify') {
   assert.equal(meta.scale, catalog.scale);
   for (const [name, c] of Object.entries(catalog.clips))
     for (const prop of ['row', 'n', 'fps']) assert.equal(meta.clips[name][prop], c[prop]);
-  const ids = new Set(world.npcs.map(n => n.id)), claimed = new Set(), pending = [], report = [];
+  // Each person's zone: the top-level list is zone 0, zones[i] is zone i + 1.
+  const zoneOf = new Map([world, ...world.zones].flatMap((z, i) => (z.npcs || []).map(n => [n.id, i])));
+  const claimed = new Set(), pending = [], report = [], designs = new Set(), keys = new Set();
   for (const e of catalog.entries) {
+    assert(!keys.has(e.key) && !designs.has(e.design), e.key + ': duplicate key or design'); keys.add(e.key); designs.add(e.design);
     const bytes = fs.readFileSync(path.join(root, 'scripts/spritemaker-projects', e.project + '.json'));
     assert.equal(sha(bytes), e.projectSha256, e.key + ': source checksum');
     const p = JSON.parse(bytes);
@@ -49,7 +52,8 @@ export async function run(command = 'verify') {
     assert.equal(sha(decodePng(png).rgba), e.atlasRgbaSha256, e.key + ': packed pixels');
     pending.push([path.join(root, 'client/assets/npcp_' + e.design + '.png'), png]);
     for (const id of e.npcIds) {
-      assert(ids.has(id) && !claimed.has(id), id + ': missing, outside Greenmeadow, or duplicated'); claimed.add(id);
+      assert(zoneOf.has(id) && !claimed.has(id), id + ': missing or duplicated'); claimed.add(id);
+      assert((e.zones || [0]).includes(zoneOf.get(id)), `${e.key}: ${id} is in zone ${zoneOf.get(id)}, outside the entry's zones`);
       (meta.npcOverrides ||= {})[id] = e.design;
     }
     meta.sprites[e.design] = e.project;
@@ -62,7 +66,7 @@ export async function run(command = 'verify') {
   if (command === 'verify') for (const [file, bytes] of pending)
     assert(fs.readFileSync(file).equals(bytes), path.relative(root, file) + ': differs from pinned source');
   else for (const [file, bytes] of pending) { fs.writeFileSync(file + '.tmp', bytes); fs.renameSync(file + '.tmp', file); }
-  console.log(`${command}: ${report.length} native NPC atlases, ${report.length * 20} cells, ${claimed.size} Greenmeadow placements`);
+  console.log(`${command}: ${report.length} native NPC atlases, ${report.length * 20} cells, ${claimed.size} placements`);
   return report;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) run(process.argv[2]).catch(e => { console.error(e); process.exitCode = 1; });

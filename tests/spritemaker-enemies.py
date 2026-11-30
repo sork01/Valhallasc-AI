@@ -13,8 +13,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 entries = json.loads((ROOT / 'scripts/spritemaker-enemies.json').read_text())['entries']
-assert len(entries) == 38 and len({e['project'] for e in entries}) == 35
+assert len(entries) == 46 and len({e['project'] for e in entries}) == 43
 assert len({e['kind'] for e in entries}) == len(entries)
+corrected = {e['project'] for e in json.loads(subprocess.check_output(['git', 'show', '795127cb:scripts/spritemaker-enemies.json'], cwd=ROOT))['entries']}
+assert len(corrected) == 35
 for e in entries:
     raw = (ROOT / 'scripts/spritemaker-projects' / (e['project'] + '.json')).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == e['projectSha256']
@@ -37,11 +39,14 @@ for e in entries:
     w, h = e['frame']; assert atlas.size == (8*w, 5*h)
     if e.get('walkCycle'):
         assert meta['walkCycles'][e['kind']] is True
+    # Only the first import has an earlier SpriteMaker sheet to compare its non-walk rows with.
+    if e.get('walkCycle') and e['project'] in corrected:
         original = Image.open(io.BytesIO(subprocess.check_output(
             ['git', 'show', '795127cb:client/assets/' + e['atlas']], cwd=ROOT))).convert('RGBA')
         for row in (0, 2, 3, 4):
             box = (0, row*h, 8*w, (row+1)*h)
             assert atlas.crop(box).tobytes() == original.crop(box).tobytes(), (e['kind'], 'non-walk artwork changed')
+    if e.get('walkCycle'):
         if e['kind'] not in ('wisp', 'wraith', 'ashwing', 'orchardqueen', 'whitewail', 'choir'):
             for n in range(8):
                 bottom = atlas.crop((n*w, h, (n+1)*w, 2*h)).getbbox()[3] - 1
@@ -62,11 +67,12 @@ for e in entries:
             expected = 7 if (e['kind'], name) in [('beetle', 'attack'), ('big', 'die')] else 8
             assert len(seen) == expected, (e['kind'], name, len(seen))
     assert meta['tops'][e['kind']] == e['anchor'][1] - top
-print('38 pinned atlases: geometry, 1,292 cells, authored attack/death keys, tops and shared metadata pass')
+print('46 pinned atlases: geometry, 1,564 cells, authored attack/death keys, tops and shared metadata pass')
 
 routes = dict(meadow_slime_redraw='ironhide', meadow_elite_redraw='greenmeadow', crags_slime_redraw='crags',
               crags_elite_redraw='cragselites', rime_slime_redraw='rime', rime_elite_redraw='rimeelites',
-              fen_slime_redraw='fen', fen_elite_redraw='fenelites', vault_slime_redraw='vault')
+              fen_slime_redraw='fen', fen_elite_redraw='fenelites', vault_slime_redraw='vault',
+              wyrd_slime_redraw='wyrd', wyrd_elite_redraw='wyrdelites')
 # The historical makers extend a shared 256-colour palette on import; isolate them.
 route_check = r"""
 import importlib, inspect, sys
@@ -88,7 +94,7 @@ for command in ('build', 'refresh'):
 """
 for name, bank in routes.items():
     subprocess.run([sys.executable, '-c', route_check, name, bank, str(ROOT / 'scripts')], check=True)
-print('Nine maintained maker routes use SpriteMaker and refuse legacy build/refresh')
+print('Eleven maintained maker routes use SpriteMaker and refuse legacy build/refresh')
 
 import boss_add_art_aliases as aliases
 with tempfile.TemporaryDirectory() as temp:

@@ -1,11 +1,17 @@
 // Exercise installed assets through both real NPC compositors, without a gameplay session.
 require('./lib/touch.cjs').requireMemoryLimit();
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('./lib/playwright.cjs');
-const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p))),catalog=read('scripts/spritemaker-npcs.json'),world=(({npcs,city})=>({npcs,city}))(read('world/map.txt'));
+const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p))),full=read('scripts/spritemaker-npcs.json'),map=read('world/map.txt');
+// ZONES=4 limits a run to one town's placements: the bounded runner's memory cap allows one town comfortably. Zone 0 is the top level.
+const ZONES=(process.env.ZONES||'0,4,6').split(',').map(Number),people=ZONES.flatMap(z=>(z?map.zones[z-1]:map).npcs),here=new Set(people.map(n=>n.id));
+const catalog={...full,entries:full.entries.map(e=>({...e,npcIds:e.npcIds.filter(id=>here.has(id))})).filter(e=>e.npcIds.length)},overridden=full.entries.flatMap(e=>e.npcIds);
+assert(catalog.entries.length,'no SpriteMaker people in ZONES');
+// Only the people under test reach the page: the full map once hit the memory cap.
+const world={npcs:people,city:map.city};
 (async()=>{
  const mime={'.js':'application/javascript','.txt':'application/json','.png':'image/png'};
  const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost'),pathname=decodeURIComponent(url.pathname);
-  if(pathname==='/'){res.setHeader('Content-Type','text/html');res.end('<html><body style="background:#35454d;color:white;font:16px sans-serif"><h1>Installed Greenmeadow NPCs</h1><div id="npc-dialogue"><button id="npc-x"></button><button id="npc-back"></button></div><canvas id="lineup" width="1200" height="1200"></canvas></body></html>');return;}
+  if(pathname==='/'){res.setHeader('Content-Type','text/html');res.end('<html><body style="background:#35454d;color:white;font:16px sans-serif"><h1>Installed SpriteMaker townsfolk</h1><div id="npc-dialogue"><button id="npc-x"></button><button id="npc-back"></button></div><canvas id="lineup" width="1200" height="'+(40+235*Math.ceil(catalog.entries.length/6))+'"></canvas></body></html>');return;}
   const file=path.resolve(root,'client','.'+pathname);if(!file.startsWith(path.join(root,'client')+path.sep)||!fs.existsSync(file)){res.writeHead(404).end();return;}
   res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');
   if(process.env.MUTATE_SPRITEMAKER_NPCS==='assignment'&&pathname==='/assets/npcp.txt'){const m=read('client/assets/npcp.txt');delete m.npcOverrides.gatekeeper;res.end(JSON.stringify(m));}
@@ -16,7 +22,7 @@ const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.
   await page.goto('http://127.0.0.1:'+server.address().port+'/');await page.evaluate(w=>{window.WORLD_MAP=w;window.Field={zone:0};},{npcs:world.npcs,zones:[],city:world.city});await page.addScriptTag({url:'/npc-art.js'});await page.addScriptTag({url:'/city.js'});await page.evaluate(()=>NpcArt.ready);
   const npcs=catalog.entries.flatMap(e=>e.npcIds.map(id=>({...world.npcs.find(n=>n.id===id),design:e.design})));
   await page.waitForFunction(npcs=>NpcArt.readyFor(npcs),npcs);
-  const result=await page.evaluate(async({npcs,catalog})=>{
+  const result=await page.evaluate(async({npcs,catalog,overridden})=>{
    const demand=(ok,msg)=>{if(!ok)throw Error(msg);},hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
    const c=document.createElement('canvas'),r=document.createElement('canvas');c.width=r.width=192;c.height=r.height=192;const g=c.getContext('2d',{willReadFrequently:true}),e=r.getContext('2d',{willReadFrequently:true});
    const images=new Map();for(const en of catalog.entries){const url='assets/npcp_'+en.design+'.png',bytes=await(await fetch(url)).arrayBuffer();demand(await hash(bytes)===NpcArt.fresh.spritemakerProjects[en.design].atlasSha256,en.key+': asset hash');const im=new Image();im.src=url;await im.decode();images.set(en.design,im);}
@@ -36,10 +42,10 @@ const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.
     }
     n.moving=false;demand(NpcArt.frame(n,.01).clip==='idle'&&!NpcArt.frame(n,.01).mirrored,n.id+': stop');demand(NpcArt.frame(n,.02,true).clip==='talk',n.id+': talk');stops++;if(n.art==='spirit_guide')spirits++;
    }
-   const assigned=new Set(npcs.map(n=>n.id));let controls=0;for(const [id,who]of Object.entries(NpcArt.manifest.npcs)){if(assigned.has(id))continue;demand(NpcArt.frame({id,moving:false},0).art===who.art,id+': unrelated NPC assignment changed');controls++;}
+   const assigned=new Set(overridden);let controls=0;for(const [id,who]of Object.entries(NpcArt.manifest.npcs)){if(assigned.has(id))continue;demand(NpcArt.frame({id,moving:false},0).art===who.art,id+': unrelated NPC assignment changed');controls++;}
    demand(NpcArt.frame({id:'spirit_guide_1_0',art:'spirit_guide'},0)===null,'Unassigned spirit should use its existing procedural fallback');
    const canvas=document.getElementById('lineup'),out=canvas.getContext('2d');catalog.entries.forEach((en,i)=>{const n={...npcs.find(n=>n.design===en.design),moving:false};out.fillStyle='white';out.fillText(n.name,20+(i%6)*195,24+Math.floor(i/6)*235);out.save();out.translate(105+(i%6)*195,220+Math.floor(i/6)*235);out.scale(1.6,1.6);NpcArt.draw(out,n,0);out.restore();});
    return{placements:npcs.length,frames,heads,wraps,stops,spirits,unrelatedAssignmentControls:controls};
-  },{npcs,catalog});assert.deepEqual(errors,[]);const out=path.join(root,'test-results/spritemaker-npcs');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'browser-proof.json'),JSON.stringify(result,null,2)+'\n');await page.screenshot({path:path.join(out,'installed-lineup.png'),fullPage:true});console.log('PASS',JSON.stringify(result));
+  },{npcs,catalog,overridden});assert.deepEqual(errors,[]);const out=path.join(root,'test-results/spritemaker-npcs');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'browser-proof-'+ZONES.join('-')+'.json'),JSON.stringify(result,null,2)+'\n');await page.screenshot({path:path.join(out,'installed-lineup-'+ZONES.join('-')+'.png'),fullPage:true});console.log('PASS',JSON.stringify(result));
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

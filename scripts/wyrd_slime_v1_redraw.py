@@ -469,40 +469,9 @@ def repair_legs():
 
 
 def export():
-    saved=json.loads(REGISTRY.read_text())
-    assert set(saved)==set(KINDS)
-    meta=dict(frame=[W,H],anchor=[AX,AY],kinds=KINDS,clips={},sprites=saved,
-              tops={},artStyle='greenmeadow-slime')
-    proof={}
-    # Read and validate all saved editor sources before replacing candidate files.
-    atlases={}
-    for kind in KINDS:
-        sp=old.api('get?sprite_id='+saved[kind])['sprite']
-        assert (sp['width'],sp['height'],len(sp['frames']))==(W,H,34)
-        atlas=Image.new('RGBA',(8*W,5*H));offset=0;rows=[]
-        for row,(clip,(fps,count)) in enumerate(CLIPS.items()):
-            meta['clips'][clip]=dict(fps=fps,n=count,row=row,editorStart=offset)
-            for n in range(count):
-                cel=sp['frames'][offset+n]['cels'][0]
-                if 'rle' in cel:
-                    runs=cel['rle'];grid=np.repeat(np.array(runs[1::2],dtype=np.uint8),runs[0::2]).reshape(H,W)
-                else:
-                    grid=np.array(cel['grid'],dtype=np.uint8)
-                im=rgba(grid,sp['palette']);bounds=im.getbbox()
-                assert bounds and min(bounds[:2])>0 and max(bounds[2:])<96
-                atlas.alpha_composite(im,(n*W,row*H))
-                rows.append(dict(clip=clip,n=n,sha256=hashlib.sha256(im.tobytes()).hexdigest(),bounds=bounds))
-            offset+=count
-        meta['tops'][kind]=int(AY-min(r['bounds'][1] for r in rows if r['clip']=='idle'))
-        atlases[kind]=atlas
-        proof[kind]=dict(source=saved[kind],frames=rows)
-    for kind,atlas in atlases.items():
-        dest=ASSETS/f'wyrd_{kind}.png';atlas.save(dest,optimize=True)
-        proof[kind]['atlasSha256']=hashlib.sha256(dest.read_bytes()).hexdigest()
-    (ASSETS/'wyrd.txt').write_text(json.dumps(meta,indent=2)+'\n')
-    OUT.mkdir(parents=True,exist_ok=True)
-    (OUT/'editor-export-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
-    print('Exported 238 saved PixelFlow frames and derived health-bar tops.',flush=True)
+    # The installed Wyrdwood art is pinned SpriteMaker work; this first slime pass may no longer overwrite it.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
 
 def verify():

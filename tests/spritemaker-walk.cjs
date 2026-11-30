@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const registry = JSON.parse(fs.readFileSync(path.join(root, 'scripts/spritemaker-enemies.json'))).entries;
 const cycles = registry.filter(e => e.walkCycle);
-assert.equal(cycles.length, 33, 'Every imported non-slime has a continuous locomotion loop');
+assert.equal(cycles.length, 41, 'Every imported non-slime has a continuous locomotion loop');
 const field = process.env.MUTATE_SPRITEMAKER_WALK ? execFileSync('git', ['show', '1bc47793:client/field.js'], { cwd: root, encoding: 'utf8' }) : fs.readFileSync(path.join(root, 'client/field.js'), 'utf8');
 const start = field.indexOf('  function slimeFrame('), end = field.indexOf('\n  function drawSlimeSprite', start);
 assert(start > 0 && end > start);
@@ -29,7 +29,9 @@ for (const e of registry) {
     if (process.env.MUTATE_WALK_POSES === e.kind) script = JSON.parse(execFileSync('git', ['show', '1bc47793:scripts/spritemaker-projects/' + e.project + '.json'], { cwd: root, encoding: 'utf8' })).layers[0].script;
     if (script.includes('const POSES =')) {
       const a = script.indexOf('const P = '), b = script.indexOf('Object.assign(P, POSES[C][F]);', a);
-      const { P, POSES } = new Function(script.slice(a, b) + '; return {P, POSES};')();
+      // Some models build their walk keys with helpers declared above the poses; evaluate with the project's own definitions.
+      const helpers = ['const frac', 'function step8'].map(head => script.split('\n').find(line => line.startsWith(head))).filter(Boolean);
+      const { P, POSES } = new Function([...helpers, script.slice(a, b)].join('\n') + '; return {P, POSES};')();
       assert.equal(POSES.walk.length, 8);
       for (const key of ['dx', 'dy', 'tilt']) if (key in P) {
         const values = POSES.walk.map(pose => pose[key] ?? P[key]);
@@ -57,4 +59,4 @@ for (const e of registry) {
   assert.equal(select({ ...actor, hurtT: .2, state: 'lunge', hop: .2 }, 0)[0], 'hurt');
   assert.equal(select({ ...actor, state: 'lunge', st: .2, hop: .2 }, 0)[0], 'attack');
 }
-console.log('PASS: 33 editor walk cycles, 2,112 sequential game walk keys, stable bodies/grounded steps; slime hops and combat priority preserved');
+console.log('PASS: 41 editor walk cycles, 2,624 sequential game walk keys, stable bodies/grounded steps; slime hops and combat priority preserved');

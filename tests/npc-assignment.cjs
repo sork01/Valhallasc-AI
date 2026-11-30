@@ -18,7 +18,8 @@ for(const n of fishers)assert.equal(old.npcs[n.id].art,'fisher_rod');
 assert.deepEqual(Object.keys(old.npcs).sort(), people.map(n => n.id).sort(), 'Every actual person, and no scenery, is assigned');
 for (const [key, value] of Object.entries(baseline)) if (key !== 'npcs') assert.deepEqual(old[key], value, key);
 for (const [id, who] of Object.entries(baseline.npcs)) assert.deepEqual(old.npcs[id], who, `Original identity ${id}`);
-assert.equal(Object.keys(fresh.sprites).length, 319);
+// Pinned SpriteMaker redraws sit beside the player-style set; tests/spritemaker-npcs.cjs owns their count and assignments.
+assert.equal(Object.keys(fresh.sprites).filter(k => !fresh.spritemakerProjects?.[k]).length, 319);
 for (const n of people) {
   const who = old.npcs[n.id];
   assert(who && fresh.sprites[who.art] && fresh.designs[who.art], `${n.id}: player-style source`);
