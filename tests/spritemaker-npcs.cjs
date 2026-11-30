@@ -13,20 +13,20 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 250); assert.equal(Object.keys(meta.npcOverrides).length, 332);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, two Nornroot Barrow, two Shattered Span, two Drowned Longship and one Undervault design;
+  assert.equal(catalog.entries.length, 253); assert.equal(Object.keys(meta.npcOverrides).length, 335);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, two Nornroot Barrow, two Shattered Span, two Drowned Longship, three Drowned Cathedral and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 13: 25, 15: 23, 41: 2, 42: 2, 43: 2 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 15: 23, 41: 2, 42: 2, 43: 2 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
     assert.deepEqual(people.filter(n => !meta.npcOverrides[n.id] && !['mailbox', 'stone', 'scenery'].includes(n.art) && !n.id.startsWith('festival_')).map(n => n.id), [], 'zone ' + zone + ' people without a drawing');
   }
-  // The Repair Smiths of the Undervault, Nornroot Barrow, the Shattered Span and the Drowned Longship are each drawn on their own: the other dungeons'
+  // The Repair Smiths of the Undervault, the three Cathedral wings, Nornroot Barrow, the Shattered Span and the Drowned Longship are each drawn on their own: the other dungeons'
   // smiths, with the same look and colour, keep the shared art.
   const smiths = [world, ...world.zones].flatMap(z => z.npcs || []).filter(n => n.id.startsWith('dungeon_repair_'));
   assert.equal(smiths.length, 21, 'one Repair Smith per dungeon and the Chained Forge');
-  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id).sort(), ['dungeon_repair_41', 'dungeon_repair_42', 'dungeon_repair_43', 'dungeon_repair_5'], 'only the Undervault, Nornroot, Span and Longship smiths are redrawn');
+  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id).sort(), ['dungeon_repair_10', 'dungeon_repair_11', 'dungeon_repair_12', 'dungeon_repair_41', 'dungeon_repair_42', 'dungeon_repair_43', 'dungeon_repair_5'], 'only the Undervault, Cathedral, Nornroot, Span and Longship smiths are redrawn');
   assert.equal(meta.npcOverrides.dungeon_repair_43, 'spritemaker_keel_dungeon_repair_43');
   assert.equal(meta.npcOverrides.dungeon_repair_5, 'spritemaker_vault_dungeon_repair_5');
   assert.equal(meta.npcOverrides.dungeon_repair_41, 'spritemaker_nornroot_dungeon_repair_41');
@@ -89,19 +89,37 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
       assert(made.prop === 'spyglass' && made.pennant, 'Edda: spyglass and signal pennant');
     } else { assert.equal(made.hair, 'bald'); assert(made.hat === 'browGoggles' && made.prop === 'keelhammer' && made.hullPlate && made.gauntlet, 'Longship smith: goggles, hammer, porthole and gauntlet'); }
   }
-  const deep = new Set([...folk, ...keel].map(n => n.id));
+  // The three Cathedral wings' smiths are merfolk (owner, 2026-11-30), one own design per wing. Each keeps the authored bald
+  // head, brown hair and the NPC's leather cloth; the tool and what is carried on the back tell the wings apart.
+  const wings = { dungeon_repair_10: ['cloister', 'belltongs', 'backBell'], dungeon_repair_11: ['reliquary', 'jewelmallet', 'backShrine'], dungeon_repair_12: ['nave', 'navesledge', 'backFluke'] };
+  const cathedral = [10, 11, 12].flatMap(z => world.zones[z - 1].npcs);
+  assert.deepEqual(cathedral.map(n => n.id).sort(), Object.keys(wings));
+  const tails = new Set();
+  for (const n of cathedral) {
+    const [wing, prop, load] = wings[n.id], e = catalog.entries.find(v => v.design === meta.npcOverrides[n.id]);
+    assert.equal(meta.npcOverrides[n.id], `spritemaker_${wing}_${n.id}`, n.id + ': own design');
+    assert(e.swim, n.id + ': swims'); assert.equal(meta.designs[e.design].species, 'merfolk', n.id + ': merfolk');
+    const script = read('scripts/spritemaker-projects/' + e.project + '.json').layers.find(l => l.id === 'npc_cel').script;
+    const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+    assert.equal(made.hair, 'bald', n.id + ': authored bald head'); assert.equal(made.hairRamp[2], n.look.hair.toLowerCase(), n.id + ': authored hair');
+    assert.equal(made.cloth[2], n.color.toLowerCase(), n.id + ': NPC cloth colour'); assert(!made.beard, n.id + ': no beard is authored');
+    assert(made.prop === prop && made[load], n.id + `: ${prop} and ${load}`);
+    tails.add(made.tailRamp.join());
+  }
+  assert.equal(tails.size, 3, 'a tail colour per wing');
+  const deep = new Set([...folk, ...keel, ...cathedral].map(n => n.id));
   for (const n of [world, ...world.zones].flatMap(z => z.npcs || [])) {
     const who = saved.npcs[n.id], override = meta.npcOverrides[n.id], design = override && meta.sprites[override] ? override : who?.art;
     const declared = !!design && (meta.sprites[design] ? meta : saved).designs?.[design]?.species === 'merfolk';
     const before = who?.identity?.species === 'merfolk' || n.look?.species === 'merfolk';
-    assert.equal(before || declared, before || deep.has(n.id), n.id + ': only the Deep merfolk and the two inside the Longship start swimming');
+    assert.equal(before || declared, before || deep.has(n.id), n.id + ': only the Deep merfolk, the three Cathedral smiths and the two inside the Longship start swimming');
   }
   for (const e of catalog.entries.filter(e => e.swim)) {
     assert.deepEqual(meta.designs[e.design].swim, e.swim, e.key + ': swim geometry'); assert.equal(meta.designs[e.design].species, 'merfolk');
     const script = read('scripts/spritemaker-projects/' + e.project + '.json').layers.find(l => l.id === 'npc_cel').script;
     assert(script.includes('merTail();clothes();merFrill();') && !script.includes('leg(-1,true)'), e.key + ': a tail, no legs');
   }
-  assert.equal(catalog.entries.filter(e => e.swim).length, 56);
+  assert.equal(catalog.entries.filter(e => e.swim).length, 59);
   // Nacrehold: 35 people, each with a drawing of their own (nobody borrows a neighbour's), plus the shared Spirit Guide. The world
   // data authors their skin, tail and hair, and the drawing keeps them; cloth follows the person's NPC colour.
   const nacre = world.zones[8].npcs.filter(n => meta.npcOverrides[n.id] && meta.npcOverrides[n.id] !== spirit);

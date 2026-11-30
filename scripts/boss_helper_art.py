@@ -18,6 +18,8 @@ import boss_helper_cel_redraw as HC
 MAKERS = {'choirsinger': 'make_cathedral_sprites', 'reliquarypearl': 'make_cathedral_sprites',
           'seed_sprout': 'make_seed_vault_sprites', 'seed_treant': 'make_seed_vault_sprites',
           'solar_cinder': 'make_solar_sprites', 'amber_cocoon': 'make_yearwheel_dungeon_sprites'}
+# Redrawn in SpriteMaker 2026-11-30 (scripts/spritemaker-enemies.json).
+PINNED = ('choirsinger', 'reliquarypearl')
 BORROWED = {'choirsinger': 'tidecantor', 'reliquarypearl': 'pearlwidow', 'seed_sprout': 'seed_mote',
             'seed_treant': 'seed_rootguard', 'solar_cinder': 'solar_heart', 'amber_cocoon': 'amber_sentinel'}
 
@@ -80,6 +82,17 @@ def main():
     kinds = [k for k in sys.argv[2:] if k in HC.KINDS] or list(HC.KINDS)
     if command == 'preview':
         return HC.main()
+    pinned = [k for k in kinds if k in PINNED]
+    if pinned:
+        # The Cathedral helpers' art is pinned SpriteMaker work: never build them here.
+        from spritemaker_enemy_export import preserve, run
+        if command in ('build', 'all') and [k for k in sys.argv[2:] if k in PINNED]:
+            preserve()
+        if command in ('export', 'all'):
+            run('export', 'cathedral', pinned)
+        if command in ('verify', 'all'):
+            run('verify', 'cathedral', pinned)
+        kinds = [k for k in kinds if k not in PINNED]
     if command in ('build', 'all'):
         todo = drop_borrowed(kinds)
         for mod, ks in by_maker(todo).items():

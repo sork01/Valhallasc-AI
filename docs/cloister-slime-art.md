@@ -1,5 +1,8 @@
 # Flooded Cloister enemy artwork (candidate)
 
+> **Replaced 2026-11-30.** The Flooded Cloister enemies are now pinned SpriteMaker projects (`docs/spritemaker-enemies.md`). The
+> maker below exports and verifies those pinned sheets and refuses build and refresh; the text that follows is history.
+
 **Candidate Beta 1.39.10, not deployed.** Built in `/media/raid/valhallasc-data/cloister-slime-work` on `feat/cloister-slime-art` (base `5a80d2d`); the owner approves the pictures before anything is merged. Client-only: no server, map, stats, timings, rewards, zone, DB or music change; no rebuild or restart.
 
 Eight new editable PixelFlow sprites use Greenmeadow's glossy shading, large eyes with highlights and blush. Each has material-appropriate motion and its own death clip (no universal squash).

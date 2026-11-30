@@ -39,6 +39,12 @@ module.exports = async function run(banks = [], kinds = []) {
         const old = require('node:child_process').execFileSync('git', ['show', '83a697bc:client/assets/slimes_green.png'], { cwd: root });
         await page.route('**/assets/slimes_green.png', r => r.fulfill({ body: old, contentType: 'image/png' }));
       }
+      // MUTATE_SHEET=<atlas.png> serves that one sheet as it was before its SpriteMaker import (any bank).
+      if (process.env.MUTATE_SHEET) {
+        const name = process.env.MUTATE_SHEET;
+        const old = require('node:child_process').execFileSync('git', ['show', 'dcd5d662:client/assets/' + name], { cwd: root, maxBuffer: 1 << 26 });
+        await page.route('**/assets/' + name, r => r.fulfill({ body: old, contentType: 'image/png' }));
+      }
       await page.addInitScript(() => { window.AudioContext = window.webkitAudioContext = undefined; });
       await page.goto(`http://127.0.0.1:${server.address().port}/`);
       await page.waitForFunction(() => !!window.Field?._debug.loadSceneEnemyArt);

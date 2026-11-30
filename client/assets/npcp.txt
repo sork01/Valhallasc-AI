@@ -597,7 +597,10 @@
     "spritemaker_span_witness": "spr_mx3awo9d_hthyj",
     "spritemaker_span_dungeon_repair_42": "spr_mx3awoad_33mgb",
     "spritemaker_keel_witness": "spr_mx3ci2xa_6ptex",
-    "spritemaker_keel_dungeon_repair_43": "spr_mx3ci2ym_0fqx1"
+    "spritemaker_keel_dungeon_repair_43": "spr_mx3ci2ym_0fqx1",
+    "spritemaker_cloister_dungeon_repair_10": "spr_mx3haygq_tgj5h",
+    "spritemaker_reliquary_dungeon_repair_11": "spr_mx3hayhm_hgp29",
+    "spritemaker_nave_dungeon_repair_12": "spr_mx3hayih_h2kwu"
   },
   "designs": {
     "sentinel": {
@@ -12093,6 +12096,90 @@
         ],
         "strip": 1
       }
+    },
+    "spritemaker_cloister_dungeon_repair_10": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#6d857c",
+        "skin1": "#90afa4",
+        "skin2": "#b0d6c8",
+        "skin3": "#c0ded3",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "species": "merfolk",
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    "spritemaker_reliquary_dungeon_repair_11": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#7c857b",
+        "skin1": "#a4afa2",
+        "skin2": "#c8d6c6",
+        "skin3": "#d3ded1",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "species": "merfolk",
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    "spritemaker_nave_dungeon_repair_12": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#677a77",
+        "skin1": "#88a19d",
+        "skin2": "#a6c4c0",
+        "skin3": "#b8d0cd",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "species": "merfolk",
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
     }
   },
   "tops": {
@@ -12664,7 +12751,10 @@
     "spritemaker_span_witness": 89,
     "spritemaker_span_dungeon_repair_42": 73,
     "spritemaker_keel_witness": 89,
-    "spritemaker_keel_dungeon_repair_43": 73
+    "spritemaker_keel_dungeon_repair_43": 73,
+    "spritemaker_cloister_dungeon_repair_10": 73,
+    "spritemaker_reliquary_dungeon_repair_11": 73,
+    "spritemaker_nave_dungeon_repair_12": 73
   },
   "bounds": {
     "sentinel": [
@@ -16080,6 +16170,24 @@
       17,
       77,
       90
+    ],
+    "spritemaker_cloister_dungeon_repair_10": [
+      13,
+      17,
+      77,
+      90
+    ],
+    "spritemaker_reliquary_dungeon_repair_11": [
+      13,
+      17,
+      77,
+      90
+    ],
+    "spritemaker_nave_dungeon_repair_12": [
+      13,
+      17,
+      77,
+      90
     ]
   },
   "sourceHistory": {
@@ -16419,7 +16527,10 @@
     "span_witness": "spritemaker_span_witness",
     "dungeon_repair_42": "spritemaker_span_dungeon_repair_42",
     "keel_witness": "spritemaker_keel_witness",
-    "dungeon_repair_43": "spritemaker_keel_dungeon_repair_43"
+    "dungeon_repair_43": "spritemaker_keel_dungeon_repair_43",
+    "dungeon_repair_10": "spritemaker_cloister_dungeon_repair_10",
+    "dungeon_repair_11": "spritemaker_reliquary_dungeon_repair_11",
+    "dungeon_repair_12": "spritemaker_nave_dungeon_repair_12"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -17921,6 +18032,24 @@
       "updatedAt": "2026-11-30T14:10:24.786Z",
       "sourceSha256": "600c76687ab4adb9bdcc3ba2fa6b3145ef6b77d48f6517ab882d97e1bac16f64",
       "atlasSha256": "c476a11b85a69e218e33c6269ff3d4206610dde6492d91dd59f39446b35c2bed"
+    },
+    "spritemaker_cloister_dungeon_repair_10": {
+      "id": "spr_mx3haygq_tgj5h",
+      "updatedAt": "2026-11-30T16:24:50.441Z",
+      "sourceSha256": "ade75ef3928ca65de3e5e38aa429d1f7244dc8d04f771f1fb04716787b4314ec",
+      "atlasSha256": "f7e37bbfbc3bb5a5d98deb70c3ef6b9b728f03b00b14216b8a3b0951c73102b7"
+    },
+    "spritemaker_reliquary_dungeon_repair_11": {
+      "id": "spr_mx3hayhm_hgp29",
+      "updatedAt": "2026-11-30T16:24:50.473Z",
+      "sourceSha256": "df85903eb9b8b4fc704ce64e2c942c5d9e512eec5f9d148ee0762decf172590d",
+      "atlasSha256": "768be60a082aad41d1946720f1c8b9f76f3da3a715dd5e3c672796557e2a8449"
+    },
+    "spritemaker_nave_dungeon_repair_12": {
+      "id": "spr_mx3hayih_h2kwu",
+      "updatedAt": "2026-11-30T16:24:50.503Z",
+      "sourceSha256": "d479c91dc737dca4d8566679052ede61bc587e41aab8bea91a831b713ea16bef",
+      "atlasSha256": "cf04c4d5b7483b9b5bcaf4415c863d6ccc48639c0f4ecd67242d95307b583140"
     }
   }
 }

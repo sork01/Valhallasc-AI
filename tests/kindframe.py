@@ -48,7 +48,10 @@ check(touched and (kf.check_bounds((1, 1, 95, 95), 96, 96) is None), 'border che
 # the SHARED Cathedral manifest: merging the Cloister kinds back as they are changes nothing, and only they change when resized
 cath = json.loads((ROOT/'client/assets/cathedral.txt').read_text())
 kinds = ['tidetemplar', 'tidecantor', 'tideleech', 'bellkeeper', 'mournsister', 'rootabbot', 'choirmother', 'choirsinger']
-same = kf.merge_kind_entries(cath, kinds, {k: cath['sprites'][k] for k in kinds}, {k: cath['tops'][k] for k in kinds})
+# Since their 2026-11-30 SpriteMaker redraw the eight carry their own 176x172 frames, so an unchanged merge hands those back.
+own = {k: kf.frame_of(cath, k) for k in kinds}
+assert all(f == (176, 172, 88, 164) for f in own.values()), own
+same = kf.merge_kind_entries(cath, kinds, {k: cath['sprites'][k] for k in kinds}, {k: cath['tops'][k] for k in kinds}, own)
 check(json.dumps(same) == json.dumps(cath), 'cathedral.txt: merging the eight kinds unchanged is byte-identical')
 # The live manifest now carries per-kind frames for later art; the logic checks below start from a clean one.
 cath = {k: v for k, v in cath.items() if k != 'kindFrames'}

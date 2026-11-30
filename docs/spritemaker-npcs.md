@@ -1,5 +1,21 @@
 # SpriteMaker townsfolk
 
+## The Drowned Cathedral (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note. The public game
+is unchanged. The only people inside the three wings are their Repair Smiths (`dungeon_repair_10`, `_11`, `_12`).
+**All three are merfolk, one own design per wing** (owner's answers, 2026-11-30).
+
+253 pinned designs now serve 335 placements. Anatomy and `swim` geometry match the Rán's Deep merfolk. Each keeps the
+authored bald head, brown hair and leather cloth; the wing shows in the tail colour, the tool and the load on the back.
+Flooded Cloister: teal tail and collar, long tongs with a glowing rivet, a cracked bell on the back and a hand bell at
+the belt. Coral Reliquary: rose tail, a loupe pushed up on the brow, a gilded mallet, a gabled reliquary casket and a
+pearl pendant. Grand Nave: violet tail, a long sledge, a coil of links across the chest, a spare anchor and a steel
+gauntlet. The other dungeon smiths keep their art.
+
+In game all three float and wave their tails. World data and text are unchanged. Editable sources: SpriteMaker
+`data/exports/cathedral-npcs-20261130/`. Not reviewed in a hand-played session.
+
 ## The Drowned Longship (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label

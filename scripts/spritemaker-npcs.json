@@ -8066,6 +8066,123 @@
         ],
         "strip": 1
       }
+    },
+    {
+      "key": "cloister_dungeon_repair_10",
+      "design": "spritemaker_cloister_dungeon_repair_10",
+      "project": "spr_mx3haygq_tgj5h",
+      "name": "Repair Smith",
+      "updatedAt": "2026-11-30T16:24:50.441Z",
+      "projectSha256": "ade75ef3928ca65de3e5e38aa429d1f7244dc8d04f771f1fb04716787b4314ec",
+      "atlasRgbaSha256": "7c217709893177ea4b542a3ab3e917b30987d5748fa85aede1776978771f692a",
+      "npcIds": [
+        "dungeon_repair_10"
+      ],
+      "materials": {
+        "skin0": "#6d857c",
+        "skin1": "#90afa4",
+        "skin2": "#b0d6c8",
+        "skin3": "#c0ded3",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        10
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "reliquary_dungeon_repair_11",
+      "design": "spritemaker_reliquary_dungeon_repair_11",
+      "project": "spr_mx3hayhm_hgp29",
+      "name": "Repair Smith",
+      "updatedAt": "2026-11-30T16:24:50.473Z",
+      "projectSha256": "df85903eb9b8b4fc704ce64e2c942c5d9e512eec5f9d148ee0762decf172590d",
+      "atlasRgbaSha256": "2f7bef7d8ce8e00e28061afc1a67ebff41a28dc95f67a780de58b2922005d3d9",
+      "npcIds": [
+        "dungeon_repair_11"
+      ],
+      "materials": {
+        "skin0": "#7c857b",
+        "skin1": "#a4afa2",
+        "skin2": "#c8d6c6",
+        "skin3": "#d3ded1",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        11
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nave_dungeon_repair_12",
+      "design": "spritemaker_nave_dungeon_repair_12",
+      "project": "spr_mx3hayih_h2kwu",
+      "name": "Repair Smith",
+      "updatedAt": "2026-11-30T16:24:50.503Z",
+      "projectSha256": "d479c91dc737dca4d8566679052ede61bc587e41aab8bea91a831b713ea16bef",
+      "atlasRgbaSha256": "680222aa5c7f3ca0e1aab72ed262057a89a8e8c984cc01119aeabcc6abbd5ea0",
+      "npcIds": [
+        "dungeon_repair_12"
+      ],
+      "materials": {
+        "skin0": "#677a77",
+        "skin1": "#88a19d",
+        "skin2": "#a6c4c0",
+        "skin3": "#b8d0cd",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        12
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
     }
   ]
 }

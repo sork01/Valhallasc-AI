@@ -188,23 +188,23 @@
     }
   },
   "sprites": {
-    "tidetemplar": "cd7ff4924a779cb8",
-    "tidecantor": "fde8ff9cf98da578",
-    "tideleech": "356b42219ae7365c",
-    "reliccrab": "db58a0a5484721e6",
-    "abysszealot": "7fda970e0aa760ae",
-    "bellkeeper": "0f27f6d32c7515a4",
-    "mournsister": "725ae0933228f6eb",
-    "rootabbot": "0f7f02bac6eebc84",
-    "choirmother": "c82b6ea277a531f7",
-    "pearlwidow": "63b072c8369ef6f5",
-    "glasscantor": "c11accd2c6e89fea",
-    "relicwarden": "73a994d9b3f767d4",
-    "coralregent": "0a8dc9a954c22fe9",
-    "chainmarshal": "be78cd79be2e14fe",
-    "starseraph": "82a0f6b1f2b069b8",
-    "tidejudicator": "bd9501ef46e5dd9d",
-    "hierophant": "5db94628883ff5dc",
+    "tidetemplar": "spr_mx3hanpd_mmr52",
+    "tidecantor": "spr_mx3hao0d_rnvj4",
+    "tideleech": "spr_mx3hao8u_j1ch3",
+    "reliccrab": "spr_mx3hasqo_6ofgh",
+    "abysszealot": "spr_mx3hawzy_ubcwt",
+    "bellkeeper": "spr_mx3haokb_ioqny",
+    "mournsister": "spr_mx3harnn_vmv5r",
+    "rootabbot": "spr_mx3harwa_gk4bu",
+    "choirmother": "spr_mx3has8e_grj2o",
+    "pearlwidow": "spr_mx3hat6d_z3cdb",
+    "glasscantor": "spr_mx3hateg_n82im",
+    "relicwarden": "spr_mx3hawry_2iwug",
+    "coralregent": "spr_mx3hawi1_52j57",
+    "chainmarshal": "spr_mx3hax81_aapdb",
+    "starseraph": "spr_mx3haxhu_pjswh",
+    "tidejudicator": "spr_mx3haxu8_vpmji",
+    "hierophant": "spr_mx3hay3r_fk3rg",
     "eye_drifter": "a44e790d87d43cdc",
     "eye_lurker": "71b4258c6a3d9546",
     "eye_adept": "65fa46bfb8b94457",
@@ -271,8 +271,8 @@
     "solstice_watcher": "6b9197351ae2e2a7",
     "solstice_harbinger": "68c1c0853685b94c",
     "solstice_heart": "ad4688477cdf218e",
-    "choirsinger": "1180a4e2e4c0584c",
-    "reliquarypearl": "4680314b634eddd9",
+    "choirsinger": "spr_mx3hasj9_apv6c",
+    "reliquarypearl": "spr_mx3hasz3_axz7f",
     "seed_sprout": "eb156dd6173dfd20",
     "seed_treant": "2fde0d88c7ed35cc",
     "solar_cinder": "152360ad1558a592",
@@ -336,23 +336,23 @@
     "es_foe_25": "b0df23f76b809be7"
   },
   "tops": {
-    "tidetemplar": 64,
-    "tidecantor": 59,
-    "tideleech": 29,
-    "reliccrab": 61,
-    "abysszealot": 76,
-    "bellkeeper": 51,
-    "mournsister": 61,
-    "rootabbot": 65,
-    "choirmother": 70,
-    "pearlwidow": 50,
-    "glasscantor": 72,
-    "relicwarden": 70,
-    "coralregent": 80,
-    "chainmarshal": 74,
-    "starseraph": 76,
-    "tidejudicator": 78,
-    "hierophant": 84,
+    "tidetemplar": 109,
+    "tidecantor": 117,
+    "tideleech": 55,
+    "reliccrab": 82,
+    "abysszealot": 108,
+    "bellkeeper": 107,
+    "mournsister": 115,
+    "rootabbot": 106,
+    "choirmother": 130,
+    "pearlwidow": 78,
+    "glasscantor": 137,
+    "relicwarden": 107,
+    "coralregent": 132,
+    "chainmarshal": 119,
+    "starseraph": 137,
+    "tidejudicator": 122,
+    "hierophant": 140,
     "eye_drifter": 76,
     "eye_lurker": 34,
     "eye_adept": 57,
@@ -419,8 +419,8 @@
     "solstice_watcher": 72,
     "solstice_harbinger": 102,
     "solstice_heart": 88,
-    "choirsinger": 42,
-    "reliquarypearl": 56,
+    "choirsinger": 90,
+    "reliquarypearl": 75,
     "seed_sprout": 46,
     "seed_treant": 54,
     "solar_cinder": 58,
@@ -486,112 +486,112 @@
   "kindFrames": {
     "reliccrab": {
       "frame": [
-        128,
-        96
+        176,
+        172
       ],
       "anchor": [
-        54,
-        90
+        88,
+        164
       ]
     },
     "pearlwidow": {
       "frame": [
-        136,
-        100
+        176,
+        172
       ],
       "anchor": [
-        58,
-        94
+        88,
+        164
       ]
     },
     "glasscantor": {
       "frame": [
-        124,
-        108
+        176,
+        172
       ],
       "anchor": [
-        52,
-        102
+        88,
+        164
       ]
     },
     "relicwarden": {
       "frame": [
-        136,
-        112
+        176,
+        172
       ],
       "anchor": [
-        56,
-        106
+        88,
+        164
       ]
     },
     "coralregent": {
       "frame": [
-        136,
-        114
+        176,
+        172
       ],
       "anchor": [
-        54,
-        108
+        88,
+        164
       ]
     },
     "reliquarypearl": {
       "frame": [
-        116,
-        96
+        176,
+        172
       ],
       "anchor": [
-        50,
-        90
+        88,
+        164
       ]
     },
     "abysszealot": {
       "frame": [
-        128,
-        104
+        176,
+        172
       ],
       "anchor": [
-        52,
-        98
+        88,
+        164
       ]
     },
     "chainmarshal": {
       "frame": [
-        136,
-        112
+        176,
+        172
       ],
       "anchor": [
-        54,
-        106
+        88,
+        164
       ]
     },
     "starseraph": {
       "frame": [
-        136,
-        114
+        176,
+        172
       ],
       "anchor": [
-        56,
-        108
+        88,
+        164
       ]
     },
     "tidejudicator": {
       "frame": [
-        136,
-        112
+        176,
+        172
       ],
       "anchor": [
-        56,
-        106
+        88,
+        164
       ]
     },
     "hierophant": {
       "frame": [
-        136,
-        116
+        176,
+        172
       ],
       "anchor": [
-        54,
-        110
+        88,
+        164
       ]
     },
     "eye_drifter": {
@@ -1863,6 +1863,86 @@
         72,
         164
       ]
+    },
+    "tidetemplar": {
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ]
+    },
+    "choirmother": {
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ]
+    },
+    "tidecantor": {
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ]
+    },
+    "mournsister": {
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ]
+    },
+    "bellkeeper": {
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ]
+    },
+    "rootabbot": {
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ]
+    },
+    "tideleech": {
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ]
+    },
+    "choirsinger": {
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ]
     }
   },
   "atlases": {
@@ -1982,6 +2062,120 @@
       "updatedAt": "2026-11-30T15:32:36.365Z",
       "name": "Valhalla Captain Svala Nineknots — Longship Redraw (176×172)",
       "variant": null
+    },
+    "tidetemplar": {
+      "id": "spr_mx3hanpd_mmr52",
+      "updatedAt": "2026-11-30T17:04:31.953Z",
+      "name": "Valhalla Drowned Templar — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "choirmother": {
+      "id": "spr_mx3has8e_grj2o",
+      "updatedAt": "2026-11-30T17:04:31.978Z",
+      "name": "Valhalla Elyss, Mother of the Bound Choir — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "tidecantor": {
+      "id": "spr_mx3hao0d_rnvj4",
+      "updatedAt": "2026-11-30T17:04:31.958Z",
+      "name": "Valhalla Bound Cantor — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "mournsister": {
+      "id": "spr_mx3harnn_vmv5r",
+      "updatedAt": "2026-11-30T17:04:31.968Z",
+      "name": "Valhalla Sister Veyra of the Stillwater — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "bellkeeper": {
+      "id": "spr_mx3haokb_ioqny",
+      "updatedAt": "2026-11-30T17:04:31.963Z",
+      "name": "Valhalla Orrin, the Sunken Bellkeeper — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "rootabbot": {
+      "id": "spr_mx3harwa_gk4bu",
+      "updatedAt": "2026-11-30T17:04:31.973Z",
+      "name": "Valhalla Abbot Thorne, the Kelpbound — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "tideleech": {
+      "id": "spr_mx3hao8u_j1ch3",
+      "updatedAt": "2026-11-30T17:04:18.888Z",
+      "name": "Valhalla Cloister Tide Leech — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "choirsinger": {
+      "id": "spr_mx3hasj9_apv6c",
+      "updatedAt": "2026-11-30T17:04:31.983Z",
+      "name": "Valhalla Bound Singer — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "reliccrab": {
+      "id": "spr_mx3hasqo_6ofgh",
+      "updatedAt": "2026-11-30T17:04:23.859Z",
+      "name": "Valhalla Reliquary Crab — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "reliquarypearl": {
+      "id": "spr_mx3hasz3_axz7f",
+      "updatedAt": "2026-11-30T17:04:25.012Z",
+      "name": "Valhalla Reliquary Pearl — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "pearlwidow": {
+      "id": "spr_mx3hat6d_z3cdb",
+      "updatedAt": "2026-11-30T17:04:26.526Z",
+      "name": "Valhalla Neritha, the Pearl Widow — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "glasscantor": {
+      "id": "spr_mx3hateg_n82im",
+      "updatedAt": "2026-11-30T17:04:31.991Z",
+      "name": "Valhalla Ilyr, Cantor of Shattered Glass — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "coralregent": {
+      "id": "spr_mx3hawi1_52j57",
+      "updatedAt": "2026-11-30T17:04:31.996Z",
+      "name": "Valhalla Queen Avariel, the Coral Regent — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "relicwarden": {
+      "id": "spr_mx3hawry_2iwug",
+      "updatedAt": "2026-11-30T17:04:28.844Z",
+      "name": "Valhalla Sarkhos, Warden of the Reliquary — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "abysszealot": {
+      "id": "spr_mx3hawzy_ubcwt",
+      "updatedAt": "2026-11-30T17:04:32.000Z",
+      "name": "Valhalla Abyssal Zealot — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "chainmarshal": {
+      "id": "spr_mx3hax81_aapdb",
+      "updatedAt": "2026-11-30T17:04:32.005Z",
+      "name": "Valhalla Vargast, Marshal of the Drowned Chains — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "starseraph": {
+      "id": "spr_mx3haxhu_pjswh",
+      "updatedAt": "2026-11-30T17:04:32.011Z",
+      "name": "Valhalla Astrael, the Fallen Tide Seraph — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "tidejudicator": {
+      "id": "spr_mx3haxu8_vpmji",
+      "updatedAt": "2026-11-30T17:04:32.016Z",
+      "name": "Valhalla The Blind Tide Judicator — Cathedral Redraw (176×172)",
+      "variant": null
+    },
+    "hierophant": {
+      "id": "spr_mx3hay3r_fk3rg",
+      "updatedAt": "2026-11-30T17:04:32.021Z",
+      "name": "Valhalla High Hierophant Vael, Heart of the Tide — Cathedral Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2003,6 +2197,25 @@
     "keel_lantern": true,
     "keel_cargomaw": true,
     "keel_bosun": true,
-    "keel_captain": true
+    "keel_captain": true,
+    "tidetemplar": true,
+    "choirmother": true,
+    "tidecantor": true,
+    "mournsister": true,
+    "bellkeeper": true,
+    "rootabbot": true,
+    "tideleech": true,
+    "choirsinger": true,
+    "reliccrab": true,
+    "reliquarypearl": true,
+    "pearlwidow": true,
+    "glasscantor": true,
+    "coralregent": true,
+    "relicwarden": true,
+    "abysszealot": true,
+    "chainmarshal": true,
+    "starseraph": true,
+    "tidejudicator": true,
+    "hierophant": true
   }
 }

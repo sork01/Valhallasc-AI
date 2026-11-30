@@ -51,10 +51,14 @@ const call = async(name,args={}) => {
       width:Field.cathedralSprites.img[kind].naturalWidth,
       height:Field.cathedralSprites.img[kind].naturalHeight,
       top:Field.cathedralSprites.meta.tops[kind],
+      frame:(({w,h})=>[w,h])(Field.frameOf(Field.cathedralSprites,kind)),
       clip:Field._debug.enemyFrame(Field.slimes.find(s=>s.kind===kind))
     }),kind);
-    assert.equal(art.width,768,`${kind} atlas width`);
-    assert.equal(art.height,480,`${kind} atlas height`);
+    // Each Cloister kind has its own 176x172 frame since the 2026-11-30 SpriteMaker redraw (before: the 96px bank frame).
+    // MUTATE=1 expects that old bank frame, which must fail.
+    assert.deepEqual(art.frame,process.env.MUTATE?[96,96]:[176,172],`${kind} own frame`);
+    assert.equal(art.width,8*art.frame[0],`${kind} atlas width`);
+    assert.equal(art.height,5*art.frame[1],`${kind} atlas height`);
     assert.ok(art.top>20&&art.clip[0],`${kind} draws a fitted frame`);
     await page.screenshot({path:path.join(world.artifacts,`cloister-${kind}.png`)});
   }

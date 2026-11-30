@@ -1,5 +1,39 @@
 # SpriteMaker enemy artwork — 1.16.1 candidate
 
+## The Drowned Cathedral (2026-11-30, silent update)
+
+Owner: "do every NPC and enemy in the drowned cathedrals", with sharp sprites. The nineteen enemies of the three wings
+(zones 10-12) are pinned SpriteMaker projects in the shared Cathedral bank, bringing the registry to 114 sheets from 111
+projects and 109 sequential walk cycles. This includes the boss helpers Bound Singer and Reliquary Pearl; the Reliquary
+Crab also serves as the Regent's helper. No version bump or release note. World data, stats and `field.js` draw scales are
+unchanged.
+
+All nineteen now use 176×172 frames with anchor (88,164) as their own `kindFrames` entries (the eight Cloister kinds used
+the 96×96 bank frame before). They are drawn at the sharper resolution approved for Nornroot Barrow, so they are larger on
+screen. Clip rates stay 6/10/12/10/8. The soft round figures with blush are replaced by hard cel bands, ink contours and
+a face of their own for each kind, facing east in profile or three-quarter view. Health-bar tops: tidetemplar 64→109,
+tidecantor 59→117, tideleech 29→55, choirsinger 42→90, bellkeeper 51→109, mournsister 61→115, rootabbot 65→106,
+choirmother 70→130, reliccrab 61→82, reliquarypearl 56→75, pearlwidow 50→78, glasscantor 72→137, relicwarden 70→107,
+coralregent 80→132, abysszealot 76→108, chainmarshal 74→119, starseraph 76→137, tidejudicator 78→122, hierophant
+84→140. Idle hitboxes follow the new silhouettes.
+
+The Bound Singer and the Tide Seraph fly (every idle, walk, attack and hurt key at least 12 px above the anchor row).
+`cloister_slime_redraw.py`, `reliquary_slime_redraw.py` and `nave_slime_redraw.py` (and so `make_cathedral_sprites.py`)
+export and verify only their own pinned sheets and refuse build and refresh; `boss_helper_art.py` does the same for the
+two Cathedral helpers. The modules stay importable. The three old wing art suites now run the shared SpriteMaker
+contract (`MUTATE_SHEET=cathedral_<kind>.png` is the failing control). The older `rollback_*` scripts restore
+pre-SpriteMaker art and were not run. Editable sources: SpriteMaker `data/exports/cathedral-20261130/`.
+
+**Facing rule.** The torso and both arms face the way the head does. The owner rejected a first pass in which the back arm
+hung from the rear of a front-view torso and pointed backwards, so the body read as facing left under a head facing
+right. Both shoulders now sit close together, the torso is in three-quarter view, and the far hand reaches forward or
+holds the weapon (trident, maul, tuning fork, sceptre, staff, anchor chain with both hands). `facing.mjs` in the build
+folder fails the rejected pass for all fourteen humanoids.
+
+Known limits: walk loops were reviewed as still keys; some corpse, death and attack keys lose up to 3 pixel rows at the
+floor line; reach near the cell's sides is folded inward by the shared model kit. The larger bosses can reach up behind
+the fixed boss health bar when the hero stands right below them.
+
 ## Sharper Drowned Longship enemies (2026-11-30, silent update)
 
 The same pass as Nornroot Barrow and the Shattered Span below, applied to the six Longship enemies after their first
