@@ -6362,6 +6362,36 @@
         ],
         "strip": 1
       }
+    },
+    {
+      "key": "vault_dungeon_repair_5",
+      "design": "spritemaker_vault_dungeon_repair_5",
+      "project": "spr_mx33b89v_o5paf",
+      "name": "Repair Smith",
+      "updatedAt": "2026-11-30T09:53:08.537Z",
+      "projectSha256": "ede087b2113d3cbd0aa09b507115d06463958fe5de2a961bdd3f7374c6869fdc",
+      "atlasRgbaSha256": "37063153fa85000c3e6eae917fdc460f6852e1239613707bae021488770fac9e",
+      "npcIds": [
+        "dungeon_repair_5"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        5
+      ]
     }
   ]
 }

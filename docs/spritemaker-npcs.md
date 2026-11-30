@@ -195,3 +195,19 @@ the character is dead, as before.
 To undo the test update, restore only the client files recorded in that
 backup (remove the new atlas paths recorded as previously absent). Preserve
 the test database and service. A later public release is a separate action.
+
+## The Undervault (2026-11-30, silent update)
+
+The Undervault has one person, the Repair Smith (`dungeon_repair_5`); one new
+design brings the registry to 196 designs and 251 placements. The smith keeps
+the authored skin, bald head, brown hair and rust shirt, plus the goggles and
+hammer of the earlier art, and adds a dark leather apron, one gauntlet, a hip
+lantern and a canvas pack with a notched sword. The other 19 dungeons and the
+Chained Forge keep the shared `smith` art although their look and colour are
+the same; `tests/spritemaker-npcs.cjs` asserts that only dungeon 5 is
+overridden. No version bump, release note, world or code change.
+
+The outline is wider than the earlier art (53 against 37 source pixels). NPC
+clicks use a fixed half-width and the nameplate height (`field.js`,
+`City.nameplateTop`), so the click area does not widen; the height goes from
+76 to 75.

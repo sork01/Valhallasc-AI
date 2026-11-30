@@ -542,7 +542,8 @@
     "spritemaker_nacre_gatewarden": "spr_mx312pm4_sdsvm",
     "spritemaker_nacre_transmog": "spr_mx312pmr_6vqkp",
     "spritemaker_nacre_alchemy_nacrehold": "spr_mx312pnb_51cjw",
-    "spritemaker_nacre_enchanting": "spr_mx312pnv_9cc6h"
+    "spritemaker_nacre_enchanting": "spr_mx312pnv_9cc6h",
+    "spritemaker_vault_dungeon_repair_5": "spr_mx33b89v_o5paf"
   },
   "designs": {
     "sentinel": {
@@ -11028,6 +11029,24 @@
         ],
         "strip": 1
       }
+    },
+    "spritemaker_vault_dungeon_repair_5": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      }
     }
   },
   "tops": {
@@ -11544,7 +11563,8 @@
     "spritemaker_nacre_gatewarden": 80,
     "spritemaker_nacre_transmog": 86,
     "spritemaker_nacre_alchemy_nacrehold": 80,
-    "spritemaker_nacre_enchanting": 86
+    "spritemaker_nacre_enchanting": 86,
+    "spritemaker_vault_dungeon_repair_5": 75
   },
   "bounds": {
     "sentinel": [
@@ -14630,6 +14650,12 @@
       4,
       77,
       90
+    ],
+    "spritemaker_vault_dungeon_repair_5": [
+      20,
+      15,
+      73,
+      91
     ]
   },
   "sourceHistory": {
@@ -14887,7 +14913,8 @@
     "nacre_gatewarden": "spritemaker_nacre_gatewarden",
     "nacre_transmog": "spritemaker_nacre_transmog",
     "alchemy_nacrehold": "spritemaker_nacre_alchemy_nacrehold",
-    "nacre_enchanting": "spritemaker_nacre_enchanting"
+    "nacre_enchanting": "spritemaker_nacre_enchanting",
+    "dungeon_repair_5": "spritemaker_vault_dungeon_repair_5"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -16059,6 +16086,12 @@
       "updatedAt": "2026-11-30T08:50:31.925Z",
       "sourceSha256": "5f304515fd76ad90f93ffee0596ba76ac1e07fe0fcf2d152f92e70337c37814d",
       "atlasSha256": "d3d07182ff1c6597481fa3f87722caa250e2aa2b52bc11d046dec2518d4a2033"
+    },
+    "spritemaker_vault_dungeon_repair_5": {
+      "id": "spr_mx33b89v_o5paf",
+      "updatedAt": "2026-11-30T09:53:08.537Z",
+      "sourceSha256": "ede087b2113d3cbd0aa09b507115d06463958fe5de2a961bdd3f7374c6869fdc",
+      "atlasSha256": "750b5ffbe689ed5ee426fcacb6968721ca5431c5b07cc953e584c250bbb802de"
     }
   }
 }

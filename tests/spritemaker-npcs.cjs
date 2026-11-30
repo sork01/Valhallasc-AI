@@ -13,15 +13,20 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 195); assert.equal(Object.keys(meta.npcOverrides).length, 250);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 19 Ran's Deep and 35 Nacrehold designs;
+  assert.equal(catalog.entries.length, 196); assert.equal(Object.keys(meta.npcOverrides).length, 251);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 19 Ran's Deep, 35 Nacrehold and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 6: 37, 8: 26, 9: 36 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 8: 26, 9: 36 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
     assert.deepEqual(people.filter(n => !meta.npcOverrides[n.id] && !['mailbox', 'stone', 'scenery'].includes(n.art) && !n.id.startsWith('festival_')).map(n => n.id), [], 'zone ' + zone + ' people without a drawing');
   }
+  // The Undervault's Repair Smith is drawn on its own: the other dungeons' smiths, with the same look and colour, keep the shared art.
+  const smiths = [world, ...world.zones].flatMap(z => z.npcs || []).filter(n => n.id.startsWith('dungeon_repair_'));
+  assert.equal(smiths.length, 21, 'one Repair Smith per dungeon and the Chained Forge');
+  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id), ['dungeon_repair_5'], 'only the Undervault smith is redrawn');
+  assert.equal(meta.npcOverrides.dungeon_repair_5, 'spritemaker_vault_dungeon_repair_5');
   // Rán's Deep is merfolk (owner): every person there except the shared Spirit Guide declares a merfolk design, and letting a design
   // declare it makes nobody else in the world start swimming.
   const saved = read('client/assets/npc.txt'), spirit = catalog.entries.find(e => e.spirit).design;
