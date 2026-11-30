@@ -13,20 +13,35 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 244); assert.equal(Object.keys(meta.npcOverrides).length, 326);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery and one Undervault design;
+  assert.equal(catalog.entries.length, 246); assert.equal(Object.keys(meta.npcOverrides).length, 328);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, two Nornroot Barrow and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 13: 25, 15: 23 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 13: 25, 15: 23, 41: 2 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
     assert.deepEqual(people.filter(n => !meta.npcOverrides[n.id] && !['mailbox', 'stone', 'scenery'].includes(n.art) && !n.id.startsWith('festival_')).map(n => n.id), [], 'zone ' + zone + ' people without a drawing');
   }
-  // The Undervault's Repair Smith is drawn on its own: the other dungeons' smiths, with the same look and colour, keep the shared art.
+  // The Undervault's and Nornroot Barrow's Repair Smiths are each drawn on their own: the other dungeons' smiths, with the same look
+  // and colour, keep the shared art.
   const smiths = [world, ...world.zones].flatMap(z => z.npcs || []).filter(n => n.id.startsWith('dungeon_repair_'));
   assert.equal(smiths.length, 21, 'one Repair Smith per dungeon and the Chained Forge');
-  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id), ['dungeon_repair_5'], 'only the Undervault smith is redrawn');
+  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id).sort(), ['dungeon_repair_41', 'dungeon_repair_5'], 'only the Undervault and Nornroot smiths are redrawn');
   assert.equal(meta.npcOverrides.dungeon_repair_5, 'spritemaker_vault_dungeon_repair_5');
+  assert.equal(meta.npcOverrides.dungeon_repair_41, 'spritemaker_nornroot_dungeon_repair_41');
+  // Nornroot Barrow: skin and hair keep the authored look and cloth the NPC colour. Ida's earlier art wore a large beard that
+  // her look never authored; the redraw keeps long hair under her hood and no beard.
+  const barrow = world.zones[40].npcs;
+  assert.deepEqual(barrow.map(n => n.id).sort(), ['barrow_witness', 'dungeon_repair_41']);
+  for (const n of barrow) {
+    const e = catalog.entries.find(v => v.design === meta.npcOverrides[n.id]);
+    const script = read('scripts/spritemaker-projects/' + e.project + '.json').layers.find(l => l.id === 'npc_cel').script;
+    const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+    assert.equal(made.skin[2], n.look.skin.toLowerCase(), n.id + ': authored skin'); assert.equal(made.hairRamp[2], n.look.hair.toLowerCase(), n.id + ': authored hair');
+    assert.equal(made.cloth[2], (n.color || read('client/assets/npc.txt').npcs[n.id].color).toLowerCase(), n.id + ': NPC cloth colour');
+    assert.equal(!!made.beard, !!n.look.beard, n.id + ': beard only when authored');
+    if (n.id === 'barrow_witness') { assert.equal(made.hair, 'long'); assert.equal(made.hat, 'hood'); }
+  }
   // Rán's Deep is merfolk (owner): every person there except the shared Spirit Guide declares a merfolk design, and letting a design
   // declare it makes nobody else in the world start swimming.
   const saved = read('client/assets/npc.txt'), spirit = catalog.entries.find(e => e.spirit).design;

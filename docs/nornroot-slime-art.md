@@ -1,5 +1,8 @@
 # Nornroot Barrow enemy artwork candidate
 
+**Superseded on the ValhallaSprites test branch (2026-11-30):** the six enemies are now pinned SpriteMaker projects; see
+`docs/spritemaker-enemies.md`. The text below describes the earlier PixelFlow art, which the public game still shows.
+
 Owner accepted all enemy sprites on 2026-11-12. Integrated for Beta 1.44.0; see
 [the combined release](enemy-sprites-release.md). The private-candidate status
 below records the original review stage and is superseded by that approval.

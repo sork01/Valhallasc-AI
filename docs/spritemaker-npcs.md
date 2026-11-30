@@ -1,5 +1,26 @@
 # SpriteMaker townsfolk
 
+## Nornroot Barrow (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
+stays 1.18.1). The public game is unchanged.
+
+246 pinned designs now serve 328 placements. This batch adds two, the only people inside the barrow: Ida, the Last
+Witness (`barrow_witness`) and the barrow's Repair Smith (`dungeon_repair_41`). The two barrow guides outside belong to
+the Wyrdwood batch.
+
+Ida keeps her authored pale skin, long lilac hair, plum-grey hood and NPC cloth colour. **The earlier art's large beard
+is not in her authored look and is gone.** From that art she keeps spectacles, a crooked cane (now a root crook holding
+an amber drop), a lower head and budding root sprigs; added are a shawl with a memory-thread fringe and a knotted cord.
+The smith keeps the authored skin, bald head, brown hair and rust shirt plus the shared art's goggles and hammer, with a
+moss apron sewn in gold, one gauntlet, a root back frame carrying a half-mended round shield, an amber resin pot and a
+gold thread spool. It is its own design: the Undervault smith keeps its design, and the other 18 dungeon smiths and the
+Chained Forge smith keep the shared `smith` art, which is not replaced.
+
+Editable sources: SpriteMaker `data/exports/nornroot-npcs-20261130/` (`build/assemble.py` builds `human.js` from the
+Undervault body plus `nornroot-parts.js`). Same native contract as below. Neither person walks. Not reviewed in a
+hand-played session.
+
 ## Astralhollow (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label

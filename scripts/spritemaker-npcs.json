@@ -7868,6 +7868,66 @@
       "zones": [
         15
       ]
+    },
+    {
+      "key": "nornroot_barrow_witness",
+      "design": "spritemaker_nornroot_barrow_witness",
+      "project": "spr_mx39ketu_v4jgh",
+      "name": "Ida, the Last Witness",
+      "updatedAt": "2026-11-30T12:48:29.672Z",
+      "projectSha256": "cbb7e41726d2f09c20a79cb48d5f7a84bbb083d6ba158e762d6b13192e3565ca",
+      "atlasRgbaSha256": "2f6579c921251e95164005d0ec8db3b9b8439a2f25869560eddbfda0d43106f7",
+      "npcIds": [
+        "barrow_witness"
+      ],
+      "materials": {
+        "skin0": "#857c75",
+        "skin1": "#b0a49a",
+        "skin2": "#d7c8bc",
+        "skin3": "#dfd3c9",
+        "hair0": "#625d6a",
+        "hair1": "#938b9f",
+        "hair2": "#c4b9d4",
+        "hair3": "#d6cee1",
+        "cloth0": "#4a5859",
+        "cloth1": "#73898b",
+        "cloth2": "#a5c4c6",
+        "cloth3": "#cedfe0"
+      },
+      "spirit": false,
+      "zones": [
+        41
+      ]
+    },
+    {
+      "key": "nornroot_dungeon_repair_41",
+      "design": "spritemaker_nornroot_dungeon_repair_41",
+      "project": "spr_mx39kev6_bfqzv",
+      "name": "Repair Smith",
+      "updatedAt": "2026-11-30T12:48:30.033Z",
+      "projectSha256": "7e21cff343d5ae2edacf0cc5d75ccfb79d06d315de00384a34e500ecbe1ddd76",
+      "atlasRgbaSha256": "5f5c05664587fffc180b26eb5e7452333b944af986cc873bc3c7ac69033cd5d2",
+      "npcIds": [
+        "dungeon_repair_41"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        41
+      ]
     }
   ]
 }

@@ -591,7 +591,9 @@
     "spritemaker_orrery_cn_trader": "spr_mx362asf_9dgex",
     "spritemaker_orrery_sw_kestrel": "spr_mx362at0_bhv9n",
     "spritemaker_orrery_sw_anselm": "spr_mx362atj_1h8ig",
-    "spritemaker_orrery_sw_trader": "spr_mx362au5_99rmo"
+    "spritemaker_orrery_sw_trader": "spr_mx362au5_99rmo",
+    "spritemaker_nornroot_barrow_witness": "spr_mx39ketu_v4jgh",
+    "spritemaker_nornroot_dungeon_repair_41": "spr_mx39kev6_bfqzv"
   },
   "designs": {
     "sentinel": {
@@ -11959,6 +11961,42 @@
         "cloth2": "#8a8aa8",
         "cloth3": "#bfbfcf"
       }
+    },
+    "spritemaker_nornroot_barrow_witness": {
+      "general": false,
+      "name": "Ida, the Last Witness",
+      "materials": {
+        "skin0": "#857c75",
+        "skin1": "#b0a49a",
+        "skin2": "#d7c8bc",
+        "skin3": "#dfd3c9",
+        "hair0": "#625d6a",
+        "hair1": "#938b9f",
+        "hair2": "#c4b9d4",
+        "hair3": "#d6cee1",
+        "cloth0": "#4a5859",
+        "cloth1": "#73898b",
+        "cloth2": "#a5c4c6",
+        "cloth3": "#cedfe0"
+      }
+    },
+    "spritemaker_nornroot_dungeon_repair_41": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      }
     }
   },
   "tops": {
@@ -12524,7 +12562,9 @@
     "spritemaker_orrery_cn_trader": 73,
     "spritemaker_orrery_sw_kestrel": 82,
     "spritemaker_orrery_sw_anselm": 79,
-    "spritemaker_orrery_sw_trader": 73
+    "spritemaker_orrery_sw_trader": 73,
+    "spritemaker_nornroot_barrow_witness": 80,
+    "spritemaker_nornroot_dungeon_repair_41": 75
   },
   "bounds": {
     "sentinel": [
@@ -15904,6 +15944,18 @@
       17,
       73,
       91
+    ],
+    "spritemaker_nornroot_barrow_witness": [
+      29,
+      10,
+      74,
+      91
+    ],
+    "spritemaker_nornroot_dungeon_repair_41": [
+      21,
+      15,
+      73,
+      91
     ]
   },
   "sourceHistory": {
@@ -16237,7 +16289,9 @@
     "orrery_cn_trader": "spritemaker_orrery_cn_trader",
     "orrery_sw_kestrel": "spritemaker_orrery_sw_kestrel",
     "orrery_sw_anselm": "spritemaker_orrery_sw_anselm",
-    "orrery_sw_trader": "spritemaker_orrery_sw_trader"
+    "orrery_sw_trader": "spritemaker_orrery_sw_trader",
+    "barrow_witness": "spritemaker_nornroot_barrow_witness",
+    "dungeon_repair_41": "spritemaker_nornroot_dungeon_repair_41"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -17703,6 +17757,18 @@
       "updatedAt": "2026-11-30T11:11:28.013Z",
       "sourceSha256": "c059ca2f8ad0a184a155fc60c0b322abefcddb139abfbfa29c4b95f2f589d102",
       "atlasSha256": "a2397512fa0a29979522d2e7a38902be9e4bba37af05d16b055d3fbb324b3d18"
+    },
+    "spritemaker_nornroot_barrow_witness": {
+      "id": "spr_mx39ketu_v4jgh",
+      "updatedAt": "2026-11-30T12:48:29.672Z",
+      "sourceSha256": "cbb7e41726d2f09c20a79cb48d5f7a84bbb083d6ba158e762d6b13192e3565ca",
+      "atlasSha256": "92ebfce9a7c7e91d0f7af857697f151a219a5e357b5e53fbb59bf37898482a6f"
+    },
+    "spritemaker_nornroot_dungeon_repair_41": {
+      "id": "spr_mx39kev6_bfqzv",
+      "updatedAt": "2026-11-30T12:48:30.033Z",
+      "sourceSha256": "7e21cff343d5ae2edacf0cc5d75ccfb79d06d315de00384a34e500ecbe1ddd76",
+      "atlasSha256": "e16e8665af8da5a08db3ca99868eb8c57c36e4cf1379ce66ce4aaf05d3b174fd"
     }
   }
 }

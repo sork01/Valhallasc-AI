@@ -1,5 +1,23 @@
 # SpriteMaker enemy artwork — 1.16.1 candidate
 
+## Nornroot Barrow (2026-11-30, silent update)
+
+The six Nornroot enemies (Threadbound Hound, Graveamber Scarab, Spindle Shade, Arn, Vessa and the Unwritten King) are
+pinned SpriteMaker projects, bringing the registry to 83 sheets from 80 projects and 78 sequential walk cycles. They
+live in the shared `cathedral` bank, so only these six entries are exported (`cathedral kind:barrow_...`). Native
+176×172 frames, anchor (88,164) and the bank's per-clip rates (6/10/12/10/8 fps) are unchanged. Health-bar tops change:
+hound 46→50, scarab 41→38, spinner 69→76, doorward 58→64, threadkeeper 59→70, fatebound 60→72. Idle hitboxes follow
+the new silhouettes. Names, stats, scales and encounter rules are unchanged.
+
+The Spindle Shade is the only flyer: every living key stays at least 12 px above the anchor row, and its spirit
+unravels while the solid spindle pieces fall. Vessa's speed is 0, so her walk loop is installed but normally unseen.
+`nornroot_slime_redraw.py` (and so `make_nornroot_sprites.py` and `dungeon_cel.py nornroot`) exports and verifies only
+these six pinned sheets and refuses build/refresh. `tests/nornroot-slime-art.cjs` now runs the shared SpriteMaker
+contract for the Cathedral bank (these six and the Ashwarden). `tests/nornroot-materials.py` was rewritten for the new
+art; `MUTATE_MATERIAL=<kind>` substitutes the living idle frame for that corpse and fails for each of the six.
+`rollback_nornroot_art.py` restores pre-SpriteMaker art and was not run. A few Scarab and Doorward corpse keys lose up to
+three pixel rows at the floor line. Editable sources: SpriteMaker `data/exports/nornroot-20261130/`.
+
 ## Astralhollow (2026-11-30, silent update)
 
 The five Astralhollow monsters (Void Moth, Crystalwyrm, Orbit Beetle, Eclipse Dryad, Meteor Golem) and the three elites

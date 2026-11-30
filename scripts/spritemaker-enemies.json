@@ -3897,6 +3897,312 @@
       },
       "walkCycle": true,
       "atlasSha256": "1d228394bfc6f9d12e514b6cd4b6cc46fe48d41b33bf0ae5a2572c07b5f9e0ab"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "barrow_hound",
+      "atlas": "cathedral_barrow_hound.png",
+      "project": "spr_mx39f4x6_un28m",
+      "variant": null,
+      "updatedAt": "2026-11-30T12:44:08.995Z",
+      "projectSha256": "948d1177d0768037c43ccf4febbea57517ea9e0a01d9fb493cf2e30a5d4e5e07",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "b4a441c6e4e60383991f1b60fa9e6673fa2ca2361832212fc29615862f565483"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "barrow_scarab",
+      "atlas": "cathedral_barrow_scarab.png",
+      "project": "spr_mx39f5bd_zaa5o",
+      "variant": null,
+      "updatedAt": "2026-11-30T12:44:09.479Z",
+      "projectSha256": "4c5757772a944dc5c30098e8e3b4a83aa1dded8cdec79f106cdfedc6750d4224",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "d770ed6518f70e1b6e5d82f1012b326ac48434d3ac5360d35a4290337499018c"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "barrow_spinner",
+      "atlas": "cathedral_barrow_spinner.png",
+      "project": "spr_mx39f5ot_gdovb",
+      "variant": null,
+      "updatedAt": "2026-11-30T12:44:09.955Z",
+      "projectSha256": "264addbf1cebad6900f29663484b2c350f794d58cf2d50b089cccfe56cd53fb6",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "c6905dade83c6996f8be2382314df8582d90ddfee8f91518726957500e7a525c"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "barrow_doorward",
+      "atlas": "cathedral_barrow_doorward.png",
+      "project": "spr_mx39f61z_bydle",
+      "variant": null,
+      "updatedAt": "2026-11-30T12:44:10.495Z",
+      "projectSha256": "bcf81def1fb5bfb3713f9f13f8dc2280c25bdd53697363a1acc2e369ed2137f5",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "8759791287d933ffa8d6dd2f564d337c7354e893c4701d59eee9a2244eed6d41"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "barrow_threadkeeper",
+      "atlas": "cathedral_barrow_threadkeeper.png",
+      "project": "spr_mx39f6h0_hya60",
+      "variant": null,
+      "updatedAt": "2026-11-30T12:44:10.992Z",
+      "projectSha256": "f5978e2292762d65a8b8ce46ed3437aadb68c6470afeaa08dd6b11bedd3f5c3a",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "d8dd7c944a5929597d2a04b12705d1edb084b52c376ef9064b48fe2026e4c5bc"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "barrow_fatebound",
+      "atlas": "cathedral_barrow_fatebound.png",
+      "project": "spr_mx39f6uv_mbsqy",
+      "variant": null,
+      "updatedAt": "2026-11-30T12:51:41.595Z",
+      "projectSha256": "e8941bd878f931d15b988419ea93cf270b8d2da786b60bf90aa432a127facf73",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "cc7ed985831957a6964f2550ad37de9ac41e5a1318052d1b4e10f2dde25e5782"
     }
   ]
 }
