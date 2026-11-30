@@ -45,16 +45,16 @@
     }
   },
   "sprites": {
-    "skoll": "da6870a129408fa3",
-    "shardking": "bc0cd4b3030e32cb",
-    "heimdallr": "26e0be263417cad8"
+    "skoll": "spr_mx31qm51_7qj6g",
+    "shardking": "spr_mx31qmaw_o7exh",
+    "heimdallr": "spr_mx31qmg5_hn94m"
   },
   "tops": {
     "skoll": 80,
-    "shardking": 126,
-    "heimdallr": 109
+    "shardking": 128,
+    "heimdallr": 111
   },
-  "artStyle": "bifrost-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "skoll": {
       "frame": [
@@ -86,5 +86,30 @@
         186
       ]
     }
+  },
+  "spritemakerProjects": {
+    "skoll": {
+      "id": "spr_mx31qm51_7qj6g",
+      "updatedAt": "2026-11-30T09:10:33.370Z",
+      "name": "Valhalla Sköll, the Gale-Alpha — Bifrost Redraw (192×124)",
+      "variant": null
+    },
+    "shardking": {
+      "id": "spr_mx31qmaw_o7exh",
+      "updatedAt": "2026-11-30T09:31:16.260Z",
+      "name": "Valhalla The Shard-King — Bifrost Redraw (160×192)",
+      "variant": null
+    },
+    "heimdallr": {
+      "id": "spr_mx31qmg5_hn94m",
+      "updatedAt": "2026-11-30T09:09:07.677Z",
+      "name": "Valhalla Heimdall's Shade — Bifrost Redraw (160×192)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "skoll": true,
+    "shardking": true,
+    "heimdallr": true
   }
 }

@@ -216,3 +216,24 @@ skips them. Moray, Draugr, Shellback, Hvitserk and the Kraken rest on the anchor
 for the later makers. `tests/deep-slime-art.cjs` now runs the shared SpriteMaker contract. The shared Ember Key guardian
 in the zone was already redrawn; the story foe `es_foe_08` still borrows Chained Forge art. `rollback_deep_art.py`
 restores pre-SpriteMaker art and was not run. Editable sources: SpriteMaker `data/exports/rans-deep-20261130/`.
+
+## Bifrost Reach (2026-11-30, silent update)
+
+No version bump or release note; the label stays 1.18.1. The five Bifrost monsters (Galehound, Prism Golem, Skyray,
+Hollow Einherjar, Thunderroc) and the three elites (Sköll, the Shard-King, Heimdall's Shade) are pinned SpriteMaker
+projects (banks `sky`, `bifrostelites`), bringing the registry to 62 sheets from 59 projects and 57 sequential walk
+cycles. Native frames, anchors and clip rates are unchanged. Health-bar tops change: galehound 62→61, skyray 50→56,
+thunderroc 68→71, einherjar 83→84, prismgolem 87→85, skoll stays 80, shardking 126→128, heimdallr 109→111. Idle
+hitboxes follow the new silhouettes.
+
+The new art faces east in profile (the Golem, Einherjar, Shard-King and Heimdall's Shade were front views). The Skyray
+flies: every idle, walk, attack and hurt key stays at least 12 px above the anchor row, so the grounded-sole check
+skips it. Heimdall's Shade dies into rising motes and leaves its spear and horn. `bifrost_slime_redraw.py` (and so
+`make_sky_sprites.py`) and `bifrost_elite_redraw.py` export and verify the pinned sources and refuse build/refresh;
+`bifrost_slime_v1_redraw.py` may no longer overwrite the manifest. The modules stay importable (`deep_slime_redraw.py`
+reads the Bifrost palette). `tests/bifrost-slime-art.cjs` now runs the shared SpriteMaker contract for both banks.
+`rollback_bifrost_art.py` restores pre-SpriteMaker art and was not run. The shared Ember Key guardian was already
+redrawn. Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker `data/exports/bifrost-20261130/`.
+
+Known limits: the new sprites are darker than the old pastel art (Galehound and Skyray most), walk loops were reviewed
+as still keys, and a few death and hurt keys lose some pixel rows at the ground line.

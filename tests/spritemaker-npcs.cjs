@@ -13,10 +13,10 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 196); assert.equal(Object.keys(meta.npcOverrides).length, 251);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 19 Ran's Deep, 35 Nacrehold and one Undervault design;
+  assert.equal(catalog.entries.length, 214); assert.equal(Object.keys(meta.npcOverrides).length, 278);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 8: 26, 9: 36 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
@@ -59,8 +59,25 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     assert.equal(made.tailRamp[2], mix(n.look.tail, .76), n.id + ': authored tail hue');
     assert.equal(made.cloth[2], saved.npcs[n.id].color.toLowerCase(), n.id + ': NPC cloth colour');
   }
-  assert(world.zones[6].npcs.some(n => n.id === 'spirit_guide_7_0'));
-  assert(!meta.npcOverrides.spirit_guide_7_0, 'other zones keep their procedural Spirit Guide');
+  assert(world.zones[12].npcs.some(n => n.id === 'spirit_guide_13_0'));
+  assert(!meta.npcOverrides.spirit_guide_13_0, 'other zones keep their procedural Spirit Guide');
+  // The winged folk of Heimdall's Perch keep their wings, in every idle key; the outpost people of the zone have none.
+  const winged = ['warden', 'healer', 'trader', 'skadi', 'brokk', 'veleda', 'thorgrim', 'span_guide', 'span_chronicler'].map(k => 'sky_' + k);
+  let feathered = 0;
+  for (const e of catalog.entries.filter(e => e.key.startsWith('sky_'))) {
+    const p = read('scripts/spritemaker-projects/' + e.project + '.json'), script = p.layers.find(l => l.id === 'npc_cel').script;
+    assert.equal(!!JSON.parse(script.split('const N = ')[1].split(';\n')[0]).wings, winged.includes(e.key), e.key + ': wings');
+    if (!winged.includes(e.key)) continue;
+    const control = structuredClone(p), without = script.replace('wings();propBack();', 'propBack();');
+    assert.notEqual(without, script, e.key + ': wing call'); control.layers.find(l => l.id === 'npc_cel').script = without;
+    for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+      const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
+      let outside = 0;
+      for (let y = 30; y < 70; y++) for (let x = 0; x < 96; x++) { const i = (y * 96 + x) * 4; if (a.rgba[i + 3] && !b.rgba[i + 3]) outside++; }
+      assert(outside > 100, e.key + ': visible wings (' + outside + ')'); feathered++;
+    }
+  }
+  assert.equal(catalog.entries.filter(e => e.key.startsWith('sky_')).length, 18); assert.equal(feathered, 54);
   let steady = 0, covered = 0, standing = 0;
   for (const e of catalog.entries) {
     const p = read('scripts/spritemaker-projects/' + e.project + '.json');

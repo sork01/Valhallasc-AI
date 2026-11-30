@@ -1,5 +1,27 @@
 # SpriteMaker townsfolk
 
+## Bifrost Reach (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
+stays 1.18.1). The public game is unchanged.
+
+214 pinned designs now serve 278 placements (including the Undervault Repair Smith below). This batch adds 18 designs
+and 27 placements: nine winged folk of
+Heimdall's Perch (including the Shattered Span's keeper and chronicler) and nine people of Windward Roost, the Storm
+Station and the Eyrie Landing. The Greenmeadow Travel Master (4), Spirit Guide (4) and Fisher also serve the zone.
+Mailboxes and the Meeting Stone keep their art. Torvald inside the Shattered Span is not part of this batch.
+
+The Perch folk keep their wings, tinted from their own colour; the wings stay still while walking and lift one pixel on
+two idle and talk keys. Their skin, hair, beard and headwear follow the authored world look, so several differ from the
+earlier shared pictures (Hrafn loses the beard, Thorgrim the helm and gains the authored white beard, Brokk gains one,
+Astrid wears a winged helm instead of a circlet). The outpost people follow their named design
+(`docs/npc-named-plan.txt`). Sheets are `npcp_spritemaker_sky_<person>.png`, same native contract as below. Editable
+sources: SpriteMaker `data/exports/bifrost-npcs-20261130/`.
+
+Checks: `tests/spritemaker-npcs.cjs` (placement counts, steady walk heads, wings on exactly the Perch folk);
+`ZONES=7 bash scripts/test-touch-bounded.sh tests/spritemaker-npcs-ui.cjs`; `ZONES=7 tests/npc-player-style-ui.cjs`.
+Nobody here walks a route. Not reviewed in a hand-played session.
+
 ## Nacrehold (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label

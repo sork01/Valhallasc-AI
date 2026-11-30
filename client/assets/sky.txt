@@ -47,20 +47,20 @@
     }
   },
   "sprites": {
-    "galehound": "7450f8bb136a9936",
-    "prismgolem": "f352194463eb9ae2",
-    "skyray": "2837ad79482c989d",
-    "einherjar": "a78dbd54dc6acfa6",
-    "thunderroc": "0689197b87d81900"
+    "galehound": "spr_mx31qlge_3k25o",
+    "prismgolem": "spr_mx31qm0g_kezo7",
+    "skyray": "spr_mx31qlmm_420a2",
+    "einherjar": "spr_mx31qluf_onh0q",
+    "thunderroc": "spr_mx31qlqf_c4pi5"
   },
   "tops": {
-    "galehound": 62,
-    "prismgolem": 87,
-    "skyray": 50,
-    "einherjar": 83,
-    "thunderroc": 68
+    "galehound": 61,
+    "prismgolem": 85,
+    "skyray": 56,
+    "einherjar": 84,
+    "thunderroc": 71
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "galehound": {
       "frame": [
@@ -112,5 +112,44 @@
         76
       ]
     }
+  },
+  "spritemakerProjects": {
+    "galehound": {
+      "id": "spr_mx31qlge_3k25o",
+      "updatedAt": "2026-11-30T09:31:16.511Z",
+      "name": "Valhalla Galehound — Bifrost Redraw (124×76)",
+      "variant": null
+    },
+    "prismgolem": {
+      "id": "spr_mx31qm0g_kezo7",
+      "updatedAt": "2026-11-30T09:31:16.134Z",
+      "name": "Valhalla Prism Golem — Bifrost Redraw (120×102)",
+      "variant": null
+    },
+    "skyray": {
+      "id": "spr_mx31qlmm_420a2",
+      "updatedAt": "2026-11-30T09:31:16.410Z",
+      "name": "Valhalla Skyray — Bifrost Redraw (120×74)",
+      "variant": null
+    },
+    "einherjar": {
+      "id": "spr_mx31qluf_onh0q",
+      "updatedAt": "2026-11-30T09:09:06.922Z",
+      "name": "Valhalla Einherjar — Bifrost Redraw (120×102)",
+      "variant": null
+    },
+    "thunderroc": {
+      "id": "spr_mx31qlqf_c4pi5",
+      "updatedAt": "2026-11-30T09:09:06.689Z",
+      "name": "Valhalla Thunderroc — Bifrost Redraw (130×82)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "galehound": true,
+    "prismgolem": true,
+    "skyray": true,
+    "einherjar": true,
+    "thunderroc": true
   }
 }

@@ -2724,6 +2724,414 @@
       },
       "walkCycle": true,
       "atlasSha256": "b12783302b738a088361827c541e4cdffe549f106b06e6497a9a9d8dd5c0285f"
+    },
+    {
+      "bank": "sky",
+      "kind": "galehound",
+      "atlas": "sky_galehound.png",
+      "project": "spr_mx31qlge_3k25o",
+      "variant": null,
+      "updatedAt": "2026-11-30T09:31:16.511Z",
+      "projectSha256": "f98030e5cf46ba387c8d4ebcacfb52103222ca4fd2b6a74be9495a20a4733b63",
+      "frame": [
+        124,
+        76
+      ],
+      "anchor": [
+        54,
+        70
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "f48591fd2289bbaaf79760b57e35b709982efc8230285868722bd5bf8cba85d7"
+    },
+    {
+      "bank": "sky",
+      "kind": "prismgolem",
+      "atlas": "sky_prismgolem.png",
+      "project": "spr_mx31qm0g_kezo7",
+      "variant": null,
+      "updatedAt": "2026-11-30T09:31:16.134Z",
+      "projectSha256": "c5e91dff7bc3cd7350d37372555a92ebb02cf317176d3d6b9ebd6961653877c7",
+      "frame": [
+        120,
+        102
+      ],
+      "anchor": [
+        52,
+        96
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "67c7265645b9a1e04441da9be8540fb38f54187cfc7dc07737367ae41f80ab5d"
+    },
+    {
+      "bank": "sky",
+      "kind": "skyray",
+      "atlas": "sky_skyray.png",
+      "project": "spr_mx31qlmm_420a2",
+      "variant": null,
+      "updatedAt": "2026-11-30T09:31:16.410Z",
+      "projectSha256": "0204f5ba68cda4bc461644828388f0c314ded87e064c39342e6d3ed683b4b560",
+      "frame": [
+        120,
+        74
+      ],
+      "anchor": [
+        52,
+        68
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "3606a08ae8ffa44f3ca03fb934e5156bfb4d704c63479e16e86c462ff8f2c8c6"
+    },
+    {
+      "bank": "sky",
+      "kind": "einherjar",
+      "atlas": "sky_einherjar.png",
+      "project": "spr_mx31qluf_onh0q",
+      "variant": null,
+      "updatedAt": "2026-11-30T09:09:06.922Z",
+      "projectSha256": "ff4454fa108ddb111f69e2cdb62cebc31d2b24810991c3559da88da08a2d61ef",
+      "frame": [
+        120,
+        102
+      ],
+      "anchor": [
+        46,
+        96
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "5bcf524e94590aa16c659cdb5d5df772ba168d38b7cac8de31c08132881daf2d"
+    },
+    {
+      "bank": "sky",
+      "kind": "thunderroc",
+      "atlas": "sky_thunderroc.png",
+      "project": "spr_mx31qlqf_c4pi5",
+      "variant": null,
+      "updatedAt": "2026-11-30T09:09:06.689Z",
+      "projectSha256": "5e767253059cad6d0128deca695d7bf21a1b78e05d0f7fbce45dd3875fbae30d",
+      "frame": [
+        130,
+        82
+      ],
+      "anchor": [
+        47,
+        76
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "08aeb4b97554a6ff700ffa4f397c04f697465673e11f03775a4733dc25ddc1f8"
+    },
+    {
+      "bank": "bifrostelites",
+      "kind": "skoll",
+      "atlas": "bifrostelites_skoll.png",
+      "project": "spr_mx31qm51_7qj6g",
+      "variant": null,
+      "updatedAt": "2026-11-30T09:10:33.370Z",
+      "projectSha256": "eba9c996214394d0ef1a951a7b1d6d55aedc7ede194fbca2cca33393de27cdc5",
+      "frame": [
+        192,
+        124
+      ],
+      "anchor": [
+        74,
+        116
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "a902afebbec8d5fae0081df6405bddc3354eb0f04a60ee2c8fa4acbf21e4c496"
+    },
+    {
+      "bank": "bifrostelites",
+      "kind": "shardking",
+      "atlas": "bifrostelites_shardking.png",
+      "project": "spr_mx31qmaw_o7exh",
+      "variant": null,
+      "updatedAt": "2026-11-30T09:31:16.260Z",
+      "projectSha256": "17ce42aad1f69d25567cab291d0cb2966f8432a7df44d36265f1b98034522195",
+      "frame": [
+        160,
+        192
+      ],
+      "anchor": [
+        80,
+        186
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "d328e5430f7273906b09468a25deabbbcfc27501125730dfeb3226a2166938e4"
+    },
+    {
+      "bank": "bifrostelites",
+      "kind": "heimdallr",
+      "atlas": "bifrostelites_heimdallr.png",
+      "project": "spr_mx31qmg5_hn94m",
+      "variant": null,
+      "updatedAt": "2026-11-30T09:09:07.677Z",
+      "projectSha256": "9b10045bfae852fd57b31f603bd7e0f907edacf88679f6feaf0642d517aa4708",
+      "frame": [
+        160,
+        192
+      ],
+      "anchor": [
+        84,
+        186
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "870d220d0a953806ab57355adb502dede0840469913bff2cc6b84d59bec9ba96"
     }
   ]
 }
