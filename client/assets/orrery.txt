@@ -48,22 +48,22 @@
     }
   },
   "sprites": {
-    "bronzemantis": "d8deff7f20671018",
-    "gearling": "f45a47573ca3f3c4",
-    "orbitseer": "57eabc8f2048b018",
-    "epochengine": "ce87725153993436",
-    "chronoguard": "8479fa9767684a4d",
-    "pendulummatron": "e678e2477460fd3d"
+    "bronzemantis": "spr_mx36re7s_gsyro",
+    "gearling": "spr_mx36redn_brnof",
+    "orbitseer": "spr_mx36reji_b2vp5",
+    "epochengine": "spr_mx36rf67_ibxc9",
+    "chronoguard": "spr_mx36reww_te5tb",
+    "pendulummatron": "spr_mx36rf1v_pyqyv"
   },
   "tops": {
-    "bronzemantis": 101,
-    "gearling": 74,
-    "orbitseer": 78,
-    "chronoguard": 104,
-    "pendulummatron": 95,
-    "epochengine": 113
+    "bronzemantis": 104,
+    "gearling": 76,
+    "orbitseer": 76,
+    "chronoguard": 102,
+    "pendulummatron": 98,
+    "epochengine": 110
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "bronzemantis": {
       "frame": [
@@ -125,5 +125,51 @@
         124
       ]
     }
+  },
+  "spritemakerProjects": {
+    "bronzemantis": {
+      "id": "spr_mx36re7s_gsyro",
+      "updatedAt": "2026-11-30T11:29:41.761Z",
+      "name": "Valhalla Bronze Mantis — Obsidian Orrery Redraw (140×118)",
+      "variant": null
+    },
+    "gearling": {
+      "id": "spr_mx36redn_brnof",
+      "updatedAt": "2026-11-30T11:29:41.957Z",
+      "name": "Valhalla Gearling — Obsidian Orrery Redraw (146×88)",
+      "variant": null
+    },
+    "orbitseer": {
+      "id": "spr_mx36reji_b2vp5",
+      "updatedAt": "2026-11-30T11:29:42.457Z",
+      "name": "Valhalla Orbit Seer — Obsidian Orrery Redraw (164×92)",
+      "variant": null
+    },
+    "chronoguard": {
+      "id": "spr_mx36reww_te5tb",
+      "updatedAt": "2026-11-30T11:29:42.634Z",
+      "name": "Valhalla Chronoguard — Obsidian Orrery Redraw (158×118)",
+      "variant": null
+    },
+    "pendulummatron": {
+      "id": "spr_mx36rf1v_pyqyv",
+      "updatedAt": "2026-11-30T11:36:16.284Z",
+      "name": "Valhalla Pendulum Matron — Obsidian Orrery Redraw (145×141)",
+      "variant": null
+    },
+    "epochengine": {
+      "id": "spr_mx36rf67_ibxc9",
+      "updatedAt": "2026-11-30T11:49:42.538Z",
+      "name": "Valhalla Epoch Engine — Obsidian Orrery Redraw (149×130)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "bronzemantis": true,
+    "gearling": true,
+    "orbitseer": true,
+    "chronoguard": true,
+    "pendulummatron": true,
+    "epochengine": true
   }
 }

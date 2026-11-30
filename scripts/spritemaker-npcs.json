@@ -341,7 +341,11 @@
         "travel_astralhollow",
         "travel_choirrest",
         "travel_cometwatch",
-        "travel_fallstone"
+        "travel_fallstone",
+        "travel_stillpoint",
+        "travel_bellcourt",
+        "travel_crownwatch",
+        "travel_shardwatch"
       ],
       "materials": {
         "skin0": "#937a64",
@@ -366,7 +370,8 @@
         4,
         6,
         7,
-        13
+        13,
+        15
       ]
     },
     {
@@ -736,7 +741,8 @@
         "fisher_rime_0",
         "fisher_fen_0",
         "fisher_sky_0",
-        "fisher_astral_0"
+        "fisher_astral_0",
+        "fisher_orrery_0"
       ],
       "materials": {
         "skin0": "#88664f",
@@ -760,7 +766,8 @@
         3,
         6,
         7,
-        13
+        13,
+        15
       ]
     },
     {
@@ -806,7 +813,11 @@
         "spirit_guide_13_0",
         "spirit_guide_13_1",
         "spirit_guide_13_2",
-        "spirit_guide_13_3"
+        "spirit_guide_13_3",
+        "spirit_guide_15_0",
+        "spirit_guide_15_1",
+        "spirit_guide_15_2",
+        "spirit_guide_15_3"
       ],
       "materials": {
         "skin0": "#081a2c",
@@ -825,7 +836,8 @@
         7,
         8,
         9,
-        13
+        13,
+        15
       ]
     },
     {
@@ -7435,6 +7447,426 @@
       "spirit": false,
       "zones": [
         13
+      ]
+    },
+    {
+      "key": "orrery_keeper",
+      "design": "spritemaker_orrery_keeper",
+      "project": "spr_mx362aky_gfc8x",
+      "name": "Ilyra Cogsong",
+      "updatedAt": "2026-11-30T11:11:14.536Z",
+      "projectSha256": "49e72d807e90a1bad1eed512cf63baccb3b9005c9361ec7d12cd0cd87d54f072",
+      "atlasRgbaSha256": "ce6939b053afc3d46422affd09f05ba6941b99009368bbecdbb675ab7576265d",
+      "npcIds": [
+        "orrery_keeper"
+      ],
+      "materials": {
+        "skin0": "#7d5e45",
+        "skin1": "#a57c5c",
+        "skin2": "#c99770",
+        "skin3": "#d4ac8d",
+        "hair0": "#6f5f49",
+        "hair1": "#a68e6e",
+        "hair2": "#ddbd92",
+        "hair3": "#e7d1b3",
+        "cloth0": "#6c5a36",
+        "cloth1": "#a78c55",
+        "cloth2": "#efc879",
+        "cloth3": "#f6e1b5"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_healer",
+      "design": "spritemaker_orrery_healer",
+      "project": "spr_mx362am8_atpoy",
+      "name": "Neris Brasshand",
+      "updatedAt": "2026-11-30T11:11:16.419Z",
+      "projectSha256": "31f331d8b42f9494942a53e48e740ba9504801495bbe825a6c4057d23ec5a51d",
+      "atlasRgbaSha256": "76932541eaf60a427f3c35b40d13521aa9571ba8b00011ec02640dff505e21db",
+      "npcIds": [
+        "orrery_healer"
+      ],
+      "materials": {
+        "skin0": "#7d5e45",
+        "skin1": "#a57c5c",
+        "skin2": "#c99770",
+        "skin3": "#d4ac8d",
+        "hair0": "#6f5f49",
+        "hair1": "#a68e6e",
+        "hair2": "#ddbd92",
+        "hair3": "#e7d1b3",
+        "cloth0": "#6c5a36",
+        "cloth1": "#a78c55",
+        "cloth2": "#efc879",
+        "cloth3": "#f6e1b5"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_scout",
+      "design": "spritemaker_orrery_scout",
+      "project": "spr_mx362an6_no0gy",
+      "name": "Rook Vesper",
+      "updatedAt": "2026-11-30T11:11:17.596Z",
+      "projectSha256": "5f6389f8a08d21197da071f92c42e2c1d667989a3bac146f1205bc8a586d6da2",
+      "atlasRgbaSha256": "a043f3c160c6692165bc387360a8f9b58d1a7ebd34493d3d09ca7c6884194917",
+      "npcIds": [
+        "orrery_scout"
+      ],
+      "materials": {
+        "skin0": "#7d5e45",
+        "skin1": "#a57c5c",
+        "skin2": "#c99770",
+        "skin3": "#d4ac8d",
+        "hair0": "#6f5f49",
+        "hair1": "#a68e6e",
+        "hair2": "#ddbd92",
+        "hair3": "#e7d1b3",
+        "cloth0": "#6c5a36",
+        "cloth1": "#a78c55",
+        "cloth2": "#efc879",
+        "cloth3": "#f6e1b5"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_scholar",
+      "design": "spritemaker_orrery_scholar",
+      "project": "spr_mx362anz_968n4",
+      "name": "Edda Pendulum",
+      "updatedAt": "2026-11-30T11:11:19.023Z",
+      "projectSha256": "ce0d1c641a7ca85af202a9444397c7c0e874093ff0a501249047e02b15ebabee",
+      "atlasRgbaSha256": "87934c8fc66147a511f36d7fa1aec45d04d730ce6f72415a040489d5b5049eec",
+      "npcIds": [
+        "orrery_scholar"
+      ],
+      "materials": {
+        "skin0": "#7d5e45",
+        "skin1": "#a57c5c",
+        "skin2": "#c99770",
+        "skin3": "#d4ac8d",
+        "hair0": "#6f5f49",
+        "hair1": "#a68e6e",
+        "hair2": "#ddbd92",
+        "hair3": "#e7d1b3",
+        "cloth0": "#6c5a36",
+        "cloth1": "#a78c55",
+        "cloth2": "#efc879",
+        "cloth3": "#f6e1b5"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_trader",
+      "design": "spritemaker_orrery_trader",
+      "project": "spr_mx362aoq_unu6j",
+      "name": "Oren Flint",
+      "updatedAt": "2026-11-30T11:11:20.119Z",
+      "projectSha256": "075fc1eb241865c44e53a8eea0e26321a7c1ecd820bd814a280ebbdd5110d356",
+      "atlasRgbaSha256": "671b92e3445ced4e214c3e7b936c49e8fe9acff6c17f9c12be209e43632692cc",
+      "npcIds": [
+        "orrery_trader"
+      ],
+      "materials": {
+        "skin0": "#7d5e45",
+        "skin1": "#a57c5c",
+        "skin2": "#c99770",
+        "skin3": "#d4ac8d",
+        "hair0": "#6f5f49",
+        "hair1": "#a68e6e",
+        "hair2": "#ddbd92",
+        "hair3": "#e7d1b3",
+        "cloth0": "#6c5a36",
+        "cloth1": "#a78c55",
+        "cloth2": "#efc879",
+        "cloth3": "#f6e1b5"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_bc_tolla",
+      "design": "spritemaker_orrery_bc_tolla",
+      "project": "spr_mx362apd_ev40m",
+      "name": "Bell-Warden Tolla Brassfall",
+      "updatedAt": "2026-11-30T11:11:21.178Z",
+      "projectSha256": "861a9694f373462e2c9247c850b269abc7342ec00130d3c3e540bc1363954880",
+      "atlasRgbaSha256": "0f614ed196a145c5f8757a7488e347232e649f4346f8732ee2e01f3ea5be7ff2",
+      "npcIds": [
+        "orrery_bc_tolla"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#68686c",
+        "hair1": "#9b9ca2",
+        "hair2": "#cfd0d8",
+        "hair3": "#dddee4",
+        "cloth0": "#454c5a",
+        "cloth1": "#6c768c",
+        "cloth2": "#9aa8c8",
+        "cloth3": "#c7cfe1"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_bc_fenn",
+      "design": "spritemaker_orrery_bc_fenn",
+      "project": "spr_mx362apy_mj7j2",
+      "name": "Fenn Ratchet",
+      "updatedAt": "2026-11-30T11:11:22.026Z",
+      "projectSha256": "6f16750d02dfbdf89f0e990295662c14c1f43fe9db548efa2d21ff6c6c716fb8",
+      "atlasRgbaSha256": "bddfe05efed75244d6783d7b24dc33df2b22f496f489b13cf3103e4328425ff1",
+      "npcIds": [
+        "orrery_bc_fenn"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#1d150d",
+        "hair1": "#2c2014",
+        "hair2": "#3a2a1a",
+        "hair3": "#756a5f",
+        "cloth0": "#534330",
+        "cloth1": "#81684a",
+        "cloth2": "#b8946a",
+        "cloth3": "#d8c4ad"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_bc_trader",
+      "design": "spritemaker_orrery_bc_trader",
+      "project": "spr_mx362aql_pd2sc",
+      "name": "Marit of the Brass Ladle",
+      "updatedAt": "2026-11-30T11:11:22.885Z",
+      "projectSha256": "6f3e9f94495393132bb556e03cf04bc9f9c93b6d344ff3a17b30b393ebc28d4a",
+      "atlasRgbaSha256": "1fe1e1266d729fa4f884d0b5fdc5c336ff6f9526e017996a1fa28ab69000aa8a",
+      "npcIds": [
+        "orrery_bc_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#54341d",
+        "hair1": "#7e4e2c",
+        "hair2": "#a8683a",
+        "hair3": "#c29575",
+        "cloth0": "#5a4b30",
+        "cloth1": "#8c744b",
+        "cloth2": "#c8a66b",
+        "cloth3": "#e1ceae"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_cn_isolde",
+      "design": "spritemaker_orrery_cn_isolde",
+      "project": "spr_mx362ar6_ifshp",
+      "name": "Watch-Captain Isolde Vane",
+      "updatedAt": "2026-11-30T11:11:23.850Z",
+      "projectSha256": "7de8c4a5dd955da6aca56a4ae02702a84f75891108b80fc65d0e82c1867dc5b6",
+      "atlasRgbaSha256": "08871c17e9c3f30e62712c69251fd1c71fa0d6a2f8e2351349065db9e1a9490a",
+      "npcIds": [
+        "orrery_cn_isolde"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#3d1d15",
+        "hair1": "#5c2c20",
+        "hair2": "#7a3a2a",
+        "hair3": "#a2756a",
+        "cloth0": "#5a3a30",
+        "cloth1": "#8c5a4a",
+        "cloth2": "#c8806a",
+        "cloth3": "#e1b9ad"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_cn_quill",
+      "design": "spritemaker_orrery_cn_quill",
+      "project": "spr_mx362ars_nqevh",
+      "name": "Quill Sandsworn",
+      "updatedAt": "2026-11-30T11:11:24.958Z",
+      "projectSha256": "affbc096c63ebfb9f99237b3656776c4ffad192946a886b05ed530d562ed52fc",
+      "atlasRgbaSha256": "da3e147401a1798930fc31b17d48f81c8212c60b5f31b3ad0359ca80eae47889",
+      "npcIds": [
+        "orrery_cn_quill"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#15151d",
+        "hair1": "#20202c",
+        "hair2": "#2a2a3a",
+        "hair3": "#6a6a75",
+        "cloth0": "#4c4830",
+        "cloth1": "#76704a",
+        "cloth2": "#a8a06a",
+        "cloth3": "#cfcbad"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_cn_trader",
+      "design": "spritemaker_orrery_cn_trader",
+      "project": "spr_mx362asf_9dgex",
+      "name": "Pell Tickwater",
+      "updatedAt": "2026-11-30T11:11:26.016Z",
+      "projectSha256": "464615862f4592f9db5b7d05e364ff5371f930ddce8a0adab7c34e0ccc58b339",
+      "atlasRgbaSha256": "6dbc509ad79b1c75f74725ad4e0c22d10f161872c63b76b0bcaa858aba3e666f",
+      "npcIds": [
+        "orrery_cn_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#2d2515",
+        "hair1": "#443820",
+        "hair2": "#5a4a2a",
+        "hair3": "#8c806a",
+        "cloth0": "#4f4830",
+        "cloth1": "#7b704a",
+        "cloth2": "#b0a06a",
+        "cloth3": "#d4cbad"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_sw_kestrel",
+      "design": "spritemaker_orrery_sw_kestrel",
+      "project": "spr_mx362at0_bhv9n",
+      "name": "Surveyor Kestrel Dross",
+      "updatedAt": "2026-11-30T11:11:14.280Z",
+      "projectSha256": "f305db17aa6f3d26aa3cd899350cf10144027abe143028cd832b971c620cd8be",
+      "atlasRgbaSha256": "90ebb708ea32899c550698b993e1dd0dccf71dcf7ed3f4ff6d06175aaf490377",
+      "npcIds": [
+        "orrery_sw_kestrel"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#686874",
+        "hair1": "#9b9bae",
+        "hair2": "#cfcfe8",
+        "hair3": "#ddddef",
+        "cloth0": "#3e375a",
+        "cloth1": "#61558c",
+        "cloth2": "#8a7ac8",
+        "cloth3": "#bfb6e1"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_sw_anselm",
+      "design": "spritemaker_orrery_sw_anselm",
+      "project": "spr_mx362atj_1h8ig",
+      "name": "Anselm Glasscutter",
+      "updatedAt": "2026-11-30T11:11:27.109Z",
+      "projectSha256": "eac474e940102f8478d0713eb8300106e6f3c77caf07cd30555f45ce08a068b8",
+      "atlasRgbaSha256": "e7467e29b41f40d6e945db8b07993e68d352188e8b729fce768373076a7e3203",
+      "npcIds": [
+        "orrery_sw_anselm"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#15151d",
+        "hair1": "#20202c",
+        "hair2": "#2a2a3a",
+        "hair3": "#6a6a75",
+        "cloth0": "#37374c",
+        "cloth1": "#555576",
+        "cloth2": "#7a7aa8",
+        "cloth3": "#b6b6cf"
+      },
+      "spirit": false,
+      "zones": [
+        15
+      ]
+    },
+    {
+      "key": "orrery_sw_trader",
+      "design": "spritemaker_orrery_sw_trader",
+      "project": "spr_mx362au5_99rmo",
+      "name": "Dunya Spindle",
+      "updatedAt": "2026-11-30T11:11:28.013Z",
+      "projectSha256": "c059ca2f8ad0a184a155fc60c0b322abefcddb139abfbfa29c4b95f2f589d102",
+      "atlasRgbaSha256": "feaaae66a58fa5e0680a2ac474441f4cd252c048ec1d72e8f4c815b4b584cbec",
+      "npcIds": [
+        "orrery_sw_trader"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1d25",
+        "hair1": "#442c38",
+        "hair2": "#5a3a4a",
+        "hair3": "#8c7580",
+        "cloth0": "#3e3e4c",
+        "cloth1": "#616176",
+        "cloth2": "#8a8aa8",
+        "cloth3": "#bfbfcf"
+      },
+      "spirit": false,
+      "zones": [
+        15
       ]
     }
   ]

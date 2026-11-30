@@ -13,7 +13,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 entries = json.loads((ROOT / 'scripts/spritemaker-enemies.json').read_text())['entries']
-assert len(entries) == 70 and len({e['project'] for e in entries}) == 67
+assert len(entries) == 77 and len({e['project'] for e in entries}) == 74
 assert len({e['kind'] for e in entries}) == len(entries)
 corrected = {e['project'] for e in json.loads(subprocess.check_output(['git', 'show', '795127cb:scripts/spritemaker-enemies.json'], cwd=ROOT))['entries']}
 assert len(corrected) == 35
@@ -47,11 +47,11 @@ for e in entries:
             box = (0, row*h, 8*w, (row+1)*h)
             assert atlas.crop(box).tobytes() == original.crop(box).tobytes(), (e['kind'], 'non-walk artwork changed')
     if e.get('walkCycle'):
-        if e['kind'] not in ('wisp', 'wraith', 'ashwing', 'orchardqueen', 'whitewail', 'choir', 'angler', 'siren', 'ghostmaw', 'skyray', 'voidmoth'):   # three swim; the Skyray and the Void Moth fly
+        if e['kind'] not in ('wisp', 'wraith', 'ashwing', 'orchardqueen', 'whitewail', 'choir', 'angler', 'siren', 'ghostmaw', 'skyray', 'voidmoth', 'orbitseer'):   # three swim; the Skyray, the Void Moth and the Orbit Seer fly
             for n in range(8):
                 bottom = atlas.crop((n*w, h, (n+1)*w, 2*h)).getbbox()[3] - 1
                 assert e['anchor'][1] - 1 <= bottom <= e['anchor'][1] + 1, (e['kind'], n, 'airborne or sunken walking key')
-    if e['kind'] in ('skyray', 'voidmoth'):
+    if e['kind'] in ('skyray', 'voidmoth', 'orbitseer'):
         for name, spec in meta['clips'].items():
             if name == 'die': continue
             for n in range(spec['n']):
@@ -73,14 +73,15 @@ for e in entries:
             expected = 7 if (e['kind'], name) in [('beetle', 'attack'), ('big', 'die')] else 8
             assert len(seen) == expected, (e['kind'], name, len(seen))
     assert meta['tops'][e['kind']] == e['anchor'][1] - top
-print('70 pinned atlases: geometry, 2,380 cells, authored attack/death keys, tops and shared metadata pass')
+print('77 pinned atlases: geometry, 2,618 cells, authored attack/death keys, tops and shared metadata pass')
 
 routes = dict(meadow_slime_redraw='ironhide', meadow_elite_redraw='greenmeadow', crags_slime_redraw='crags',
               crags_elite_redraw='cragselites', rime_slime_redraw='rime', rime_elite_redraw='rimeelites',
               fen_slime_redraw='fen', fen_elite_redraw='fenelites', vault_slime_redraw='vault',
               wyrd_slime_redraw='wyrd', wyrd_elite_redraw='wyrdelites', deep_slime_redraw='deep',
               bifrost_slime_redraw='sky', bifrost_elite_redraw='bifrostelites',
-              astral_slime_redraw='astral', astral_elite_redraw='astralelites')
+              astral_slime_redraw='astral', astral_elite_redraw='astralelites',
+              orrery_slime_redraw='orrery', orrery_elite_redraw='orreryelites')
 # The historical makers extend a shared 256-colour palette on import; isolate them.
 route_check = r"""
 import importlib, inspect, sys
@@ -102,7 +103,7 @@ for command in ('build', 'refresh'):
 """
 for name, bank in routes.items():
     subprocess.run([sys.executable, '-c', route_check, name, bank, str(ROOT / 'scripts')], check=True)
-print('Sixteen maintained maker routes use SpriteMaker and refuse legacy build/refresh')
+print('Eighteen maintained maker routes use SpriteMaker and refuse legacy build/refresh')
 
 import boss_add_art_aliases as aliases
 with tempfile.TemporaryDirectory() as temp:

@@ -256,3 +256,12 @@ The outline is wider than the earlier art (53 against 37 source pixels). NPC
 clicks use a fixed half-width and the nameplate height (`field.js`,
 `City.nameplateTop`), so the click area does not widen; the height goes from
 76 to 75.
+
+## The Obsidian Orrery (2026-11-30, silent update)
+
+14 new designs bring the registry to 244 designs and 326 placements. The Greenmeadow Travel Master (four, including
+the Stillpoint one that had its own art), Spirit Guide (four) and Fisher also serve the zone; mailboxes are not
+people. The five hub people share one authored look, so their costumes follow their earlier `special_orrery_*` art:
+ordinary humans with a brass cog at the shoulder. The six named outpost people follow `docs/npc-named-plan.txt`; the
+three traders follow the authored look. No version bump, release note, world or code change. Editable sources:
+SpriteMaker `data/exports/orrery-npcs-20261130/`.

@@ -43,12 +43,12 @@
     }
   },
   "sprites": {
-    "mainspringwyrm": "bceb1dc036725cd4"
+    "mainspringwyrm": "spr_mx36rfc8_lgrpb"
   },
   "tops": {
-    "mainspringwyrm": 93
+    "mainspringwyrm": 87
   },
-  "artStyle": "orrery-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "mainspringwyrm": {
       "frame": [
@@ -60,5 +60,16 @@
         152
       ]
     }
+  },
+  "spritemakerProjects": {
+    "mainspringwyrm": {
+      "id": "spr_mx36rfc8_lgrpb",
+      "updatedAt": "2026-11-30T11:49:39.058Z",
+      "name": "Valhalla The Mainspring Wyrm — Obsidian Orrery Redraw (192×160)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "mainspringwyrm": true
   }
 }

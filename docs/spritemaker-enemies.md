@@ -255,3 +255,22 @@ redrawn. Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker `d
 
 Known limits: the new sprites are darker than the old pastel art (Galehound and Skyray most), walk loops were reviewed
 as still keys, and a few death and hurt keys lose some pixel rows at the ground line.
+
+## The Obsidian Orrery (2026-11-30, silent update)
+
+No version bump or release note. The six Orrery monsters (Bronze Mantis, Gearling, Orbit Seer, Chronoguard, Pendulum
+Matron, Epoch Engine) and the Mainspring Wyrm are pinned SpriteMaker projects (banks `orrery`, `orreryelites`),
+bringing the registry to 77 sheets from 74 projects and 72 sequential walk cycles. Native frames, anchors and clip
+rates are unchanged. Health-bar tops change: bronzemantis 101→104, gearling 74→76, orbitseer 78→76, chronoguard
+104→102, pendulummatron 95→98, epochengine 113→110, mainspringwyrm 93→87. Idle hitboxes follow the new silhouettes.
+
+The new art faces east in profile or three-quarter view. The Pendulum Matron was redrawn after review so that head,
+bodice, apron and both arms face the same way, with a bustle and winding key behind. The Orbit Seer flies: every idle,
+walk, attack and hurt key stays at least 12 px above the anchor row, so the grounded-sole check skips it.
+`orrery_slime_redraw.py` (and so `make_orrery_sprites.py`) and `orrery_elite_redraw.py` export and verify the pinned
+sources and refuse build/refresh. `tests/orrery-slime-art.cjs` now runs the shared SpriteMaker contract for both
+banks. `rollback_orrery_art.py` restores pre-SpriteMaker art and was not run. The raid Firelord in the zone is not
+part of this. Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker `data/exports/orrery-20261130/`.
+
+Known limits: the new sprites are darker than the old pastel art, walk loops were reviewed as still keys, and a few
+death keys lose some pixel rows at the ground line.
