@@ -482,8 +482,12 @@ SPRINGTIDE = old.SPRINGTIDE
 def springtide(clip, k, n):
     ph = TAU * k / n
     run = clip == 'run'
-    air = max(0.0, S(ph)) if run else 0.0
+    # the hop: the hind feet push off, the forepaws follow an eighth of a stride later and both pairs fly together
+    flight = TAU * (k / n - 6.5 / 8)
+    air = max(0.0, C(flight)) if run else 0.0
     bob = air * 4.4 - .4 if run else S(ph) * .35
+    hind_dy, hind_dz = step(k / n, 6.5, 7.0) if run else (0.0, 0.0)
+    fore_dy, fore_dz = step(k / n - .125, 5.5, 8.5) if run else (0.0, 0.0)
     prims = [Ell((0, -2, 30 + bob), (12.8, 18.5, 12.8), 'coat', part='body'),
              Ell((0, -13.5, 28 + bob), (13.6, 11, 14.2), 'coat', part='body'),
              Ell((0, 12, 31.5 + bob), (10.8, 10, 11.2), 'coat', part='body')]
@@ -498,10 +502,9 @@ def springtide(clip, k, n):
         d = V(C(t), -.35, S(t))
         prims.append(spike(tc + d * 3.4, tc + d * 8.0, 2.2, 'coat', part='tail', line=.7, bias=.1))
     for i, sx in enumerate((-1, 1)):
-        # hind legs push off together, forepaws reach out ahead
-        reach = C(ph) if run else 0.0
-        hind = V(sx * 10.4, -13 - 6.0 * reach, 2.6 + air * 6.5)
-        front = V(sx * 7.0, 15 + 5.5 * reach, 2.8 + (max(0.0, S(ph + .55)) * 9 if run else 0))
+        # each pair moves together; a paw on the ground pushes back and travels forwards only in the air
+        hind = V(sx * 10.4, -13 + hind_dy, 2.6 + hind_dz)
+        front = V(sx * 7.0, 15 + fore_dy, 2.8 + fore_dz)
         prims += [Ell((sx * 10.0, -12.5, 24 + bob), (6.4, 9.2, 10.8), 'coat', part=f'haunch{sx}', line=1.1),
                   Cone((sx * 10.2, -13.5, 17 + bob), hind + V(0, -1, 2.4), 5.0, 3.0, 'coat', part=f'haunch{sx}', line=1.1),
                   Cone(hind + V(0, -2.6, .6), hind + V(sx * .4, 10.0, .2), 2.9, 3.4, 'coat', part=f'hfoot{sx}', line=.7),
@@ -511,7 +514,7 @@ def springtide(clip, k, n):
             prims += [Stroke([front + V(dx, 7.0, 1.6), front + V(dx, 6.8, -.8)], 'coat', 0, lift=2.4),
                       Stroke([hind + V(dx, 12.8, 1.8), hind + V(dx, 12.8, -.8)], 'coat', 0, lift=2.4)]
         prims.append(Stamp(hind + V(sx * 2.6, 9.6, 1.0), ['hh', 'hh'], {'h': ('coat2', 2)}, lift=3, normal=(sx, 0, 0)))
-    nod = S(ph - .5) * 1.4 if run else S(ph) * .45
+    nod = S(flight + 1.1) * 1.4 if run else S(ph) * .45
     head = V(0, 26.5, 43.5 + bob + nod)
     prims += [Ell(head, (10.0, 9.6, 9.6), 'coat', part='head', line=1.0),
               Ell(head + V(-2.7, 8.0, -3.6), (3.9, 3.6, 3.3), 'coat', part='head', line=1.0, bias=.08),
@@ -526,7 +529,7 @@ def springtide(clip, k, n):
         prims.append(Stamp(head + V(sx * 8.2, 5.6, -3.4), ['bbb', '.b.'], {'b': ('coat2', 2)}, lift=3.2, normal=(sx * .8, .6, 0)))
         for i, dz in enumerate((-1.6, -3.4, -5.2)):
             prims.append(Stroke([head + V(sx * 5.0, 10.0, -3.6 - i * .7), head + V(sx * 14.5, 8.6, dz - i * .9)], 'coat', 0, lift=5))
-        flop = (S(ph - 1.2) * 4.0 if run else S(ph - .6) * 1.1)
+        flop = (C(flight - .8) * 4.0 if run else S(ph - .6) * 1.1)      # the ears stream back in flight
         base = head + V(sx * 3.8, -2.6, 7.2)
         mid = base + V(sx * 2.6, -2.8 - flop * .45, 11.0)
         tip = base + V(sx * 4.6, -6.0 - flop, 20.5 - abs(flop) * .35 - (3 if sx > 0 and not run else 0))

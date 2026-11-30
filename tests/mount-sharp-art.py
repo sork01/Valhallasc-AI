@@ -74,14 +74,27 @@ for name, m in meta['mounts'].items():
     # the rebirth tint repaints exactly the four coat colours (client/mountart.js)
     present = {'#%02x%02x%02x' % tuple(v) for v in np.unique(colour[colour[:, :, 3] > 0][:, :3], axis=0)}
     assert len(m['coat']) == 4 and sum(c in present for c in m['coat']) >= 3, (name, 'coat colours', m['coat'])
-# a planted foot travels back (-y, the mount faces +y) and a lifted one forwards
-for k in range(64):
-    a, b = k / 64, (k + 1) / 64
-    (ya, za), (yb, zb) = mount_art.step(a, 7, 6), mount_art.step(b, 7, 6)
+# Every walking mount's own feet, read from the shapes it is built from (not from a shared stride helper: the bunny has its
+# own hop). The mount faces +y: a foot on the ground travels back and a lifted one forwards, over the loop's seam too.
+HOOVED = {f'hoof{i}': 'b' for i in range(4)}
+FEET = {'horse': HOOVED, 'nightmare': HOOVED, 'reindeer': HOOVED, 'sunwoven': HOOVED, 'roseheart': HOOVED,
+        'sabertooth': {f'paw{i}': 'c' for i in range(4)}, 'lizard': {f'foot{i}': 'b' for i in range(4)},
+        'raptor': {f'shank{i}': 'b' for i in range(2)},
+        'gryphon': {'shank0': 'b', 'shank1': 'b', 'paw2': 'c', 'paw3': 'c'},
+        'springtide': {'paw-1': 'c', 'paw1': 'c', 'hfoot-1': 'a', 'hfoot1': 'a'}}
+assert set(FEET) == set(mount_art.BUILDERS) - {'rocket', 'seahorse'}
+for name, feet in FEET.items():
+    built = [mount_art.BUILDERS[name]('run', k, 8)[0] for k in range(8)]
     if MUTATE == 'gait':
-        ya, yb = -ya, -yb
-    if za == 0 and zb == 0:
-        assert yb <= ya + 1e-9, ('planted foot slides forwards', a)
-    elif za > 0 and zb > 0:
-        assert yb >= ya - 1e-9, ('lifted foot travels backwards', a)
+        built = built[:1] + built[:0:-1]
+    for part, end in feet.items():
+        path = np.array([next(getattr(p, end) for p in prims if getattr(p, 'part', None) == part and hasattr(p, end)) for prims in built])
+        y, z = path[:, 1], path[:, 2]
+        low = z < z.min() + 1.8          # the solved hoof height wobbles a little on the ground; a lifted foot is far higher
+        steps = [(y[(k + 1) % 8] - y[k], low[k], low[(k + 1) % 8], k) for k in range(8)]
+        planted = [(dy, k) for dy, a, b, k in steps if a and b]
+        lifted = [(dy, k) for dy, a, b, k in steps if not a and not b]
+        assert planted and lifted, (name, part, 'never planted or never lifted')
+        assert all(dy < .1 for dy, _ in planted), (name, part, 'a planted foot slides forwards', [(k, round(float(dy), 1)) for dy, k in planted])
+        assert sum(dy for dy, _ in lifted) > 0 and all(dy > -1.5 for dy, _ in lifted), (name, part, 'a lifted foot travels backwards', [(k, round(float(dy), 1)) for dy, k in lifted])
 print(f'mount-sharp-art: {frames} frames of 12 mounts match their SpriteMaker projects, hard edged, unclipped, with depth; the run goes forwards')
