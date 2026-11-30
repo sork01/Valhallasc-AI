@@ -346,7 +346,12 @@
         "travel_bellcourt",
         "travel_crownwatch",
         "travel_shardwatch",
-        "travel_lamplight"
+        "travel_lamplight",
+        "travel_chainrest",
+        "travel_door",
+        "travel_craterwatch",
+        "travel_cinderquay",
+        "travel_glasshold"
       ],
       "materials": {
         "skin0": "#937a64",
@@ -373,7 +378,8 @@
         7,
         13,
         15,
-        16
+        16,
+        45
       ]
     },
     {
@@ -745,7 +751,8 @@
         "fisher_sky_0",
         "fisher_astral_0",
         "fisher_orrery_0",
-        "fisher_moonspore_0"
+        "fisher_moonspore_0",
+        "fisher_ew_0"
       ],
       "materials": {
         "skin0": "#88664f",
@@ -771,7 +778,8 @@
         7,
         13,
         15,
-        16
+        16,
+        45
       ]
     },
     {
@@ -822,7 +830,12 @@
         "spirit_guide_15_1",
         "spirit_guide_15_2",
         "spirit_guide_15_3",
-        "spirit_guide_16_0"
+        "spirit_guide_16_0",
+        "spirit_guide_45_0",
+        "spirit_guide_45_1",
+        "spirit_guide_45_2",
+        "spirit_guide_45_3",
+        "spirit_guide_45_4"
       ],
       "materials": {
         "skin0": "#081a2c",
@@ -843,7 +856,8 @@
         9,
         13,
         15,
-        16
+        16,
+        45
       ]
     },
     {
@@ -8368,6 +8382,396 @@
       "spirit": false,
       "zones": [
         16
+      ]
+    },
+    {
+      "key": "ew_guide",
+      "design": "spritemaker_ew_guide",
+      "project": "spr_mx3oklhw_kjfwz",
+      "name": "Svala Ashroad",
+      "updatedAt": "2026-11-30T19:48:17.520Z",
+      "projectSha256": "b6672c44998f6f4906b5c0a2c2caa24fef77c4e5d4e4dacbbab020b330a22b8d",
+      "atlasRgbaSha256": "645c0d4175b74309df09ed1f7e1c0c5891688366848abf54220ea22e9f118b5e",
+      "npcIds": [
+        "ew_guide"
+      ],
+      "materials": {
+        "skin0": "#7b5f4c",
+        "skin1": "#a27e65",
+        "skin2": "#c69a7b",
+        "skin3": "#d1ae95",
+        "hair0": "#2a1e1d",
+        "hair1": "#3e2d2b",
+        "hair2": "#533c39",
+        "hair3": "#877774",
+        "cloth0": "#2f333b",
+        "cloth1": "#4a4f5c",
+        "cloth2": "#697184",
+        "cloth3": "#adb1bb"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_keeper",
+      "design": "spritemaker_ew_keeper",
+      "project": "spr_mx3okljd_tc6nz",
+      "name": "Hedda Linkkeeper",
+      "updatedAt": "2026-11-30T19:48:17.570Z",
+      "projectSha256": "8a30b998409d07737437ee539be59cd79fab5c9fe48faeb0422c5fdc38c6a54f",
+      "atlasRgbaSha256": "d33be8e6724acb90f4d594a0cee4ac6909892d99e3e6571da7e8acfb939884aa",
+      "npcIds": [
+        "ew_keeper"
+      ],
+      "materials": {
+        "skin0": "#7b5f4c",
+        "skin1": "#a27e65",
+        "skin2": "#c69a7b",
+        "skin3": "#d1ae95",
+        "hair0": "#2a1e1d",
+        "hair1": "#3e2d2b",
+        "hair2": "#533c39",
+        "hair3": "#877774",
+        "cloth0": "#2f333b",
+        "cloth1": "#4a4f5c",
+        "cloth2": "#697184",
+        "cloth3": "#adb1bb"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_smith",
+      "design": "spritemaker_ew_smith",
+      "project": "spr_mx3oklkp_kmduq",
+      "name": "Orri Hearthmender",
+      "updatedAt": "2026-11-30T19:48:17.610Z",
+      "projectSha256": "720031df7671211471e9c605f0f343547ebbf64a0e707862817f10c599351e8a",
+      "atlasRgbaSha256": "7569e9287733e3ef0c9cb909441cf68e3d1b81edc672e2633109d05fec54d305",
+      "npcIds": [
+        "ew_smith"
+      ],
+      "materials": {
+        "skin0": "#7b5f4c",
+        "skin1": "#a27e65",
+        "skin2": "#c69a7b",
+        "skin3": "#d1ae95",
+        "hair0": "#2a1e1d",
+        "hair1": "#3e2d2b",
+        "hair2": "#533c39",
+        "hair3": "#877774",
+        "cloth0": "#2f333b",
+        "cloth1": "#4a4f5c",
+        "cloth2": "#697184",
+        "cloth3": "#adb1bb"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_raid_key_keeper",
+      "design": "spritemaker_ew_raid_key_keeper",
+      "project": "spr_mx3okllp_4swy8",
+      "name": "Iarn Emberkeeper",
+      "updatedAt": "2026-11-30T19:48:17.645Z",
+      "projectSha256": "3b68c4ed06680b3b529017117641c7d663709433541e053f62c2390e976b958e",
+      "atlasRgbaSha256": "01f9ce0b07e216c72095bcbecce417648dcd779710c55919e9130a4bdf6b33ec",
+      "npcIds": [
+        "raid_key_keeper"
+      ],
+      "materials": {
+        "skin0": "#755745",
+        "skin1": "#9b735b",
+        "skin2": "#bd8c6f",
+        "skin3": "#caa38c",
+        "hair0": "#6d6457",
+        "hair1": "#a39582",
+        "hair2": "#d9c7ad",
+        "hair3": "#e4d8c6",
+        "cloth0": "#6b4b31",
+        "cloth1": "#a6744c",
+        "cloth2": "#eda66c",
+        "cloth3": "#f5ceae"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_cw_ragna",
+      "design": "spritemaker_ew_cw_ragna",
+      "project": "spr_mx3oklmi_qj5wb",
+      "name": "Rim-Warden Ragna Calderaeye",
+      "updatedAt": "2026-11-30T19:48:17.672Z",
+      "projectSha256": "33b40ab6da0f2160cbb506d19c3158c23f9790da7793fe4f6c229d0c1b9a2405",
+      "atlasRgbaSha256": "3681e2684d3119b6a81842692cc93dfb48f845b782737a938e51c69f90f66384",
+      "npcIds": [
+        "ew_cw_ragna"
+      ],
+      "materials": {
+        "skin0": "#7b5f4c",
+        "skin1": "#a27e65",
+        "skin2": "#c69a7b",
+        "skin3": "#d1ae95",
+        "hair0": "#45474c",
+        "hair1": "#686b72",
+        "hair2": "#8a8e98",
+        "hair3": "#adb0b7",
+        "cloth0": "#454044",
+        "cloth1": "#6c646a",
+        "cloth2": "#9a8f98",
+        "cloth3": "#c7c1c6"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_cw_sten",
+      "design": "spritemaker_ew_cw_sten",
+      "project": "spr_mx3okln9_7l5pz",
+      "name": "Sten Ashsmith",
+      "updatedAt": "2026-11-30T19:48:17.696Z",
+      "projectSha256": "89e368c56948a805fb1d7a040b8e803d48df2575178f7abc62c960a1560d3608",
+      "atlasRgbaSha256": "42c18d014b3efcbc84a4a95a418703e3e6bf9c5040cff764247973fc31d92342",
+      "npcIds": [
+        "ew_cw_sten"
+      ],
+      "materials": {
+        "skin0": "#755745",
+        "skin1": "#9b735b",
+        "skin2": "#bd8c6f",
+        "skin3": "#caa38c",
+        "hair0": "#1d191c",
+        "hair1": "#2c262a",
+        "hair2": "#3a3238",
+        "hair3": "#757074",
+        "cloth0": "#4c3424",
+        "cloth1": "#765137",
+        "cloth2": "#a8744f",
+        "cloth3": "#cfb39e"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_cw_trader",
+      "design": "spritemaker_ew_cw_trader",
+      "project": "spr_mx3oklny_srasu",
+      "name": "Mold Brimstead",
+      "updatedAt": "2026-11-30T19:48:17.723Z",
+      "projectSha256": "6e41e5af891e940db92b634157768cb4cebe1f2ae12c2c717a41ec0a3dcf79e5",
+      "atlasRgbaSha256": "2eea8b175f23d598dd83964e6343468364ea57a5eb88f11cf9d2b2668f86570c",
+      "npcIds": [
+        "ew_cw_trader"
+      ],
+      "materials": {
+        "skin0": "#8b7563",
+        "skin1": "#b89a83",
+        "skin2": "#e0bca0",
+        "skin3": "#e6c9b3",
+        "hair0": "#35251d",
+        "hair1": "#50382c",
+        "hair2": "#6a4a3a",
+        "hair3": "#978075",
+        "cloth0": "#4c4548",
+        "cloth1": "#766c70",
+        "cloth2": "#a89aa0",
+        "cloth3": "#cfc7cb"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_cq_brage",
+      "design": "spritemaker_ew_cq_brage",
+      "project": "spr_mx3okloq_zp8i1",
+      "name": "Quay-Warden Brage Slagwater",
+      "updatedAt": "2026-11-30T19:48:17.750Z",
+      "projectSha256": "72272162061da003849d9afd11efde41957d57ef1ad7265f27f5cdae6f2c0924",
+      "atlasRgbaSha256": "837d8dc31daa11359839a1d2a81325120e32daf35829a7094b81143e5616e3ea",
+      "npcIds": [
+        "ew_cq_brage"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#6c6a66",
+        "hair1": "#a29f99",
+        "hair2": "#d8d4cc",
+        "hair3": "#e4e1db",
+        "cloth0": "#3e444c",
+        "cloth1": "#616976",
+        "cloth2": "#8a96a8",
+        "cloth3": "#bfc5cf"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_cq_tove",
+      "design": "spritemaker_ew_cq_tove",
+      "project": "spr_mx3oklpg_pnhib",
+      "name": "Tove Kilnwright",
+      "updatedAt": "2026-11-30T19:48:17.774Z",
+      "projectSha256": "b959a0468ab34a37cf4477c57b56072a6252d7067bd71a60d46a89665ba47269",
+      "atlasRgbaSha256": "098300368f8d700ce3cacfd5e0033db73983a7c49f14ddad04a7c62c644febd4",
+      "npcIds": [
+        "ew_cq_tove"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1515",
+        "hair1": "#442020",
+        "hair2": "#5a2a2a",
+        "hair3": "#8c6a6a",
+        "cloth0": "#453426",
+        "cloth1": "#6c513b",
+        "cloth2": "#9a7455",
+        "cloth3": "#c7b3a2"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_cq_trader",
+      "design": "spritemaker_ew_cq_trader",
+      "project": "spr_mx3oklq4_6niwb",
+      "name": "Hedvig Quaymonger",
+      "updatedAt": "2026-11-30T19:48:17.799Z",
+      "projectSha256": "612f7c6dc02a9c3c58c01dc7183315a4749a237d80d9d7287416af78ffc09fd1",
+      "atlasRgbaSha256": "669412f63d8c2fa0f4a1a917a6bd8aae7c9843086da6061a39145c924458312f",
+      "npcIds": [
+        "ew_cq_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#25252c",
+        "hair1": "#383842",
+        "hair2": "#4a4a58",
+        "hair3": "#80808a",
+        "cloth0": "#484c4f",
+        "cloth1": "#70767b",
+        "cloth2": "#a0a8b0",
+        "cloth3": "#cbcfd4"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_gh_sunniva",
+      "design": "spritemaker_ew_gh_sunniva",
+      "project": "spr_mx3oklqu_cqkvv",
+      "name": "Bank-Warden Sunniva Glassbank",
+      "updatedAt": "2026-11-30T19:48:17.825Z",
+      "projectSha256": "0782b857eb747c9be2753b6136672ba3415b1938cec525a41929c14bc40c248f",
+      "atlasRgbaSha256": "f0b46e2d9acaf84590c26d2d08e1280814d037453c4f0335cea5211101733efd",
+      "npcIds": [
+        "ew_gh_sunniva"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#686268",
+        "hair1": "#9b939c",
+        "hair2": "#cfc4d0",
+        "hair3": "#ddd6de",
+        "cloth0": "#453e48",
+        "cloth1": "#6c6170",
+        "cloth2": "#9a8aa0",
+        "cloth3": "#c7bfcb"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_gh_ivar",
+      "design": "spritemaker_ew_gh_ivar",
+      "project": "spr_mx3oklri_8yzhe",
+      "name": "Ivar Slagwright",
+      "updatedAt": "2026-11-30T19:48:17.850Z",
+      "projectSha256": "1b79a24ddf4d7c2f189a8446e407724a1d937330db2a439db328f8c2601a3d1f",
+      "atlasRgbaSha256": "97f87fe34da835ad0c13211955f8616171b0c7e206acfc9d784ef13bdb2c9439",
+      "npcIds": [
+        "ew_gh_ivar"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#151519",
+        "hair1": "#202026",
+        "hair2": "#2a2a32",
+        "hair3": "#6a6a70",
+        "cloth0": "#483225",
+        "cloth1": "#704e39",
+        "cloth2": "#a06f52",
+        "cloth3": "#cbb0a0"
+      },
+      "spirit": false,
+      "zones": [
+        45
+      ]
+    },
+    {
+      "key": "ew_gh_trader",
+      "design": "spritemaker_ew_gh_trader",
+      "project": "spr_mx3okls7_5ozww",
+      "name": "Dagny Foldmonger",
+      "updatedAt": "2026-11-30T19:48:17.873Z",
+      "projectSha256": "97fc18426b2f6f682798a74d85c12757d0b3ba170a3a02bc262dd7f5f20f1fb1",
+      "atlasRgbaSha256": "4def70827d792641538b2089b00d04d5046fb17a3d59e8dc5c534ab802d557ff",
+      "npcIds": [
+        "ew_gh_trader"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1d25",
+        "hair1": "#442c38",
+        "hair2": "#5a3a4a",
+        "hair3": "#8c7580",
+        "cloth0": "#4c454c",
+        "cloth1": "#766c76",
+        "cloth2": "#a89aa8",
+        "cloth3": "#cfc7cf"
+      },
+      "spirit": false,
+      "zones": [
+        45
       ]
     }
   ]

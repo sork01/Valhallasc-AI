@@ -353,3 +353,14 @@ spore scholar (violet beret, glasses, bell jar), coin trader (coin cap, apron, b
 crown with fern fronds, moon chart). They are human, as in the earlier art. The trader loses the earlier beard because
 the look authors none. No version bump, release note, world or code change. Editable sources: SpriteMaker
 `data/exports/moonspore-npcs-20261130/`.
+
+## Emberwake Caldera (2026-11-30, silent update)
+
+13 new designs bring the registry to 272 designs and 368 placements. The Greenmeadow Travel Master (five), Spirit Guide
+(five) and Fisher also serve the zone; mailboxes, the Meeting Stone, the Nine-Chain Door and the Voice Below are not
+people. All thirteen are human. The pathfinder, the shackle keeper and the bellows keeper share one authored look and
+NPC colour, so headwear, coat and prop tell them apart: bow and map case, circlet and snapped chain, goggles and hand
+bellows. Named outpost people keep the headwear, beard, prop and signature of their current named design. The three
+traders stop borrowing the bearded merchant and follow their authored look (no beard) with what their greeting offers:
+stew pot and spare boot, bread basket, thread basket and wicks. No version bump, release note, world or code change.
+Editable sources: SpriteMaker `data/exports/emberwake-npcs-20261130/`.

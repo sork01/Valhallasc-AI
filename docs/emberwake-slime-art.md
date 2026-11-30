@@ -1,5 +1,8 @@
 # Emberwake Caldera enemy artwork (private candidate)
 
+**Superseded 2026-11-30:** the seven sheets now come from pinned SpriteMaker projects (see
+[SpriteMaker enemies](spritemaker-enemies.md)). The PixelFlow record below is history.
+
 Owner accepted all enemy sprites on 2026-11-12. Integrated for Beta 1.44.0; see
 [the combined release](enemy-sprites-release.md). The private-candidate status
 below records the original review stage and is superseded by that approval.

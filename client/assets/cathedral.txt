@@ -301,13 +301,13 @@
     "null_bell": "1a0c2717bc6fc677",
     "null_conductor": "145fefb59b0e4ffc",
     "null_hour": "42f2c63de6f74f4f",
-    "ew_ashback": "2bbd1d60a27e12d7",
-    "ew_glasswing": "122a4fe7c7d09fd0",
-    "ew_slagjaw": "cb0e594ac0aea3e2",
-    "ew_cinderhorn": "c16125cb432f4de7",
-    "ew_chainmaw": "79c86c8e75383576",
-    "ew_bellows": "7c912134420335fa",
-    "ew_crown": "f2c84ae0421f03c4",
+    "ew_ashback": "spr_mx3odstu_8gyav",
+    "ew_glasswing": "spr_mx3odt3w_7n03z",
+    "ew_slagjaw": "spr_mx3odt95_3hy9f",
+    "ew_cinderhorn": "spr_mx3odtdt_cnq4v",
+    "ew_chainmaw": "spr_mx3odtko_mn529",
+    "ew_bellows": "spr_mx3odtqh_8zd9q",
+    "ew_crown": "spr_mx3odtx4_ki80d",
     "cf_brute": "f768cc770a6ce84f",
     "cf_crawler": "b17652d7f1b33381",
     "cf_caster": "175b3dbe15a49463",
@@ -449,13 +449,13 @@
     "null_bell": 74,
     "null_conductor": 77,
     "null_hour": 71,
-    "ew_ashback": 51,
-    "ew_glasswing": 80,
-    "ew_slagjaw": 49,
-    "ew_cinderhorn": 68,
-    "ew_chainmaw": 52,
-    "ew_bellows": 76,
-    "ew_crown": 71,
+    "ew_ashback": 80,
+    "ew_glasswing": 143,
+    "ew_slagjaw": 91,
+    "ew_cinderhorn": 101,
+    "ew_chainmaw": 108,
+    "ew_bellows": 109,
+    "ew_crown": 117,
     "cf_brute": 58,
     "cf_crawler": 63,
     "cf_caster": 113,
@@ -2176,6 +2176,48 @@
       "updatedAt": "2026-11-30T17:04:32.021Z",
       "name": "Valhalla High Hierophant Vael, Heart of the Tide — Cathedral Redraw (176×172)",
       "variant": null
+    },
+    "ew_ashback": {
+      "id": "spr_mx3odstu_8gyav",
+      "updatedAt": "2026-11-30T19:43:00.759Z",
+      "name": "Valhalla Ashback Salamander — Emberwake Redraw (176×172)",
+      "variant": null
+    },
+    "ew_glasswing": {
+      "id": "spr_mx3odt3w_7n03z",
+      "updatedAt": "2026-11-30T19:43:00.949Z",
+      "name": "Valhalla Obsidian Glasswing — Emberwake Redraw (176×172)",
+      "variant": null
+    },
+    "ew_slagjaw": {
+      "id": "spr_mx3odt95_3hy9f",
+      "updatedAt": "2026-11-30T19:43:01.116Z",
+      "name": "Valhalla Slagjaw Burrower — Emberwake Redraw (176×172)",
+      "variant": null
+    },
+    "ew_cinderhorn": {
+      "id": "spr_mx3odtdt_cnq4v",
+      "updatedAt": "2026-11-30T19:43:01.364Z",
+      "name": "Valhalla Cinderhorn Ram — Emberwake Redraw (176×172)",
+      "variant": null
+    },
+    "ew_chainmaw": {
+      "id": "spr_mx3odtko_mn529",
+      "updatedAt": "2026-11-30T19:43:01.572Z",
+      "name": "Valhalla Chainmaw, the First Shackle — Emberwake Redraw (176×172)",
+      "variant": null
+    },
+    "ew_bellows": {
+      "id": "spr_mx3odtqh_8zd9q",
+      "updatedAt": "2026-11-30T19:43:01.803Z",
+      "name": "Valhalla Yrsa, the Living Bellows — Emberwake Redraw (176×172)",
+      "variant": null
+    },
+    "ew_crown": {
+      "id": "spr_mx3odtx4_ki80d",
+      "updatedAt": "2026-11-30T19:43:02.073Z",
+      "name": "Valhalla The Uncrowned Ember — Emberwake Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2216,6 +2258,13 @@
     "chainmarshal": true,
     "starseraph": true,
     "tidejudicator": true,
-    "hierophant": true
+    "hierophant": true,
+    "ew_ashback": true,
+    "ew_glasswing": true,
+    "ew_slagjaw": true,
+    "ew_cinderhorn": true,
+    "ew_chainmaw": true,
+    "ew_bellows": true,
+    "ew_crown": true
   }
 }

@@ -1,84 +1,68 @@
 #!/usr/bin/env python3
-"""Exported material semantics, retained anatomy and unrelated-art preservation."""
-import hashlib,json,os,sys
-# Release-gate only: these compare against the pre-slice backup, which cannot hold once later art slices have shipped.
-GATE = __import__('os').environ.get('SLICE_RELEASE_GATE') == '1'
+"""Emberwake SpriteMaker atlases: grounded corpses, extinguished fire, retained bodies, strike fire and the fallen crown.
+
+MUTATE_MATERIAL=<kind> reads that kind's idle key as its corpse; the check must fail."""
+import json
+import os
 from pathlib import Path
-import numpy as np
+
 from PIL import Image
-ROOT=Path(__file__).resolve().parents[1]
-BACKUP=Path('/media/raid/valhallasc-data/emberwake-slime-original-20261111')
-sys.path.insert(0,str(ROOT/'scripts'))
-import emberwake_slime_redraw as R
-from rollback_emberwake_art import without_emberwake
-meta=json.loads(R.MANIFEST.read_text());base=json.loads((BACKUP/'client/assets/cathedral.txt').read_text())
-checks=0
 
-def check(value,label):
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'client/assets'
+KINDS = ['ew_ashback', 'ew_glasswing', 'ew_slagjaw', 'ew_cinderhorn', 'ew_chainmaw', 'ew_bellows', 'ew_crown']
+FLYER = 'ew_glasswing'
+# the two hottest fire tones of the shared drawing kit
+HOT = {(255, 154, 36), (255, 233, 138), (255, 241, 168)}
+meta = json.loads((ASSETS / 'cathedral.txt').read_text())
+checks = 0
+
+
+def check(value, label):
     global checks
-    assert value,label
-    checks+=1;print(f'{checks}: {label}')
-
-def cell(kind,clip,n):
-    w,h,_,_=R.kindframe.frame_of(meta,kind);row=meta['clips'][clip]['row']
-    return np.array(Image.open(R.atlas_path(kind)).convert('RGBA').crop((n*w,row*h,(n+1)*w,(row+1)*h)))
-
-def material(im,ramp):
-    colors=np.array([list(bytes.fromhex(R.PALETTE[i][1:])) for i in ramp])
-    return (im[:,:,None,:3]==colors).all(-1).any(-1)&(im[:,:,3]>0)
-
-def bounds(mask):
-    y,x=np.nonzero(mask);assert len(y),'material vanished'
-    return int(x.min()),int(y.min()),int(x.max()),int(y.max())
-
-def crown_on_body(im):
-    # A worn crown must be part of the body's connected silhouette, not a floating island.
-    from collections import deque
-    alpha=im[:,:,3]>0;seen=np.zeros(alpha.shape,dtype=bool);largest=[]
-    for y,x in zip(*np.nonzero(alpha)):
-        if seen[y,x]:continue
-        seen[y,x]=True;component=[];todo=deque([(y,x)])
-        while todo:
-            yy,xx=todo.popleft();component.append((yy,xx))
-            for dy in (-1,0,1):
-                for dx in (-1,0,1):
-                    ny,nx=yy+dy,xx+dx
-                    if 0<=ny<alpha.shape[0] and 0<=nx<alpha.shape[1] and alpha[ny,nx] and not seen[ny,nx]:
-                        seen[ny,nx]=True;todo.append((ny,nx))
-        if len(component)>len(largest):largest=component
-    body=np.zeros(alpha.shape,dtype=bool)
-    for y,x in largest:body[y,x]=True
-    gold=material(im,R.GOLD)
-    return gold.any() and (body&gold).sum()>=gold.sum()*.98
+    assert value, label
+    checks += 1
+    print(f'{checks}: {label}')
 
 
-if GATE: check(without_emberwake(meta)==without_emberwake(base),'all 139 unrelated Cathedral kinds and manifest fields preserved')
-hashes=json.loads((BACKUP/'manifest.txt').read_text())['unrelatedPngs']
-if GATE: check(all(hashlib.sha256((R.ASSETS/name).read_bytes()).hexdigest()==digest for name,digest in hashes.items()),f'all {len(hashes)} unrelated native PNGs unchanged')
-selected=os.environ.get('EMBERWAKE_MATERIAL_KINDS',','.join(R.KINDS)).split(',')
-assert selected and all(k in R.KINDS for k in selected)
+def pixels(im):
+    px = im.load()
+    return [((x, y), px[x, y]) for y in range(im.height) for x in range(im.width) if px[x, y][3]]
+
+
+def hot(im):
+    return sum(p[:3] in HOT for _, p in pixels(im))
+
+
+selected = os.environ.get('EMBERWAKE_MATERIAL_KINDS', ','.join(KINDS)).split(',')
+assert selected and all(k in KINDS for k in selected)
 for kind in selected:
-    w,h,ax,ay=R.kindframe.frame_of(meta,kind)
-    attacks=[cell(kind,'attack',n) for n in range(8)];deaths=[cell(kind,'die',n) for n in range(8)]
-    check(len({im.tobytes() for im in attacks})==len({im.tobytes() for im in deaths})==8,f'{kind}: eight distinct attacks and deaths')
-    lows=[bounds(im[:,:,3]>0)[3] for im in deaths]
-    check(lows[-1]==ay and all(a<=b for a,b in zip(lows,lows[1:])),f'{kind}: corpse rests on ground or descends monotonically')
-    idle,dead=cell(kind,'idle',0),deaths[-1]
-    if os.environ.get('MUTATE_MATERIAL')==kind:dead=idle.copy()
-    check(material(idle,R.FIRE).sum()>0 and material(dead,R.FIRE).sum()==0,f'{kind}: molten core, eyes or wing veins cool and extinguish')
-    check(material(dead,R.IRON).sum()>material(idle,R.IRON).sum()*.60,f'{kind}: rigid stone or iron remains solid through death')
-    ib,db=bounds(idle[:,:,3]>0),bounds(dead[:,:,3]>0)
-    if kind in ('ew_ashback','ew_slagjaw','ew_cinderhorn','ew_chainmaw'):
-        check((dead[ay-7,:,3]>0).sum() > (idle[ay-7,:,3]>0).sum(),f'{kind}: folded limbs leave the broad fallen torso supporting the corpse')
-    elif kind=='ew_glasswing':
-        check(material(dead,R.GLASS).sum()>material(idle,R.GLASS).sum()*.55,'Glasswing: substantial solid glass panels remain after folding and cracking')
-        check(db[2]-db[0]<(ib[2]-ib[0])*.85,'Glasswing: rigid wings fold at their roots on landing')
-    elif kind=='ew_bellows':
-        check(db[3]-db[1]<(ib[3]-ib[1])*.80,'Yrsa: knees buckle and bellows fall sideways')
-        check(material(attacks[4],R.FIRE).sum()>material(idle,R.FIRE).sum()*2,'Yrsa: compression drives visible fire out of the two attached nozzles')
-    else:
-        check(db[3]-db[1]<(ib[3]-ib[1])*.75,'Uncrowned Ember: stone limbs buckle and torso slumps')
-        gold=material(dead,R.GOLD);check(gold.sum()>30 and bounds(gold)[3]>=ay-4,'Uncrowned Ember: broken crown falls beside the body onto the ground')
-        living=[cell(kind,clip,n) for clip,(_,count) in R.CLIPS.items() if clip!='die' for n in range(count) if (clip,n)!=('hurt',0)]
-        check(all(crown_on_body(im) for im in living),'Uncrowned Ember: crown stays joined to the head silhouette in every living pose')
+    profile = meta['kindFrames'][kind]
+    (w, h), (ax, ay) = profile['frame'], profile['anchor']
+    atlas = Image.open(ASSETS / f'cathedral_{kind}.png').convert('RGBA')
+
+    def cell(clip, n):
+        row = meta['clips'][clip]['row']
+        return atlas.crop((n * w, row * h, (n + 1) * w, (row + 1) * h))
+
+    idle = cell('idle', 0)
+    attacks = [cell('attack', n) for n in range(8)]
+    deaths = [cell('die', n) for n in range(8)]
+    check(len({im.tobytes() for im in attacks}) == len({im.tobytes() for im in deaths}) == 8, f'{kind}: eight distinct attacks and deaths')
+    corpse = idle if os.environ.get('MUTATE_MATERIAL') == kind else deaths[-1]
+    ib, cb = idle.getbbox(), corpse.getbbox()
+    check(cb[3] - 1 == ay, f'{kind}: corpse rests on the ground')
+    check(hot(idle) > 50 and hot(corpse) == 0 and all(hot(im) == 0 for im in deaths[5:]), f'{kind}: the fire burns in life and is out in death')
+    check(len(pixels(corpse)) > len(pixels(idle)) * .5, f'{kind}: the solid body remains')
+    check(cb[3] - cb[1] < (ib[3] - ib[1]) * .85, f'{kind}: it is down, lower than it stood')
+    if kind == FLYER:
+        living = [cell(clip, n) for clip in ('idle', 'walk', 'attack', 'hurt') for n in range(meta['clips'][clip]['n'])]
+        check(all(im.getbbox()[3] - 1 <= ay - 12 for im in living), 'Glasswing: hovers in every living key')
+        check(deaths[1].getbbox()[3] - 1 < ay - 12 and deaths[-1].getbbox()[3] - 1 == ay, 'Glasswing: falls from the air onto the floor')
+    if kind in ('ew_chainmaw', 'ew_bellows', 'ew_crown'):
+        check(max(hot(attacks[3]), hot(attacks[4])) > hot(idle) * 1.7, f'{kind}: the strike throws fire')
+    if kind == 'ew_crown':
+        gold = [(x, y) for (x, y), (r, g, b, _) in pixels(corpse) if r > 140 and g > 100 and r - b > 55 and g - b > 30]
+        check(len(gold) > 60 and max(y for _, y in gold) >= ay - 6 and sum(x for x, _ in gold) / len(gold) > ax + 20,
+              'Uncrowned Ember: the crown lies on the floor ahead of the head')
 print(f'emberwake-materials: {checks} checks')

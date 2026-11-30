@@ -417,3 +417,26 @@ restores pre-SpriteMaker art and was not run. Townsfolk: `docs/spritemaker-npcs.
 
 Known limits: walk loops were reviewed as still keys, a large elite can reach up behind the fixed boss health bar when
 the hero stands right below it, and a few death keys lose some pixel rows at the ground line.
+
+## Emberwake Caldera (2026-11-30, silent update)
+
+No version bump or release note. The four Caldera monsters (Ashback Salamander, Obsidian Glasswing, Slagjaw Burrower,
+Cinderhorn Ram) and the three elites (Chainmaw, Yrsa the Living Bellows, The Uncrowned Ember) are pinned SpriteMaker
+projects in the shared `cathedral` bank, bringing the registry to 128 sheets from 125 projects and 123 sequential walk
+cycles. Native frame (176x172, anchor 88,164), clip rates 6/10/12/10/8, stats and `field.js` draw scales are unchanged.
+The art is drawn at the Obsidian Orrery's resolution, so the enemies are larger in game; the elites, which draw at
+2.4-2.8x, are kept to 107-117 px native height. Health-bar tops change: ashback 51->80, glasswing 80->143, slagjaw
+49->91, cinderhorn 68->101, chainmaw 52->108, bellows 76->109, crown 71->117. Idle hitboxes follow the silhouettes.
+
+All seven face east. The Glasswing was a front view and is now a hunter wasp in profile; it flies, every idle, walk,
+attack and hurt key staying at least 12 px above the anchor row. Yrsa keeps torso and both arms facing the way her
+head does; her hands are iron nozzles. Every fire goes out in death. `es_foe_25` (Shade of the Unbound King) stands
+in the Caldera but borrows the raid's `cf_eldmarr` art and is not part of this. `emberwake_slime_redraw.py` (and so
+`make_emberwake_sprites.py`) exports and verifies only the pinned sheets and refuses build/refresh.
+`tests/emberwake-slime-art.cjs` now runs the shared SpriteMaker contract; `tests/emberwake-materials.py` checks the
+new atlases. `rollback_emberwake_art.py` restores pre-SpriteMaker art and was not run. Townsfolk:
+`docs/spritemaker-npcs.md`. Editable sources: SpriteMaker `data/exports/emberwake-20261130/`.
+
+Known limits: walk loops were reviewed as still keys, a large elite can reach up behind the fixed boss health bar when
+the hero stands right below it, long strikes are compressed at the frame edge, and a few keys lose some pixel rows at
+the ground line.
