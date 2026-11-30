@@ -1,5 +1,25 @@
 # SpriteMaker enemy artwork — 1.16.1 candidate
 
+## The Shattered Span (2026-11-30, silent update)
+
+The six Shattered Span enemies (Prism Lynx, Bifrost Sentinel, Arcane Refractor, Torstein, Sunniva and Vaelor) are pinned
+SpriteMaker projects, bringing the registry to 89 sheets from 86 projects and 84 sequential walk cycles. They live in the
+shared `cathedral` bank, so only these six entries are exported (`cathedral kind:span_...`). Native frames (176×172 at
+(88,164); Vaelor 192×160 at (88,152)) and the bank's per-clip rates (6/10/12/10/8 fps) are unchanged. Health-bar tops
+change: lynx 46→51, sentinel 58→61, caster 57→73, warden 54→63, weaver 56→64, archon 58→67. Idle hitboxes follow the
+new silhouettes: standing art is 5–15% taller than before, the Refractor about 40% taller and narrower. Names, stats,
+scales and encounter rules are unchanged. The Span has no boss helpers.
+
+The Arcane Refractor is the only flyer: every living key stays at least 12 px above the anchor row, and its spirit
+unravels while the solid rings settle. Sunniva's speed is 0, so her walk loop is installed but normally unseen.
+`span_slime_redraw.py` (and so `make_skybridge_sprites.py` and `dungeon_cel.py skybridge`) exports and verifies only
+these six pinned sheets and refuses build/refresh. `tests/span-slime-art.cjs` runs the shared SpriteMaker contract for
+the six sheets (`tests/nornroot-slime-art.cjs` now names its own kinds, so the shared bank is not run twice).
+`tests/span-materials.py` was rewritten for the new art; `MUTATE_MATERIAL=<kind>` substitutes the living idle frame for
+that corpse and fails for each of the six. `rollback_span_art.py` (pre-SpriteMaker art) now refuses in its dry run,
+because other Cathedral entries have changed since its backup; to undo this batch, revert its commit. Two keys of
+Torstein's fall lose a few pixels at the floor line. Editable sources: SpriteMaker `data/exports/span-20261130/`.
+
 ## Nornroot Barrow (2026-11-30, silent update)
 
 The six Nornroot enemies (Threadbound Hound, Graveamber Scarab, Spindle Shade, Arn, Vessa and the Unwritten King) are

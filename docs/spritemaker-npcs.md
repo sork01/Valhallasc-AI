@@ -1,5 +1,24 @@
 # SpriteMaker townsfolk
 
+## The Shattered Span (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
+stays 1.18.1). The public game is unchanged.
+
+248 pinned designs now serve 330 placements. This batch adds the two people inside the dungeon: Torvald, the Last
+Watcher, and the Span's Repair Smith (`dungeon_repair_42`). The zone has no other people. The keeper and chronicler of
+the Span stand in Bifrost Reach and were drawn with that zone.
+
+Skin and hair follow the authored world look and cloth the NPC colour. Torvald stays one of the winged folk, with the
+authored blue helm and no beard; he adds a torn watch cloak, a signal horn, a pennant spear, a keystone pendant and one
+snapped feather. The Span's smith has its own design (a bald glass setter with a raised visor, a rack of glass panes,
+climbing harness, rope coil and hammer); the Undervault and Nornroot smiths and the shared smith art are unchanged.
+Sheets are `npcp_spritemaker_span_<person>.png`. Editable sources: SpriteMaker `data/exports/span-npcs-20261130/`.
+
+Checks: `tests/spritemaker-npcs.cjs` (placements, the three redrawn smiths, authored colours, wings on Torvald only);
+`ZONES=42 bash scripts/test-touch-bounded.sh tests/spritemaker-npcs-ui.cjs` (the default run covers zone 42). Nobody here
+walks a route. Not reviewed in a hand-played session.
+
 ## Nornroot Barrow (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label

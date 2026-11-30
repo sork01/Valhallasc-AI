@@ -9,9 +9,9 @@ const crypto = require('node:crypto');
 const { chromium } = require('./playwright.cjs');
 const root = path.resolve(__dirname, '../..');
 
-module.exports = async function run(banks = []) {
+module.exports = async function run(banks = [], kinds = []) {
   const entries = JSON.parse(fs.readFileSync(path.join(root, 'scripts/spritemaker-enemies.json'))).entries
-    .filter(e => !banks.length || banks.includes(e.bank));
+    .filter(e => (!banks.length || banks.includes(e.bank)) && (!kinds.length || kinds.includes(e.kind)));
   assert(entries.length);
   const source = fs.readFileSync(path.join(root, 'client/field.js'), 'utf8');
   const hook = 'enemyCullMargin, enemyShadowK, enemySource },';

@@ -13,22 +13,46 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 246); assert.equal(Object.keys(meta.npcOverrides).length, 328);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, two Nornroot Barrow and one Undervault design;
+  assert.equal(catalog.entries.length, 248); assert.equal(Object.keys(meta.npcOverrides).length, 330);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, two Nornroot Barrow, two Shattered Span and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 13: 25, 15: 23, 41: 2 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 13: 25, 15: 23, 41: 2, 42: 2 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
     assert.deepEqual(people.filter(n => !meta.npcOverrides[n.id] && !['mailbox', 'stone', 'scenery'].includes(n.art) && !n.id.startsWith('festival_')).map(n => n.id), [], 'zone ' + zone + ' people without a drawing');
   }
-  // The Undervault's and Nornroot Barrow's Repair Smiths are each drawn on their own: the other dungeons' smiths, with the same look
-  // and colour, keep the shared art.
+  // The Repair Smiths of the Undervault, Nornroot Barrow and the Shattered Span are each drawn on their own: the other dungeons'
+  // smiths, with the same look and colour, keep the shared art.
   const smiths = [world, ...world.zones].flatMap(z => z.npcs || []).filter(n => n.id.startsWith('dungeon_repair_'));
   assert.equal(smiths.length, 21, 'one Repair Smith per dungeon and the Chained Forge');
-  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id).sort(), ['dungeon_repair_41', 'dungeon_repair_5'], 'only the Undervault and Nornroot smiths are redrawn');
+  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id).sort(), ['dungeon_repair_41', 'dungeon_repair_42', 'dungeon_repair_5'], 'only the Undervault, Nornroot and Span smiths are redrawn');
   assert.equal(meta.npcOverrides.dungeon_repair_5, 'spritemaker_vault_dungeon_repair_5');
   assert.equal(meta.npcOverrides.dungeon_repair_41, 'spritemaker_nornroot_dungeon_repair_41');
+  assert.equal(meta.npcOverrides.dungeon_repair_42, 'spritemaker_span_dungeon_repair_42');
+  // The Shattered Span: skin and hair keep the authored look and cloth the NPC colour. Torvald is one of the winged folk, as
+  // his earlier art was, and wears no beard because his look authors none; the Span's smith is a bare-headed glass setter.
+  const span = world.zones[41].npcs;
+  assert.deepEqual(span.map(n => n.id).sort(), ['dungeon_repair_42', 'span_witness']);
+  for (const n of span) {
+    const e = catalog.entries.find(v => v.design === meta.npcOverrides[n.id]);
+    const p = read('scripts/spritemaker-projects/' + e.project + '.json'), script = p.layers.find(l => l.id === 'npc_cel').script;
+    const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+    assert.equal(made.skin[2], n.look.skin.toLowerCase(), n.id + ': authored skin'); assert.equal(made.hairRamp[2], n.look.hair.toLowerCase(), n.id + ': authored hair');
+    assert.equal(made.cloth[2], (n.color || read('client/assets/npc.txt').npcs[n.id].color).toLowerCase(), n.id + ': NPC cloth colour');
+    assert.equal(!!made.beard, !!n.look.beard, n.id + ': beard only when authored');
+    assert.equal(!!made.wings, n.id === 'span_witness', n.id + ': wings');
+    if (n.id !== 'span_witness') { assert.equal(made.hair, 'bald'); assert(made.panes && made.harness && made.visor, n.id + ': rigger kit'); continue; }
+    assert.equal(made.hat, 'helm'); assert.equal(made.hatRamp[2], n.look.hatColor.toLowerCase(), 'authored helm colour');
+    const control = structuredClone(p), without = script.replace('wings();spanBack();', 'spanBack();');
+    assert.notEqual(without, script, 'Torvald: wing call'); control.layers.find(l => l.id === 'npc_cel').script = without;
+    for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+      const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
+      let outside = 0;
+      for (let y = 30; y < 70; y++) for (let x = 0; x < 96; x++) { const i = (y * 96 + x) * 4; if (a.rgba[i + 3] && !b.rgba[i + 3]) outside++; }
+      assert(outside > 100, 'Torvald: visible wings (' + outside + ')');
+    }
+  }
   // Nornroot Barrow: skin and hair keep the authored look and cloth the NPC colour. Ida's earlier art wore a large beard that
   // her look never authored; the redraw keeps long hair under her hood and no beard.
   const barrow = world.zones[40].npcs;

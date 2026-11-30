@@ -7928,6 +7928,66 @@
       "zones": [
         41
       ]
+    },
+    {
+      "key": "span_witness",
+      "design": "spritemaker_span_witness",
+      "project": "spr_mx3awo9d_hthyj",
+      "name": "Torvald, the Last Watcher",
+      "updatedAt": "2026-11-30T13:25:46.337Z",
+      "projectSha256": "23dd61455024d26484480320b19f3cf2913880b54a02e7d99993732a45736fed",
+      "atlasRgbaSha256": "31fdc6ab2d77c398cf95360c3aaebc38fada4ffbfda419eac49e73655856c615",
+      "npcIds": [
+        "span_witness"
+      ],
+      "materials": {
+        "skin0": "#8b7058",
+        "skin1": "#b89474",
+        "skin2": "#e0b48e",
+        "skin3": "#e6c3a5",
+        "hair0": "#6b7278",
+        "hair1": "#a1abb4",
+        "hair2": "#d6e4f0",
+        "hair3": "#e2ecf5",
+        "cloth0": "#3c616c",
+        "cloth1": "#5e97a8",
+        "cloth2": "#86d8f0",
+        "cloth3": "#bceaf7"
+      },
+      "spirit": false,
+      "zones": [
+        42
+      ]
+    },
+    {
+      "key": "span_dungeon_repair_42",
+      "design": "spritemaker_span_dungeon_repair_42",
+      "project": "spr_mx3awoad_33mgb",
+      "name": "Repair Smith",
+      "updatedAt": "2026-11-30T13:25:46.373Z",
+      "projectSha256": "6823c0f08f6276e119c538cf724261a17dd368cdd80da22760c0d5c448ce6640",
+      "atlasRgbaSha256": "6f46fd9c807199fe6b991e251eeec2e887610a862ff6b00844f43cdfd96cff03",
+      "npcIds": [
+        "dungeon_repair_42"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        42
+      ]
     }
   ]
 }
