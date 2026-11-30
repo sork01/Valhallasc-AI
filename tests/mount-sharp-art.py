@@ -97,4 +97,21 @@ for name, feet in FEET.items():
         assert planted and lifted, (name, part, 'never planted or never lifted')
         assert all(dy < .1 for dy, _ in planted), (name, part, 'a planted foot slides forwards', [(k, round(float(dy), 1)) for dy, k in planted])
         assert sum(dy for dy, _ in lifted) > 0 and all(dy > -1.5 for dy, _ in lifted), (name, part, 'a lifted foot travels backwards', [(k, round(float(dy), 1)) for dy, k in lifted])
+# The bunny's footfall order: the forepaws touch down first after the flight and the hind feet push off last. Each foot
+# sliding the right way is not enough; with the pairs the other way round the hop reads as played backwards.
+def beats(part, end):
+    z = np.array([next(getattr(p, end) for p in prims if getattr(p, 'part', None) == part and hasattr(p, end))[2]
+                  for prims in (mount_art.BUILDERS['springtide']('run', k, 8)[0] for k in range(8))])
+    if MUTATE == 'gait':
+        z = np.concatenate([z[:1], z[:0:-1]])
+    air = z > z.min() + 1.8
+    off = [k for k in range(8) if air[k] and not air[k - 1]]
+    land = [k for k in range(8) if not air[k] and air[k - 1]]
+    assert len(off) == len(land) == 1, (part, 'one flight per stride', air.tolist())
+    return off[0], land[0]
+
+
+fore, hind = beats('paw1', 'c'), beats('hfoot1', 'a')
+assert 1 <= (hind[1] - fore[1]) % 8 <= 3, ('the forepaws must land first', fore, hind)
+assert 1 <= (hind[0] - fore[0]) % 8 <= 3, ('the hind feet must push off last', fore, hind)
 print(f'mount-sharp-art: {frames} frames of 12 mounts match their SpriteMaker projects, hard edged, unclipped, with depth; the run goes forwards')

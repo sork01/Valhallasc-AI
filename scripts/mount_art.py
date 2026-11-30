@@ -482,12 +482,12 @@ SPRINGTIDE = old.SPRINGTIDE
 def springtide(clip, k, n):
     ph = TAU * k / n
     run = clip == 'run'
-    # the hop: the hind feet push off, the forepaws follow an eighth of a stride later and both pairs fly together
-    flight = TAU * (k / n - 6.5 / 8)
+    # the hop: the forepaws lead by an eighth of a stride, so they touch down first and the hind feet push off last
+    flight = TAU * (k / n - 5.5 / 8)
     air = max(0.0, C(flight)) if run else 0.0
     bob = air * 4.4 - .4 if run else S(ph) * .35
     hind_dy, hind_dz = step(k / n, 6.5, 7.0) if run else (0.0, 0.0)
-    fore_dy, fore_dz = step(k / n - .125, 5.5, 8.5) if run else (0.0, 0.0)
+    fore_dy, fore_dz = step(k / n + .125, 5.5, 8.5) if run else (0.0, 0.0)
     prims = [Ell((0, -2, 30 + bob), (12.8, 18.5, 12.8), 'coat', part='body'),
              Ell((0, -13.5, 28 + bob), (13.6, 11, 14.2), 'coat', part='body'),
              Ell((0, 12, 31.5 + bob), (10.8, 10, 11.2), 'coat', part='body')]
