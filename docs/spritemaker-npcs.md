@@ -1,5 +1,28 @@
 # SpriteMaker townsfolk
 
+## Emberfall Crags, Rimeveil and Gloamfen (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
+stays 1.18.1). The public game is unchanged.
+
+141 pinned designs now serve 188 placements. This batch adds 44 designs (14 Crags, 14 Rimeveil, 16 Gloamfen) and 71
+placements (23, 23 and 25), because the Greenmeadow Travel Master, Spirit Guide and Fisher designs also serve these
+zones. Mailboxes and seasonal scenery keep their art. Ulf Greyboots, Sif Whitehand and Per Fenmark are redrawn as
+waiting people only: while escorted they are still drawn by the player compositor.
+
+Skin and hair colours come from the authored world look, or from the shared `npc.txt` identity for the 16 camp and town
+people without one; cloth comes from the NPC colour. Headwear, beards, props and signature details follow the current
+archetype or named design (`docs/npc-named-plan.txt`). The eight outpost traders who reused the bearded merchant picture
+follow their authored look instead: long hair and no beard, each with their own trade prop.
+
+Sheets are `npcp_spritemaker_{crags,rime,fen}_<person>.png` (keys carry the zone prefix, also for `anvil_*`, `ford_*`
+and `hearth_*`). Same native contract as below. Editable sources: SpriteMaker
+`data/exports/crags-rime-fen-npcs-20261130/`.
+
+Checks: `tests/spritemaker-npcs.cjs` (placement counts per zone, steady walk heads, garment cover, pinned bytes);
+`ZONES=1|2|3 bash scripts/test-touch-bounded.sh tests/spritemaker-npcs-ui.cjs` (one zone per run). Nobody in these
+zones walks a route. Not reviewed in a hand-played session.
+
 ## Skaldholm and Wyrdwood (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
