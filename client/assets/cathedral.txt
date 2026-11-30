@@ -425,18 +425,18 @@
     "seed_treant": 54,
     "solar_cinder": 58,
     "amber_cocoon": 62,
-    "barrow_scarab": 38,
-    "barrow_hound": 50,
-    "barrow_spinner": 76,
-    "barrow_doorward": 64,
-    "barrow_threadkeeper": 70,
-    "barrow_fatebound": 72,
-    "span_lynx": 51,
-    "span_sentinel": 61,
-    "span_caster": 73,
-    "span_warden": 63,
-    "span_weaver": 64,
-    "span_archon": 67,
+    "barrow_scarab": 62,
+    "barrow_hound": 83,
+    "barrow_spinner": 125,
+    "barrow_doorward": 106,
+    "barrow_threadkeeper": 116,
+    "barrow_fatebound": 119,
+    "span_lynx": 83,
+    "span_sentinel": 101,
+    "span_caster": 119,
+    "span_warden": 103,
+    "span_weaver": 106,
+    "span_archon": 110,
     "keel_crab": 46,
     "keel_deckhand": 54,
     "keel_lantern": 88,
@@ -1877,73 +1877,73 @@
     },
     "barrow_hound": {
       "id": "spr_mx39f4x6_un28m",
-      "updatedAt": "2026-11-30T12:44:08.995Z",
+      "updatedAt": "2026-11-30T14:59:42.859Z",
       "name": "Valhalla Threadbound Hound — Nornroot Redraw (176×172)",
       "variant": null
     },
     "barrow_scarab": {
       "id": "spr_mx39f5bd_zaa5o",
-      "updatedAt": "2026-11-30T12:44:09.479Z",
+      "updatedAt": "2026-11-30T14:59:43.255Z",
       "name": "Valhalla Graveamber Scarab — Nornroot Redraw (176×172)",
       "variant": null
     },
     "barrow_spinner": {
       "id": "spr_mx39f5ot_gdovb",
-      "updatedAt": "2026-11-30T12:44:09.955Z",
+      "updatedAt": "2026-11-30T14:59:43.608Z",
       "name": "Valhalla Spindle Shade — Nornroot Redraw (176×172)",
       "variant": null
     },
     "barrow_doorward": {
       "id": "spr_mx39f61z_bydle",
-      "updatedAt": "2026-11-30T12:44:10.495Z",
+      "updatedAt": "2026-11-30T14:59:44.066Z",
       "name": "Valhalla Arn, the Amber Doorward — Nornroot Redraw (176×172)",
       "variant": null
     },
     "barrow_threadkeeper": {
       "id": "spr_mx39f6h0_hya60",
-      "updatedAt": "2026-11-30T12:44:10.992Z",
+      "updatedAt": "2026-11-30T14:59:44.537Z",
       "name": "Valhalla Vessa, Keeper of Threads — Nornroot Redraw (176×172)",
       "variant": null
     },
     "barrow_fatebound": {
       "id": "spr_mx39f6uv_mbsqy",
-      "updatedAt": "2026-11-30T12:51:41.595Z",
+      "updatedAt": "2026-11-30T14:59:45.012Z",
       "name": "Valhalla The Unwritten King — Nornroot Redraw (176×172)",
       "variant": null
     },
     "span_lynx": {
       "id": "spr_mx3aoc9k_ymjq5",
-      "updatedAt": "2026-11-30T13:22:13.503Z",
+      "updatedAt": "2026-11-30T15:00:42.136Z",
       "name": "Valhalla Prism Lynx — Shattered Span Redraw (176×172)",
       "variant": null
     },
     "span_sentinel": {
       "id": "spr_mx3aoco7_o8p32",
-      "updatedAt": "2026-11-30T13:22:13.554Z",
+      "updatedAt": "2026-11-30T15:00:42.392Z",
       "name": "Valhalla Bifrost Sentinel — Shattered Span Redraw (176×172)",
       "variant": null
     },
     "span_caster": {
       "id": "spr_mx3aod1r_mhwbq",
-      "updatedAt": "2026-11-30T13:22:13.610Z",
+      "updatedAt": "2026-11-30T15:00:42.676Z",
       "name": "Valhalla Arcane Refractor — Shattered Span Redraw (176×172)",
       "variant": null
     },
     "span_warden": {
       "id": "spr_mx3aodfq_0lawn",
-      "updatedAt": "2026-11-30T13:22:13.677Z",
+      "updatedAt": "2026-11-30T15:00:43.069Z",
       "name": "Valhalla Torstein, Keeper of the Toll — Shattered Span Redraw (176×172)",
       "variant": null
     },
     "span_weaver": {
       "id": "spr_mx3aodtn_7r9f5",
-      "updatedAt": "2026-11-30T13:22:13.740Z",
+      "updatedAt": "2026-11-30T15:00:43.435Z",
       "name": "Valhalla Sunniva, the Spectrum Weaver — Shattered Span Redraw (176×172)",
       "variant": null
     },
     "span_archon": {
       "id": "spr_mx3aoe7x_z9ivl",
-      "updatedAt": "2026-11-30T13:22:13.785Z",
+      "updatedAt": "2026-11-30T15:00:43.862Z",
       "name": "Valhalla Bifrost Archon Vaelor — Shattered Span Redraw (192×160)",
       "variant": null
     },

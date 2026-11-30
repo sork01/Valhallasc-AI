@@ -85,7 +85,8 @@ for kind in selected:
         check(dh < ih * .5 and dw > iw * 1.4, 'Sunniva: the standing figure folds into her gown')
         check(count(dead, SPECTRAL) > count(idle, SPECTRAL) * .25 and len({p[:3] for p in dead.getdata() if p[3]}
               & {tuple(bytes.fromhex(c[1:])) for c in SPECTRAL}) >= 4, 'Sunniva: shaded cloth remains')
-        check(count(idle, WEAVER_IRIS) > 0 and count(dead, WEAVER_IRIS) == 0 and count(dead, RAYS) < count(idle, RAYS) * .5,
+        # Thread pixels grow with the model's scale, dropped halo blades with its square: at 1.65x the corpse keeps 53%.
+        check(count(idle, WEAVER_IRIS) > 0 and count(dead, WEAVER_IRIS) == 0 and count(dead, RAYS) < count(idle, RAYS) * .6,
               'Sunniva: her eyes close and the threads are gone')
     else:
         check(dh < ih * .6 and dw > iw * 1.3, 'Vaelor: the crowned figure becomes a broad fallen heap')

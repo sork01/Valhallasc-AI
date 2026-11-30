@@ -1,5 +1,21 @@
 # SpriteMaker enemy artwork — 1.16.1 candidate
 
+## Sharper Nornroot Barrow and Shattered Span enemies (2026-11-30, silent update)
+
+Owner: these enemies were not as sharp as the Obsidian Orrery's. The models had been scaled to 0.70-0.93 to match the old
+on-screen sizes; they are now about 1.65 times that (the owner chose larger on screen over the same size). Native frames,
+anchors, clip rates, names, stats and `field.js` draw scales are unchanged, so the twelve enemies are larger in game.
+Health-bar tops: hound 46→83, scarab 41→62, spinner 69→125, doorward 58→106, threadkeeper 59→116, fatebound 60→119,
+lynx 46→83, sentinel 58→101, caster 57→119, warden 54→103, weaver 56→106, archon 58→110. Idle hitboxes follow the
+silhouettes.
+
+The shared model kit folds reach past an 18 px side margin back into the cell, and settles a standing key that ends one
+or two pixels above the floor. Fallen helms, shields, the King's crown and the Sentinel's debris lie closer in. The
+Threadbound Hound's gold and linen bindings are solid straps. `span-materials.py` allows Sunniva's corpse 60% of the
+standing spectrum pixels (was 50%): thread pixels grow with the scale, her dropped halo blades with its square.
+
+Editable sources: SpriteMaker `data/exports/sharp-nornroot-20261130/` and `sharp-span-20261130/`.
+
 ## The Drowned Longship (2026-11-30, silent update)
 
 The six Longship enemies (Copperclaw Scavenger, Drowned Deckhand, Bilge Lantern, Gullveig, Bosun Brinehook and Captain
