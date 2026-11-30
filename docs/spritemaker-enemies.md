@@ -395,3 +395,25 @@ part of this. Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMak
 
 Known limits: the new sprites are darker than the old pastel art, walk loops were reviewed as still keys, and a few
 death keys lose some pixel rows at the ground line.
+
+## The Moonspore Canopy (2026-11-30, silent update)
+
+No version bump or release note. The four Moonspore monsters (Glowcap Grazer, Silkwing, Rootlurker, Lantern Wraith)
+and the three elites (Mireheart, Silver Widow, Nightbloom) are pinned SpriteMaker projects in the `moonspore` bank,
+bringing the registry to 121 sheets from 118 projects and 116 sequential walk cycles. Clip rates, stats and `field.js`
+draw scales are unchanged. The art is drawn at the Obsidian Orrery's resolution, so the enemies are larger in game, and
+every kind has a new native frame (width x height, anchor): glowcapgrazer 184x126 (84,120), silkwing 168x150 (82,144),
+rootlurker 176x140 (72,134), lanternwraith 176x150 (66,144), mireheart 192x136 (78,130), silverwidow 192x134 (86,128),
+nightbloom 184x156 (74,150). Health-bar tops change: glowcapgrazer 65->108, silkwing 99->122, rootlurker 85->114,
+lanternwraith 84->118, mireheart 73->107, silverwidow 63->92, nightbloom 96->121. Idle hitboxes follow the silhouettes.
+
+All seven face east in profile or three-quarter view (the Silkwing was a front view). The Silkwing and the Lantern
+Wraith fly: every idle, walk, attack and hurt key stays at least 12 px above the anchor row. The Rootlurker and the
+Wraith keep torso and both arms facing the way the head does. `moonspore_slime_redraw.py` (and so
+`make_moonspore_sprites.py`, whose helpers stay importable) exports and verifies the pinned sources and refuses
+build/refresh. `tests/moonspore-slime-art.cjs` now runs the shared SpriteMaker contract. `rollback_moonspore_art.py`
+restores pre-SpriteMaker art and was not run. Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker
+`data/exports/moonspore-20261130/`.
+
+Known limits: walk loops were reviewed as still keys, a large elite can reach up behind the fixed boss health bar when
+the hero stands right below it, and a few death keys lose some pixel rows at the ground line.

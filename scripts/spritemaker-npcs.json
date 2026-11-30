@@ -345,7 +345,8 @@
         "travel_stillpoint",
         "travel_bellcourt",
         "travel_crownwatch",
-        "travel_shardwatch"
+        "travel_shardwatch",
+        "travel_lamplight"
       ],
       "materials": {
         "skin0": "#937a64",
@@ -371,7 +372,8 @@
         6,
         7,
         13,
-        15
+        15,
+        16
       ]
     },
     {
@@ -742,7 +744,8 @@
         "fisher_fen_0",
         "fisher_sky_0",
         "fisher_astral_0",
-        "fisher_orrery_0"
+        "fisher_orrery_0",
+        "fisher_moonspore_0"
       ],
       "materials": {
         "skin0": "#88664f",
@@ -767,7 +770,8 @@
         6,
         7,
         13,
-        15
+        15,
+        16
       ]
     },
     {
@@ -817,7 +821,8 @@
         "spirit_guide_15_0",
         "spirit_guide_15_1",
         "spirit_guide_15_2",
-        "spirit_guide_15_3"
+        "spirit_guide_15_3",
+        "spirit_guide_16_0"
       ],
       "materials": {
         "skin0": "#081a2c",
@@ -837,7 +842,8 @@
         8,
         9,
         13,
-        15
+        15,
+        16
       ]
     },
     {
@@ -8183,6 +8189,186 @@
         ],
         "strip": 1
       }
+    },
+    {
+      "key": "moonspore_warden",
+      "design": "spritemaker_moonspore_warden",
+      "project": "spr_mx3kqsjz_50788",
+      "name": "Eira Lanternkeeper",
+      "updatedAt": "2026-11-30T18:01:08.127Z",
+      "projectSha256": "beeb456b1ebd1804771ed05cdeac15c55f553447c1e035dcf47f6c95d3cf996e",
+      "atlasRgbaSha256": "154ea74f73f00a8e5bf3072b3166eb18f227316362d2a1f3d985fd9641c56d57",
+      "npcIds": [
+        "moonspore_warden"
+      ],
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      },
+      "spirit": false,
+      "zones": [
+        16
+      ]
+    },
+    {
+      "key": "moonspore_healer",
+      "design": "spritemaker_moonspore_healer",
+      "project": "spr_mx3kqsky_1ptmp",
+      "name": "Solvi Dewmender",
+      "updatedAt": "2026-11-30T18:01:08.158Z",
+      "projectSha256": "113d9e263ce79ccb718cac1077ec413facb777e57d2beb3880b394068b8f7ccb",
+      "atlasRgbaSha256": "3686c4ebdcf07fc720e3a07e6f9a7ececa3b0fc06b81e2957aae4f9b5eb57b49",
+      "npcIds": [
+        "moonspore_healer"
+      ],
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      },
+      "spirit": false,
+      "zones": [
+        16
+      ]
+    },
+    {
+      "key": "moonspore_ranger",
+      "design": "spritemaker_moonspore_ranger",
+      "project": "spr_mx3kqslv_wsigu",
+      "name": "Tamsin Threadmark",
+      "updatedAt": "2026-11-30T18:01:08.194Z",
+      "projectSha256": "fa8b9b09e302f133e5b18fb7250b9a739ad6a7977831ce9f61755e6d2a2b4364",
+      "atlasRgbaSha256": "c62699fee6dcaa78024c8de8b32efe636dff102fc80b35a6f615839e69a7cfac",
+      "npcIds": [
+        "moonspore_ranger"
+      ],
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      },
+      "spirit": false,
+      "zones": [
+        16
+      ]
+    },
+    {
+      "key": "moonspore_scholar",
+      "design": "spritemaker_moonspore_scholar",
+      "project": "spr_mx3kqsms_jhl43",
+      "name": "Odo Sporeglass",
+      "updatedAt": "2026-11-30T18:01:08.226Z",
+      "projectSha256": "ee968686baacf9e9cff3c426c1381e37bbc219a169aadf455f76484f03afa6aa",
+      "atlasRgbaSha256": "9bed53793bcaef9263ce4765e3e11460a62a479e9f9ca803487f1f022ec347ed",
+      "npcIds": [
+        "moonspore_scholar"
+      ],
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      },
+      "spirit": false,
+      "zones": [
+        16
+      ]
+    },
+    {
+      "key": "moonspore_trader",
+      "design": "spritemaker_moonspore_trader",
+      "project": "spr_mx3kqsnk_u9n0x",
+      "name": "Pell Mosscoin",
+      "updatedAt": "2026-11-30T18:01:08.254Z",
+      "projectSha256": "da412b18bb245f7a4a6dff8f893d05c2059d01c3bbeb653afaa67b6f45378314",
+      "atlasRgbaSha256": "e3aba71a9839e8c7bf8ee759bad413f366bd67efeea903a3eeec3fc61ed69ac3",
+      "npcIds": [
+        "moonspore_trader"
+      ],
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      },
+      "spirit": false,
+      "zones": [
+        16
+      ]
+    },
+    {
+      "key": "moonspore_seer",
+      "design": "spritemaker_moonspore_seer",
+      "project": "spr_mx3kqsoh_32s3t",
+      "name": "Ysra Palefern",
+      "updatedAt": "2026-11-30T18:01:08.287Z",
+      "projectSha256": "448824293788f8006d9a1475407028878bc58b7a4e19fb0ef641fb24b8da3e73",
+      "atlasRgbaSha256": "a11bf72f276da9151d0866c3f8034f5e3b1c8ee09346d6ec3d914a65adb098ce",
+      "npcIds": [
+        "moonspore_seer"
+      ],
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      },
+      "spirit": false,
+      "zones": [
+        16
+      ]
     }
   ]
 }

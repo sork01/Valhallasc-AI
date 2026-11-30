@@ -1,0 +1,226 @@
+{
+  "format": "spritemaker-project",
+  "version": 1,
+  "id": "spr_mx3kqsoh_32s3t",
+  "name": "Moonspore Canopy NPC — Ysra Palefern",
+  "archetype": "custom",
+  "styleBibleId": null,
+  "tags": [
+    "valhalla",
+    "moonspore-canopy",
+    "npc",
+    "moonspore_seer",
+    "cel",
+    "native96"
+  ],
+  "createdAt": "2026-11-30T18:01:08.273Z",
+  "updatedAt": "2026-11-30T18:01:08.287Z",
+  "canvas": {
+    "width": 96,
+    "height": 96,
+    "anchor": [
+      48,
+      90
+    ],
+    "supersample": 1,
+    "directions": [
+      "S",
+      "SE"
+    ],
+    "camera": {
+      "projection": "orthographic",
+      "pitchDeg": 12
+    }
+  },
+  "palette": {
+    "preset": "valhalla_cel",
+    "ramps": {
+      "skin": [
+        "#8d5034",
+        "#c27a52",
+        "#e8a67d",
+        "#ffd0ad"
+      ],
+      "armor": [
+        "#334155",
+        "#526582",
+        "#7c93b5",
+        "#b4c8e6"
+      ],
+      "accent": [
+        "#7c2028",
+        "#b8323d",
+        "#e0535d",
+        "#ff9494"
+      ],
+      "wood": [
+        "#4f2f1c",
+        "#7a4b2c",
+        "#a36a40",
+        "#cf9361"
+      ],
+      "gold": [
+        "#755314",
+        "#b08220",
+        "#e5b83b",
+        "#fae37c"
+      ],
+      "hair": [
+        "#2a1f36",
+        "#463459",
+        "#674e82",
+        "#9577b3"
+      ]
+    },
+    "colors": [
+      "#18182a",
+      "#2b2d42",
+      "#4a5568",
+      "#8d99ae",
+      "#edf2f4",
+      "#fefefe",
+      "#4f6d9a",
+      "#7c9ec9",
+      "#b2c8e8",
+      "#e2ecf8",
+      "#7c482b",
+      "#a8673d",
+      "#d28a56",
+      "#f0b880",
+      "#7c2d2d",
+      "#b83d3d",
+      "#e05b5b",
+      "#f29b88",
+      "#7b5b1e",
+      "#b5892a",
+      "#e8ba42",
+      "#fae078",
+      "#2a5c3d",
+      "#3e8c58",
+      "#68be7b",
+      "#a6e3ab"
+    ],
+    "variants": {}
+  },
+  "rig": {
+    "template": "item_prop",
+    "proportions": {
+      "scale": 1,
+      "headSize": 1,
+      "torsoWidth": 1,
+      "limbLength": 1,
+      "bulk": 1
+    },
+    "parts": {},
+    "equipmentSets": {
+      "default": [
+        "body",
+        "head",
+        "armor",
+        "weapon"
+      ]
+    },
+    "bones": [],
+    "attachments": []
+  },
+  "layers": [
+    {
+      "id": "npc_cel",
+      "name": "Ysra Palefern — editable cel costume, body, face & props",
+      "type": "procedural",
+      "slot": "body",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "normal",
+      "zOrder": 0,
+      "script": "const N = {\"name\":\"Ysra Palefern\",\"sleeve\":\"long\",\"hair\":\"long\",\"hat\":\"mooncrown\",\"coat\":\"gown\",\"prop\":\"moonchart\",\"cape\":1,\"capeColor\":\"#54488c\",\"moons\":1,\"hem\":1,\"fern\":1,\"spore\":\"#6ad8e8\",\"capY\":3,\"beard\":0,\"skin\":[\"#847062\",\"#af9482\",\"#d5b59e\",\"#ddc4b1\"],\"hairRamp\":[\"#5f776b\",\"#8eb3a0\",\"#bdeed5\",\"#d1f3e2\"],\"cloth\":[\"#4a675b\",\"#73a08d\",\"#a5e5ca\",\"#cef1e2\"],\"sporeRamp\":[\"#306168\",\"#4a97a2\",\"#6ad8e8\",\"#adeaf2\"],\"capeRamp\":[\"#26203f\",\"#3b3262\",\"#54488c\",\"#a19ac0\"]};\n// Greenmeadow NPC cel primitives; fixed native foot anchor, hard bands, 1px contours.\n// Coordinates: x right, y UP from the foot anchor. Faces east (the game mirrors it for west).\nconst W = g.width, H = g.height, C = g.clip.toLowerCase(), F = g.frame, AX = g.anchor[0], AY = g.anchor[1] + 1;\nconst GROUND_CLIP = true;\nconst INK = '#292432';\nconst buf = new Array(W * H).fill(null);\nconst clamp = (v, a, b) => (v < a ? a : v > b ? b : v);\nconst lerp = (a, b, t) => a + (b - a) * t;\nconst lp = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];\nconst frac = (v) => v - Math.floor(v);\nconst add = (p, q) => [p[0] + q[0], p[1] + q[1]];\nconst norm = (v) => { const l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };\nconst LIGHT = norm([-0.42, 0.74, 0.52]);\nconst lum = (n) => n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];\n// ramps are 6 steps dark to light: [crease, shadow, mid-dark, mid, light, glint]\nlet LIFT = 0; // per-creature lift so a sprite stands off the dim vault floor\nfunction band(n, ramp, bias) { const d = lum(n) + (bias || 0) + LIFT; return ramp[d < 0.24 ? 1 : d < 0.58 ? 2 : d < 0.88 ? 3 : 4]; }\nlet MK = 1, MOX = 0; // model scale and x offset, set by each enemy\nconst sx = (x) => AX + MOX + x * MK, sy = (y) => AY - y * MK;\n// Paint a part: test(x,y) -> colour or null. ink: undefined = 1px ink ring, false = none, string = ring colour,\n// function(x,y) = ink over painted pixels only where it returns true.\nfunction part(box, test, ink) {\n  const x0 = Math.max(0, Math.floor(sx(box[0]) - 2)), x1 = Math.min(W - 1, Math.ceil(sx(box[2]) + 2));\n  const y0 = Math.max(0, Math.floor(sy(box[3]) - 2)), y1 = Math.min(H - 1, Math.ceil(sy(box[1]) + 2));\n  const lx = (a) => (a + 0.5 - AX - MOX) / MK, ly = (b) => (AY - b - 0.5) / MK;\n  const hit = new Map();\n  for (let py = y0; py <= y1; py++) for (let px = x0; px <= x1; px++) {\n    const c = test(lx(px), ly(py));\n    if (c) hit.set(py * W + px, c);\n  }\n  if (ink !== false) {\n    const col = typeof ink === 'string' ? ink : INK;\n    for (const i of hit.keys()) {\n      const px = i % W, py = (i - px) / W;\n      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n        const qx = px + dx, qy = py + dy, q = qy * W + qx;\n        if (qx < 0 || qy < 0 || qx >= W || qy >= H || hit.has(q)) continue;\n        if (typeof ink === 'function' && buf[q] !== null && !ink(lx(qx), ly(qy))) continue;\n        buf[q] = col;\n      }\n    }\n  }\n  for (const [i, c] of hit) buf[i] = c;\n}\nfunction inside(x, y, pts) {\n  let on = false;\n  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {\n    const a = pts[i], b = pts[j];\n    if ((a[1] > y) !== (b[1] > y) && x < a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])) on = !on;\n  }\n  return on;\n}\nfunction edgeInfo(x, y, pts) {\n  let best = 1e9, nx = 0, ny = 0;\n  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {\n    const a = pts[j], b = pts[i], vx = b[0] - a[0], vy = b[1] - a[1];\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1), 0, 1);\n    const cx = a[0] + vx * t, cy = a[1] + vy * t, d = Math.hypot(cx - x, cy - y);\n    if (d < best) { best = d; const l = d || 1; nx = (cx - x) / l; ny = (cy - y) / l; }\n  }\n  return [best, nx, ny];\n}\nconst boxOf = (pts) => [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];\n// bevelled flat plate\nfunction plate(pts, ramp, o) {\n  o = o || {};\n  const bevel = o.bevel || 2.5, face = norm(o.face || [-0.1, 0.25, 1]);\n  part(boxOf(pts), (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    const [d, ex, ey] = edgeInfo(x, y, pts);\n    let n = face;\n    if (d < bevel) { const k = 1 - d / bevel; n = norm([lerp(n[0], ex, k * 0.85), lerp(n[1], ey, k * 0.85), lerp(n[2], 0.35, k)]); }\n    return band(n, ramp, o.bias);\n  }, o.ink);\n}\n// faceted stone: a front face with a ring of angled side facets, each one flat tone\nfunction rock(pts, ramp, o) {\n  o = o || {};\n  const n = pts.length, box = boxOf(pts);\n  const c = o.c || [pts.reduce((s, p) => s + p[0], 0) / n, pts.reduce((s, p) => s + p[1], 0) / n];\n  const k = o.k === undefined ? 0.56 : o.k, off = o.off || [-0.6, 0.8];\n  const top = pts.map((p) => [c[0] + (p[0] - c[0]) * k + off[0], c[1] + (p[1] - c[1]) * k + off[1]]);\n  const cols = pts.map((p, i) => {\n    const q = pts[(i + 1) % n], mx = (p[0] + q[0]) / 2 - c[0], my = (p[1] + q[1]) / 2 - c[1], l = Math.hypot(mx, my) || 1;\n    return band(norm([(mx / l) * 0.9, (my / l) * 0.9, 0.5]), ramp, o.bias);\n  });\n  const front = band(norm([-0.15, 0.3, 1]), ramp, (o.bias || 0) + (o.front || -0.12));\n  part(box, (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    if (k > 0 && inside(x, y, top)) return front;\n    for (let i = 0; i < n; i++) {\n      const j = (i + 1) % n;\n      if (inside(x, y, [pts[i], pts[j], top[j], top[i]])) return cols[i];\n    }\n    return front;\n  }, o.ink);\n}\nfunction flat(pts, c, ink) { part(boxOf(pts), (x, y) => (inside(x, y, pts) ? c : null), ink); }\nfunction ball(cx, cy, rx, ry, ramp, bias, ink) {\n  part([cx - rx, cy - ry, cx + rx, cy + ry], (x, y) => {\n    const u = (x - cx) / rx, v = (y - cy) / ry, r = u * u + v * v;\n    return r > 1 ? null : band([u, v, Math.sqrt(1 - r)], ramp, bias);\n  }, ink);\n}\nfunction limb(a, b, r0, r1, ramp, bias, ink) {\n  const m = Math.max(r0, r1), vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;\n  part([Math.min(a[0], b[0]) - m, Math.min(a[1], b[1]) - m, Math.max(a[0], b[0]) + m, Math.max(a[1], b[1]) + m], (x, y) => {\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / L2, 0, 1), r = lerp(r0, r1, t);\n    const dx = x - a[0] - vx * t, dy = y - a[1] - vy * t, d = Math.hypot(dx, dy);\n    if (d > r) return null;\n    const u = dx / r, v = dy / r;\n    return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], ramp, bias);\n  }, ink);\n}\n// Catmull-Rom path through control points\nfunction spline(pts) {\n  const path = [];\n  for (let i = 0; i + 1 < pts.length; i++) {\n    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];\n    for (let k = 0; k < 8; k++) {\n      const t = k / 8, t2 = t * t, t3 = t2 * t;\n      path.push([0, 1].map((a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t2 + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t3)));\n    }\n  }\n  path.push(pts[pts.length - 1]);\n  return path;\n}\nfunction nearest(x, y, path) {\n  let best = 1e9, at = 0, nx = 0, ny = 0;\n  const n = path.length;\n  for (let i = 0; i + 1 < n; i++) {\n    const a = path[i], b = path[i + 1], vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / L2, 0, 1);\n    const dx = x - a[0] - vx * t, dy = y - a[1] - vy * t, d = Math.hypot(dx, dy);\n    if (d < best) { best = d; at = (i + t) / (n - 1); nx = dx; ny = dy; }\n  }\n  return [best, at, nx, ny];\n}\n// tapered curved horn / claw / tail\nfunction horn(pts, r0, ramp, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path), r1 = o.r1 === undefined ? 0.5 : o.r1;\n  part([box[0] - r0, box[1] - r0, box[2] + r0, box[3] + r0], (x, y) => {\n    const [d, s, dx, dy] = nearest(x, y, path), r = Math.max(0.55, lerp(r0, r1, s));\n    if (d > r) return null;\n    const side = (dx * LIGHT[0] + dy * LIGHT[1]) / r;\n    let k = side > 0.28 ? 4 : side > -0.22 ? 3 : 2;\n    if (o.rings && s > 0.1 && s < 0.7 && frac(s * o.rings) < 0.17 && k > 2) k -= 1;\n    return ramp[clamp(k + (o.bias || 0), 1, 5)];\n  }, o.ink);\n}\n// layered flame tongue along a path: cols = [outer, middle, inner]\nfunction flame(pts, r0, cols, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path);\n  part([box[0] - r0, box[1] - r0, box[2] + r0, box[3] + r0], (x, y) => {\n    const [d, s] = nearest(x, y, path), r = Math.max(0.5, r0 * Math.pow(1 - s * 0.96, o.pow || 0.8));\n    if (d > r) return null;\n    const k = d / r;\n    if (cols[2] && k < 0.36 && s < 0.5) return cols[2];\n    if (cols[1] && k < 0.7 && s < 0.76) return cols[1];\n    return cols[0];\n  }, o.ink === undefined ? false : o.ink);\n}\nconst px = (x, y) => [Math.floor(sx(x)), Math.floor(sy(y) - 0.5)];\nfunction dot(x, y, c) { const [a, b] = px(x, y); if (a >= 0 && b >= 0 && a < W && b < H) buf[b * W + a] = c; }\nfunction line(pts, fn) {\n  const seen = new Set();\n  for (let i = 0; i + 1 < pts.length; i++) {\n    const a = pts[i], b = pts[i + 1], n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]))) || 1;\n    for (let k = 0; k <= n; k++) {\n      const [x, y] = px(lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)), q = y * W + x;\n      if (x < 0 || y < 0 || x >= W || y >= H || seen.has(q)) continue;\n      seen.add(q); const c = fn(buf[q]); if (c !== undefined) buf[q] = c;\n    }\n  }\n}\n// draw only on painted, non-ink pixels\nconst stroke = (pts, c) => line(pts, (old) => (old === null || old === INK ? undefined : c));\n// draw anywhere\nconst wire = (pts, c) => line(pts, () => c);\n// move painted colours along their own ramp (creases, scratches)\nconst shade = (ramps, pts, d) => line(pts, (old) => {\n  for (const r of ramps) { const i = r.indexOf(old); if (i >= 0) return r[clamp(i + d, 1, 5)]; }\n  return undefined;\n});\n// molten crack: dark lip, hot line, bright heart on the first segment\nfunction crack(pts, heat, hot) {\n  if (heat <= 0) { stroke(pts, '#2a1a1e'); return; }\n  stroke(pts.map((p) => [p[0] + 1, p[1] - 0.2]), '#3a141a');\n  stroke(pts, heat > 1 ? hot[2] : hot[1]);\n  if (heat > 0) stroke([pts[0], lp(pts[0], pts[1], 0.6)], heat > 1 ? hot[3] : hot[2]);\n}\n// ember: a small rising teardrop (hot base, cooler tail)\nfunction spark(x, y, c, big) {\n  dot(x, y, c); dot(x - 0.4, y + 1.1, c);\n  if (big) { dot(x + 0.8, y, c); dot(x - 1.2, y + 2.4, c); }\n}\n// ragged breaking dust: a loose cluster of small clods, no outline. ramp [dark, mid, light]\nfunction puff(x, y, r, ramp) {\n  if (r < 0.8) return;\n  const bits = [[-1.35, -0.35, 0.42], [-0.7, 0.15, 0.55], [0.05, -0.2, 0.6], [0.75, 0.25, 0.46], [1.4, -0.4, 0.34], [-0.25, 0.85, 0.3], [0.5, 1.05, 0.2], [-1.6, 0.6, 0.18], [1.75, 0.45, 0.16]];\n  part([x - r * 2.1, y - r * 1.2, x + r * 2.1, y + r * 1.6], (a, b) => {\n    for (const [dx, dy, s] of bits) {\n      const u = a - x - dx * r, v = b - y - dy * r, q = Math.max(0.7, s * r);\n      if (Math.abs(u) + Math.abs(v) * 1.25 <= q * 1.35) return v > q * 0.25 ? ramp[2] : v < -q * 0.35 ? ramp[0] : ramp[1];\n    }\n    return null;\n  }, false);\n}\n// rigid transform about a pivot, then offset\nfunction xf(piv, ang, dx, dy) {\n  const c = Math.cos(ang), s = Math.sin(ang);\n  return (p) => { const x = p[0] - piv[0], y = p[1] - piv[1]; return [piv[0] + x * c - y * s + (dx || 0), piv[1] + x * s + y * c + (dy || 0)]; };\n}\n// two-bone joint; bend +1 puts it counter-clockwise from the root->tip line\nfunction ik(a, b, l1, l2, bend) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;\n  const s = Math.max(1, d / (l1 + l2 - 0.2)), p = l1 * s, q = l2 * s;\n  const dd = clamp(d, Math.abs(p - q) + 0.1, p + q - 0.1), ux = dx / d, uy = dy / d;\n  const m = (p * p - q * q + dd * dd) / (2 * dd), k = Math.sqrt(Math.max(0, p * p - m * m)) * bend;\n  return [a[0] + ux * m - uy * k, a[1] + uy * m + ux * k];\n}\n// three-phase gait: u in 0..1 -> [x in -1..1, lift 0..1]; planted for 60% while sliding back\nfunction gait(u) {\n  u = frac(u);\n  if (u < 0.6) return [1 - (2 * u) / 0.6, 0];\n  const t = (u - 0.6) / 0.4;\n  return [-1 + 2 * t, Math.sin(Math.PI * clamp(t, 0.08, 0.92))];\n}\nfunction finish(flash, rest, tint) {\n  const wash = (c) => {\n    if (c === INK) return '#454a63';\n    const n = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), to = tint || [244, 250, 255];\n    return '#' + n.map((v, i) => Math.round(lerp(v, to[i], 0.6)).toString(16).padStart(2, '0')).join('');\n  };\n  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {\n    const c = buf[y * W + x];\n    if (c === null || x <= 0 || y <= 0 || x >= W - 1 || y >= H - 1 || (GROUND_CLIP && y >= AY)) continue;\n    let near = 0;\n    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const qy = y + dy; if ((!GROUND_CLIP || qy < AY) && buf[qy * W + x + dx] != null) near++; }\n    // the ground row of a part cut by the floor closes with ink\n    const floor = GROUND_CLIP && rest && y === AY - 1 && buf[(y + 1) * W + x] != null && buf[(y + 1) * W + x] !== INK;\n    if (near > 0) g.pixel(x, y, flash ? wash(c) : floor ? INK : c);\n  }\n}\n\n\n\n// Crags, Rimeveil and Gloamfen cast. Adults share the Greenmeadow body; children are shorter in body and limbs under an adult-sized head.\n// The game itself applies each person's look.scale on top, so these figures match the live art's native height.\nconst R = a => [a[0],a[0],a[1],a[2],a[3],a[3]], SK=R(N.skin), HA=R(N.hairRamp), CO=R(N.cloth);\nconst HT=N.hatRamp?R(N.hatRamp):CO, AP=N.apronRamp?R(N.apronRamp):null, BD=N.beardRamp?R(N.beardRamp):HA;\nconst WO=R(['#3a2218','#6b4128','#a8703f','#dca66a']), LE=R(['#4a3027','#6b4633','#986748','#c3976d']);\nconst ME=R(['#46516b','#7f98ad','#b9d3e0','#eaf6fb']), GO=R(['#6e4a12','#b0801f','#e8b840','#fff0a0']);\nconst CR=R(['#9c8e79','#cbbd9f','#f1e4c8','#fff8e6']), GL=R(['#27657c','#4a9db0','#8fdcd4','#d6fff4']);\nconst LF=R(['#285948','#3d8460','#6fb878','#b4e69a']), PA=R(['#292c3d','#45465c','#62667e','#9096aa']);\nconst RD=R(['#6b292e','#9c3638','#c9433f','#f19b7e']), IR=R(['#30394c','#526783','#8ca7b5','#d3e4e9']);\nconst se=g.direction==='SE', walking=C==='walk', talking=C==='talk', theta=F/8*Math.PI*2, kid=!!N.child;\nconst breath=0; // Lock face, torso and rigid tools to whole pixels; gait comes from the limbs.\nconst V=y=>!kid?y:y<=5?y:y<=25?5+(y-5)*.6:17+(y-25)*.8;\nconst BW=kid?.82:1, LW=kid?.86:1;\nconst body=(p)=>[p[0]*BW*(se?.76:1)+(se?2:0),V(p[1])+breath];\nconst pts=(a)=>a.map(body), plateB=(a,r,o)=>plate(pts(a),r,o), ballB=(x,y,rx,ry,r,b,ink)=>ball(...body([x,y]),rx*(se?.78:1),ry,r,b,ink);\nconst hx=se?4:0, hy=(kid?48:59)+breath, HK=kid?1.14:1, HPOS=(p)=>[hx+p[0]*HK*(se?.8:1),hy+p[1]*HK];\nconst headPts=(a)=>a.map(HPOS), hp=(a,r,o)=>plate(headPts(a),r,o), hf=(a,c,ink)=>flat(headPts(a),c,ink);\nconst blink=C==='idle'&&F===4, mouthOpen=talking&&F%2===1;\nconst clothWidth=N.coat==='robe'||N.coat==='dress'||N.apron?10.8:10;\nconst LONG=['robe','dress','longcoat','cloak','gown'].includes(N.coat);\nfunction legPhase(u){u=frac(u);const A=kid?3.6:4.8;return u<=.625?[A*(1-2*u/.625),0]:[-A+2*A*(u-.625)/.375,2.4*Math.sin(Math.PI*(u-.625)/.375)];}\nfunction leg(side,far){\n const phase=walking?legPhase(F/8+(far?.5:0)):[0,0], shift=se?phase[0]:phase[0]*.42;\n const hip=body([side*3.8,25]), baseX=(se?(far?-1.5:6):side*4.2)*LW;\n const floor=walking&&se?(far?1.8:.8)-shift*.15:0;\n const ankle=[baseX+shift,5+floor+phase[1]], knee0=lp(hip,ankle,.5), knee=[knee0[0]+(walking?phase[1]*(se?1:side*.3):0),knee0[1]];\n limb(hip,knee,3.2*LW,2.7*LW,PA,far?-.22:0);limb(knee,ankle,2.7*LW,2.4*LW,PA,far?-.22:0);\n const x=ankle[0],y=floor+phase[1], leather=far&&se?[LE[0],LE[0],LE[1],LE[2],LE[3],LE[4]]:LE;\n plate([[x-2.7*LW,y+.5],[x-2.7*LW,y+6.8*LW],[x+1.4*LW,y+7.2*LW],[x+2.2*LW,y+3],[x+(se?5:3.7)*LW,y+.5]],leather,{bevel:1.2});\n wire([[x-2*LW,y+1],[x+(se?4:2.8)*LW,y+1]],leather[1]);stroke([[x-1.5,y+5.6*LW],[x+1.5,y+5.6*LW]],leather[4]);\n}\nfunction hairBack(){\n if(['long','braid'].includes(N.hair)){\n  const low=kid?-17:-21;\n  for(const side of [-1,1]){const x=side*8.2;hp([[x-2,6],[x+3,5],[x+3.5,low],[x,low-5],[x-2,low+2]],HA,{bevel:1.3});}\n }\n if(N.hair==='bob')for(const side of [-1,1]){const x=side*8.2;hp([[x-2,6],[x+2.6,5],[x+3.4,-8],[x+.5,-11],[x-2,-8]],HA,{bevel:1.2});}\n if(N.hair==='bun')ball(...HPOS([se?-5:0,11.6]),4.6,3.8,HA,0);\n if(N.beard)hp([[-8.4,-3],[-9,-11],[-4,-16],[0,-19],[6,-15.5],[9,-9],[8.4,-3]],BD,{bevel:1.3});\n}\nfunction cape(){\n if(['hood','veil'].includes(N.hat)||['robe','cloak','longcoat','gown'].includes(N.coat)||N.cape){\n  const r=N.capeRamp?R(N.capeRamp):CO;\n  plateB([[-9,47],[-14,42],[-15.5,19],[-12,13],[-5,15],[0,13],[13,15],[15,22],[12,43],[7,47]],r,{bevel:2});\n  if(N.coat==='cloak'||N.cape)plateB([[-12,40],[-16,15],[-3,13],[-6,37]],r,{face:[-.4,.4,1],bevel:2});\n }\n}\nconst twoHands=['sporejar','moonchart'].includes(N.prop);\nconst TALL=['sporelamp'].includes(N.prop);\nconst handY=TALL?34:N.prop==='dewbowl'?35:N.prop==='bow'?32:31;\nconst right=body([14,handY]);\nconst gesture=talking?[0,2,4,5,3,1][F]:0;\nconst swing=walking?[Math.round(-3*Math.sin(theta)),Math.round(1.4*Math.cos(theta))]:[0,0];\nconst left=twoHands?body([-9,handY]):N.shield?body([-12,31]):talking?body([-16,31+gesture]):body([-12+swing[0],29+swing[1]]);\nfunction arm(hand,far){\n const shoulder=body([far?-8.5:8.5,44]), elbow=body([far?-13:13,36]);\n const path=[shoulder,elbow,hand], box=boxOf(path), cover=N.sleeve==='short'?.34:.82;\n // One filled silhouette from shoulder to wrist; joins share the same outline.\n part([box[0]-4,box[1]-4,box[2]+4,box[3]+4],(x,y)=>{\n  const [d,t,dx,dy]=nearest(x,y,path),r=(t<.5?lerp(3.6,3.1,t*2):lerp(3.1,2.4,(t-.5)*2))*LW;\n  if(d>r)return null;\n  const ramp=t<cover?(N.armor&&t<.3?ME:CO):SK;\n  return ramp[dx<-.5?4:dx>1?2:3];\n });\n const cuff=cover<.5?lp(shoulder,elbow,cover*2):lp(elbow,hand,(cover-.5)*2);\n flat([[cuff[0]-2.3,cuff[1]+.5],[cuff[0]+2.3,cuff[1]+.5],[cuff[0]+2.3,cuff[1]-.5],[cuff[0]-2.3,cuff[1]-.5]],N.apron?LE[2]:CR[2],false);\n}\nfunction clothes(){\n const waist=N.coat==='dress'?7:9;\n // Legs are behind these opaque garment panels in every frame, including idle.\n if(LONG){\n  const bottom=N.coat==='longcoat'?15:7, sw=walking?.65*Math.sin(theta):0;\n  plateB([[-waist,32],[-12+sw,bottom+1],[0,bottom-1],[12+sw,bottom+1],[waist,32]],CO,{bevel:2.5});\n  flat(pts([[-8,30],[-11+sw,bottom+1],[-4+sw,bottom],[ -3,27]]),CO[2],false);\n  for(const x of [2,7])stroke(pts([[x,27],[x*.9+sw,bottom+3]]),CO[2]);\n  if(N.coat==='longcoat')flat(pts([[-1,16],[1,16],[0,25]]),PA[1],false);\n  if(N.coat==='robe'){\n   const panel=N.trim?GO:CR;\n   plateB([[-6,46],[-5,11],[-2,11],[-3,44]],panel,{bevel:.8});plateB([[4,45],[3,11],[6,12],[7,45]],panel,{bevel:.8});\n  }\n  if(N.hem)wire(pts([[-10+sw,bottom+3],[-4+sw,bottom+2],[0,bottom+1.6],[4+sw,bottom+2],[10+sw,bottom+3]]),GO[3]);\n }\n if(N.coat==='tabard')plateB([[-9,31],[-11,19],[-3,17],[0,22],[3,17],[11,19],[9,31]],CO,{bevel:1.6});\n plateB([[-9.5,45],[-6,48],[0,46],[6,48],[10,44],[clothWidth,36],[waist,26],[-waist,26],[-clothWidth,36]],CO,{bevel:2});\n flat(pts([[-9,42],[-5,40],[-4,30],[-8,28],[-10,35]]),CO[2],false);\n flat(pts([[1,44],[7,43],[8,38],[4,35],[1,37]]),CO[4],false);\n // Shoulder seams, collar and opening form a coherent garment instead of joint rings.\n const collar=N.collarGold?GO:CR;\n plateB([[-7,47],[-3,49],[0,44],[-4,42]],collar,{bevel:1});plateB([[3,49],[7,47],[4,42],[0,44]],collar,{bevel:1});\n if(N.coat==='vest')plateB([[-1,43],[-1,28],[7,28],[7,44],[3,47]],LE,{bevel:1.2});\n if(N.coat==='tabard'){\n  plateB([[-5,44],[5,44],[6,21],[0,18],[-6,21]],N.tabardRed?RD:CR,{bevel:1});\n  flat(pts([[0,40],[3,35],[0,30],[-3,35]]),GO[3],INK);dot(...body([0,36]),GO[5]);\n }\n if(AP){\n  plateB([[-5,43],[5,43],[6,32],[9,14],[-9,14],[-6,32]],AP,{bevel:1.3});\n  wire(pts([[-5,43],[-6,47]]),AP[1]);wire(pts([[5,43],[6,47]]),AP[1]);\n  plateB([[-4,27],[4,27],[4,22],[-4,22]],AP,{bevel:.8});\n }\n const belt=N.sash?(N.sash==='gold'?GO:RD):LE;\n plateB([[-9.4,30],[9.4,30],[9.4,27],[-9.4,27]],belt,{bevel:.7});plateB([[-1.5,31],[2,31],[2,26],[-1.5,26]],GO,{bevel:.7});\n if(N.armor){\n  for(const side of [-1,1])plateB([[side*7,47],[side*12,47],[side*15,43],[side*14,39],[side*8,40]],ME,{bevel:1});\n  if(N.armor==='full'){plateB([[-7,42],[6,42],[7,33],[0,30],[-7,33]],ME,{bevel:1.4});flat(pts([[-1,40],[1,40],[1,34],[-1,34]]),GO[3],false);}\n  else{plateB([[-5,43],[5,43],[6,19],[0,16],[-6,19]],CO,{bevel:1});flat(pts([[0,40],[3,35],[0,30],[-3,35]]),GO[3],INK);}\n }\n if(N.scarf){\n  const sw=walking?Math.round(Math.sin(theta)):0;\n  const sc=SCARF[N.scarfColor||'red'];plateB([[-7,48],[7,48],[8,43],[-5,43]],sc,{bevel:1});plateB([[3,44],[7,44],[10+sw,24],[5,23]],sc,{bevel:1});\n }\n if(N.vestTrim){\n  for(const side of [-1,1])plateB([[side*7,46],[side*3,43],[side*4,31],[side*9,30]],GO,{bevel:.6});\n  for(let y=39;y>31;y-=4)ball(...body([0,y]),.8,.8,GO,0,false);\n }\n if(N.chain){\n  const links=[[-8,45],[-6,41],[-3,38],[0,37],[3,38],[6,41],[8,45]];\n  wire(pts(links),GO[2]);for(const p of links)dot(...body(p),GO[4]);ball(...body([0,35]),2,2.2,GO,0);\n }\n if(N.buttons)for(const x of [-4,4])for(const y of [41,37,33])ball(...body([x,y]),.8,.8,GO,0,false);\n if(N.runes){for(const [x,y]of [[-8,37],[7,36],[-6,19],[7,17]])wire(pts([[x-1,y+2],[x+1,y],[x-1,y-2]]),GL[4]);ball(...body([0,38]),1.8,2.2,GL,0);}\n if(N.patch){flat(pts([[-8,22],[-4,22],[-4,17],[-8,17]]),LE[3],INK);flat(pts([[4,38],[7,38],[7,34],[4,34]]),LE[3],INK);}\n if(N.swatches){const cols=[RD[3],GL[3],GO[3],LF[3]];for(let i=0;i<4;i++){const x=-7+i*3.4;flat(pts([[x,26],[x+2.6,26],[x+2.4,19-(i%2)*2],[x+.2,19-(i%2)*2]]),cols[i],INK);}}\n if(N.paint){for(const [x,y,c]of [[-3,22,RD[3]],[4,18,GL[3]],[2,36,GO[3]],[-6,16,LF[3]]]){dot(...body([x,y]),c);dot(...body([x+1,y]),c);dot(...body([x,y-1]),c);}}\n if(N.flour){for(const [x,y]of [[-6,38],[7,33],[-3,17]])dot(...body([x,y]),CR[5]);}\n}\nfunction face(){\n const jaw=se?[[-7,6],[-6,10],[2,11],[8,6],[9,-2],[6,-7],[1,-10],[-5,-7],[-8,-1]]:[[-8,6],[-6,10],[2,10],[8,6],[8,-3],[4,-8],[0,-10],[-5,-7],[-8,-2]];\n if(N.hair==='bald')ball(...HPOS([0,5]),8.8,9,SK,0);\n hp(jaw,SK,{bevel:2,face:[-.15,.3,1]});\n // Three-quarter: the visible ear sits behind the face, and the features turn toward the facing side.\n if(se)ball(...HPOS([-6.8,-1]),1.4,2.1,SK,0);else for(const x of [-8.6,8.6])ball(...HPOS([x,-1]),1.2,2,SK,0);\n const eyes=se?[[-1.8,.3,1.7],[4.8,.1,1.2]]:[[-3.8,.3,1.8],[3.8,.3,1.8]];\n for(const [x,y,w]of eyes){\n  wire([HPOS([x-w*.8,y+4]),HPOS([x+w*.6,y+4.3])],HA[1]);\n  if(blink){wire([HPOS([x-w,y]),HPOS([x+w,y])],INK);continue;}\n  hf([[x-w,y+1],[x+w,y+1],[x+w,y-1],[x-w,y-1]],'#fff8e6',false);\n  const pupil=x+(se?.35:0);flat(headPts([[pupil-.6,y+.8],[pupil+.6,y+.8],[pupil+.6,y-.8],[pupil-.6,y-.8]]),'#383449',false);\n  dot(...HPOS([pupil-.3,y+.9]),'#fff8e6');wire([HPOS([x-w-.2,y+1.3]),HPOS([x+w+.2,y+1.3])],INK);\n  wire([HPOS([x-w*.8,y+4]),HPOS([x+w*.6,y+4.3])],HA[1]);\n }\n flat(headPts([[se?4.2:0,-2],[se?5.8:1,-4],[se?3.6:0,-4.4]]),SK[2],false);\n const mx=se?1.6:0;\n if(mouthOpen){hf([[mx-1.8,-6],[mx+1.8,-6],[mx+1.3,-8],[mx-1.3,-8]],'#694052',false);wire([HPOS([mx-1,-6]),HPOS([mx+1,-6])],CR[4]);}\n else wire([HPOS([mx-1.6,-6.4]),HPOS([mx+.3,-6.8]),HPOS([mx+1.6,-6.3])],SK[1]);\n if(N.rosy){for(const x of [-5.4,6])for(const d of [0,1]){dot(...HPOS([x+d,-3.4]),'#d9685a');}for(const d of [-.6,.4])dot(...HPOS([(se?4.6:0)+d,-3]),'#d9685a');}\n if(N.beard){\n  hp([[-7.5,-3],[-6,-10],[-1,-14.5],[3,-14.5],[7,-8],[7,-3],[mx+2,-7],[mx-2,-7]],BD,{bevel:1.5});\n  hf([[mx-2,-5],[mx,-4.5],[mx+3,-5],[mx+4,-7],[mx,-6],[mx-3,-7]],BD[1],false);\n  if(mouthOpen){hf([[mx-1.8,-6.5],[mx+1.8,-6.5],[mx+1.6,-9],[mx-1.6,-9]],'#513242',false);wire([HPOS([mx-1,-6.5]),HPOS([mx+1,-6.5])],CR[3]);}\n }\n}\nfunction glasses(){\n const eyes=se?[[-1.8,.3,1.7],[4.8,.1,1.2]]:[[-3.8,.3,1.8],[3.8,.3,1.8]];\n if(!N.glasses)return;\n  // Pixel-placed steel rims: outer side, underside and a short bridge, so the pupils stay clear.\n  const rim='#5d6b8c', at=(i)=>px(...HPOS([eyes[i][0],eyes[i][1]]));\n  const put=(x,y,c)=>{if(x>=0&&y>=0&&x<W&&y<H)buf[y*W+x]=c;};\n  for(const i of [0,1]){const [cx,cy]=at(i),w=Math.max(1,Math.round(eyes[i][2]*HK*(se?.8:1))),out=i?1:-1;\n   for(let d=-w;d<=w;d++){put(cx+d,cy+2,rim);put(cx+d,cy-2,rim);}\n   for(let d=-1;d<=1;d++)put(cx+out*(w+1),cy+d,rim);\n   put(cx-out*(w+1),cy-1,rim);put(cx+out*(w+1),cy-2,'#cfe4f4');}\n  const a=at(0),b=at(1);for(let x=a[0]+3;x<=b[0]-3;x++)put(x,a[1]-1,rim);\n }\nfunction hairFront(){\n if(N.hair==='bald'){\n  for(const side of [-1,1])hp([[side*6.6,4],[side*9.4,5],[side*10,-2],[side*8.6,-7],[side*7,-3]],HA,{bevel:.8});\n  stroke(headPts([[-4,11.5],[-1,12.6],[2,12]]),SK[5]);return;\n }\n const CROP=[[-8,2],[-9,7],[-5,11],[2,12],[8,8],[9,2],[6,5],[1,7],[-2,5],[-6,6]];\n const FULL=[[-8,-4],[-10,3],[-9,10],[-4,14],[3,14],[8,11],[10,5],[9,-6],[7,-8],[7,3],[3,7],[0,5],[-3,8],[-5,4],[-7,4]];\n const PART=[[-8.6,0],[-9.6,8],[-5,13],[2,13.4],[8,10],[9.4,1],[7,4],[5,8],[-1,8.6],[-4,6],[-7,3]];\n const TOUSLE=[[-9,0],[-10,9],[-6,12],[-5,15],[-1,12.6],[3,15.4],[5,12],[9,10],[9.4,2],[6.4,6],[4,4.6],[2,7.6],[-1,5],[-3,8],[-5,5],[-7,5]];\n const shape=N.hair==='crop'?CROP:N.hair==='part'?PART:N.hair==='tousle'?TOUSLE:FULL;\n hp(shape,HA,{bevel:1.3});stroke(headPts([[-6,9],[-2,12],[3,12],[6,9]]),HA[4]);\n if(N.hair==='part')wire(headPts([[3,12.5],[5,8.5]]),HA[1]);\n if(N.hair==='braid')for(const side of [-1,1])for(let k=0;k<6;k++)hp([[side*9-1.3,-2-k*2.8],[side*9+1.2,-1-k*2.8],[side*9+2,-3-k*2.8],[side*9,-4-k*2.8]],HA,{bevel:.6});\n if(N.hair==='bun'){ball(...HPOS([se?-4:0,12.2]),4.8,3.3,HA,0);wire(headPts([[(se?-4:0)-3.4,10.4],[(se?-4:0)+3.4,10.4]]),HA[1]);}\n if(N.ties)for(const side of [-1,1])ball(...HPOS([side*9.4,-8]),2,1.5,RD,0);\n}\nfunction hat(){\n const h=N.hat;\n if(h==='hood'){\n  hp([[-9,3],[-11,11],[-7,19],[0,23],[7,19],[11,11],[9,3],[9,-15],[6,-13],[7,5],[4,11],[0,14],[-4,11],[-7,5],[-6,-14],[-10,-16]],HT,{bevel:1.5});\n  stroke(headPts([[-7,12],[0,18],[7,12]]),HT[4]);\n }\n \n \n \n if(h==='cap'){\n  hp([[-9,6],[-10,12],[-5,17],[4,17],[9,13],[10,7]],HT,{bevel:1.2});\n  hp([[-11,7],[11,7],[se?15:12,4],[-10,4]],HT,{bevel:.7});\n  if(N.badge){ball(...HPOS([se?2:0,10]),1.4,1.4,GO,0);}\n }\n if(h==='beret'){\n  hp([[-11,8],[-13,12],[-8,17],[1,18],[10,15],[11,10],[8,8]],HT,{bevel:1.6});ball(...HPOS([-1,18.4]),1.4,1.5,HT,0);\n  stroke(headPts([[-9,13],[-3,16],[4,16]]),HT[4]);\n }\n \n \n \n if(h==='circlet'){hp([[-8,8],[8,8],[8,6.4],[-8,6.4]],GO,{bevel:.5});ball(...HPOS([se?2:0,8]),1.8,2,GL,0);}\n \n}\nfunction sideburns(){\n if(N.hat==='none'||N.hat==='hood'||N.hat==='bonnet'||N.hat==='turban'||!['crop','part','tousle','bun'].includes(N.hair))return;\n for(const side of [-1,1])hp([[side*7.2,7],[side*9.6,6],[side*9.4,-1],[side*8,-3],[side*7,1]],HA,{bevel:.7});\n}\n// ---- Moonspore additions ------------------------------------------------------\n// Lamplight Refuge shares one authored look, so headwear, coat, prop and spore-cap colour tell the six apart.\nconst ST=R(['#2e3242','#4c5468','#737e92','#a8b4c2']), PT=R(['#2a1c18','#4a3226','#6e4c34','#9a7252']);\nconst SN=R(['#5a6880','#93a8c0','#d4e2ee','#ffffff']), NG=R(['#2f7a3a','#58c454','#a8f27a','#f0ffd0']);\nconst SPORE_=R(N.sporeRamp);\nconst STEM_=R(['#8a7c64','#b8aa8c','#e4d9ba','#fffaea']);\nconst SCARF={red:RD,cream:CR,teal:GL,gold:GO,leaf:LF};\n// four-point star on the pixel grid: r 1 or 2\nfunction star(q,r,c,core){const [a,b]=q;for(let d=-r;d<=r;d++){dot(a+d,b,c);dot(a,b+d,c);}if(core)dot(a,b,core);}\n// a little spore mushroom: pale stem, domed cap with two pale spots\nfunction shroom(x,y,r,ramp){\n plate([[x-r*.34,y-r*1.1],[x+r*.34,y-r*1.1],[x+r*.3,y+.4],[x-r*.3,y+.4]],STEM_,{bevel:.5});\n plate([[x-r*1.25,y],[x-r*.95,y+r*.75],[x,y+r*1.15],[x+r*.95,y+r*.75],[x+r*1.25,y],[x,y-r*.22]],ramp,{bevel:r*.45});\n dot(x-r*.45,y+r*.55,'#fffaea');if(r>2){dot(x+r*.5,y+r*.35,'#fffaea');dot(x-r*.45,y+r*.55-1,'#fffaea');}\n}\nfunction basket(cx,cy,w){\n plate([[cx-w,cy+1],[cx+w,cy+1],[cx+w-2.5,cy-7],[cx-w+2.5,cy-7]],WO,{bevel:.9});\n for(const yy of [cy-1.6,cy-4.4])wire([[cx-w+3,yy],[cx+w-3,yy]],WO[1]);\n}\nfunction moonDisc(cx,cy,r,ramp){ball(cx,cy,r,r,ramp,.15);ball(cx+r*.5,cy+r*.3,r*.74,r*.74,ST,-.35,false);}\n// a fern frond along a path, with paired leaflets\nfunction frond(path,len,ramp){\n horn(path,.8,ramp,{r1:.6});const s=spline(path);\n for(let i=3;i<s.length-1;i+=3){const a=s[i],b=s[i+1],d=Math.atan2(b[1]-a[1],b[0]-a[0]),l=len*(1-i/s.length*.6);for(const side of [1.15,-1.15]){const e=[a[0]+Math.cos(d+side)*l,a[1]+Math.sin(d+side)*l];wire([a,e],ramp[3]);dot(e[0],e[1],ramp[5]);}}\n}\nfunction hat2(){\n const h=N.hat;\n if(h==='veil'){\n  const V_=N.veilRamp?R(N.veilRamp):CR;\n  hp([[-9,4],[-10.4,11],[-6,16.6],[0,18.4],[6,16.6],[10.4,11],[9.4,3],[11,-14],[7,-12],[7,5],[3,9.6],[0,11.4],[-3,9.6],[-7,5],[-7.4,-13],[-11.4,-15]],V_,{bevel:1.5});\n  hp([[-8.2,9],[0,12.4],[8.2,9],[8.2,11.2],[0,14.6],[-8.2,11.2]],R(N.trimRamp),{bevel:.5});\n  moonDisc(...HPOS([se?3:0,13.4]),1.9,GL);\n }\n if(h==='ranger'){ // a low peaked huntcap with a narrow russet quill laid back\n  hp([[-10,7],[-9,12.6],[-3,16.4],[5,15.6],[9.6,11],[se?15:12,7.4],[0,8.6]],HT,{bevel:1.3});hp([[-10.6,8.4],[10.4,8.4],[se?13:11,6.4],[-10,6.2]],HT,{bevel:.6});\n  stroke(headPts([[-7,12],[-2,15],[4,14.6]]),HT[4]);\n  const q=headPts([[-3,10],[-9,14.6],[-14.6,16.4],[-18,15.4]]);horn(q,1.5,RD,{r1:.4});wire(headPts([[-4,10.6],[-10,14.4],[-15,15.8]]),GO[4]);ball(...HPOS([-3,9.8]),1.4,1.4,GO,0);\n }\n if(h==='wardencap'){ // a domed watch cap with a brass band, peak and finial\n  hp([[-9.6,7],[-10,12],[-6,17.4],[0,19.4],[6,17.4],[10,12],[9.6,7]],HT,{bevel:1.7});\n  hp([[-10.4,7],[10.4,7],[10.4,9.6],[-10.4,9.6]],GO,{bevel:.6});\n  hp([[se?3:-5,7.2],[se?14.6:5,7.2],[se?15.4:4,4.8],[se?4:-4,5.2]],HT,{bevel:.6});\n  stroke(headPts([[-6,15.6],[0,17.6],[5,16]]),HT[4]);\n  limb(HPOS([0,18.6]),HPOS([0,22]),.7,.7,GO,0);ball(...HPOS([0,23.4]),2,2,GO,.1);dot(...HPOS([-.6,24]),GO[5]);\n  ball(...HPOS([se?3:0,8.4]),1.5,1.5,NG,.1);\n }\n if(h==='mooncrown'){ // a silver band bearing a crescent, wound with pale fern\n  hp([[-8.6,7],[8.6,7],[8.6,9.6],[-8.6,9.6]],SN,{bevel:.6});\n  const c=se?2:0,m=[[-7,21],[-6.4,15.4],[-3,11.6],[1,10.2],[5,11.8],[7.8,15.8],[8,20.6],[5.4,16.8],[2.6,14.8],[-.2,14.4],[-3.2,15.4],[-5,17.4]].map(([a,b])=>[a+c,b]);\n  hp(m,SN,{bevel:.9});ball(...HPOS([c,8.4]),1.7,1.7,GL,.1);\n }\n}\nfunction ferns(){\n if(!N.fern)return;\n for(const s of [-1,1])frond(headPts([[s*8,7],[s*12.4,12],[s*12.6,18],[s*10,21.6]]),3,LF);\n}\nfunction propBack(){\n if(N.prop==='bow'){\n  limb(body([-4,32]),body([-13,50]),3,3.4,LE,0);for(const d of [0,3,6])plateB([[-17+d,51],[-19+d,61],[-16+d,63],[-14+d,53]],d===3?CR:LF,{bevel:.6});\n }\n}\nfunction prop(){\n const x=right[0],y=right[1],p=N.prop;\n if(p==='sporelamp'){ // a crooked watch pole with a great glowing spore cap hung as a lantern\n  limb([x,4],[x,74],1,1,WO,0);horn([[x,74],[x+1,81],[x+6,83.4],[x+10,79.6]],1.2,WO,{});\n  ball(x,5,1.6,2.2,GO,0);\n  wire([[x+10,79.6],[x+10,76]],IR[1]);\n  shroom(x+10,72,4.6,SPORE_);\n  plate([[x+6.4,70],[x+13.6,70],[x+13,61],[x+7,61]],IR,{bevel:.7});flat([[x+8,68.6],[x+12,68.6],[x+11.6,62.4],[x+8.4,62.4]],NG[4],INK);dot(x+10,66,NG[5]);dot(x+10,65,'#ffffff');\n  plate([[x+6.8,61],[x+13.2,61],[x+11.4,58.8],[x+8.6,58.8]],GO,{bevel:.5});\n  for(const [a,b]of [[3,66],[16,70],[15,58]])star([Math.round(x+a),b],1,NG[4],NG[5]);\n }\n if(p==='dewbowl'){ // a shallow shell bowl brimming with glowing dew\n  plate([[x-8,y+5],[x+8,y+5],[x+5.6,y-1],[x+2,y-3],[x-2,y-3],[x-5.6,y-1]],SN,{bevel:1.4});\n  plate([[x-8.6,y+6.6],[x+8.6,y+6.6],[x+8,y+4.4],[x-8,y+4.4]],GO,{bevel:.5});\n  flat([[x-6.4,y+6.6],[x-3,y+9],[x+3,y+9.4],[x+6.4,y+6.6]],GL[4],INK);dot(x-1,y+8,GL[5]);\n  for(const [a,b]of [[-4,13],[2,17],[6,12]]){ball(x+a,y+b,1.5,1.9,GL,.2);dot(x+a-.4,y+b+.8,'#ffffff');}\n  wire([[x-4,y+2],[x-2,y-1]],SN[5]);\n }\n if(p==='bow'){ // a recurve held upright, strung with bright thread\n  horn([[x-1,y-21],[x+4,y-17],[x+7.4,y-8],[x+4,y-1],[x+7.4,y+7],[x+8,y+17],[x+1,y+27]],1.5,WO,{r1:1});\n  wire([[x-1,y-21],[x+1,y+27]],'#f2f6ff');\n  limb([x+4,y-3.4],[x+4,y+3],1.8,1.8,LE,0);for(const dy of [-1.8,1])wire([[x+2.4,y+dy],[x+5.6,y+dy]],LE[1]);\n  ball(x-1,y-21,1.3,1.3,GO,0);ball(x+1,y+27,1.3,1.3,GO,0);\n }\n if(p==='scales'){ // a coin balance\n  limb([x,y-3],[x,y+15],.8,.8,GO,0);limb([x-9,y+12],[x+9,y+12],.8,.8,GO,0);\n  for(const side of [-1,1]){const q=x+side*8;wire([[q,y+11],[q-4,y+3],[q+4,y+3],[q,y+11]],GO[3]);ball(q,y+2,4.5,1.5,GO,0);}\n  for(const [a,b]of [[-10,4.6],[-7,5],[-8.4,6.6]])ball(x+a,y+b,1.6,1.3,GO,.25);shroom(x+8,y+6.6,2.4,SPORE_);\n  ball(x,y+17,1.7,1.7,GO,.1);\n }\n if(twoHands){\n  const cx=(right[0]+left[0])/2,cy=(right[1]+left[1])/2;\n  if(p==='sporejar'){ // a bell jar of living spores on a brass foot\n   plate([[cx-8,cy-3],[cx-8,cy+9],[cx-6,cy+13.6],[cx-2,cy+16],[cx+2,cy+16],[cx+6,cy+13.6],[cx+8,cy+9],[cx+8,cy-3]],R(['#1c4652','#2c6c78','#4c9ea4','#a4e4e0']),{bevel:2.4});\n   shroom(cx-2.6,cy+6,3.4,SPORE_);shroom(cx+3.4,cy+2,2.4,NG);limb([cx-2.6,cy-2],[cx-2.6,cy+2.6],.7,.7,STEM_,0);\n   stroke([[cx-6,cy+9],[cx-4.4,cy+12.6],[cx-1.6,cy+14.2]],'#e8ffff');for(const [a,b]of [[3,11],[5,7],[-5,1]])dot(cx+a,cy+b,NG[5]);\n   plate([[cx-9.6,cy-3],[cx+9.6,cy-3],[cx+8,cy-6.4],[cx-8,cy-6.4]],GO,{bevel:.8});ball(cx,cy+17.4,1.8,1.6,GO,0);\n  }\n  if(p==='moonchart'){ // an unrolled chart of the forest's moons\n   plate([[cx-12,cy+9],[cx+12,cy+9],[cx+11,cy-7],[cx-11,cy-7]],CR,{bevel:1.2});\n   for(const dx of [-12.4,12.4]){limb([cx+dx,cy+10.6],[cx+dx*.94,cy-8.6],1.7,1.7,WO,0);ball(cx+dx,cy+11,2,1.8,GO,0);ball(cx+dx*.94,cy-9,2,1.8,GO,0);}\n   for(const r of [[-6.4,'full'],[0,'half'],[6.4,'new']]){const [dx,k]=r;ball(cx+dx,cy+2,2.8,2.8,k==='new'?ST:GL,.1);if(k==='half')flat([[cx+dx,cy+4.6],[cx+dx+2.6,cy+2],[cx+dx,cy-.6]],ST[2],false);}\n   wire([[cx-8,cy-3.4],[cx-2,cy-2],[cx+2,cy-4.4],[cx+8,cy-3]],SPORE_[2]);wire([[cx-7,cy+7],[cx+7,cy+7]],CR[1]);\n  }\n }\n}\nfunction offProp(){\n const [x,y]=left;\n if(N.prop==='bow'){ // a drawn thread spool in the free hand, trailing a marker line\n  ball(x-1,y-2,3,3.4,RD,0);plate([[x-4.6,y+1.6],[x+2.6,y+1.6],[x+2.6,y+.2],[x-4.6,y+.2]],WO,{bevel:.4});plate([[x-4.6,y-4.4],[x+2.6,y-4.4],[x+2.6,y-5.8],[x-4.6,y-5.8]],WO,{bevel:.4});\n  wire([[x-3.4,y-2],[x-6.4,y-7],[x-5,y-13],[x-7.6,y-17]],RD[3]);\n }\n}\nfunction hands(){\n for(const [i,h] of [left,right].entries()){\n  ball(h[0],h[1],2.3,2.5,SK,0);\n  ball(h[0]+(i? -1.5:1.5),h[1]+.7,1.3,1.5,SK,0,false);\n  wire([[h[0]+.6,h[1]+.5],[h[0]+.6,h[1]-.7]],SK[1]);\n }\n}\n// signature details over the garment\nfunction signatures(){\n const at=(a,b)=>body([a,b]).map(Math.round);\n if(N.clasp){const q=at(0,43);moonDisc(q[0],q[1],2.3,GL);}\n if(N.goldPanel){ // the refuge warden's amber tabard with a lamp badge\n  plateB([[-5.4,44],[5.4,44],[6.4,18],[0,13.6],[-6.4,18]],GO,{bevel:1.2});\n  wire(pts([[-5,20],[0,16],[5,20]]),GO[1]);const q=at(0,36);ball(q[0],q[1],3,3,IR,0);ball(q[0],q[1],1.8,1.8,NG,.2);dot(q[0],q[1],'#ffffff');\n  plateB([[-9.4,30],[9.4,30],[9.4,27],[-9.4,27]],LE,{bevel:.7});plateB([[-1.5,31],[2,31],[2,26],[-1.5,26]],GO,{bevel:.7});\n }\n if(N.mantle){const M_=R(N.mantleRamp);plateB([[-11,46],[-6,49],[0,45],[6,49],[11,46],[13,38],[7,39.6],[3,36],[0,39],[-3,36],[-7,39.6],[-13,38]],M_,{bevel:1.4});stroke(pts([[-12,39],[-7,40.6],[-3,37]]),M_[4]);}\n if(N.dewdrops){for(const [a,b]of [[-7,22],[6,17],[-3,13],[7,26]]){const q=at(a,b);ball(q[0],q[1],1.2,1.6,GL,.2);dot(q[0],q[1]+1,'#ffffff');}}\n if(N.spools){wire(pts([[-9,27],[9,27]]),PT[1]);for(const [a,c]of [[-7,RD],[-3,GO],[6,GL]]){const q=at(a,23);ball(q[0],q[1],1.9,2.3,c,.05);wire([[q[0]-2,q[1]+2],[q[0]+2,q[1]+2]],WO[3]);wire([[q[0]-2,q[1]-2],[q[0]+2,q[1]-2]],WO[2]);}\n  wire(pts([[-8,45],[2,33],[9,30]]),PT[2]);wire(pts([[-7,45],[3,33]]),PT[1]);}\n if(N.pouch){const q=at(-9,25);ball(q[0],q[1]-3,3.6,4.2,LE,0);plate([[q[0]-3,q[1]],[q[0]+3,q[1]],[q[0]+2,q[1]-2],[q[0]-2,q[1]-2]],LE,{bevel:.5});dot(q[0],q[1]-2,GO[4]);}\n if(N.coins){for(const [a,b]of [[-4,19],[-1,17],[2,19]]){const q=at(a,b);ball(q[0],q[1],1.6,1.7,GO,.2);dot(q[0],q[1],GO[1]);}const m=at(-4,38);ball(m[0],m[1],2.6,2.6,GO,0);shroom(m[0],m[1]-.2,1.2,LF);}\n if(N.satchel){const q=at(-9,21);wire([body([8,45]),[q[0],q[1]+3]],PT[2]);plate([[q[0]-6,q[1]+3],[q[0]+5,q[1]+3],[q[0]+4,q[1]-6],[q[0]-5,q[1]-6]],LE,{bevel:1.2});moonDisc(q[0]-.5,q[1]-1,2,GL);}\n if(N.moons){for(const [i,[a,b]]of [[-7,22],[-3,19],[2,18],[6.6,21]].entries()){const q=at(a,b);if(i%2)moonDisc(q[0],q[1],1.8,SN);else{ball(q[0],q[1],1.7,1.7,SN,.2);}}wire(pts([[-8,45],[-5,40],[0,37.6],[5,40],[8,45]]),SN[3]);const c=at(0,37);ball(c[0],c[1],2.2,2.4,GL,.1);dot(c[0]-1,c[1]+1,'#ffffff');}\n}\n// the Canopy's spore caps: one sprouting from the headwear, two from the shoulder\nfunction spores(){\n const a=HPOS([se?-9.6:-11,N.capY||10.4]);shroom(a[0],a[1],3.2,SPORE_);\n const b=body([-12.4,45.6]);shroom(b[0],b[1],2.4,SPORE_);shroom(b[0]+3.4,b[1]+1.8,1.5,SPORE_);\n}\npropBack();cape();hairBack();leg(-1,true);leg(1,false);clothes();arm(left,true);arm(right,false);signatures();spores();\nballB(0,49,2.7*LW,3.6,SK,0);face();hairFront();hat();hat2();sideburns();glasses();ferns();\nprop();hands();offProp();\nfinish(0,true);\n"
+    }
+  ],
+  "clips": [
+    {
+      "id": "idle",
+      "name": "Idle",
+      "fps": 6,
+      "loop": "forward",
+      "frameCount": 6,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {
+        "intensity": 1
+      },
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -10,
+          -40,
+          20,
+          40
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "walk",
+      "name": "Walk",
+      "fps": 10,
+      "loop": "forward",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {},
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "talk",
+      "name": "Talk",
+      "fps": 6,
+      "loop": "forward",
+      "frameCount": 6,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {},
+      "frameBoxes": {},
+      "smear": null
+    }
+  ],
+  "postProcess": {
+    "outline": {
+      "mode": "none",
+      "connectivity": 4,
+      "color": "#18182a",
+      "crease": true
+    },
+    "shading": {
+      "dither": "none",
+      "rimLight": false,
+      "lightDir": [
+        -0.55,
+        -0.7,
+        0.45
+      ]
+    },
+    "cleanup": {
+      "removeOrphans": false,
+      "removeJaggies": false
+    },
+    "quantize": {
+      "enabled": false,
+      "maxColors": 64
+    },
+    "seamlessTile": false
+  },
+  "packId": null,
+  "brief": "Ysra Palefern, Moonfall seer, Moonspore Canopy: an adult in the Valhalla hard-cel NPC style of the Greenmeadow set. Live identity reference ref_mx3kqsoc_pe7w4; human style reference ref_mx0dx40r_0okmg gives line weight and shading, not colours. Skin and hair colours come from the person's authored world look, clothing from the NPC colour; headwear, beard and signature follow the current design for this person (docs/npc-art-plan.txt, docs/npc-named-plan.txt); role prop: moonchart. The six Lamplight Refuge people share one authored look: headwear, coat, prop, spore-cap colour and one accent tell them apart. Species: human, as in the current art. Native 96×96, foot anchor (48,90), game scale 1.4. S idle 6@6fps (blink key 4) and talk 6@6fps (open mouth on odd keys); SE walk 8@10fps, one complete grounded loop with a fixed torso, mirrored by the game for west. Stationary in game."
+}

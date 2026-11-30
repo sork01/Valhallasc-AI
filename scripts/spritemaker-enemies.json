@@ -5784,6 +5784,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "de4150ef2b3ad382de868081a044f1a601b3febd1124a928ae64bd720eeb0a51"
+    },
+    {
+      "bank": "moonspore",
+      "kind": "rootlurker",
+      "atlas": "moonspore_rootlurker.png",
+      "project": "spr_mx3klmwm_cc73c",
+      "variant": null,
+      "updatedAt": "2026-11-30T17:57:07.762Z",
+      "projectSha256": "0479d2b6e2e895dbffcf95fb7c2b51203bcaf788ba5b6179f20628ca1b7d0670",
+      "frame": [
+        176,
+        140
+      ],
+      "anchor": [
+        72,
+        134
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "d091193bcc1be511fbe5370ec72ea3f8029acf655b89e0832e2a02b354032192"
+    },
+    {
+      "bank": "moonspore",
+      "kind": "silkwing",
+      "atlas": "moonspore_silkwing.png",
+      "project": "spr_mx3kln3q_taehb",
+      "variant": null,
+      "updatedAt": "2026-11-30T17:57:07.947Z",
+      "projectSha256": "41c13d6445fba68a430fef9cd756320263f3d072e9c8f66d7c57f6ce1dfddda2",
+      "frame": [
+        168,
+        150
+      ],
+      "anchor": [
+        82,
+        144
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "ba286a1b17071df54570d6048135de1614a710ea6cb90df905bf4fbc8a1dbc04"
+    },
+    {
+      "bank": "moonspore",
+      "kind": "lanternwraith",
+      "atlas": "moonspore_lanternwraith.png",
+      "project": "spr_mx3kln8w_nkwl4",
+      "variant": null,
+      "updatedAt": "2026-11-30T17:57:08.089Z",
+      "projectSha256": "db0432222bc23749cf96e8c751607e79fb3aa551183d30f25d67e146a7695556",
+      "frame": [
+        176,
+        150
+      ],
+      "anchor": [
+        66,
+        144
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "de882328c5102b71ca8a766886e020140b2ce7bcabfc276110846891ff40f78f"
+    },
+    {
+      "bank": "moonspore",
+      "kind": "glowcapgrazer",
+      "atlas": "moonspore_glowcapgrazer.png",
+      "project": "spr_mx3klnct_16g6b",
+      "variant": null,
+      "updatedAt": "2026-11-30T17:57:08.231Z",
+      "projectSha256": "bfd17e920afacc642128e3897a88249e38c83caed1d77e1bdcc766ab60e7913c",
+      "frame": [
+        184,
+        126
+      ],
+      "anchor": [
+        84,
+        120
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "52b8b7dbc097ad9bdab42050f09d93d6d3920560de34e0d605099a698fd379ff"
+    },
+    {
+      "bank": "moonspore",
+      "kind": "mireheart",
+      "atlas": "moonspore_mireheart.png",
+      "project": "spr_mx3klngs_z72ng",
+      "variant": null,
+      "updatedAt": "2026-11-30T17:57:08.440Z",
+      "projectSha256": "7abfd3b81cbc9b802e6f4ef81b9ffb08eaa205cadf89e87b53bfb46f1f7f8da3",
+      "frame": [
+        192,
+        136
+      ],
+      "anchor": [
+        78,
+        130
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "c82e80066570aa319eec498c7cd5c25674890188bf1f70523b5ba3d18156d423"
+    },
+    {
+      "bank": "moonspore",
+      "kind": "silverwidow",
+      "atlas": "moonspore_silverwidow.png",
+      "project": "spr_mx3klnmk_bvchc",
+      "variant": null,
+      "updatedAt": "2026-11-30T17:57:08.624Z",
+      "projectSha256": "441127b7deea4d4a984dc19431ce671c0144670a574a19d9f2fff63aa38b54b2",
+      "frame": [
+        192,
+        134
+      ],
+      "anchor": [
+        86,
+        128
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "0cdd787fdb4d52a12dcbe4b5b6a39d76bfc06eaca4238f28a804a2a90d5c4e25"
+    },
+    {
+      "bank": "moonspore",
+      "kind": "nightbloom",
+      "atlas": "moonspore_nightbloom.png",
+      "project": "spr_mx3klnro_bcb0h",
+      "variant": null,
+      "updatedAt": "2026-11-30T17:57:08.842Z",
+      "projectSha256": "92467aa1f1921e4823058518751972373bb31a7752ec2b76a84efd6b52f8c224",
+      "frame": [
+        184,
+        156
+      ],
+      "anchor": [
+        74,
+        150
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "99a4904cd573e9810a063ad13284dc1b176d19622bb87d1d4fdc8073c62a7456"
     }
   ]
 }

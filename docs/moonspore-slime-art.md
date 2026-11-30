@@ -1,5 +1,9 @@
 # Moonspore Canopy enemy artwork (candidate, owner approval pending)
 
+> **Superseded on the sprite test branch (2026-11-30):** these kinds are now pinned SpriteMaker projects; see
+> `docs/spritemaker-enemies.md`. Build/refresh are refused. The text below describes the earlier PixelFlow art, which
+> the public game still shows.
+
 **Status:** private candidate on `feat/moonspore-slime-art` in `/media/raid/valhallasc-data/moonspore-slime-work`. Not deployed, no version bump (main stays Beta 1.39.23) until the owner has seen the FileDrop pictures and approved.
 
 **Owner direction (2026-11-04, asked before starting):** "i want them to look unique and mean. last few have all been the same. the circle as face etc." So the shared slime face (one big round glossy eye with a highlight, plus blush) is gone. Every kind has its own face and silhouette: slit and angular eyes under heavy brows, fangs, no blush. Shaded volume, props at least four pixels thick, no floating glyphs, eight distinct attack frames and eight distinct death frames per kind still apply. Lantern Wraith and Silkwing both hover (owner choice).

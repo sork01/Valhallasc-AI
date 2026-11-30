@@ -600,7 +600,13 @@
     "spritemaker_keel_dungeon_repair_43": "spr_mx3ci2ym_0fqx1",
     "spritemaker_cloister_dungeon_repair_10": "spr_mx3haygq_tgj5h",
     "spritemaker_reliquary_dungeon_repair_11": "spr_mx3hayhm_hgp29",
-    "spritemaker_nave_dungeon_repair_12": "spr_mx3hayih_h2kwu"
+    "spritemaker_nave_dungeon_repair_12": "spr_mx3hayih_h2kwu",
+    "spritemaker_moonspore_warden": "spr_mx3kqsjz_50788",
+    "spritemaker_moonspore_healer": "spr_mx3kqsky_1ptmp",
+    "spritemaker_moonspore_ranger": "spr_mx3kqslv_wsigu",
+    "spritemaker_moonspore_scholar": "spr_mx3kqsms_jhl43",
+    "spritemaker_moonspore_trader": "spr_mx3kqsnk_u9n0x",
+    "spritemaker_moonspore_seer": "spr_mx3kqsoh_32s3t"
   },
   "designs": {
     "sentinel": {
@@ -12180,6 +12186,114 @@
         ],
         "strip": 1
       }
+    },
+    "spritemaker_moonspore_warden": {
+      "general": false,
+      "name": "Eira Lanternkeeper",
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      }
+    },
+    "spritemaker_moonspore_healer": {
+      "general": false,
+      "name": "Solvi Dewmender",
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      }
+    },
+    "spritemaker_moonspore_ranger": {
+      "general": false,
+      "name": "Tamsin Threadmark",
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      }
+    },
+    "spritemaker_moonspore_scholar": {
+      "general": false,
+      "name": "Odo Sporeglass",
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      }
+    },
+    "spritemaker_moonspore_trader": {
+      "general": false,
+      "name": "Pell Mosscoin",
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      }
+    },
+    "spritemaker_moonspore_seer": {
+      "general": false,
+      "name": "Ysra Palefern",
+      "materials": {
+        "skin0": "#847062",
+        "skin1": "#af9482",
+        "skin2": "#d5b59e",
+        "skin3": "#ddc4b1",
+        "hair0": "#5f776b",
+        "hair1": "#8eb3a0",
+        "hair2": "#bdeed5",
+        "hair3": "#d1f3e2",
+        "cloth0": "#4a675b",
+        "cloth1": "#73a08d",
+        "cloth2": "#a5e5ca",
+        "cloth3": "#cef1e2"
+      }
     }
   },
   "tops": {
@@ -12754,7 +12868,13 @@
     "spritemaker_keel_dungeon_repair_43": 73,
     "spritemaker_cloister_dungeon_repair_10": 73,
     "spritemaker_reliquary_dungeon_repair_11": 73,
-    "spritemaker_nave_dungeon_repair_12": 73
+    "spritemaker_nave_dungeon_repair_12": 73,
+    "spritemaker_moonspore_warden": 84,
+    "spritemaker_moonspore_healer": 77,
+    "spritemaker_moonspore_ranger": 76,
+    "spritemaker_moonspore_scholar": 79,
+    "spritemaker_moonspore_trader": 76,
+    "spritemaker_moonspore_seer": 81
   },
   "bounds": {
     "sentinel": [
@@ -16188,6 +16308,42 @@
       17,
       77,
       90
+    ],
+    "spritemaker_moonspore_warden": [
+      29,
+      6,
+      80,
+      91
+    ],
+    "spritemaker_moonspore_healer": [
+      29,
+      13,
+      72,
+      91
+    ],
+    "spritemaker_moonspore_ranger": [
+      24,
+      14,
+      73,
+      91
+    ],
+    "spritemaker_moonspore_scholar": [
+      31,
+      11,
+      65,
+      91
+    ],
+    "spritemaker_moonspore_trader": [
+      29,
+      14,
+      75,
+      91
+    ],
+    "spritemaker_moonspore_seer": [
+      31,
+      9,
+      67,
+      91
     ]
   },
   "sourceHistory": {
@@ -16530,7 +16686,16 @@
     "dungeon_repair_43": "spritemaker_keel_dungeon_repair_43",
     "dungeon_repair_10": "spritemaker_cloister_dungeon_repair_10",
     "dungeon_repair_11": "spritemaker_reliquary_dungeon_repair_11",
-    "dungeon_repair_12": "spritemaker_nave_dungeon_repair_12"
+    "dungeon_repair_12": "spritemaker_nave_dungeon_repair_12",
+    "travel_lamplight": "spritemaker_meadow_travel_master",
+    "fisher_moonspore_0": "spritemaker_meadow_fisher",
+    "spirit_guide_16_0": "spritemaker_meadow_spirit",
+    "moonspore_warden": "spritemaker_moonspore_warden",
+    "moonspore_healer": "spritemaker_moonspore_healer",
+    "moonspore_ranger": "spritemaker_moonspore_ranger",
+    "moonspore_scholar": "spritemaker_moonspore_scholar",
+    "moonspore_trader": "spritemaker_moonspore_trader",
+    "moonspore_seer": "spritemaker_moonspore_seer"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -18050,6 +18215,42 @@
       "updatedAt": "2026-11-30T16:24:50.503Z",
       "sourceSha256": "d479c91dc737dca4d8566679052ede61bc587e41aab8bea91a831b713ea16bef",
       "atlasSha256": "cf04c4d5b7483b9b5bcaf4415c863d6ccc48639c0f4ecd67242d95307b583140"
+    },
+    "spritemaker_moonspore_warden": {
+      "id": "spr_mx3kqsjz_50788",
+      "updatedAt": "2026-11-30T18:01:08.127Z",
+      "sourceSha256": "beeb456b1ebd1804771ed05cdeac15c55f553447c1e035dcf47f6c95d3cf996e",
+      "atlasSha256": "1e4678f7e42b269e536a90ed7844157bdc40ff3be537f65af10201ae31fd1534"
+    },
+    "spritemaker_moonspore_healer": {
+      "id": "spr_mx3kqsky_1ptmp",
+      "updatedAt": "2026-11-30T18:01:08.158Z",
+      "sourceSha256": "113d9e263ce79ccb718cac1077ec413facb777e57d2beb3880b394068b8f7ccb",
+      "atlasSha256": "41ad53436014d316fe88c66f94b360d33a9a1a68d60b82fdd2444bc60ffec27f"
+    },
+    "spritemaker_moonspore_ranger": {
+      "id": "spr_mx3kqslv_wsigu",
+      "updatedAt": "2026-11-30T18:01:08.194Z",
+      "sourceSha256": "fa8b9b09e302f133e5b18fb7250b9a739ad6a7977831ce9f61755e6d2a2b4364",
+      "atlasSha256": "4d074289be7f5e93f37d2e23c79e892d291829418ff23520e4589e23938e0ae0"
+    },
+    "spritemaker_moonspore_scholar": {
+      "id": "spr_mx3kqsms_jhl43",
+      "updatedAt": "2026-11-30T18:01:08.226Z",
+      "sourceSha256": "ee968686baacf9e9cff3c426c1381e37bbc219a169aadf455f76484f03afa6aa",
+      "atlasSha256": "c8b259464899a12633b982fc05ded0ea642c335f0f4cb885671dc49d1517bccd"
+    },
+    "spritemaker_moonspore_trader": {
+      "id": "spr_mx3kqsnk_u9n0x",
+      "updatedAt": "2026-11-30T18:01:08.254Z",
+      "sourceSha256": "da412b18bb245f7a4a6dff8f893d05c2059d01c3bbeb653afaa67b6f45378314",
+      "atlasSha256": "176f17e6aecddd4d44a94661d8acf9c7e98c73968637cc242ef830a094674e1e"
+    },
+    "spritemaker_moonspore_seer": {
+      "id": "spr_mx3kqsoh_32s3t",
+      "updatedAt": "2026-11-30T18:01:08.287Z",
+      "sourceSha256": "448824293788f8006d9a1475407028878bc58b7a4e19fb0ef641fb24b8da3e73",
+      "atlasSha256": "b707ae8f608cc6dc6cc8d62388fbb4ce1bc9e6416c2145525314cfc6dc71e17e"
     }
   }
 }

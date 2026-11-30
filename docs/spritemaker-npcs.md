@@ -341,3 +341,15 @@ people. The five hub people share one authored look, so their costumes follow th
 ordinary humans with a brass cog at the shoulder. The six named outpost people follow `docs/npc-named-plan.txt`; the
 three traders follow the authored look. No version bump, release note, world or code change. Editable sources:
 SpriteMaker `data/exports/orrery-npcs-20261130/`.
+
+## The Moonspore Canopy (2026-11-30, silent update)
+
+6 new designs bring the registry to 259 designs and 344 placements. The Greenmeadow Travel Master (replacing the
+Lamplight Travel Master's own picture; its authored look and colour are identical), Spirit Guide and Fisher also serve
+the zone; the mailbox is not a person. The six Lamplight Refuge people share one authored look (mint hair, long) and
+one NPC colour, so headwear, coat, prop, spore-cap colour and one accent tell them apart: lantern warden (watch cap,
+amber tabard, spore lantern pole), dew healer (pale veil, shell bowl), thread ranger (peaked cap, bow, thread spools),
+spore scholar (violet beret, glasses, bell jar), coin trader (coin cap, apron, balance) and moonfall seer (crescent
+crown with fern fronds, moon chart). They are human, as in the earlier art. The trader loses the earlier beard because
+the look authors none. No version bump, release note, world or code change. Editable sources: SpriteMaker
+`data/exports/moonspore-npcs-20261130/`.
