@@ -45,16 +45,16 @@
     }
   },
   "sprites": {
-    "cometmaw": "3cf996d928dfb6c6",
-    "eclipsequeen": "dd6df8c6e3d99ca8",
-    "orbitwarden": "929f894d1c434fe9"
+    "cometmaw": "spr_mx36j8xo_2adcr",
+    "eclipsequeen": "spr_mx36j9cn_g2teq",
+    "orbitwarden": "spr_mx36j9ua_64m4t"
   },
   "tops": {
-    "cometmaw": 97,
-    "eclipsequeen": 131,
-    "orbitwarden": 153
+    "cometmaw": 87,
+    "eclipsequeen": 144,
+    "orbitwarden": 161
   },
-  "artStyle": "astral-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "cometmaw": {
       "frame": [
@@ -86,5 +86,30 @@
         186
       ]
     }
+  },
+  "spritemakerProjects": {
+    "cometmaw": {
+      "id": "spr_mx36j8xo_2adcr",
+      "updatedAt": "2026-11-30T11:23:22.001Z",
+      "name": "Valhalla Cometmaw — Astralhollow Redraw (192×140)",
+      "variant": null
+    },
+    "eclipsequeen": {
+      "id": "spr_mx36j9cn_g2teq",
+      "updatedAt": "2026-11-30T11:23:22.634Z",
+      "name": "Valhalla Eclipse Queen — Astralhollow Redraw (160×192)",
+      "variant": null
+    },
+    "orbitwarden": {
+      "id": "spr_mx36j9ua_64m4t",
+      "updatedAt": "2026-11-30T11:23:23.344Z",
+      "name": "Valhalla Orbit Warden — Astralhollow Redraw (160×192)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "cometmaw": true,
+    "eclipsequeen": true,
+    "orbitwarden": true
   }
 }

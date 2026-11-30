@@ -337,7 +337,11 @@
         "travel_perch",
         "travel_roost",
         "travel_station",
-        "travel_landing"
+        "travel_landing",
+        "travel_astralhollow",
+        "travel_choirrest",
+        "travel_cometwatch",
+        "travel_fallstone"
       ],
       "materials": {
         "skin0": "#937a64",
@@ -361,7 +365,8 @@
         3,
         4,
         6,
-        7
+        7,
+        13
       ]
     },
     {
@@ -730,7 +735,8 @@
         "fisher_crags_0",
         "fisher_rime_0",
         "fisher_fen_0",
-        "fisher_sky_0"
+        "fisher_sky_0",
+        "fisher_astral_0"
       ],
       "materials": {
         "skin0": "#88664f",
@@ -753,7 +759,8 @@
         2,
         3,
         6,
-        7
+        7,
+        13
       ]
     },
     {
@@ -795,7 +802,11 @@
         "spirit_guide_7_0",
         "spirit_guide_7_1",
         "spirit_guide_7_2",
-        "spirit_guide_7_3"
+        "spirit_guide_7_3",
+        "spirit_guide_13_0",
+        "spirit_guide_13_1",
+        "spirit_guide_13_2",
+        "spirit_guide_13_3"
       ],
       "materials": {
         "skin0": "#081a2c",
@@ -813,7 +824,8 @@
         6,
         7,
         8,
-        9
+        9,
+        13
       ]
     },
     {
@@ -6943,6 +6955,486 @@
       "spirit": false,
       "zones": [
         7
+      ]
+    },
+    {
+      "key": "astral_steward",
+      "design": "spritemaker_astral_steward",
+      "project": "spr_mx36rdpl_e2i0m",
+      "name": "Seren Starwatcher",
+      "updatedAt": "2026-11-30T11:29:40.926Z",
+      "projectSha256": "2fbc19afb5751305796282f250aeadb2a03a60af8c43c8426a62ebce4dafd87d",
+      "atlasRgbaSha256": "e260022090ed72e6568ee83531dcbae17e3809850f8f05c472f31f399fc78e3c",
+      "npcIds": [
+        "astral_steward"
+      ],
+      "materials": {
+        "skin0": "#8f7c6d",
+        "skin1": "#bda490",
+        "skin2": "#e7c8b0",
+        "skin3": "#ecd3c0",
+        "hair0": "#6d6980",
+        "hair1": "#a39dbf",
+        "hair2": "#d9d1ff",
+        "hair3": "#e4dfff",
+        "cloth0": "#534a73",
+        "cloth1": "#8273b3",
+        "cloth2": "#b9a4ff",
+        "cloth3": "#d9cdff"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_banker_astralhollow",
+      "design": "spritemaker_astral_banker_astralhollow",
+      "project": "spr_mx36rdqp_2jeco",
+      "name": "Ilvane Stargaler",
+      "updatedAt": "2026-11-30T11:29:40.964Z",
+      "projectSha256": "36e0e2f1b7f534617270de6f6c6ee8c9ecbfab9ae75b2f1c9ae8a60152fa8f6d",
+      "atlasRgbaSha256": "d57b89d47fbad8e5125d26f1519440553fe02e348001613a935229e959489ac0",
+      "npcIds": [
+        "banker_astralhollow"
+      ],
+      "materials": {
+        "skin0": "#877668",
+        "skin1": "#b29d8a",
+        "skin2": "#d9bfa8",
+        "skin3": "#e1ccb9",
+        "hair0": "#505b74",
+        "hair1": "#7789ae",
+        "hair2": "#9fb6e8",
+        "hair3": "#bcccef",
+        "cloth0": "#405173",
+        "cloth1": "#647eb3",
+        "cloth2": "#8fb4ff",
+        "cloth3": "#c1d6ff"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_healer",
+      "design": "spritemaker_astral_healer",
+      "project": "spr_mx36rdrp_uad2j",
+      "name": "Ilyra Nightbloom",
+      "updatedAt": "2026-11-30T11:29:40.997Z",
+      "projectSha256": "4285adf6efdda87bab0f8393789f2b688c8f5d927107beac7968fc30d4bfd05a",
+      "atlasRgbaSha256": "217ebcf610f59a2cf1833578c9b87673217eff43fcc7259cfb5c05a305a3903b",
+      "npcIds": [
+        "astral_healer"
+      ],
+      "materials": {
+        "skin0": "#8f7c6d",
+        "skin1": "#bda490",
+        "skin2": "#e7c8b0",
+        "skin3": "#ecd3c0",
+        "hair0": "#6d6980",
+        "hair1": "#a39dbf",
+        "hair2": "#d9d1ff",
+        "hair3": "#e4dfff",
+        "cloth0": "#534a73",
+        "cloth1": "#8273b3",
+        "cloth2": "#b9a4ff",
+        "cloth3": "#d9cdff"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_scholar",
+      "design": "spritemaker_astral_scholar",
+      "project": "spr_mx36rdsl_forgx",
+      "name": "Vey Orison",
+      "updatedAt": "2026-11-30T11:29:41.026Z",
+      "projectSha256": "0265693434cfe20e0ef2d98cfb22dfad27fc69a73417adc4ec9d74d90965d275",
+      "atlasRgbaSha256": "9fa9a98a2ea03ed4a133ff0e83b01e1fcdf1463ef41a6ae5a86920acb4ba2975",
+      "npcIds": [
+        "astral_scholar"
+      ],
+      "materials": {
+        "skin0": "#8f7c6d",
+        "skin1": "#bda490",
+        "skin2": "#e7c8b0",
+        "skin3": "#ecd3c0",
+        "hair0": "#6d6980",
+        "hair1": "#a39dbf",
+        "hair2": "#d9d1ff",
+        "hair3": "#e4dfff",
+        "cloth0": "#534a73",
+        "cloth1": "#8273b3",
+        "cloth2": "#b9a4ff",
+        "cloth3": "#d9cdff"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_gardener",
+      "design": "spritemaker_astral_gardener",
+      "project": "spr_mx36rdtb_3jx96",
+      "name": "Thalia Moonroot",
+      "updatedAt": "2026-11-30T11:29:41.053Z",
+      "projectSha256": "4193632c54b30cebcbc7fd0b1064df3eb7b71d596af7566ce58491f045c4a63e",
+      "atlasRgbaSha256": "49497f6d6cfc81c18cc812272baa476c8eecc0965d1aa6628deea5fd93170e4e",
+      "npcIds": [
+        "astral_gardener"
+      ],
+      "materials": {
+        "skin0": "#8f7c6d",
+        "skin1": "#bda490",
+        "skin2": "#e7c8b0",
+        "skin3": "#ecd3c0",
+        "hair0": "#6d6980",
+        "hair1": "#a39dbf",
+        "hair2": "#d9d1ff",
+        "hair3": "#e4dfff",
+        "cloth0": "#534a73",
+        "cloth1": "#8273b3",
+        "cloth2": "#b9a4ff",
+        "cloth3": "#d9cdff"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_warden",
+      "design": "spritemaker_astral_warden",
+      "project": "spr_mx36rdu1_1ajpt",
+      "name": "Orun Nightshield",
+      "updatedAt": "2026-11-30T11:29:41.077Z",
+      "projectSha256": "019af1ff8671e116a1a136397bedc4854c04f2090e84d0c84c66bd3e72a04a6f",
+      "atlasRgbaSha256": "aef28a587a5c1a1fbdd3da19fd5617a549f4c2397f057e042671f0380605c2a4",
+      "npcIds": [
+        "astral_warden"
+      ],
+      "materials": {
+        "skin0": "#8f7c6d",
+        "skin1": "#bda490",
+        "skin2": "#e7c8b0",
+        "skin3": "#ecd3c0",
+        "hair0": "#6d6980",
+        "hair1": "#a39dbf",
+        "hair2": "#d9d1ff",
+        "hair3": "#e4dfff",
+        "cloth0": "#534a73",
+        "cloth1": "#8273b3",
+        "cloth2": "#b9a4ff",
+        "cloth3": "#d9cdff"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_trader",
+      "design": "spritemaker_astral_trader",
+      "project": "spr_mx36rdup_g70ln",
+      "name": "Pell of the Nine Lights",
+      "updatedAt": "2026-11-30T11:29:41.104Z",
+      "projectSha256": "dafeebe98e82bfdf24677bba7c8efb10bfd1a7fa564df164f6ed1925a7c8a211",
+      "atlasRgbaSha256": "6c5b0ac7a0d1048c8bef4faefaa7dfb099eeddc0b035f243b4395b1125b8d0d2",
+      "npcIds": [
+        "astral_trader"
+      ],
+      "materials": {
+        "skin0": "#8f7c6d",
+        "skin1": "#bda490",
+        "skin2": "#e7c8b0",
+        "skin3": "#ecd3c0",
+        "hair0": "#6d6980",
+        "hair1": "#a39dbf",
+        "hair2": "#d9d1ff",
+        "hair3": "#e4dfff",
+        "cloth0": "#534a73",
+        "cloth1": "#8273b3",
+        "cloth2": "#b9a4ff",
+        "cloth3": "#d9cdff"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_cr_mael",
+      "design": "spritemaker_astral_cr_mael",
+      "project": "spr_mx36rdvf_kyc8z",
+      "name": "Chorister Mael Glasswright",
+      "updatedAt": "2026-11-30T11:29:41.128Z",
+      "projectSha256": "b6fe6e696ae0542b45ddc7d435bcf4f82319762262a3bc24c9f9cb1837e1b5db",
+      "atlasRgbaSha256": "729a44684bdacb7699cc07d3c2503d2d8ace7b9579c13854cf1287343f1f9935",
+      "npcIds": [
+        "astral_cr_mael"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#686c78",
+        "hair1": "#9ba2b4",
+        "hair2": "#cfd8f0",
+        "hair3": "#dde4f5",
+        "cloth0": "#3e4c61",
+        "cloth1": "#617697",
+        "cloth2": "#8aa8d8",
+        "cloth3": "#bfcfea"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_cr_ide",
+      "design": "spritemaker_astral_cr_ide",
+      "project": "spr_mx36rdw3_7iny5",
+      "name": "Ide Fallwatcher",
+      "updatedAt": "2026-11-30T11:29:41.150Z",
+      "projectSha256": "770747680d5851ec4bef6a2ed3904c6ac01b71dbd5fe04453448cbb2400b66d5",
+      "atlasRgbaSha256": "d56e5e7eb2f22094d73ec061ce3cbf476211a4d89e6cf56d766ce70593166548",
+      "npcIds": [
+        "astral_cr_ide"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#151d25",
+        "hair1": "#202c38",
+        "hair2": "#2a3a4a",
+        "hair3": "#6a7580",
+        "cloth0": "#37453e",
+        "cloth1": "#556c61",
+        "cloth2": "#7a9a8a",
+        "cloth3": "#b6c7bf"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_cr_trader",
+      "design": "spritemaker_astral_cr_trader",
+      "project": "spr_mx36rdwr_tz349",
+      "name": "Orla of the Hollow Lanterns",
+      "updatedAt": "2026-11-30T11:29:41.179Z",
+      "projectSha256": "c5f5a9c97a7ea507b2c9d61a9eeed09e42453389c4775be98ab0a9ed8c08bf4c",
+      "atlasRgbaSha256": "f379a0c22a457f341a781b585917b2c4ed4b2ec0b74a9529da3f1bad3744a19d",
+      "npcIds": [
+        "astral_cr_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#453554",
+        "hair1": "#68507e",
+        "hair2": "#8a6aa8",
+        "hair3": "#ad97c2",
+        "cloth0": "#37484f",
+        "cloth1": "#55707b",
+        "cloth2": "#7aa0b0",
+        "cloth3": "#b6cbd4"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_cw_brisa",
+      "design": "spritemaker_astral_cw_brisa",
+      "project": "spr_mx36rdxm_ii12h",
+      "name": "Watchwarden Brisa Tailfire",
+      "updatedAt": "2026-11-30T11:29:41.213Z",
+      "projectSha256": "0d19c926b22819c5c8a6a1507780ca479887fbb8e1a248adbcc531e81ce4588d",
+      "atlasRgbaSha256": "4098181287983be6e0ba4308135e5f5b903eb0fec3c5a8e587cd47260f3d2f4e",
+      "npcIds": [
+        "astral_cw_brisa"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#5c281d",
+        "hair1": "#8a3c2c",
+        "hair2": "#b8503a",
+        "hair3": "#cd8575",
+        "cloth0": "#5a3a30",
+        "cloth1": "#8c5a4a",
+        "cloth2": "#c8806a",
+        "cloth3": "#e1b9ad"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_cw_oren",
+      "design": "spritemaker_astral_cw_oren",
+      "project": "spr_mx36rdyj_ts7xd",
+      "name": "Oren Cindersmith",
+      "updatedAt": "2026-11-30T11:29:41.237Z",
+      "projectSha256": "61d7e4407cdc39b984e4ac7c9696d8a942eb116eb7f81e78e680640c3011fbbb",
+      "atlasRgbaSha256": "329a6a6a3e24bedcc24556b19c0d77ea04d97828d3be1c29dae3ef36f32e160d",
+      "npcIds": [
+        "astral_cw_oren"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1d15",
+        "hair1": "#442c20",
+        "hair2": "#5a3a2a",
+        "hair3": "#8c756a",
+        "cloth0": "#453730",
+        "cloth1": "#6c554a",
+        "cloth2": "#9a7a6a",
+        "cloth3": "#c7b6ad"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_cw_trader",
+      "design": "spritemaker_astral_cw_trader",
+      "project": "spr_mx36rdz6_u6yar",
+      "name": "Tavi Ashmeal",
+      "updatedAt": "2026-11-30T11:29:41.261Z",
+      "projectSha256": "2ff419f38828dc0f377ae9bd5f916bc9d4e2f8b3304fe22c30bd810f87624034",
+      "atlasRgbaSha256": "dbe665751e24b748d161f092a550814de3d480965db6b60f23b9d6043a1ac613",
+      "npcIds": [
+        "astral_cw_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#54341d",
+        "hair1": "#7e4e2c",
+        "hair2": "#a8683a",
+        "hair3": "#c29575",
+        "cloth0": "#4f3e30",
+        "cloth1": "#7b614a",
+        "cloth2": "#b08a6a",
+        "cloth3": "#d4bfad"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_fh_aurel",
+      "design": "spritemaker_astral_fh_aurel",
+      "project": "spr_mx36rdzv_28ume",
+      "name": "Hold-Keeper Aurel Starhearth",
+      "updatedAt": "2026-11-30T11:29:41.290Z",
+      "projectSha256": "b23a9cd68ad713bef2e4eda011280d185c65fea0ad761fd5a85363ec886fbf18",
+      "atlasRgbaSha256": "c03352ae651f459ecd5b747738b619d42bb52598c45096efbad212586496a94a",
+      "npcIds": [
+        "astral_fh_aurel"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#686874",
+        "hair1": "#9b9bae",
+        "hair2": "#cfcfe8",
+        "hair3": "#ddddef",
+        "cloth0": "#3e3e5a",
+        "cloth1": "#61618c",
+        "cloth2": "#8a8ac8",
+        "cloth3": "#bfbfe1"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_fh_dov",
+      "design": "spritemaker_astral_fh_dov",
+      "project": "spr_mx36re0n_vnfxr",
+      "name": "Dov Nightmason",
+      "updatedAt": "2026-11-30T11:29:41.315Z",
+      "projectSha256": "6018ab7b4825d6272c321d52e8b69b4dd6aa3f6c68fdfc07e7cf62850784b387",
+      "atlasRgbaSha256": "8d8f675ec10ec12e077e3ab1aae24e0e47140b7562f79dd92e2f9e4c8d5c924c",
+      "npcIds": [
+        "astral_fh_dov"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#15151d",
+        "hair1": "#20202c",
+        "hair2": "#2a2a3a",
+        "hair3": "#6a6a75",
+        "cloth0": "#37374c",
+        "cloth1": "#555576",
+        "cloth2": "#7a7aa8",
+        "cloth3": "#b6b6cf"
+      },
+      "spirit": false,
+      "zones": [
+        13
+      ]
+    },
+    {
+      "key": "astral_fh_trader",
+      "design": "spritemaker_astral_fh_trader",
+      "project": "spr_mx36re1a_433ro",
+      "name": "Merrin Soot-and-Silver",
+      "updatedAt": "2026-11-30T11:29:41.339Z",
+      "projectSha256": "0c577b325e2c2e57ad03a7280b832ac65793a5be0931403d3f48a69475e9628c",
+      "atlasRgbaSha256": "8267ff963745f314a48de726aea18acf0fe6327bad9b0d644026970d0d3606de",
+      "npcIds": [
+        "astral_fh_trader"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1d25",
+        "hair1": "#442c38",
+        "hair2": "#5a3a4a",
+        "hair3": "#8c7580",
+        "cloth0": "#3e3e4c",
+        "cloth1": "#616176",
+        "cloth2": "#8a8aa8",
+        "cloth3": "#bfbfcf"
+      },
+      "spirit": false,
+      "zones": [
+        13
       ]
     }
   ]

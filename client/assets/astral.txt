@@ -47,20 +47,20 @@
     }
   },
   "sprites": {
-    "voidmoth": "580586199f4e6879",
-    "crystalwyrm": "af24bb7845f50e67",
-    "orbitbeetle": "dcb7647f8ef1658c",
-    "eclipsedryad": "f042853483dd824a",
-    "meteorgolem": "20f02bb4828b9527"
+    "voidmoth": "spr_mx36j76t_wfjyn",
+    "crystalwyrm": "spr_mx36j7nj_vgjhr",
+    "orbitbeetle": "spr_mx36j7z3_h1e1v",
+    "eclipsedryad": "spr_mx36j89u_a1pjm",
+    "meteorgolem": "spr_mx36j8lz_lry3g"
   },
   "tops": {
-    "voidmoth": 76,
-    "crystalwyrm": 67,
-    "orbitbeetle": 68,
-    "eclipsedryad": 87,
-    "meteorgolem": 74
+    "voidmoth": 85,
+    "crystalwyrm": 61,
+    "orbitbeetle": 67,
+    "eclipsedryad": 89,
+    "meteorgolem": 73
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "voidmoth": {
       "frame": [
@@ -112,5 +112,44 @@
         106
       ]
     }
+  },
+  "spritemakerProjects": {
+    "voidmoth": {
+      "id": "spr_mx36j76t_wfjyn",
+      "updatedAt": "2026-11-30T11:44:38.215Z",
+      "name": "Valhalla Void Moth — Astralhollow Redraw (132×98)",
+      "variant": null
+    },
+    "crystalwyrm": {
+      "id": "spr_mx36j7nj_vgjhr",
+      "updatedAt": "2026-11-30T11:23:20.216Z",
+      "name": "Valhalla Crystal Wyrm — Astralhollow Redraw (148×100)",
+      "variant": null
+    },
+    "orbitbeetle": {
+      "id": "spr_mx36j7z3_h1e1v",
+      "updatedAt": "2026-11-30T11:23:20.604Z",
+      "name": "Valhalla Orbit Beetle — Astralhollow Redraw (140×100)",
+      "variant": null
+    },
+    "eclipsedryad": {
+      "id": "spr_mx36j89u_a1pjm",
+      "updatedAt": "2026-11-30T11:23:21.041Z",
+      "name": "Valhalla Eclipse Dryad — Astralhollow Redraw (132×114)",
+      "variant": null
+    },
+    "meteorgolem": {
+      "id": "spr_mx36j8lz_lry3g",
+      "updatedAt": "2026-11-30T11:23:21.459Z",
+      "name": "Valhalla Meteor Golem — Astralhollow Redraw (136×112)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "voidmoth": true,
+    "crystalwyrm": true,
+    "orbitbeetle": true,
+    "eclipsedryad": true,
+    "meteorgolem": true
   }
 }

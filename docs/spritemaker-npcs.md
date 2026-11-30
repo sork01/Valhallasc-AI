@@ -1,5 +1,28 @@
 # SpriteMaker townsfolk
 
+## Astralhollow (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
+stays 1.18.1). The public game is unchanged. **Astralhollow's people are human** (owner's answer, 2026-11-30).
+
+230 pinned designs now serve 303 placements. This batch adds 16, one for each person: the seven of the Observatory
+Court and three at each outpost (Choir Rest, Cometwatch, Fallstone Hold). The Greenmeadow Travel Master (4), Spirit
+Guide (4) and Fisher also serve the zone. Mailboxes keep their art. Nobody here walks a route. The banker's override
+wins over the older `bank_astralhollow` art.
+
+Skin and hair follow the authored world look and cloth the NPC colour; headwear, beard and role prop follow the current
+design. Seven court people share one look and one colour, so headwear, prop and accent tell them apart: the Steward now
+wears a star-crested circlet and carries an armillary staff (she used to share the Warden's helm and spear); the Warden
+keeps helm, pennant spear and a star shield. The court keeps the drifting star motes of the earlier art (still while
+walking). The two outpost traders who reused the bearded merchant picture follow their authored look, with bread and
+candle wicks of their own.
+
+Editable sources: SpriteMaker `data/exports/astralhollow-npcs-20261130/` (`build/assemble.py` builds `human.js` from
+the Bifrost body plus `astral-parts.js`). Same native contract as below. Checks: `tests/spritemaker-npcs.cjs` (a
+drawing each, authored colours, motes on the court only), `ZONES=13 bash scripts/test-touch-bounded.sh
+tests/spritemaker-npcs-ui.cjs`. The "other zones keep their procedural Spirit Guide" control moved to the Prismwaste.
+Not reviewed in a hand-played session.
+
 ## Bifrost Reach (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label

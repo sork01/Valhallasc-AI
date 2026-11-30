@@ -1,0 +1,300 @@
+{
+  "format": "spritemaker-project",
+  "version": 1,
+  "id": "spr_mx36j8lz_lry3g",
+  "name": "Valhalla Meteor Golem — Astralhollow Redraw (136×112)",
+  "archetype": "custom",
+  "styleBibleId": null,
+  "tags": [
+    "valhalla",
+    "astralhollow",
+    "meteorgolem",
+    "cel-shaded",
+    "game-fit",
+    "136x112"
+  ],
+  "createdAt": "2026-11-30T11:23:21.047Z",
+  "updatedAt": "2026-11-30T11:23:21.459Z",
+  "canvas": {
+    "width": 136,
+    "height": 112,
+    "anchor": [
+      56,
+      106
+    ],
+    "supersample": 1,
+    "directions": [
+      "E"
+    ],
+    "camera": {
+      "projection": "orthographic",
+      "pitchDeg": 12
+    }
+  },
+  "palette": {
+    "preset": "valhalla_cel",
+    "ramps": {
+      "skin": [
+        "#8d5034",
+        "#c27a52",
+        "#e8a67d",
+        "#ffd0ad"
+      ],
+      "armor": [
+        "#334155",
+        "#526582",
+        "#7c93b5",
+        "#b4c8e6"
+      ],
+      "accent": [
+        "#7c2028",
+        "#b8323d",
+        "#e0535d",
+        "#ff9494"
+      ],
+      "wood": [
+        "#4f2f1c",
+        "#7a4b2c",
+        "#a36a40",
+        "#cf9361"
+      ],
+      "gold": [
+        "#755314",
+        "#b08220",
+        "#e5b83b",
+        "#fae37c"
+      ],
+      "hair": [
+        "#2a1f36",
+        "#463459",
+        "#674e82",
+        "#9577b3"
+      ]
+    },
+    "colors": [
+      "#18182a",
+      "#2b2d42",
+      "#4a5568",
+      "#8d99ae",
+      "#edf2f4",
+      "#fefefe",
+      "#4f6d9a",
+      "#7c9ec9",
+      "#b2c8e8",
+      "#e2ecf8",
+      "#7c482b",
+      "#a8673d",
+      "#d28a56",
+      "#f0b880",
+      "#7c2d2d",
+      "#b83d3d",
+      "#e05b5b",
+      "#f29b88",
+      "#7b5b1e",
+      "#b5892a",
+      "#e8ba42",
+      "#fae078",
+      "#2a5c3d",
+      "#3e8c58",
+      "#68be7b",
+      "#a6e3ab"
+    ],
+    "variants": {}
+  },
+  "rig": {
+    "template": "item_prop",
+    "proportions": {
+      "scale": 1,
+      "headSize": 1,
+      "torsoWidth": 1,
+      "limbLength": 1,
+      "bulk": 1
+    },
+    "parts": {},
+    "equipmentSets": {
+      "default": [
+        "body",
+        "head",
+        "armor",
+        "weapon"
+      ]
+    },
+    "bones": [],
+    "attachments": []
+  },
+  "layers": [
+    {
+      "id": "meteorgolem_cel",
+      "name": "Meteor Golem — editable cel model",
+      "type": "procedural",
+      "slot": "body",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "normal",
+      "zOrder": 0,
+      "script": "// Cel kit shared by the Undervault redraws: hard bands, 1px ink rings, rigid parts.\n// Coordinates: x right, y UP from the foot anchor. Faces east (the game mirrors it for west).\nconst W = g.width, H = g.height, C = g.clip, F = g.frame, AX = g.anchor[0], AY = g.anchor[1] + 1;\nconst GROUND_CLIP = true;\nconst INK = '#0b0a12';\nconst buf = new Array(W * H).fill(null);\nconst clamp = (v, a, b) => (v < a ? a : v > b ? b : v);\nconst lerp = (a, b, t) => a + (b - a) * t;\nconst lp = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];\nconst frac = (v) => v - Math.floor(v);\nconst add = (p, q) => [p[0] + q[0], p[1] + q[1]];\nconst norm = (v) => { const l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };\nconst LIGHT = norm([-0.42, 0.74, 0.52]);\nconst lum = (n) => n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];\n// ramps are 6 steps dark to light: [crease, shadow, mid-dark, mid, light, glint]\nlet LIFT = 0; // per-creature lift so a sprite stands off the dim vault floor\nfunction band(n, ramp, bias) { const d = lum(n) + (bias || 0) + LIFT; return ramp[d < 0.24 ? 1 : d < 0.58 ? 2 : d < 0.88 ? 3 : 4]; }\nlet MK = 1, MOX = 0; // model scale and x offset, set by each enemy\nconst sx = (x) => AX + MOX + x * MK, sy = (y) => AY - y * MK;\n// Paint a part: test(x,y) -> colour or null. ink: undefined = 1px ink ring, false = none, string = ring colour,\n// function(x,y) = ink over painted pixels only where it returns true.\nfunction part(box, test, ink) {\n  const x0 = Math.max(0, Math.floor(sx(box[0]) - 2)), x1 = Math.min(W - 1, Math.ceil(sx(box[2]) + 2));\n  const y0 = Math.max(0, Math.floor(sy(box[3]) - 2)), y1 = Math.min(H - 1, Math.ceil(sy(box[1]) + 2));\n  const lx = (a) => (a + 0.5 - AX - MOX) / MK, ly = (b) => (AY - b - 0.5) / MK;\n  const hit = new Map();\n  for (let py = y0; py <= y1; py++) for (let px = x0; px <= x1; px++) {\n    const c = test(lx(px), ly(py));\n    if (c) hit.set(py * W + px, c);\n  }\n  if (ink !== false) {\n    const col = typeof ink === 'string' ? ink : INK;\n    for (const i of hit.keys()) {\n      const px = i % W, py = (i - px) / W;\n      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n        const qx = px + dx, qy = py + dy, q = qy * W + qx;\n        if (qx < 0 || qy < 0 || qx >= W || qy >= H || hit.has(q)) continue;\n        if (typeof ink === 'function' && buf[q] !== null && !ink(lx(qx), ly(qy))) continue;\n        buf[q] = col;\n      }\n    }\n  }\n  for (const [i, c] of hit) buf[i] = c;\n}\nfunction inside(x, y, pts) {\n  let on = false;\n  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {\n    const a = pts[i], b = pts[j];\n    if ((a[1] > y) !== (b[1] > y) && x < a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])) on = !on;\n  }\n  return on;\n}\nfunction edgeInfo(x, y, pts) {\n  let best = 1e9, nx = 0, ny = 0;\n  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {\n    const a = pts[j], b = pts[i], vx = b[0] - a[0], vy = b[1] - a[1];\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1), 0, 1);\n    const cx = a[0] + vx * t, cy = a[1] + vy * t, d = Math.hypot(cx - x, cy - y);\n    if (d < best) { best = d; const l = d || 1; nx = (cx - x) / l; ny = (cy - y) / l; }\n  }\n  return [best, nx, ny];\n}\nconst boxOf = (pts) => [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];\n// bevelled flat plate\nfunction plate(pts, ramp, o) {\n  o = o || {};\n  const bevel = o.bevel || 2.5, face = norm(o.face || [-0.1, 0.25, 1]);\n  part(boxOf(pts), (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    const [d, ex, ey] = edgeInfo(x, y, pts);\n    let n = face;\n    if (d < bevel) { const k = 1 - d / bevel; n = norm([lerp(n[0], ex, k * 0.85), lerp(n[1], ey, k * 0.85), lerp(n[2], 0.35, k)]); }\n    return band(n, ramp, o.bias);\n  }, o.ink);\n}\n// faceted stone: a front face with a ring of angled side facets, each one flat tone\nfunction rock(pts, ramp, o) {\n  o = o || {};\n  const n = pts.length, box = boxOf(pts);\n  const c = o.c || [pts.reduce((s, p) => s + p[0], 0) / n, pts.reduce((s, p) => s + p[1], 0) / n];\n  const k = o.k === undefined ? 0.56 : o.k, off = o.off || [-0.6, 0.8];\n  const top = pts.map((p) => [c[0] + (p[0] - c[0]) * k + off[0], c[1] + (p[1] - c[1]) * k + off[1]]);\n  const cols = pts.map((p, i) => {\n    const q = pts[(i + 1) % n], mx = (p[0] + q[0]) / 2 - c[0], my = (p[1] + q[1]) / 2 - c[1], l = Math.hypot(mx, my) || 1;\n    return band(norm([(mx / l) * 0.9, (my / l) * 0.9, 0.5]), ramp, o.bias);\n  });\n  const front = band(norm([-0.15, 0.3, 1]), ramp, (o.bias || 0) + (o.front || -0.12));\n  part(box, (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    if (k > 0 && inside(x, y, top)) return front;\n    for (let i = 0; i < n; i++) {\n      const j = (i + 1) % n;\n      if (inside(x, y, [pts[i], pts[j], top[j], top[i]])) return cols[i];\n    }\n    return front;\n  }, o.ink);\n}\nfunction flat(pts, c, ink) { part(boxOf(pts), (x, y) => (inside(x, y, pts) ? c : null), ink); }\nfunction ball(cx, cy, rx, ry, ramp, bias, ink) {\n  part([cx - rx, cy - ry, cx + rx, cy + ry], (x, y) => {\n    const u = (x - cx) / rx, v = (y - cy) / ry, r = u * u + v * v;\n    return r > 1 ? null : band([u, v, Math.sqrt(1 - r)], ramp, bias);\n  }, ink);\n}\nfunction limb(a, b, r0, r1, ramp, bias, ink) {\n  const m = Math.max(r0, r1), vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;\n  part([Math.min(a[0], b[0]) - m, Math.min(a[1], b[1]) - m, Math.max(a[0], b[0]) + m, Math.max(a[1], b[1]) + m], (x, y) => {\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / L2, 0, 1), r = lerp(r0, r1, t);\n    const dx = x - a[0] - vx * t, dy = y - a[1] - vy * t, d = Math.hypot(dx, dy);\n    if (d > r) return null;\n    const u = dx / r, v = dy / r;\n    return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], ramp, bias);\n  }, ink);\n}\n// Catmull-Rom path through control points\nfunction spline(pts) {\n  const path = [];\n  for (let i = 0; i + 1 < pts.length; i++) {\n    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];\n    for (let k = 0; k < 8; k++) {\n      const t = k / 8, t2 = t * t, t3 = t2 * t;\n      path.push([0, 1].map((a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t2 + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t3)));\n    }\n  }\n  path.push(pts[pts.length - 1]);\n  return path;\n}\nfunction nearest(x, y, path) {\n  let best = 1e9, at = 0, nx = 0, ny = 0;\n  const n = path.length;\n  for (let i = 0; i + 1 < n; i++) {\n    const a = path[i], b = path[i + 1], vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / L2, 0, 1);\n    const dx = x - a[0] - vx * t, dy = y - a[1] - vy * t, d = Math.hypot(dx, dy);\n    if (d < best) { best = d; at = (i + t) / (n - 1); nx = dx; ny = dy; }\n  }\n  return [best, at, nx, ny];\n}\n// tapered curved horn / claw / tail\nfunction horn(pts, r0, ramp, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path), r1 = o.r1 === undefined ? 0.5 : o.r1;\n  part([box[0] - r0, box[1] - r0, box[2] + r0, box[3] + r0], (x, y) => {\n    const [d, s, dx, dy] = nearest(x, y, path), r = Math.max(0.55, lerp(r0, r1, s));\n    if (d > r) return null;\n    const side = (dx * LIGHT[0] + dy * LIGHT[1]) / r;\n    let k = side > 0.28 ? 4 : side > -0.22 ? 3 : 2;\n    if (o.rings && s > 0.1 && s < 0.7 && frac(s * o.rings) < 0.17 && k > 2) k -= 1;\n    return ramp[clamp(k + (o.bias || 0), 1, 5)];\n  }, o.ink);\n}\n// layered flame tongue along a path: cols = [outer, middle, inner]\nfunction flame(pts, r0, cols, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path);\n  part([box[0] - r0, box[1] - r0, box[2] + r0, box[3] + r0], (x, y) => {\n    const [d, s] = nearest(x, y, path), r = Math.max(0.5, r0 * Math.pow(1 - s * 0.96, o.pow || 0.8));\n    if (d > r) return null;\n    const k = d / r;\n    if (cols[2] && k < 0.36 && s < 0.5) return cols[2];\n    if (cols[1] && k < 0.7 && s < 0.76) return cols[1];\n    return cols[0];\n  }, o.ink === undefined ? false : o.ink);\n}\nconst px = (x, y) => [Math.floor(sx(x)), Math.floor(sy(y) - 0.5)];\nfunction dot(x, y, c) { const [a, b] = px(x, y); if (a >= 0 && b >= 0 && a < W && b < H) buf[b * W + a] = c; }\nfunction line(pts, fn) {\n  const seen = new Set();\n  for (let i = 0; i + 1 < pts.length; i++) {\n    const a = pts[i], b = pts[i + 1], n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]))) || 1;\n    for (let k = 0; k <= n; k++) {\n      const [x, y] = px(lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)), q = y * W + x;\n      if (x < 0 || y < 0 || x >= W || y >= H || seen.has(q)) continue;\n      seen.add(q); const c = fn(buf[q]); if (c !== undefined) buf[q] = c;\n    }\n  }\n}\n// draw only on painted, non-ink pixels\nconst stroke = (pts, c) => line(pts, (old) => (old === null || old === INK ? undefined : c));\n// draw anywhere\nconst wire = (pts, c) => line(pts, () => c);\n// move painted colours along their own ramp (creases, scratches)\nconst shade = (ramps, pts, d) => line(pts, (old) => {\n  for (const r of ramps) { const i = r.indexOf(old); if (i >= 0) return r[clamp(i + d, 1, 5)]; }\n  return undefined;\n});\n// molten crack: dark lip, hot line, bright heart on the first segment\nfunction crack(pts, heat, hot) {\n  if (heat <= 0) { stroke(pts, '#2a1a1e'); return; }\n  stroke(pts.map((p) => [p[0] + 1, p[1] - 0.2]), '#3a141a');\n  stroke(pts, heat > 1 ? hot[2] : hot[1]);\n  if (heat > 0) stroke([pts[0], lp(pts[0], pts[1], 0.6)], heat > 1 ? hot[3] : hot[2]);\n}\n// ember: a small rising teardrop (hot base, cooler tail)\nfunction spark(x, y, c, big) {\n  dot(x, y, c); dot(x - 0.4, y + 1.1, c);\n  if (big) { dot(x + 0.8, y, c); dot(x - 1.2, y + 2.4, c); }\n}\n// ragged breaking dust: a loose cluster of small clods, no outline. ramp [dark, mid, light]\nfunction puff(x, y, r, ramp) {\n  if (r < 0.8) return;\n  const bits = [[-1.35, -0.35, 0.42], [-0.7, 0.15, 0.55], [0.05, -0.2, 0.6], [0.75, 0.25, 0.46], [1.4, -0.4, 0.34], [-0.25, 0.85, 0.3], [0.5, 1.05, 0.2], [-1.6, 0.6, 0.18], [1.75, 0.45, 0.16]];\n  part([x - r * 2.1, y - r * 1.2, x + r * 2.1, y + r * 1.6], (a, b) => {\n    for (const [dx, dy, s] of bits) {\n      const u = a - x - dx * r, v = b - y - dy * r, q = Math.max(0.7, s * r);\n      if (Math.abs(u) + Math.abs(v) * 1.25 <= q * 1.35) return v > q * 0.25 ? ramp[2] : v < -q * 0.35 ? ramp[0] : ramp[1];\n    }\n    return null;\n  }, false);\n}\n// rigid transform about a pivot, then offset\nfunction xf(piv, ang, dx, dy) {\n  const c = Math.cos(ang), s = Math.sin(ang);\n  return (p) => { const x = p[0] - piv[0], y = p[1] - piv[1]; return [piv[0] + x * c - y * s + (dx || 0), piv[1] + x * s + y * c + (dy || 0)]; };\n}\n// two-bone joint; bend +1 puts it counter-clockwise from the root->tip line\nfunction ik(a, b, l1, l2, bend) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;\n  const s = Math.max(1, d / (l1 + l2 - 0.2)), p = l1 * s, q = l2 * s;\n  const dd = clamp(d, Math.abs(p - q) + 0.1, p + q - 0.1), ux = dx / d, uy = dy / d;\n  const m = (p * p - q * q + dd * dd) / (2 * dd), k = Math.sqrt(Math.max(0, p * p - m * m)) * bend;\n  return [a[0] + ux * m - uy * k, a[1] + uy * m + ux * k];\n}\n// three-phase gait: u in 0..1 -> [x in -1..1, lift 0..1]; planted for 60% while sliding back\nfunction gait(u) {\n  u = frac(u);\n  if (u < 0.6) return [1 - (2 * u) / 0.6, 0];\n  const t = (u - 0.6) / 0.4;\n  return [-1 + 2 * t, Math.sin(Math.PI * clamp(t, 0.08, 0.92))];\n}\nfunction finish(flash, rest, tint) {\n  const wash = (c) => {\n    if (c === INK) return '#454a63';\n    const n = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), to = tint || [244, 250, 255];\n    return '#' + n.map((v, i) => Math.round(lerp(v, to[i], 0.6)).toString(16).padStart(2, '0')).join('');\n  };\n  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {\n    const c = buf[y * W + x];\n    if (c === null || x <= 0 || y <= 0 || x >= W - 1 || y >= H - 1 || (GROUND_CLIP && y >= AY)) continue;\n    let near = 0;\n    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const qy = y + dy; if ((!GROUND_CLIP || qy < AY) && buf[qy * W + x + dx] != null) near++; }\n    // the ground row of a part cut by the floor closes with ink\n    const floor = GROUND_CLIP && rest && y === AY - 1 && buf[(y + 1) * W + x] != null && buf[(y + 1) * W + x] !== INK;\n    if (near > 0) g.pixel(x, y, flash ? wash(c) : floor ? INK : c);\n  }\n}\n\n\n// ---- Undervault additions ----------------------------------------------------\n// two-facet pointed spine from base to tip\nfunction spike(a, b, w, ramp, o) {\n  o = o || {};\n  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, ox = (-dy / l) * w, oy = (dx / l) * w;\n  const L = [a[0] + ox, a[1] + oy], R = [a[0] - ox, a[1] - oy], m = [a[0] - dx * 0.04, a[1] - dy * 0.04];\n  const sL = [a[0] + ox * 0.8 + dx * 0.45, a[1] + oy * 0.8 + dy * 0.45], sR = [a[0] - ox * 0.75 + dx * 0.38, a[1] - oy * 0.75 + dy * 0.38];\n  const lit = ox * LIGHT[0] + oy * LIGHT[1] > 0, bias = o.bias || 0;\n  flat([L, sL, b, sR, R, m], ramp[clamp(2 + bias, 1, 5)], o.ink);\n  flat(lit ? [L, sL, b, m] : [m, b, sR, R], ramp[clamp(4 + bias, 1, 5)], false);\n  if (l > 7) stroke([lp(lit ? sL : sR, b, 0.05), lp(lit ? sL : sR, b, 0.7)], ramp[5]);\n}\n// curved pointed tooth / talon\nfunction fang(root, tip, w, ramp, o) {\n  o = o || {};\n  const dx = tip[0] - root[0], dy = tip[1] - root[1], l = Math.hypot(dx, dy) || 1, ox = (-dy / l) * w, oy = (dx / l) * w, k = o.curl || 0;\n  const mid = [root[0] + dx * 0.55 + (ox / w) * k, root[1] + dy * 0.55 + (oy / w) * k];\n  const pts = [[root[0] + ox, root[1] + oy], [mid[0] + ox * 0.55, mid[1] + oy * 0.55], tip, [mid[0] - ox * 0.55, mid[1] - oy * 0.55], [root[0] - ox, root[1] - oy]];\n  flat(pts, ramp[o.tone || 4], o.ink);\n  stroke([root, mid], ramp[(o.tone || 4) - 1]);\n}\n// shaded mass: a polygon lit like a rounded volume, in flat cel bands\nfunction mass(pts, ramp, o) {\n  o = o || {};\n  const box = boxOf(pts), c = o.c || [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];\n  const rx = (box[2] - box[0]) / 2 || 1, ry = (box[3] - box[1]) / 2 || 1;\n  part(box, (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    let u = (x - c[0]) / rx, v = (y - c[1]) / ry; const r = Math.hypot(u, v); if (r > 0.97) { u *= 0.97 / r; v *= 0.97 / r; }\n    const jag = o.jag ? ((Math.floor((x + y * 0.35) / 2.6) & 1) ? o.jag : -o.jag) : 0;\n    return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], ramp, (o.bias || 0) + jag * 0.5 * (1 - Math.abs(v)));\n  }, o.ink);\n}\n// ragged fur outline: walk a closed polygon and push out pointed locks on the chosen edges [edge index, locks, length, lean x, lean y]\nfunction shag(pts, tufts) {\n  const out = [];\n  pts.forEach((a, i) => {\n    out.push(a);\n    const t = tufts.find((q) => q[0] === i); if (!t) return;\n    const b = pts[(i + 1) % pts.length], [, n, len, lx0, ly0] = t;\n    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;\n    let area = 0; pts.forEach((p, j) => { const q = pts[(j + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1]; });\n    const s = area > 0 ? 1 : -1, nx = (dy / l) * s, ny = (-dx / l) * s;\n    for (let k = 0; k < n; k++) {\n      const m = (k + 0.5) / n, e = (k + 1) / n;\n      out.push([a[0] + dx * m + nx * len + (lx0 || 0), a[1] + dy * m + ny * len + (ly0 || 0)]);\n      if (k < n - 1) out.push([a[0] + dx * e, a[1] + dy * e]);\n    }\n  });\n  return out;\n}\n// glaring eye: a slanted wedge under a heavy lid. dir +1 = inner corner on the right. state: open|shut|pain|dead\nfunction glare(c, w, h, tilt, cols, state, o) {\n  o = o || {};\n  const [x, y] = c, R = xf([x, y], tilt, 0, 0);\n  if (state === 'shut' || state === 'dead') {\n    wire([R([x - w, y]), R([x, y - (state === 'dead' ? 0.2 : 0.8)]), R([x + w, y + 0.2])], INK);\n    if (state === 'dead') wire([R([x - w * 0.5, y + 1.4]), R([x + w * 0.5, y - 1.4])], INK);\n    return;\n  }\n  const squint = state === 'pain' ? 0.5 : 1;\n  const shape = [[x - w, y + h * 0.65 * squint], [x + w * 0.2, y + h * 0.4 * squint], [x + w, y - h * 0.1], [x + w * 0.45, y - h * 0.75 * squint], [x - w * 0.5, y - h * 0.65 * squint]].map(R);\n  flat(shape, cols[0], INK);\n  if (cols[1]) flat([[x - w * 0.15, y + h * 0.3 * squint], [x + w * 0.6, y + h * 0.05], [x + w * 0.4, y - h * 0.55 * squint], [x - w * 0.2, y - h * 0.45 * squint]].map(R), cols[1], false);\n  if (cols[2]) dot(...R([x - w * 0.35, y + h * 0.05]), cols[2]);\n  wire([R([x - w - 1, y + h * 0.65 * squint + 1.2]), R([x + w * 0.2, y + h * 0.4 * squint + 1]), R([x + w + 0.6, y - h * 0.1 + 0.6])], o.lid || INK);\n}\n// thick scaled tube along a spline. belly: +1/-1 side that shows pale plates. returns the sampled path\nfunction tube(pts, r0, r1, ramp, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path), m = Math.max(r0, r1) + 1;\n  const len = [0]; for (let i = 1; i < path.length; i++) len.push(len[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));\n  part([box[0] - m, box[1] - m, box[2] + m, box[3] + m], (x, y) => {\n    const [d, s, dx, dy] = nearest(x, y, path), r = lerp(r0, r1, s);\n    if (d > r) return null;\n    const i = Math.min(path.length - 2, Math.max(0, Math.floor(s * (path.length - 1)))), a = path[i], b = path[i + 1];\n    const tx = b[0] - a[0], ty = b[1] - a[1], side = (tx * dy - ty * dx) >= 0 ? 1 : -1;\n    const along = len[i] + (s * (path.length - 1) - i) * (len[i + 1] - len[i]);\n    const u = dx / r, v = dy / r;\n    if (o.belly && side === o.belly && d > r * (o.bw === undefined ? 0.34 : o.bw)) {\n      if (frac((along + d * 0.35) / (o.plate || 5)) < 0.22) return o.bellyRamp[1];\n      return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], o.bellyRamp, 0.12 + (o.bias || 0));\n    }\n    let bias = o.bias || 0;\n    if (o.scale && d < r * 0.8 && frac((along - Math.abs(d) * 0.7) / o.scale) < 0.2) bias -= 0.3;\n    return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], ramp, bias);\n  }, o.ink);\n  return path;\n}\n// shared ramps, dark to light: [crease, shadow, mid-dark, mid, light, glint], tuned from the live Undervault art\nconst BONE = ['#2b2631', '#6d6050', '#9c8d72', '#cfc09b', '#f1e8c9', '#fffbe8'];\nconst BONEF = ['#17141c', '#3a3233', '#564a42', '#7b6c57', '#9c8d72', '#cfc09b'];\nconst IRON = ['#11141d', '#2b3244', '#4b5870', '#7d8ea8', '#b6c8da', '#eef7ff'];\nconst IRONF = ['#090b11', '#171b27', '#2b3244', '#4b5870', '#6a7890', '#8fa0b8'];\nconst RUST = ['#1b0c08', '#4a2216', '#7c3c1f', '#b4642c', '#e29a4c', '#ffd08a'];\nconst GOLD = ['#241405', '#5e3a0e', '#9a6618', '#d29a2a', '#f6ce58', '#fff0a8'];\nconst WOOD = ['#150b06', '#3a2414', '#5e3d20', '#875a30', '#b3824a', '#dcb176'];\nconst RED = ['#190609', '#450f18', '#741b24', '#aa2f30', '#dc5a44', '#ff9a74'];\nconst MOSS = ['#06130c', '#12321f', '#1f5430', '#317a40', '#57a553', '#98d278'];\nconst VIOL = ['#0f0720', '#251246', '#421f73', '#6835a8', '#955fd6', '#cba4ff'];\nconst TEAL = ['#031418', '#0b3039', '#12525c', '#1f7f86', '#43b6b4', '#9af0e2'];\nconst JADE = ['#04170f', '#0d3a24', '#176038', '#2c9154', '#5fcb7c', '#c2ffc8'];\nconst STONE = ['#12121a', '#2a2c3a', '#454b5e', '#697389', '#97a3b8', '#d3deea'];\n// glow colours [rim, body, heart]\nconst ICE = ['#1f8fb8', '#59d9ff', '#e8fdff'];\nconst AMBER = ['#a8380f', '#ff8a24', '#ffe9a0'];\nconst SOUL = ['#1f8f4a', '#6ff58a', '#eaffd8'];\nconst HEX = ['#6a2fc0', '#b46bff', '#f6e2ff'];\nconst DUST = ['#34323c', '#5c5862', '#8a8690'];\n\n// bone shaft with knobbed ends\nfunction bone(a, b, r, ramp, bias) {\n  limb(a, b, r * 0.68, r * 0.62, ramp, bias);\n  ball(a[0], a[1], r, r * 0.95, ramp, bias);\n  ball(b[0], b[1], r * 0.92, r * 0.88, ramp, bias);\n}\n// skull facing east at c. o: s scale, open jaw drop, eye open|rage|pain|shut|dead, glow [rim, body, heart], nojaw, ramp, crack\nfunction skull(c, ang, o) {\n  o = o || {};\n  const s = o.s || 1, ramp = o.ramp || BONE, T = xf([0, 0], ang, c[0], c[1]);\n  const R = (p) => { const q = T([p[0] * s, p[1] * s]); return [q[0], Math.max(0.4, q[1])]; }, m = (pts) => pts.map(R);\n  const eye = o.eye || 'open', glow = o.glow || ICE, drop = o.open === undefined ? 1 : o.open;\n  if (!o.nojaw) {\n    flat(m([[-4, -4], [10, -4.5], [9.6, -8 - drop], [-1, -8.6 - drop * 0.8]]), '#08060d', INK); // gullet\n    const j = (pts) => m(pts.map((p) => [p[0], p[1] - drop]));\n    mass(j([[-6, -3.4], [-2.6, -6.6], [1.4, -7.8], [10.6, -7.2], [10.4, -10.2], [7.6, -12.4], [1, -12], [-4.4, -8.6]]), ramp, { bias: -0.1 });\n    for (const x of [2.4, 5, 7.6]) { dot(...R([x, -7.4 - drop]), ramp[5]); dot(...R([x + 1.2, -7.4 - drop]), INK); }\n    stroke(j([[-3, -7.6], [1, -10.4], [6, -10.6]]), ramp[1]);\n  }\n  mass(m([[-11.6, 1], [-10.4, 7.4], [-5.4, 11.4], [2, 12.4], [8, 10.4], [11.4, 6], [11.8, 1], [10.2, -2], [10.6, -4.6], [8.4, -6.2], [0.6, -6.2], [-1.4, -4], [-5.4, -4.6], [-9.8, -2.8]]), ramp, { bias: 0.06 });\n  // temple hollow and cheek arch\n  flat(m([[-7.6, 1.4], [-4.8, 2.6], [-4.2, -0.6], [-6.8, -1.8]]), ramp[2], false);\n  stroke(m([[-6, -2.6], [-2.4, -2], [0, -3.8]]), ramp[1]);\n  // sockets\n  flat(m([[-3.2, 2.8], [1.6, 2], [4, 0.4], [3.2, -2.8], [0, -3.4], [-2.8, -1.6]]), '#0a0710', INK);\n  flat(m([[6.6, 0.6], [8.6, 2.2], [11, 2.8], [10.8, -1.6], [8.6, -2.8], [7, -1.4]]), '#0a0710', INK);\n  const lamp = (x, y, w) => {\n    if (eye === 'shut') { wire(m([[x - w, y], [x + w, y]]), glow[0]); return; }\n    if (eye === 'dead') return;\n    const h = eye === 'pain' ? 0.5 : eye === 'rage' ? 1.7 : 1.15;\n    flat(m([[x - w - 0.6, y], [x, y + h + 0.5], [x + w + 0.6, y + (eye === 'rage' ? 0.9 : 0)], [x, y - h - 0.4]]), glow[1], false);\n    dot(...R([x, y]), glow[2]); if (eye === 'rage') { dot(...R([x + 1.2, y + 0.2]), glow[2]); dot(...R([x - w - 1.6, y - 0.6]), glow[0]); }\n  };\n  lamp(0.4, -0.8, 1.5); lamp(8.8, -0.2, 1);\n  // heavy slanted brows give the glare\n  const f = eye === 'rage' ? 1 : eye === 'pain' ? -0.8 : 0.35;\n  wire(m([[-4.2, 4 + f], [1.6, 3.2], [5, 1.4 - f * 0.4]]), INK); wire(m([[6, 1.6 - f * 0.4], [8.4, 3.4], [11.4, 3.8 + f]]), INK);\n  stroke(m([[-4, 5.4 + f], [1.6, 4.6], [4.2, 3.2]]), ramp[5]); stroke(m([[7.6, 4.8], [10.4, 5 + f * 0.6]]), ramp[4]);\n  // nose and upper teeth\n  flat(m([[5.4, -1.8], [6.8, -4.4], [4.4, -4.2]]), '#0a0710', false);\n  for (const x of [1.4, 3.8, 6.2, 8.6]) { dot(...R([x, -5.6]), ramp[5]); dot(...R([x + 1.2, -5.6]), INK); }\n  if (o.crack !== false) { wire(m([[-3, 12], [-2, 8.6], [-4.4, 7], [-3.2, 4.8]]), ramp[1]); stroke(m([[-1.8, 11], [-0.8, 8.6]]), ramp[5]); }\n}\n// open ribcage over a dark hollow. base = lower spine, ang tilts it. o: s, ramp, core glow\nfunction ribs(base, ang, o) {\n  o = o || {};\n  const s = o.s || 1, ramp = o.ramp || BONE, T = xf([0, 0], ang, base[0], base[1]);\n  const R = (p) => { const q = T([p[0] * s, p[1] * s]); return [q[0], Math.max(0.6, q[1])]; }, m = (pts) => pts.map(R);\n  flat(m([[-7, 9], [-9, 18], [-4, 22], [6, 22], [11, 17], [10, 10], [5, 7], [-3, 6.4]]), '#0c0912', INK);\n  if (o.core) { const k = o.core; ball(...R([2.4, 13.4]), 4.6 * s, 4.2 * s, [INK, k[0], k[0], k[1], k[1], k[2]], 0.2, false); dot(...R([1.6, 14.6]), k[2]); dot(...R([3, 13.6]), k[2]); }\n  for (let i = 0; i < 6; i++) ball(...R([-5.4 + (i > 3 ? (i - 3) * 1.2 : 0), 1.4 + i * 4]), 2.7 * s, 2.2 * s, ramp, -0.12); // spine\n  const rib = (y, reach, r) => horn(m([[-6.4, y + 1], [-9.4, y - 1.6], [-4, y - 3.8], [reach * 0.5, y - 3.6], [reach, y - 0.8]]), r * s, ramp, { r1: 1 * s });\n  rib(20.6, 9.4, 1.9); rib(15.6, 10.4, 1.9); rib(10.8, 8.6, 1.7);\n  limb(R([9.6, 20.4]), R([8.8, 10]), 1.7 * s, 1.1 * s, ramp, 0.05); // breastbone\n  limb(R([-7, 21.4]), R([9, 21.8]), 1.8 * s, 1.8 * s, ramp, 0); // collar bone\n}\nfunction pelvis(c, ang, o) {\n  o = o || {};\n  const s = o.s || 1, ramp = o.ramp || BONE, T = xf([0, 0], ang, c[0], c[1]);\n  const R = (p) => { const q = T([p[0] * s, p[1] * s]); return [q[0], Math.max(0.5, q[1])]; }, m = (pts) => pts.map(R);\n  mass(m([[-10, 3], [-5, 5.4], [0, 2.6], [6, 4.8], [10, 2], [7, -3.4], [2, -2], [0, -5], [-3, -2], [-8, -3]]), ramp, { bias: -0.05 });\n  dot(...R([-4.4, 0.6]), INK); dot(...R([-3.4, 0.6]), INK); dot(...R([4.4, 0.4]), INK); stroke(m([[-8.4, 2.4], [-4.6, 3.8]]), ramp[5]);\n}\n// skeletal hand: a clenched knuckle block\nfunction hand(c, ramp, r) {\n  r = r || 3.4;\n  ball(c[0], c[1], r, r * 0.94, ramp, 0.04);\n  for (let i = -1; i <= 1; i++) { dot(c[0] + r * 0.45, c[1] + i * r * 0.52 - 0.3, ramp[1]); dot(c[0] + r * 0.05, c[1] + i * r * 0.52 + 0.2, ramp[5]); }\n}\n// bony foot: heel knob, instep and three clawed toes\nfunction boneFoot(f, ramp, s) {\n  s = s || 1;\n  const at = (x, y) => [f[0] + x * s, Math.max(0.6, f[1] + y * s)];\n  limb(at(0, 4.4), at(-1, 2), 2.4 * s, 2.4 * s, ramp, -0.05); ball(...at(-2.2, 2), 2.2 * s, 2 * s, ramp, -0.15);\n  for (const [x, y, r, b] of [[8.2, 3.6, 1.5, -0.3], [10.4, 1.4, 1.7, 0.05], [5.6, 0.9, 1.5, -0.1]]) { limb(at(0.4, 3), at(x, y), 1.9 * s, r * 0.7 * s, ramp, b); fang(at(x - 0.4, y), at(x + 3, Math.max(0, y - 1.6)), 1.1 * s, ramp, { tone: b < -0.2 ? 3 : 4 }); }\n}\n// a bare skeleton leg from hip to the planted/lifted foot [x, y]\nfunction boneLeg(hip, foot, l1, l2, ramp, r, s) {\n  const ankle = [foot[0], foot[1] + 4.4];\n  let k = ik(hip, ankle, l1, l2, 1);\n  k = [k[0], Math.max(3.4, k[1])];\n  bone(hip, k, r, ramp, 0); bone(k, ankle, r * 0.9, ramp, 0.05);\n  ball(k[0] + 0.8, k[1] + 0.2, r * 1.05, r * 1.05, ramp, 0.1); dot(k[0] + 0.2, k[1] + 1.2, ramp[5]);\n  boneFoot(foot, ramp, s);\n}\n// glowing orb: dark ring, body, hot heart\nfunction orb(c, r, glow, o) {\n  o = o || {};\n  if (r < 0.8) return;\n  ball(c[0], c[1], r, r, [INK, glow[0], glow[0], glow[1], glow[1], glow[2]], 0.18, o.ink);\n  if (r > 2) { ball(c[0] - r * 0.2, c[1] + r * 0.22, r * 0.42, r * 0.42, [glow[1], glow[2], glow[2], glow[2], '#ffffff', '#ffffff'], 0.4, false); }\n}\n// flying splinters, stone chips and dust\nfunction chips(list, ramp) { for (const [x, y, dx, dy, w] of list) spike([x, y], [x + dx, y + dy], w || 1.4, ramp || STONE, { bias: 0 }); }\n// stone burst thrown up where something heavy lands\nfunction burst(x, r, ramp) {\n  if (r < 1) return;\n  ramp = ramp || STONE;\n  for (const [dx, dy, s] of [[-1.1, 0.35, 0.5], [0.3, 0.3, 0.72], [1.45, 0.35, 0.42], [-0.35, 1.45, 0.34], [1.05, 1.85, 0.28], [-1.8, 1.25, 0.24]]) {\n    const q = Math.max(1.2, s * r), cx = x + dx * r, cy = Math.max(q * 0.75, dy * r);\n    rock([[cx - q, cy - q * 0.4], [cx - q * 0.3, cy + q * 0.8], [cx + q * 0.8, cy + q * 0.5], [cx + q, cy - q * 0.3], [cx + q * 0.1, cy - q * 0.75]], ramp, { bias: 0.1 });\n  }\n}\n// pointed wisp of soul fire rising from p\nfunction wisp(p, len, r, glow, lean) {\n  if (len < 2) return;\n  lean = lean || 0;\n  flame([p, [p[0] + lean * 0.4 - 1.4, p[1] + len * 0.5], [p[0] + lean, p[1] + len]], r, [glow[0], glow[1], glow[2]], {});\n}\n// weapon smear: a tapered arc from the raised position (p0, thin and broken) that ends on the striking edge (p1)\nfunction sweep(p0, c, p1, w, ramp) {\n  const path = [];\n  for (let i = 0; i <= 28; i++) { const t = i / 28, u = 1 - t; path.push([u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1]]); }\n  const box = boxOf(path);\n  part([box[0] - w, box[1] - w, box[2] + w, box[3] + w], (x, y) => {\n    const [d, s, dx, dy] = nearest(x, y, path), r = Math.max(0.7, w * Math.pow(s, 0.85));\n    if (d > r || (s < 0.34 && frac(s * 13) < 0.42)) return null;\n    const out = (c[0] - (p0[0] + p1[0]) / 2) * dx + (c[1] - (p0[1] + p1[1]) / 2) * dy;\n    return out > 0 && d > r * 0.45 ? ramp[5] : s > 0.55 && d < r * 0.5 ? ramp[3] : ramp[4];\n  }, false);\n}\n// a curling soul leaving a body: a wavering tongue with broken motes above it\nfunction soul(base, len, r, glow, phase) {\n  const at = (k) => [base[0] + Math.sin(k * 5.2 + phase) * len * 0.2 * (0.3 + k), base[1] + len * k];\n  flame([at(0), at(0.25), at(0.5), at(0.75), at(1)], r, [glow[0], glow[1], glow[2]], { pow: 0.7 });\n  for (const [k, q] of [[1.22, 1.7], [1.48, 1.1], [1.68, 0.7]]) { const p = at(k); ball(p[0], p[1], q, q, [glow[0], glow[0], glow[1], glow[1], glow[2], glow[2]], 0.2, false); }\n}\n\n// ---- shared limb, gait and crystal helpers -------------------------------------------------------\n// walk phase for one foot, u in 0..1 -> [x -1..1, lift 0..1]: planted 62.5% while sliding back, then recovered forward\nfunction step8(u) { u = frac(u); return u <= 0.625 ? [1 - (2 * u) / 0.625, 0] : [-1 + (2 * (u - 0.625)) / 0.375, Math.sin(Math.PI * (u - 0.625) / 0.375)]; }\nconst low = (p) => [p[0], Math.max(0.4, p[1])];\n// a limb drawn as one outlined silhouette along its joints, lit on the upper-left side\nfunction chain(pts, wid, ramp) {\n  const n = pts.length, nrm = pts.map((p, i) => {\n    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;\n    let v = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];\n    if (v[0] * LIGHT[0] + v[1] * LIGHT[1] * 0.6 < 0) v = [-v[0], -v[1]];\n    return v;\n  });\n  const side = (k) => pts.map((p, i) => [p[0] + nrm[i][0] * wid[i] * k, Math.max(0.4, p[1] + nrm[i][1] * wid[i] * k)]);\n  const d0 = [pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]], l0 = Math.hypot(d0[0], d0[1]) || 1;\n  const cap = [pts[0][0] + (d0[0] / l0) * wid[0] * 0.8, pts[0][1] + (d0[1] / l0) * wid[0] * 0.8];\n  flat([cap].concat(side(1), side(-1).reverse()), ramp[3], INK);\n  flat(side(0.82).concat(side(0.22).reverse()), ramp[4], false);\n  flat(side(-0.3).concat(side(-0.92).reverse()), ramp[2], false);\n}\n// jagged lightning along a list of points. cols = [body, halo, core]\nfunction bolt(list, w, cols) {\n  for (let i = 0; i + 1 < list.length; i++) limb(list[i], list[i + 1], w, w * 0.8, [INK, cols[0], cols[0], cols[0], cols[0], cols[0]], 0, cols[1] || false);\n  if (w > 0.8) wire(list, cols[2] || '#ffffff');\n}\nconst YBOLT = ['#ffd23a', '#6a3c06', '#fffbe0'];\nconst BBOLT = ['#4ab8ff', '#0e2c62', '#ecfbff'];\n// four-point glint\nfunction glint(c, r, col) { wire([[c[0] - r, c[1]], [c[0] + r, c[1]]], col); wire([[c[0], c[1] - r], [c[0], c[1] + r]], col); dot(c[0], c[1], '#ffffff'); }\n// one cut crystal: base centre, tip, half width. ramp dark -> light, two facets and a bright edge\nfunction crystal(a, b, w, ramp, o) {\n  o = o || {};\n  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, ox = (-dy / l) * w, oy = (dx / l) * w;\n  const s = (t, k) => low([a[0] + dx * t + ox * k, a[1] + dy * t + oy * k]);\n  const left = ox * LIGHT[0] + oy * LIGHT[1] > 0 ? 1 : -1;\n  flat([s(0, 0.8), s(0.68, 1), s(1, 0), s(0.68, -1), s(0, -0.8), s(-0.06, 0)], ramp[2], o.ink);\n  flat([s(0.02, 0.62 * left), s(0.66, 0.82 * left), s(0.96, 0), s(0.62, 0.1 * left), s(0.02, 0.08 * left)], ramp[4], false);\n  flat([s(0.04, -0.2 * left), s(0.62, -0.08 * left), s(0.66, -0.7 * left), s(0.04, -0.6 * left)], ramp[o.dim ? 2 : 3], false);\n  if (l > 8) stroke([s(0.12, 0.34 * left), s(0.66, 0.4 * left)], ramp[5]);\n  if (o.spark) dot(...s(0.72, 0.3 * left), '#ffffff');\n}\n// prism ramps (crease .. glint)\nconst AMETH = ['#160a36', '#2e1670', '#4a2aa6', '#7248d4', '#a87cf4', '#e4ccff'];\nconst AMETHF = ['#0e0626', '#1e0e4c', '#2e1670', '#4a2aa6', '#7248d4', '#a87cf4'];\nconst AQUA = ['#04243a', '#075a80', '#0e8cb4', '#2cc2dc', '#8aecf4', '#eaffff'];\nconst ROSE = ['#3a0626', '#7a104c', '#b82474', '#e84a9e', '#ff94c8', '#ffe0ee'];\nconst TOPAZ = ['#3a1c04', '#7c4606', '#b8760c', '#eaa81c', '#ffd45a', '#fff4b8'];\nconst EMER = ['#042a14', '#0a5c2c', '#149048', '#36c46a', '#86eca0', '#e0ffe4'];\n\n// ---- Astralhollow additions --------------------------------------------------\n// Ramps are 6 steps dark to light: [crease, shadow, mid-dark, mid, light, glint]. Tuned from the live Astralhollow art\n// and lifted so they stand off the dark teal ground.\nconst NEB = ['#0d0624', '#2a1268', '#43209a', '#6636c8', '#9666ee', '#cdaaff'];\nconst NEBF = ['#09041a', '#1c0c48', '#2a1268', '#43209a', '#6636c8', '#9666ee'];\nconst LILAC = ['#251a3e', '#74609e', '#a08cc8', '#c9b8ea', '#eadfff', '#ffffff'];\nconst STARG = ['#05243a', '#0a5878', '#118aac', '#2ec4dc', '#8cf0f6', '#f0ffff'];\nconst STARGF = ['#031828', '#073a54', '#0a5878', '#118aac', '#2ec4dc', '#8cf0f6'];\nconst MAGPR = ['#2a0636', '#5e1274', '#8e22aa', '#c244dc', '#ee86ff', '#fcdcff'];\nconst AMBR = ['#2a1002', '#6c3404', '#a85a08', '#de8a12', '#ffbe36', '#ffec9c'];\nconst AMBRF = ['#1c0a01', '#462002', '#6c3404', '#9a5208', '#c87810', '#eea828'];\nconst CHIT = ['#0a0814', '#1e1a36', '#322c56', '#4c447c', '#7268a8', '#a89edc'];\nconst CHITF = ['#06050e', '#121022', '#1e1a36', '#2c264c', '#443c70', '#665c98'];\nconst BARK = ['#120a08', '#362016', '#573422', '#7e4e30', '#ab7446', '#dca66e'];\nconst BARKF = ['#0c0705', '#22140e', '#362016', '#4e2e1e', '#6c422a', '#92603c'];\nconst LEAF = ['#04180e', '#0c3a22', '#145e32', '#228844', '#46b658', '#9ce47c'];\nconst LEAFF = ['#03100a', '#072416', '#0c3a22', '#12542c', '#1c723a', '#34944a'];\nconst SLAG = ['#0e0b1a', '#251f3c', '#3c345c', '#5a5082', '#8478ae', '#bcb0dc'];\nconst SLAGF = ['#080611', '#161226', '#251f3c', '#383056', '#524878', '#74689c'];\nconst RIME = ['#061636', '#10386e', '#1c62a8', '#3a94d8', '#80c8f4', '#e6f8ff'];\nconst RIMEF = ['#040f26', '#0a2450', '#10386e', '#1a5894', '#2e7cbe', '#58a8e0'];\nconst STMET = ['#0b1024', '#202c4e', '#34487a', '#526ca6', '#829ed4', '#d0e2ff'];\nconst STMETF = ['#070a18', '#141c34', '#202c4e', '#304070', '#465c92', '#6884b8'];\nconst BRONZE = ['#241004', '#5a2e0c', '#8e5016', '#c47a24', '#f0ac44', '#ffe49a'];\nconst SUNG = ['#2a1a02', '#7a5006', '#b8840e', '#eab424', '#ffe05c', '#fffbd0'];\n// glow colours [rim, body, heart]\nconst STARLT = ['#c88a14', '#ffd84a', '#fffbe0'];\nconst NOVA = ['#8a22b4', '#e86aff', '#ffe6ff'];\nconst CORE = ['#b8320c', '#ff8420', '#ffe48c'];\nconst FROSTG = ['#1470b0', '#52d4ff', '#eaffff'];\n// four-point starlight burst of growing size\nfunction starburst(c, r, cols) {\n  if (r < 1) return;\n  flat([[c[0] - r, c[1]], [c[0] - r * 0.24, c[1] + r * 0.24], [c[0], c[1] + r], [c[0] + r * 0.24, c[1] + r * 0.24], [c[0] + r, c[1]], [c[0] + r * 0.24, c[1] - r * 0.24], [c[0], c[1] - r], [c[0] - r * 0.24, c[1] - r * 0.24]].map(low), cols[1], cols[0]);\n  if (r > 2) ball(c[0], c[1], r * 0.3, r * 0.3, [INK, cols[2], cols[2], cols[2], cols[2], cols[2]], 0, false);\n}\n\n// Meteor Golem: a hunched brute of cratered, faceted meteor stone split by molten seams, violet crystals growing\n// from its shoulders, two boulder fists with stone knuckles, a low head sunk between them with a jagged brow, one\n// burning visor slit and a molten jaw, and three pebbles caught in its pull. It brings both fists down in a slam.\nconst P = { dx: 0, dy: 0, lean: 0, hd: [0, 0], na: 'rest', fa: 'rest', nf: [0, 0], ff: [0, 0], core: 1, jaw: 0.3, eye: 'open', orbit: 0, slam: 0, flash: 0, die: 0, bob: 0 };\nconst POSES = {\n  idle: [\n    { orbit: 0, core: 1 }, { dy: 0.5, core: 1, bob: 0.8, hd: [0.2, 0.4] }, { dy: 1, core: 2, bob: 1.4, hd: [0.3, 0.7], jaw: 0.5 },\n    { dy: 0.5, core: 2, bob: 0.8, eye: 'shut' }, { dy: -0.2, core: 1, bob: -0.8, hd: [0.2, -0.5] }, { dy: -0.5, core: 2, bob: -1.4, hd: [0.4, -0.9], jaw: 0.7 },\n  ],\n  walk: [],\n  attack: [\n    { dx: -1, dy: -3, lean: 0.04, na: 'wind', fa: 'wind', eye: 'rage', core: 2, jaw: 0.6 },\n    { dx: -3, dy: -1, lean: 0.12, na: 'lift', fa: 'lift', eye: 'rage', core: 2, jaw: 0.9 },\n    { dx: -4, dy: 1, lean: 0.18, na: 'high', fa: 'high', eye: 'rage', core: 3, jaw: 1.2 },\n    { dx: 6, dy: -7, lean: -0.24, na: 'slam', fa: 'slam', eye: 'rage', core: 3, jaw: 1.3, slam: 1, nf: [5, 0] },\n    { dx: 6, dy: -8, lean: -0.26, na: 'slam', fa: 'slam', eye: 'rage', core: 3, jaw: 1, slam: 2, nf: [5, 0] },\n    { dx: 5, dy: -7, lean: -0.22, na: 'slam', fa: 'slam', eye: 'rage', core: 2, jaw: 0.7, slam: 3, nf: [5, 0] },\n    { dx: 2, dy: -3, lean: -0.08, na: 'wind', fa: 'rest', core: 1, jaw: 0.4, nf: [2, 2] },\n    { dy: -0.4, core: 1 },\n  ],\n  hurt: [\n    { dx: -2, dy: 0, lean: 0.2, hd: [-3, 2], na: 'flung', fa: 'flung', eye: 'pain', flash: 1, jaw: 1.2, core: 3 },\n    { dx: -5, dy: -3, lean: 0.08, hd: [-2, 0], na: 'wind', fa: 'flung', eye: 'pain', jaw: 1, core: 2, nf: [-5, 0] },\n    { dx: -4, dy: -4, lean: -0.05, hd: [0, -1], na: 'rest', fa: 'wind', eye: 'pain', jaw: 0.6, nf: [-3, 0] },\n    { dx: -2, dy: -1, eye: 'rage', jaw: 0.4, core: 2 },\n  ],\n  die: [\n    { dx: -2, dy: 0, lean: 0.22, hd: [-3, 3], na: 'flung', fa: 'flung', eye: 'pain', flash: 1, jaw: 1.2, core: 3 },\n    { dx: -3, dy: -2, lean: 0.12, hd: [-2, 1], na: 'lift', fa: 'flung', eye: 'pain', jaw: 1.3, core: 3 },\n    { die: 2, dx: -2, dy: -10, lean: -0.1, hd: [1, -3], na: 'sag', fa: 'sag', eye: 'pain', jaw: 1, core: 2 },\n    { die: 3, dx: -2, dy: -15, lean: -0.22, hd: [2, -6], na: 'sag', fa: 'sag', eye: 'shut', jaw: 0.8, core: 1 },\n    { die: 4 }, { die: 5 }, { die: 6 }, { die: 7 },\n  ],\n};\nfor (let f = 0; f < 8; f++) {\n  const a = step8(f / 8), b = step8(f / 8 + 0.5);\n  POSES.walk.push({ dy: [-0.6, 0.2, 0.4, 0.2, -0.6, 0.2, 0.4, 0.2][f], lean: -0.04, nf: [a[0] * 7, a[1] * 4.6], ff: [b[0] * 7, b[1] * 4.6], na: 'swing', fa: 'swingF', orbit: f, core: [1, 1, 2, 2, 1, 1, 2, 2][f], jaw: 0.35,\n    swing: Math.round(a[0] * 100) / 100 });\n}\nObject.assign(P, POSES[C][F]);\nMK = 0.96; MOX = -1; LIFT = 0.24;\nconst rubble = P.die >= 4;\nconst ROCK = ['#120e22', '#362c5a', '#564a82', '#7c6cae', '#a896d8', '#dcd2f8'];\nconst ROCKF = ['#0b0816', '#221c3a', '#362c5a', '#4e4276', '#6e609c', '#988ac4'];\nconst B = xf([-4, 24], P.lean, P.dx, P.dy);\nconst mp = (pts) => pts.map(B).map(low);\nconst lit = P.die >= 5 ? 0 : P.core;\nconst HOT = lit >= 3 ? ['#e85a0c', '#ffae30', '#fff2b0'] : lit >= 2 ? ['#c8440c', '#ff9020', '#ffd870'] : ['#9a300c', '#e86a14', '#ffb44a'];\n\n// a boulder: faceted outline with an inset front face\nfunction boulder(pts, ramp, o) { rock(pts.map(low), ramp, Object.assign({ k: 0.6, off: [-0.9, 1] }, o || {})); }\n// impact crater: a shadowed bowl with a lit lower lip\nfunction crater(c, rx, ry, ramp) {\n  ball(c[0], c[1], rx, ry, [INK, ramp[1], ramp[1], ramp[2], ramp[2], ramp[3]], -0.2, ramp[1]);\n  stroke([[c[0] - rx - 0.6, c[1] - ry * 0.3], [c[0], c[1] - ry - 0.8], [c[0] + rx + 0.4, c[1] - ry * 0.2]].map(low), ramp[5]);\n}\n// molten seam: dark lips around a hot thread\nfunction seam(pts, w) {\n  const q = pts.map(low);\n  if (!lit) { stroke(q, '#1c1024'); return; }\n  stroke(q.map((p) => [p[0] + 1, p[1]]), '#3a0e10'); stroke(q.map((p) => [p[0] - 1, p[1]]), '#3a0e10');\n  stroke(q, HOT[1]);\n  if (w > 1) { stroke(q.map((p) => [p[0], p[1] + 1]), HOT[0]); stroke([q[0], lp(q[0], q[1], 0.7)], HOT[2]); }\n}\nfunction shards(base, list, far) {\n  for (const [dx, dy, tx, ty, w] of list) crystal(low([base[0] + dx, base[1] + dy]), low([base[0] + tx, base[1] + ty]), w, far ? MAGPR.map((c, i) => MAGPR[Math.max(0, i - 2)]) : MAGPR, { dim: far || !lit, spark: !far && lit > 1 });\n}\nfunction leg(far) {\n  const ramp = far ? ROCKF : ROCK, p = far ? P.ff : P.nf;\n  const hip = low(B(far ? [4, 26] : [-14, 24])), foot = [(far ? 12 : -15) + p[0], p[1]];\n  const knee = ik(hip, [foot[0] - 1, foot[1] + 7], 10.4, 10, 1); knee[1] = Math.max(6, knee[1]);\n  chain([hip, low(knee), low([foot[0] - 1, foot[1] + 6])], [far ? 6.4 : 7.4, far ? 5.4 : 6.2, far ? 5 : 5.8], ramp);\n  boulder([[knee[0] - 4, knee[1] - 2], [knee[0] - 1, knee[1] + 4], [knee[0] + 5, knee[1] + 3], [knee[0] + 6, knee[1] - 2], [knee[0] + 1, knee[1] - 4]], ramp);\n  boulder([[foot[0] - 8, foot[1] + 0.4], [foot[0] - 7, foot[1] + 6], [foot[0] - 1, foot[1] + 8.4], [foot[0] + 6, foot[1] + 6.6], [foot[0] + 9.6, foot[1] + 2], [foot[0] + 9, foot[1] + 0.4]], ramp);\n  for (const x of [2.6, 6.4]) wire([low([foot[0] + x, foot[1] + 3.6]), low([foot[0] + x + 0.8, foot[1] + 0.8])], INK);\n  if (!far) seam([[foot[0] - 4, foot[1] + 6], [foot[0] - 1, foot[1] + 3.6], [foot[0] - 2, foot[1] + 1]], 1);\n}\n// arm targets in body space: [elbow, fist]\nconst ARM = {\n  rest: { n: [[-26, 32], [-27, 13]], f: [[28, 38], [34, 20]] },\n  wind: { n: [[-30, 38], [-22, 20]], f: [[28, 46], [33, 30]] },\n  lift: { n: [[-30, 52], [-18, 68]], f: [[27, 56], [24, 68]] },\n  high: { n: [[-24, 60], [-4, 74]], f: [[24, 62], [14, 76]] },\n  slam: { n: [[8, 38], [27, 12]], f: [[36, 40], [46, 14]] },\n  flung: { n: [[-34, 44], [-38, 26]], f: [[34, 48], [40, 34]] },\n  sag: { n: [[-26, 26], [-24, 8]], f: [[28, 28], [34, 11]] },\n  swing: { n: [[-27, 33], [-25, 14]], f: [[28, 38], [33, 21]] },\n  swingF: { n: [[-27, 33], [-25, 14]], f: [[28, 38], [33, 21]] },\n};\nfunction arm(far) {\n  const ramp = far ? ROCKF : ROCK;\n  const sh = low(B(far ? [16, 48] : [-18, 46]));\n  const key = far ? P.fa : P.na;\n  let [el, fist] = ARM[key][far ? 'f' : 'n'];\n  if (key === 'swing') { const s = -(P.swing || 0); el = [el[0] + s * 2.4, el[1]]; fist = [fist[0] + s * 5.4, fist[1] + Math.abs(s) * 1.6]; }\n  if (key === 'swingF') { const s = P.swing || 0; el = [el[0] + s * 2, el[1]]; fist = [fist[0] + s * 4.4, fist[1] + Math.abs(s) * 1.4]; }\n  const E = low(B(el)), H_ = P.na === 'slam' ? low([fist[0] + P.dx * 0.4, far ? 11.4 : 10.4]) : low(B(fist));\n  chain([sh, E, lp(E, H_, 0.7)], [far ? 5.6 : 6.6, far ? 4.6 : 5.4, 4.6], ramp);\n  // stone plates ride the upper arm and forearm\n  for (const [a, b, t, r2] of [[sh, E, 0.52, 5.4], [E, H_, 0.42, 5]]) { const q = lp(a, b, t), z = far ? r2 * 0.86 : r2; boulder([[q[0] - z, q[1] - z * 0.3], [q[0] - z * 0.5, q[1] + z * 0.8], [q[0] + z * 0.6, q[1] + z * 0.9], [q[0] + z, q[1]], [q[0] + z * 0.2, q[1] - z * 0.85]], ramp, { bias: 0.02 }); }\n  boulder([[E[0] - 6, E[1] - 3], [E[0] - 4, E[1] + 5], [E[0] + 3, E[1] + 6], [E[0] + 7, E[1] + 1], [E[0] + 3, E[1] - 5]], ramp);\n  // the boulder fist with stone knuckles\n  const r = far ? 9.4 : 11.4, at = (x, y) => [H_[0] + x * r, Math.max(0.5, H_[1] + y * r)];\n  boulder([at(-1, -0.3), at(-0.86, 0.62), at(-0.2, 1.02), at(0.64, 0.82), at(1.06, 0.12), at(0.86, -0.72), at(0.06, -0.96), at(-0.72, -0.84)], ramp, { bias: far ? -0.06 : 0.04 });\n  for (const [x, y] of [[0.66, -0.6], [0.2, -0.82], [-0.28, -0.8]]) boulder([at(x - 0.24, y - 0.2), at(x - 0.2, y + 0.22), at(x + 0.18, y + 0.24), at(x + 0.28, y - 0.18), at(x + 0.04, y - 0.34)], ramp, { bias: 0.1, k: 0.5 });\n  if (!far) { crater(at(-0.36, 0.3), 2.8, 2.2, ramp); seam([at(0.1, 0.86), at(0.3, 0.3), at(0.04, -0.04), at(0.4, -0.3)], lit > 1 ? 2 : 1); }\n}\nfunction torso() {\n  const T = (pts) => mp(pts);\n  boulder(T([[-17, 22], [-15, 32], [-4, 34], [10, 31], [13, 23], [2, 17], [-10, 17]]), ROCKF, { bias: 0.14 });\n  boulder(T([[-27, 38], [-25, 52], [-15, 62], [0, 65], [14, 59], [22, 47], [18, 33], [4, 28], [-14, 29]]), ROCK, { k: 0.66, c: B([-3, 46]) });\n  // chest plates framing the furnace\n  boulder(T([[-24, 42], [-22, 53], [-10, 56], [-3, 48], [-8, 37], [-19, 35]]), ROCK, { bias: 0.08 });\n  boulder(T([[7, 49], [13, 56], [20, 48], [17, 37], [8, 34], [4, 41]]), ROCK, { bias: -0.04 });\n  // molten heart in a jagged split\n  flat(T([[-3, 49], [3, 54], [6, 47], [10, 43], [5, 40], [6, 33], [1, 36], [-4, 31], [-3, 39], [-9, 41], [-4, 44]]), '#26080c', INK);\n  if (lit) {\n    flat(T([[-1.4, 47.6], [2.4, 51], [4.4, 46], [7, 43], [3, 40.4], [3.4, 35.4], [0.6, 38], [-2.4, 34.4], [-1.4, 40], [-5.6, 41.6], [-2.2, 43.6]]), HOT[0], false);\n    orb(low(B([0.6, 43])), 2.4 + lit * 0.9, HOT, { ink: false });\n  }\n  seam(T([[-9, 41], [-16, 40], [-19, 35]]), lit > 1 ? 2 : 1); seam(T([[10, 43], [15, 40], [20, 43]]), 1); seam(T([[3, 54], [1, 60], [5, 64]]), 1); seam(T([[-4, 31], [-10, 28], [-12, 22]]), 1);\n  crater(low(B([-16, 48])), 3.6, 2.8, ROCK); crater(low(B([13, 49])), 2.2, 1.8, ROCK); crater(low(B([-7, 58])), 2.4, 1.8, ROCK);\n}\nfunction head() {\n  const c = low(B([21 + P.hd[0], 57 + P.hd[1]])), a = P.lean * 0.4;\n  const R = (p) => low(xf([0, 0], a, c[0], c[1])(p)), m = (pts) => pts.map(R);\n  const open = P.jaw * 4;\n  // molten maw between brow and jaw\n  flat(m([[-4, -2], [10, -2], [9, -6 - open], [-2, -6 - open]]), '#1a0408', INK);\n  if (lit && P.jaw > 0.3) { flat(m([[-1, -3.4], [8, -3.4], [7, -4.6 - open * 0.6], [0, -4.6 - open * 0.6]]), HOT[0], false); stroke(m([[0, -3.8], [7, -3.8]]), HOT[2]); }\n  boulder(m([[-5, -5 - open], [-2, -4.4 - open], [4, -5.4 - open], [11, -4 - open], [9.6, -9.4 - open], [2, -11 - open], [-4, -9.4 - open]]), ROCK, { bias: -0.1 });\n  for (const x of [1, 4.8, 8.6]) fang(R([x, -5 - open]), R([x + 0.6, -1.6 - open * 0.7]), 1.2, ROCK, { tone: 5 });\n  boulder(m([[-8, -1], [-6, 8], [1, 11.4], [9, 8.4], [13, 2], [10, -2.4], [-3, -3]]), ROCK, { bias: 0.1 });\n  for (const x of [2.6, 7]) fang(R([x, -1.8]), R([x - 0.4, -5.4]), 1.3, ROCK, { tone: 5 });\n  // one visor slit under a jagged brow\n  flat(m([[-3, 3.6], [4, 3], [12.4, 2.4], [11, -0.2], [3, 0], [-3.4, 1.2]]), '#12040a', INK);\n  const state = P.eye === 'rage' ? 'open' : P.eye;\n  if (lit) glare(R([5, 1.6]), 5.4, 1.9, a - 0.16, P.eye === 'rage' ? ['#ff7a14', '#ffe48c', '#ffffff'] : ['#ff8420', '#ffc450', '#fff6d0'], state, { lid: INK });\n  flat(m([[-7, 4.4], [-2, 8.4], [2, 5.2], [5, 7.6], [9, 4.6], [14, 4.4], [12.4, 2.6], [4, 3.2], [-4, 3]]), ROCKF[2], INK);\n  stroke(m([[-5.4, 5], [-2, 7.4], [1.4, 5]]), ROCK[4]); stroke(m([[5.6, 6.4], [8.6, 4.2], [12, 3.8]]), ROCK[4]);\n  shards(c, [[-3, 9, -8, 18, 2.2], [2, 10, 1, 17, 1.7]], false);\n}\nfunction pebbles(front) {\n  if (rubble || P.die >= 2) return;\n  const list = [[0, 1], [2.1, 0.72], [4.2, 0.86]];\n  for (const [off, s] of list) {\n    const t = C === 'walk' ? off + (P.orbit / 8) * Math.PI * 2 : off + (P.bob || 0) * 0.14;\n    if ((Math.sin(t) < 0.1) !== front) continue;\n    const x = -3 + Math.cos(t) * 40, y = 40 + Math.sin(t) * 9 + (off % 2) * 9;\n    const r = 3.4 * s;\n    boulder([[x - r, y], [x - r * 0.4, y + r], [x + r * 0.7, y + r * 0.7], [x + r, y - r * 0.3], [x, y - r]], ROCK, { bias: front ? 0.06 : -0.1 });\n    dot(x - 0.6, y, HOT[1]);\n  }\n}\n\nif (!rubble) {\n  pebbles(false);\n  shards(B([10, 58]), [[-2, -1, 3, 14, 3], [4, -4, 14, 7, 2.4]], true);\n  arm(true);\n  leg(true);\n  torso();\n  shards(B([-18, 57]), [[0, -1, -8, 17, 4], [-5, -4, -19, 7, 3.2], [6, 1, 6, 15, 2.8], [-7, -8, -20, -5, 2.2]], false);\n  boulder(mp([[-31, 44], [-28, 55], [-17, 60], [-8, 54], [-10, 42], [-22, 39]]), ROCK, { bias: 0.1 });\n  crater(low(B([-22, 51])), 3.2, 2.4, ROCK);\n  leg(false);\n  head();\n  arm(false);\n  pebbles(true);\n  if (P.slam) {\n    // shock thrown out by both fists\n    if (P.slam === 1) { burst(24, 4, ROCK); burst(54, 4.4, ROCK); sweep([10, 82], [64, 70], [48, 26], 5.4, ['#8a2a0c', '#c8440c', '#ff9020', '#ffc450', '#ffe48c', '#fffbe0']); }\n    if (P.slam === 2) { burst(60, 4.6, ROCK); burst(26, 3, ROCK); for (const [x, y, dx, dy] of [[50, 14, 7, 12], [62, 8, 11, 7], [40, 16, -1, 12], [20, 10, -9, 9]]) spike([x, y], [x + dx, y + dy], 2.2, ROCK, {}); }\n    if (P.slam === 3) { for (const [x, y] of [[61, 4], [68, 12], [20, 5], [55, 20]]) boulder([[x - 2, y], [x, y + 2.4], [x + 2.4, y + 0.6], [x + 0.6, y - 1.6]], ROCK, {}); }\n    if (P.slam < 3) seam([[14, 1.6], [28, 2.6], [40, 1.2], [56, 2.2], [70, 1]], P.slam === 1 ? 2 : 1);\n  }\n} else {\n  // the pull lets go: a heap of meteor stones and snapped crystals\n  const k = P.die, s = k === 4 ? 1 : 0;\n  boulder([[-6, 14 + s * 7], [2, 24 + s * 7], [13, 22 + s * 6], [18, 14 + s * 5], [9, 7 + s * 4], [-3, 8 + s * 4]], ROCKF, { bias: 0.1 });\n  boulder([[-27, 1], [-26, 12], [-14, 21], [-1, 19], [6, 9], [2, 1]], ROCK, { k: 0.66 });\n  crater([-17, 11], 3.8, 2.8, ROCK); seam([[-8, 18], [-6, 11], [-10, 7], [-5, 2]], 2);\n  boulder([[2, 1], [3, 12], [13, 17], [24, 11], [23, 1]], ROCK, { bias: -0.08 });\n  crater([15, 9], 2.6, 2, ROCK);\n  // fists rolled apart\n  for (const [x, r] of [[-36, 9], [35, 8]]) { boulder([[x - r, 1], [x - r * 0.9, r * 1.1], [x - r * 0.1, r * 1.6], [x + r * 0.8, r * 1.2], [x + r, r * 0.3], [x + r * 0.5, 0.6]], ROCK, { bias: x < 0 ? 0.04 : -0.06 }); crater([x - 2, r * 0.9], 2.2, 1.8, ROCK); }\n  boulder([[44, 1], [45, 6], [51, 7], [53, 1]], ROCKF, { bias: 0.1 }); boulder([[-50, 1], [-48, 5.4], [-44, 4], [-44, 1]], ROCKF, { bias: 0.1 });\n  // the head lies on its side in front\n  boulder([[16, 1], [17, 11], [25, 15], [34, 10], [32, 1]], ROCK, { bias: 0.08 });\n  flat([[19, 8.4], [31, 6.4], [30, 4.4], [19.4, 5.6]], '#12040a', INK);\n  if (k === 4) stroke([[22, 6.8], [28, 5.8]], '#c8440c');\n  flat([[16.4, 9.4], [24, 13], [27, 9], [32, 10], [30.4, 7], [19, 9]], ROCKF[2], INK);\n  shards([-22, 14], [[0, -2, -9, 12, 3.4], [6, 0, 8, 13, 2.8]], false);\n  shards([12, 13], [[0, -2, 5, 10, 2.4]], false);\n  crystal([-46, 1.4], [-58 + 6, 4], 2.2, MAGPR, { dim: k > 5 });\n  if (k === 4) { orb([-1, 5], 3.4, HOT, { ink: false }); burst(-48, 3, ROCK); burst(50, 3, ROCK); }\n  if (k === 5) { for (const [x, y] of [[-12, 28], [4, 32], [-26, 25]]) glint([x, y], 1.8, '#ff9020'); puff(-42, 22, 2.6, DUST); puff(30, 22, 3, DUST); }\n  if (k === 6) { for (const [x, y] of [[-14, 37], [6, 42]]) glint([x, y], 1, '#e86a14'); puff(-44, 28, 2, DUST); puff(32, 28, 2, DUST); }\n}\nfinish(P.flash, true);\n"
+    }
+  ],
+  "clips": [
+    {
+      "id": "idle",
+      "name": "idle",
+      "fps": 10,
+      "loop": "forward",
+      "frameCount": 6,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {
+        "intensity": 1
+      },
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -39,
+          -72,
+          81,
+          73
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "walk",
+      "name": "walk",
+      "fps": 10,
+      "loop": "forward",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -39,
+          -72,
+          81,
+          73
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "attack",
+      "name": "attack",
+      "fps": 10,
+      "loop": "once",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [
+        {
+          "frame": 3,
+          "name": "attack_contact"
+        }
+      ],
+      "boxes": {
+        "hurtbox": [
+          -39,
+          -72,
+          81,
+          73
+        ]
+      },
+      "frameBoxes": {
+        "3": {
+          "hitbox": [
+            11,
+            -54,
+            68,
+            54
+          ]
+        },
+        "4": {
+          "hitbox": [
+            11,
+            -54,
+            68,
+            54
+          ]
+        }
+      },
+      "smear": null
+    },
+    {
+      "id": "hurt",
+      "name": "hurt",
+      "fps": 10,
+      "loop": "once",
+      "frameCount": 4,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -39,
+          -72,
+          81,
+          73
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "die",
+      "name": "die",
+      "fps": 10,
+      "loop": "once",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {},
+      "frameBoxes": {},
+      "smear": null
+    }
+  ],
+  "postProcess": {
+    "outline": {
+      "mode": "none",
+      "connectivity": 4,
+      "color": "#18182a",
+      "crease": true
+    },
+    "shading": {
+      "dither": "none",
+      "rimLight": false,
+      "lightDir": [
+        -0.55,
+        -0.7,
+        0.45
+      ]
+    },
+    "cleanup": {
+      "removeOrphans": false,
+      "removeJaggies": false
+    },
+    "quantize": {
+      "enabled": false,
+      "maxColors": 64
+    },
+    "seamlessTile": false
+  },
+  "packId": null,
+  "brief": "Valhalla Astralhollow enemy Meteor Golem: a hunched brute of cratered, faceted slate-violet meteor stone split by molten orange seams, violet crystals on its shoulders, two boulder fists, a low head with a jagged brow, one burning visor slit and a molten jaw, and pebbles caught in its pull; palette the live slate violet, magenta and orange. Mean and unique, never cute, no blush.\nDESIGN reference: the live Meteor Golem (keep its identity and palette; its soft dithered round-blob look is not a quality target). STYLE reference: the saved Valhalla human assassin (crisp dark contours, hard cel bands, sculpted forms, restrained highlights), a style target only, never a color source.\nNative game fit: 136x112, anchor (56,106), east only (the game mirrors it for west), idle6/walk8/attack8/hurt4/die8 at 10/10/10/10/10 fps. Idle plays 0,1,2,1,0,5 and key 3 is the blink. Walk is a heavy grounded two-footed tread with swinging fists and one pebble orbit per cycle, one complete eight-key loop (steady body) meant for the sequential walk mode (walkCycles); the older public selector would show only keys 2-4. Attack windup 0-2, contact at 3, follow-through 4-5, recovery 6-7; hurt key 0 is a hit flash; death: sags, the pull lets go and it comes apart into a low heap of meteor stones and snapped crystals as the glow dies; die key 7 holds through the corpse fade."
+}

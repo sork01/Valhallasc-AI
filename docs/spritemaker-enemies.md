@@ -1,5 +1,23 @@
 # SpriteMaker enemy artwork — 1.16.1 candidate
 
+## Astralhollow (2026-11-30, silent update)
+
+The five Astralhollow monsters (Void Moth, Crystalwyrm, Orbit Beetle, Eclipse Dryad, Meteor Golem) and the three elites
+(Cometmaw, Eclipse Queen, Orbit Warden) are pinned SpriteMaker projects (banks `astral`, `astralelites`), bringing the
+registry to 70 sheets from 67 projects and 65 sequential walk cycles. Native frames, anchors and the 10 fps clip rates
+are unchanged. Health-bar tops change: voidmoth 76→85, crystalwyrm 67→61, orbitbeetle 68→67, eclipsedryad 87→89,
+meteorgolem 74→73, cometmaw 97→87, eclipsequeen 131→144, orbitwarden 153→161. Idle hitboxes follow the new
+silhouettes. Names, stats, scales and encounter rules are unchanged.
+
+The Void Moth flies: it stays at least 12 px above the anchor row in every living key and lands when it dies
+(`tests/spritemaker-enemies.py`). The Orbit Beetle no longer rolls onto its back (owner art rule: never rotate a
+creature over); its wing cases split open. The ordinary dryad wears a broken crescent eclipse, the Queen a total one.
+`astral_slime_redraw.py` and `astral_elite_redraw.py` (and so `make_astral_sprites.py`) export and verify the pinned
+sources and refuse build/refresh; `astral_slime_redraw` stays importable for the many later makers.
+`tests/astral-slime-art.cjs` now runs the shared SpriteMaker contract for both banks. `rollback_astral_art.py` restores
+pre-SpriteMaker art and was not run. The Ember Grave Cross guardian was already redrawn. A few corpse keys lose up to
+three pixel rows at the floor line. Editable sources: SpriteMaker `data/exports/astralhollow-20261130/`.
+
 Branch `feat/spritemaker-zone-enemies`, based on `83a697bc` (1.15.16).
 The owner requested installation of the new SpriteMaker enemy projects in
 Greenmeadow, Emberfall Crags, Rimeveil, Gloamfen and the Undervault.

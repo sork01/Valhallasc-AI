@@ -3132,6 +3132,414 @@
       },
       "walkCycle": true,
       "atlasSha256": "870d220d0a953806ab57355adb502dede0840469913bff2cc6b84d59bec9ba96"
+    },
+    {
+      "bank": "astral",
+      "kind": "voidmoth",
+      "atlas": "astral_voidmoth.png",
+      "project": "spr_mx36j76t_wfjyn",
+      "variant": null,
+      "updatedAt": "2026-11-30T11:44:38.215Z",
+      "projectSha256": "a209253b6690db29d272c9f5cd5b1108b8e4e8c8fa7873cb2d8c61ccdeed3fc8",
+      "frame": [
+        132,
+        98
+      ],
+      "anchor": [
+        54,
+        92
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "07166807a207703a422abf00174ab83f7a374ea73cab36c1da8f141abbe3fc1f"
+    },
+    {
+      "bank": "astral",
+      "kind": "crystalwyrm",
+      "atlas": "astral_crystalwyrm.png",
+      "project": "spr_mx36j7nj_vgjhr",
+      "variant": null,
+      "updatedAt": "2026-11-30T11:23:20.216Z",
+      "projectSha256": "37b9bc41c9a5599ae6a9bbcd81af2a69d45d1f0847b77975f9451074c17d511e",
+      "frame": [
+        148,
+        100
+      ],
+      "anchor": [
+        60,
+        94
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "40608222d5785f489744c364cca3dc512b9d77a3040667e16a5ad1094da2fe63"
+    },
+    {
+      "bank": "astral",
+      "kind": "orbitbeetle",
+      "atlas": "astral_orbitbeetle.png",
+      "project": "spr_mx36j7z3_h1e1v",
+      "variant": null,
+      "updatedAt": "2026-11-30T11:23:20.604Z",
+      "projectSha256": "afd45c4d7c664486bcc4c5e0747f2463db7e0c47b8c4980c1a2f750bdadef8eb",
+      "frame": [
+        140,
+        100
+      ],
+      "anchor": [
+        54,
+        94
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "d9aab81b6ceafcf672c49e272e70e54462411e620d04cd31811d324aea8b948b"
+    },
+    {
+      "bank": "astral",
+      "kind": "eclipsedryad",
+      "atlas": "astral_eclipsedryad.png",
+      "project": "spr_mx36j89u_a1pjm",
+      "variant": null,
+      "updatedAt": "2026-11-30T11:23:21.041Z",
+      "projectSha256": "ce29d193109d23ea95da93e32450169f8d8713304d77766556a3873e6a6f8042",
+      "frame": [
+        132,
+        114
+      ],
+      "anchor": [
+        52,
+        108
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "c80bf077d9d370b0dc9fc328ff67c270ce8dc089d3a780ed842e1dc32e684e28"
+    },
+    {
+      "bank": "astral",
+      "kind": "meteorgolem",
+      "atlas": "astral_meteorgolem.png",
+      "project": "spr_mx36j8lz_lry3g",
+      "variant": null,
+      "updatedAt": "2026-11-30T11:23:21.459Z",
+      "projectSha256": "7c89cf43b676064aeb7b8d76cdb9fa49fb941e32e4916ef3539a171851ee34b5",
+      "frame": [
+        136,
+        112
+      ],
+      "anchor": [
+        56,
+        106
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "a15e1b54e1fac3c8a91fee72994ab7a1824aa9c0573943b4ef4410092fcdaa74"
+    },
+    {
+      "bank": "astralelites",
+      "kind": "cometmaw",
+      "atlas": "astralelites_cometmaw.png",
+      "project": "spr_mx36j8xo_2adcr",
+      "variant": null,
+      "updatedAt": "2026-11-30T11:23:22.001Z",
+      "projectSha256": "6016b95a9ab5a2964612f945287dfd003aee80b7238c786abf68edc888ffe03a",
+      "frame": [
+        192,
+        140
+      ],
+      "anchor": [
+        84,
+        132
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "3f0fb7020453a574e5a1606a93d990ba5f3e1c226292610c36787ad712fe5d7f"
+    },
+    {
+      "bank": "astralelites",
+      "kind": "eclipsequeen",
+      "atlas": "astralelites_eclipsequeen.png",
+      "project": "spr_mx36j9cn_g2teq",
+      "variant": null,
+      "updatedAt": "2026-11-30T11:23:22.634Z",
+      "projectSha256": "481c9a1944533cccf20b4f44b2562089265c16bfc8f3947662c4131e5c6e434a",
+      "frame": [
+        160,
+        192
+      ],
+      "anchor": [
+        80,
+        186
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "08138f0ecf68a8e07cb697eaaa8208a43f06c2754b81ac2b53ea444b871ea813"
+    },
+    {
+      "bank": "astralelites",
+      "kind": "orbitwarden",
+      "atlas": "astralelites_orbitwarden.png",
+      "project": "spr_mx36j9ua_64m4t",
+      "variant": null,
+      "updatedAt": "2026-11-30T11:23:23.344Z",
+      "projectSha256": "531b4fb9987e982cba89a7a7a51351e13ac6aaa30fafad6d21293e7e9c7c1011",
+      "frame": [
+        160,
+        192
+      ],
+      "anchor": [
+        80,
+        186
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "b392e76a5eb3293edd4509bd7152bdc10dacc63d3694c2dc907ce8d7633978b3"
     }
   ]
 }
