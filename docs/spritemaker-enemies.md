@@ -201,3 +201,18 @@ The same branch and manual test client now include the owner's requested
 manifest overrides. The enemy artwork and sequential walk changes remain.
 See `docs/spritemaker-npcs.md` for native NPC contracts, provenance, Spirit
 Guide routing, focused checks and rollback. The public game is unchanged.
+
+## Rán's Deep (2026-11-30, silent update)
+
+No version bump or release note; the label stays 1.18.1. The eight Deep monsters (Draugr, Lantern Angler, Moray, Siren,
+Shellback, the Kraken, Hvitserk, Ghostmaw) are pinned SpriteMaker projects (bank `deep`), bringing the registry to 54
+sheets from 51 projects and 49 sequential walk cycles. Frames (96x96, anchor 48,90) and clip rates are unchanged.
+Health-bar tops change: draugr 70, angler 72→73, moray 36→41, siren 82→87, shellback 61→59, kraken 68→70, hvitserk
+69→72, ghostmaw 42→51. Idle hitboxes follow the new silhouettes.
+
+Angler, Siren and Ghostmaw swim: their walk is a continuous tail beat or glide and they hover, so the grounded-sole check
+skips them. Moray, Draugr, Shellback, Hvitserk and the Kraken rest on the anchor row. `deep_slime_redraw.py` (and so
+`make_deep_sprites.py`) exports and verifies the pinned sources and refuses build/refresh; the module stays importable
+for the later makers. `tests/deep-slime-art.cjs` now runs the shared SpriteMaker contract. The shared Ember Key guardian
+in the zone was already redrawn; the story foe `es_foe_08` still borrows Chained Forge art. `rollback_deep_art.py`
+restores pre-SpriteMaker art and was not run. Editable sources: SpriteMaker `data/exports/rans-deep-20261130/`.

@@ -1,5 +1,35 @@
 # SpriteMaker townsfolk
 
+## Rán's Deep merfolk (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
+stays 1.18.1). The public game is unchanged.
+
+**Owner rule: Rán's Deep's people are merfolk, not humans.** A first human batch was drawn and replaced before anything
+was committed. 160 pinned designs now serve 214 placements. This batch adds 19: the 18 named people and the Deep's own
+Travel Master (4 placements; the human Greenmeadow Travel Master no longer serves this zone). The 4 Spirit Guides reuse
+the shared Greenmeadow spirit, which is not a person. Mailboxes and the Meeting Stone keep their art.
+
+Anatomy follows the Nacrehold merfolk: sea-toned skin, fin ears, gill lines, a scaled tail with a pale belly, hip fins,
+a fin skirt where the tunic ends and a forked fluke; some wear coral sprigs. Garments are gathered above the hips and
+pole props end there, so the tail wave never bends a held item. Hair and cloth colours, beards, headwear, props and
+signature details follow the authored look or the named design. Skin and tail colours are new per person.
+
+**Runtime:** the world data is unchanged (it is embedded in the server). A design can now declare itself a merfolk:
+catalog entries with `swim` export `species: "merfolk"` and `swim {tailTop, waist, amp, strip}` into `npcp.txt`, and
+`client/npc-art.js` treats such a design like any merfolk (floats 25 px with the shadow on the floor, bobs, leans when
+walking, waves the tail below `tailTop`, trails bubbles; reduced motion keeps only lift and lean). `tailTop` is frame
+row 66, below hands and belts. `tests/spritemaker-npcs.cjs` checks every person in the world: only the 22 Deep merfolk
+placements start swimming.
+
+Greetings and quest text still describe Keelhaven as a human fleet living under borrowed air; text was not changed.
+
+Editable sources: SpriteMaker `data/exports/rans-deep-npcs-20261130/` (`*-v1-legs*` / `*-v1-humans*` keep the replaced
+batch; each project also has a "Before merfolk remodel" checkpoint, except the new Travel Master). Same native contract
+as below. Checks: `tests/spritemaker-npcs.cjs`, `ZONES=8 bash scripts/test-touch-bounded.sh tests/spritemaker-npcs-ui.cjs`
+(`MUTATE_SPRITEMAKER_NPCS=species|assignment` must fail), `tests/merfolk-swim-ui.cjs` (Nacrehold, unchanged),
+`ZONES=8 tests/npc-player-style-ui.cjs`. Not reviewed in a hand-played session.
+
 ## Emberfall Crags, Rimeveil and Gloamfen (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label

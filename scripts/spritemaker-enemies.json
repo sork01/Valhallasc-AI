@@ -1,5 +1,5 @@
 {
-  "description": "Pinned SpriteMaker projects imported 2026-11-28; legacy PixelFlow sources are retained for history. Wyrdwood added 2026-11-30.",
+  "description": "Pinned SpriteMaker projects imported 2026-11-28; legacy PixelFlow sources are retained for history. Wyrdwood added 2026-11-30. Ran's Deep added 2026-11-30.",
   "entries": [
     {
       "bank": "cathedral",
@@ -2316,6 +2316,414 @@
       },
       "atlasSha256": "93a9d5cc98f8d97ad8f8829c32ec95bda79af22e0ac012f6db7ddee331515662",
       "walkCycle": true
+    },
+    {
+      "bank": "deep",
+      "kind": "draugr",
+      "atlas": "deep_draugr.png",
+      "project": "spr_mx2yen98_szklx",
+      "variant": null,
+      "updatedAt": "2026-11-30T07:35:49.953Z",
+      "projectSha256": "1765a0dd71577129902dc163c644801d3d489357a361b5c936c839be1d543d32",
+      "frame": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "05cdd74320f29f462df2974181e120430ae6d48e695ff93864c2c18193571919"
+    },
+    {
+      "bank": "deep",
+      "kind": "angler",
+      "atlas": "deep_angler.png",
+      "project": "spr_mx2yenfb_ypwbd",
+      "variant": null,
+      "updatedAt": "2026-11-30T07:38:09.031Z",
+      "projectSha256": "c895371ab03550be4132624878f20b881ecff99ee74920b59e1b01a364734e81",
+      "frame": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "61ad73de560ba6533ca86d431f6e96d6be657028ee267e2b518c6053e69348fd"
+    },
+    {
+      "bank": "deep",
+      "kind": "moray",
+      "atlas": "deep_moray.png",
+      "project": "spr_mx2yenk2_dmnzl",
+      "variant": null,
+      "updatedAt": "2026-11-30T07:38:09.731Z",
+      "projectSha256": "dd27781d65014045b5aef8375e673ee200a910e1af5918fe6e1ecdb55819a957",
+      "frame": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "0c22b95117b64f6046f6b24b01556eb7c9a30e476dd5a54b6db5ec2c5ba1fd09"
+    },
+    {
+      "bank": "deep",
+      "kind": "siren",
+      "atlas": "deep_siren.png",
+      "project": "spr_mx2yenpe_o3g93",
+      "variant": null,
+      "updatedAt": "2026-11-30T07:38:09.297Z",
+      "projectSha256": "585407177791fb1121be2b312dd778630d48abe3e05f95aaa56fb59862cc9bce",
+      "frame": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "375e594916b38e2295d8905a973194fdf519e7df2b047e270ef085a2be70d315"
+    },
+    {
+      "bank": "deep",
+      "kind": "shellback",
+      "atlas": "deep_shellback.png",
+      "project": "spr_mx2yenvi_rhb1v",
+      "variant": null,
+      "updatedAt": "2026-11-30T07:35:50.726Z",
+      "projectSha256": "8adccd1e0ff4555461436f5d72bdd82c756cac370435dd03af25613179cf4993",
+      "frame": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "9ba8fb07c79b12603e021257acefe5b725db3c759067cc0a6d5b430b9b0ccfbc"
+    },
+    {
+      "bank": "deep",
+      "kind": "kraken",
+      "atlas": "deep_kraken.png",
+      "project": "spr_mx2yeo0r_sjgi0",
+      "variant": null,
+      "updatedAt": "2026-11-30T07:35:50.980Z",
+      "projectSha256": "fa17252b7f2bcd7740be296303f2d0df16547875d8e909364c30e4c006dd4674",
+      "frame": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "6758f012454b5f6d43813e8db40803142cb66f4e5c181da7d5176936c7742169"
+    },
+    {
+      "bank": "deep",
+      "kind": "hvitserk",
+      "atlas": "deep_hvitserk.png",
+      "project": "spr_mx2yeo7w_c5xq4",
+      "variant": null,
+      "updatedAt": "2026-11-30T07:35:51.180Z",
+      "projectSha256": "fa253e77db80b40b1c27d1fa81b240e38835c751b0b925a9e1e8581350d2f6e6",
+      "frame": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "76ada39a026ba489c32067f7b8e040ad7debc34e70cd3c08da90bad4948c088a"
+    },
+    {
+      "bank": "deep",
+      "kind": "ghostmaw",
+      "atlas": "deep_ghostmaw.png",
+      "project": "spr_mx2yeodg_9h35o",
+      "variant": null,
+      "updatedAt": "2026-11-30T07:35:51.385Z",
+      "projectSha256": "0aedd75b165c8d3b379f2d6e2c6e82bc341261822399bd00d8f5c239c61f0023",
+      "frame": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "b12783302b738a088361827c541e4cdffe549f106b06e6497a9a9d8dd5c0285f"
     }
   ]
 }

@@ -13,15 +13,33 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 141); assert.equal(Object.keys(meta.npcOverrides).length, 188);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm and 26 Wyrdwood designs; the Travel Master, Spirit
-  // Guide and Fisher also serve the other zones.
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 6: 37 };
+  assert.equal(catalog.entries.length, 160); assert.equal(Object.keys(meta.npcOverrides).length, 214);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood and 19 Ran's Deep designs; the Travel
+  // Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep has its own merfolk Travel Master).
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 6: 37, 8: 26 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
     assert.deepEqual(people.filter(n => !meta.npcOverrides[n.id] && !['mailbox', 'stone', 'scenery'].includes(n.art) && !n.id.startsWith('festival_')).map(n => n.id), [], 'zone ' + zone + ' people without a drawing');
   }
+  // Rán's Deep is merfolk (owner): every person there except the shared Spirit Guide declares a merfolk design, and letting a design
+  // declare it makes nobody else in the world start swimming.
+  const saved = read('client/assets/npc.txt'), spirit = catalog.entries.find(e => e.spirit).design;
+  const folk = world.zones[7].npcs.filter(n => meta.npcOverrides[n.id] && meta.npcOverrides[n.id] !== spirit);
+  assert.equal(folk.length, 22, '18 named merfolk and 4 Travel Masters');
+  const deep = new Set(folk.map(n => n.id));
+  for (const n of [world, ...world.zones].flatMap(z => z.npcs || [])) {
+    const who = saved.npcs[n.id], override = meta.npcOverrides[n.id], design = override && meta.sprites[override] ? override : who?.art;
+    const declared = !!design && (meta.sprites[design] ? meta : saved).designs?.[design]?.species === 'merfolk';
+    const before = who?.identity?.species === 'merfolk' || n.look?.species === 'merfolk';
+    assert.equal(before || declared, before || deep.has(n.id), n.id + ': only the Deep merfolk start swimming');
+  }
+  for (const e of catalog.entries.filter(e => e.swim)) {
+    assert.deepEqual(meta.designs[e.design].swim, e.swim, e.key + ': swim geometry'); assert.equal(meta.designs[e.design].species, 'merfolk');
+    const script = read('scripts/spritemaker-projects/' + e.project + '.json').layers.find(l => l.id === 'npc_cel').script;
+    assert(script.includes('merTail();clothes();merFrill();') && !script.includes('leg(-1,true)'), e.key + ': a tail, no legs');
+  }
+  assert.equal(catalog.entries.filter(e => e.swim).length, 19);
   assert(world.zones[6].npcs.some(n => n.id === 'spirit_guide_7_0'));
   assert(!meta.npcOverrides.spirit_guide_7_0, 'other zones keep their procedural Spirit Guide');
   let steady = 0, covered = 0, standing = 0;
@@ -47,6 +65,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
         assert(Math.max(...centers) - Math.min(...centers) <= 2, e.key + ': bent standing knee'); standing++;
       }
     }
+    if (e.swim) continue;   // merfolk have no legs for a garment to cover
     if (!['robe', 'dress', 'cloak'].includes(n.coat) && !['merchant', 'fold_trader', 'salt_trader', 'apple_trader'].includes(e.key)) continue;
     for (const direction of ['S', 'SE']) for (const [clipId, c] of Object.entries(catalog.clips)) for (let frameIndex = 0; frameIndex < c.n; frameIndex++) {
       const control = structuredClone(p); control.layers.find(l => l.id === 'npc_cel').script = script.replace('leg(-1,true);leg(1,false);', '');

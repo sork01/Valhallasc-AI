@@ -65,12 +65,13 @@
   // player-style merfolk have a longer tail that starts higher than the saved art's little fin.
   const LIFT = 25, LEAN = .5, GEO = { saved: { tailTop: 66, waist: 62, amp: [4, 1.5], strip: 2 }, fresh: { tailTop: 52, waist: 52, amp: [6, 2.2], strip: 1 } };
   const calm = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const swimmer = n => assignment(n)?.identity?.species === 'merfolk' || n.look?.species === 'merfolk';
+  // A SpriteMaker redraw can make its own design a merfolk (Rán's Deep) without a world-data change; `swim` then says where its tail starts.
+  const swimmer = n => { if (assignment(n)?.identity?.species === 'merfolk' || n.look?.species === 'merfolk') return true; const a = art(n); return !!a && a.m.designs?.[a.art]?.species === 'merfolk'; };
   function swimPose(n, t, pose, portrait) {
     if (!swimmer(n)) return null;
     const phase = [...n.id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 628 / 100, still = calm(), moving = pose.clip === 'walk';
     const bob = still || portrait ? 0 : Math.sin(t * 1.7 + phase) * (moving ? 2.5 : 3.5);
-    const geo = pose.isNew ? GEO.fresh : GEO.saved;
+    const geo = pose.m.designs?.[pose.art]?.swim || (pose.isNew ? GEO.fresh : GEO.saved);
     return { lift: LIFT + bob, phase, moving, still, geo, angle: moving && !portrait ? (pose.mirrored ? -LEAN : LEAN) : 0,
       amp: still || portrait ? 0 : geo.amp[moving ? 0 : 1] };
   }

@@ -50,24 +50,84 @@
     }
   },
   "sprites": {
-    "draugr": "178ced3fea57e381",
-    "angler": "0d3232de9bd69eba",
-    "moray": "4c9139ad14331b6b",
-    "siren": "4f81dc6d7b02754c",
-    "shellback": "99412db02a27b9f1",
-    "kraken": "375e2e2f8ffb2414",
-    "hvitserk": "7a7ce19f2c2df638",
-    "ghostmaw": "1fc321846ddef17d"
+    "draugr": "spr_mx2yen98_szklx",
+    "angler": "spr_mx2yenfb_ypwbd",
+    "moray": "spr_mx2yenk2_dmnzl",
+    "siren": "spr_mx2yenpe_o3g93",
+    "shellback": "spr_mx2yenvi_rhb1v",
+    "kraken": "spr_mx2yeo0r_sjgi0",
+    "hvitserk": "spr_mx2yeo7w_c5xq4",
+    "ghostmaw": "spr_mx2yeodg_9h35o"
   },
   "tops": {
     "draugr": 70,
-    "angler": 72,
-    "moray": 36,
-    "siren": 82,
-    "shellback": 61,
-    "kraken": 68,
-    "hvitserk": 69,
-    "ghostmaw": 42
+    "angler": 73,
+    "moray": 41,
+    "siren": 87,
+    "shellback": 59,
+    "kraken": 70,
+    "hvitserk": 72,
+    "ghostmaw": 51
   },
-  "artStyle": "greenmeadow-slime"
+  "artStyle": "spritemaker",
+  "spritemakerProjects": {
+    "draugr": {
+      "id": "spr_mx2yen98_szklx",
+      "updatedAt": "2026-11-30T07:35:49.953Z",
+      "name": "Valhalla Drowned Draugr — Ran's Deep Redraw (96×96)",
+      "variant": null
+    },
+    "angler": {
+      "id": "spr_mx2yenfb_ypwbd",
+      "updatedAt": "2026-11-30T07:38:09.031Z",
+      "name": "Valhalla Lantern Angler — Ran's Deep Redraw (96×96)",
+      "variant": null
+    },
+    "moray": {
+      "id": "spr_mx2yenk2_dmnzl",
+      "updatedAt": "2026-11-30T07:38:09.731Z",
+      "name": "Valhalla Gnashing Moray — Ran's Deep Redraw (96×96)",
+      "variant": null
+    },
+    "siren": {
+      "id": "spr_mx2yenpe_o3g93",
+      "updatedAt": "2026-11-30T07:38:09.297Z",
+      "name": "Valhalla Siren — Ran's Deep Redraw (96×96)",
+      "variant": null
+    },
+    "shellback": {
+      "id": "spr_mx2yenvi_rhb1v",
+      "updatedAt": "2026-11-30T07:35:50.726Z",
+      "name": "Valhalla Shellback — Ran's Deep Redraw (96×96)",
+      "variant": null
+    },
+    "kraken": {
+      "id": "spr_mx2yeo0r_sjgi0",
+      "updatedAt": "2026-11-30T07:35:50.980Z",
+      "name": "Valhalla The Kraken — Ran's Deep Redraw (96×96)",
+      "variant": null
+    },
+    "hvitserk": {
+      "id": "spr_mx2yeo7w_c5xq4",
+      "updatedAt": "2026-11-30T07:35:51.180Z",
+      "name": "Valhalla Hvitserk the Drowned — Ran's Deep Redraw (96×96)",
+      "variant": null
+    },
+    "ghostmaw": {
+      "id": "spr_mx2yeodg_9h35o",
+      "updatedAt": "2026-11-30T07:35:51.385Z",
+      "name": "Valhalla Ghostmaw — Ran's Deep Redraw (96×96)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "draugr": true,
+    "angler": true,
+    "moray": true,
+    "siren": true,
+    "shellback": true,
+    "kraken": true,
+    "hvitserk": true,
+    "ghostmaw": true
+  }
 }

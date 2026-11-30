@@ -1,5 +1,8 @@
 # Rán's Deep enemy artwork release
 
+> Superseded on the SpriteMaker test branch (2026-11-30): the art now lives in pinned SpriteMaker projects, see
+> `docs/spritemaker-enemies.md`. The PixelFlow notes below are history; build and refresh are refused.
+
 **Released as Beta 1.39.9** on 2026-11-03 after the owner asked to "deploy and /finish". Source `d2a1136` (from `feat/deep-slime-art`, built in `/media/raid/valhallasc-data/deep-slime-work`) is fast-forwarded into main and live. All four DEEP-SLIME deliverables are complete.
 Client-only: 11 release hashes (nine art files, index.html, release-notes.txt) and 39 preserved other-zone art hashes match the public site; both health endpoints healthy; server PID 1654327 and executable unchanged; no test flags or journal warnings; no build, restart or DB action. Receipt `test-results/deep-release-20261103T211020Z.json` (local).
 

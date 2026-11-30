@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Ran's Deep slime-style native PixelFlow sources; preview | build | export | verify.
+# Production export/verify now use pinned SpriteMaker projects; drawings below are historical.
+"""Ran's Deep slime-style native PixelFlow sources; preview | export | verify.
 
 Greenmeadow shading and eyes, material-appropriate motion and a death that fits
 each creature: undead fall apart, soft sea creatures deflate or dissolve, the
@@ -587,29 +588,17 @@ def frames(kind):
 
 
 def build():
-    if '--replace' in sys.argv:
-        raise SystemExit('--replace is refused; edit the saved sources and export.')
-    saved = json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
-    existing = {s['name']: s['sprite_id'] for s in old.api('list')['sprites']}
-    data = {kind: frames(kind) for kind in KINDS}      # validate every kind before saving any source
-    for kind in KINDS:
-        if kind in saved:
-            print('Preserving saved source', kind, saved[kind], flush=True)
-            continue
-        name = PREFIX+kind+'_all'
-        assert name not in existing, 'Unregistered source already exists: '+name
-        np.savez_compressed(ROOT/f'scripts/deep_slime_{kind}_raw.npz', **data[kind])
-        sid = old.api('create', dict(name=name, width=W, height=H, frames=34, layers=1, fps=10,
-                                     palette=PALETTE, persist=True, ops=[dict(op='set_layer', layer=0, name=kind)]))['sprite_id']
-        print('Created native source', kind, sid, flush=True)
-        offset = 0
-        for clip, grids in data[kind].items():
-            for n, grid in enumerate(grids):
-                old.api('draw', dict(sprite_id=sid, frame=offset+n, ops=[dict(op='grid', rows=grid.tolist(), x=0, y=0, layer=0)]))
-            offset += len(grids)
-        saved[kind] = sid
-        REGISTRY.write_text(json.dumps(saved, indent=2)+'\n')
-        print(kind, sid, offset, 'frames saved', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
+
+
+
+def refresh():
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
+
 
 
 def cel_grid(cel):
@@ -620,54 +609,17 @@ def cel_grid(cel):
 
 
 def export():
-    saved = json.loads(REGISTRY.read_text())
-    assert set(saved) == set(KINDS)
-    meta = dict(frame=[W, H], anchor=[AX, AY], kinds=KINDS, clips={}, sprites=saved, tops={}, artStyle='greenmeadow-slime')
-    proof = {}
-    atlases = {}
-    for kind in KINDS:       # read and validate every saved editor source before replacing any installed file
-        sp = old.api('get?sprite_id='+saved[kind])['sprite']
-        assert (sp['width'], sp['height'], len(sp['frames'])) == (W, H, 34)
-        atlas = Image.new('RGBA', (8*W, 5*H))
-        offset = 0
-        rows = []
-        for row, (clip, (fps, count)) in enumerate(CLIPS.items()):
-            meta['clips'][clip] = dict(fps=fps, n=count, row=row, editorStart=offset)
-            for n in range(count):
-                im = rgba(cel_grid(sp['frames'][offset+n]['cels'][0]), sp['palette'])
-                bounds = im.getbbox()
-                assert bounds and min(bounds[:2]) > 0 and max(bounds[2:]) < 96
-                atlas.alpha_composite(im, (n*W, row*H))
-                rows.append(dict(clip=clip, n=n, sha256=hashlib.sha256(im.tobytes()).hexdigest(), bounds=bounds))
-            offset += count
-        meta['tops'][kind] = int(AY-min(r['bounds'][1] for r in rows if r['clip'] == 'idle'))
-        atlases[kind] = atlas
-        proof[kind] = dict(source=saved[kind], frames=rows)
-    for kind, atlas in atlases.items():
-        dest = ASSETS/f'deep_{kind}.png'
-        atlas.save(dest, optimize=True)
-        proof[kind]['atlasSha256'] = hashlib.sha256(dest.read_bytes()).hexdigest()
-    (ASSETS/'deep.txt').write_text(json.dumps(meta, indent=2)+'\n')
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT/'editor-export-proof.json').write_text(json.dumps(proof, indent=2)+'\n')
-    print('Exported 272 saved PixelFlow frames and derived health-bar tops.', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'deep')
+
 
 
 def verify():
-    """Compare the installed atlases directly to saved editor frames, not drawers."""
-    meta = json.loads((ASSETS/'deep.txt').read_text())
-    saved = json.loads(REGISTRY.read_text())
-    for kind in KINDS:
-        assert meta['sprites'][kind] == saved[kind]
-        sp = old.api('get?sprite_id='+saved[kind])['sprite']
-        atlas = Image.open(ASSETS/f'deep_{kind}.png').convert('RGBA')
-        offset = 0
-        for row, (clip, (_, count)) in enumerate(CLIPS.items()):
-            for n in range(count):
-                cell = atlas.crop((n*W, row*H, (n+1)*W, (row+1)*H))
-                assert cell.tobytes() == rgba(cel_grid(sp['frames'][offset+n]['cels'][0]), sp['palette']).tobytes(), (kind, clip, n, 'editor mismatch')
-            offset += count
-        print(kind, '34 saved editor frames equal exported atlas', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('verify', 'deep')
+
 
 
 def preview():
@@ -693,4 +645,4 @@ def preview():
 
 
 if __name__ == '__main__':
-    {'preview': preview, 'build': build, 'export': export, 'verify': verify}[sys.argv[1] if len(sys.argv) > 1 else 'preview']()
+    {'preview': preview, 'build': build, 'refresh': refresh, 'export': export, 'verify': verify}[sys.argv[1] if len(sys.argv) > 1 else 'preview']()

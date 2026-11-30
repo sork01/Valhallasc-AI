@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""makesprites workflow for the Ran's Deep monsters: preview | build [--replace] | export | verify | view.
+"""makesprites workflow for the Ran's Deep monsters. The command line now previews the historical drawings and exports or
+verifies the pinned SpriteMaker projects; the notes below describe the first PixelFlow art.
 
 Six kinds share the Emberfall Crags contract (scripts/make_crag_sprites.py): one 96x96 frame, a foot anchor at (48, 90),
 right-facing art (the game mirrors it) and five clips (idle 6, walk 8, attack 8, hurt 4, die 8) so client/field.js drives them
@@ -981,4 +982,7 @@ if __name__ == '__main__':
     command = sys.argv[1] if len(sys.argv) > 1 else 'preview'
     if '--replace' in sys.argv:
         raise SystemExit('--replace is refused; edit the saved sources and export.')
-    {'preview': slime.preview, 'build': slime.build, 'export': slime.export, 'verify': slime.verify}[command]()
+    commands = dict(preview=slime.preview, export=slime.export, verify=slime.verify)
+    if command not in commands:
+        raise SystemExit('Usage: make_deep_sprites.py preview | export | verify (art lives in pinned SpriteMaker projects)')
+    commands[command]()
