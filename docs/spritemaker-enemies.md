@@ -1,5 +1,13 @@
 # SpriteMaker enemy artwork — 1.16.1 candidate
 
+## Sharper Drowned Longship enemies (2026-11-30, silent update)
+
+The same pass as Nornroot Barrow and the Shattered Span below, applied to the six Longship enemies after their first
+SpriteMaker install. Models are about 1.65 times larger; frames, anchors, clip rates, stats and draw scales are
+unchanged. Health-bar tops: crab 45→76, deckhand 52→90, lantern 88→145, cargomaw 61→107, bosun 54→94, captain 53→93.
+The Bosun's three cast keys and the Captain's three strike keys reach less far, so the grapnel and anchor stay whole
+inside the cell. Editable sources: SpriteMaker `data/exports/sharp-longship-20261130/`.
+
 ## Sharper Nornroot Barrow and Shattered Span enemies (2026-11-30, silent update)
 
 Owner: these enemies were not as sharp as the Obsidian Orrery's. The models had been scaled to 0.70-0.93 to match the old
