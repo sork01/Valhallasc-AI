@@ -783,7 +783,8 @@
         "spirit_guide_8_0",
         "spirit_guide_8_1",
         "spirit_guide_8_2",
-        "spirit_guide_8_3"
+        "spirit_guide_8_3",
+        "spirit_guide_9_0"
       ],
       "materials": {
         "skin0": "#081a2c",
@@ -799,7 +800,8 @@
         3,
         4,
         6,
-        8
+        8,
+        9
       ]
     },
     {
@@ -4985,6 +4987,1371 @@
       "spirit": false,
       "zones": [
         8
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_envoy",
+      "design": "spritemaker_nacre_envoy",
+      "project": "spr_mx312p0l_23w6z",
+      "name": "Lyris Pearlvoice",
+      "updatedAt": "2026-11-30T08:50:31.091Z",
+      "projectSha256": "4acab8573194b09c8c58a355b8380654515660765b535b981a7c8482b63982fa",
+      "atlasRgbaSha256": "a2028c1b25df44ffb91bf62a0bd778686da985c4548717761cf3785c342aad8c",
+      "npcIds": [
+        "nacre_envoy"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#6a5b3e",
+        "cloth1": "#a58e60",
+        "cloth2": "#eccb89",
+        "cloth3": "#f5e2be"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_healer",
+      "design": "spritemaker_nacre_healer",
+      "project": "spr_mx312p1g_74tyx",
+      "name": "Nerissa Stillwater",
+      "updatedAt": "2026-11-30T08:50:31.125Z",
+      "projectSha256": "f7ca207dea9bb5b346f95591c292cadee31a5b8f9c25c5b697146a38ef64c490",
+      "atlasRgbaSha256": "ee3924a86276685d81fc1df488390b369541c04f5ab81b1b58cc34f43d83628a",
+      "npcIds": [
+        "nacre_healer"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#3a605c",
+        "cloth1": "#5a968f",
+        "cloth2": "#81d6cc",
+        "cloth3": "#bae8e3"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_trader",
+      "design": "spritemaker_nacre_trader",
+      "project": "spr_mx312p2e_77cog",
+      "name": "Orin Shellweaver",
+      "updatedAt": "2026-11-30T08:50:31.158Z",
+      "projectSha256": "12280feba2cd0475b53861987eb41eca714162e29c7b4fe0493ce7201009b933",
+      "atlasRgbaSha256": "4d3f6af30aafaefe61f73bea0910c99283c7cf5204850d4e7c21e4ad06c97374",
+      "npcIds": [
+        "nacre_trader"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#5d3145",
+        "hair1": "#8b4a67",
+        "hair2": "#b96289",
+        "hair3": "#ce91ac",
+        "cloth0": "#694d5a",
+        "cloth1": "#a3788c",
+        "cloth2": "#e9acc8",
+        "cloth3": "#f3d1e1"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_smith",
+      "design": "spritemaker_nacre_smith",
+      "project": "spr_mx312p3c_t3w3d",
+      "name": "Thalos Reefhammer",
+      "updatedAt": "2026-11-30T08:50:31.194Z",
+      "projectSha256": "31edf4b3d9182ad63ecd275e1e562b6b23a12a166c537ea31eafb285fff9f4cb",
+      "atlasRgbaSha256": "e0f12d13c8359cddf37ae0150c4cf60f51def625d2f0a316dded5564edb22142",
+      "npcIds": [
+        "nacre_smith"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#6a5b3e",
+        "cloth1": "#a58e60",
+        "cloth2": "#eccb89",
+        "cloth3": "#f5e2be"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_archivist",
+      "design": "spritemaker_nacre_archivist",
+      "project": "spr_mx312p47_1np0t",
+      "name": "Vaela Inkfin",
+      "updatedAt": "2026-11-30T08:50:31.220Z",
+      "projectSha256": "d54c5ca8ef46a1f4f6e541048c7897e77098b8203a784056ef4cdb9027cb978e",
+      "atlasRgbaSha256": "a060000ba4055439345d1f8251cc01423bd3ce2da5548c0bb8a37ec6c3b9a221",
+      "npcIds": [
+        "nacre_archivist"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#3a605c",
+        "cloth1": "#5a968f",
+        "cloth2": "#81d6cc",
+        "cloth3": "#bae8e3"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_banker_nacrehold",
+      "design": "spritemaker_nacre_banker_nacrehold",
+      "project": "spr_mx312p4v_r2o6p",
+      "name": "Perla Tidekeeper",
+      "updatedAt": "2026-11-30T08:50:31.245Z",
+      "projectSha256": "eb011cea4e76ad4c3404f7c3eb69bb2fd232466b58f1b54d32072b1b09f44d90",
+      "atlasRgbaSha256": "107dc3fd6b2e7e7ec835521c42ab5714099c763ff6e2536e9aaf6a83e916251c",
+      "npcIds": [
+        "banker_nacrehold"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#30484e",
+        "hair1": "#476b75",
+        "hair2": "#5f8f9c",
+        "hair3": "#8fb1ba",
+        "cloth0": "#665260",
+        "cloth1": "#9e8096",
+        "cloth2": "#e2b7d6",
+        "cloth3": "#efd7e8"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_gardener",
+      "design": "spritemaker_nacre_gardener",
+      "project": "spr_mx312p5l_kcvhq",
+      "name": "Pelar Kelpbraid",
+      "updatedAt": "2026-11-30T08:50:31.269Z",
+      "projectSha256": "66926e8e5486e3d44873b03d7026410591751200721839afa4665e567acb09c7",
+      "atlasRgbaSha256": "d43813c4fd947ce242372e27008aee4ed96562d42d26a1b2fb65a6487f0da93b",
+      "npcIds": [
+        "nacre_gardener"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#121f31",
+        "hair1": "#1b2f4a",
+        "hair2": "#243e62",
+        "hair3": "#667891",
+        "cloth0": "#694d5a",
+        "cloth1": "#a3788c",
+        "cloth2": "#e9acc8",
+        "cloth3": "#f3d1e1"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_singer",
+      "design": "spritemaker_nacre_singer",
+      "project": "spr_mx312p69_mchih",
+      "name": "Syllene Softsong",
+      "updatedAt": "2026-11-30T08:50:31.294Z",
+      "projectSha256": "52dba16e4133e663691c9744fe7f9439d5cdcaa3c1337ef775526dad168f60e5",
+      "atlasRgbaSha256": "e863040e903c9cee3aa236f3e578f52ab97f652efe35c90a14ef78d354b79b8f",
+      "npcIds": [
+        "nacre_singer"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#121f31",
+        "hair1": "#1b2f4a",
+        "hair2": "#243e62",
+        "hair3": "#667891",
+        "cloth0": "#694d5a",
+        "cloth1": "#a3788c",
+        "cloth2": "#e9acc8",
+        "cloth3": "#f3d1e1"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_warden",
+      "design": "spritemaker_nacre_warden",
+      "project": "spr_mx312p6w_ari1w",
+      "name": "Captain Namar Deepwatch",
+      "updatedAt": "2026-11-30T08:50:31.315Z",
+      "projectSha256": "8a12b96d331888ad16be4ef409a90dab08e654c96bc9c9432acf8d876553fa39",
+      "atlasRgbaSha256": "61befeb8827b66b0952b2f79e510a63719389a094e82a23e116786f6e7b61332",
+      "npcIds": [
+        "nacre_warden"
+      ],
+      "materials": {
+        "skin0": "#7f7691",
+        "skin1": "#a89dc0",
+        "skin2": "#cdbfea",
+        "skin3": "#d7ccee",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#6a5143",
+        "cloth1": "#a57d68",
+        "cloth2": "#ecb395",
+        "cloth3": "#f5d5c5"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_innkeeper",
+      "design": "spritemaker_nacre_innkeeper",
+      "project": "spr_mx312p7l_872ii",
+      "name": "Maera Warmcurrent",
+      "updatedAt": "2026-11-30T08:50:31.340Z",
+      "projectSha256": "d4ef6277398a49434b2fa594358469f8054b7b4de97c9cbd12ce906b99d60201",
+      "atlasRgbaSha256": "8b810b1993f6fd43ec6026efde679b6a3f0695c228c1b8005a0708384283e16c",
+      "npcIds": [
+        "nacre_innkeeper"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#3a605c",
+        "cloth1": "#5a968f",
+        "cloth2": "#81d6cc",
+        "cloth3": "#bae8e3"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_lamplighter",
+      "design": "spritemaker_nacre_lamplighter",
+      "project": "spr_mx312p8e_e0nvy",
+      "name": "Ilo Glowfin",
+      "updatedAt": "2026-11-30T08:50:31.372Z",
+      "projectSha256": "18fd8ad47280f0a3c135e63a69e5d0a489557b35fc1ad3d909df6c966bfa8515",
+      "atlasRgbaSha256": "64ce207b56f45a3d639e5efd96beda5bbb8be6a9443e4ec05e287a14a21061e0",
+      "npcIds": [
+        "nacre_lamplighter"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#3a605c",
+        "cloth1": "#5a968f",
+        "cloth2": "#81d6cc",
+        "cloth3": "#bae8e3"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_travel_master",
+      "design": "spritemaker_nacre_travel_master",
+      "project": "spr_mx312p9r_wucpb",
+      "name": "Travel Master Auralis",
+      "updatedAt": "2026-11-30T08:50:31.418Z",
+      "projectSha256": "33d7a8c7c6b83e7c3579b0f4393929fe2ed9745a6f6942b3dcfa78a606aa0cd7",
+      "atlasRgbaSha256": "ee06d5dddd263f74cbe9bb0d39b562bd38727410122c95597c355104b64ea9b3",
+      "npcIds": [
+        "travel_nacrehold"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_0",
+      "design": "spritemaker_nacre_resident_0",
+      "project": "spr_mx312pad_zmfqh",
+      "name": "Aren",
+      "updatedAt": "2026-11-30T08:50:31.443Z",
+      "projectSha256": "da15693625a63bfd049f28f3400c5653e454cf43e7c35e0b288d8cee806b3e3f",
+      "atlasRgbaSha256": "a13d1b0d85c0cbb16d51d97b8924e938e105b9023c9c209379e84bf10d170838",
+      "npcIds": [
+        "nacre_resident_0"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#6a5b3e",
+        "cloth1": "#a58e60",
+        "cloth2": "#eccb89",
+        "cloth3": "#f5e2be"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_1",
+      "design": "spritemaker_nacre_resident_1",
+      "project": "spr_mx312pb2_ncg7r",
+      "name": "Miriel",
+      "updatedAt": "2026-11-30T08:50:31.464Z",
+      "projectSha256": "999aeafdf9e8f5f5fa5dfe1dee7aadc2f04bda384e22b7bb9204b44b95f6ae00",
+      "atlasRgbaSha256": "1d63cf6a384b7061f208d9c4c9dd1d5a496285a477e83874cacd25503838cdf0",
+      "npcIds": [
+        "nacre_resident_1"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#5d3145",
+        "hair1": "#8b4a67",
+        "hair2": "#b96289",
+        "hair3": "#ce91ac",
+        "cloth0": "#3f5663",
+        "cloth1": "#63859a",
+        "cloth2": "#8dbedc",
+        "cloth3": "#c0dbec"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_10",
+      "design": "spritemaker_nacre_resident_10",
+      "project": "spr_mx312pbn_2kl8l",
+      "name": "Damar",
+      "updatedAt": "2026-11-30T08:50:31.488Z",
+      "projectSha256": "539c2136bb7e76f2bab9c4f510357664ebb9175346252a839f445933889e220a",
+      "atlasRgbaSha256": "6ba818658ea05b49cb7402335fde1ed21a792cbfe33088d1ed7e092a070005e6",
+      "npcIds": [
+        "nacre_resident_10"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#5d3145",
+        "hair1": "#8b4a67",
+        "hair2": "#b96289",
+        "hair3": "#ce91ac",
+        "cloth0": "#3f5663",
+        "cloth1": "#63859a",
+        "cloth2": "#8dbedc",
+        "cloth3": "#c0dbec"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_11",
+      "design": "spritemaker_nacre_resident_11",
+      "project": "spr_mx312pch_liy2t",
+      "name": "Iselle",
+      "updatedAt": "2026-11-30T08:50:31.514Z",
+      "projectSha256": "9518d067733950559f9c2bb9ff3f363833c8f1cdafd7c8e1c7bea184145d2184",
+      "atlasRgbaSha256": "fcc41e7931ea2d6dab7f8633741d87eae85db3a9baaa1c2ecd3e7306663fe177",
+      "npcIds": [
+        "nacre_resident_11"
+      ],
+      "materials": {
+        "skin0": "#7f7691",
+        "skin1": "#a89dc0",
+        "skin2": "#cdbfea",
+        "skin3": "#d7ccee",
+        "hair0": "#22413d",
+        "hair1": "#32625c",
+        "hair2": "#43827a",
+        "hair3": "#7ba8a2",
+        "cloth0": "#6a5143",
+        "cloth1": "#a57d68",
+        "cloth2": "#ecb395",
+        "cloth3": "#f5d5c5"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_12",
+      "design": "spritemaker_nacre_resident_12",
+      "project": "spr_mx312pd1_2btn3",
+      "name": "Kelp",
+      "updatedAt": "2026-11-30T08:50:31.536Z",
+      "projectSha256": "d3b904e53df2bcee9fcf8edc8d1b5f02fddab4107852d26ce0419a3186fd0167",
+      "atlasRgbaSha256": "6e6391aee1c5222cd0633f4c3741c6342d08b5332bb4b34673a829f151792785",
+      "npcIds": [
+        "nacre_resident_12"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#121f31",
+        "hair1": "#1b2f4a",
+        "hair2": "#243e62",
+        "hair3": "#667891",
+        "cloth0": "#694d5a",
+        "cloth1": "#a3788c",
+        "cloth2": "#e9acc8",
+        "cloth3": "#f3d1e1"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_13",
+      "design": "spritemaker_nacre_resident_13",
+      "project": "spr_mx312pdn_c6s16",
+      "name": "Pearl",
+      "updatedAt": "2026-11-30T08:50:31.557Z",
+      "projectSha256": "7838abb0a87cba14d3ddf4addfd091ba214ce88f5ce5137a19f2c6030f7ba6e7",
+      "atlasRgbaSha256": "541403648c4105ce0e2d4a7db38265718399f615277b6ec2cb631806ececbf8e",
+      "npcIds": [
+        "nacre_resident_13"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#3a605c",
+        "cloth1": "#5a968f",
+        "cloth2": "#81d6cc",
+        "cloth3": "#bae8e3"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_14",
+      "design": "spritemaker_nacre_resident_14",
+      "project": "spr_mx312pe7_j5sn1",
+      "name": "Finn",
+      "updatedAt": "2026-11-30T08:50:31.577Z",
+      "projectSha256": "8aa25a57866aec4fd962a82e79e53fb6ec1f68d9d13b782d7467478a840ec806",
+      "atlasRgbaSha256": "10e1b7e1820dac9702263d6614eff5cd4f1b3ccebf530603c13a5150aba1ac17",
+      "npcIds": [
+        "nacre_resident_14"
+      ],
+      "materials": {
+        "skin0": "#7f7691",
+        "skin1": "#a89dc0",
+        "skin2": "#cdbfea",
+        "skin3": "#d7ccee",
+        "hair0": "#5d3145",
+        "hair1": "#8b4a67",
+        "hair2": "#b96289",
+        "hair3": "#ce91ac",
+        "cloth0": "#50516c",
+        "cloth1": "#7d7ea7",
+        "cloth2": "#b2b4ef",
+        "cloth3": "#d5d6f6"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_15",
+      "design": "spritemaker_nacre_resident_15",
+      "project": "spr_mx312pes_uqrfz",
+      "name": "Nori",
+      "updatedAt": "2026-11-30T08:50:31.598Z",
+      "projectSha256": "ff67398df4458abdc6b6101dd7299a076998b9e745b90ca3eaa5f2afb9f90507",
+      "atlasRgbaSha256": "ac874cb95435397313d2ae901076699fa8be9733847b0b1285a21df775622881",
+      "npcIds": [
+        "nacre_resident_15"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#22413d",
+        "hair1": "#32625c",
+        "hair2": "#43827a",
+        "hair3": "#7ba8a2",
+        "cloth0": "#6a5b3e",
+        "cloth1": "#a58e60",
+        "cloth2": "#eccb89",
+        "cloth3": "#f5e2be"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_16",
+      "design": "spritemaker_nacre_resident_16",
+      "project": "spr_mx312pfc_qgb6c",
+      "name": "Reef",
+      "updatedAt": "2026-11-30T08:50:31.619Z",
+      "projectSha256": "1c0f76fc28d6d9b0c236469f43d1bc597fb494612701ae77c4dabe5ba019730d",
+      "atlasRgbaSha256": "37e9efaef91498b227151b58fc1dab8c8b8f686e236972e0b098f4b892b2361a",
+      "npcIds": [
+        "nacre_resident_16"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#121f31",
+        "hair1": "#1b2f4a",
+        "hair2": "#243e62",
+        "hair3": "#667891",
+        "cloth0": "#3f5663",
+        "cloth1": "#63859a",
+        "cloth2": "#8dbedc",
+        "cloth3": "#c0dbec"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_17",
+      "design": "spritemaker_nacre_resident_17",
+      "project": "spr_mx312pfy_skl9t",
+      "name": "Mira",
+      "updatedAt": "2026-11-30T08:50:31.640Z",
+      "projectSha256": "c6c7093f014c9c4fb6d14c651053a22d2ca6c8ed358fe365add22d4753cec3dd",
+      "atlasRgbaSha256": "95fb27b56d46a927a1764500dba19087df920ea23025aa2b1a2e247987b60cbe",
+      "npcIds": [
+        "nacre_resident_17"
+      ],
+      "materials": {
+        "skin0": "#7f7691",
+        "skin1": "#a89dc0",
+        "skin2": "#cdbfea",
+        "skin3": "#d7ccee",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#6a5143",
+        "cloth1": "#a57d68",
+        "cloth2": "#ecb395",
+        "cloth3": "#f5d5c5"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_2",
+      "design": "spritemaker_nacre_resident_2",
+      "project": "spr_mx312pgi_8gfxk",
+      "name": "Kovar",
+      "updatedAt": "2026-11-30T08:50:31.660Z",
+      "projectSha256": "910e6d347569f01e5da0d2943340a40d4034bdbd2b855d82dc1c8ff5e26840b1",
+      "atlasRgbaSha256": "38cf4b817eccbaa624b9387acf7faa6f7431b6f79b5efacb5dc0eedeb88f353f",
+      "npcIds": [
+        "nacre_resident_2"
+      ],
+      "materials": {
+        "skin0": "#7f7691",
+        "skin1": "#a89dc0",
+        "skin2": "#cdbfea",
+        "skin3": "#d7ccee",
+        "hair0": "#22413d",
+        "hair1": "#32625c",
+        "hair2": "#43827a",
+        "hair3": "#7ba8a2",
+        "cloth0": "#6a5143",
+        "cloth1": "#a57d68",
+        "cloth2": "#ecb395",
+        "cloth3": "#f5d5c5"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_3",
+      "design": "spritemaker_nacre_resident_3",
+      "project": "spr_mx312ph3_7ke7f",
+      "name": "Oceane",
+      "updatedAt": "2026-11-30T08:50:31.683Z",
+      "projectSha256": "f5920090a54426ab64722ca712761ad154c7e3439e261f914b33363d966ce2e2",
+      "atlasRgbaSha256": "eb70033a6c51a2182ed87a1a56e48aa9613457a24a368bc6d80e6db2984c21c3",
+      "npcIds": [
+        "nacre_resident_3"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#121f31",
+        "hair1": "#1b2f4a",
+        "hair2": "#243e62",
+        "hair3": "#667891",
+        "cloth0": "#694d5a",
+        "cloth1": "#a3788c",
+        "cloth2": "#e9acc8",
+        "cloth3": "#f3d1e1"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_4",
+      "design": "spritemaker_nacre_resident_4",
+      "project": "spr_mx312phr_ix8hn",
+      "name": "Tethis",
+      "updatedAt": "2026-11-30T08:50:31.707Z",
+      "projectSha256": "dfb3c01ec01465c37ec948a68f1f3f4f6f99700335cc603b9c770701a4516c8c",
+      "atlasRgbaSha256": "62deff0811d09595c335c14131e90a5987cd478de080638e849dbb0e939879b1",
+      "npcIds": [
+        "nacre_resident_4"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#3a605c",
+        "cloth1": "#5a968f",
+        "cloth2": "#81d6cc",
+        "cloth3": "#bae8e3"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_5",
+      "design": "spritemaker_nacre_resident_5",
+      "project": "spr_mx312pid_lexyp",
+      "name": "Luma",
+      "updatedAt": "2026-11-30T08:50:31.730Z",
+      "projectSha256": "a1faad2296a6169cf40c8535776f69e97fdbfa9e686a9aaf41ba174dcb2094b2",
+      "atlasRgbaSha256": "bdb6d783d9fd2538f2efbdc6244abcd004c2a6248fa56904804cba87deb6855e",
+      "npcIds": [
+        "nacre_resident_5"
+      ],
+      "materials": {
+        "skin0": "#7f7691",
+        "skin1": "#a89dc0",
+        "skin2": "#cdbfea",
+        "skin3": "#d7ccee",
+        "hair0": "#5d3145",
+        "hair1": "#8b4a67",
+        "hair2": "#b96289",
+        "hair3": "#ce91ac",
+        "cloth0": "#50516c",
+        "cloth1": "#7d7ea7",
+        "cloth2": "#b2b4ef",
+        "cloth3": "#d5d6f6"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_6",
+      "design": "spritemaker_nacre_resident_6",
+      "project": "spr_mx312pj0_ow3l0",
+      "name": "Soren",
+      "updatedAt": "2026-11-30T08:50:31.750Z",
+      "projectSha256": "2e11792ff7bdb093c06d6200ab5554ad02d506c15b6bbee899f7d6d959b57a4c",
+      "atlasRgbaSha256": "735b7e1123c1dfc6c0de66979142e72b75cfc1ed51ed7e9bb8520449e7a94c8e",
+      "npcIds": [
+        "nacre_resident_6"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#22413d",
+        "hair1": "#32625c",
+        "hair2": "#43827a",
+        "hair3": "#7ba8a2",
+        "cloth0": "#6a5b3e",
+        "cloth1": "#a58e60",
+        "cloth2": "#eccb89",
+        "cloth3": "#f5e2be"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_7",
+      "design": "spritemaker_nacre_resident_7",
+      "project": "spr_mx312pjk_1jv9p",
+      "name": "Elyra",
+      "updatedAt": "2026-11-30T08:50:31.773Z",
+      "projectSha256": "0397fe9e0e3e5ce152190c7a05f13f33ffe86c1ba019357017f792e7def57d1f",
+      "atlasRgbaSha256": "27414126016f6b0d7c2114c6b5c29156f06098454cd991f51ea2c89c3a0ffdaa",
+      "npcIds": [
+        "nacre_resident_7"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#121f31",
+        "hair1": "#1b2f4a",
+        "hair2": "#243e62",
+        "hair3": "#667891",
+        "cloth0": "#3f5663",
+        "cloth1": "#63859a",
+        "cloth2": "#8dbedc",
+        "cloth3": "#c0dbec"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_8",
+      "design": "spritemaker_nacre_resident_8",
+      "project": "spr_mx312pke_ov59t",
+      "name": "Brin",
+      "updatedAt": "2026-11-30T08:50:31.800Z",
+      "projectSha256": "c0661a3d45f54b40348ede17b9d52e2f51fcf0dd25f6f7d6cf2e90c26fc7cb8d",
+      "atlasRgbaSha256": "002af7530db4dab61b3fbb9f9ad5ca2f0f9e39d55708e8bc4417f6fee3612193",
+      "npcIds": [
+        "nacre_resident_8"
+      ],
+      "materials": {
+        "skin0": "#7f7691",
+        "skin1": "#a89dc0",
+        "skin2": "#cdbfea",
+        "skin3": "#d7ccee",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#6a5143",
+        "cloth1": "#a57d68",
+        "cloth2": "#ecb395",
+        "cloth3": "#f5d5c5"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_resident_9",
+      "design": "spritemaker_nacre_resident_9",
+      "project": "spr_mx312pkz_21w8g",
+      "name": "Coralie",
+      "updatedAt": "2026-11-30T08:50:31.821Z",
+      "projectSha256": "93b26e3f46df022e978fd3c94156c1f160c04b579da61da49961938cb874be3c",
+      "atlasRgbaSha256": "539460f11f6fd14be2cce4a37b3bd855849d4462ae41cdb49764c87d524ec967",
+      "npcIds": [
+        "nacre_resident_9"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#5d3145",
+        "hair1": "#8b4a67",
+        "hair2": "#b96289",
+        "hair3": "#ce91ac",
+        "cloth0": "#694d5a",
+        "cloth1": "#a3788c",
+        "cloth2": "#e9acc8",
+        "cloth3": "#f3d1e1"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_harbourmaster",
+      "design": "spritemaker_nacre_harbourmaster",
+      "project": "spr_mx312plk_cgraz",
+      "name": "Harbour-Warden Selke Tideline",
+      "updatedAt": "2026-11-30T08:50:31.842Z",
+      "projectSha256": "a11293adb486e0bbb3a6c62852243bbbcf9d27d2c77436770c0c3c5493593443",
+      "atlasRgbaSha256": "d9d1db67fedcac71d0cc63b534d616a2d9cb3898412662643772be437387f844",
+      "npcIds": [
+        "nacre_harbourmaster"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#22413d",
+        "hair1": "#32625c",
+        "hair2": "#43827a",
+        "hair3": "#7ba8a2",
+        "cloth0": "#3a605c",
+        "cloth1": "#5a968f",
+        "cloth2": "#81d6cc",
+        "cloth3": "#bae8e3"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_gatewarden",
+      "design": "spritemaker_nacre_gatewarden",
+      "project": "spr_mx312pm4_sdsvm",
+      "name": "Gatekeeper Orsa Stillfin",
+      "updatedAt": "2026-11-30T08:50:31.863Z",
+      "projectSha256": "0a51e7f1579b452017d4807e586e509be827f25455e8445ee67241c4ad1ff11c",
+      "atlasRgbaSha256": "d5a4faad2c9fce2aef340cf78c5ecb8736958ccb0f123874d0ca8db16633708e",
+      "npcIds": [
+        "nacre_gatewarden"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#5d3145",
+        "hair1": "#8b4a67",
+        "hair2": "#b96289",
+        "hair3": "#ce91ac",
+        "cloth0": "#694d5a",
+        "cloth1": "#a3788c",
+        "cloth2": "#e9acc8",
+        "cloth3": "#f3d1e1"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_transmog",
+      "design": "spritemaker_nacre_transmog",
+      "project": "spr_mx312pmr_6vqkp",
+      "name": "Transmog Master",
+      "updatedAt": "2026-11-30T08:50:31.884Z",
+      "projectSha256": "794a67495020c70e4954a4a99c6adfab9ab9d285368c234c0ebae8cd627ce81e",
+      "atlasRgbaSha256": "dc652a793c2b466e5f81b1227cfbb44da16da0a8da584f396dada637e7cef8e5",
+      "npcIds": [
+        "nacre_transmog"
+      ],
+      "materials": {
+        "skin0": "#66887d",
+        "skin1": "#86b4a5",
+        "skin2": "#a4dbc9",
+        "skin3": "#b6e2d4",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#6a5b3e",
+        "cloth1": "#a58e60",
+        "cloth2": "#eccb89",
+        "cloth3": "#f5e2be"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_alchemy_nacrehold",
+      "design": "spritemaker_nacre_alchemy_nacrehold",
+      "project": "spr_mx312pnb_51cjw",
+      "name": "Neris Shellcup",
+      "updatedAt": "2026-11-30T08:50:31.904Z",
+      "projectSha256": "75a8c1cae21f24f0757c9a2085d35330c65e6f112a5d8bf822ae2a08eedd3762",
+      "atlasRgbaSha256": "db903408b522174f67e7fc5c723d521cd192f628a4d7a865c9aa07315f74954b",
+      "npcIds": [
+        "alchemy_nacrehold"
+      ],
+      "materials": {
+        "skin0": "#5b7d75",
+        "skin1": "#78a59a",
+        "skin2": "#92c9bc",
+        "skin3": "#a8d4c9",
+        "hair0": "#231926",
+        "hair1": "#352538",
+        "hair2": "#46314b",
+        "hair3": "#7e6f81",
+        "cloth0": "#23342f",
+        "cloth1": "#37514a",
+        "cloth2": "#4e7469",
+        "cloth3": "#9eb3ad"
+      },
+      "spirit": false,
+      "zones": [
+        9
+      ],
+      "swim": {
+        "tailTop": 66,
+        "waist": 56,
+        "amp": [
+          5,
+          2
+        ],
+        "strip": 1
+      }
+    },
+    {
+      "key": "nacre_enchanting",
+      "design": "spritemaker_nacre_enchanting",
+      "project": "spr_mx312pnv_9cc6h",
+      "name": "Enchanting Master",
+      "updatedAt": "2026-11-30T08:50:31.925Z",
+      "projectSha256": "5f304515fd76ad90f93ffee0596ba76ac1e07fe0fcf2d152f92e70337c37814d",
+      "atlasRgbaSha256": "65d56e72ca99621c47aae4fcd2a751b587e526fb5633f7837ad04eea29a866ba",
+      "npcIds": [
+        "nacre_enchanting"
+      ],
+      "materials": {
+        "skin0": "#6a838d",
+        "skin1": "#8caebb",
+        "skin2": "#abd4e4",
+        "skin3": "#bcdde9",
+        "hair0": "#766e5f",
+        "hair1": "#b0a48e",
+        "hair2": "#ebdbbd",
+        "hair3": "#f1e6d1",
+        "cloth0": "#3a605c",
+        "cloth1": "#5a968f",
+        "cloth2": "#81d6cc",
+        "cloth3": "#bae8e3"
+      },
+      "spirit": false,
+      "zones": [
+        9
       ],
       "swim": {
         "tailTop": 66,

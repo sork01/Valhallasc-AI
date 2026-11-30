@@ -1,5 +1,32 @@
 # SpriteMaker townsfolk
 
+## Nacrehold (2026-11-30, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label
+stays 1.18.1). The public game is unchanged. Nacrehold has no enemies (its spawn list is empty), so this batch is
+townsfolk only. The Drowned Cathedral wings reached from the city are separate zones and are not included.
+
+195 pinned designs now serve 250 placements. This batch adds 35, one for each person: 11 city hub people, the Travel
+Master Auralis, 18 residents, both named wardens, the Transmog Master, the alchemist and the Enchanting Master. The last
+three used to borrow the smith's, healer's and archivist's art. The Spirit Guide reuses the shared Greenmeadow spirit.
+The Meeting Stones, mailbox and seasonal scenery keep their art.
+
+Skin, tail and hair colours and long or short hair follow the authored world look; cloth follows the NPC colour. Role
+prop and headwear follow the earlier design. The eight roles that 18 residents shared as copied pictures now differ per
+person (for example the three weavers hold a spindle, a kelp-thread bobbin and a yarn basket; the gardeners flowers,
+herbs and a kelp basket). Everyone keeps the city's coral crown in one of three shapes. Anatomy and the `swim` geometry
+match the Rán's Deep merfolk: these people already swam through their world look, and the design's own `swim` now sets
+where the tail wave starts (frame row 66 instead of the earlier art's 52).
+
+The 18 residents swim their street routes, so the eight-key walk loop plays in game. Checks:
+`tests/spritemaker-npcs.cjs` (a drawing each, authored colours, still head over all walk keys),
+`ZONES=9 bash scripts/test-touch-bounded.sh tests/spritemaker-npcs-ui.cjs` (the default run now covers all eight drawn
+towns), `tests/merfolk-swim-ui.cjs`, `tests/merfolk-facing.cjs`, `ZONES=9 tests/npc-player-style-ui.cjs`,
+`tests/nacrehold-ui.cjs`. `merfolk-swim-ui` was corrected: it compared walk frames 3 s apart as "the same frame"
+(30 steps of an 8-key loop is not), read the nameplate height from the legacy design rather than the drawn one, and two
+of its mutations no longer reached the code under test. Editable sources: SpriteMaker
+`data/exports/nacrehold-npcs-20261130/`. Not reviewed in a hand-played session.
+
 ## Rán's Deep merfolk (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note (the label

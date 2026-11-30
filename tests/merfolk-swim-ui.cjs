@@ -1,4 +1,4 @@
-// MERFOLK-SWIM in a real browser (Nacrehold, the merfolk's city): `City.drawNpc` renders each merfolk from its saved PixelFlow frames with the swim
+// MERFOLK-SWIM in a real browser (Nacrehold, the merfolk's city): `City.drawNpc` renders each merfolk from its saved frames with the swim
 // treatment (npc-art.js): the figure floats about 25 px above the floor with the shadow left on it, leans along its heading (mirrored the other way
 // for the other direction), waves its tail in an S while swimming, lets bubbles rise while moving, and shows none of the motion (only the lift and
 // lean) under reduced motion; the nameplate sits 25 px higher; the dialogue portrait is lifted back so it frames the same; everybody else on the
@@ -25,7 +25,7 @@ const errors = [];
   browser = await chromium.launch({ headless: true, args: ['--disable-gpu'] });
   const page = await browser.newPage({ viewport: { width: 960, height: 600 }, reducedMotion: 'reduce' });
   page.on('pageerror', e => errors.push(e.message));
-  const mutations = { lift: ['const LIFT = 25', 'const LIFT = 0'], lean: ['LEAN = .5', 'LEAN = 0'], wave: ['amp: [6, 2.2]', 'amp: [0, 0]'], style: ['const isNew = !!fresh && !!fresh.sprites[who.art]', 'const isNew = false'], bubbles: ['if (sw?.moving && !sw.still && !portrait)', 'if (false)'] };
+  const mutations = { lift: ['const LIFT = 25', 'const LIFT = 0'], lean: ['LEAN = .5', 'LEAN = 0'], wave: ['amp: still || portrait ? 0 : geo.amp[moving ? 0 : 1]', 'amp: 0'], style: ["return a ? (a.isNew ? 'player' : 'saved') : null;", "return a ? 'saved' : null;"], bubbles: ['if (sw?.moving && !sw.still && !portrait)', 'if (false)'] };
   if (process.env.MUTATE) {
     const [from, to] = mutations[process.env.MUTATE] || mutations.lift, src = fs.readFileSync(path.join(root, 'client/npc-art.js'), 'utf8');
     assert.ok(src.includes(from), 'the mutation applies');
@@ -98,7 +98,7 @@ const errors = [];
 
   // --- the plate and the portrait ---
   const tops = await page.evaluate(([a, b]) => {
-    const m = City.npcs.find(x => x.id === a), who = NpcArt.manifest.npcs[m.id], man = NpcArt.fresh, t = man.tops[who.art], s = man.scale;
+    const m = City.npcs.find(x => x.id === a), art = NpcArt.frame(m, 0).art, man = NpcArt.fresh, t = man.tops[art], s = man.scale;
     return { top: NpcArt.top(m), plain: (t * s + 3) * (m.look?.scale || 1), scale: m.look?.scale || 1, other: NpcArt.top(window.__plain) };
   }, [lab.first, lab.other]);
   check(Math.abs(tops.top - tops.plain - 25 * tops.scale) < 1e-6, `The nameplate sits 25 px higher (${tops.top.toFixed(1)} against ${tops.plain.toFixed(1)})`);
@@ -116,8 +116,8 @@ const errors = [];
   const rows = r => r.rows;
   const calmA = await key(lab.first, { moving: true, t: .2 }), calmB = await key(lab.first, { moving: true, t: .55 });
   const tailRows = (a, b) => { let diff = 0; for (let y = 150; y <= 200; y++) if (rows(a)[y] !== null && rows(b)[y] !== null) diff += Math.abs(rows(a)[y] - rows(b)[y]); return diff; };
-  // (Both frames of a walk cycle also change the sprite step, so compare the same step: times a whole second apart land on the same frame.)
-  const calmC = await key(lab.first, { moving: true, t: .2 + 3 }), calmD = await key(lab.first, { moving: true, t: .2 });
+  // (Frames of a walk cycle also change the sprite step, so compare the same step: 4 s is 40 steps, five whole 8-key walk cycles.)
+  const calmC = await key(lab.first, { moving: true, t: .2 + 4 }), calmD = await key(lab.first, { moving: true, t: .2 });
   check(tailRows(calmC, calmD) < 1 && calmC.minY === calmD.minY, 'Under reduced motion the same walk frame is drawn identically at any time (no bob, no wave)');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   // The wave shears the tail sideways, so the tail's centre drifts relative to the body's: measure that offset on the same walk frame (a whole
@@ -129,7 +129,7 @@ const errors = [];
   }
   const range = Math.max(...offsets) - Math.min(...offsets);
   check(range > .8, `Without it the tail is waved: its sideways offset from the body swings through ${range.toFixed(1)} px`);
-  const waveA = await key(lab.first, { moving: true, t: .2 }), waveB = await key(lab.first, { moving: true, t: .2 + 3 });
+  const waveA = await key(lab.first, { moving: true, t: .2 }), waveB = await key(lab.first, { moving: true, t: .2 + 4 });
   check(waveA.minY !== waveB.minY || waveA.headX !== waveB.headX, 'And the figure drifts up and down');
   // Bubbles: the same moving frame with and without them, at a time when the bob is exactly zero (so only the wave and the bubbles differ),
   // compared above the tail (rows before the tail starts), where only the bubbles can differ.
