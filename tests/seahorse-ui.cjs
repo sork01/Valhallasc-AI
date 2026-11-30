@@ -25,7 +25,7 @@ const w=new TestWorld();let browser;
  const card=page.locator('.mount-card[data-mount="seahorse"]');
  await page.keyboard.press('e');await page.locator('#character-tab-mounts').click();await card.scrollIntoViewIfNeeded();
  assert.equal(await card.count(),1);assert((await card.textContent()).includes('Underwater only'));
- const meta=await page.evaluate(()=>MountArt.meta('seahorse'));assert.equal(Object.keys(meta.sprites).length,16);
+ const meta=await page.evaluate(()=>MountArt.meta('seahorse'));assert.match(meta.spritemaker,/^spr_/);
  const quest=await page.evaluate(()=>WORLD_MAP.zones[7].quests.find(q=>q.id==='deep_seahorse'));
  assert.equal(quest.npc,'deep_healer');assert.equal(quest.rewardMount,'seahorse');assert.equal(quest.objectives.length,2);
  const hashes=await page.evaluate(async()=>{

@@ -31,7 +31,7 @@ const root = path.resolve(__dirname, '..');
       const file = { mouse: 'field.js', horse: 'mountart.js', atlas: 'worldmap.js', here: 'worldmap.js' }[process.env.MUTATE];
       let source = fs.readFileSync(path.join(root, 'client', file), 'utf8');
       if (process.env.MUTATE === 'mouse') source = source.replace('[pointer.x, pointer.y] = pointerWorld(pointer);', '/* stale world destination */');
-      if (process.env.MUTATE === 'horse') source = source.replace("if (id === 'horse' && clip === 'run') i = (C.n - i) % C.n;", '/* backwards hooves */');
+      if (process.env.MUTATE === 'horse') source = source.replace("i = ((i % C.n) + C.n) % C.n;", "i = ((C.n - i % C.n) % C.n); /* backwards hooves */");
       if (process.env.MUTATE === 'atlas') source = source.replace('  const GROUND =', '  LAYOUT[1].y = LAYOUT[0].y + 10;\n  const GROUND =');
       if (process.env.MUTATE === 'here') source = source.replace("tiles[i].dataset.here = String(i === parent);", "tiles[i].dataset.here = 'false';");
       mutant = { file, source };
@@ -108,7 +108,7 @@ const root = path.resolve(__dirname, '..');
         for (let d = 0; d < 8; d++) for (let i = 0; i < 8; i++) {
           const composed = MountArt.compose(blank, 'horse', 'run', d, i, 0);
           const actual = composed.getContext('2d').getImageData(0, 64, 160, 160).data;
-          const expected = a.getImageData(((8 - i) % 8) * 160, (m.clips.run.row0 + d) * 160, 160, 160).data;
+          const expected = a.getImageData(i * 160, (m.clips.run.row0 + d) * 160, 160, 160).data;
           let diff = 0; for (let p = 0; p < actual.length; p++) if (actual[p] !== expected[p] && (p % 4 === 3 || actual[p - p % 4 + 3] || expected[p - p % 4 + 3])) diff++;
           results.push(diff);
           g.drawImage(composed, i * 160, d * 224);
@@ -119,12 +119,12 @@ const root = path.resolve(__dirname, '..');
         for (let i = 0; i < 8; i++) {
           const c = MountArt.compose(blank, 'horse', 'run', 0, i, 0), p = c.getContext('2d').getImageData(0, 0, 160, 224).data;
           let found = -1; for (let y = 0; y < 224; y++) { const at = (y * 160 + 80) * 4; if (p[at] === 255 && p[at+1] === 0 && p[at+2] === 255) found = y; }
-          bob.push(found === 10 + 64 - Math.round((m.raise + m.bob.run[(8-i)%8]) * Math.sqrt(3)/2 * 1.03));
+          bob.push(found === 10 + 64 - Math.round((m.raise + m.bob.run[i]) * Math.sqrt(3)/2 * 1.03));
         }
         return { results, bob, sheet: sheet.toDataURL() };
       });
       check(gait.results.length === 64 && gait.results.every(n => n === 0), 'All eight run frames in all eight facings play in the forward gait order');
-      check(gait.bob.every(Boolean), 'The rider follows the same remapped saddle frame');
+      check(gait.bob.every(Boolean), 'The rider follows the saddle of the same frame');
       fs.writeFileSync(path.join(world.runDir, 'horse-forward-cycle.png'), Buffer.from(gait.sheet.split(',')[1], 'base64'));
     }
     // Organic atlas coverage lives in organic-atlas-ui.cjs.

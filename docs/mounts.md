@@ -51,27 +51,29 @@ Mounts are not items and cannot be traded, given or sold; ownership is a flag on
 - `MOUNT-SOURCES`: the Raptor quest, the Dune-wrangler shop offer (`mount` field now names the mount), the Windseer hatching offer, the two licence items and drop rolls.
 - `MOUNT-CHECK`: purchase gates, bound licences, duplicate-use refusal, save/reload with a legacy horse save, per-mount sprites and one speed.
 
-## Sprites (2026-10-18)
+## Sprites (sharp redraw, 2026-11-30)
 
-All eight mounts share one pipeline, `scripts/make_mount_sprites.py` (`preview | sheet | build [--replace] | export [--local]`): the models in `scripts/mount_models.py` are drawn by the 3D toon renderer in `scripts/mount_toon.py` in the class sprites' camera and depth encoding, eight facings by two clips (`idle` 4 frames, `run` 8, which is the gait of a mounted traveller), 160x160 with anchor (80,119). PixelFlow holds one sprite per mount, clip and facing (`mount_<id>_<clip>_<facing>`, 16 per mount; `build --replace` discards editor edits, `export` keeps them); `client/assets/mount_<id>.png` + `_depth.png` and `mounts_sprites.txt` are the export.
+All twelve mounts were redrawn together. `scripts/mount_art.py` models them and `scripts/mount_sharp.py` renders them in the class sprites' camera and depth encoding: eight facings by two clips (`idle` 4 frames at 4 fps, `run` 8 at 11 fps, the mounted gait), 160x160 with anchor (80,119). Sizes, saddle positions, `raise`, `cut`, `shadow` and the coat colours match the earlier art, so riders sit where they did.
+
+What keeps them sharp (keep these when changing a mount):
+
+- limbs, necks and tails are tapered round cones, not strings of ellipsoids;
+- manes, feathers, fins, frills and flames are flat pointed polygons;
+- stripes, socks, blazes and belly plates are painted on the surface, so they add no bumps;
+- every body part has an id and an inked contour where a nearer part crosses a farther one;
+- eyes, mouth lines and tiny ornaments are placed on the final pixel grid and are never resampled;
+- hard cel bands, a lit upper-left rim, no soft alpha.
+
+Each mount is one SpriteMaker project, `Valhalla Mount — <name>`, with one raster layer (ids in `scripts/spritemaker-mounts.json`, committed copies in `scripts/spritemaker-projects/`). `python3 scripts/make_mount_sprites.py preview | sheet | build [--replace] | export [--local]`: `build` saves the rendered frames as the project and refuses one edited in SpriteMaker unless `--replace`; `export` reads **colour from the saved project** (editor edits survive) and **depth from the model** (added pixels take the nearest depth). SpriteMaker has no depth channel, so a shape change that moves pixels in front of or behind the rider belongs in the model. Frames are cached in `scripts/mount_raw/`; rendering all twelve takes under three minutes on three workers (`MOUNT_JOBS`).
 
 - **One sheet for every class and both bodies.** `client/mountart.js` lays the rider's `idle` frame (class sprite, depth kept by `MageSprite.frame`) into the mount's frame pixel by pixel on depth. Each mount lists `raise` (world units the rider is lifted onto the saddle), `bob` per frame (the saddle's bounce), `cut` (the rider is hidden below that world height: the legs vanish into the barrel) and `shadow`. A pixel's world height is `cos30 * (AY - y) / PX - depth / 2`.
-- **Size and seat per mount:** the models are drawn at the class's scale and multiplied (`scale`: horse 1.3, raptor 1.12, lizard 1.25, sabertooth 1.25, gryphon 1.25) so the rider fits. Gaits: quadrupeds trot on diagonal pairs, the raptor runs on two legs with its tail as a balance, the gryphon beats its wings.
+- **Size and seat per mount:** the models are drawn at the class's scale and multiplied (`scale`: horse 1.3, raptor 1.12, lizard 1.25, sabertooth 1.25, gryphon 1.25) so the rider fits.
+- **Gaits run forwards.** `mount_art.step` keeps a planted foot moving back and lifts it only on the way forwards; the client plays every run in frame order. The earlier shared stride lifted feet while they travelled backwards: the horse was corrected at playback (Beta 1.28.0, removed now), the raptor, lizard, sabertooth and gryphon never were. Quadrupeds trot on diagonal pairs, the raptor runs on two legs, the bunny hops, the gryphon beats its wings above level.
 - **Rebirth tints** recolour the coat ramp (`coat` in the atlas metadata) by tone. The canvas horse of `field.js` is only the fallback while the art loads and in stub-sprite test mode.
-- **The horse was redesigned** with the others: a stout chestnut with a blaze, a thick mane and tail, a bridle and a gold-trimmed saddle on a red blanket.
-- Checks: `node tests/mount-art-ui.cjs` (needs `REAL_SPRITES=1`), `node tests/mount-ui.cjs`, `cargo test mount`.
+- `scripts/mount_toon.py` and `mount_models.py` stay for the palettes, the shared camera helpers and the seasonal makers that import them; they no longer draw any mount.
+- Checks: `python3 tests/mount-sharp-art.py` (atlases equal the SpriteMaker projects, depth, borders, coat colours, forward gait; `MUTATE=pixel|depth|gait` must fail), `node tests/mount-sharp-client.cjs` (every rider head stays whole on every mount, rig, facing and frame; `MUTATE=depth` must fail), `REAL_SPRITES=1` browser suites `mount-art-ui.cjs` and the seasonal `*-art-ui.cjs` through `test-touch-bounded.sh`, `cargo test mount`.
 
-## Forward horse run playback (Beta 1.28.0)
-
-The saved horse run frames lift each hoof while it travels backwards in model
-space (+y is forward), then move it forwards while planted. `MountArt.compose`
-plays only the horse's run in reverse source-frame order, `0,7,6,5,4,3,2,1`,
-so planted feet push back and lifted feet recover forwards. The remapped index
-selects color, depth and saddle bob together. Idle clips and other mounts keep
-their existing playback. PixelFlow IDs, source artwork and atlas exports are
-preserved; do not also reverse the authoring source without removing this
-playback correction. `tests/travel-fixes-ui.cjs` checks every frame in all
-eight facings against the actual atlas and verifies the rider's matching bob.
+Sections below that mention PixelFlow mount sources, preserved mount atlases or the horse's reversed playback describe the earlier art.
 
 ## Achievement route (Beta 1.30.0)
 

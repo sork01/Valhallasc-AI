@@ -36,7 +36,7 @@ const SHOTS = process.env.SHOTS;
       for (const id of MOUNTS) {
         const m = info.mounts[id];
         assert.equal(m.clips.idle.n, 4); assert.equal(m.clips.run.n, 8); assert.equal(m.bob.run.length, 8);
-        assert.ok(Object.keys(m.sprites).length === 16, `${id}: sixteen PixelFlow sprites (2 clips x 8 facings)`);
+        assert.match(m.spritemaker, /^spr_/, `${id}: drawn from its SpriteMaker project`);
         await page.evaluate(id => Online.send({ type: 'select_mount', mount: id }), id);
         await page.waitForFunction(id => Field.hero.mount === id, id, { timeout: 10000 });
         await page.evaluate(() => { if (!Field.hero.mounted) Online.send({ type: 'mount', mounted: true }); });

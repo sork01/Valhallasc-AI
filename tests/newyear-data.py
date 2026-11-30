@@ -31,7 +31,7 @@ for clip in meta['clips'].values():
         crop=atlas.crop((k*fw,clip['row']*fh,(k+1)*fw,(clip['row']+1)*fh))
         box=crop.getbbox();assert box and min(box[:2])>0 and box[2]<fw and box[3]<fh
 m=read('client/assets/mounts_sprites.txt')['mounts']['rocket']
-assert len(m['sprites'])==16 and set(m['clips'])=={'idle','run'}
+assert m['spritemaker'].startswith('spr_') and set(m['clips'])=={'idle','run'}
 color=Image.open(root/'client/assets/mount_rocket.png').convert('RGBA')
 depth=Image.open(root/'client/assets/mount_rocket_depth.png').convert('RGB')
 assert color.size==depth.size==(1280,2560)
@@ -44,4 +44,4 @@ for clip in m['clips'].values():
             for x0,y0 in zip(*np.nonzero(np.asarray(crop)[...,3])):
                 pixel=depth.getpixel((k*160+int(y0),y+int(x0)))
                 assert pixel[0]*256+pixel[1]<65535
-print('New Year data/art: exactly one valid quest, 34 elite frames, 96 rocket frames with valid depth and no clipped borders; 17 PixelFlow sources')
+print('New Year data/art: exactly one valid quest, 34 elite frames, 96 rocket frames with valid depth and no clipped borders')

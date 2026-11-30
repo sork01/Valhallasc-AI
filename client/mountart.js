@@ -57,9 +57,6 @@
   function compose(rider, id, clip, dir, i, tint, [widthScale, heightScale] = [1, 1]) {
     const m = meta.mounts[id], a = atlases.get(id), C = m.clips[clip];
     i = ((i % C.n) + C.n) % C.n;
-    // The saved horse run was authored with planted hooves travelling forwards. Play it backwards so they
-    // push back against the ground; use the same source frame for colour, depth and the rider's saddle bob.
-    if (id === 'horse' && clip === 'run') i = (C.n - i) % C.n;
     const out = new ImageData(FW, CH), z = new Uint16Array(FW * CH).fill(65535);
     const enchant = rider._enchant, weaponMask = enchant && new Uint8Array(FW * CH);
     const bx = i * FW, by = (C.row0 + dir) * FH, table = tintTable(id, tint);

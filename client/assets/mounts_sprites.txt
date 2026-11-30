@@ -24,8 +24,8 @@
     "near": "smaller"
   },
   "facing": "Same eight-direction formula and foot anchor as the class atlases; row = clip.row0 + facing, frame x = i * 160",
-  "style": "Cel-shaded chibi mounts, 3D toon rendered (scripts/mount_toon.py) and edited in PixelFlow",
-  "editing": "One PixelFlow sprite per mount, clip and facing (mount_<id>_<clip>_<facing>). build --replace discards edits.",
+  "style": "Sharp cel-shaded mounts: 3D models (scripts/mount_art.py, mount_sharp.py), saved and edited in SpriteMaker",
+  "editing": "One SpriteMaker project per mount (eight facings, idle and run). export keeps colour edits; build --replace discards them.",
   "mounts": {
     "horse": {
       "png": "mount_horse.png",
@@ -140,24 +140,7 @@
           "#f0b14a"
         ]
       },
-      "sprites": {
-        "mount_horse_idle_s": "37a65d12fc3c6b49",
-        "mount_horse_idle_sw": "367a2e7a4e0bde73",
-        "mount_horse_idle_w": "7129229e412bfe4f",
-        "mount_horse_idle_nw": "ca7a6080b3f77775",
-        "mount_horse_idle_n": "33f1eb99fdc3a994",
-        "mount_horse_idle_ne": "e47bcac41737fefc",
-        "mount_horse_idle_e": "4c2e5c19b39670dc",
-        "mount_horse_idle_se": "79f2b12c8d513177",
-        "mount_horse_run_s": "895375fda1255335",
-        "mount_horse_run_sw": "096681bd25518d4c",
-        "mount_horse_run_w": "d2277fb0963634d2",
-        "mount_horse_run_nw": "c6c0ded6d6eec662",
-        "mount_horse_run_n": "170c4eff228a335d",
-        "mount_horse_run_ne": "a844d53ce5632aeb",
-        "mount_horse_run_e": "9754ca5b5f40e7b0",
-        "mount_horse_run_se": "e83812f8a314c7e3"
-      }
+      "spritemaker": "spr_mx3mrhkn_y88fd"
     },
     "raptor": {
       "png": "mount_raptor.png",
@@ -278,24 +261,7 @@
           "#ffd070"
         ]
       },
-      "sprites": {
-        "mount_raptor_idle_s": "253bd36c64542211",
-        "mount_raptor_idle_sw": "be53d1fa14089556",
-        "mount_raptor_idle_w": "8e59f2ef23e0fd4f",
-        "mount_raptor_idle_nw": "358a3ca534553eaa",
-        "mount_raptor_idle_n": "3b13e1603515e241",
-        "mount_raptor_idle_ne": "a505a366a9810692",
-        "mount_raptor_idle_e": "d5c2a4e134927cc9",
-        "mount_raptor_idle_se": "9971546e80ade814",
-        "mount_raptor_run_s": "97e5bcd5038b4f8a",
-        "mount_raptor_run_sw": "4ca02783efeb9406",
-        "mount_raptor_run_w": "566944e509a57e2f",
-        "mount_raptor_run_nw": "54ccb3b8bf6a847b",
-        "mount_raptor_run_n": "7b01bf52f3cff182",
-        "mount_raptor_run_ne": "93c920002c6367d8",
-        "mount_raptor_run_e": "667c8a9cf9204e55",
-        "mount_raptor_run_se": "e8f7bb0cd5600a3c"
-      }
+      "spritemaker": "spr_mx3mrhxy_x0nfz"
     },
     "lizard": {
       "png": "mount_lizard.png",
@@ -416,24 +382,7 @@
           "#fff49a"
         ]
       },
-      "sprites": {
-        "mount_lizard_idle_s": "46d472c1bb39bf3c",
-        "mount_lizard_idle_sw": "c1e26bfd7ecff58c",
-        "mount_lizard_idle_w": "f1362b6b6b0a78ea",
-        "mount_lizard_idle_nw": "93456a6a59d19f55",
-        "mount_lizard_idle_n": "ea916c72e7bd06b1",
-        "mount_lizard_idle_ne": "eb21c68206770bf7",
-        "mount_lizard_idle_e": "26be38513863eb73",
-        "mount_lizard_idle_se": "5f758acc5bea44b6",
-        "mount_lizard_run_s": "0a8e768dea8c5c62",
-        "mount_lizard_run_sw": "a45b364e4c54b61b",
-        "mount_lizard_run_w": "690d3fa6452d2ded",
-        "mount_lizard_run_nw": "6e2ee76cbe0b99b3",
-        "mount_lizard_run_n": "0ea78c649abdd1c8",
-        "mount_lizard_run_ne": "3af414014a448b56",
-        "mount_lizard_run_e": "b27388a75b84dab8",
-        "mount_lizard_run_se": "a6e68b7c7135956d"
-      }
+      "spritemaker": "spr_mx3mriaa_imu2m"
     },
     "sabertooth": {
       "png": "mount_sabertooth.png",
@@ -554,24 +503,7 @@
           "#b6f6ff"
         ]
       },
-      "sprites": {
-        "mount_sabertooth_idle_s": "6bb27c571bebf4e1",
-        "mount_sabertooth_idle_sw": "da7d308595623417",
-        "mount_sabertooth_idle_w": "ff9ee44d25d27024",
-        "mount_sabertooth_idle_nw": "32b88c959feb85d7",
-        "mount_sabertooth_idle_n": "590b3702fa931b47",
-        "mount_sabertooth_idle_ne": "7198f3f08567b955",
-        "mount_sabertooth_idle_e": "f5192a34d5a517ad",
-        "mount_sabertooth_idle_se": "95861c66a1b88654",
-        "mount_sabertooth_run_s": "d822fb40e8653f80",
-        "mount_sabertooth_run_sw": "d694b2038d924d7c",
-        "mount_sabertooth_run_w": "1926604de6f65c21",
-        "mount_sabertooth_run_nw": "0d6e0fc3dbf33cc2",
-        "mount_sabertooth_run_n": "ee2c12bef010175a",
-        "mount_sabertooth_run_ne": "ea17eda00456f7fb",
-        "mount_sabertooth_run_e": "597ec98842a84495",
-        "mount_sabertooth_run_se": "eda48fe589f4bc9a"
-      }
+      "spritemaker": "spr_mx3mrino_ptvth"
     },
     "gryphon": {
       "png": "mount_gryphon.png",
@@ -692,24 +624,7 @@
           "#fff2a0"
         ]
       },
-      "sprites": {
-        "mount_gryphon_idle_s": "c7e1fb0a7e221f18",
-        "mount_gryphon_idle_sw": "3064ec8506ef093a",
-        "mount_gryphon_idle_w": "e8c0c1d895536bcc",
-        "mount_gryphon_idle_nw": "ffe4454929a8facf",
-        "mount_gryphon_idle_n": "60e2fcb025fcb9a9",
-        "mount_gryphon_idle_ne": "0e9f4675b8b566e2",
-        "mount_gryphon_idle_e": "4258b99dfe3e4906",
-        "mount_gryphon_idle_se": "2bfa420d82a668ee",
-        "mount_gryphon_run_s": "92bb2ada6bd76599",
-        "mount_gryphon_run_sw": "d0c521a691fb0e0e",
-        "mount_gryphon_run_w": "1b2fc5921ad774ea",
-        "mount_gryphon_run_nw": "767673c8a6519685",
-        "mount_gryphon_run_n": "957a6642a061e120",
-        "mount_gryphon_run_ne": "2c2388e634cc746b",
-        "mount_gryphon_run_e": "7da3021473eb5cd2",
-        "mount_gryphon_run_se": "7f1a9ae91242beda"
-      }
+      "spritemaker": "spr_mx3mrj1o_07fc9"
     },
     "nightmare": {
       "png": "mount_nightmare.png",
@@ -836,24 +751,7 @@
           "#a1a7bd"
         ]
       },
-      "sprites": {
-        "mount_nightmare_idle_s": "715ef8d74b82a193",
-        "mount_nightmare_idle_sw": "6366a6ff49dde0c0",
-        "mount_nightmare_idle_w": "b3549badb0c003ae",
-        "mount_nightmare_idle_nw": "81e577fd4406a960",
-        "mount_nightmare_idle_n": "029a7134148b19f4",
-        "mount_nightmare_idle_ne": "e9fedaf6816389fe",
-        "mount_nightmare_idle_e": "c738072a3823e3bf",
-        "mount_nightmare_idle_se": "95b5f85067adeebc",
-        "mount_nightmare_run_s": "689f64bf9a6d6b41",
-        "mount_nightmare_run_sw": "a0a06d49f72d9748",
-        "mount_nightmare_run_w": "38dda2999ca9d043",
-        "mount_nightmare_run_nw": "e3fe8d85c26b63d4",
-        "mount_nightmare_run_n": "15fcbd7ae3dcb651",
-        "mount_nightmare_run_ne": "05a5e8814cfead9e",
-        "mount_nightmare_run_e": "9c7f00cd65e4a809",
-        "mount_nightmare_run_se": "44f15447bfdc1e26"
-      }
+      "spritemaker": "spr_mx3mrh69_yhzj1"
     },
     "reindeer": {
       "png": "mount_reindeer.png",
@@ -974,24 +872,7 @@
           "#eee0bc"
         ]
       },
-      "sprites": {
-        "mount_reindeer_idle_s": "eb5aec25daf83a7e",
-        "mount_reindeer_idle_sw": "594ed74ecc9091ae",
-        "mount_reindeer_idle_w": "6bb076e135981811",
-        "mount_reindeer_idle_nw": "a4192b62e89a3e2e",
-        "mount_reindeer_idle_n": "1add904356995de3",
-        "mount_reindeer_idle_ne": "0a0bc8f1bd1fe369",
-        "mount_reindeer_idle_e": "d33ecaf009b5bf74",
-        "mount_reindeer_idle_se": "b985cee5f99b85ee",
-        "mount_reindeer_run_s": "2444a59bfd9b1a35",
-        "mount_reindeer_run_sw": "f5b942249c31e900",
-        "mount_reindeer_run_w": "88a990a0601c5b99",
-        "mount_reindeer_run_nw": "058165e075511e89",
-        "mount_reindeer_run_n": "472b174999c4a921",
-        "mount_reindeer_run_ne": "01a73ea865f76947",
-        "mount_reindeer_run_e": "a36b62a4dacc188e",
-        "mount_reindeer_run_se": "aaab1e31363c2813"
-      }
+      "spritemaker": "spr_mx3mrgt1_m8umf"
     },
     "springtide": {
       "png": "mount_springtide.png",
@@ -1017,13 +898,13 @@
         ],
         "run": [
           -0.52,
+          3.525,
+          5.2,
+          3.525,
           -0.52,
           -0.52,
           -0.52,
-          -0.52,
-          3.157,
-          4.68,
-          3.157
+          -0.52
         ]
       },
       "raise": 25,
@@ -1124,24 +1005,7 @@
           "#f0d1a0"
         ]
       },
-      "sprites": {
-        "mount_springtide_idle_s": "50ba5538da8fee1c",
-        "mount_springtide_idle_sw": "49bab6a6b30034ad",
-        "mount_springtide_idle_w": "c76a45b040367ed3",
-        "mount_springtide_idle_nw": "434d8ea06ad698db",
-        "mount_springtide_idle_n": "dd464c5223dc154d",
-        "mount_springtide_idle_ne": "48d3206dbec7e3de",
-        "mount_springtide_idle_e": "63ad65e68433e3c0",
-        "mount_springtide_idle_se": "23a18cfa460a2c57",
-        "mount_springtide_run_s": "23115ccd83d98058",
-        "mount_springtide_run_sw": "22c97d1b64b414c0",
-        "mount_springtide_run_w": "887fe2ec7069235c",
-        "mount_springtide_run_nw": "bfc536188a765304",
-        "mount_springtide_run_n": "254c1fd40b755d58",
-        "mount_springtide_run_ne": "03dddbe6fd5138a1",
-        "mount_springtide_run_e": "444f29ef4e6f1f23",
-        "mount_springtide_run_se": "f7727a23f3e8e6e7"
-      }
+      "spritemaker": "spr_mx3mrgev_e9y87"
     },
     "sunwoven": {
       "png": "mount_sunwoven.png",
@@ -1274,24 +1138,7 @@
           "#bad27b"
         ]
       },
-      "sprites": {
-        "mount_sunwoven_idle_s": "056a2aa1387289ef",
-        "mount_sunwoven_idle_sw": "d211f9c08d042060",
-        "mount_sunwoven_idle_w": "6afdfc03ca950a38",
-        "mount_sunwoven_idle_nw": "b205b18ba662a5b0",
-        "mount_sunwoven_idle_n": "e970e5ede35a3f97",
-        "mount_sunwoven_idle_ne": "8d8176f61f20e45b",
-        "mount_sunwoven_idle_e": "90e890f88da78a11",
-        "mount_sunwoven_idle_se": "10cf7b56353da02d",
-        "mount_sunwoven_run_s": "02b451ee1968caf9",
-        "mount_sunwoven_run_sw": "ce25a3305e148131",
-        "mount_sunwoven_run_w": "af50aeaef4b0f72a",
-        "mount_sunwoven_run_nw": "9e684f41c924548c",
-        "mount_sunwoven_run_n": "a0b1feb2e55e363e",
-        "mount_sunwoven_run_ne": "7e47349848934eae",
-        "mount_sunwoven_run_e": "7b8151f921bc88e7",
-        "mount_sunwoven_run_se": "428e98e6f997a456"
-      }
+      "spritemaker": "spr_mx3mrg1m_jggnr"
     },
     "roseheart": {
       "png": "mount_roseheart.png",
@@ -1406,24 +1253,7 @@
           "#b8f3e2"
         ]
       },
-      "sprites": {
-        "mount_roseheart_idle_s": "ab0785498108f5ac",
-        "mount_roseheart_idle_sw": "425e6796abe0af95",
-        "mount_roseheart_idle_w": "a43dd4f2df46e64f",
-        "mount_roseheart_idle_nw": "d2dbc7fd5d730e7b",
-        "mount_roseheart_idle_n": "9706effe82453e3b",
-        "mount_roseheart_idle_ne": "3cdd0eee8323f6de",
-        "mount_roseheart_idle_e": "8bd230e3863820d5",
-        "mount_roseheart_idle_se": "1b69b3e918a8a14e",
-        "mount_roseheart_run_s": "2429f504377263b3",
-        "mount_roseheart_run_sw": "ea18f46ac1403161",
-        "mount_roseheart_run_w": "21a4babff23f1d47",
-        "mount_roseheart_run_nw": "6ff5bca4c3ca59e2",
-        "mount_roseheart_run_n": "f68c9f9577e9a91d",
-        "mount_roseheart_run_ne": "5aeb5d1eea3f13d2",
-        "mount_roseheart_run_e": "599d7fbdb52a427b",
-        "mount_roseheart_run_se": "24d205c4c8665575"
-      }
+      "spritemaker": "spr_mx3mrfob_i8olp"
     },
     "rocket": {
       "png": "mount_rocket.png",
@@ -1512,26 +1342,27 @@
           "#276e91",
           "#57b7d1",
           "#b3f5ed"
+        ],
+        "eye": [
+          "#150d1c",
+          "#150d1c",
+          "#150d1c",
+          "#150d1c"
+        ],
+        "white": [
+          "#f4f1ee",
+          "#f6f3f0",
+          "#f8f5f2",
+          "#fbf8f5"
+        ],
+        "iris": [
+          "#3a2208",
+          "#6b3d10",
+          "#b9741f",
+          "#f0b14a"
         ]
       },
-      "sprites": {
-        "mount_rocket_idle_s": "9721fcfd26c5be20",
-        "mount_rocket_idle_sw": "5e30944615598f95",
-        "mount_rocket_idle_w": "c528715eabd64004",
-        "mount_rocket_idle_nw": "31a43baaf560c927",
-        "mount_rocket_idle_n": "5b20c629dcf5a718",
-        "mount_rocket_idle_ne": "90e518ab82a7ac22",
-        "mount_rocket_idle_e": "daa37b67564f5906",
-        "mount_rocket_idle_se": "a6ace0dd53597de7",
-        "mount_rocket_run_s": "dba12a98a6f0c57a",
-        "mount_rocket_run_sw": "66973c301d9ba952",
-        "mount_rocket_run_w": "c9fc287b62106e2c",
-        "mount_rocket_run_nw": "a535790f7000cb1d",
-        "mount_rocket_run_n": "61cf871aa6e9f197",
-        "mount_rocket_run_ne": "cfb86a3ab11d9a8d",
-        "mount_rocket_run_e": "c9bb9c4fbe245ea5",
-        "mount_rocket_run_se": "f601ea412993f71b"
-      }
+      "spritemaker": "spr_mx3mrfcc_gngtz"
     },
     "seahorse": {
       "png": "mount_seahorse.png",
@@ -1646,24 +1477,7 @@
           "#f0b14a"
         ]
       },
-      "sprites": {
-        "mount_seahorse_idle_s": "5d29ea0e9f2142f7",
-        "mount_seahorse_idle_sw": "0e7885cd8616f6c2",
-        "mount_seahorse_idle_w": "2bb63cee93c642f4",
-        "mount_seahorse_idle_nw": "f527fb33cc5ce4f2",
-        "mount_seahorse_idle_n": "2b808f6175339a2e",
-        "mount_seahorse_idle_ne": "282f3e4048843be8",
-        "mount_seahorse_idle_e": "b9135ffb1c24b99c",
-        "mount_seahorse_idle_se": "9a264202bb3556a2",
-        "mount_seahorse_run_s": "ef71e3d508aa4a0c",
-        "mount_seahorse_run_sw": "dfd7f6b577a1f2a8",
-        "mount_seahorse_run_w": "e5c61fdcc7699bcf",
-        "mount_seahorse_run_nw": "39b18215dd0f3264",
-        "mount_seahorse_run_n": "675ffb1494425f7b",
-        "mount_seahorse_run_ne": "a26964707cef68ec",
-        "mount_seahorse_run_e": "29639df52f84f33e",
-        "mount_seahorse_run_se": "a79379b3a6fa72a0"
-      }
+      "spritemaker": "spr_mx3mrf15_evkj5"
     }
   }
 }

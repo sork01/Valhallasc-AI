@@ -1,5 +1,5 @@
 const { playGuest } = require('./lib/guest.cjs');
-// The new mount only: real PixelFlow exports, all ten class/body rigs, eight directions and both gaits.
+// The new mount only: real SpriteMaker exports, all ten class/body rigs, eight directions and both gaits.
 process.env.REAL_SPRITES='1';
 require('./lib/touch.cjs').requireMemoryLimit();
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -34,9 +34,9 @@ const check=(v,s)=>{assert.ok(v,s);console.log(++checks+': '+s);};
      preserved.push({clip,d,total,covered});
     }
    }
-   return{sheet:sheet.toDataURL(),hashes,preserved,facings,ids:Object.keys(m.sprites).length};
+   return{sheet:sheet.toDataURL(),hashes,preserved,facings,ids:m.spritemaker||''};
   },{cls,gender});
-  check(result.ids===16,`${cls}/${gender}: saved PixelFlow source IDs cover both gaits and all facings`);
+  check(result.ids.startsWith('spr_'),`${cls}/${gender}: the mount is drawn from its SpriteMaker project`);
   check(result.facings.every((d,i)=>d===i),`${cls}/${gender}: all eight real facing vectors`);
   check([0,1].every(row=>new Set(result.hashes.filter(h=>h.row===row).map(h=>h.hash)).size===8),`${cls}/${gender}: eight distinct mounted images in each gait`);
   check(result.preserved.every(p=>p.total>20&&p.covered===0),`${cls}/${gender}: every protected rider head pixel survives mount depth composition`);

@@ -87,6 +87,8 @@
    "moonspore-slime-art",
    "moonwell-slime-art",
    "mount-art-ui",
+   "mount-sharp-art",
+   "mount-sharp-client",
    "nave-slime-art",
    "nave-sprites-ui",
    "newyear-art-ui",

@@ -1,0 +1,74 @@
+{
+  "seahorse": {
+    "projectId": "spr_mx3mrf15_evkj5",
+    "name": "Valhalla Mount — Seahorse",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:36.473Z"
+  },
+  "rocket": {
+    "projectId": "spr_mx3mrfcc_gngtz",
+    "name": "Valhalla Mount — Starflight Rocket",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:36.876Z"
+  },
+  "roseheart": {
+    "projectId": "spr_mx3mrfob_i8olp",
+    "name": "Valhalla Mount — Roseheart Unicorn",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:37.307Z"
+  },
+  "sunwoven": {
+    "projectId": "spr_mx3mrg1m_jggnr",
+    "name": "Valhalla Mount — Sunwoven Stag",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:37.787Z"
+  },
+  "springtide": {
+    "projectId": "spr_mx3mrgev_e9y87",
+    "name": "Valhalla Mount — Springtide Bunny",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:38.264Z"
+  },
+  "reindeer": {
+    "projectId": "spr_mx3mrgt1_m8umf",
+    "name": "Valhalla Mount — Red-nosed Reindeer",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:38.773Z"
+  },
+  "nightmare": {
+    "projectId": "spr_mx3mrh69_yhzj1",
+    "name": "Valhalla Mount — Nightmare Steed",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:39.250Z"
+  },
+  "horse": {
+    "projectId": "spr_mx3mrhkn_y88fd",
+    "name": "Valhalla Mount — Riding horse",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:39.767Z"
+  },
+  "raptor": {
+    "projectId": "spr_mx3mrhxy_x0nfz",
+    "name": "Valhalla Mount — Raptor",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:40.246Z"
+  },
+  "lizard": {
+    "projectId": "spr_mx3mriaa_imu2m",
+    "name": "Valhalla Mount — Lizard",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:40.691Z"
+  },
+  "sabertooth": {
+    "projectId": "spr_mx3mrino_ptvth",
+    "name": "Valhalla Mount — Sabertooth",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:41.173Z"
+  },
+  "gryphon": {
+    "projectId": "spr_mx3mrj1o_07fc9",
+    "name": "Valhalla Mount — Gryphon",
+    "frames": 96,
+    "updatedAt": "2026-11-30T18:57:41.677Z"
+  }
+}
