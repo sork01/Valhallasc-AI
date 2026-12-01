@@ -7627,8 +7627,8 @@
       "atlas": "cairn_whitebarktitan.png",
       "project": "spr_mx4942cj_abtgh",
       "variant": null,
-      "updatedAt": "2026-12-01T05:23:18.306Z",
-      "projectSha256": "59add0acc1c2d7abef570d6553e5cfeedd9a9aa37016e76199289801c0279536",
+      "updatedAt": "2026-12-01T06:11:06.667Z",
+      "projectSha256": "829afdae0f8e945b8a416b105a29172fc19dfccd6c125493fa5a5f3a73cefa5d",
       "frame": [
         192,
         172
@@ -7670,7 +7670,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "df705651a46cafddd4b1608da275119bea01557660ea474722ed6649200e29c5"
+      "atlasSha256": "eb54d8c061237f6cf426c403fb026d842b466db252ac1569d8afcf2e0f2a52ff"
     },
     {
       "bank": "cairn",
@@ -7831,8 +7831,8 @@
       "atlas": "cairn_cairnbehemoth.png",
       "project": "spr_mx4942wb_seo4v",
       "variant": null,
-      "updatedAt": "2026-12-01T05:23:19.004Z",
-      "projectSha256": "7a3731f5a0782ad0164326f5869a167dd70bbcd2889530d4432f56e2d5534a01",
+      "updatedAt": "2026-12-01T06:11:07.547Z",
+      "projectSha256": "9eb7a995602022de648ba0fba50f208566b4fd99ad6974ac84986a5a9ffee7a8",
       "frame": [
         192,
         164

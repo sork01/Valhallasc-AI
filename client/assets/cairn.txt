@@ -165,7 +165,7 @@
     },
     "whitebarktitan": {
       "id": "spr_mx4942cj_abtgh",
-      "updatedAt": "2026-12-01T05:23:18.306Z",
+      "updatedAt": "2026-12-01T06:11:06.667Z",
       "name": "Valhalla The Whitebark Titan — Cairnspine Redraw (192×172)",
       "variant": null
     },
@@ -189,7 +189,7 @@
     },
     "cairnbehemoth": {
       "id": "spr_mx4942wb_seo4v",
-      "updatedAt": "2026-12-01T05:23:19.004Z",
+      "updatedAt": "2026-12-01T06:11:07.547Z",
       "name": "Valhalla The Cairn Behemoth — Cairnspine Redraw (192×164)",
       "variant": null
     },

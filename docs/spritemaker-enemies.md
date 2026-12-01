@@ -543,8 +543,8 @@ when the hero stands right below it.
 All eight face east. Palettes follow the earlier art; the soft dithered look is gone. The Slate Raven and the Storm Condor
 fly: every idle, walk, attack and hurt key stays at least 12 px above the anchor row. The Ridge Adder has no legs and
 slithers (humps run from neck to tail). The Behemoth is rigid stone and dies as a rubble slump; a stacked cairn grows
-from its back. The Titan and the Behemoth keep torso and both arms facing the way the head does, except for the raised
-wind-up swing. `cairn.txt` keeps its six legacy NPC kinds and atlases. `cairn_slime_redraw.py` (and so
+from its back. The Titan and the Behemoth keep torso and both arms facing the way the head does in every living key (the
+Titan's first draft swung its near arm back in the wind-up; its build folder's `facing.mjs` now guards both). `cairn.txt` keeps its six legacy NPC kinds and atlases. `cairn_slime_redraw.py` (and so
 `make_cairn_sprites.py`) and `cairn_elite_redraw.py` export and verify only the pinned sheets and refuse build/refresh.
 `tests/cairn-slime-art.cjs` now runs the shared SpriteMaker contract for both banks. `rollback_cairn_art.py` restores
 pre-SpriteMaker art and was not run. The Thunderheart dungeon behind the Cairnspine's gate is a separate zone and is not
