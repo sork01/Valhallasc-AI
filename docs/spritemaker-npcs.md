@@ -566,3 +566,11 @@ apron with a brass star badge, a rolled star chart at the hip, a spare brass gre
 back frame, a brass gear hammer with a turquoise hub stone and a headband with a loupe pushed up off the brow. That makes
 491 designs and 680 placements. The Astrolabe seer stands in the Lapis Erg and belongs to that zone's batch; the Meeting
 Stone is not a person. Editable source: SpriteMaker `data/exports/sunken-astrolabe-npcs-20261201/`.
+## The Blooming Labyrinth (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_36`), is **human** (owner's answer) and has a design of
+their own: authored skin, brown hair, bald, no beard, the NPC cloth colour, a moss-green apron with a pink blossom, three
+spare panes of stained glass on a carrying frame, pruning snips, a sea-glass mallet, leather cuffs and a vine headband
+with one blossom. That makes 492 designs and 681 placements. The Meeting Stone is not a person. Editable
+source: SpriteMaker `data/exports/blooming-npcs-20261201/`.
+

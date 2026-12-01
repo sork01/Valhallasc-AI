@@ -12261,6 +12261,312 @@
       },
       "walkCycle": true,
       "atlasSha256": "fed031abc7a78ceb7909411d63984da40cd84e97967539800022c643c35ff7cf"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "bloom_spore",
+      "atlas": "cathedral_bloom_spore.png",
+      "project": "spr_mx500haa_s1haq",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:56:20.802Z",
+      "projectSha256": "6ffa218fae4a8ff24a60144c2708d2bb572636ba5255cada4a8cb1f605ab8413",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "8cbfab4ee35cb2f7e61090fec6fcfec0aeebf44b80091534fe02c6f6a55761bf"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "bloom_moth",
+      "atlas": "cathedral_bloom_moth.png",
+      "project": "spr_mx500hjc_pltdo",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:56:21.102Z",
+      "projectSha256": "2c09c94ff5be5e743817c56328e9b0a2c818fd9d9aad2139521b34a270e6e096",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "2f73a382a9ffca6b2699af4c942204bafd9d2dd07a77f9d1ac7c906ca7153719"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "bloom_guard",
+      "atlas": "cathedral_bloom_guard.png",
+      "project": "spr_mx500hro_xuut9",
+      "variant": null,
+      "updatedAt": "2026-12-01T18:11:41.641Z",
+      "projectSha256": "48714626f94e1d9896a3ae68494e551d1e8e690c9741f5c0f36bc7436a62fb5c",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "e2828b9d1401682f60cdd52c7659f086ce5e1cef50ddc90f99cfad9279d15a30"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "bloom_thornkeeper",
+      "atlas": "cathedral_bloom_thornkeeper.png",
+      "project": "spr_mx500hzz_o0n6i",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:56:21.716Z",
+      "projectSha256": "f31e1e44e15f4bec24a88f93db4405634d3b84e66ada27658999df698203faf1",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "fb641e0079f571699a0ea89e420ee9b201eecbac46b112623d2a67384e048a28"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "bloom_mirror",
+      "atlas": "cathedral_bloom_mirror.png",
+      "project": "spr_mx500i8p_2yifi",
+      "variant": null,
+      "updatedAt": "2026-12-01T18:03:00.204Z",
+      "projectSha256": "4aeb16f6898304696cdc860bf66c214cc2d7409105424813a30001484ef8eb4b",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "726a6938a2e42658c3ea3316717bc7be7c866addaa27124a1b063c5e61dda58f"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "bloom_heart",
+      "atlas": "cathedral_bloom_heart.png",
+      "project": "spr_mx500igm_ath3g",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:56:22.294Z",
+      "projectSha256": "a7fdbce1d492a03565c950a0b23f7e753be73ae57eeeba3b209df84e1b0ec064",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "9565c2d19f431541516b631e7a00f3b5cfd6e4fa98a356e501d12ebcc9831bfc"
     }
   ]
 }

@@ -247,12 +247,12 @@
     "thunder_conductor": "5f56daa3d062c33a",
     "thunder_bastion": "664577d6948ea045",
     "thunder_heart": "d741bd17311337b8",
-    "bloom_spore": "f8251911148efb06",
-    "bloom_moth": "dd9a6428b08a2e30",
-    "bloom_guard": "43223246fcae8dce",
-    "bloom_thornkeeper": "560aed46e1fae71c",
-    "bloom_mirror": "33c196f7d4d11909",
-    "bloom_heart": "829b727ce0ad7cf6",
+    "bloom_spore": "spr_mx500haa_s1haq",
+    "bloom_moth": "spr_mx500hjc_pltdo",
+    "bloom_guard": "spr_mx500hro_xuut9",
+    "bloom_thornkeeper": "spr_mx500hzz_o0n6i",
+    "bloom_mirror": "spr_mx500i8p_2yifi",
+    "bloom_heart": "spr_mx500igm_ath3g",
     "solar_emberling": "e7594982ee3d3da6",
     "solar_sunmoth": "18849de5452c5ee9",
     "solar_crucible_guard": "f8ae545abb94816e",
@@ -395,12 +395,12 @@
     "thunder_conductor": 60,
     "thunder_bastion": 65,
     "thunder_heart": 66,
-    "bloom_spore": 59,
-    "bloom_moth": 71,
-    "bloom_guard": 59,
-    "bloom_thornkeeper": 62,
-    "bloom_mirror": 67,
-    "bloom_heart": 70,
+    "bloom_spore": 115,
+    "bloom_moth": 141,
+    "bloom_guard": 110,
+    "bloom_thornkeeper": 122,
+    "bloom_mirror": 147,
+    "bloom_heart": 161,
     "solar_emberling": 53,
     "solar_sunmoth": 71,
     "solar_crucible_guard": 58,
@@ -2410,6 +2410,42 @@
       "updatedAt": "2026-12-01T17:04:08.161Z",
       "name": "Valhalla Axis of the Buried Sky — Sunken Astrolabe Redraw (176×172)",
       "variant": null
+    },
+    "bloom_spore": {
+      "id": "spr_mx500haa_s1haq",
+      "updatedAt": "2026-12-01T17:56:20.802Z",
+      "name": "Valhalla Glasspetal Spore — Blooming Labyrinth Redraw (176×172)",
+      "variant": null
+    },
+    "bloom_moth": {
+      "id": "spr_mx500hjc_pltdo",
+      "updatedAt": "2026-12-01T17:56:21.102Z",
+      "name": "Valhalla Prismwing Moth — Blooming Labyrinth Redraw (176×172)",
+      "variant": null
+    },
+    "bloom_guard": {
+      "id": "spr_mx500hro_xuut9",
+      "updatedAt": "2026-12-01T18:11:41.641Z",
+      "name": "Valhalla Vineglass Guardian — Blooming Labyrinth Redraw (176×172)",
+      "variant": null
+    },
+    "bloom_thornkeeper": {
+      "id": "spr_mx500hzz_o0n6i",
+      "updatedAt": "2026-12-01T17:56:21.716Z",
+      "name": "Valhalla Thornkeeper — Blooming Labyrinth Redraw (176×172)",
+      "variant": null
+    },
+    "bloom_mirror": {
+      "id": "spr_mx500i8p_2yifi",
+      "updatedAt": "2026-12-01T18:03:00.204Z",
+      "name": "Valhalla Petal Mirror — Blooming Labyrinth Redraw (176×172)",
+      "variant": null
+    },
+    "bloom_heart": {
+      "id": "spr_mx500igm_ath3g",
+      "updatedAt": "2026-12-01T17:56:22.294Z",
+      "name": "Valhalla Heart of the Labyrinth — Blooming Labyrinth Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2489,6 +2525,12 @@
     "astro_sentinel": true,
     "astro_warden": true,
     "astro_navigator": true,
-    "astro_axis": true
+    "astro_axis": true,
+    "bloom_spore": true,
+    "bloom_moth": true,
+    "bloom_guard": true,
+    "bloom_thornkeeper": true,
+    "bloom_mirror": true,
+    "bloom_heart": true
   }
 }

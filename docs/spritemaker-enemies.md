@@ -793,3 +793,19 @@ draw below the bank's `stats × 0.72` rule, Starling 1.08→0.95, Sentinel 1.30�
 stands about twice as tall on screen as before. A large enemy's head can still pass behind the fixed boss health bar when
 the hero stands just below it. `astrolabe_slime_redraw.py` exports and verifies only the pinned sheets and refuses
 build/refresh. Editable sources: SpriteMaker `data/exports/sunken-astrolabe-20261201/` (build kit in `build/`).
+## The Blooming Labyrinth (2026-12-01, silent update)
+
+Six enemies of zone 36 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and
+clip rates 6/10/12/10/8): Glasspetal Spore, Prismwing Moth, Vineglass Guardian, Thornkeeper, Petal Mirror and Heart of
+the Labyrinth. The Spore, the Moth, the Mirror and the Heart fly (at least 12 px above the floor in living keys). The
+torso and both arms of the Guardian and the Thornkeeper face the way the head does. The zone has no boss helpers and no
+other kind borrows these six atlases. The Heart's four orbiting prisms stand for its Prism Bounce. That makes 247
+enemy sheets from 244 projects and 242 walk cycles.
+
+The art is drawn at the sharper dungeon resolution. **Draw scales (owner's choice, from a comparison picture):** all six
+draw below the bank's `stats × 0.72` rule, Spore 0.94→0.8, Moth 1.12→0.85, Guardian 1.37→1.05, Thornkeeper 1.76→1.35,
+Mirror 1.73→1.25, Heart 2.23→1.35 (one line in `field.js`; stats and the server are unchanged). Visible art still stands
+about 1.4 (Guardian) to 2.25 (Spore) times taller on screen than before. `blooming_slime_redraw.py` exports and verifies
+only the pinned sheets and refuses build/refresh. Editable sources: SpriteMaker `data/exports/blooming-20261201/` (build
+kit in `build/`).
+

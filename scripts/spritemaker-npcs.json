@@ -15520,6 +15520,36 @@
       "zones": [
         34
       ]
+    },
+    {
+      "key": "blooming_dungeon_repair_36",
+      "design": "spritemaker_blooming_dungeon_repair_36",
+      "project": "spr_mx50482q_bvptc",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T17:59:15.193Z",
+      "projectSha256": "d90b8ebd36cc584d19acf9daacd7a6022c466994fce02681e9cc68f62f88c5e0",
+      "atlasRgbaSha256": "a162598dacfbae9f5a2b591392ab8e64ca9c7803a9bdb7cb2fcc9666916e7410",
+      "npcIds": [
+        "dungeon_repair_36"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        36
+      ]
     }
   ]
 }
