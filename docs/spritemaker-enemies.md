@@ -665,3 +665,31 @@ SpriteMaker `data/exports/tanglecrown-20261201/`.
 
 Known limits: a few mid-fall keys and corpses are clipped 3–6 px at the floor (mantis, glider, caiman, Jaguar); walk
 loops were reviewed as still keys; the longest strike and death poses are compressed at the frame sides.
+
+## Veyrroot (2026-12-01, silent update)
+
+Owner: "do every NPC and enemy in veyrroot", with sharp sprites; Veyrroot Canopy and Veyrroot Heartwood both (owner's
+answer). The Sap Beetle, Lantern Hornet, Moss Lemur, Bark Mimic and the elites the Lantern Queen, Heartbark Colossus and
+Amber Sap Golem are pinned SpriteMaker projects in the `worldheart` and `veyrelites` banks, bringing the registry to
+192 sheets from 189 projects and 187 sequential walk cycles. The Heartwood has no enemies. No version bump or release
+note. World data and stats are unchanged, as are the four older `heart_*` villager entries in `worldheart.txt`.
+
+The enemies are drawn at the Obsidian Orrery's resolution, so each gets a new native frame with 10 fps clips:
+sapbeetle 176×112 (82,106), mosslemur 176×144 (86,138), barkmimic 168×144 (78,138), lanternhornet 168×162 (82,156),
+lanternqueen 192×172 (96,166), barkcolossus 192×172 (84,166), ambergolem 192×172 (88,166). All face east. The Lantern
+Hornet and the Lantern Queen fly (every living key stays at least 12 px above the floor and they fall when they die).
+Health-bar tops: beetle 81, lemur 112, mimic 112, hornet 141, Queen 162, Colossus 144, Golem 138. The `worldheart`
+loader in `field.js` now applies manifest tops (it ignored them before).
+
+**Draw scales (owner's choice).** Asked with a picture of all seven at both settings, the owner chose lower scales:
+beetle 1.7→1.2, lemur 1.7→1.2, mimic 2.0→1.25, hornet 1.65→1.15, Queen 1.5→1.35; the Colossus and Golem stay 1.5.
+Health-bar heights on the 900-unit view (earlier in brackets): Queen 51% (42), Colossus 50% (46), Golem 48% (44),
+hornet 38% (35), mimic 33% (43), lemur 31% (36), beetle 23% (36).
+
+The Colossus and Golem keep the torso and both arms facing the head's way in every living key (the build models refuse a
+far hand that trails behind its shoulder). `make_worldheart_sprites.py` and `veyr_elite_redraw.py` now export and verify
+only the pinned sheets and refuse build/refresh. Editable sources and size picture: SpriteMaker
+`data/exports/veyrroot-20261201/`.
+
+Known limits: two mid-fall Colossus keys are clipped 3 px at the floor; walk loops were reviewed as still keys; with the
+hero just below one of the three elites its head and health bar can leave the view (seen in game for the Golem).

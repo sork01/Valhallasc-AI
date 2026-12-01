@@ -37,6 +37,8 @@ Their `tangle_worldheart_gate` and `lapis_canopy_gate` became the seams. `LATE_S
 
 ## New elites (`scripts/veyr_elite_redraw.py`, manifest `client/assets/veyrelites.txt`)
 
+Since 2026-12-01 these three (and the four regular Canopy enemies) are drawn from pinned SpriteMaker projects with new frames and draw scales (`docs/spritemaker-enemies.md`); the frame sizes below describe the first PixelFlow art.
+
 Three native PixelFlow sources, each with its own frame and eight distinct attack and eight distinct death frames (owner rule: unique and mean):
 
 - **Lantern Queen** (`lanternqueen`, level 82, quest, flies; frame 160 x 144): a wasp queen the size of a wagon, a dark chitin thorax striped with amber, four glass wings, a head with two big slanted red compound eyes under a scowling ridge and serrated mandibles, a fat abdomen that burns like a lantern with a hooked black stinger. 3,000,000 HP, 23,500 damage, speed 3.0.

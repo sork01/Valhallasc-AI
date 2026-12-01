@@ -13,10 +13,10 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 399); assert.equal(Object.keys(meta.npcOverrides).length, 565);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats, one Moonwell, fourteen Prismwaste, fourteen Cairnspine, fourteen Frostwake Shelf, fourteen Sunward Vale, fifteen Ribbonwild, sixteen Tanglecrown and one Undervault design;
+  assert.equal(catalog.entries.length, 451); assert.equal(Object.keys(meta.npcOverrides).length, 625);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats, one Moonwell, fourteen Prismwaste, fourteen Cairnspine, fourteen Frostwake Shelf, fourteen Sunward Vale, fifteen Ribbonwild, sixteen Tanglecrown, 52 Veyrroot treefolk and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 14: 23, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 20: 23, 21: 26, 22: 27, 26: 23, 27: 23, 41: 2, 42: 2, 43: 2, 45: 24 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 14: 23, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 20: 23, 21: 26, 22: 27, 23: 25, 24: 35, 26: 23, 27: 23, 41: 2, 42: 2, 43: 2, 45: 24 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
@@ -368,6 +368,70 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
   }
   assert(world.zones[24].npcs.some(n => n.id === 'spirit_guide_25_0'));
   assert(!meta.npcOverrides.spirit_guide_25_0, 'other zones keep their procedural Spirit Guide');
+  // Veyrroot Canopy and Heartwood (owner rule: treefolk): a drawing each for 52 people. Bark and leaf keep the colours
+  // the game drew the person in: a shared (general) treefolk picture was recoloured with the person's own identity, a
+  // person's own picture keeps its saved tones (the five Canopy folk once drawn as humans take their authored look; the
+  // alchemist takes the common bark and leaf). Cloth keeps the NPC colour. Only the retired logwarden
+  // wears a beard (the named design). Every person must really show boughs, root feet and the thing they carry, and no
+  // prop, bough or mote may cross an eye.
+  {
+    const folk = [world.zones[22], world.zones[23]].flatMap(z => z.npcs).filter(n => meta.npcOverrides[n.id]?.startsWith('spritemaker_') && !/^(fisher_|spirit_guide_)/.test(n.id));
+    assert.equal(folk.length, 52, 'Veyrroot treefolk placements');
+    for (const n of folk) assert.equal(meta.npcOverrides[n.id], 'spritemaker_' + n.id, n.id + ': own drawing');
+    const generic = ['heart_ranger', 'heart_apiarist', 'heart_healer', 'heart_trader', 'heart_lookout'];
+    const saved = read('client/assets/npc.txt').npcs, outfits = new Set(), ownProps = ['bow', 'bottle', 'alembic', 'purse', 'satchel', 'hammer', 'mug', 'scroll', 'mirror', 'cane', 'staff', 'crystalstaff'];
+    let children = 0;
+    const changed = (p, script, clipId, direction, frameIndex) => {
+      const control = structuredClone(p); control.layers.find(l => l.id === 'npc_cel').script = script;
+      const a = renderFrame(p, { clipId, direction, frameIndex, noCache: true }), b = renderFrame(control, { clipId, direction, frameIndex, noCache: true });
+      const at = [];
+      for (let i = 0; i < 96 * 96 * 4; i += 4) if ([0, 1, 2, 3].some(k => a.rgba[i + k] !== b.rgba[i + k])) at.push(i / 4);
+      return at;
+    };
+    for (const e of catalog.entries.filter(v => v.npcIds.some(id => folk.some(n => n.id === id)))) {
+      const n = folk.find(v => v.id === e.npcIds[0]);
+      assert.equal(e.species, 'treefolk', e.key); assert(!e.swim, e.key);
+      assert.equal(meta.designs[e.design].species, 'treefolk', e.key + ': manifest species');
+      const p = read('scripts/spritemaker-projects/' + e.project + '.json'), script = p.layers.find(l => l.id === 'npc_cel').script;
+      const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+      assert.equal(made.tree, 1, e.key + ': treefolk body');
+      let bark, leaf;
+      if (n.id === 'alchemy_heartwood') [bark, leaf] = ['#8f7357', '#7a934d'];
+      else if (generic.includes(n.id)) [bark, leaf] = [n.look.skin, n.look.hair];
+      else {   // the treefolk art the person had before, as the game drew it
+        const drawn = meta.designs[saved[n.id].art];
+        [bark, leaf] = drawn.general ? [saved[n.id].identity.skin, saved[n.id].identity.hair] : [drawn.materials.skin2, drawn.materials.hair2];
+      }
+      assert.equal(made.skin[2], bark.toLowerCase(), e.key + ': bark'); assert.equal(made.hairRamp[2], leaf.toLowerCase(), e.key + ': leaf');
+      assert.equal(made.cloth[2], (n.color || saved[n.id].color).toLowerCase(), e.key + ': NPC cloth colour');
+      assert.equal(!!made.beard, n.id === 'hw_logwarden', e.key + ': beard');
+      children += made.child ? 1 : 0; assert.equal(!!made.child, n.id.startsWith('hw_kid_'), e.key + ': child build');
+      outfits.add([made.hat, made.prop, made.coat, made.antler, made.bud].join('/'));
+      const boughs = script.replace('glasses();treeAnt();', 'glasses();');
+      assert.notEqual(boughs, script, e.key + ': bough call');
+      assert(changed(p, boughs, 'idle', 'S', 0).length > 40, e.key + ': visible boughs');
+      const boots = script.replace('\n roots(x,y,far);', '\n');
+      assert.notEqual(boots, script, e.key + ': root call');
+      assert(changed(p, boots, 'idle', 'S', 0).length > 20, e.key + ': visible root feet');
+      const empty = script.replace('prop();treeProp();', ownProps.includes(made.prop) ? 'treeProp();' : 'prop();');
+      assert.notEqual(empty, script, e.key + ': prop call');
+      const held = changed(p, empty, 'idle', 'S', 0).length;
+      assert(held > 30, e.key + ': visible prop ' + made.prop + ' (' + held + ')');
+      const clear = script.replace('treeAnt();', '').replace('prop();treeProp();offShield();hands();treeFront();', '');
+      const row = made.child ? 43 : 32;
+      for (const [clipId, direction, count, lo, hi] of [['idle', 'S', 6, 42, 54], ['walk', 'SE', 8, 48, 57], ['talk', 'S', 6, 42, 54]])
+        for (let f = 0; f < count; f++) {
+          const over = changed(p, clear, clipId, direction, f).filter(i => { const x = i % 96, y = Math.floor(i / 96); return y >= row - 2 && y <= row + 1 && x >= lo && x <= hi; });
+          assert.equal(over.length, 0, e.key + ': something crosses an eye in ' + clipId + ' ' + f);
+        }
+    }
+    assert.equal(children, 4, 'Veyrroot children'); assert.equal(outfits.size, 52, 'Veyrroot: every drawing differs');
+    for (const n of [world.zones[22], world.zones[23]].flatMap(z => z.npcs)) {
+      const key = n.id.startsWith('fisher_') ? 'fisher' : n.id.startsWith('spirit_guide_') ? 'spirit' : null;
+      if (key) assert.equal(meta.npcOverrides[n.id], catalog.entries.find(e => e.key === key).design, n.id + ': shared design');
+      if (['mailbox', 'stone', 'scenery'].includes(n.art)) assert(!meta.npcOverrides[n.id], n.id + ': not a person');
+    }
+  }
   // The Cairnspine (humans, as in the earlier art): fourteen people with a drawing each, although the eight at Boulderwatch
   // share one authored look and NPC colour and wear one three-stone cairn pin. Skin and hair keep the authored look and
   // cloth the NPC colour. Only the windseer wears a beard (the current named art; no look authors one); the three outpost

@@ -57,7 +57,7 @@ export async function run(command = 'verify') {
       (meta.npcOverrides ||= {})[id] = e.design;
     }
     meta.sprites[e.design] = e.project;
-    meta.designs[e.design] = { general: false, name: e.name, materials: e.materials, ...(e.spirit ? { species: 'spirit' } : {}), ...(e.swim ? { species: 'merfolk', swim: e.swim } : {}) };
+    meta.designs[e.design] = { general: false, name: e.name, materials: e.materials, ...(e.spirit ? { species: 'spirit' } : {}), ...(e.species ? { species: e.species } : {}), ...(e.swim ? { species: 'merfolk', swim: e.swim } : {}) };
     meta.tops[e.design] = 90 - top; meta.bounds[e.design] = [left, top, right, bottom];
     (meta.spritemakerProjects ||= {})[e.design] = { id: e.project, updatedAt: e.updatedAt, sourceSha256: e.projectSha256, atlasSha256: sha(png) };
     report.push({ key: e.key, project: e.project, atlasSha256: sha(png), cells: 20 });

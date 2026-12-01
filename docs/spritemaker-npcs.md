@@ -483,3 +483,20 @@ the borrowed merchant beard and turban and wear what their looks say. Tamsin car
 while escorted the game draws the player compositor, as before. The Meeting Stones and mailboxes are not people. The
 procedural-Spirit-Guide control is `spirit_guide_25_0` (the Lapis Erg). Editable sources: SpriteMaker
 `data/exports/tanglecrown-npcs-20261201/`.
+
+## Veyrroot (2026-12-01, silent update)
+
+52 new designs, one for each of 52 people of Veyrroot Canopy and Veyrroot Heartwood, all **treefolk** (the owner's standing rule:
+humanoid with bark): bark skin with grain and knots, leaf hair, two branch boughs budding in their own way and root feet.
+That makes 451 designs and 625 placements, and each carries `species: 'treefolk'` in the manifest. Bark and leaf keep the
+colours the game drew the person in; cloth keeps the NPC colour, which most residents share, so headwear, coat, second
+colour, boughs and prop tell them apart. The five Branchwing couriers (Odo, Wren, Kade, Sol and Fenn) had one shared
+picture in different colours; each now has a drawing in the same uniform with their own bark, leaf, boughs and hair. Only the retired logwarden wears a beard (a
+moss one, as the named design). Fishers and Spirit Guides reuse the Greenmeadow designs. Meeting Stones, mailboxes and
+the festival centrepieces are not people.
+
+Changes of look to note: the five Canopy folk who still borrowed human pictures (path keeper, nectar keeper, leaf healer,
+canopy trader and lookout) are now treefolk in their authored bark and leaf colours, and so is the alchemist Yrsa
+Mosskettle, who keeps the authored apron and NPC colour; the Transmog Master and Enchanting Master stop borrowing another
+resident's picture. The procedural-Spirit-Guide control stays `spirit_guide_25_0` (the Lapis Erg). Editable sources:
+SpriteMaker `data/exports/veyrroot-npcs-20261201/`.

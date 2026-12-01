@@ -3,7 +3,7 @@ require('./lib/touch.cjs').requireMemoryLimit();
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('./lib/playwright.cjs');
 const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p))),full=read('scripts/spritemaker-npcs.json'),map=read('world/map.txt');
 // ZONES=4 limits a run to one town's placements: the bounded runner's memory cap allows one town comfortably. Zone 0 is the top level.
-const ZONES=(process.env.ZONES||'0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,26,27,41,42,43,45').split(',').map(Number),people=ZONES.flatMap(z=>(z?map.zones[z-1]:map).npcs),here=new Set(people.map(n=>n.id));
+const ZONES=(process.env.ZONES||'0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,26,27,41,42,43,45').split(',').map(Number),people=ZONES.flatMap(z=>(z?map.zones[z-1]:map).npcs),here=new Set(people.map(n=>n.id));
 const catalog={...full,entries:full.entries.map(e=>({...e,npcIds:e.npcIds.filter(id=>here.has(id))})).filter(e=>e.npcIds.length)},overridden=full.entries.flatMap(e=>e.npcIds);
 assert(catalog.entries.length,'no SpriteMaker people in ZONES');
 // Only the people under test reach the page: the full map once hit the memory cap.

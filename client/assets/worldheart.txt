@@ -50,13 +50,93 @@
     }
   },
   "sprites": {
-    "sapbeetle": "5fc8adf86c22bd16",
-    "lanternhornet": "5b4c2c28bfd37c04",
-    "mosslemur": "200c3cd6c79f6321",
-    "barkmimic": "1e53c8780a272ad3",
+    "sapbeetle": "spr_mx4hd0ln_z1hhu",
+    "lanternhornet": "spr_mx4hd1b5_6akmc",
+    "mosslemur": "spr_mx4hd0wc_rsv14",
+    "barkmimic": "spr_mx4hd144_te9up",
     "heart_matriarch": "7c7f60627f9d41c5",
     "heart_archivist": "30ad2eb728083731",
     "heart_oracle": "c5d201c1e41639b7",
     "heart_travel": "7aa49aee7bf4c409"
+  },
+  "kindFrames": {
+    "sapbeetle": {
+      "frame": [
+        176,
+        112
+      ],
+      "anchor": [
+        82,
+        106
+      ]
+    },
+    "mosslemur": {
+      "frame": [
+        176,
+        144
+      ],
+      "anchor": [
+        86,
+        138
+      ]
+    },
+    "barkmimic": {
+      "frame": [
+        168,
+        144
+      ],
+      "anchor": [
+        78,
+        138
+      ]
+    },
+    "lanternhornet": {
+      "frame": [
+        168,
+        162
+      ],
+      "anchor": [
+        82,
+        156
+      ]
+    }
+  },
+  "tops": {
+    "sapbeetle": 81,
+    "mosslemur": 112,
+    "barkmimic": 112,
+    "lanternhornet": 141
+  },
+  "spritemakerProjects": {
+    "sapbeetle": {
+      "id": "spr_mx4hd0ln_z1hhu",
+      "updatedAt": "2026-12-01T09:14:13.057Z",
+      "name": "Valhalla Sap Beetle — Veyrroot Redraw (176×112)",
+      "variant": null
+    },
+    "mosslemur": {
+      "id": "spr_mx4hd0wc_rsv14",
+      "updatedAt": "2026-12-01T09:14:13.338Z",
+      "name": "Valhalla Moss Lemur — Veyrroot Redraw (176×144)",
+      "variant": null
+    },
+    "barkmimic": {
+      "id": "spr_mx4hd144_te9up",
+      "updatedAt": "2026-12-01T09:14:13.595Z",
+      "name": "Valhalla Bark Mimic — Veyrroot Redraw (168×144)",
+      "variant": null
+    },
+    "lanternhornet": {
+      "id": "spr_mx4hd1b5_6akmc",
+      "updatedAt": "2026-12-01T09:14:13.862Z",
+      "name": "Valhalla Lantern Hornet — Veyrroot Redraw (168×162)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "sapbeetle": true,
+    "mosslemur": true,
+    "barkmimic": true,
+    "lanternhornet": true
   }
 }

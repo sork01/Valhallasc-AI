@@ -9405,6 +9405,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "91e01db83b8b560ec1e04365e5194f6a31fdb863ffa94d92ffa14f84c4eb4185"
+    },
+    {
+      "bank": "worldheart",
+      "kind": "sapbeetle",
+      "atlas": "worldheart_sapbeetle.png",
+      "project": "spr_mx4hd0ln_z1hhu",
+      "variant": null,
+      "updatedAt": "2026-12-01T09:14:13.057Z",
+      "projectSha256": "d2f80e4a1d3ab4eec946e4ffdc0056452f93e5e53df78c0b83b0bad8c58704ad",
+      "frame": [
+        176,
+        112
+      ],
+      "anchor": [
+        82,
+        106
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "ea22cd17a7859d4a2009967a2ecba663de9e29025982281ad7c84c60db06a7d1"
+    },
+    {
+      "bank": "worldheart",
+      "kind": "mosslemur",
+      "atlas": "worldheart_mosslemur.png",
+      "project": "spr_mx4hd0wc_rsv14",
+      "variant": null,
+      "updatedAt": "2026-12-01T09:14:13.338Z",
+      "projectSha256": "2a8c24b83d50571f05a2e20f0269cc214c1d2a165f07326a2c644db8e883d938",
+      "frame": [
+        176,
+        144
+      ],
+      "anchor": [
+        86,
+        138
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "125572de7179500312453c4a12c9a68828d6a2ce584ad40a87c2980241180ff3"
+    },
+    {
+      "bank": "worldheart",
+      "kind": "barkmimic",
+      "atlas": "worldheart_barkmimic.png",
+      "project": "spr_mx4hd144_te9up",
+      "variant": null,
+      "updatedAt": "2026-12-01T09:14:13.595Z",
+      "projectSha256": "2fd3213e8b1bd2ef71fdfcf6fd0f2c7b75dc9e2331f75668764646d709c42d8f",
+      "frame": [
+        168,
+        144
+      ],
+      "anchor": [
+        78,
+        138
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "73ae576da398c8b5ce299f323e41b1d3485c2a10107cd4d9bae2be2a925864ed"
+    },
+    {
+      "bank": "worldheart",
+      "kind": "lanternhornet",
+      "atlas": "worldheart_lanternhornet.png",
+      "project": "spr_mx4hd1b5_6akmc",
+      "variant": null,
+      "updatedAt": "2026-12-01T09:14:13.862Z",
+      "projectSha256": "cdc7a33bf774a40d4bffa5fb12fc97c2d531c86dcc46feae1418ae1f09a3ca8b",
+      "frame": [
+        168,
+        162
+      ],
+      "anchor": [
+        82,
+        156
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "09881a844096b84df7c632d836d9f4aa203dda7eeb4ab388ea40de97237d9f3a"
+    },
+    {
+      "bank": "veyrelites",
+      "kind": "lanternqueen",
+      "atlas": "veyrelites_lanternqueen.png",
+      "project": "spr_mx4hd1ij_ficof",
+      "variant": null,
+      "updatedAt": "2026-12-01T09:14:14.220Z",
+      "projectSha256": "3b5c5de8fadc0b26d7b892f1f5c7170391b06d163ca682746598a546dd6817a2",
+      "frame": [
+        192,
+        172
+      ],
+      "anchor": [
+        96,
+        166
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "c192ce843981624d797f7fa1cdce8b5db12c334d061a0a2a39db9a007f1628b1"
+    },
+    {
+      "bank": "veyrelites",
+      "kind": "barkcolossus",
+      "atlas": "veyrelites_barkcolossus.png",
+      "project": "spr_mx4hd1sk_6yrk9",
+      "variant": null,
+      "updatedAt": "2026-12-01T09:14:14.603Z",
+      "projectSha256": "1755bd2ba1f417a4105d5e725f06d3530fc8d7024219ea7f89993ae854687d27",
+      "frame": [
+        192,
+        172
+      ],
+      "anchor": [
+        84,
+        166
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "5f5d7d7a61d9638b3d05de1f8a6f43718085406534e108861e7b19f8e3daaab4"
+    },
+    {
+      "bank": "veyrelites",
+      "kind": "ambergolem",
+      "atlas": "veyrelites_ambergolem.png",
+      "project": "spr_mx4hd237_q34wy",
+      "variant": null,
+      "updatedAt": "2026-12-01T09:14:14.939Z",
+      "projectSha256": "7b74ea16eb12b392314e01f88c4726a17b779a2b1e264d81367a575e7db9a107",
+      "frame": [
+        192,
+        172
+      ],
+      "anchor": [
+        88,
+        166
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "ad9d808114b14b729a0151513057fab436367a802802ebc131ef2b5d0b1d4676"
     }
   ]
 }

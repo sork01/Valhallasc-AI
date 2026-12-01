@@ -45,46 +45,71 @@
     }
   },
   "sprites": {
-    "lanternqueen": "6f7727eab7a3f4be",
-    "barkcolossus": "b51bde4bc0fa7eee",
-    "ambergolem": "00ee881e3f5b7730"
+    "lanternqueen": "spr_mx4hd1ij_ficof",
+    "barkcolossus": "spr_mx4hd1sk_6yrk9",
+    "ambergolem": "spr_mx4hd237_q34wy"
   },
   "tops": {
-    "lanternqueen": 120,
-    "barkcolossus": 130,
-    "ambergolem": 127
+    "lanternqueen": 162,
+    "barkcolossus": 144,
+    "ambergolem": 138
   },
-  "artStyle": "veyr-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "lanternqueen": {
       "frame": [
-        160,
-        144
+        192,
+        172
       ],
       "anchor": [
-        76,
-        136
+        96,
+        166
       ]
     },
     "barkcolossus": {
       "frame": [
-        130,
-        144
+        192,
+        172
       ],
       "anchor": [
-        52,
-        136
+        84,
+        166
       ]
     },
     "ambergolem": {
       "frame": [
-        122,
-        140
+        192,
+        172
       ],
       "anchor": [
-        44,
-        132
+        88,
+        166
       ]
     }
+  },
+  "spritemakerProjects": {
+    "lanternqueen": {
+      "id": "spr_mx4hd1ij_ficof",
+      "updatedAt": "2026-12-01T09:14:14.220Z",
+      "name": "Valhalla The Lantern Queen — Veyrroot Redraw (192×172)",
+      "variant": null
+    },
+    "barkcolossus": {
+      "id": "spr_mx4hd1sk_6yrk9",
+      "updatedAt": "2026-12-01T09:14:14.603Z",
+      "name": "Valhalla The Heartbark Colossus — Veyrroot Redraw (192×172)",
+      "variant": null
+    },
+    "ambergolem": {
+      "id": "spr_mx4hd237_q34wy",
+      "updatedAt": "2026-12-01T09:14:14.939Z",
+      "name": "Valhalla The Amber Sap Golem — Veyrroot Redraw (192×172)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "lanternqueen": true,
+    "barkcolossus": true,
+    "ambergolem": true
   }
 }

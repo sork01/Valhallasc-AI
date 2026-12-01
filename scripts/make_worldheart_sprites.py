@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Editable PixelFlow actors for Veyrroot's canopy city and hollow heartwood."""
+"""Veyrroot actors: the four Canopy enemies now export from pinned SpriteMaker projects (docs/spritemaker-enemies.md)."""
 import json,sys
 from pathlib import Path
 import numpy as np
@@ -106,38 +106,37 @@ def preview():
    sheet.paste(pose,(10+col*205,28+row*220),pose)
    d.text((10+col*205,8+row*220),f'{kind} {clip}',fill='#fff2d3')
  out=ROOT/'test-results/worldheart-cast.png';out.parent.mkdir(exist_ok=True);sheet.save(out);print(out)
+# The four Canopy enemies are pinned SpriteMaker sheets. The four heart_* villager entries of worldheart.txt keep their
+# committed PixelFlow atlases, which nothing here rewrites.
 def build():
- path=ASSETS/'worldheart.txt'
- if path.exists():raise SystemExit('Worldheart sprites already exist; export preserves edits.')
- api=m._pf();sprites={}
- for kind in KINDS:
-  data=m.grids(kind)
-  np.savez_compressed(ROOT/'scripts'/f'worldheart_{kind}_raw.npz',**{clip:np.stack(rows) for clip,rows in data.items()})
-  sid=api.create('valhallasc_worldheart_'+kind+'_all',96,96,34,PALETTES[kind].hex,fps=10)
-  frame=0
-  try:
-   for clip,count in m.CLIPS:
-    for grid in data[clip]:api.draw_grid(sid,frame,0,grid);frame+=1
-  except Exception:
-   api.api('delete',{'sprite_id':sid});raise
-  sprites[kind]=sid;path.write_text(json.dumps(metadata(sprites),indent=2)+'\n');print(kind,sid,flush=True)
-def export(verify=False):
- api=m._pf();path=ASSETS/'worldheart.txt';sprites=json.loads(path.read_text())['sprites']
- for kind in KINDS:
-  sp,frames=api.load(sprites[kind]);assert(sp['width'],sp['height'],len(frames))==(96,96,34)
-  out=Image.new('RGBA',(96*8,96*len(m.CLIPS)));offset=0
-  for row,(clip,count) in enumerate(m.CLIPS):
-   for n in range(count):out.alpha_composite(Image.fromarray(api.to_rgba(frames[offset+n][0],sp['palette']),'RGBA'),(n*96,row*96))
-   offset+=count
-  target=ASSETS/f'worldheart_{kind}.png'
-  if verify:assert out.tobytes()==Image.open(target).convert('RGBA').tobytes(),kind
-  else:out.save(target,optimize=True);print('exported',kind,flush=True)
- if verify:print('Eight PixelFlow sprites and 272 frames verified')
- else:path.write_text(json.dumps(metadata(sprites),indent=2)+'\n')
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
+
+
+def refresh():
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
+
+
+def export():
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'worldheart')
+
+
+def verify():
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('verify', 'worldheart')
+
+
 if __name__=='__main__':
  cmd=sys.argv[1] if len(sys.argv)>1 else 'preview'
  if cmd=='preview':preview()
  elif cmd=='build':build()
+ elif cmd=='refresh':refresh()
  elif cmd=='export':export()
- elif cmd=='verify':export(True)
- else:raise SystemExit('preview | build | export | verify')
+ elif cmd=='verify':verify()
+ else:raise SystemExit('preview | build | refresh | export | verify')

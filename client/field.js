@@ -1216,7 +1216,7 @@
     harrowox: { name: 'Harrow Ox', elite: true, scale: 1.5, top: 100, col: ['#b8a07a', '#5a4630', '#14100a'] },
     equinoxstag: { name: 'Equinox Stag', elite: true, scale: 1.5, top: 100, col: ['#d49a52', '#5a3820', '#24140a'] },
     cobaltbasilisk: { name: 'Cobalt Basilisk', elite: true, scale: 1.5, top: 100, col: ['#9ad0f0', '#2a5a9a', '#0a1830'] },
-    lanternqueen: { name: 'Lantern Queen', elite: true, scale: 1.5, top: 100, col: ['#f6e27a', '#c98a2a', '#2a1a08'] },
+    lanternqueen: { name: 'Lantern Queen', elite: true, scale: 1.35, top: 100, col: ['#f6e27a', '#c98a2a', '#2a1a08'] },
     barkcolossus: { name: 'Heartbark Colossus', elite: true, scale: 1.5, top: 100, col: ['#b6965f', '#5f4a2e', '#1e1a10'] },
     ambergolem: { name: 'Amber Sap Golem', elite: true, scale: 1.5, top: 100, col: ['#f2b445', '#b06a1a', '#2e1608'] },
     lamphermit: { name: 'Lamphouse Hermit', elite: true, scale: 1.8, top: 110, col: ['#c8e6f2', '#5a7a92', '#10202c'] },
@@ -1317,10 +1317,10 @@
     drumgorilla: { name: 'Drum Gorilla', scale: 1.35, top: 92, col: ['#c69a70','#9d6e5d','#3b3540'] },
     jadeanaconda: { name: 'The Jade Anaconda', elite: true, scale: 1.5, top: 94, col: ['#a9e3a6','#4dc098','#253c40'] },
     crownjaguar: { name: 'The Crown Jaguar', elite: true, scale: 1.75, top: 94, col: ['#f1ce73','#ce9852','#343d39'] },
-    sapbeetle: { name: 'Sap Beetle', scale: 1.7, top: 91, col: ['#e3ae59','#a6713c','#302f36'] },
-    lanternhornet: { name: 'Lantern Hornet', scale: 1.65, top: 91, col: ['#d7cf74','#7da869','#283947'] },
-    mosslemur: { name: 'Moss Lemur', scale: 1.7, top: 91, col: ['#c8d68a','#82a872','#263f3b'] },
-    barkmimic: { name: 'Bark Mimic', scale: 2.0, top: 93, col: ['#c5a479','#8b7758','#253b40'] },
+    sapbeetle: { name: 'Sap Beetle', scale: 1.2, top: 91, col: ['#e3ae59','#a6713c','#302f36'] },
+    lanternhornet: { name: 'Lantern Hornet', scale: 1.15, top: 91, col: ['#d7cf74','#7da869','#283947'] },
+    mosslemur: { name: 'Moss Lemur', scale: 1.2, top: 91, col: ['#c8d68a','#82a872','#263f3b'] },
+    barkmimic: { name: 'Bark Mimic', scale: 1.25, top: 93, col: ['#c5a479','#8b7758','#253b40'] },
     sandhopper: { name: 'Sandhopper', scale: 1.8, top: 91, col: ['#edca82','#ca9958','#514039'] },
     dunefennec: { name: 'Dune Fennec', scale: 1.8, top: 91, col: ['#f4d5a3','#d6a278','#493c3b'] },
     glassscorpion: { name: 'Glass Scorpion', scale: 1.85, top: 91, col: ['#c7e7df','#71bed0','#263f52'] },
@@ -3856,7 +3856,7 @@
     if (stubOn()) { worldheartSrc=stubEnemies(kinds,{sapbeetle:'#da9',lanternhornet:'#dd9',mosslemur:'#ad9',barkmimic:'#b98',heart_matriarch:'#9c8',heart_archivist:'#9cc',heart_oracle:'#9dc',heart_travel:'#cda'}); return; }
     return fetch('assets/worldheart.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
       const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/worldheart_${k}.png`;
-    }))).then(imgs=>{worldheartSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))};})).catch(()=>{worldheartSrc=null;});
+    }))).then(imgs=>{worldheartSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{worldheartSrc=null;});
   }
   function loadRimeElites() {
     if (rimeEliteSrc) return;
