@@ -13,10 +13,10 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 326); assert.equal(Object.keys(meta.npcOverrides).length, 443);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats, one Moonwell, fourteen Prismwaste and one Undervault design;
+  assert.equal(catalog.entries.length, 340); assert.equal(Object.keys(meta.npcOverrides).length, 466);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats, one Moonwell, fourteen Prismwaste, fourteen Cairnspine and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 14: 23, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 41: 2, 42: 2, 43: 2, 45: 24 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 14: 23, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 27: 23, 41: 2, 42: 2, 43: 2, 45: 24 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
@@ -246,6 +246,35 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
   }
   assert(world.zones[19].npcs.some(n => n.id === 'spirit_guide_20_0'));
   assert(!meta.npcOverrides.spirit_guide_20_0, 'other zones keep their procedural Spirit Guide');
+  // The Cairnspine (humans, as in the earlier art): fourteen people with a drawing each, although the eight at Boulderwatch
+  // share one authored look and NPC colour and wear one three-stone cairn pin. Skin and hair keep the authored look and
+  // cloth the NPC colour. Only the windseer wears a beard (the current named art; no look authors one); the three outpost
+  // traders stop borrowing the bearded merchant and go bare-headed as their looks say. Every tool must really be drawn.
+  const pass = world.zones[26].npcs.filter(n => meta.npcOverrides[n.id] === 'spritemaker_' + n.id);
+  assert.equal(pass.length, 14); const gearOn = new Set(), inHand = new Set();
+  for (const n of pass) {
+    const e = catalog.entries.find(v => v.design === meta.npcOverrides[n.id]); assert(!e.swim, n.id + ': human');
+    const p = read('scripts/spritemaker-projects/' + e.project + '.json'), script = p.layers.find(l => l.id === 'npc_cel').script;
+    const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+    assert.equal(made.skin[2], n.look.skin.toLowerCase(), n.id + ': authored skin'); assert.equal(made.hairRamp[2], n.look.hair.toLowerCase(), n.id + ': authored hair');
+    assert.equal(made.cloth[2], n.color.toLowerCase(), n.id + ': NPC cloth colour');
+    assert.equal(!!made.beard, n.id === 'cairn_windseer', n.id + ': beard only on the windseer');
+    if (/^cn_.._trader$/.test(n.id)) assert.equal(made.hat, 'none', n.id + ': no authored hat');
+    assert.equal(!!made.cairnPin, n.id.startsWith('cairn_'), n.id + ': the cairn pin marks the Boulderwatch eight');
+    gearOn.add(made.hat + '/' + made.prop); inHand.add(made.prop);
+    const control = structuredClone(p);
+    const empty = script.replace('prop();cairnProp();hands();', 'hands();');
+    assert.notEqual(empty, script, e.key + ': prop call'); control.layers.find(l => l.id === 'npc_cel').script = empty;
+    const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex: 0 }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex: 0, noCache: true });
+    let drawn = 0;
+    for (let i = 0; i < 96 * 96 * 4; i += 4) if ([0, 1, 2, 3].some(k => a.rgba[i + k] !== b.rgba[i + k])) drawn++;
+    assert(drawn > 40, e.key + ': visible tool (' + drawn + ')');
+  }
+  assert.equal(gearOn.size, 14, 'Cairnspine: headwear and prop differ'); assert.equal(inHand.size, 14, 'Cairnspine: a prop each');
+  for (const n of world.zones[26].npcs) {
+    const key = n.id.startsWith('travel_') ? 'travel_master' : n.id.startsWith('fisher_') ? 'fisher' : n.id.startsWith('spirit_guide_') ? 'spirit' : null;
+    if (key) assert.equal(meta.npcOverrides[n.id], catalog.entries.find(e => e.key === key).design, n.id + ': shared design');
+  }
   // Asterion (humans, as in the earlier art): 24 people with a drawing each. The Transmog Master, the Enchanting Master and
   // the alchemist stop borrowing another picture, and people whose earlier art differed only in colour carry different
   // things. Skin and hair keep the authored look and cloth the NPC colour. The stonewarden, the smith and the Transmog

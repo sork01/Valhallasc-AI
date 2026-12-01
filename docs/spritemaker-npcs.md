@@ -420,3 +420,18 @@ shows; Teo has a band and Ottilie a veil although their looks differ). The trade
 turban, and the three outpost traders are bare-headed as their looks say. Mailboxes are not people. The procedural
 Spirit Guide control in the townsfolk tests moved from Prismwaste (`spirit_guide_14_0`) to Sunward
 (`spirit_guide_20_0`). Editable sources: SpriteMaker `data/exports/prismwaste-npcs-20261201/`.
+
+## The Cairnspine (2026-12-01, silent update)
+
+Fourteen new designs (humans, as in the earlier art): the eight Boulderwatch-family people (`cairn_*`) and two each at
+Singing Cairn Post, Whitebark Post and Stormgate Camp; the Travel Masters, Spirit Guides and Fisher reuse the Greenmeadow
+designs. That makes 340 designs and 466 placements. Skin and hair follow the authored look and cloth the NPC colour. The
+eight `cairn_*` people share one look and colour, so hair, headwear, coat and prop tell them apart, and each wears a
+three-stone cairn pin. Headwear and beard otherwise follow the current named art: only Oren (the windseer) keeps a beard
+although no look authors one. The four traders lose the borrowed merchant beard and turban; the three outpost traders are
+bare-headed as their looks say. Daro's spiked headpiece became surveyor's goggles. Mailboxes and Meeting Stones are not
+people. Editable sources: SpriteMaker `data/exports/cairnspine-npcs-20261201/`.
+
+The assembly step empties several unused rig functions, including the one that drew the `runestone` prop, so Halvar's
+runestone is drawn by `cairn-parts.js`. `tests/spritemaker-npcs.cjs` now checks that every Cairnspine prop really changes
+pixels.

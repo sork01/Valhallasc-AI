@@ -43,22 +43,33 @@
     }
   },
   "sprites": {
-    "avalanchebear": "1e849e2d042c0b19"
+    "avalanchebear": "spr_mx49437v_cdau5"
   },
   "tops": {
-    "avalanchebear": 81
+    "avalanchebear": 107
   },
-  "artStyle": "cairn-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "avalanchebear": {
       "frame": [
-        156,
-        120
+        192,
+        144
       ],
       "anchor": [
-        60,
-        112
+        92,
+        138
       ]
     }
+  },
+  "spritemakerProjects": {
+    "avalanchebear": {
+      "id": "spr_mx49437v_cdau5",
+      "updatedAt": "2026-12-01T05:23:19.426Z",
+      "name": "Valhalla Avalanche Bear — Cairnspine Redraw (192×144)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "avalanchebear": true
   }
 }

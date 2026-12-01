@@ -518,3 +518,36 @@ sources: SpriteMaker `data/exports/prismwaste-20261201/`.
 
 Known limits: walk loops were reviewed as still keys, a large elite can reach up behind the fixed boss health bar when
 the hero stands right below it, long strike effects are compressed at the frame edge.
+
+## The Cairnspine (2026-12-01, silent update)
+
+No version bump or release note. The seven Cairnspine enemies (Scree Ferret, Stone Ibex, Slate Raven, Ridge Adder and
+the elites The Cairn Behemoth, The Whitebark Titan and The Storm Condor, bank `cairn`) and the Avalanche Bear (bank
+`cairnelites`) are pinned SpriteMaker projects, bringing the registry to 157 sheets from 154 projects and 152 sequential
+walk cycles. Clip rates (10 fps), stats and world data are unchanged. Every kind has a new native frame (width x height,
+anchor): screeferret 184x104 (88,98), stoneibex 184x136 (84,130), slateraven 176x132 (84,126), ridgeadder 192x112
+(90,106), cairnbehemoth 192x164 (88,158), whitebarktitan 192x172 (84,166), stormcondor 192x172 (94,166), avalanchebear
+192x144 (92,138). Health-bar tops change: screeferret 35->69, stoneibex 61->113, slateraven 63->100, ridgeadder 46->86,
+cairnbehemoth 68->145, whitebarktitan 73->147, stormcondor 71->153, avalanchebear 81->107.
+
+**Draw scales are lowered (owner's choice, 2026-12-01).** These kinds drew at far larger `field.js` scales than other
+zones, so art at the Obsidian Orrery's resolution would have been taller than the screen (the Titan at 3.4 would have
+stood about 116% of the 900-unit view). The owner chose lower scales, which keep the creatures near their earlier screen
+size with about twice the pixel detail: screeferret 1.8->1.2, stoneibex 1.9->1.3, slateraven 1.85->1.25, ridgeadder
+1.85->1.25, cairnbehemoth 3.2->1.7, whitebarktitan 3.4->1.75, stormcondor 3.5->1.65, avalanchebear 1.5->1.3. Idle
+hitboxes follow the silhouettes times the scale; the ground shadow and target ring follow the scale. Server combat radii
+are untouched. Health-bar height on the 900-unit view (top x scale x 2.1): Titan about 60%, Condor 59%, Behemoth 58%,
+Ibex 34%, Bear 32%, Raven 29%, Adder 25%, Ferret 19%. As before this change, the top of a large elite can leave the view
+when the hero stands right below it.
+
+All eight face east. Palettes follow the earlier art; the soft dithered look is gone. The Slate Raven and the Storm Condor
+fly: every idle, walk, attack and hurt key stays at least 12 px above the anchor row. The Ridge Adder has no legs and
+slithers (humps run from neck to tail). The Behemoth is rigid stone and dies as a rubble slump; a stacked cairn grows
+from its back. The Titan and the Behemoth keep torso and both arms facing the way the head does, except for the raised
+wind-up swing. `cairn.txt` keeps its six legacy NPC kinds and atlases. `cairn_slime_redraw.py` (and so
+`make_cairn_sprites.py`) and `cairn_elite_redraw.py` export and verify only the pinned sheets and refuse build/refresh.
+`tests/cairn-slime-art.cjs` now runs the shared SpriteMaker contract for both banks. `rollback_cairn_art.py` restores
+pre-SpriteMaker art and was not run. The Thunderheart dungeon behind the Cairnspine's gate is a separate zone and is not
+part of this. Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker `data/exports/cairnspine-20261201/`.
+
+Known limits: walk loops were reviewed as still keys; long strike effects are compressed at the frame edge.

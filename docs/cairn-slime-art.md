@@ -1,5 +1,7 @@
 # Cairnspine enemy art candidate
 
+**Superseded on the ValhallaSprites test branch (2026-12-01):** the seven Cairnspine enemies and the Avalanche Bear are now pinned SpriteMaker projects; see `docs/spritemaker-enemies.md`. The legacy export/verify commands below run those pinned sources and build/refresh are refused. The rest of this page is history.
+
 Owner accepted all enemy sprites on 2026-11-12. Integrated for Beta 1.44.0; see
 [the combined release](enemy-sprites-release.md). The private-candidate status
 below records the original review stage and is superseded by that approval.
