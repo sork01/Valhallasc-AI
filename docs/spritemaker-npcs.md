@@ -531,3 +531,12 @@ iron-hooped rootwood mallet and a leaf sprig on a headband. That makes 488 desig
 keeper (`sun_keeper`) stands in Sunward Vale and belongs to that batch; the Meeting Stone is not a person. Editable
 source: SpriteMaker `data/exports/elder-hollow-npcs-20261201/`.
 
+
+## The Seed Vault (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_33`), is one of the **treefolk** (owner's answer, like the
+Heartwood residents above the vault) and has a design of their own. Only a human look was authored, so they take the
+common treefolk bark and leaf; cloth keeps the NPC colour, and they have no beard. They wear forked boughs, a bark-slab
+apron with a sprouting-seed badge, a husk-seed mallet banded in bark and a rack of two spare staves and a ribbed seed
+shield. That makes 489 designs and 678 placements. The Seed Vault custodian stands in Veyrroot Heartwood and belongs to
+that batch; the Meeting Stone is not a person. Editable source: SpriteMaker `data/exports/seed-vault-npcs-20261201/`.

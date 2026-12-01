@@ -1,5 +1,9 @@
 # The Seed Vault enemy art candidate
 
+> **Replaced on the ValhallaSprites branch (2026-12-01):** the eight sheets are now pinned SpriteMaker projects (see
+> [spritemaker-enemies.md](spritemaker-enemies.md), "The Seed Vault"). What follows records the earlier PixelFlow art,
+> which the public game still shows. `seedvault_slime_redraw.py` no longer builds or refreshes.
+
 Owner accepted all enemy sprites on 2026-11-12. Integrated for Beta 1.44.0; see
 [the combined release](enemy-sprites-release.md). The private-candidate status
 below records the original review stage and is superseded by that approval.

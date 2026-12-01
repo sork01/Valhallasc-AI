@@ -741,3 +741,23 @@ about 1.6 to 2.8 times taller on screen than before (the Moth the most). `elder_
 only the pinned sheets and refuses build/refresh; `elder-slime-art` runs the shared SpriteMaker contract and checks the
 six draw scales. Editable sources: SpriteMaker `data/exports/elder-hollow-20261201/` (build kit in `build/`).
 
+
+## The Seed Vault (2026-12-01, silent update)
+
+Eight enemies of zone 33 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164)
+and clip rates 6/10/12/10/8): Awakened Seedling, Amberwing Moth, Heartroot Guard, Warden of Rings, The Germinator,
+Heart of the Worldseed and the two Worldseed boss adds, Worldseed Seed and Bloom Treant. The adds have their own sheets,
+and `boss_helper_art.py` now pins them with the Cathedral two, so the old helper maker cannot rebuild over them. The
+Seedling and Moth fly (at least 12 px above the floor in living keys). The torso and both arms of the Guard, Warden,
+Seed and Treant face the way the head does. That makes 229 enemy sheets from 226 projects and 224 walk cycles.
+
+The art is drawn at the sharper dungeon resolution. The earlier sheets were almost one golden tan, so identity colours
+are kept but spread in value: golden husk against dark russet ridges, pale wood faces, bright leaf. **Draw scales
+(owner's choice, from an in-game picture):** five draw below the bank's `stats × 0.72` rule, Heart of the Worldseed
+1.98→1.25, Germinator 1.58→1.20, Warden of Rings 1.51→1.20, Heartroot Guard 1.30→1.00, Bloom Treant 1.44→1.05 (one line
+in `field.js`; stats and the server are unchanged). The Seedling, Moth and Worldseed Seed keep their scales and so stand
+about twice as tall on screen as before. `seedvault_slime_redraw.py` exports and verifies only the pinned sheets and
+refuses build/refresh; `seedvault-slime-art` runs the shared SpriteMaker contract and checks the eight draw scales.
+`tests/seedvault-materials.py` was rewritten for the new art; `MUTATE_MATERIAL=<kind>` substitutes the living idle frame
+for that corpse and fails for each of the eight. Editable sources: SpriteMaker `data/exports/seed-vault-20261201/`
+(build kit in `build/`).
