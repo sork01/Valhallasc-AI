@@ -1214,7 +1214,7 @@
     rootcentipede: { name: 'Hollowroot Centipede', elite: true, scale: 1.2, top: 100, col: ['#c8e68a', '#5a7a2a', '#10200a'] },
     avalanchebear: { name: 'Avalanche Bear', elite: true, scale: 1.3, top: 100, col: ['#cfe0f2', '#46566e', '#0a0f18'] },
     harrowox: { name: 'Harrow Ox', elite: true, scale: 1.5, top: 100, col: ['#b8a07a', '#5a4630', '#14100a'] },
-    equinoxstag: { name: 'Equinox Stag', elite: true, scale: 1.5, top: 100, col: ['#d49a52', '#5a3820', '#24140a'] },
+    equinoxstag: { name: 'Equinox Stag', elite: true, scale: 1.35, top: 100, col: ['#d49a52', '#5a3820', '#24140a'] },
     cobaltbasilisk: { name: 'Cobalt Basilisk', elite: true, scale: 1.5, top: 100, col: ['#9ad0f0', '#2a5a9a', '#0a1830'] },
     lanternqueen: { name: 'Lantern Queen', elite: true, scale: 1.35, top: 100, col: ['#f6e27a', '#c98a2a', '#2a1a08'] },
     barkcolossus: { name: 'Heartbark Colossus', elite: true, scale: 1.5, top: 100, col: ['#b6965f', '#5f4a2e', '#1e1a10'] },
@@ -1348,7 +1348,7 @@
     ['glasslion','Glass Lion','#ffc06d',true],['sunwheel','Sunwheel','#ffe67d',true],['firephoenix','Fire Phoenix','#f18c58',true],
     ['lanternowl','Lantern Owl','#e5a76e',true],['harvestreaper','Harvest Reaper','#ac6c4b',true],['ambermantis','Amber Mantis','#f2b861',true],
     ['rimesaber','Rime Saber','#a4d9ed',true],['snowgiant','Snow Giant','#d8eff7',true],['longnightwyrm','Longnight Wyrm','#9abbd9',true]
-  ]) SLIME[kind]={name,elite,scale:elite?3.1:1.8,top:91,col:[col,col,'#2b424b']};
+  ]) SLIME[kind]={name,elite,scale:{brooknewt:1.1,sundarter:1.05,acornmimic:1.05,snowstoat:.95,bloomtortoise:1.8,petalchimera:1.85,rainseraph:1.7,glasslion:1.45,sunwheel:1.8,firephoenix:1.7,lanternowl:1.75,harvestreaper:1.7,ambermantis:1.65,rimesaber:1.5,snowgiant:1.65,longnightwyrm:1.4}[kind],top:91,col:[col,col,'#2b424b']};
   const CATHEDRAL_KINDS = CATHEDRAL_ENEMIES.map(e => e.kind);
   for (const e of CATHEDRAL_ENEMIES) SLIME[e.kind] = { name:e.name, elite:e.elite !== false, boss:e.boss, scale:e.kind.startsWith('cf_') ? (e.add ? 1.25 : e.raidPack ? 1.95 : e.kind === 'cf_eldmarr' ? 3.2 : 2.6) : e.kind.startsWith('null_') ? (e.boss ? 2.6 : 1.9) : e.stats[3] * .72, top:82, col:[e.color,e.color,'#152431'] };
   if (window.Locale?.language === 'sv') for (const d of Object.values(SLIME)) d.name = Locale.translate(d.name); // nameplates, log lines and the boss bar read these
@@ -3918,7 +3918,7 @@
     if (yearEliteSrc) return;
     if (stubOn()) { yearEliteSrc = stubEnemies(YEAR_ELITES, { equinoxstag: '#d94' }); return; }
     return fetch('assets/yearwheelelites.txt').then(r => r.ok ? r.json() : Promise.reject()).then(meta => Promise.all(meta.kinds.map(k => new Promise((res, rej) => {
-      const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = `assets/yearwheelelites_${k}.png`;
+      const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = `assets/yearwheelelites_${k}.png?v=sm1`;
     }))).then(imgs => { yearEliteSrc = { meta, img: Object.fromEntries(meta.kinds.map((k, n) => [k, imgs[n]])) }; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k]; })).catch(() => { yearEliteSrc = null; });
   }
   function loadLapisElites() {
@@ -4031,7 +4031,7 @@
     const kinds=[...YEAR_KINDS,...['sp','su','au','wi'].flatMap(k=>['year_'+k+'_keeper','year_'+k+'_travel'])];
     if(stubOn()){yearSrc=stubEnemies(kinds,{});return;}
     return fetch('assets/yearwheel.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
-      const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/yearwheel_${k}.png?v=cel1`;
+      const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/yearwheel_${k}.png?v=sm1`;
     }))).then(imgs=>{yearSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{yearSrc=null;});
   }
   function loadMoonwellSprites() {

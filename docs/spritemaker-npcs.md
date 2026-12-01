@@ -500,3 +500,16 @@ canopy trader and lookout) are now treefolk in their authored bark and leaf colo
 Mosskettle, who keeps the authored apron and NPC colour; the Transmog Master and Enchanting Master stop borrowing another
 resident's picture. The procedural-Spirit-Guide control stays `spirit_guide_25_0` (the Lapis Erg). Editable sources:
 SpriteMaker `data/exports/veyrroot-npcs-20261201/`.
+
+## The Yearwheel (2026-12-01, silent update)
+
+Thirty-five new designs, **human** (owner's answer): the six people of each season court (Springmere, Solhaven,
+Harvestwatch, Rimehold), the two Black Hour keepers and three each at the three outposts; the seven Travel Masters,
+seven Spirit Guides and the Fisher reuse the Greenmeadow designs. With Veyrroot that makes 486 designs and 675
+placements. Skin and hair follow the authored look and cloth the NPC colour. The six of a court share one authored look
+and one colour, so hair style, headwear, coat, second colour and tool tell them apart. Each court wears its season badge
+(blossom, sun, autumn leaf, snowflake), the keepers an hourglass and each post its own (cairn, shell, sun wheel). Only
+Torv Coilbreaker (authored look) and Haldan Coppersong (his named drawing) have beards: the Rimehold folk and the three
+outpost traders lose the borrowed beards and turbans. The Meeting Stones and mailboxes are not people. The
+procedural-Spirit-Guide control stays `spirit_guide_25_0` (the Lapis Erg). Editable sources: SpriteMaker
+`data/exports/yearwheel-npcs-20261201/`.

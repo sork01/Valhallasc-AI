@@ -43,7 +43,7 @@ module.exports = async function run(banks = [], kinds = []) {
       if (process.env.MUTATE_SHEET) {
         const name = process.env.MUTATE_SHEET;
         const old = require('node:child_process').execFileSync('git', ['show', 'dcd5d662:client/assets/' + name], { cwd: root, maxBuffer: 1 << 26 });
-        await page.route('**/assets/' + name, r => r.fulfill({ body: old, contentType: 'image/png' }));
+        await page.route('**/assets/' + name + '*', r => r.fulfill({ body: old, contentType: 'image/png' }));   // `*`: versioned sheet URLs carry ?v=
       }
       await page.addInitScript(() => { window.AudioContext = window.webkitAudioContext = undefined; });
       await page.goto(`http://127.0.0.1:${server.address().port}/`);

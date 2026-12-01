@@ -693,3 +693,20 @@ only the pinned sheets and refuse build/refresh. Editable sources and size pictu
 
 Known limits: two mid-fall Colossus keys are clipped 3 px at the floor; walk loops were reviewed as still keys; with the
 hero just below one of the three elites its head and health bar can leave the view (seen in game for the Golem).
+
+## The Yearwheel (2026-12-01, silent update)
+
+Seventeen new native enemy sheets (banks `yearwheel` and `yearwheelelites`, east only, 10 fps): Brook Newt, Sun Darter,
+Acorn Mimic, Snow Stoat, Bloom Tortoise, Petal Chimera, Rain Seraph, Glass Lion, Sunwheel, Fire Phoenix, Lantern Owl,
+Harvest Reaper, Amber Mantis, Rime Saber, Snow Giant, Longnight Wyrm and the Equinox Stag. The eight `year_*` villager
+entries in `yearwheel.txt` are unchanged. The Rain Seraph, Sunwheel, Fire Phoenix and Lantern Owl fly (at least 12 px
+above the floor in living keys). That makes 209 enemy sheets from 206 projects and 204 walk cycles.
+
+The art is drawn at Orrery resolution, so each kind has its own larger frame. The owner chose (2026-12-01, from a picture
+of the Rime Saber, which would fill 66% of the view height at 3.1) to keep each about its earlier size on screen, so
+`field.js` draw scales are per kind: newt 1.1, darter 1.05, mimic 1.05, stoat 0.95, tortoise 1.8, chimera 1.85,
+seraph 1.7, lion 1.45, sunwheel 1.8, phoenix 1.7, owl 1.75, reaper 1.7, mantis 1.65, saber 1.5, giant 1.65, wyrm 1.4,
+stag 1.35 (before: regulars 1.8, bank elites 3.1, stag 1.5). The loaders now ask for `?v=sm1` so a browser never shows
+the earlier sheets. `yearwheel_slime_redraw.py` and `year_elite_redraw.py` export the pinned sheets and refuse
+build/refresh; `rollback_yearwheel_art.py` refuses the new manifest. Editable sources: SpriteMaker
+`data/exports/yearwheel-20261201/` (build kit in `build/`).

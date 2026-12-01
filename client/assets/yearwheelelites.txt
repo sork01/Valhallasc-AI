@@ -43,22 +43,33 @@
     }
   },
   "sprites": {
-    "equinoxstag": "d0f13a75bcbb2899"
+    "equinoxstag": "spr_mx4jv1rf_ljh94"
   },
   "tops": {
-    "equinoxstag": 123
+    "equinoxstag": 146
   },
-  "artStyle": "year-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "equinoxstag": {
       "frame": [
         184,
-        164
+        172
       ],
       "anchor": [
-        84,
-        152
+        90,
+        166
       ]
     }
+  },
+  "spritemakerProjects": {
+    "equinoxstag": {
+      "id": "spr_mx4jv1rf_ljh94",
+      "updatedAt": "2026-12-01T10:24:13.494Z",
+      "name": "Valhalla Equinox Stag — Yearwheel Redraw (184×172)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "equinoxstag": true
   }
 }

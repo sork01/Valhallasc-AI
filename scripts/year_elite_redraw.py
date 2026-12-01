@@ -379,86 +379,27 @@ def raw(kind):
 
 
 def build():
-    L.STRICT = True
-    saved = registry()
-    names = {s['name'] for s in old.api('list')['sprites']}
-    for kind in KINDS:
-        if kind in saved:
-            print('Preserving saved source', kind, saved[kind], flush=True)
-            continue
-        data = frames(kind)
-        name = PREFIX + kind + os.environ.get('SOURCE_SUFFIX', '')
-        assert name not in names, name
-        np.savez_compressed(raw(kind), **data)
-        kw, kh, _, _ = kind_frame(kind)
-        sid = old.api('create', dict(name=name, width=kw, height=kh, frames=34, layers=1, fps=10, palette=PALETTE, persist=True,
-                                     ops=[dict(op='set_layer', layer=0, name=kind)]))['sprite_id']
-        saved[kind] = sid
-        REGISTRY.write_text(json.dumps(saved, indent=2) + '\n')
-        print(kind, sid, L.api_draw(sid, 0, data), 'frames saved', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
 
 def refresh():
-    L.STRICT = True
-    names = [k for k in sys.argv[2:] if k in KINDS]
-    assert names, 'name the kinds to refresh'
-    saved = registry()
-    for kind in names:
-        data = frames(kind)
-        np.savez_compressed(raw(kind), **data)
-        print('Refreshed', kind, saved[kind], L.api_draw(saved[kind], 0, data), 'frames', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
 
 def export():
-    saved = registry()
-    assert set(saved) == set(KINDS)
-    clips, off = {}, 0
-    for row, (clip, (fps, count)) in enumerate(L.CLIPS.items()):
-        clips[clip] = dict(fps=fps, n=count, row=row, editorStart=off)
-        off += count
-    meta = dict(frame=[96, 96], anchor=[48, 90], kinds=KINDS, clips=clips, sprites={}, tops={}, artStyle='year-elite')
-    for kind in KINDS:
-        kw, kh, kax, kay = kind_frame(kind)
-        sp = old.api('get?sprite_id=' + saved[kind])['sprite']
-        assert (sp['width'], sp['height'], len(sp['frames'])) == (kw, kh, 34)
-        atlas = Image.new('RGBA', kindframe.atlas_size(kw, kh))
-        offset, idle = 0, []
-        for row, (clip, (_, count)) in enumerate(L.CLIPS.items()):
-            for n in range(count):
-                im = rgba(L.cel_grid(sp['frames'][offset + n]['cels'][0], kw, kh), sp['palette'])
-                b = im.getbbox()
-                kindframe.check_bounds(b, kw, kh)
-                atlas.alpha_composite(im, (n * kw, row * kh))
-                if clip == 'idle':
-                    idle.append(b)
-            offset += count
-        meta['sprites'][kind] = saved[kind]
-        meta['tops'][kind] = kindframe.top_of(idle, kay)
-        kindframe.set_kind_frame(meta, kind, kw, kh, kax, kay)
-        atlas.save(ASSETS / f'yearwheelelites_{kind}.png', optimize=True)
-    MANIFEST.write_text(json.dumps(meta, indent=2) + '\n')
-    print('Exported', len(KINDS) * 34, 'saved PixelFlow frames', hashlib.sha256(MANIFEST.read_bytes()).hexdigest()[:12])
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'yearwheelelites')
 
 
 def verify():
-    saved = registry()
-    meta = json.loads(MANIFEST.read_text())
-    for kind in KINDS:
-        assert meta['sprites'][kind] == saved[kind]
-        sp = old.api('get?sprite_id=' + saved[kind])['sprite']
-        kw, kh, _, _ = kindframe.frame_of(meta, kind)
-        atlas = Image.open(ASSETS / f'yearwheelelites_{kind}.png').convert('RGBA')
-        offset = 0
-        for row, (clip, (_, count)) in enumerate(L.CLIPS.items()):
-            seen = set()
-            for n in range(count):
-                cell = atlas.crop((n * kw, row * kh, (n + 1) * kw, (row + 1) * kh))
-                assert cell.tobytes() == rgba(L.cel_grid(sp['frames'][offset + n]['cels'][0], kw, kh), sp['palette']).tobytes(), (kind, clip, n)
-                seen.add(cell.tobytes())
-            offset += count
-            if clip in ('attack', 'die'):
-                assert len(seen) == 8, (kind, clip, 'needs eight distinct frames', len(seen))
-        print(kind, '34 editor frames equal the atlas; attack and death have eight distinct frames', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('verify', 'yearwheelelites')
 
 
 if __name__ == '__main__':

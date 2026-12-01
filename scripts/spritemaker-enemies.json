@@ -9762,6 +9762,873 @@
       },
       "walkCycle": true,
       "atlasSha256": "ad9d808114b14b729a0151513057fab436367a802802ebc131ef2b5d0b1d4676"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "brooknewt",
+      "atlas": "yearwheel_brooknewt.png",
+      "project": "spr_mx4juyji_ho7jv",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:30:32.538Z",
+      "projectSha256": "aa58a15eaf0e1ad0b8351adb55fa0099b9bb22e231ae27f0e42be406b0d6aa27",
+      "frame": [
+        192,
+        96
+      ],
+      "anchor": [
+        96,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "6bba12b041a1c7e87d2ef6e83db61355eaebe2e25b5c832220511caaa9cce96f"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "sundarter",
+      "atlas": "yearwheel_sundarter.png",
+      "project": "spr_mx4juyt5_ry4o4",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:30:36.647Z",
+      "projectSha256": "5659f0f163e03d1d175a297683659245e0b0385b3f4945702bdbd990a083370d",
+      "frame": [
+        184,
+        112
+      ],
+      "anchor": [
+        90,
+        106
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "a0034beea069df19a888d677c5bb078b079d6e351e8cf9bdb38eb6175e621d3b"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "acornmimic",
+      "atlas": "yearwheel_acornmimic.png",
+      "project": "spr_mx4juz0j_hdr3u",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:09.921Z",
+      "projectSha256": "122bec3b29ead96b42c45e0edc700b5726b84e21c7ddd66eea22b3db341ef636",
+      "frame": [
+        152,
+        128
+      ],
+      "anchor": [
+        68,
+        122
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "94490beccfa60bda0c68399efb7348ef504c474f402bef8be5ddf4f852d0383e"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "snowstoat",
+      "atlas": "yearwheel_snowstoat.png",
+      "project": "spr_mx4juz7v_irt6x",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:30:29.164Z",
+      "projectSha256": "6d75ee5f9dae1dac8945fe1db62601ea61cc32070a11a30f0dfeea4de7856dab",
+      "frame": [
+        192,
+        96
+      ],
+      "anchor": [
+        96,
+        90
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "ddfe2cc9ebd6eaaf27f1b789cfdcb72f32f4e664f19ee334e163ca98c1abc1d5"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "bloomtortoise",
+      "atlas": "yearwheel_bloomtortoise.png",
+      "project": "spr_mx4juzei_gifd8",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:10.419Z",
+      "projectSha256": "09635340d630bdac60fa1579e490da38a1fb7a6b51a4f3b3037adea6ed80ec1d",
+      "frame": [
+        192,
+        128
+      ],
+      "anchor": [
+        94,
+        122
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "adb48886c47f59600b16c9145b0071a6f7058902fadc750769feac8392383bd1"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "petalchimera",
+      "atlas": "yearwheel_petalchimera.png",
+      "project": "spr_mx4juzln_ytkgn",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:10.698Z",
+      "projectSha256": "834e39c8f254f54486b9defda667dcf1a6dce6846c89e46b8fec801bdf4dcd42",
+      "frame": [
+        192,
+        140
+      ],
+      "anchor": [
+        94,
+        134
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "fdf7c3748ea2ed95d144f994037cc9d4c2a40a597b7304b9706015002d7b941e"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "rainseraph",
+      "atlas": "yearwheel_rainseraph.png",
+      "project": "spr_mx4juzti_t713r",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:11.005Z",
+      "projectSha256": "9242b5561e3594f53ffec3ebeef1d15b612b05a5fb219db2d4f4ac5c40d487e0",
+      "frame": [
+        176,
+        156
+      ],
+      "anchor": [
+        84,
+        150
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "978a512c14a0512b729b6340120255e4db39c8fa55e1ab2a3e200a35a121f758"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "glasslion",
+      "atlas": "yearwheel_glasslion.png",
+      "project": "spr_mx4jv01x_8v0co",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:11.242Z",
+      "projectSha256": "b4fc5d9a0346e5fa1d5f1a8abbd8a6052b6cd2854b94bfa97ebeb84603f207f0",
+      "frame": [
+        192,
+        136
+      ],
+      "anchor": [
+        94,
+        130
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "50296ba9c2c08e863f90ce8bde404f9e9af1b108cfff004620c01ed51ed97b31"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "sunwheel",
+      "atlas": "yearwheel_sunwheel.png",
+      "project": "spr_mx4jv08j_uaoy8",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:11.489Z",
+      "projectSha256": "abfa05d5fcdb38eb0173ace9abc58f38dc7a673be108b5a54b390f577c63b190",
+      "frame": [
+        168,
+        160
+      ],
+      "anchor": [
+        80,
+        154
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "ea061eb67e002db4a72e609617ed2a4f705d1c8f6c5d66bdc6adf1ea0af8731b"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "firephoenix",
+      "atlas": "yearwheel_firephoenix.png",
+      "project": "spr_mx4jv0fc_n0exv",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:11.752Z",
+      "projectSha256": "e255861268c9d0febe3d3fb2f0ea9e89bed351e4262ca607b1c13e0a0e4315d1",
+      "frame": [
+        192,
+        152
+      ],
+      "anchor": [
+        98,
+        146
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "f075f59da3d21ade55a5712ac10bb2113f02f1466acd70c5c4222896cffb01bc"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "lanternowl",
+      "atlas": "yearwheel_lanternowl.png",
+      "project": "spr_mx4jv0mn_2fgxy",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:30:42.885Z",
+      "projectSha256": "50eaf8a22aca02a64e038546b12cf14a08125e56469ea1f8641c06711bb52756",
+      "frame": [
+        176,
+        156
+      ],
+      "anchor": [
+        84,
+        150
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "5ef02d60ae4ff014380d3e93cba2e82a2d90767f1038dab9aefcca482dfa60df"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "harvestreaper",
+      "atlas": "yearwheel_harvestreaper.png",
+      "project": "spr_mx4jv0ub_uogsj",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:30:45.332Z",
+      "projectSha256": "e3c83623f274b32504c9216f92a48a32c259552b0c05a9ad23d4aa7748727520",
+      "frame": [
+        176,
+        132
+      ],
+      "anchor": [
+        78,
+        126
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "9871427e2ba60b311d5be8a922705e223a733f3949630cda77ffe9a64972b7fb"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "ambermantis",
+      "atlas": "yearwheel_ambermantis.png",
+      "project": "spr_mx4jv10v_j26ha",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:30:47.429Z",
+      "projectSha256": "c00bc7600653a175742610de3f0c101a17d45d32da79e924029935de1a4f70df",
+      "frame": [
+        176,
+        140
+      ],
+      "anchor": [
+        82,
+        134
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "1f8bc926ffaa041411af113b080adc67d32ca1fae483f6040bc1859fe98cc38d"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "rimesaber",
+      "atlas": "yearwheel_rimesaber.png",
+      "project": "spr_mx4jv16y_jj3fg",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:12.710Z",
+      "projectSha256": "396a592a12f5f70e4ddf4b73bfe29b5f0b4396f1f9035d3b7234b38cdbcaf60b",
+      "frame": [
+        192,
+        136
+      ],
+      "anchor": [
+        92,
+        130
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "c821b75e4991630ee4569e5dcc0861d7ed477346eaa7eefe4ae6a61a089aa7cd"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "snowgiant",
+      "atlas": "yearwheel_snowgiant.png",
+      "project": "spr_mx4jv1da_l3wic",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:12.985Z",
+      "projectSha256": "7a7affd8c6903048793132d01f3972ca5d5087b8d5871f0f27757170cc2c7791",
+      "frame": [
+        192,
+        150
+      ],
+      "anchor": [
+        84,
+        144
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "86913dc0dabd8fb85b3cfc8c35ad092764143869370926b0660b1d9a698c378a"
+    },
+    {
+      "bank": "yearwheel",
+      "kind": "longnightwyrm",
+      "atlas": "yearwheel_longnightwyrm.png",
+      "project": "spr_mx4jv1kw_j95m4",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:30:39.819Z",
+      "projectSha256": "9af18906289a0902b09a00306bd60b490f32e43ca17692d6296a57593e3bb786",
+      "frame": [
+        192,
+        120
+      ],
+      "anchor": [
+        92,
+        114
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "e8422da61345dcead85e4fcf46a174877b5e10b19da1892e55b169e2dfc84eaa"
+    },
+    {
+      "bank": "yearwheelelites",
+      "kind": "equinoxstag",
+      "atlas": "yearwheelelites_equinoxstag.png",
+      "project": "spr_mx4jv1rf_ljh94",
+      "variant": null,
+      "updatedAt": "2026-12-01T10:24:13.494Z",
+      "projectSha256": "0660726db3ce1118de1615e7a7ebb2b669d4620517df8b074d7628b1c4af26ad",
+      "frame": [
+        184,
+        172
+      ],
+      "anchor": [
+        90,
+        166
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "9bbb1a7c454a4e7c6771b5d44127d26ef01d1dd9b161016f1a3849c93a4035c9"
     }
   ]
 }
