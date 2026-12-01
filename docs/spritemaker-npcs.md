@@ -1,5 +1,25 @@
 # SpriteMaker townsfolk
 
+## Asterion (2026-12-01, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note. The public game
+is unchanged. Asterion has no enemies (its spawn list is empty); the Moonwell below it is a separate zone and is not part
+of this batch.
+
+296 pinned designs now serve 395 placements. This batch adds 24 human townsfolk; the Travel Master, Spirit Guide and
+Fisher reuse the Greenmeadow designs, so the city's own Travel Master picture is replaced. Mailboxes, the Meeting Stone
+and festival scenery are unchanged.
+
+Skin and hair follow the authored world look and cloth the NPC colour. Headwear, beard and role prop follow the earlier
+named art, except that people who shared a picture now carry different things (lantern, key ring, rolled maps, watch
+lamp, sealed letter, tambourine, pilgrim staff), and the Transmog Master, alchemist and Enchanting Master get own designs.
+Nim Copperkite keeps the earlier turban and beard although no look authors a beard, and gains a copper kite.
+
+The city keeps its signature, now one thin gold orbit with a small moon: the back half passes behind the head and the
+front half above the brow, where the earlier rings crossed the eyes. The Archon wears a second, lilac ring.
+
+Editable sources: SpriteMaker `data/exports/asterion-npcs-20261201/`. Not reviewed in a hand-played session.
+
 ## The Drowned Cathedral (2026-11-30, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note. The public game
