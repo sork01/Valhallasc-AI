@@ -9048,6 +9048,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "a8d1a03b9256cd8af26ca5e9f68ccd6ee6524caae98cc6a0c18e187eacd5da3f"
+    },
+    {
+      "bank": "tanglecrown",
+      "kind": "crownjaguar",
+      "atlas": "tanglecrown_crownjaguar.png",
+      "project": "spr_mx4fmwvu_mrd0v",
+      "variant": null,
+      "updatedAt": "2026-12-01T08:25:55.508Z",
+      "projectSha256": "689f81b7e97360622e5e8df256d79a1c8ad31c100e22e6db857229ef7e7cc292",
+      "frame": [
+        192,
+        136
+      ],
+      "anchor": [
+        90,
+        130
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "20c0901cf77055afe04163a75ab74568023761b9df216dda05aaeac827fdd136"
+    },
+    {
+      "bank": "tanglecrown",
+      "kind": "drumgorilla",
+      "atlas": "tanglecrown_drumgorilla.png",
+      "project": "spr_mx4fmx4r_5hlru",
+      "variant": null,
+      "updatedAt": "2026-12-01T08:25:55.767Z",
+      "projectSha256": "62abe3a9ec4de05c8be34bf2abe649e7131822d255b39ec1b821f43bd0215c69",
+      "frame": [
+        192,
+        156
+      ],
+      "anchor": [
+        92,
+        150
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "7775423df076df77b482ca56a26f00acbc081bfdc6093a88ddec79b3ee6a7018"
+    },
+    {
+      "bank": "tanglecrown",
+      "kind": "orchidmantis",
+      "atlas": "tanglecrown_orchidmantis.png",
+      "project": "spr_mx4fmxbz_0e2f4",
+      "variant": null,
+      "updatedAt": "2026-12-01T08:25:56.009Z",
+      "projectSha256": "7f22823900c617079d18cbd444b3e518149433648393f082451a47f42d8ba3d8",
+      "frame": [
+        184,
+        148
+      ],
+      "anchor": [
+        84,
+        142
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "e67cb8a29f669e17818c87e112ccaa0be1474769d4ba3e6485bc5e811f26d985"
+    },
+    {
+      "bank": "tanglecrown",
+      "kind": "canopyglider",
+      "atlas": "tanglecrown_canopyglider.png",
+      "project": "spr_mx4fmxip_zchy0",
+      "variant": null,
+      "updatedAt": "2026-12-01T08:25:56.257Z",
+      "projectSha256": "e70587ddd7d5735bb0ef605a2719b7d28b141f98882423f95a9e5a112dd3c452",
+      "frame": [
+        184,
+        172
+      ],
+      "anchor": [
+        92,
+        166
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "392fe434fa451cdc5ddee4d018f0fed13354b27968960bc4094177f6162cbd40"
+    },
+    {
+      "bank": "tanglecrown",
+      "kind": "poolcaiman",
+      "atlas": "tanglecrown_poolcaiman.png",
+      "project": "spr_mx4fmxpm_8bwqc",
+      "variant": null,
+      "updatedAt": "2026-12-01T08:25:56.484Z",
+      "projectSha256": "62541fd9d3a1fe9184684b11c11839658dfd9094e2b316792c3062fb7fa0780d",
+      "frame": [
+        192,
+        88
+      ],
+      "anchor": [
+        100,
+        82
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "d0bd129c67ffcc893061767600d0ae802e238c0913d461d82dabbc62e9afe8d4"
+    },
+    {
+      "bank": "tanglecrown",
+      "kind": "jadeanaconda",
+      "atlas": "tanglecrown_jadeanaconda.png",
+      "project": "spr_mx4fmxvv_u4rp6",
+      "variant": null,
+      "updatedAt": "2026-12-01T08:25:56.775Z",
+      "projectSha256": "ffc930ed32a0e4cd7c9afba7b67361fd6da8df88c22989adf939ddbe7357bf98",
+      "frame": [
+        192,
+        152
+      ],
+      "anchor": [
+        94,
+        146
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "aaa38e7c9693c0cf2f12a965e69c6b58455294fa86ef14f1eb04a7091809b36d"
+    },
+    {
+      "bank": "tangleelites",
+      "kind": "rootcentipede",
+      "atlas": "tangleelites_rootcentipede.png",
+      "project": "spr_mx4fmy3z_0rrnl",
+      "variant": null,
+      "updatedAt": "2026-12-01T08:25:57.043Z",
+      "projectSha256": "8c48d967b224df6aeb8301d74d3f7ae68fbc603695f3bc17a5ccf012c952ae16",
+      "frame": [
+        192,
+        156
+      ],
+      "anchor": [
+        96,
+        150
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "91e01db83b8b560ec1e04365e5194f6a31fdb863ffa94d92ffa14f84c4eb4185"
     }
   ]
 }

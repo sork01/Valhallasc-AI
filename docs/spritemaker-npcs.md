@@ -470,3 +470,16 @@ Gleam and the three outpost traders lose the borrowed merchant beard and turban 
 feather cap, the traders nothing). Meeting Stones and mailboxes are not people. The three villager entries sharing
 `ribbonwild.txt` are unchanged. The procedural-Spirit-Guide control moved from `spirit_guide_21_0` to
 `spirit_guide_22_0` (Tanglecrown). Editable sources: SpriteMaker `data/exports/ribbonwild-npcs-20261201/`.
+
+## The Tanglecrown (2026-12-01, silent update)
+
+Sixteen new designs, **human** (owner's answer): seven people of the Banyan landing and its boardwalk (including the
+temple scholar and the stranded hatchling bearer) and three each at the Rootgate, Drumroot and Stilt posts; the Travel
+Masters, Spirit Guides and Fisher reuse the Greenmeadow designs. With the Ribbonwild that makes 399 designs and 565
+placements. Skin and hair follow the authored look. All sixteen share one NPC colour, so hair, headwear, coat, second
+colour and prop tell them apart, and each camp wears a badge (banyan leaf, jade gate knot, little drum, caiman scale; the
+scholar alone a raindrop). No look authors a beard, so nobody has one. The provisioner and the three outpost traders lose
+the borrowed merchant beard and turban and wear what their looks say. Tamsin carries the raptor hatchling in its basket;
+while escorted the game draws the player compositor, as before. The Meeting Stones and mailboxes are not people. The
+procedural-Spirit-Guide control is `spirit_guide_25_0` (the Lapis Erg). Editable sources: SpriteMaker
+`data/exports/tanglecrown-npcs-20261201/`.

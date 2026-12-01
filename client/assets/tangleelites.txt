@@ -43,22 +43,33 @@
     }
   },
   "sprites": {
-    "rootcentipede": "12193b880fd7ae1c"
+    "rootcentipede": "spr_mx4fmy3z_0rrnl"
   },
   "tops": {
-    "rootcentipede": 79
+    "rootcentipede": 125
   },
-  "artStyle": "tangle-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "rootcentipede": {
       "frame": [
-        190,
-        119
+        192,
+        156
       ],
       "anchor": [
-        88,
-        113
+        96,
+        150
       ]
     }
+  },
+  "spritemakerProjects": {
+    "rootcentipede": {
+      "id": "spr_mx4fmy3z_0rrnl",
+      "updatedAt": "2026-12-01T08:25:57.043Z",
+      "name": "Valhalla Hollowroot Centipede — Tanglecrown Redraw (192×156)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "rootcentipede": true
   }
 }

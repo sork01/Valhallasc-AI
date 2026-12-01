@@ -634,3 +634,34 @@ Editable sources and review page: SpriteMaker `data/exports/ribbonwild-20261201/
 
 Known limits: walk loops were reviewed as still keys; long strike effects are compressed at the frame edge; with the hero
 right below the Colossus its crown can leave the view.
+
+## The Tanglecrown (2026-12-01, silent update)
+
+Owner: "do every npc and enemy in tanglecrown", with sharp sprites. The Orchid Mantis, Canopy Glider, Blackwater Caiman,
+Drum Gorilla and the elites The Jade Anaconda, The Crown Jaguar and Hollowroot Centipede are pinned SpriteMaker projects
+in the `tanglecrown` and `tangleelites` banks, bringing the registry to 185 sheets from 182 projects and 180 sequential
+walk cycles. No version bump or release note. World data and stats are unchanged, as are the three older villager entries
+in `tanglecrown.txt`. `es_foe_18` keeps its borrowed raid art. The Rain Crown dungeon is a separate zone and was not done.
+
+The enemies are drawn at the Obsidian Orrery's resolution, so each gets a new native frame with 10 fps clips:
+orchidmantis 184×148 (84,142), canopyglider 184×172 (92,166), poolcaiman 192×88 (100,82), drumgorilla 192×156 (92,150),
+jadeanaconda 192×152 (94,146), crownjaguar 192×136 (90,130), rootcentipede 192×156 (96,150). All face east. The Canopy
+Glider flies (every living key stays at least 12 px above the floor and it falls to the ground when it dies). The
+Anaconda slithers with a wave along its coils. Health-bar tops: mantis 85→120, glider 87→144, caiman 24→51, gorilla
+71→116, Anaconda 63→122, Jaguar 53→102, Centipede 79→125.
+
+**Draw scales (owner's choice).** Asked with a picture of the Jaguar and the Gorilla: at the earlier `field.js` scales the
+Jaguar would have stood about 73% of the 900-unit view and the Gorilla 55%. The owner chose lower scales: mantis 1.8→1.3,
+glider 1.85→1.15, caiman 2.0→1.2, gorilla 2.0→1.35, Anaconda 2.85→1.5, Jaguar 3.1→1.75, Centipede 1.5→1.2. The picture
+showed the Jaguar's and the Gorilla's values; the other five were chosen afterwards to keep about the earlier screen
+size. Health-bar heights on the view (earlier in brackets): Anaconda 43% (42), Jaguar 42% (38), glider 39% (38),
+Gorilla 37% (33), mantis 36% (36), Centipede 35% (28), caiman 14% (11).
+
+The Drum Gorilla, Orchid Mantis and Canopy Glider keep the torso and both arms facing the head's way in every living key
+(the build models refuse a hand that trails behind its shoulder). The old `tanglecrown_slime_redraw.py`,
+`tangle_elite_redraw.py` and `make_tanglecrown_sprites.py` routes now export and verify only the pinned sheets and refuse
+build/refresh. `tanglecrown-slime-art` runs the shared SpriteMaker contract. Editable sources and review page:
+SpriteMaker `data/exports/tanglecrown-20261201/`.
+
+Known limits: a few mid-fall keys and corpses are clipped 3–6 px at the floor (mantis, glider, caiman, Jaguar); walk
+loops were reviewed as still keys; the longest strike and death poses are compressed at the frame sides.
