@@ -13,10 +13,10 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 340); assert.equal(Object.keys(meta.npcOverrides).length, 466);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats, one Moonwell, fourteen Prismwaste, fourteen Cairnspine and one Undervault design;
+  assert.equal(catalog.entries.length, 354); assert.equal(Object.keys(meta.npcOverrides).length, 489);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats, one Moonwell, fourteen Prismwaste, fourteen Cairnspine, fourteen Frostwake Shelf and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 14: 23, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 27: 23, 41: 2, 42: 2, 43: 2, 45: 24 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 14: 23, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 26: 23, 27: 23, 41: 2, 42: 2, 43: 2, 45: 24 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
@@ -241,6 +241,30 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
   }
   assert.equal(worn.size, 14, 'headwear and prop differ'); assert.equal(held.size, 14, 'a prop each');
   for (const n of world.zones[13].npcs) {
+    const key = n.id.startsWith('travel_') ? 'travel_master' : n.id.startsWith('fisher_') ? 'fisher' : n.id.startsWith('spirit_guide_') ? 'spirit' : null;
+    if (key) assert.equal(meta.npcOverrides[n.id], catalog.entries.find(e => e.key === key).design, n.id + ': shared design');
+  }
+  // The Frostwake Shelf: fourteen people with a drawing and a prop each, although most share one authored look and nearly
+  // all one NPC colour. Skin and hair keep the authored look and cloth the NPC colour; everyone wears the aurora knot. Only
+  // the surveyor and the Leviathan watcher wear beards (their current named designs; no look authors one). The four traders
+  // stop borrowing the bearded merchant and turban and wear what their looks say.
+  const shelf = world.zones[25].npcs.filter(n => meta.npcOverrides[n.id]?.match(/^spritemaker_(frostwake|fw)_/));
+  assert.equal(shelf.length, 14); assert.equal(new Set(shelf.map(n => meta.npcOverrides[n.id])).size, 14, 'Frostwake: a drawing each');
+  const furs = new Set(), borne = new Set();
+  for (const n of shelf) {
+    assert.equal(meta.npcOverrides[n.id], 'spritemaker_' + n.id, n.id + ': own design');
+    const e = catalog.entries.find(v => v.design === meta.npcOverrides[n.id]); assert(!e.swim, n.id + ': human');
+    const script = read('scripts/spritemaker-projects/' + e.project + '.json').layers.find(l => l.id === 'npc_cel').script;
+    const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+    assert.equal(made.skin[2], n.look.skin.toLowerCase(), n.id + ': authored skin'); assert.equal(made.hairRamp[2], n.look.hair.toLowerCase(), n.id + ': authored hair');
+    assert.equal(made.cloth[2], n.color.toLowerCase(), n.id + ': NPC cloth colour');
+    assert.equal(!!made.beard, ['frostwake_surveyor', 'frostwake_ribkeeper'].includes(n.id), n.id + ': beard only on the named bearded designs');
+    if (n.id.endsWith('_trader')) assert.equal(made.hat, n.look.hat, n.id + ': authored headwear');
+    assert(made.knot, n.id + ': the aurora knot marks the Shelf');
+    furs.add(made.hat + '/' + made.prop); borne.add(made.prop);
+  }
+  assert.equal(furs.size, 14, 'headwear and prop differ'); assert.equal(borne.size, 14, 'a prop each');
+  for (const n of world.zones[25].npcs) {
     const key = n.id.startsWith('travel_') ? 'travel_master' : n.id.startsWith('fisher_') ? 'fisher' : n.id.startsWith('spirit_guide_') ? 'spirit' : null;
     if (key) assert.equal(meta.npcOverrides[n.id], catalog.entries.find(e => e.key === key).design, n.id + ': shared design');
   }

@@ -435,3 +435,13 @@ people. Editable sources: SpriteMaker `data/exports/cairnspine-npcs-20261201/`.
 The assembly step empties several unused rig functions, including the one that drew the `runestone` prop, so Halvar's
 runestone is drawn by `cairn-parts.js`. `tests/spritemaker-npcs.cjs` now checks that every Cairnspine prop really changes
 pixels.
+
+## Frostwake Shelf (2026-12-01, silent update)
+
+Fourteen new designs (humans, as in the earlier art): eight people at Frostwake Station and the outposts' reeves,
+wardens and traders; the Travel Masters, Spirit Guides and Fisher reuse the Greenmeadow designs. With the Cairnspine that makes 354 designs
+and 489 placements. Skin and hair follow the authored look and cloth the NPC colour. Most people share one look and
+nearly all one cloth colour, so hair, headwear, coat, second colour and prop tell them apart, and each wears an aurora
+knot. The surveyor and the Leviathan watcher keep the beards of their named designs. The four traders lose the borrowed
+merchant beard and turban and wear what their looks say (Halla a hood, the three outpost traders nothing). Meeting Stones
+and mailboxes are not people. Editable sources: SpriteMaker `data/exports/frostwake-npcs-20261201/`.

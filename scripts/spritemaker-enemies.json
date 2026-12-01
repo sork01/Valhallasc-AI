@@ -7977,6 +7977,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "b28dbc104d5f7439a8e15c4bf4c65169731f238d107fa29252242cc52b10b1db"
+    },
+    {
+      "bank": "frostwake",
+      "kind": "crevasseleviathan",
+      "atlas": "frostwake_crevasseleviathan.png",
+      "project": "spr_mx4aex9c_jxpob",
+      "variant": null,
+      "updatedAt": "2026-12-01T05:59:44.992Z",
+      "projectSha256": "e4c06462d00995a1611bbd1558ab7294df44dc34e66e9f138a35e7d0500df3ba",
+      "frame": [
+        192,
+        172
+      ],
+      "anchor": [
+        90,
+        166
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "4287ea53c815b720fcf72a9d60c116dbffd10abb785cdce72728dea6511bca6d"
+    },
+    {
+      "bank": "frostwake",
+      "kind": "snowhare",
+      "atlas": "frostwake_snowhare.png",
+      "project": "spr_mx4aexre_2rehc",
+      "variant": null,
+      "updatedAt": "2026-12-01T05:59:45.271Z",
+      "projectSha256": "4af5c144855b7dc2f64bd2b5b50fa53a66df0a6e32a31d6c04ff8ec4d6f02427",
+      "frame": [
+        160,
+        128
+      ],
+      "anchor": [
+        76,
+        122
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "134cffafad7e89837613a6fc98a63724565c9a2827b29b8ed55c3764868c25f8"
+    },
+    {
+      "bank": "frostwake",
+      "kind": "iceotter",
+      "atlas": "frostwake_iceotter.png",
+      "project": "spr_mx4aexz2_bmeg7",
+      "variant": null,
+      "updatedAt": "2026-12-01T05:59:45.599Z",
+      "projectSha256": "2c942f7695a858911a61a28dee6cef9eb53727221de18d3d6c5d285b1d1b656b",
+      "frame": [
+        176,
+        104
+      ],
+      "anchor": [
+        86,
+        98
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "618035ead0943636b1b1390894edec275d52b3c7af6834f179e8cfd1b16d148e"
+    },
+    {
+      "bank": "frostwake",
+      "kind": "frostheron",
+      "atlas": "frostwake_frostheron.png",
+      "project": "spr_mx4aey8a_tzda0",
+      "variant": null,
+      "updatedAt": "2026-12-01T05:59:45.823Z",
+      "projectSha256": "d6a31d331ba4660b218c6d9ee5a92d6dffc84429247639e4727f862227347c7a",
+      "frame": [
+        184,
+        144
+      ],
+      "anchor": [
+        78,
+        138
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "4aed717006248786d94885d991b26286b8c60f831bf3076ddafaf85b2408be82"
+    },
+    {
+      "bank": "frostwake",
+      "kind": "glaciercrab",
+      "atlas": "frostwake_glaciercrab.png",
+      "project": "spr_mx4aeyee_38ti0",
+      "variant": null,
+      "updatedAt": "2026-12-01T05:59:46.050Z",
+      "projectSha256": "bf1412d37dfa9eeb59394c643043bbd1a951c1645a605712235475b40fae5e40",
+      "frame": [
+        192,
+        128
+      ],
+      "anchor": [
+        86,
+        122
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "a56612d770888ed21de9c862e9baa2550da3ea1e02348af1927f831d2b126e14"
+    },
+    {
+      "bank": "frostwake",
+      "kind": "bellmammoth",
+      "atlas": "frostwake_bellmammoth.png",
+      "project": "spr_mx4aeyko_chyb6",
+      "variant": null,
+      "updatedAt": "2026-12-01T05:59:46.359Z",
+      "projectSha256": "6880303ca83f7098ae4a0c50c5294bee0a7cd0d8309205b89b7be789827d3fb2",
+      "frame": [
+        192,
+        176
+      ],
+      "anchor": [
+        92,
+        170
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "233a9ba0b44b784b805edf75e53a1b0d7c50d486dd9d5f537fec927948a40682"
+    },
+    {
+      "bank": "frostwake",
+      "kind": "auroramanta",
+      "atlas": "frostwake_auroramanta.png",
+      "project": "spr_mx4aeyta_xfuky",
+      "variant": null,
+      "updatedAt": "2026-12-01T05:59:46.623Z",
+      "projectSha256": "1e68c008c9f056f70dc1b80d263d65fdba43aa23f11a8fd6861b7002601cb643",
+      "frame": [
+        192,
+        168
+      ],
+      "anchor": [
+        96,
+        162
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "f33744846be2c7945bbfbccec57671e6504684b82ba452912b867db2db8d560f"
     }
   ]
 }

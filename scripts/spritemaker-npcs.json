@@ -364,7 +364,11 @@
         "travel_boulderwatch",
         "travel_singing",
         "travel_whitebark",
-        "travel_stormgate"
+        "travel_stormgate",
+        "travel_frostwake",
+        "travel_bellward",
+        "travel_aurora",
+        "travel_ribwatch"
       ],
       "materials": {
         "skin0": "#937a64",
@@ -395,6 +399,7 @@
         16,
         17,
         19,
+        26,
         27,
         45
       ]
@@ -773,7 +778,8 @@
         "fisher_asterion_0",
         "fisher_storm_0",
         "fisher_prism_0",
-        "fisher_cairn_0"
+        "fisher_cairn_0",
+        "fisher_fws_0"
       ],
       "materials": {
         "skin0": "#88664f",
@@ -803,6 +809,7 @@
         16,
         17,
         19,
+        26,
         27,
         45
       ]
@@ -873,7 +880,11 @@
         "spirit_guide_27_0",
         "spirit_guide_27_1",
         "spirit_guide_27_2",
-        "spirit_guide_27_3"
+        "spirit_guide_27_3",
+        "spirit_guide_26_0",
+        "spirit_guide_26_1",
+        "spirit_guide_26_2",
+        "spirit_guide_26_3"
       ],
       "materials": {
         "skin0": "#081a2c",
@@ -898,6 +909,7 @@
         16,
         17,
         19,
+        26,
         27,
         45
       ]
@@ -10854,6 +10866,426 @@
       "spirit": false,
       "zones": [
         27
+      ]
+    },
+    {
+      "key": "frostwake_captain",
+      "design": "spritemaker_frostwake_captain",
+      "project": "spr_mx4abziz_4y9ub",
+      "name": "Captain Svala Northlight",
+      "updatedAt": "2026-12-01T05:57:27.345Z",
+      "projectSha256": "cce37c2e37269e9f329f94a6b9db3d31d1017df1284a461f65d3e3f99172e8b9",
+      "atlasRgbaSha256": "16e002d03dd8bdb6f3dd6ca4452999a00d202e5b2e6a422a1ce7715a0e909c75",
+      "npcIds": [
+        "frostwake_captain"
+      ],
+      "materials": {
+        "skin0": "#856c5a",
+        "skin1": "#b08f77",
+        "skin2": "#d7ae91",
+        "skin3": "#dfbea7",
+        "hair0": "#6d7577",
+        "hair1": "#a3afb3",
+        "hair2": "#d9e9ee",
+        "hair3": "#e4f0f3",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "frostwake_healer",
+      "design": "spritemaker_frostwake_healer",
+      "project": "spr_mx4abzka_bjidb",
+      "name": "Neri Warmhands",
+      "updatedAt": "2026-12-01T05:57:27.390Z",
+      "projectSha256": "8be77c3adb0abe9b42471a1f7a412fc5fffbc0685f40b8ee65bb8004bd5a0f5e",
+      "atlasRgbaSha256": "ebbaa2e697f72b1c4ac5685d7341d8dff5c26942af0332a5bb5776994f8b7de3",
+      "npcIds": [
+        "frostwake_healer"
+      ],
+      "materials": {
+        "skin0": "#856c5a",
+        "skin1": "#b08f77",
+        "skin2": "#d7ae91",
+        "skin3": "#dfbea7",
+        "hair0": "#6d7577",
+        "hair1": "#a3afb3",
+        "hair2": "#d9e9ee",
+        "hair3": "#e4f0f3",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "frostwake_surveyor",
+      "design": "spritemaker_frostwake_surveyor",
+      "project": "spr_mx4abzlj_n0lyq",
+      "name": "Orin Riftline",
+      "updatedAt": "2026-12-01T05:57:27.438Z",
+      "projectSha256": "a4058894e7fa5ab816ff7ac4194467b8533567a70cd388397229a8db6adc28d2",
+      "atlasRgbaSha256": "902e2418f84b87a6c4f779f28fec25a4e12374bbabff698e38b78df23b03195b",
+      "npcIds": [
+        "frostwake_surveyor"
+      ],
+      "materials": {
+        "skin0": "#856c5a",
+        "skin1": "#b08f77",
+        "skin2": "#d7ae91",
+        "skin3": "#dfbea7",
+        "hair0": "#6d7577",
+        "hair1": "#a3afb3",
+        "hair2": "#d9e9ee",
+        "hair3": "#e4f0f3",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "frostwake_trader",
+      "design": "spritemaker_frostwake_trader",
+      "project": "spr_mx4abzmz_lwcyg",
+      "name": "Halla Snowpack",
+      "updatedAt": "2026-12-01T05:57:27.488Z",
+      "projectSha256": "8ce5cea2b9c411b4412b4fde9f73f1bd39e5ae2d910add57eb4f53def2829125",
+      "atlasRgbaSha256": "955a95ce360366b999ee68f758ca854ff285920166d2269e44707fdcc1ad2979",
+      "npcIds": [
+        "frostwake_trader"
+      ],
+      "materials": {
+        "skin0": "#856c5a",
+        "skin1": "#b08f77",
+        "skin2": "#d7ae91",
+        "skin3": "#dfbea7",
+        "hair0": "#6d7577",
+        "hair1": "#a3afb3",
+        "hair2": "#d9e9ee",
+        "hair3": "#e4f0f3",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "frostwake_scout",
+      "design": "spritemaker_frostwake_scout",
+      "project": "spr_mx4abzoa_1y4nl",
+      "name": "Jorren Skirl",
+      "updatedAt": "2026-12-01T05:57:27.533Z",
+      "projectSha256": "8a28264f808a2b06b3f3b85b9159ea6755eb27581c7a39e2f731203bd8392210",
+      "atlasRgbaSha256": "418c3d115bc345d3f4416f451304c09df50585be6a5334adbcee7baf1a4bc1c7",
+      "npcIds": [
+        "frostwake_scout"
+      ],
+      "materials": {
+        "skin0": "#856c5a",
+        "skin1": "#b08f77",
+        "skin2": "#d7ae91",
+        "skin3": "#dfbea7",
+        "hair0": "#6d7577",
+        "hair1": "#a3afb3",
+        "hair2": "#d9e9ee",
+        "hair3": "#e4f0f3",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "frostwake_bellkeeper",
+      "design": "spritemaker_frostwake_bellkeeper",
+      "project": "spr_mx4abzpd_w9wl1",
+      "name": "Ylva Bellward",
+      "updatedAt": "2026-12-01T05:57:27.575Z",
+      "projectSha256": "21539e6d5385e7cd546001ad4e6ab8adcef6f6652f2253f48cf4d875811e5ea8",
+      "atlasRgbaSha256": "c1c01aec6df0552d5782ee1ba4166bc14c66932f4578fdf22dc6623eea77b6fc",
+      "npcIds": [
+        "frostwake_bellkeeper"
+      ],
+      "materials": {
+        "skin0": "#856c5a",
+        "skin1": "#b08f77",
+        "skin2": "#d7ae91",
+        "skin3": "#dfbea7",
+        "hair0": "#6d7577",
+        "hair1": "#a3afb3",
+        "hair2": "#d9e9ee",
+        "hair3": "#e4f0f3",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "frostwake_skywatcher",
+      "design": "spritemaker_frostwake_skywatcher",
+      "project": "spr_mx4abzqg_3htrg",
+      "name": "Vessa Aurora",
+      "updatedAt": "2026-12-01T05:57:27.610Z",
+      "projectSha256": "f417a5e9aaa2fdf9594435c10467eb80956e2f6ab1d1bfe372c508c028bd9b9e",
+      "atlasRgbaSha256": "b7b79956d8db51fac549d52757e4db686ffbc07ccb3563cbe88db0e68b1f2998",
+      "npcIds": [
+        "frostwake_skywatcher"
+      ],
+      "materials": {
+        "skin0": "#856c5a",
+        "skin1": "#b08f77",
+        "skin2": "#d7ae91",
+        "skin3": "#dfbea7",
+        "hair0": "#6d7577",
+        "hair1": "#a3afb3",
+        "hair2": "#d9e9ee",
+        "hair3": "#e4f0f3",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "frostwake_ribkeeper",
+      "design": "spritemaker_frostwake_ribkeeper",
+      "project": "spr_mx4abzrj_qc3hu",
+      "name": "Irik Deepice",
+      "updatedAt": "2026-12-01T05:57:27.651Z",
+      "projectSha256": "480833cbfe4412c4ddd8a7b65d0abc6ae9c92f75521ad21f2f2415e845e3d135",
+      "atlasRgbaSha256": "4f7ca4891b85421aa61332155382f9036c1846d400f90e3a473d75a9d93ba32a",
+      "npcIds": [
+        "frostwake_ribkeeper"
+      ],
+      "materials": {
+        "skin0": "#856c5a",
+        "skin1": "#b08f77",
+        "skin2": "#d7ae91",
+        "skin3": "#dfbea7",
+        "hair0": "#6d7577",
+        "hair1": "#a3afb3",
+        "hair2": "#d9e9ee",
+        "hair3": "#e4f0f3",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "fw_bw_brynja",
+      "design": "spritemaker_fw_bw_brynja",
+      "project": "spr_mx4abzso_d5i19",
+      "name": "Sled-Reeve Brynja Coldmark",
+      "updatedAt": "2026-12-01T05:57:27.688Z",
+      "projectSha256": "2907a3e8238959f4eeceeab7c32218f58159054bb5977961305a0ef22a1a9d60",
+      "atlasRgbaSha256": "9bf63c733d3f1f7b4eedfb4363aeddc142a49ce342ab6bc129134106b7469128",
+      "npcIds": [
+        "fw_bw_brynja"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#6d7577",
+        "hair1": "#a3afb3",
+        "hair2": "#d9e9ee",
+        "hair3": "#e4f0f3",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "fw_bw_trader",
+      "design": "spritemaker_fw_bw_trader",
+      "project": "spr_mx4abzto_ousfg",
+      "name": "Hakon Frostpeddler",
+      "updatedAt": "2026-12-01T05:57:27.725Z",
+      "projectSha256": "da8d44bcd5ed1f4fcc149ddd314be0acc71b6731b21a60303787d39e9ada0a6c",
+      "atlasRgbaSha256": "15171e2b0b39a94f79f48852b4e4d7a098d5b0f92b4ab2dfed180d0be9d0a3ce",
+      "npcIds": [
+        "fw_bw_trader"
+      ],
+      "materials": {
+        "skin0": "#684732",
+        "skin1": "#895d42",
+        "skin2": "#a77250",
+        "skin3": "#b98e73",
+        "hair0": "#45484c",
+        "hair1": "#686b72",
+        "hair2": "#8a8f98",
+        "hair3": "#adb1b7",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "fw_au_sigrun",
+      "design": "spritemaker_fw_au_sigrun",
+      "project": "spr_mx4abzuo_2at4p",
+      "name": "Lamp-Warden Sigrun Glimmer",
+      "updatedAt": "2026-12-01T05:57:27.760Z",
+      "projectSha256": "964497fa5890139d271eb8a7404ebe2bb4df32990a8d6e12dc4f8e52a7d5c1f2",
+      "atlasRgbaSha256": "2e8d47a773653f7f56a560de6189231f4dfbc63df90609a2038e27761a05a14c",
+      "npcIds": [
+        "fw_au_sigrun"
+      ],
+      "materials": {
+        "skin0": "#8b725f",
+        "skin1": "#b8977e",
+        "skin2": "#e0b89a",
+        "skin3": "#e6c6ae",
+        "hair0": "#151519",
+        "hair1": "#202026",
+        "hair2": "#2a2a32",
+        "hair3": "#6a6a70",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "fw_au_trader",
+      "design": "spritemaker_fw_au_trader",
+      "project": "spr_mx4abzvi_6a56d",
+      "name": "Ola Rimecoat",
+      "updatedAt": "2026-12-01T05:57:27.789Z",
+      "projectSha256": "5758c34196d945aeb96ccecb3f8198a53ab4fb361f7cc611fe0bd52edd647486",
+      "atlasRgbaSha256": "6bcb8355be4c1276d6a294bf0beffa7027dd029c89894424eeb25ab3217a1487",
+      "npcIds": [
+        "fw_au_trader"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#2d1d15",
+        "hair1": "#442c20",
+        "hair2": "#5a3a2a",
+        "hair3": "#8c756a",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "fw_rw_leif",
+      "design": "spritemaker_fw_rw_leif",
+      "project": "spr_mx4abzwg_3so9i",
+      "name": "Rope-Master Leif Deepline",
+      "updatedAt": "2026-12-01T05:57:27.829Z",
+      "projectSha256": "257d2bfde4b294ec94279b374b23100adf6291e7462b72d7019332db14357b5e",
+      "atlasRgbaSha256": "8d8ea37ecc84ff733c9a4b1cf5a36bdee82e50f57869847cdce5957fbcf45f85",
+      "npcIds": [
+        "fw_rw_leif"
+      ],
+      "materials": {
+        "skin0": "#563d2d",
+        "skin1": "#71503b",
+        "skin2": "#8a6248",
+        "skin3": "#a1816d",
+        "hair0": "#65615a",
+        "hair1": "#979287",
+        "hair2": "#c9c2b4",
+        "hair3": "#d9d4cb",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
+      ]
+    },
+    {
+      "key": "fw_rw_trader",
+      "design": "spritemaker_fw_rw_trader",
+      "project": "spr_mx4abzxj_w31o2",
+      "name": "Solvei Snowpack",
+      "updatedAt": "2026-12-01T05:57:27.862Z",
+      "projectSha256": "c0620c66c1e8393505cd1917f7f664a01f16f9ed67c42100791ddeb480097944",
+      "atlasRgbaSha256": "1ffacec28e3a97d2bf204408da9304bc7a051f988c6f1a31f6dc1db5da466570",
+      "npcIds": [
+        "fw_rw_trader"
+      ],
+      "materials": {
+        "skin0": "#8b725f",
+        "skin1": "#b8977e",
+        "skin2": "#e0b89a",
+        "skin3": "#e6c6ae",
+        "hair0": "#35251d",
+        "hair1": "#50382c",
+        "hair2": "#6a4a3a",
+        "hair3": "#978075",
+        "cloth0": "#51626c",
+        "cloth1": "#7f99a7",
+        "cloth2": "#b5daef",
+        "cloth3": "#d6ebf6"
+      },
+      "spirit": false,
+      "zones": [
+        26
       ]
     }
   ]

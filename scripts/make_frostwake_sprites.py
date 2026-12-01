@@ -166,7 +166,8 @@ def export(verify=False):
 if __name__=='__main__':
  cmd=sys.argv[1] if len(sys.argv)>1 else 'preview'
  if cmd=='preview':preview()
- elif cmd=='build':build('--replace' in sys.argv[2:])
- elif cmd=='export':export()
- elif cmd=='verify':export(True)
- else:raise SystemExit('preview | build [--replace] | export | verify')
+ else:
+  # The seven enemies live in pinned SpriteMaker projects: this old PixelFlow maker must never rebuild or re-export the shared manifest.
+  import frostwake_slime_redraw as maintained
+  if cmd not in ('build','export','verify'):raise SystemExit('preview | build | export | verify')
+  getattr(maintained,cmd)()

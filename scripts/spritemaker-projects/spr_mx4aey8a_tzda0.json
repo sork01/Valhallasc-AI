@@ -1,0 +1,300 @@
+{
+  "format": "spritemaker-project",
+  "version": 1,
+  "id": "spr_mx4aey8a_tzda0",
+  "name": "Valhalla Frost Heron — Frostwake Redraw (184×144)",
+  "archetype": "custom",
+  "styleBibleId": null,
+  "tags": [
+    "valhalla",
+    "frostwake",
+    "frostheron",
+    "cel-shaded",
+    "game-fit",
+    "184x144"
+  ],
+  "createdAt": "2026-12-01T05:59:45.610Z",
+  "updatedAt": "2026-12-01T05:59:45.823Z",
+  "canvas": {
+    "width": 184,
+    "height": 144,
+    "anchor": [
+      78,
+      138
+    ],
+    "supersample": 1,
+    "directions": [
+      "E"
+    ],
+    "camera": {
+      "projection": "orthographic",
+      "pitchDeg": 12
+    }
+  },
+  "palette": {
+    "preset": "valhalla_cel",
+    "ramps": {
+      "skin": [
+        "#8d5034",
+        "#c27a52",
+        "#e8a67d",
+        "#ffd0ad"
+      ],
+      "armor": [
+        "#334155",
+        "#526582",
+        "#7c93b5",
+        "#b4c8e6"
+      ],
+      "accent": [
+        "#7c2028",
+        "#b8323d",
+        "#e0535d",
+        "#ff9494"
+      ],
+      "wood": [
+        "#4f2f1c",
+        "#7a4b2c",
+        "#a36a40",
+        "#cf9361"
+      ],
+      "gold": [
+        "#755314",
+        "#b08220",
+        "#e5b83b",
+        "#fae37c"
+      ],
+      "hair": [
+        "#2a1f36",
+        "#463459",
+        "#674e82",
+        "#9577b3"
+      ]
+    },
+    "colors": [
+      "#18182a",
+      "#2b2d42",
+      "#4a5568",
+      "#8d99ae",
+      "#edf2f4",
+      "#fefefe",
+      "#4f6d9a",
+      "#7c9ec9",
+      "#b2c8e8",
+      "#e2ecf8",
+      "#7c482b",
+      "#a8673d",
+      "#d28a56",
+      "#f0b880",
+      "#7c2d2d",
+      "#b83d3d",
+      "#e05b5b",
+      "#f29b88",
+      "#7b5b1e",
+      "#b5892a",
+      "#e8ba42",
+      "#fae078",
+      "#2a5c3d",
+      "#3e8c58",
+      "#68be7b",
+      "#a6e3ab"
+    ],
+    "variants": {}
+  },
+  "rig": {
+    "template": "item_prop",
+    "proportions": {
+      "scale": 1,
+      "headSize": 1,
+      "torsoWidth": 1,
+      "limbLength": 1,
+      "bulk": 1
+    },
+    "parts": {},
+    "equipmentSets": {
+      "default": [
+        "body",
+        "head",
+        "armor",
+        "weapon"
+      ]
+    },
+    "bones": [],
+    "attachments": []
+  },
+  "layers": [
+    {
+      "id": "frostheron_cel",
+      "name": "Frost Heron — editable cel model",
+      "type": "procedural",
+      "slot": "body",
+      "visible": true,
+      "opacity": 1,
+      "blendMode": "normal",
+      "zOrder": 0,
+      "script": "// Cel kit (Undervault line, pruned for the Cathedral batch): hard bands, 1px ink rings, rigid parts.\n// Coordinates: x right, y UP from the foot anchor. Faces east (the game mirrors it for west).\nconst W = g.width, H = g.height, C = g.clip, F = g.frame, AX = g.anchor[0], AY = g.anchor[1] + 1;\nconst GROUND_CLIP = true;\nconst INK = '#0b0a12';\nconst buf = new Array(W * H).fill(null);\nconst clamp = (v, a, b) => (v < a ? a : v > b ? b : v);\nconst lerp = (a, b, t) => a + (b - a) * t;\nconst lp = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];\nconst frac = (v) => v - Math.floor(v);\nconst add = (p, q) => [p[0] + q[0], p[1] + q[1]];\nconst norm = (v) => { const l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };\nconst LIGHT = norm([-0.42, 0.74, 0.52]);\nconst lum = (n) => n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2];\n// ramps are 6 steps dark to light: [crease, shadow, mid-dark, mid, light, glint]\nlet LIFT = 0; // per-creature lift so a sprite stands off the dim vault floor\nfunction band(n, ramp, bias) { const d = lum(n) + (bias || 0) + LIFT; return ramp[d < 0.24 ? 1 : d < 0.58 ? 2 : d < 0.88 ? 3 : 4]; }\nlet MK = 1, MOX = 0; // model scale and x offset, set by each enemy\n// Soft side limits: past the knee, reach is folded back so effects and fallen props stay inside the native cell.\nconst SOFT = 18, LO = 2 - AX, HI = W - 3 - AX;\nconst fold = (u) => (u > HI - SOFT ? HI - SOFT + SOFT * Math.tanh((u - HI + SOFT) / SOFT) : u < LO + SOFT ? LO + SOFT + SOFT * Math.tanh((u - LO - SOFT) / SOFT) : u);\nconst atanh = (v) => 0.5 * Math.log((1 + v) / (1 - v));\nconst unfold = (u) => (u > HI - SOFT ? HI - SOFT + SOFT * atanh(Math.min(0.999, (u - HI + SOFT) / SOFT)) : u < LO + SOFT ? LO + SOFT + SOFT * atanh(Math.max(-0.999, (u - LO - SOFT) / SOFT)) : u);\nconst sx = (x) => AX + fold(MOX + x * MK), sy = (y) => AY - y * MK;\n// Paint a part: test(x,y) -> colour or null. ink: undefined = 1px ink ring, false = none, string = ring colour,\n// function(x,y) = ink over painted pixels only where it returns true.\nfunction part(box, test, ink) {\n  const x0 = Math.max(0, Math.floor(sx(box[0]) - 2)), x1 = Math.min(W - 1, Math.ceil(sx(box[2]) + 2));\n  const y0 = Math.max(0, Math.floor(sy(box[3]) - 2)), y1 = Math.min(H - 1, Math.ceil(sy(box[1]) + 2));\n  const lx = (a) => (unfold(a + 0.5 - AX) - MOX) / MK, ly = (b) => (AY - b - 0.5) / MK;\n  const hit = new Map();\n  for (let py = y0; py <= y1; py++) for (let px = x0; px <= x1; px++) {\n    const c = test(lx(px), ly(py));\n    if (c) hit.set(py * W + px, c);\n  }\n  if (ink !== false) {\n    const col = typeof ink === 'string' ? ink : INK;\n    for (const i of hit.keys()) {\n      const px = i % W, py = (i - px) / W;\n      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n        const qx = px + dx, qy = py + dy, q = qy * W + qx;\n        if (qx < 0 || qy < 0 || qx >= W || qy >= H || hit.has(q)) continue;\n        if (typeof ink === 'function' && buf[q] !== null && !ink(lx(qx), ly(qy))) continue;\n        buf[q] = col;\n      }\n    }\n  }\n  for (const [i, c] of hit) buf[i] = c;\n}\nfunction inside(x, y, pts) {\n  let on = false;\n  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {\n    const a = pts[i], b = pts[j];\n    if ((a[1] > y) !== (b[1] > y) && x < a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])) on = !on;\n  }\n  return on;\n}\nfunction edgeInfo(x, y, pts) {\n  let best = 1e9, nx = 0, ny = 0;\n  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {\n    const a = pts[j], b = pts[i], vx = b[0] - a[0], vy = b[1] - a[1];\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / (vx * vx + vy * vy || 1), 0, 1);\n    const ex = a[0] + vx * t - x, ey = a[1] + vy * t - y, q = ex * ex + ey * ey;\n    if (q < best) { best = q; nx = ex; ny = ey; }\n  }\n  const d = Math.sqrt(best), l = d || 1;\n  return [d, nx / l, ny / l];\n}\nconst boxOf = (pts) => [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];\n// bevelled flat plate\nfunction plate(pts, ramp, o) {\n  o = o || {};\n  const bevel = o.bevel || 2.5, face = norm(o.face || [-0.1, 0.25, 1]);\n  part(boxOf(pts), (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    const [d, ex, ey] = edgeInfo(x, y, pts);\n    let n = face;\n    if (d < bevel) { const k = 1 - d / bevel; n = norm([lerp(n[0], ex, k * 0.85), lerp(n[1], ey, k * 0.85), lerp(n[2], 0.35, k)]); }\n    return band(n, ramp, o.bias);\n  }, o.ink);\n}\n// faceted stone: a front face with a ring of angled side facets, each one flat tone\nfunction rock(pts, ramp, o) {\n  o = o || {};\n  const n = pts.length, box = boxOf(pts);\n  const c = o.c || [pts.reduce((s, p) => s + p[0], 0) / n, pts.reduce((s, p) => s + p[1], 0) / n];\n  const k = o.k === undefined ? 0.56 : o.k, off = o.off || [-0.6, 0.8];\n  const top = pts.map((p) => [c[0] + (p[0] - c[0]) * k + off[0], c[1] + (p[1] - c[1]) * k + off[1]]);\n  const cols = pts.map((p, i) => {\n    const q = pts[(i + 1) % n], mx = (p[0] + q[0]) / 2 - c[0], my = (p[1] + q[1]) / 2 - c[1], l = Math.hypot(mx, my) || 1;\n    return band(norm([(mx / l) * 0.9, (my / l) * 0.9, 0.5]), ramp, o.bias);\n  });\n  const front = band(norm([-0.15, 0.3, 1]), ramp, (o.bias || 0) + (o.front || -0.12));\n  part(box, (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    if (k > 0 && inside(x, y, top)) return front;\n    for (let i = 0; i < n; i++) {\n      const j = (i + 1) % n;\n      if (inside(x, y, [pts[i], pts[j], top[j], top[i]])) return cols[i];\n    }\n    return front;\n  }, o.ink);\n}\nfunction flat(pts, c, ink) { part(boxOf(pts), (x, y) => (inside(x, y, pts) ? c : null), ink); }\nfunction ball(cx, cy, rx, ry, ramp, bias, ink) {\n  part([cx - rx, cy - ry, cx + rx, cy + ry], (x, y) => {\n    const u = (x - cx) / rx, v = (y - cy) / ry, r = u * u + v * v;\n    return r > 1 ? null : band([u, v, Math.sqrt(1 - r)], ramp, bias);\n  }, ink);\n}\nfunction limb(a, b, r0, r1, ramp, bias, ink) {\n  const m = Math.max(r0, r1), vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;\n  part([Math.min(a[0], b[0]) - m, Math.min(a[1], b[1]) - m, Math.max(a[0], b[0]) + m, Math.max(a[1], b[1]) + m], (x, y) => {\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / L2, 0, 1), r = lerp(r0, r1, t);\n    const dx = x - a[0] - vx * t, dy = y - a[1] - vy * t, d = Math.hypot(dx, dy);\n    if (d > r) return null;\n    const u = dx / r, v = dy / r;\n    return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], ramp, bias);\n  }, ink);\n}\n// Catmull-Rom path through control points\nfunction spline(pts) {\n  const path = [];\n  for (let i = 0; i + 1 < pts.length; i++) {\n    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];\n    for (let k = 0; k < 8; k++) {\n      const t = k / 8, t2 = t * t, t3 = t2 * t;\n      path.push([0, 1].map((a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t2 + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t3)));\n    }\n  }\n  path.push(pts[pts.length - 1]);\n  return path;\n}\nfunction nearest(x, y, path) {\n  let best = 1e9, at = 0, nx = 0, ny = 0;\n  const n = path.length;\n  for (let i = 0; i + 1 < n; i++) {\n    const a = path[i], b = path[i + 1], vx = b[0] - a[0], vy = b[1] - a[1], L2 = vx * vx + vy * vy || 1;\n    const t = clamp(((x - a[0]) * vx + (y - a[1]) * vy) / L2, 0, 1);\n    const dx = x - a[0] - vx * t, dy = y - a[1] - vy * t, q = dx * dx + dy * dy;\n    if (q < best) { best = q; at = (i + t) / (n - 1); nx = dx; ny = dy; }\n  }\n  return [Math.sqrt(best), at, nx, ny];\n}\n// tapered curved horn / claw / tail\nfunction horn(pts, r0, ramp, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path), r1 = o.r1 === undefined ? 0.5 : o.r1;\n  part([box[0] - r0, box[1] - r0, box[2] + r0, box[3] + r0], (x, y) => {\n    const [d, s, dx, dy] = nearest(x, y, path), r = Math.max(0.55, lerp(r0, r1, s));\n    if (d > r) return null;\n    const side = (dx * LIGHT[0] + dy * LIGHT[1]) / r;\n    let k = side > 0.28 ? 4 : side > -0.22 ? 3 : 2;\n    if (o.rings && s > 0.1 && s < 0.7 && frac(s * o.rings) < 0.17 && k > 2) k -= 1;\n    return ramp[clamp(k + (o.bias || 0), 1, 5)];\n  }, o.ink);\n}\n// layered flame tongue along a path: cols = [outer, middle, inner]\nfunction flame(pts, r0, cols, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path);\n  part([box[0] - r0, box[1] - r0, box[2] + r0, box[3] + r0], (x, y) => {\n    const [d, s] = nearest(x, y, path), r = Math.max(0.5, r0 * Math.pow(1 - s * 0.96, o.pow || 0.8));\n    if (d > r) return null;\n    const k = d / r;\n    if (cols[2] && k < 0.36 && s < 0.5) return cols[2];\n    if (cols[1] && k < 0.7 && s < 0.76) return cols[1];\n    return cols[0];\n  }, o.ink === undefined ? false : o.ink);\n}\nconst px = (x, y) => [Math.floor(sx(x)), Math.floor(sy(y) - 0.5)];\nfunction dot(x, y, c) { const [a, b] = px(x, y); if (a >= 0 && b >= 0 && a < W && b < H) buf[b * W + a] = c; }\nfunction line(pts, fn) {\n  const seen = new Set();\n  for (let i = 0; i + 1 < pts.length; i++) {\n    const a = pts[i], b = pts[i + 1], n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]))) || 1;\n    for (let k = 0; k <= n; k++) {\n      const [x, y] = px(lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)), q = y * W + x;\n      if (x < 0 || y < 0 || x >= W || y >= H || seen.has(q)) continue;\n      seen.add(q); const c = fn(buf[q]); if (c !== undefined) buf[q] = c;\n    }\n  }\n}\n// draw only on painted, non-ink pixels\nconst stroke = (pts, c) => line(pts, (old) => (old === null || old === INK ? undefined : c));\n// draw anywhere\nconst wire = (pts, c) => line(pts, () => c);\n// ragged breaking dust: a loose cluster of small clods, no outline. ramp [dark, mid, light]\nfunction puff(x, y, r, ramp) {\n  if (r < 0.8) return;\n  const bits = [[-1.35, -0.35, 0.42], [-0.7, 0.15, 0.55], [0.05, -0.2, 0.6], [0.75, 0.25, 0.46], [1.4, -0.4, 0.34], [-0.25, 0.85, 0.3], [0.5, 1.05, 0.2], [-1.6, 0.6, 0.18], [1.75, 0.45, 0.16]];\n  part([x - r * 2.1, y - r * 1.2, x + r * 2.1, y + r * 1.6], (a, b) => {\n    for (const [dx, dy, s] of bits) {\n      const u = a - x - dx * r, v = b - y - dy * r, q = Math.max(0.7, s * r);\n      if (Math.abs(u) + Math.abs(v) * 1.25 <= q * 1.35) return v > q * 0.25 ? ramp[2] : v < -q * 0.35 ? ramp[0] : ramp[1];\n    }\n    return null;\n  }, false);\n}\n// rigid transform about a pivot, then offset\nfunction xf(piv, ang, dx, dy) {\n  const c = Math.cos(ang), s = Math.sin(ang);\n  return (p) => { const x = p[0] - piv[0], y = p[1] - piv[1]; return [piv[0] + x * c - y * s + (dx || 0), piv[1] + x * s + y * c + (dy || 0)]; };\n}\n// two-bone joint; bend +1 puts it counter-clockwise from the root->tip line\nfunction ik(a, b, l1, l2, bend) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;\n  const s = Math.max(1, d / (l1 + l2 - 0.2)), p = l1 * s, q = l2 * s;\n  const dd = clamp(d, Math.abs(p - q) + 0.1, p + q - 0.1), ux = dx / d, uy = dy / d;\n  const m = (p * p - q * q + dd * dd) / (2 * dd), k = Math.sqrt(Math.max(0, p * p - m * m)) * bend;\n  return [a[0] + ux * m - uy * k, a[1] + uy * m + ux * k];\n}\nfunction finish(flash, rest, tint) {\n  const wash = (c) => {\n    if (c === INK) return '#454a63';\n    const n = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), to = tint || [244, 250, 255];\n    return '#' + n.map((v, i) => Math.round(lerp(v, to[i], 0.6)).toString(16).padStart(2, '0')).join('');\n  };\n  // a standing key whose scaled bob leaves it a pixel or two above the floor settles onto it\n  if (GROUND_CLIP && C !== 'die') {\n    let low_ = -1;\n    for (let i = 0; i < AY * W; i++) if (buf[i] != null) low_ = (i / W) | 0;\n    const gap = AY - 1 - low_;\n    if (low_ >= 0 && gap > 0 && gap <= 2) { buf.copyWithin(gap * W, 0, (AY - gap) * W); buf.fill(null, 0, gap * W); }\n  }\n  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {\n    const c = buf[y * W + x];\n    if (c === null || x <= 0 || y <= 0 || x >= W - 1 || y >= H - 1 || (GROUND_CLIP && y >= AY)) continue;\n    let near = 0;\n    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const qy = y + dy; if ((!GROUND_CLIP || qy < AY) && buf[qy * W + x + dx] != null) near++; }\n    // the ground row of a part cut by the floor closes with ink\n    const floor = GROUND_CLIP && rest && y === AY - 1 && buf[(y + 1) * W + x] != null && buf[(y + 1) * W + x] !== INK;\n    if (near > 0) g.pixel(x, y, flash ? wash(c) : floor ? INK : c);\n  }\n}\n\n\n// ---- Undervault additions ----------------------------------------------------\n// two-facet pointed spine from base to tip\nfunction spike(a, b, w, ramp, o) {\n  o = o || {};\n  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, ox = (-dy / l) * w, oy = (dx / l) * w;\n  const L = [a[0] + ox, a[1] + oy], R = [a[0] - ox, a[1] - oy], m = [a[0] - dx * 0.04, a[1] - dy * 0.04];\n  const sL = [a[0] + ox * 0.8 + dx * 0.45, a[1] + oy * 0.8 + dy * 0.45], sR = [a[0] - ox * 0.75 + dx * 0.38, a[1] - oy * 0.75 + dy * 0.38];\n  const lit = ox * LIGHT[0] + oy * LIGHT[1] > 0, bias = o.bias || 0;\n  flat([L, sL, b, sR, R, m], ramp[clamp(2 + bias, 1, 5)], o.ink);\n  flat(lit ? [L, sL, b, m] : [m, b, sR, R], ramp[clamp(4 + bias, 1, 5)], false);\n  if (l > 7) stroke([lp(lit ? sL : sR, b, 0.05), lp(lit ? sL : sR, b, 0.7)], ramp[5]);\n}\n// curved pointed tooth / talon\nfunction fang(root, tip, w, ramp, o) {\n  o = o || {};\n  const dx = tip[0] - root[0], dy = tip[1] - root[1], l = Math.hypot(dx, dy) || 1, ox = (-dy / l) * w, oy = (dx / l) * w, k = o.curl || 0;\n  const mid = [root[0] + dx * 0.55 + (ox / w) * k, root[1] + dy * 0.55 + (oy / w) * k];\n  const pts = [[root[0] + ox, root[1] + oy], [mid[0] + ox * 0.55, mid[1] + oy * 0.55], tip, [mid[0] - ox * 0.55, mid[1] - oy * 0.55], [root[0] - ox, root[1] - oy]];\n  flat(pts, ramp[o.tone || 4], o.ink);\n  stroke([root, mid], ramp[(o.tone || 4) - 1]);\n}\n// shaded mass: a polygon lit like a rounded volume, in flat cel bands\nfunction mass(pts, ramp, o) {\n  o = o || {};\n  const box = boxOf(pts), c = o.c || [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];\n  const rx = (box[2] - box[0]) / 2 || 1, ry = (box[3] - box[1]) / 2 || 1;\n  part(box, (x, y) => {\n    if (!inside(x, y, pts)) return null;\n    let u = (x - c[0]) / rx, v = (y - c[1]) / ry; const r = Math.hypot(u, v); if (r > 0.97) { u *= 0.97 / r; v *= 0.97 / r; }\n    const jag = o.jag ? ((Math.floor((x + y * 0.35) / 2.6) & 1) ? o.jag : -o.jag) : 0;\n    return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], ramp, (o.bias || 0) + jag * 0.5 * (1 - Math.abs(v)));\n  }, o.ink);\n}\n// ragged fur outline: walk a closed polygon and push out pointed locks on the chosen edges [edge index, locks, length, lean x, lean y]\nfunction shag(pts, tufts) {\n  const out = [];\n  pts.forEach((a, i) => {\n    out.push(a);\n    const t = tufts.find((q) => q[0] === i); if (!t) return;\n    const b = pts[(i + 1) % pts.length], [, n, len, lx0, ly0] = t;\n    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;\n    let area = 0; pts.forEach((p, j) => { const q = pts[(j + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1]; });\n    const s = area > 0 ? 1 : -1, nx = (dy / l) * s, ny = (-dx / l) * s;\n    for (let k = 0; k < n; k++) {\n      const m = (k + 0.5) / n, e = (k + 1) / n;\n      out.push([a[0] + dx * m + nx * len + (lx0 || 0), a[1] + dy * m + ny * len + (ly0 || 0)]);\n      if (k < n - 1) out.push([a[0] + dx * e, a[1] + dy * e]);\n    }\n  });\n  return out;\n}\n// thick scaled tube along a spline. belly: +1/-1 side that shows pale plates. returns the sampled path\nfunction tube(pts, r0, r1, ramp, o) {\n  o = o || {};\n  const path = spline(pts), box = boxOf(path), m = Math.max(r0, r1) + 1;\n  const len = [0]; for (let i = 1; i < path.length; i++) len.push(len[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));\n  part([box[0] - m, box[1] - m, box[2] + m, box[3] + m], (x, y) => {\n    const [d, s, dx, dy] = nearest(x, y, path), r = lerp(r0, r1, s);\n    if (d > r) return null;\n    const i = Math.min(path.length - 2, Math.max(0, Math.floor(s * (path.length - 1)))), a = path[i], b = path[i + 1];\n    const tx = b[0] - a[0], ty = b[1] - a[1], side = (tx * dy - ty * dx) >= 0 ? 1 : -1;\n    const along = len[i] + (s * (path.length - 1) - i) * (len[i + 1] - len[i]);\n    const u = dx / r, v = dy / r;\n    if (o.belly && side === o.belly && d > r * (o.bw === undefined ? 0.34 : o.bw)) {\n      if (frac((along + d * 0.35) / (o.plate || 5)) < 0.22) return o.bellyRamp[1];\n      return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], o.bellyRamp, 0.12 + (o.bias || 0));\n    }\n    let bias = o.bias || 0;\n    if (o.scale && d < r * 0.8 && frac((along - Math.abs(d) * 0.7) / o.scale) < 0.2) bias -= 0.3;\n    return band([u, v, Math.sqrt(Math.max(0, 1 - u * u - v * v))], ramp, bias);\n  }, o.ink);\n  return path;\n}\n// shared ramps, dark to light: [crease, shadow, mid-dark, mid, light, glint], tuned from the live Undervault art\nconst BONE = ['#2b2631', '#6d6050', '#9c8d72', '#cfc09b', '#f1e8c9', '#fffbe8'];\nconst WOOD = ['#150b06', '#3a2414', '#5e3d20', '#875a30', '#b3824a', '#dcb176'];\nconst STONE = ['#12121a', '#2a2c3a', '#454b5e', '#697389', '#97a3b8', '#d3deea'];\n// glow colours [rim, body, heart]\nconst DUST = ['#34323c', '#5c5862', '#8a8690'];\n\n// glowing orb: dark ring, body, hot heart\nfunction orb(c, r, glow, o) {\n  o = o || {};\n  if (r < 0.8) return;\n  ball(c[0], c[1], r, r, [INK, glow[0], glow[0], glow[1], glow[1], glow[2]], 0.18, o.ink);\n  if (r > 2) { ball(c[0] - r * 0.2, c[1] + r * 0.22, r * 0.42, r * 0.42, [glow[1], glow[2], glow[2], glow[2], '#ffffff', '#ffffff'], 0.4, false); }\n}\n// flying splinters, stone chips and dust\nfunction chips(list, ramp) { for (const [x, y, dx, dy, w] of list) spike([x, y], [x + dx, y + dy], w || 1.4, ramp || STONE, { bias: 0 }); }\n// stone burst thrown up where something heavy lands\nfunction burst(x, r, ramp) {\n  if (r < 1) return;\n  ramp = ramp || STONE;\n  for (const [dx, dy, s] of [[-1.1, 0.35, 0.5], [0.3, 0.3, 0.72], [1.45, 0.35, 0.42], [-0.35, 1.45, 0.34], [1.05, 1.85, 0.28], [-1.8, 1.25, 0.24]]) {\n    const q = Math.max(1.2, s * r), cx = x + dx * r, cy = Math.max(q * 0.75, dy * r);\n    rock([[cx - q, cy - q * 0.4], [cx - q * 0.3, cy + q * 0.8], [cx + q * 0.8, cy + q * 0.5], [cx + q, cy - q * 0.3], [cx + q * 0.1, cy - q * 0.75]], ramp, { bias: 0.1 });\n  }\n}\n// weapon smear: a tapered arc from the raised position (p0, thin and broken) that ends on the striking edge (p1)\nfunction sweep(p0, c, p1, w, ramp) {\n  const path = [];\n  for (let i = 0; i <= 28; i++) { const t = i / 28, u = 1 - t; path.push([u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1]]); }\n  const box = boxOf(path);\n  part([box[0] - w, box[1] - w, box[2] + w, box[3] + w], (x, y) => {\n    const [d, s, dx, dy] = nearest(x, y, path), r = Math.max(0.7, w * Math.pow(s, 0.85));\n    if (d > r || (s < 0.34 && frac(s * 13) < 0.42)) return null;\n    const out = (c[0] - (p0[0] + p1[0]) / 2) * dx + (c[1] - (p0[1] + p1[1]) / 2) * dy;\n    return out > 0 && d > r * 0.45 ? ramp[5] : s > 0.55 && d < r * 0.5 ? ramp[3] : ramp[4];\n  }, false);\n}\n// a curling soul leaving a body: a wavering tongue with broken motes above it\nfunction soul(base, len, r, glow, phase) {\n  const at = (k) => [base[0] + Math.sin(k * 5.2 + phase) * len * 0.2 * (0.3 + k), base[1] + len * k];\n  flame([at(0), at(0.25), at(0.5), at(0.75), at(1)], r, [glow[0], glow[1], glow[2]], { pow: 0.7 });\n  for (const [k, q] of [[1.22, 1.7], [1.48, 1.1], [1.68, 0.7]]) { const p = at(k); ball(p[0], p[1], q, q, [glow[0], glow[0], glow[1], glow[1], glow[2], glow[2]], 0.2, false); }\n}\n\n// ---- Frostwake shared parts (limb chain, eye and crystals from the Prismwaste batch) ----\nfunction step8(u) { u = frac(u); return u <= 0.625 ? [1 - (2 * u) / 0.625, 0] : [-1 + (2 * (u - 0.625)) / 0.375, Math.sin(Math.PI * (u - 0.625) / 0.375)]; }\nconst low = (p) => [p[0], Math.max(0.4, p[1])];\n// a limb drawn as one outlined silhouette along its joints, lit on the upper-left side\nfunction chain(pts, wid, ramp) {\n  const n = pts.length, nrm = pts.map((p, i) => {\n    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;\n    let v = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l];\n    if (v[0] * LIGHT[0] + v[1] * LIGHT[1] * 0.6 < 0) v = [-v[0], -v[1]];\n    return v;\n  });\n  const side = (k) => pts.map((p, i) => [p[0] + nrm[i][0] * wid[i] * k, Math.max(0.4, p[1] + nrm[i][1] * wid[i] * k)]);\n  const d0 = [pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]], l0 = Math.hypot(d0[0], d0[1]) || 1;\n  const cap = [pts[0][0] + (d0[0] / l0) * wid[0] * 0.8, pts[0][1] + (d0[1] / l0) * wid[0] * 0.8];\n  flat([cap].concat(side(1), side(-1).reverse()), ramp[3], INK);\n  flat(side(0.82).concat(side(0.22).reverse()), ramp[4], false);\n  flat(side(-0.3).concat(side(-0.92).reverse()), ramp[2], false);\n}\n// four-point glint\nfunction glint(c, r, col) { wire([[c[0] - r, c[1]], [c[0] + r, c[1]]], col); wire([[c[0], c[1] - r], [c[0], c[1] + r]], col); dot(c[0], c[1], '#ffffff'); }\nfunction bodyT(pivot, k) { const R = xf(pivot, P.tilt * (k === undefined ? 1 : k), P.dx, P.dy); return (p) => low(R(p)); }\nfunction headT(c, a, s, sy) { const R = xf([0, 0], a, c[0], c[1]); return (p) => low(R([p[0] * (s || 1), p[1] * (sy || s || 1)])); }\nconst farRamp = (r) => r.map((c, i) => r[Math.max(0, i - 1)]);\n// an angular eye under a heavy lid. flip mirrors it (far eye). cols [iris, hot, socket]\nfunction eye(R, c, w, h, a, cols, flip, o) {\n  o = o || {};\n  const f = flip ? -1 : 1, T = xf([0, 0], a, 0, 0), at = (x, y) => { const q = T([x * f, y]), r = R(c); return [r[0] + q[0], r[1] + q[1]]; };\n  const st = P.eye;\n  if (cols[2]) flat([at(-w - 1.2, h * 0.9 + 0.6), at(w * 0.3, h * 0.55 + 0.6), at(w + 1.1, -h * 0.1), at(w * 0.5, -h - 0.8), at(-w * 0.7, -h * 0.9 - 0.8)], cols[2], false);\n  if (st === 'shut' || st === 'dead') {\n    wire([at(-w, 0.2), at(0, st === 'dead' ? 0 : -0.7), at(w, -0.1)], o.lid || INK);\n    if (st === 'dead') wire([at(-w * 0.5, 1.2), at(w * 0.5, -1.2)], o.lid || INK);\n    return;\n  }\n  const k = st === 'pain' ? 0.45 : st === 'rage' ? 0.92 : 1;\n  flat([at(-w, h * 0.62 * k), at(w * 0.2, h * 0.34 * k), at(w, -h * 0.18), at(w * 0.45, -h * 0.72 * k), at(-w * 0.55, -h * 0.58 * k)], st === 'rage' ? cols[1] : cols[0], o.ink === undefined ? INK : o.ink);\n  dot(...at(w * 0.28, -h * 0.12), '#ffffff');\n  if (st === 'rage') dot(...at(-w * 0.35, 0), '#ffffff');\n  wire([at(-w - 1.2, h * 0.62 * k + 1.3 + (st === 'rage' ? 0.8 : 0)), at(w * 0.2, h * 0.34 * k + 1.1), at(w + 0.8, -h * 0.18 + 0.7 - (st === 'rage' ? 0.5 : 0))], o.lid || INK);\n}\n\n\n// ramps, dark to light: [crease, shadow, mid-dark, mid, light, glint], sampled from the live Frostwake art\nconst FUR = ['#241a44', '#56447a', '#8d78b8', '#c6b2e6', '#eadcf9', '#ffffff'];\nconst ICE = ['#07162e', '#0e355c', '#1d6fa3', '#49b8de', '#96e5fa', '#e3fbff'];\nconst TEAL = ['#061a22', '#103641', '#226578', '#42a4b1', '#8ae4e8', '#dcffff'];\nconst SNOW = ['#1a2236', '#34455c', '#6c88a4', '#a8c6db', '#d6eafa', '#f4fcff'];\nconst VIOL = ['#120a24', '#2c2150', '#463a82', '#6847b0', '#9b7be0', '#ddd0ff'];\nconst BELL = ['#24140a', '#5b3b22', '#98602c', '#cb963c', '#f2cd6a', '#fff2b8'];\nconst ROSE = ['#25081a', '#5a1a34', '#923850', '#c96066', '#f09a86', '#ffd8c8'];\nconst SLATE = ['#07070f', '#15142a', '#22222f', '#3b335c', '#60558c', '#a89cd0'];\n// an ice crystal: six-sided point from base to tip: lit face, shadow face, bright ridge\nfunction crystal(base, tip, w, ramp, o) {\n  o = o || {};\n  const dx = tip[0] - base[0], dy = tip[1] - base[1], l = Math.hypot(dx, dy) || 1, ox = (-dy / l) * w, oy = (dx / l) * w;\n  const sh = (k, s) => [base[0] + dx * k + ox * s, base[1] + dy * k + oy * s];\n  const lit = ox * LIGHT[0] + oy * LIGHT[1] > 0 ? 1 : -1;\n  flat([sh(0, 0.8), sh(0.66, 1), tip, sh(0.66, -1), sh(0, -0.8)], ramp[2], o.ink);\n  flat([sh(0.02, 0.8 * lit), sh(0.66, lit), tip, sh(0.7, 0.1 * lit), sh(0.02, 0.1 * lit)], ramp[4], false);\n  if (l > 6) stroke([sh(0.1, 0.1 * lit), sh(0.72, 0.1 * lit), lp(sh(0.72, 0.1 * lit), tip, 0.8)], ramp[5]);\n}\n// a loose drift of snow thrown up\nconst SNOWDUST = ['#8d9ec4', '#c6d8ee', '#ffffff'];\n// frost breath: a widening cloud of pale clods with a few glints, from a toward b\nfunction frostBreath(a, b, r, k) {\n  for (let i = 0; i < 5; i++) { const t = (i + 0.6) / 5 * k, w = r * (0.35 + t * 0.8); puff(lerp(a[0], b[0], t) + (i % 2) * 2, lerp(a[1], b[1], t) + ((i % 3) - 1) * w * 0.5, w, ['#5fb4dc', '#b4ecfa', '#f4ffff']); }\n  glint([lerp(a[0], b[0], k), lerp(a[1], b[1], k) + r * 0.7], 2.4, '#8ae4e8');\n  glint([lerp(a[0], b[0], k * 0.7), lerp(a[1], b[1], k * 0.7) - r], 1.6, '#8ae4e8');\n}\n\n// Frost Heron: a tall stalking killer of the shelf, facing east. A white-lilac body on two long barbed amber legs, a\n// folded wing of overlapping ice-blue blades, a ragged tail, a hard S of a neck, a narrow head with a serrated spear\n// of a bill, a navy eye stripe under a heavy brow, a yellow slit eye and two long ice plumes. It rears, spreads its\n// wings and drives the bill home; dead, its stilts fold and the long neck lies across the snow.\n// ---- poses ---------------------------------------------------------------------------------------\nconst P = { dx: 0, dy: 0, tilt: 0, hx: 0, hy: 0, ha: 0, jaw: 0.1, nl: [0, 0], fl: [0, 0], wing: 0, tail: 0, sway: 0, eye: 'open', cast: 0, sink: 0, flash: 0, die: 0, fx: 0 };\nconst POSES = {\n  idle: [\n    {}, { dy: 0.5, hx: -0.5, hy: 0.8, tail: 0.5, sway: 0.5 }, { dy: 1, hx: -1.2, hy: 1.6, ha: 0.05, jaw: 0.3, tail: 1, sway: 1 },\n    { dy: 0.5, hx: -0.5, hy: 0.8, eye: 'shut', tail: 0.5, sway: 0.4 }, { dy: -0.5, hx: 0.8, hy: -1.2, ha: -0.03, tail: -0.5, sway: -0.5 }, { dy: -1, hx: 1.6, hy: -2.2, ha: -0.08, jaw: 0.34, wing: 0.08, tail: -1, sway: -1 },\n  ],\n  walk: [],\n  attack: [\n    { dx: -2, hx: -9, hy: 3, ha: 0.12, jaw: 0.3, wing: 0.35, eye: 'rage', tail: -1, sway: -1, nl: [3, 0], fl: [-3, 0] },\n    { dx: -4, dy: 1, hx: -16, hy: 6, ha: 0.14, jaw: 0.45, wing: 0.75, eye: 'rage', tail: -1.6, sway: -2, nl: [4, 0], fl: [-2, 0] },\n    { dx: -6, dy: 1.4, tilt: 0.08, hx: -20, hy: 8, ha: 0.1, jaw: 0.55, wing: 1, eye: 'rage', tail: -2, sway: -2.6, nl: [6, 8], fl: [-2, 0], fx: 1 },\n    { dx: 7, dy: -5, tilt: -0.2, hx: 19, hy: -34, ha: -0.5, jaw: 0.25, wing: 0.85, eye: 'rage', cast: 1, tail: 2, sway: 3, nl: [12, 0], fl: [-5, 0] },\n    { dx: 8, dy: -6, tilt: -0.23, hx: 21, hy: -40, ha: -0.56, jaw: 0.75, wing: 0.6, eye: 'rage', cast: 2, tail: 1.6, sway: 2.6, nl: [12, 0], fl: [-5, 0] },\n    { dx: 5, dy: -3, tilt: -0.12, hx: 13, hy: -24, ha: -0.3, jaw: 0.4, wing: 0.4, eye: 'rage', cast: 3, tail: 1, sway: 1.4, nl: [8, 0], fl: [-4, 0] },\n    { dx: 2, dy: -1, tilt: -0.04, hx: 5, hy: -8, ha: -0.1, jaw: 0.2, wing: 0.16, eye: 'rage', tail: 0.4, sway: 0.4, nl: [4, 0], fl: [-2, 0] },\n    { hx: 1, hy: -1.4, jaw: 0.12, tail: -0.2, sway: -0.3, nl: [1, 0] },\n  ],\n  hurt: [\n    { dx: -4, dy: 1.4, tilt: 0.14, hx: -13, hy: 2, ha: 0.5, jaw: 0.9, wing: 0.7, eye: 'pain', flash: 1, tail: -2, sway: -3, nl: [3, 3] },\n    { dx: -6, dy: -1.4, tilt: 0.1, hx: -14, hy: -5, ha: 0.28, jaw: 0.6, wing: 0.5, eye: 'pain', tail: -1.2, sway: -2 },\n    { dx: -4, dy: -2, tilt: 0.02, hx: -7, hy: -6, ha: -0.12, jaw: 0.35, wing: 0.25, eye: 'pain', tail: 0.8, sway: 1 },\n    { dx: -1, dy: -0.6, hx: -2, hy: -1, jaw: 0.2, wing: 0.08, eye: 'rage', tail: 0.3, sway: 0.5 },\n  ],\n  die: [\n    { die: 1, dx: -4, dy: 1.4, tilt: 0.16, hx: -13, hy: 4, ha: 0.55, jaw: 1, wing: 0.8, eye: 'pain', flash: 1, tail: -2, sway: -3 },\n    { die: 2, dx: -6, tilt: 0.22, hx: -18, hy: 7, ha: 0.8, jaw: 1, wing: 1, eye: 'pain', tail: -2.4, sway: -2, nl: [7, 9], fl: [-2, 0], fx: 2 },\n    { die: 3, dx: -4, tilt: 0.04, hx: -4, hy: -12, ha: 0.1, jaw: 0.8, wing: 0.75, eye: 'pain', sink: 0.35, tail: 1, sway: 1, nl: [8, 0], fl: [-6, 0] },\n    { die: 4, dx: -3, tilt: -0.12, hx: 6, hy: -32, ha: -0.45, jaw: 0.6, wing: 0.55, eye: 'shut', sink: 0.7, tail: 1.6, sway: 2, nl: [10, 0], fl: [-8, 0] },\n    { die: 5, tilt: -0.06, eye: 'shut', jaw: 0.5, wing: 0.3, sink: 1, nl: [12, 0], fl: [-10, 0], fx: 3 },\n    { die: 6, eye: 'dead', jaw: 0.45, wing: 0.2, sink: 1, nl: [12, 0], fl: [-10, 0], fx: 4 },\n    { die: 7, eye: 'dead', jaw: 0.45, wing: 0.2, sink: 1, nl: [12, 0], fl: [-10, 0], fx: 5 },\n    { die: 8, eye: 'dead', jaw: 0.45, wing: 0.2, sink: 1, nl: [12, 0], fl: [-10, 0] },\n  ],\n};\n// a slow stalking stride: level body, each foot planted for five keys and lifted high for three, the head bobbing\nfor (let f = 0; f < 8; f++) {\n  const a = (f / 8) * Math.PI * 2, n = step8(f / 8), q = step8(f / 8 + 0.5);\n  POSES.walk.push({ dy: Math.round(Math.sin(a * 2) * 8) / 10, hx: Math.round(Math.sin(a * 2 + 0.8) * 24) / 10, hy: Math.round(Math.cos(a * 2) * 12) / 10, tail: Math.round(Math.sin(a) * 10) / 10, sway: Math.round(Math.sin(a) * 16) / 10,\n    nl: [Math.round(n[0] * 130) / 10, Math.round(n[1] * 105) / 10], fl: [Math.round(q[0] * 130) / 10, Math.round(q[1] * 105) / 10] });\n}\nObject.assign(P, POSES[C][F]);\nMK = 1.0; MOX = -1; LIFT = 0.12;\nconst dimmed = P.die >= 7;\nconst DFUR = ['#1c1438', '#3e2e66', '#645092', '#9882c2', '#c4b0e0', '#e4d8f6'];\nconst WING = ['#07162e', '#0e355c', '#1d6fa3', '#49b8de', '#96e5fa', '#e3fbff'];\nconst LEG = ['#190e08', '#3c240f', '#6a4418', '#a87026', '#dca23c', '#ffdc84'];\nconst DLEG = farRamp(LEG);\nconst PLUME = dimmed ? farRamp(SNOW) : ['#123a5c', '#2c7cae', '#62bede', '#a6e6f6', '#dcf8ff', '#ffffff'];\nconst drop = P.sink * 40;\nconst B0 = bodyT([-4, 56]), B = (p) => { const q = B0(p); return low([q[0], q[1] - drop]); }, m = (a) => a.map(B);\nconst sw = P.sway;\n// ---- legs: a feathered thigh, a backward hock, a long barred shank and three clawed toes\nfunction leg(hipX, footX, foot, far) {\n  const ramp = far ? DLEG : LEG;\n  const f = low([footX + foot[0], foot[1]]), lifted = f[1] > 0.8;\n  const hip = B([hipX, 47]);\n  const ankle = low([f[0] - (lifted ? 6 : 2), f[1] + (lifted ? 8 : 5)]);\n  let hock = low([lerp(hip[0], ankle[0], 0.45) - 9 - (lifted ? 3 : 0) - P.sink * 4, lerp(hip[1], ankle[1], 0.52)]);\n  hock[1] = Math.max(hock[1], 4);\n  chain([hip, low([lerp(hip[0], hock[0], 0.5) - 1, lerp(hip[1], hock[1], 0.5)])], [5.4, 3.4], far ? DFUR : FUR);\n  chain([low([lerp(hip[0], hock[0], 0.4), lerp(hip[1], hock[1], 0.4)]), hock], [2.9, 2.5], ramp);\n  chain([hock, ankle], [2.3, 1.9], ramp);\n  ball(hock[0], hock[1], 3, 3, ramp, 0.12);\n  spike(low([hock[0] - 1, hock[1]]), low([hock[0] - 7, hock[1] + 4]), 1.4, ramp, {});\n  for (const k of [0.3, 0.55, 0.78]) { const p = lp(hock, ankle, k); wire([[p[0] - 1.6, p[1] - 0.6], [p[0] + 1.4, p[1] + 0.8]], ramp[1]); }\n  // toes: fanned forward and one back; curled when the foot is raised\n  chain([ankle, low([f[0] + 0.6, f[1] + 2])], [2, 2.1], ramp);\n  const toes = lifted ? [[7, -3], [9, 0], [4, -5]] : [[12, 0], [8.4, 0], [-8, 0]];\n  for (const [tx, ty] of toes) {\n    const end = low([f[0] + tx, f[1] + ty]), mid = low([lerp(f[0], end[0], 0.55), f[1] + (lifted ? ty * 0.3 + 1 : 2.4)]);\n    chain([low([f[0], f[1] + 2.2]), mid], [1.9, 1.4], ramp);\n    fang(mid, end, 1.4, far ? farRamp(BONE) : BONE, { tone: 4, curl: tx > 0 ? 0.8 : -0.8 });\n  }\n}\nleg(2, 9, P.fl, true);\n// ---- far wing, spread only when it rears\nconst spread = P.wing;\nfunction blade(root, tip, w, ramp) {\n  const dx = tip[0] - root[0], dy = tip[1] - root[1], l = Math.hypot(dx, dy) || 1, o = [-dy / l * w, dx / l * w];\n  const at = (k, s) => low([root[0] + dx * k + o[0] * s, root[1] + dy * k + o[1] * s]);\n  flat([at(0, 1), at(0.55, 1.05), at(0.86, 0.6), low(tip), at(0.74, -0.7), at(0, -1)], ramp[2], INK);\n  flat([at(0.04, 0.85), at(0.55, 0.9), at(0.84, 0.46), at(0.9, 0.06), at(0.08, 0.06)], ramp[4], false);\n  stroke([at(0.08, 0.04), at(0.9, 0.04)], ramp[1]); stroke([at(0.08, 0.62), at(0.6, 0.68)], ramp[5]);\n}\nfunction openWing(root, k, ramp, far) {\n  const shoulder = B(root);\n  const elbow = low([shoulder[0] - 13 + (far ? 2 : 0), shoulder[1] + 5 + k * 17]), wrist = low([elbow[0] - 12 + k * 3, elbow[1] + 2 + k * 15 - (1 - k) * 9]);\n  const n = far ? 5 : 7;\n  for (let i = n - 1; i >= 0; i--) {\n    const t = i / (n - 1), from = lp(shoulder, wrist, 0.25 + t * 0.75);\n    const ang = lerp(3.95, 2.35 - k * 0.25, t) - (1 - k) * 0.1, len = lerp(18, 32, t) * (0.72 + k * 0.28);\n    blade(from, low([from[0] + Math.cos(ang) * len, from[1] + Math.sin(ang) * len]), 4.2, ramp);\n  }\n  chain([shoulder, elbow, wrist], [6, 4.6, 2.4], far ? DFUR : FUR);\n  fang(wrist, low([wrist[0] - 1, wrist[1] + 8]), 1.8, far ? farRamp(BONE) : BONE, { tone: 5 });\n}\nif (spread > 0.28) openWing([8, 66], spread, farRamp(WING), true);\n// ---- tail: three ragged blades\nfor (const [dx, dy, w] of [[-30, -13, 4], [-33, -3, 4.4], [-28, 6, 3.6]]) blade(B([-17, 54]), low(B([-17 + dx - sw * 0.4, 54 + dy + P.tail])), w, WING);\n// ---- body: a hunched egg, high at the shoulder\nmass(m(shag([[-24, 52], [-17, 63], [-3, 71], [11, 71], [19, 64], [20, 54], [13, 45], [1, 41], [-12, 43], [-21, 47]], [[7, 3, 2.6, -1.6, -2], [8, 2, 2.4, -2, -1]])), FUR, { bias: 0.08, c: [-3 + P.dx, 56 - drop] });\nfor (const [a, b] of [[[8, 49], [13, 55]], [[2, 45], [7, 50]], [[-6, 45], [-3, 49]]]) stroke(m([a, b]), FUR[2]);\n// breast ruff of long pale locks\nfor (const [x, y, ex, ey] of [[17, 60, 22, 45], [13, 55, 16, 40], [18, 65, 25, 53]]) fang(B([x, y]), low(B([ex - sw * 0.3, ey])), 3.2, FUR, { tone: 5, curl: 1 });\n// ---- near wing\nif (spread > 0.28) openWing([2, 63], spread, WING, false);\nelse {\n  // folded: long primaries crossing the rump under three rows of coverts\n  for (const [a, b, w] of [[[2, 55], [-35, 40], 4.6], [[0, 59], [-34, 46], 4.4], [[-2, 63], [-29, 52], 4]]) blade(B(a), low(B([b[0] - sw * 0.3, b[1] - spread * 8])), w, WING);\n  mass(m([[9, 67], [1, 71], [-12, 65], [-21, 55], [-12, 52], [-2, 54], [8, 58], [12, 62]]), WING, { bias: 0.2 });\n  for (const [a, b, w] of [[[5, 62], [-16, 49], 3.4], [[0, 66], [-19, 55], 3.2], [[8, 59], [-6, 49], 3]]) blade(B(a), B(b), w, WING);\n  flat(m([[11, 63], [7, 70.4], [-3, 70], [-9, 65.4], [0, 64], [6, 60]]), WING[4], INK);\n  stroke(m([[8, 68.6], [-3, 68.4], [-8, 65.6]]), WING[5]);\n}\n// ---- the neck: a hard S from the breast to the head\nconst slump = P.die >= 5 ? 1 : 0;\nconst head = slump ? [43, 8] : low([27 + P.hx + P.dx, Math.max(9, 99 + P.hy + P.dy - drop)]);\nconst base = B([12, 63]);\nconst reach = clamp((P.hx - 4) / 18, 0, 1), coil = clamp(-P.hx / 20, 0, 1);\nconst n1 = slump ? [27, 25] : low([lerp(base[0], head[0], 0.3) + 12 - reach * 8 + coil * 2, lerp(base[1], head[1], 0.26) + 1]);\nconst n2 = slump ? [33, 10] : low([lerp(base[0], head[0], 0.62) - 11 + reach * 8 - coil * 7, lerp(base[1], head[1], 0.66) + 1]);\nconst neckPts = [base, n1, n2, slump ? [38, 7] : low([head[0] - 4, head[1] - 2])];\ntube(neckPts, 7.6, 4.4, FUR, { belly: -1, bellyRamp: SNOW, bw: 0.3, plate: 5, bias: 0.06 });\n{ const path = spline(neckPts); for (const k of [0.22, 0.4, 0.58]) { const i = Math.round(k * (path.length - 1)), p = path[i]; stroke([[p[0] - 3, p[1] + 2], [p[0] + 1, p[1] - 1]], FUR[1]); } }\n// ---- head and spear bill\nconst ha = slump ? -0.04 : P.ha;\nconst R = headT(head, ha, 1.12), mm = (a) => a.map(R);\n// ice plumes streaming from the crown\nfor (const [a, b, c] of [[[-3, 5], [-18, 13], [-31, 9]], [[0, 6.4], [-12, 20], [-27, 23]]]) {\n  const tip = slump ? low(R([c[0], a[1] - 4])) : low(R([c[0] - sw * 0.7, c[1] + sw * 0.4 - (P.eye === 'pain' ? 8 : 0)]));\n  horn([R(a), slump ? R([b[0], a[1]]) : R([b[0] - sw * 0.3, b[1] - (P.eye === 'pain' ? 4 : 0)]), tip], 2.5, PLUME, { r1: 0.6 });\n}\n// lower mandible on its hinge\n{\n  const J = xf([5, -2], -P.jaw * 0.32, 0, 0), jj = (a) => a.map((p) => R(J(p)));\n  if (P.jaw > 0.2) flat([R([5, -2]), R([30, -1.6]), R(J([31, -2.6])), R(J([6, -4]))], '#3a0618', INK);\n  flat(jj([[3, -2.6], [34, -2.8], [26, -4.8], [9, -6.2], [2, -5.4]]), LEG[2], INK);\n  stroke(jj([[8, -4.2], [28, -3.4]]), LEG[3]);\n  for (const x of [13, 18, 23]) fang(R(J([x, -2.8])), R(J([x + 1.8, 0])), 0.9, BONE, { tone: 4 });\n}\n// upper mandible: long, straight, hooked at the very tip\nflat(mm([[5, 3.4], [14, 3.6], [29, 1.4], [38, -0.4], [39.6, -3.6], [36, -1.8], [24, -1.4], [6, -2]]), LEG[3], INK);\nflat(mm([[6, 2.6], [15, 2.6], [29, 0.8], [35, -0.4], [22, 0.6], [8, 0.6]]), LEG[4], false);\nstroke(mm([[8, 2.4], [22, 1.6], [32, 0]]), LEG[5]);\nwire(mm([[8, -0.4], [30, -0.8]]), LEG[1]);\nfor (const x of [10.6, 15.4, 20.4, 25.4]) fang(R([x, -1.8]), R([x - 1.4, -4.6]), 0.9, BONE, { tone: 5 });\n// skull\nmass(mm([[-8, -1], [-6.4, 5], [-1, 8], [5, 7], [9, 3.4], [8, -2.4], [2, -5.4], [-5, -4.6]]), FUR, { bias: 0.2 });\n// the navy stripe through the eye, running into the plumes\nflat(mm([[-8.6, 3.8], [-2, 6], [6, 4.4], [10.4, 1.4], [5, -1.6], [-1, -1], [-7, 1]]), '#0d1c46', false);\neye((c) => R(c), [1.8, 1.8], 3.8, 2.8, -0.24, dimmed ? ['#8a8460', '#d8d4a0', '#06081a'] : ['#ffd21e', '#fff8b8', '#06081a'], false, { lid: '#06081a' });\nif (P.eye === 'open' || P.eye === 'rage') wire(mm([[2.4, 3], [2, 0.6]]), '#3a1c00');\nrock(mm([[-5, 5], [-1, 8.6], [5, 7.4], [9.6, 3], [6, 3], [1, 5.4], [-3, 4.6]]), FUR, { bias: 0.22, k: 0.4 });\n// ---- near leg in front\nleg(-8, -7, P.nl, false);\nmass(m([[-17, 55], [-9, 59], [-2, 52], [-5, 45], [-13, 43], [-18, 48]]), FUR, { bias: 0.16 });\nfor (const [x, y] of [[-12, 46], [-7, 47]]) fang(B([x, y]), B([x - 2, y - 7]), 2.4, FUR, { tone: 4, curl: 0.6 });\n// ---- effects\nif (P.fx === 1) for (const [x, y] of [[46, 116], [-52, 108], [30, 120]]) glint([x, y], 2.4, PLUME[3]);\nif (P.cast === 1) { for (const [a, b] of [[[24, 106], [46, 88]], [[36, 110], [52, 94]], [[16, 98], [30, 86]]]) wire([a, b], '#e3fbff'); }\nif (P.cast === 2) { const t = R([40, -3]); burst(t[0] + 2, 3.2, SNOW); glint([t[0] + 2, t[1] + 2], 4, '#8ae4e8'); chips([[t[0] + 6, t[1] + 6, 4, 6, 1.6], [t[0] - 8, 8, -3, 7, 1.4], [t[0] + 8, 5, 5, 3, 1.2]], PLUME); }\nif (P.cast === 3) { puff(66, 4, 2.6, SNOWDUST); chips([[70, 14, 3, 2, 1.2]], PLUME); }\nif (P.fx === 2) chips([[-40, 84, -6, 3, 1.8], [34, 80, 6, 4, 1.4], [-30, 40, -7, -1, 1.4]], FUR);\nif (P.fx === 3) { puff(-44, 5, 3.8, SNOWDUST); puff(34, 5, 4, SNOWDUST); chips([[-26, 34, -5, 6, 2], [4, 40, 2, 8, 1.8], [24, 30, 5, 6, 1.4]], WING); }\nif (P.fx === 4) { puff(-52, 4, 2.6, SNOWDUST); soul([-4, 28], 30, 2.4, ['#1d6fa3', '#49b8de', '#e3fbff'], 1.2); }\nif (P.fx === 5) soul([-2, 42], 22, 1.7, ['#0e355c', '#1d6fa3', '#96e5fa'], 2.6);\nfinish(P.flash, true, [236, 250, 255]);\n"
+    }
+  ],
+  "clips": [
+    {
+      "id": "idle",
+      "name": "idle",
+      "fps": 10,
+      "loop": "forward",
+      "frameCount": 6,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {
+        "intensity": 1
+      },
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -51,
+          -125,
+          122,
+          126
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "walk",
+      "name": "walk",
+      "fps": 10,
+      "loop": "forward",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -51,
+          -125,
+          122,
+          126
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "attack",
+      "name": "attack",
+      "fps": 10,
+      "loop": "once",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [
+        {
+          "frame": 3,
+          "name": "attack_contact"
+        }
+      ],
+      "boxes": {
+        "hurtbox": [
+          -51,
+          -125,
+          122,
+          126
+        ]
+      },
+      "frameBoxes": {
+        "3": {
+          "hitbox": [
+            24,
+            -94,
+            81,
+            94
+          ]
+        },
+        "4": {
+          "hitbox": [
+            24,
+            -94,
+            81,
+            94
+          ]
+        }
+      },
+      "smear": null
+    },
+    {
+      "id": "hurt",
+      "name": "hurt",
+      "fps": 10,
+      "loop": "once",
+      "frameCount": 4,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {
+        "hurtbox": [
+          -51,
+          -125,
+          122,
+          126
+        ]
+      },
+      "frameBoxes": {},
+      "smear": null
+    },
+    {
+      "id": "die",
+      "name": "die",
+      "fps": 10,
+      "loop": "once",
+      "frameCount": 8,
+      "frameDurations": null,
+      "motionPreset": "idle_breathe",
+      "upperMotionPreset": null,
+      "motionParams": {},
+      "keyframes": {},
+      "events": [],
+      "boxes": {},
+      "frameBoxes": {},
+      "smear": null
+    }
+  ],
+  "postProcess": {
+    "outline": {
+      "mode": "none",
+      "connectivity": 4,
+      "color": "#18182a",
+      "crease": true
+    },
+    "shading": {
+      "dither": "none",
+      "rimLight": false,
+      "lightDir": [
+        -0.55,
+        -0.7,
+        0.45
+      ]
+    },
+    "cleanup": {
+      "removeOrphans": false,
+      "removeJaggies": false
+    },
+    "quantize": {
+      "enabled": false,
+      "maxColors": 64
+    },
+    "seamlessTile": false
+  },
+  "packId": null,
+  "brief": "Valhalla Frostwake Shelf enemy Frost Heron: a tall stalking killer: a white-lilac body on two long barred amber legs, a folded wing of overlapping ice-blue blades, a ragged tail, a hard S neck, a narrow head with a serrated spear bill, a navy eye stripe under a heavy brow, a yellow slit eye and two long ice plumes; palette the live lilac, ice blue and amber. Mean and unique, never cute, no blush. Owner: sharp sprites, drawn at Obsidian Orrery resolution; the owner chose lower field.js draw scales for this zone.\nDESIGN reference: the live Frost Heron (keep its identity and palette; its soft round big-eyed look is not a quality target). STYLE reference: the saved Obsidian Orrery Chronoguard (crisp dark contours, hard cel bands, rigid parts, restrained highlights), a style target only, never a color source.\nNative game fit: 184x144, anchor (78,138), east only (the game mirrors it for west), idle6/walk8/attack8/hurt4/die8 at 10/10/10/10/10 fps. Idle plays 0,1,2,1,0,5 and key 3 is the blink. Walk is a grounded two-footed stalk with a level body and a bobbing head, one complete eight-key loop (steady body) meant for the sequential walk mode (walkCycles); the older public selector would show only keys 2-4. Attack windup 0-2, contact at 3, follow-through 4-5, recovery 6-7; hurt key 0 is a hit flash; death: the stilts fold, the body drops and the long neck and bill lie across the snow; die key 7 holds through the corpse fade."
+}

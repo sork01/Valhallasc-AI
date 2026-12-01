@@ -61,22 +61,22 @@
     "frostwake_skywatcher": "a5c5b843a1fe859c",
     "frostwake_ribkeeper": "aacfb4a024b4cb41",
     "frostwake_travel": "e5e53a1a152c3a2f",
-    "snowhare": "c614901c29f613b5",
-    "iceotter": "3c56f1a0bd323154",
-    "frostheron": "aaddb10193b578cf",
-    "glaciercrab": "97c834163abc0cc1",
-    "bellmammoth": "25d9abfd2fb25faf",
-    "auroramanta": "a21fd2af6c9d492f",
-    "crevasseleviathan": "41b769adc2366b00"
+    "snowhare": "spr_mx4aexre_2rehc",
+    "iceotter": "spr_mx4aexz2_bmeg7",
+    "frostheron": "spr_mx4aey8a_tzda0",
+    "glaciercrab": "spr_mx4aeyee_38ti0",
+    "bellmammoth": "spr_mx4aeyko_chyb6",
+    "auroramanta": "spr_mx4aeyta_xfuky",
+    "crevasseleviathan": "spr_mx4aex9c_jxpob"
   },
   "tops": {
-    "snowhare": 70,
-    "iceotter": 42,
-    "frostheron": 84,
-    "glaciercrab": 53,
-    "bellmammoth": 75,
-    "auroramanta": 84,
-    "crevasseleviathan": 98,
+    "snowhare": 107,
+    "iceotter": 66,
+    "frostheron": 127,
+    "glaciercrab": 97,
+    "bellmammoth": 123,
+    "auroramanta": 146,
+    "crevasseleviathan": 141,
     "frostwake_captain": 82,
     "frostwake_surveyor": 83,
     "frostwake_bellkeeper": 82,
@@ -87,73 +87,126 @@
   "kindFrames": {
     "snowhare": {
       "frame": [
-        168,
-        180
+        160,
+        128
       ],
       "anchor": [
-        84,
-        170
+        76,
+        122
       ]
     },
     "iceotter": {
       "frame": [
-        168,
-        180
+        176,
+        104
       ],
       "anchor": [
-        84,
-        170
+        86,
+        98
       ]
     },
     "frostheron": {
       "frame": [
-        168,
-        180
+        184,
+        144
       ],
       "anchor": [
-        84,
-        170
+        78,
+        138
       ]
     },
     "glaciercrab": {
       "frame": [
-        168,
-        180
+        192,
+        128
       ],
       "anchor": [
-        84,
-        170
+        86,
+        122
       ]
     },
     "bellmammoth": {
       "frame": [
-        168,
-        180
+        192,
+        176
       ],
       "anchor": [
-        84,
+        92,
         170
       ]
     },
     "auroramanta": {
       "frame": [
-        168,
-        180
+        192,
+        168
       ],
       "anchor": [
-        84,
-        170
+        96,
+        162
       ]
     },
     "crevasseleviathan": {
       "frame": [
-        168,
-        180
+        192,
+        172
       ],
       "anchor": [
-        84,
-        170
+        90,
+        166
       ]
     }
+  },
+  "spritemakerProjects": {
+    "crevasseleviathan": {
+      "id": "spr_mx4aex9c_jxpob",
+      "updatedAt": "2026-12-01T05:59:44.992Z",
+      "name": "Valhalla The Crevasse Leviathan — Frostwake Redraw (192×172)",
+      "variant": null
+    },
+    "snowhare": {
+      "id": "spr_mx4aexre_2rehc",
+      "updatedAt": "2026-12-01T05:59:45.271Z",
+      "name": "Valhalla Snow Hare — Frostwake Redraw (160×128)",
+      "variant": null
+    },
+    "iceotter": {
+      "id": "spr_mx4aexz2_bmeg7",
+      "updatedAt": "2026-12-01T05:59:45.599Z",
+      "name": "Valhalla Ice Otter — Frostwake Redraw (176×104)",
+      "variant": null
+    },
+    "frostheron": {
+      "id": "spr_mx4aey8a_tzda0",
+      "updatedAt": "2026-12-01T05:59:45.823Z",
+      "name": "Valhalla Frost Heron — Frostwake Redraw (184×144)",
+      "variant": null
+    },
+    "glaciercrab": {
+      "id": "spr_mx4aeyee_38ti0",
+      "updatedAt": "2026-12-01T05:59:46.050Z",
+      "name": "Valhalla Glacier Crab — Frostwake Redraw (192×128)",
+      "variant": null
+    },
+    "bellmammoth": {
+      "id": "spr_mx4aeyko_chyb6",
+      "updatedAt": "2026-12-01T05:59:46.359Z",
+      "name": "Valhalla The Bell Mammoth — Frostwake Redraw (192×176)",
+      "variant": null
+    },
+    "auroramanta": {
+      "id": "spr_mx4aeyta_xfuky",
+      "updatedAt": "2026-12-01T05:59:46.623Z",
+      "name": "Valhalla The Aurora Manta — Frostwake Redraw (192×168)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "crevasseleviathan": true,
+    "snowhare": true,
+    "iceotter": true,
+    "frostheron": true,
+    "glaciercrab": true,
+    "bellmammoth": true,
+    "auroramanta": true
   }
 }

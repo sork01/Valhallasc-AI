@@ -551,3 +551,25 @@ pre-SpriteMaker art and was not run. The Thunderheart dungeon behind the Cairnsp
 part of this. Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker `data/exports/cairnspine-20261201/`.
 
 Known limits: walk loops were reviewed as still keys; long strike effects are compressed at the frame edge.
+
+## Frostwake Shelf (2026-12-01, silent update)
+
+No version bump or release note. The seven Frostwake enemies (Snow Hare, Ice Otter, Frost Heron, Glacier Crab, The Bell
+Mammoth, The Aurora Manta and The Crevasse Leviathan, bank `frostwake`) are pinned SpriteMaker projects. Clip rates
+(10 fps) and stats are unchanged. The art is drawn at the Obsidian Orrery's resolution with a new native frame per kind
+(width x height, anchor): snowhare 160x128 (76,122), iceotter 176x104 (86,98), frostheron 184x144 (78,138), glaciercrab
+192x128 (86,122), bellmammoth 192x176 (92,170), auroramanta 192x168 (96,162), crevasseleviathan 192x172 (90,166).
+
+**The owner chose lower `field.js` draw scales** for this zone, so the sharper art does not overflow the view: snowhare
+1.8->1.3, iceotter 1.8->1.35, frostheron 1.85->1.2, glaciercrab 1.85->1.25, bellmammoth 3.1->1.8, auroramanta 3.2->1.8,
+crevasseleviathan 3.45->1.9. Client click areas follow the new silhouettes; server combat sizes are unchanged. Health-bar
+tops change: snowhare 70->107, iceotter 42->66, frostheron 84->127, glaciercrab 53->97, bellmammoth 75->123, auroramanta
+84->146, crevasseleviathan 98->141.
+
+All seven face east in profile or three-quarter view. Palettes follow the earlier art; the round eyes are gone. The
+Aurora Manta flies, as before: every idle, walk, attack and hurt key stays at least 12 px above the anchor row. The six
+NPC entries sharing `frostwake.txt` are unchanged, and `es_foe_22` stands in the zone but borrows raid art.
+`frostwake_slime_redraw.py` (and so `make_frostwake_sprites.py`) exports and verifies only the pinned sheets and refuses
+build/refresh. `tests/frostwake-slime-art.cjs` now runs the shared SpriteMaker contract. `rollback_frostwake_art.py`
+restores pre-SpriteMaker art and was not run. Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker
+`data/exports/frostwake-20261201/`.
