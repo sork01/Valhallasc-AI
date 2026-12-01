@@ -573,3 +573,10 @@ NPC entries sharing `frostwake.txt` are unchanged, and `es_foe_22` stands in the
 build/refresh. `tests/frostwake-slime-art.cjs` now runs the shared SpriteMaker contract. `rollback_frostwake_art.py`
 restores pre-SpriteMaker art and was not run. Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker
 `data/exports/frostwake-20261201/`.
+
+With this batch the registry holds 164 sheets from 161 projects and 159 sequential walk cycles. Health-bar height on the
+900-unit view (top x scale x 2.1): Leviathan about 62%, Aurora Manta 61%, Bell Mammoth 52%, Frost Heron 36%, Snow Hare
+32%, Glacier Crab 28%, Ice Otter 21%.
+
+Known limits: with the hero just below the Leviathan its health bar leaves the top of the view (the earlier art stood
+about 79% high); walk loops were reviewed as still keys; long strike effects are compressed at the frame edge.
