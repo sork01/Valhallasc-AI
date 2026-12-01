@@ -45,20 +45,20 @@ for name, names in (
         assert calls == names, (name, action, calls)
     print(f'{name}: both native casts retained in every action')
 
-# Exercise the real exporter alias merge without contacting or mutating PixelFlow.
+# The Empty Seat shades follow Kettil's and Eldmarr's pinned atlases through boss_add_art_aliases.py; the Firelord has its own art.
+import boss_add_art_aliases as aliases
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     meta = json.loads(forge.MANIFEST.read_text())
     firelord = {key: meta[key]['ember_firelord'] for key in ('sprites', 'tops', 'kindFrames', 'atlases')}
     meta['sprites']['es_foe_02'] = 'outdated-borrower'
+    meta['tops']['es_foe_02'] = 1
     manifest = root / 'cathedral.txt'
     manifest.write_text(json.dumps(meta))
-    with patch.object(forge, 'KINDS', []), patch.object(forge, 'registry', return_value={}), \
-            patch.object(forge, 'MANIFEST', manifest), patch.object(forge, 'OUT', root), \
-            patch.object(forge, 'ALIASES', {'ember_firelord': 'cf_eldmarr', 'es_foe_02': 'cf_kettil'}):
-        forge.export()
+    with patch.object(aliases, 'ATLAS', manifest):
+        aliases.main()
     result = json.loads(manifest.read_text())
     assert {key: result[key]['ember_firelord'] for key in firelord} == firelord
     for key in ('sprites', 'tops', 'kindFrames'):
         assert result[key]['es_foe_02'] == result[key]['cf_kettil']
-print('Forge export updates story borrowers while preserving independent Firelord art')
+print('Forge aliases update story borrowers while preserving independent Firelord art')

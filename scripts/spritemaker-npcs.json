@@ -15730,6 +15730,66 @@
       "zones": [
         39
       ]
+    },
+    {
+      "key": "chainedforge_cf_quartermaster",
+      "design": "spritemaker_chainedforge_cf_quartermaster",
+      "project": "spr_mx59a0h8_rq1mu",
+      "name": "Quartermaster Halla",
+      "updatedAt": "2026-12-01T22:15:41.829Z",
+      "projectSha256": "f24ce40c628c7f6566d96cec93d7a8e5f9db9e13dde08fedb91105b28b9c1e9c",
+      "atlasRgbaSha256": "64abdce807f6f940d234020044c67bb261410bca92addc3b124085e3e34f1bce",
+      "npcIds": [
+        "cf_quartermaster"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2c2126",
+        "hair1": "#423139",
+        "hair2": "#58414c",
+        "hair3": "#8a7a82",
+        "cloth0": "#356160",
+        "cloth1": "#529795",
+        "cloth2": "#75d7d5",
+        "cloth3": "#8bdddc"
+      },
+      "spirit": false,
+      "zones": [
+        46
+      ]
+    },
+    {
+      "key": "chainedforge_dungeon_repair_46",
+      "design": "spritemaker_chainedforge_dungeon_repair_46",
+      "project": "spr_mx59a0ir_0uhe0",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T22:15:41.876Z",
+      "projectSha256": "f26369d4605e8c5175b44c09f86eccab88604ca12c93c6a10fb4049aa5795234",
+      "atlasRgbaSha256": "2bf21393b88def40f0122b1d13ad0e87dcff2c6e58fcd626a288fa649f0f6de6",
+      "npcIds": [
+        "dungeon_repair_46"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#c48563"
+      },
+      "spirit": false,
+      "zones": [
+        46
+      ]
     }
   ]
 }

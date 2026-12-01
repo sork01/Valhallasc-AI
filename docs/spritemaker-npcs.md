@@ -616,3 +616,11 @@ design of their own: authored skin, brown hair, bald, no beard, the NPC cloth co
 disc, a navy leather apron with a snow-fur hem, sun badge and hip ice chisel, a carrying board with a hanging candle
 lantern and spare ice pick, and an ice-block maul. That makes 498 designs and 687 placements. The Meeting Stone
 is not a person. Editable source: SpriteMaker `data/exports/solstice-npcs-20261201/`.
+## The Chained Forge (2026-12-01, silent update)
+
+The raid's two people are **human** (owner's answer, 2026-12-01) and each has a design of their own. Quartermaster Halla
+(`cf_quartermaster`): the authored braid and hood, a long teal robe in the NPC colour, a bandolier of brass-rimmed links with a
+contract seal and a brass balance in her hand. The Repair Smith (`dungeon_repair_46`): the authored bald head and brown hair, a red
+sweatband, a scorched leather apron with a ragged ember hem, an anvil-and-tongs pack and a forge hammer. That makes 500
+designs and 689 placements. Editable source: SpriteMaker `data/exports/forge-npcs-20261201/`.
+

@@ -1368,7 +1368,11 @@
   const FROSTWAKE_KINDS = ['snowhare','iceotter','frostheron','glaciercrab','bellmammoth','auroramanta','crevasseleviathan'];
   const MOONWELL_KINDS = ['dew_moth','lumen_eel','rootbell','tideglass_heron','hourpetal_stag','moonskein_weaver'];
   if(SLIME.ember_firelord) SLIME.ember_firelord.scale=1.5;
-  for (const e of CATHEDRAL_ENEMIES.filter(e => e.kind.startsWith('es_foe_'))) SLIME[e.kind].scale = e.artFrom === 'cf_eldmarr' ? 1.65 : 1.1;
+  for (const e of CATHEDRAL_ENEMIES.filter(e => e.kind.startsWith('es_foe_'))) SLIME[e.kind].scale = e.artFrom === 'cf_eldmarr' ? 0.65 : 0.5;
+  // The Chained Forge: the sharper drawings are about twice as tall as the old ones, so every kind draws below the old
+  // 1.95 / 2.6 / 3.2 rule and keeps about its old size on screen. The Empty Seat shades that borrow Kettil's and Eldmarr's
+  // atlases (0.5 and 0.65 above, were 1.1 and 1.65) follow the same ratio.
+  for (const [kind, scale] of Object.entries({ cf_brute: 1.1, cf_crawler: 1.35, cf_caster: 1.75, cf_sentry: 1.2, cf_ingot: 1.0, cf_kettil: 1.15, cf_ysolt: 1.6, cf_hallgrim: 1.2, cf_sigrun: 1.25, cf_dagfinn: 1.3, cf_thorbjorg: 1.25, cf_ragnhild: 1.15, cf_orm: 1.25, cf_hildr: 1.2, cf_eldmarr: 1.25 })) SLIME[kind].scale = scale;
   // The Eye Below bosses draw below stats x .72: their sharper art keeps the Unblinking Eye on screen (owner).
   for (const [kind, scale] of Object.entries({ eye_lenswarden: 1.25, eye_undertide: 1.25, eye_unblinking: 1.35 })) SLIME[kind].scale = scale;
   // The Elder Hollow bosses too: the Heart of the Elder fits the view below the 2.02 its stats would give (owner).

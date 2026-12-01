@@ -895,3 +895,20 @@ gold and dusk violet, all in bold two-tone shapes. **Draw scales (owner's choice
 screen"):** all six draw below the bank's `stats × 0.72` rule: solstice_flurry 0.62, solstice_owl 0.75, solstice_guard 0.9, solstice_watcher 1.15, solstice_harbinger 1.15, solstice_heart 1.35 (one
 line in `field.js`; stats and the server are unchanged). `solstice_slime_redraw.py` exports and verifies only the pinned
 sheets and refuses build/refresh. Editable sources: SpriteMaker `data/exports/solstice-20261201/` (build kit in `build/`).
+## The Chained Forge (2026-12-01, silent update)
+
+Fifteen enemies of the level-99 raid (zone 46) in the shared `cathedral` bank (east only; native 176×172 with anchor (72,164),
+unchanged because the Empty Seat shades borrow Kettil's and Eldmarr's atlases; clip rates 6/10/12/10/8): the four pack kinds
+(Slaghammer Brute, Ventspitter Crawler, Crucible Channeler, Obsidian Bulwark), the Numbered Ingot and the ten Wardens (Kettil
+Linkbearer, Ysolt Bellowsmaid, Hallgrim Anvilhand, Sigrun Slagmother, Dagfinn Tongsbearer, Thorbjörg Quenchwife, Ragnhild
+Cinderfoot, Orm Ashwalker, Hildr Lastlink and Eldmarr the Ember-Lord). The Channeler hovers (at least 12 px above the floor in
+living keys); the Ingot never moves and its walk is only a faint rocking. Torso and both arms of every humanoid face the way the
+head does. That makes 294 enemy sheets from 291 projects and 289 walk cycles.
+
+Black blued iron and obsidian under hot orange, quench cyan and smith red, in a few bold two-tone shapes. **Draw scales** keep
+about the old on-screen size (owner's answer): cf_brute 1.1, cf_crawler 1.35, cf_caster 1.75, cf_sentry 1.2, cf_ingot 1.0, cf_kettil 1.15, cf_ysolt 1.6, cf_hallgrim 1.2, cf_sigrun 1.25, cf_dagfinn 1.3, cf_thorbjorg 1.25, cf_ragnhild 1.15, cf_orm 1.25, cf_hildr 1.2, cf_eldmarr 1.25, one table in `field.js`
+(stats and the server unchanged). The ten Empty Seat shades (`es_foe_*`) that borrow Kettil's and Eldmarr's art draw at 0.5
+and 0.65 (were 1.1 and 1.65) and `scripts/boss_add_art_aliases.py` refreshes their source, health bar and frame after every
+export. `ember_firelord` keeps its own atlas. `forge_slime_redraw.py` exports and verifies only the pinned sheets and refuses
+build/refresh. Editable sources: SpriteMaker `data/exports/forge-20261201/` (build kit in `build/`).
+

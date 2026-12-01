@@ -20,10 +20,10 @@ const fresh = e => unchanged.get(e.design) !== e.projectSha256;
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 498); assert.equal(Object.keys(meta.npcOverrides).length, 687);
+  assert.equal(catalog.entries.length, 500); assert.equal(Object.keys(meta.npcOverrides).length, 689);
   // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats, one Moonwell, fourteen Prismwaste, fourteen Cairnspine, fourteen Frostwake Shelf, fourteen Sunward Vale, fifteen Ribbonwild, sixteen Tanglecrown, 52 Veyrroot treefolk, thirty-five Yearwheel and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 14: 23, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 20: 23, 21: 26, 22: 27, 23: 25, 24: 35, 26: 23, 27: 23, 41: 2, 42: 2, 43: 2, 44: 2, 45: 24, 28: 50, 29: 1, 30: 1, 33: 1, 32: 1, 34: 1, 36: 1, 37: 1, 38: 1, 35: 1, 39: 1 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 14: 23, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 20: 23, 21: 26, 22: 27, 23: 25, 24: 35, 26: 23, 27: 23, 41: 2, 42: 2, 43: 2, 44: 2, 45: 24, 46: 2, 28: 50, 29: 1, 30: 1, 33: 1, 32: 1, 34: 1, 36: 1, 37: 1, 38: 1, 35: 1, 39: 1 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
@@ -33,7 +33,7 @@ const fresh = e => unchanged.get(e.design) !== e.projectSha256;
   // smiths, with the same look and colour, keep the shared art.
   const smiths = [world, ...world.zones].flatMap(z => z.npcs || []).filter(n => n.id.startsWith('dungeon_repair_'));
   assert.equal(smiths.length, 21, 'one Repair Smith per dungeon and the Chained Forge');
-  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id).sort(), ['dungeon_repair_10', 'dungeon_repair_11', 'dungeon_repair_12', 'dungeon_repair_18', 'dungeon_repair_29', 'dungeon_repair_30', 'dungeon_repair_32', 'dungeon_repair_33', 'dungeon_repair_34', 'dungeon_repair_35', 'dungeon_repair_36', 'dungeon_repair_37', 'dungeon_repair_38', 'dungeon_repair_39', 'dungeon_repair_41', 'dungeon_repair_42', 'dungeon_repair_43', 'dungeon_repair_44', 'dungeon_repair_5'], 'only the Undervault, Cathedral, Moonwell, Eye Below, Elder Hollow, Seed Vault, Rain Crown, Blooming Labyrinth, Solar Crucible, Amber Archive, Thunderheart, Foundry, Nornroot, Span and Longship smiths are redrawn');
+  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id).sort(), ['dungeon_repair_10', 'dungeon_repair_11', 'dungeon_repair_12', 'dungeon_repair_18', 'dungeon_repair_29', 'dungeon_repair_30', 'dungeon_repair_32', 'dungeon_repair_33', 'dungeon_repair_34', 'dungeon_repair_35', 'dungeon_repair_36', 'dungeon_repair_37', 'dungeon_repair_38', 'dungeon_repair_39', 'dungeon_repair_41', 'dungeon_repair_42', 'dungeon_repair_43', 'dungeon_repair_44', 'dungeon_repair_46', 'dungeon_repair_5'], 'only the Undervault, Cathedral, Moonwell, Eye Below, Elder Hollow, Seed Vault, Rain Crown, Blooming Labyrinth, Solar Crucible, Amber Archive, Thunderheart, Foundry, Nornroot, Span and Longship smiths are redrawn');
   // The Moonwell's smith (human, owner 2026-12-01): the only person in the zone, with the authored bald head and brown hair,
   // the NPC cloth colour, no beard, and an own kit whose well-water cistern shows behind the shoulder in every idle key.
   assert.deepEqual(world.zones[17].npcs.map(n => n.id), ['dungeon_repair_18']);
@@ -334,6 +334,35 @@ const fresh = e => unchanged.get(e.design) !== e.projectSha256;
         let changed = 0;
         for (let i = 0; i < a.rgba.length; i += 4) if (a.rgba[i] !== b.rgba[i] || a.rgba[i + 1] !== b.rgba[i + 1] || a.rgba[i + 2] !== b.rgba[i + 2] || a.rgba[i + 3] !== b.rgba[i + 3]) changed++;
         assert(changed > 25, n.id + ': visible ' + what + ' (' + changed + ' changed pixels)');
+      }
+    }
+  }
+  // The Chained Forge's two people (human, owner's answer 2026-12-01): Quartermaster Halla (raid contracts) and the
+  // raid's Repair Smith. Each has the authored skin, hair and NPC cloth colour, no beard, and an own kit that is visible in
+  // every idle key: Halla's link bandolier and brass balance, the smith's anvil pack, apron and forge hammer.
+  assert.deepEqual(world.zones[45].npcs.map(n => n.id), ['cf_quartermaster', 'dungeon_repair_46']);
+  for (const [id, kit, drops] of [
+    ['cf_quartermaster', m => m.hat === 'hood' && m.hair === 'braid' && m.prop === 'scales' && m.linksash, [['foundryBody();forgeBody();', 'foundryBody();', 'link bandolier'], ['foundryProp();forgeProp();', 'foundryProp();', 'brass balance']]],
+    ['dungeon_repair_46', m => m.hair === 'bald' && m.prop === 'forgehammer' && m.forgeapron && m.anvilpack && m.sweatband, [['foundryBack();forgeBack();', 'foundryBack();', 'anvil pack'], ['foundryBody();forgeBody();', 'foundryBody();', 'forge apron'], ['foundryProp();forgeProp();', 'foundryProp();', 'forge hammer']]],
+  ]) {
+    const n = world.zones[45].npcs.find(v => v.id === id);
+    assert.equal(meta.npcOverrides[id], 'spritemaker_chainedforge_' + id);
+    const e = catalog.entries.find(v => v.design === meta.npcOverrides[id]); assert(!e.swim, id + ': human');
+    const p = read('scripts/spritemaker-projects/' + e.project + '.json'), script = p.layers.find(l => l.id === 'npc_cel').script;
+    const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+    assert(!made.species, id + ': human');
+    assert.equal(made.skin[2], n.look.skin.toLowerCase(), id + ': authored skin'); assert.equal(made.hairRamp[2], n.look.hair.toLowerCase(), id + ': authored hair');
+    assert.equal(made.cloth[2], n.color.toLowerCase(), id + ': NPC cloth colour'); assert(!made.beard, id + ': no authored beard');
+    if (n.look.hatColor) assert.equal(made.hatRamp[2], n.look.hatColor.toLowerCase(), id + ': authored hood colour');
+    assert(kit(made), id + ': forge kit');
+    for (const [from, to, what] of drops) {
+      const control = structuredClone(p), without = script.replace(from, to);
+      assert.notEqual(without, script, id + ': ' + what + ' call'); control.layers.find(l => l.id === 'npc_cel').script = without;
+      for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+        const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
+        let outside = 0;
+        for (let i = 0; i < a.rgba.length; i += 4) if (a.rgba[i] !== b.rgba[i] || a.rgba[i + 1] !== b.rgba[i + 1] || a.rgba[i + 2] !== b.rgba[i + 2] || a.rgba[i + 3] !== b.rgba[i + 3]) outside++;
+        assert(outside > 25, id + ': visible ' + what + ' (' + outside + ' changed pixels)');
       }
     }
   }

@@ -36,7 +36,7 @@ def main():
             atlas['tops'][enemy['kind']] = atlas['tops'][source]
             kindframe.set_kind_frame(atlas, enemy['kind'], *kindframe.frame_of(atlas, source))      # the alias draws the borrowed atlas, so it needs the borrowed frame size
             borrowed += 1
-    ATLAS.write_text(json.dumps(atlas, indent=2) + '\n')
+    ATLAS.write_text(json.dumps(atlas, indent=2, ensure_ascii=False) + '\n')   # same bytes as the SpriteMaker exporter writes
     print(f'{borrowed} helpers borrow art')
 
 
