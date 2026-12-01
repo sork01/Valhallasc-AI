@@ -57,7 +57,7 @@ const call=async(name,args={})=>{const r=await client.callTool({name,arguments:a
   assert.ok(await page.evaluate(seconds=>Math.abs(valhalla.blackhourMusic.duration-seconds)<.05, soundtrack('blackhour')),'The new 4/4 music decodes at the replacement recording length');
   assert.ok(await page.evaluate(()=>DayNight.nightMix<.01),'Dungeon keeps indoor light and its own score');
   assert.ok(await page.evaluate(()=>CSS.supports('color',BlackhourArt.ground(80,143,.5,0,WORLD_MAP.zones[43]))),'Foundry floor colors are valid independently of prior canvas state');
-  assert.ok(await page.evaluate(()=>Field.slimes.filter(s=>s.kind.startsWith('null_')).length===15&&Field.slimes.filter(s=>s.kind.startsWith('null_')).every(s=>s.d.scale>1.8&&s.d.scale<=2.6)),'All fifteen enemies are giant without a screen-filling visual multiplier');
+  assert.ok(await page.evaluate(()=>{const SC={null_hauler:1,null_breaker:1,null_coil:.9,null_bell:1.3,null_conductor:1.2,null_hour:1.3},list=Field.slimes.filter(s=>s.kind.startsWith('null_'));return list.length===15&&list.every(s=>s.d.scale===SC[s.kind]);}),'All fifteen enemies draw at their SpriteMaker scales (about the old on-screen size) without a screen-filling visual multiplier');
   assert.ok(await page.evaluate(()=>WORLD_MAP.zones[43].name==='The Black Hour Foundry'&&!WORLD_MAP.zones[43].sealedTemplate&&WORLD_MAP.zones[27].portals.some(p=>p.to===44)),'Open client map, correct Yearwheel entrance and stable zone ID');
   if(!STUB)assert.equal(await page.evaluate(async()=>{
     const meta=await(await fetch('assets/cathedral.txt')).json();let n=0;

@@ -68,7 +68,7 @@ KEEP = {
     'null_coil': ([(BRONZE,), (NVIO,)], [.50, .25], 'brass bands and the violet cabinet'),
     'null_bell': ([(NVIO,), (BRONZE,)], [.65, .30], 'the violet-cast bell and its brass bands'),
     'null_conductor': ([(PEARL,), (NVIO,)], [.50, .15], 'the pale mask and the coat settled in folds'),
-    'null_hour': ([(IRON,), (PEARL,)], [.50, .90], 'the black iron drum and the loose hands'),
+    'null_hour': ([(IRON,), (PEARL,)], [.50, .60], 'the black iron drum and the loose minute blade (the fangs go with the upright drum)'),
 }
 for kind, (groups, shares, label) in KEEP.items():
     idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)

@@ -2527,13 +2527,13 @@
     },
     "null_hauler": {
       "id": "spr_mx56tifx_l90ns",
-      "updatedAt": "2026-12-01T21:06:52.996Z",
+      "updatedAt": "2026-12-01T21:26:57.453Z",
       "name": "Valhalla Kilnback Hauler — Black Hour Foundry Redraw (176×172)",
       "variant": null
     },
     "null_breaker": {
       "id": "spr_mx56tio9_gsgta",
-      "updatedAt": "2026-12-01T21:06:53.377Z",
+      "updatedAt": "2026-12-01T21:26:57.660Z",
       "name": "Valhalla Pendulum Breaker — Black Hour Foundry Redraw (192×160)",
       "variant": null
     },
@@ -2557,7 +2557,7 @@
     },
     "null_hour": {
       "id": "spr_mx56tjgv_u7dkt",
-      "updatedAt": "2026-12-01T21:06:54.243Z",
+      "updatedAt": "2026-12-01T21:26:57.199Z",
       "name": "Valhalla The Thirteenth Hour — Black Hour Foundry Redraw (176×172)",
       "variant": null
     },

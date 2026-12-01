@@ -254,7 +254,7 @@ const fresh = e => unchanged.get(e.design) !== e.projectSha256;
       assert(outside > 100, n.id + ': visible coil rack (' + outside + ')');
     }
   }
-  // The Black Hour Foundry's two people (human, owner's rule for ordinary zones 2026-12-01): Eydis, the last foundry worker,
+  // The Black Hour Foundry's two people (human, owner's answer 2026-12-01): Eydis, the last foundry worker,
   // and the dungeon's Repair Smith. Each has the authored skin, hair and NPC cloth colour, no beard, and an own kit that is
   // visible in every idle key: Eydis's clock badge missing its minute and her pocket watch, the smith's cogwheel-and-pendulum
   // back board.

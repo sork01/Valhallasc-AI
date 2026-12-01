@@ -593,7 +593,7 @@ and belong to that batch. Editable source: SpriteMaker `data/exports/thunderhear
 
 ## The Black Hour Foundry (2026-12-01, silent update)
 
-The dungeon's two people are **human** and each has a design of their own. Eydis, the last foundry worker (`null_witness`): the
+The dungeon's two people are **human** (owner's answer, 2026-12-01) and each has a design of their own. Eydis, the last foundry worker (`null_witness`): the
 authored skin, hair and violet hood, a long lilac robe in the NPC colour, a brass clock badge missing its minute, a cog
 hairpin and a pocket watch with a wedge cut out. The Repair Smith (`dungeon_repair_44`): the authored bald head and brown hair,
 smoked brass goggles on the crown, a black foundry apron with an acid hazard hem, a cogwheel and pendulum on a back board and a
