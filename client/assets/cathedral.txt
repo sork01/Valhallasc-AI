@@ -2389,13 +2389,13 @@
     },
     "astro_sentinel": {
       "id": "spr_mx4y5b5p_aa6zi",
-      "updatedAt": "2026-12-01T17:17:13.687Z",
+      "updatedAt": "2026-12-01T20:35:52.124Z",
       "name": "Valhalla Orrery Sentinel — Sunken Astrolabe Redraw (176×172)",
       "variant": null
     },
     "astro_warden": {
       "id": "spr_mx4y5bfe_dzx2g",
-      "updatedAt": "2026-12-01T17:04:07.284Z",
+      "updatedAt": "2026-12-01T20:35:56.950Z",
       "name": "Valhalla Meridian Warden — Sunken Astrolabe Redraw (176×172)",
       "variant": null
     },
@@ -2425,13 +2425,13 @@
     },
     "bloom_guard": {
       "id": "spr_mx500hro_xuut9",
-      "updatedAt": "2026-12-01T18:11:41.641Z",
+      "updatedAt": "2026-12-01T20:36:02.230Z",
       "name": "Valhalla Vineglass Guardian — Blooming Labyrinth Redraw (176×172)",
       "variant": null
     },
     "bloom_thornkeeper": {
       "id": "spr_mx500hzz_o0n6i",
-      "updatedAt": "2026-12-01T17:56:21.716Z",
+      "updatedAt": "2026-12-01T20:36:53.184Z",
       "name": "Valhalla Thornkeeper — Blooming Labyrinth Redraw (176×172)",
       "variant": null
     },
@@ -2449,7 +2449,7 @@
     },
     "solar_emberling": {
       "id": "spr_mx524jhk_6c7ju",
-      "updatedAt": "2026-12-01T18:55:29.497Z",
+      "updatedAt": "2026-12-01T20:35:32.682Z",
       "name": "Valhalla Cinderling — Solar Crucible Redraw (176×172)",
       "variant": null
     },
@@ -2461,19 +2461,19 @@
     },
     "solar_crucible_guard": {
       "id": "spr_mx524jym_v8ye4",
-      "updatedAt": "2026-12-01T18:55:30.098Z",
+      "updatedAt": "2026-12-01T20:35:36.236Z",
       "name": "Valhalla Crucible Guard — Solar Crucible Redraw (176×172)",
       "variant": null
     },
     "solar_ashwarden": {
       "id": "spr_mx524k6w_uhflg",
-      "updatedAt": "2026-12-01T18:55:30.435Z",
+      "updatedAt": "2026-12-01T20:35:40.778Z",
       "name": "Valhalla Ashwarden — Solar Crucible Redraw (176×172)",
       "variant": null
     },
     "solar_heliomancer": {
       "id": "spr_mx524kga_ygasg",
-      "updatedAt": "2026-12-01T18:55:30.745Z",
+      "updatedAt": "2026-12-01T20:35:45.874Z",
       "name": "Valhalla The Heliomancer — Solar Crucible Redraw (176×172)",
       "variant": null
     },
@@ -2503,19 +2503,19 @@
     },
     "thunder_guard": {
       "id": "spr_mx4y4qir_o67t0",
-      "updatedAt": "2026-12-01T17:03:40.170Z",
+      "updatedAt": "2026-12-01T20:36:09.941Z",
       "name": "Valhalla Slatebound Guard — Thunderheart Redraw (176×172)",
       "variant": null
     },
     "thunder_conductor": {
       "id": "spr_mx4y4qs1_o9u0d",
-      "updatedAt": "2026-12-01T17:19:51.149Z",
+      "updatedAt": "2026-12-01T20:36:14.619Z",
       "name": "Valhalla Storm Conductor — Thunderheart Redraw (176×172)",
       "variant": null
     },
     "thunder_bastion": {
       "id": "spr_mx4y4qzq_jt7yf",
-      "updatedAt": "2026-12-01T17:19:56.141Z",
+      "updatedAt": "2026-12-01T20:36:18.490Z",
       "name": "Valhalla The Thunder Bastion — Thunderheart Redraw (176×172)",
       "variant": null
     },

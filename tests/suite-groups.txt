@@ -141,6 +141,7 @@
    "spritemaker-enemies-ui",
    "spritemaker-enemies",
    "spritemaker-walk",
+   "spritemaker-arms",
    "spritemaker-npcs",
    "spritemaker-npcs-export",
    "spritemaker-npcs-ui"

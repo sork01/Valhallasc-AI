@@ -12064,8 +12064,8 @@
       "atlas": "cathedral_astro_sentinel.png",
       "project": "spr_mx4y5b5p_aa6zi",
       "variant": null,
-      "updatedAt": "2026-12-01T17:17:13.687Z",
-      "projectSha256": "d081664763951f4b56450ba7d16dc415bfa03ba2dffaa8a6f0db8301775f3fef",
+      "updatedAt": "2026-12-01T20:35:52.124Z",
+      "projectSha256": "1e677fe6e30260032a01be630d5a5293bdc6f97dbb09b72616e3bb69b4983001",
       "frame": [
         176,
         172
@@ -12107,7 +12107,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "b3f6884d023191e5c268b3cc383c379c6d26485dca8901f04725726d55af72b5"
+      "atlasSha256": "879d29cb79358804ed2e65eb08fc4e023c0d6467bd44bca3e4c71f4135b26869"
     },
     {
       "bank": "cathedral",
@@ -12115,8 +12115,8 @@
       "atlas": "cathedral_astro_warden.png",
       "project": "spr_mx4y5bfe_dzx2g",
       "variant": null,
-      "updatedAt": "2026-12-01T17:04:07.284Z",
-      "projectSha256": "357b3f1d5c4eda6e2ef829f81d9cb19cd96d4e1d394ed6daf0cb5e118954c3d7",
+      "updatedAt": "2026-12-01T20:35:56.950Z",
+      "projectSha256": "05183411c12a363210c753e8cfbbaf7086703dfcdf8f1c1c88aafcc302017458",
       "frame": [
         176,
         172
@@ -12158,7 +12158,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "09597d9e07e38ea83d5f9a30202030c66cc27fd7f91f24804de535a31e977304"
+      "atlasSha256": "a467f3e7aacac1cabdd91286692f19db7aa7d689dd7ce95fca5091776aef7886"
     },
     {
       "bank": "cathedral",
@@ -12370,8 +12370,8 @@
       "atlas": "cathedral_bloom_guard.png",
       "project": "spr_mx500hro_xuut9",
       "variant": null,
-      "updatedAt": "2026-12-01T18:11:41.641Z",
-      "projectSha256": "48714626f94e1d9896a3ae68494e551d1e8e690c9741f5c0f36bc7436a62fb5c",
+      "updatedAt": "2026-12-01T20:36:02.230Z",
+      "projectSha256": "9aa1b6e1858055338b538b7ff9ccc8003a6993917ff529166b5bc13349b98a84",
       "frame": [
         176,
         172
@@ -12413,7 +12413,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "e2828b9d1401682f60cdd52c7659f086ce5e1cef50ddc90f99cfad9279d15a30"
+      "atlasSha256": "739287567b003b516c2c4f74c2a2cba1440b8fca57d9c973e1096598023e7009"
     },
     {
       "bank": "cathedral",
@@ -12421,8 +12421,8 @@
       "atlas": "cathedral_bloom_thornkeeper.png",
       "project": "spr_mx500hzz_o0n6i",
       "variant": null,
-      "updatedAt": "2026-12-01T17:56:21.716Z",
-      "projectSha256": "f31e1e44e15f4bec24a88f93db4405634d3b84e66ada27658999df698203faf1",
+      "updatedAt": "2026-12-01T20:36:53.184Z",
+      "projectSha256": "d690cc5b734aa9a8e18d90aebdd149afc23732bae2a78a6dda1319e1e9785ddb",
       "frame": [
         176,
         172
@@ -12464,7 +12464,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "fb641e0079f571699a0ea89e420ee9b201eecbac46b112623d2a67384e048a28"
+      "atlasSha256": "d45f80a7e35ab44535659923d12072f32da3383cbabc7336eecf9612f98d914f"
     },
     {
       "bank": "cathedral",
@@ -12574,8 +12574,8 @@
       "atlas": "cathedral_solar_emberling.png",
       "project": "spr_mx524jhk_6c7ju",
       "variant": null,
-      "updatedAt": "2026-12-01T18:55:29.497Z",
-      "projectSha256": "87a09e03ccd515468875e6f9ab9bdc6be4cc3b29dd167d8f259be6d485b4d885",
+      "updatedAt": "2026-12-01T20:35:32.682Z",
+      "projectSha256": "9c7e45b1062885194beae5250414d4e32da4365bfcd424277156603552cee20c",
       "frame": [
         176,
         172
@@ -12617,7 +12617,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "87e0e62a90d3c6bba732e9cb89bb3849e3276736d31ec6f394169f302065a1df"
+      "atlasSha256": "bdb714fe3af6208df68414c4dae513bd6c6bcc8c9579b9109ea24699d5317782"
     },
     {
       "bank": "cathedral",
@@ -12676,8 +12676,8 @@
       "atlas": "cathedral_solar_crucible_guard.png",
       "project": "spr_mx524jym_v8ye4",
       "variant": null,
-      "updatedAt": "2026-12-01T18:55:30.098Z",
-      "projectSha256": "f4aba388c3ec35ef3b30a9360f032e3675b2d720fbf70f6b2fc68a585cb53516",
+      "updatedAt": "2026-12-01T20:35:36.236Z",
+      "projectSha256": "11d612459279233910bc4194f49912d6b8bfa3516d20a722ba551f3a98fffd3a",
       "frame": [
         176,
         172
@@ -12719,7 +12719,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "fb81ea8d8108251a949199fd0fbb1d3c849bcb2ef2abfd0a36fc9068a012d4f0"
+      "atlasSha256": "232419dd61025d9ad99e0df8c2fbbc75512656d78150e25da386b978687adbd3"
     },
     {
       "bank": "cathedral",
@@ -12727,8 +12727,8 @@
       "atlas": "cathedral_solar_ashwarden.png",
       "project": "spr_mx524k6w_uhflg",
       "variant": null,
-      "updatedAt": "2026-12-01T18:55:30.435Z",
-      "projectSha256": "83e8542bb527fef18541263fcd3a94920bcbe18fc0b2a52ba3c36c2230429c69",
+      "updatedAt": "2026-12-01T20:35:40.778Z",
+      "projectSha256": "38d4100f3a25f73edd93f1e8977ad0ec2ee3cd96517d4b5e750fa099418bfcc4",
       "frame": [
         176,
         172
@@ -12770,7 +12770,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "f3a8eda5a7ef295351fa1138092451ad72836e1e59535591a8571baf3c1124b9"
+      "atlasSha256": "13ec03010f955961b1fdb07b33bf62e0c482322e32e2f041ab3e39ee2323d194"
     },
     {
       "bank": "cathedral",
@@ -12778,8 +12778,8 @@
       "atlas": "cathedral_solar_heliomancer.png",
       "project": "spr_mx524kga_ygasg",
       "variant": null,
-      "updatedAt": "2026-12-01T18:55:30.745Z",
-      "projectSha256": "502b4b92cd5d8c8b3d263369ecd490ee014c62b871a4ca8836823d69d698f420",
+      "updatedAt": "2026-12-01T20:35:45.874Z",
+      "projectSha256": "c4aa46940baea1e462ab3b1e0241eef870826571238dbcf7764101d7aca63b96",
       "frame": [
         176,
         172
@@ -12821,7 +12821,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "9d348c3ed65ffca5827dc86fec1e7e9e5f63d44c472002af97ce5372501697dc"
+      "atlasSha256": "6496998701dc1ed028b0d3adb5cc1b5d7f77c8d1c3c899e0beabc58e8c2306c8"
     },
     {
       "bank": "cathedral",
@@ -13033,8 +13033,8 @@
       "atlas": "cathedral_thunder_guard.png",
       "project": "spr_mx4y4qir_o67t0",
       "variant": null,
-      "updatedAt": "2026-12-01T17:03:40.170Z",
-      "projectSha256": "b3eb3b9499906df86ae4fda90a33d81d4a87e24f5e334271a846d360a767ee03",
+      "updatedAt": "2026-12-01T20:36:09.941Z",
+      "projectSha256": "f2e1f2b5f426d552d5367c7e4d23743532b499a7fd6a344a67d521dc6a3fbaaa",
       "frame": [
         176,
         172
@@ -13076,7 +13076,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "63df290df38943ff02e4f0fcd62ba29ad7a81b09e7adb7d56b4d31b72351911c"
+      "atlasSha256": "5d6e9aa9017d2de23b2154141bb62e921190471feac6392362b27b0db0e801aa"
     },
     {
       "bank": "cathedral",
@@ -13084,8 +13084,8 @@
       "atlas": "cathedral_thunder_conductor.png",
       "project": "spr_mx4y4qs1_o9u0d",
       "variant": null,
-      "updatedAt": "2026-12-01T17:19:51.149Z",
-      "projectSha256": "a2a91ceb5642f9185b307a4f696493c11836c63d28a6a0cc3b81a14b72224c98",
+      "updatedAt": "2026-12-01T20:36:14.619Z",
+      "projectSha256": "df97fe41541079043712256576f30b7f0c1a4ef21b9d1d4e9924497d021c4631",
       "frame": [
         176,
         172
@@ -13127,7 +13127,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "6453db7aa4f8f00f4197883420354f6305f52d4f06c4de364d92463533bbfba3"
+      "atlasSha256": "5fab039de8258997f9fb85570920ee3a8c6c1facdc85df4bed8f77bde5597115"
     },
     {
       "bank": "cathedral",
@@ -13135,8 +13135,8 @@
       "atlas": "cathedral_thunder_bastion.png",
       "project": "spr_mx4y4qzq_jt7yf",
       "variant": null,
-      "updatedAt": "2026-12-01T17:19:56.141Z",
-      "projectSha256": "09269faebf2ca9447291ec7552d6ec4408265f844a2983e4707241088448ac46",
+      "updatedAt": "2026-12-01T20:36:18.490Z",
+      "projectSha256": "74a4fb7ed9a2fb22e79542439f6810126813ad98d72c61a35b69a317540581aa",
       "frame": [
         176,
         172
@@ -13178,7 +13178,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "33f11603a65f4d27fb436f478a9af7eb76bc31a66b8665681ba0296980d03fb4"
+      "atlasSha256": "f407262478c5fc51784128ecf8ac3ce4dccf36536dca825abd3eeb876170cf03"
     },
     {
       "bank": "cathedral",

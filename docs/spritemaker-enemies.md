@@ -843,3 +843,7 @@ stats and the server are unchanged). The Spark and Ray keep their scales, so the
 times taller on screen than before (the lowered four about 1.4 to 1.6 times). `thunderheart_slime_redraw.py` exports and verifies only the pinned sheets and refuses build/refresh.
 Editable sources: SpriteMaker `data/exports/thunderheart-20261201/` (build kit in `build/`).
 
+
+## Near shoulder and arm of the humanoid models (2026-12-01)
+
+Eleven humanoid dungeon enemies (Crucible Guard, Ashwarden, Heliomancer, Cinderling, Orrery Sentinel, Meridian Warden, Vineglass Guardian, Thornkeeper, Slatebound Guard, Storm Conductor, Thunder Bastion) were redrawn so the character's right (near) shoulder moves with the arm and the elbow bends naturally. In the shared rig, `arm()` picks the near elbow below the shoulder-to-hand line (`elbowBelow`), the near shoulder root rolls 20% of the way to the hand (`armRoot`), and the shoulder piece is centred on that root through `padAt()` and drawn right after the arm, before the weapon. Far arms and death heaps are unchanged. `tests/spritemaker-arms.cjs` reads each living key's drawn arm back through a probe and asserts the elbow side, that the piece sits on the root and that the shoulder moves (`MUTATE_ARMS=elbow|roll|pad` must fail). Only these 11 kinds were re-exported.
