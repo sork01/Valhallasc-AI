@@ -445,3 +445,15 @@ nearly all one cloth colour, so hair, headwear, coat, second colour and prop tel
 knot. The surveyor and the Leviathan watcher keep the beards of their named designs. The four traders lose the borrowed
 merchant beard and turban and wear what their looks say (Halla a hood, the three outpost traders nothing). Meeting Stones
 and mailboxes are not people. Editable sources: SpriteMaker `data/exports/frostwake-npcs-20261201/`.
+
+## Sunward Vale (2026-12-01, silent update)
+
+Fourteen new designs (humans, as in the earlier art): six people at Millbridge, three at Honeywood Steading, three at
+Wickerfield Post and two at Elderroot Camp; the Travel Masters, Spirit Guides and Fisher reuse the Greenmeadow designs.
+With Frostwake that makes 368 designs and 512 placements. Skin and hair follow the authored look. All fourteen share one
+NPC colour, so hair, headwear, coat, second colour and tool tell them apart, and each hamlet wears its own badge (wheat
+knot, comb cell, straw cross, acorn). Headwear follows each person's current drawing. Only Rowan Alder is bearded (named
+art; no look authors one). Hettie Cobb and the three outpost traders lose the borrowed merchant beard and turban and wear
+what their looks say. The Meeting Stones and mailboxes are not people. The procedural-Spirit-Guide control moved from
+`spirit_guide_20_0` to `spirit_guide_21_0` (Ribbonwild). Editable sources: SpriteMaker
+`data/exports/sunward-npcs-20261201/`.

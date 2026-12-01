@@ -43,22 +43,33 @@
     }
   },
   "sprites": {
-    "harrowox": "4bdfef4193932b9a"
+    "harrowox": "spr_mx4cbvvq_hputk"
   },
   "tops": {
-    "harrowox": 65
+    "harrowox": 86
   },
-  "artStyle": "sunward-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "harrowox": {
       "frame": [
         192,
-        124
+        144
       ],
       "anchor": [
-        98,
-        110
+        96,
+        138
       ]
     }
+  },
+  "spritemakerProjects": {
+    "harrowox": {
+      "id": "spr_mx4cbvvq_hputk",
+      "updatedAt": "2026-12-01T06:53:22.012Z",
+      "name": "Valhalla Harrow Ox — Sunward Redraw (192×144)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "harrowox": true
   }
 }

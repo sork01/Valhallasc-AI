@@ -13,7 +13,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 entries = json.loads((ROOT / 'scripts/spritemaker-enemies.json').read_text())['entries']
-assert len(entries) == 164 and len({e['project'] for e in entries}) == 161
+assert len(entries) == 171 and len({e['project'] for e in entries}) == 168
 assert len({e['kind'] for e in entries}) == len(entries)
 corrected = {e['project'] for e in json.loads(subprocess.check_output(['git', 'show', '795127cb:scripts/spritemaker-enemies.json'], cwd=ROOT))['entries']}
 assert len(corrected) == 35
@@ -73,7 +73,7 @@ for e in entries:
             expected = 7 if (e['kind'], name) in [('beetle', 'attack'), ('big', 'die')] else 8
             assert len(seen) == expected, (e['kind'], name, len(seen))
     assert meta['tops'][e['kind']] == e['anchor'][1] - top
-print('164 pinned atlases: geometry, 5,576 cells, authored attack/death keys, tops and shared metadata pass')
+print('171 pinned atlases: geometry, 5,814 cells, authored attack/death keys, tops and shared metadata pass')
 
 routes = dict(meadow_slime_redraw='ironhide', meadow_elite_redraw='greenmeadow', crags_slime_redraw='crags',
               crags_elite_redraw='cragselites', rime_slime_redraw='rime', rime_elite_redraw='rimeelites',
@@ -90,7 +90,8 @@ routes = dict(meadow_slime_redraw='ironhide', meadow_elite_redraw='greenmeadow',
               moonwell_slime_redraw='moonwell,moonwell_garden',
               prism_slime_redraw='prism', prism_elite_redraw='prismelites',
               cairn_slime_redraw='cairn', cairn_elite_redraw='cairnelites',
-              frostwake_slime_redraw='frostwake')
+              frostwake_slime_redraw='frostwake',
+              sunward_slime_redraw='sunward', sunward_elite_redraw='sunwardelites')
 # The historical makers extend a shared 256-colour palette on import; isolate them.
 route_check = r"""
 import importlib, inspect, sys
@@ -115,7 +116,7 @@ for command in ('build', 'refresh'):
 """
 for name, bank in routes.items():
     subprocess.run([sys.executable, '-c', route_check, name, bank, str(ROOT / 'scripts')], check=True)
-print('Thirty-four maintained maker routes use SpriteMaker and refuse legacy build/refresh')
+print('Thirty-six maintained maker routes use SpriteMaker and refuse legacy build/refresh')
 
 # The two Cathedral boss helpers have their own pinned sheets: the shared helper maker must not rebuild or re-export them.
 import boss_helper_art

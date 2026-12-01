@@ -8334,6 +8334,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "f33744846be2c7945bbfbccec57671e6504684b82ba452912b867db2db8d560f"
+    },
+    {
+      "bank": "sunward",
+      "kind": "wickerwarden",
+      "atlas": "sunward_wickerwarden.png",
+      "project": "spr_mx4cbv0b_tb2c2",
+      "variant": null,
+      "updatedAt": "2026-12-01T06:53:20.969Z",
+      "projectSha256": "a09e6c2ae78028de295f8885a368666b96c997781cbc0af2a076ff8caccf554d",
+      "frame": [
+        192,
+        172
+      ],
+      "anchor": [
+        78,
+        166
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "ac59cece5b5255d6d59d133b7e9950a75edeed63b95c03738cd4b3d6b9cbd44d"
+    },
+    {
+      "bank": "sunward",
+      "kind": "honeyjaw",
+      "atlas": "sunward_honeyjaw.png",
+      "project": "spr_mx4cbv7y_lf2kl",
+      "variant": null,
+      "updatedAt": "2026-12-01T06:53:21.183Z",
+      "projectSha256": "aabc2ce6367f59138a44b70d9e39ef3ca018eba3fc03f3b40913a64799a769c4",
+      "frame": [
+        192,
+        172
+      ],
+      "anchor": [
+        90,
+        166
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "81e37609addb6d5d9e5d7e21af594d06a228133c4378121f3488be2af42299de"
+    },
+    {
+      "bank": "sunward",
+      "kind": "meadowhare",
+      "atlas": "sunward_meadowhare.png",
+      "project": "spr_mx4cbvdw_d2mp7",
+      "variant": null,
+      "updatedAt": "2026-12-01T06:53:21.336Z",
+      "projectSha256": "374d920c9172170652013bbcc606344f0cd2566f9e28415c28c5d059264ce931",
+      "frame": [
+        176,
+        128
+      ],
+      "anchor": [
+        84,
+        122
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "7f3940d853af81cad254b1435fb1555edca28631c483cd3426bfa3a74eee4eae"
+    },
+    {
+      "bank": "sunward",
+      "kind": "sunbacksnail",
+      "atlas": "sunward_sunbacksnail.png",
+      "project": "spr_mx4cbvi4_a59p0",
+      "variant": null,
+      "updatedAt": "2026-12-01T06:53:21.524Z",
+      "projectSha256": "c54a3d033a1a54c716f170f568a7703470a09221eaceb13857f813a4ea236265",
+      "frame": [
+        176,
+        128
+      ],
+      "anchor": [
+        84,
+        122
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "0eaf0c5e551992ecc0d8b7a2ba1c8e7a043dc1d02cb7774441262c1590fa9542"
+    },
+    {
+      "bank": "sunward",
+      "kind": "brushfox",
+      "atlas": "sunward_brushfox.png",
+      "project": "spr_mx4cbvnc_sp9bq",
+      "variant": null,
+      "updatedAt": "2026-12-01T06:53:21.666Z",
+      "projectSha256": "eca643bcfbf8475f9662c4109707d53e8d8ff05e96541a4eff5d7cf16d2e5943",
+      "frame": [
+        184,
+        128
+      ],
+      "anchor": [
+        92,
+        122
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "f9455d06a6eeba43ea9b9e583f261fe64afd6f562c94de3e31d74b541293c05e"
+    },
+    {
+      "bank": "sunward",
+      "kind": "spadebadger",
+      "atlas": "sunward_spadebadger.png",
+      "project": "spr_mx4cbvra_p47k4",
+      "variant": null,
+      "updatedAt": "2026-12-01T06:53:21.826Z",
+      "projectSha256": "d8998118c0e6cc3fd8cef0178edfecfe0eb0a09d69ee3b334a9485fa6e40692c",
+      "frame": [
+        184,
+        120
+      ],
+      "anchor": [
+        90,
+        114
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "25c08e55b06009b8aa989f84e0d88df09a1c934919581e38e4f52c5724335528"
+    },
+    {
+      "bank": "sunwardelites",
+      "kind": "harrowox",
+      "atlas": "sunwardelites_harrowox.png",
+      "project": "spr_mx4cbvvq_hputk",
+      "variant": null,
+      "updatedAt": "2026-12-01T06:53:22.012Z",
+      "projectSha256": "3abd7bd81b998a62d6f96ce77e83966c3e9c5216fdaa37f39e189162a4c4b0e0",
+      "frame": [
+        192,
+        144
+      ],
+      "anchor": [
+        96,
+        138
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "eaa9fe807414356c584de960a3c407354713f6b98f3077583ad9e64a7d5848a4"
     }
   ]
 }

@@ -580,3 +580,27 @@ With this batch the registry holds 164 sheets from 161 projects and 159 sequenti
 
 Known limits: with the hero just below the Leviathan its health bar leaves the top of the view (the earlier art stood
 about 79% high); walk loops were reviewed as still keys; long strike effects are compressed at the frame edge.
+
+## Sunward Vale (2026-12-01, silent update)
+
+Owner: "do every npc and enemy in sunward vale", with sharp sprites. The Meadow Hare, Sunback Snail, Brush Fox, Spadeclaw
+Badger and the elites Old Honeyjaw, The Wicker Warden and Harrow Ox are pinned SpriteMaker projects in the `sunward` and
+`sunwardelites` banks, bringing the registry to 171 sheets from 168 projects and 166 sequential walk cycles. No version
+bump or release note. World data and stats are unchanged. The three older villager entries in `sunward.txt` are untouched.
+
+The enemies are drawn at the Obsidian Orrery's resolution, so each gets a new native frame with 10 fps clips: meadowhare
+176×128 (84,122), sunbacksnail 176×128 (84,122), brushfox 184×128 (92,122), spadebadger 184×120 (90,114), honeyjaw
+192×172 (90,166), wickerwarden 192×172 (78,166), harrowox 192×144 (96,138). All seven face east and walk on the ground.
+Health-bar tops: hare 70→106, snail 47→98, fox 53→88, badger 40→61, Honeyjaw 80→150, Warden 91→156, Harrow Ox 65→86.
+
+**Draw scales (owner's choice).** At the earlier `field.js` scales the Warden would have stood about 102% of the 900-unit
+view and Honeyjaw 93%. The owner chose lower scales: hare 1.45→1.15, snail 1.45→1.15, fox 1.8→1.3, badger 1.9→1.4,
+Honeyjaw 2.65→1.55, Warden 2.8→1.7. The Harrow Ox stays at 1.5. Health-bar heights are about: Warden 62%, Honeyjaw 54%,
+Harrow Ox 30%, hare 28%, snail 25%, fox 26%, badger 20%.
+
+The Warden and Honeyjaw keep torso and both arms facing the head's way in every living key (the build models refuse a
+hand that trails behind its shoulder). The legless Sunback Snail glides on a rippling sole. The Meadow Hare lopes with
+its forepaws walking in turn, so one forefoot is always planted. The old `sunward_slime_redraw.py`,
+`sunward_elite_redraw.py` and `make_sunward_sprites.py` routes now export and verify only the pinned sheets and refuse
+build/refresh. `sunward-slime-art` runs the shared SpriteMaker contract. Editable sources and review page: SpriteMaker
+`data/exports/sunward-20261201/`.
