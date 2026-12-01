@@ -43,22 +43,33 @@
     }
   },
   "sprites": {
-    "whorlshell": "f65bc0069f8ab87f"
+    "whorlshell": "spr_mx4dreo7_uxjkb"
   },
   "tops": {
-    "whorlshell": 76
+    "whorlshell": 123
   },
-  "artStyle": "ribbon-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "whorlshell": {
       "frame": [
-        176,
-        108
+        192,
+        160
       ],
       "anchor": [
-        80,
-        100
+        92,
+        154
       ]
     }
+  },
+  "spritemakerProjects": {
+    "whorlshell": {
+      "id": "spr_mx4dreo7_uxjkb",
+      "updatedAt": "2026-12-01T07:33:25.984Z",
+      "name": "Valhalla The Whorlshell — Ribbonwild Redraw (192×160)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "whorlshell": true
   }
 }

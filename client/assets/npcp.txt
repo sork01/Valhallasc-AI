@@ -715,7 +715,22 @@
     "spritemaker_sv_wf_ottar": "spr_mx4cj5ha_5ypjk",
     "spritemaker_sv_wf_trader": "spr_mx4cj5hz_2wypp",
     "spritemaker_sv_er_ingrid": "spr_mx4cj5in_ysmwi",
-    "spritemaker_sv_er_trader": "spr_mx4cj5jc_30hlb"
+    "spritemaker_sv_er_trader": "spr_mx4cj5jc_30hlb",
+    "spritemaker_ribbon_host": "spr_mx4dwf20_esy1v",
+    "spritemaker_ribbon_medic": "spr_mx4dwf3g_570gn",
+    "spritemaker_ribbon_tailor": "spr_mx4dwf4z_v7tb6",
+    "spritemaker_ribbon_keeper": "spr_mx4dwf6h_9qs8c",
+    "spritemaker_ribbon_naturalist": "spr_mx4dwf7z_32dp3",
+    "spritemaker_ribbon_merchant": "spr_mx4dwf9a_tbixg",
+    "spritemaker_rw_bp_aldis": "spr_mx4dwfa9_egvjb",
+    "spritemaker_rw_bp_pernille": "spr_mx4dwfb9_h387s",
+    "spritemaker_rw_bp_trader": "spr_mx4dwfcf_k1s7k",
+    "spritemaker_rw_tp_ysolde": "spr_mx4dwfdh_r6r4w",
+    "spritemaker_rw_tp_calder": "spr_mx4dwfei_1cmys",
+    "spritemaker_rw_tp_trader": "spr_mx4dwffn_47jed",
+    "spritemaker_rw_gr_ruben": "spr_mx4dwfgr_ub15e",
+    "spritemaker_rw_gr_lisbet": "spr_mx4dwfhu_fgidr",
+    "spritemaker_rw_gr_trader": "spr_mx4dwfjd_y1nmq"
   },
   "designs": {
     "sentinel": {
@@ -14365,6 +14380,276 @@
         "cloth2": "#ffe6a5",
         "cloth3": "#fff1ce"
       }
+    },
+    "spritemaker_ribbon_host": {
+      "general": false,
+      "name": "Mira Vell",
+      "materials": {
+        "skin0": "#75513f",
+        "skin1": "#9b6b53",
+        "skin2": "#bd8365",
+        "skin3": "#ca9c84",
+        "hair0": "#39272a",
+        "hair1": "#553a3f",
+        "hair2": "#714d54",
+        "hair3": "#9c8287",
+        "cloth0": "#736c51",
+        "cloth1": "#b3a87f",
+        "cloth2": "#fff0b5",
+        "cloth3": "#fff7d6"
+      }
+    },
+    "spritemaker_ribbon_medic": {
+      "general": false,
+      "name": "Saffi Lark",
+      "materials": {
+        "skin0": "#75513f",
+        "skin1": "#9b6b53",
+        "skin2": "#bd8365",
+        "skin3": "#ca9c84",
+        "hair0": "#39272a",
+        "hair1": "#553a3f",
+        "hair2": "#714d54",
+        "hair3": "#9c8287",
+        "cloth0": "#736c51",
+        "cloth1": "#b3a87f",
+        "cloth2": "#fff0b5",
+        "cloth3": "#fff7d6"
+      }
+    },
+    "spritemaker_ribbon_tailor": {
+      "general": false,
+      "name": "Tovin Tassel",
+      "materials": {
+        "skin0": "#75513f",
+        "skin1": "#9b6b53",
+        "skin2": "#bd8365",
+        "skin3": "#ca9c84",
+        "hair0": "#39272a",
+        "hair1": "#553a3f",
+        "hair2": "#714d54",
+        "hair3": "#9c8287",
+        "cloth0": "#736c51",
+        "cloth1": "#b3a87f",
+        "cloth2": "#fff0b5",
+        "cloth3": "#fff7d6"
+      }
+    },
+    "spritemaker_ribbon_keeper": {
+      "general": false,
+      "name": "Iona Bell",
+      "materials": {
+        "skin0": "#75513f",
+        "skin1": "#9b6b53",
+        "skin2": "#bd8365",
+        "skin3": "#ca9c84",
+        "hair0": "#39272a",
+        "hair1": "#553a3f",
+        "hair2": "#714d54",
+        "hair3": "#9c8287",
+        "cloth0": "#736c51",
+        "cloth1": "#b3a87f",
+        "cloth2": "#fff0b5",
+        "cloth3": "#fff7d6"
+      }
+    },
+    "spritemaker_ribbon_naturalist": {
+      "general": false,
+      "name": "Perri Finch",
+      "materials": {
+        "skin0": "#75513f",
+        "skin1": "#9b6b53",
+        "skin2": "#bd8365",
+        "skin3": "#ca9c84",
+        "hair0": "#39272a",
+        "hair1": "#553a3f",
+        "hair2": "#714d54",
+        "hair3": "#9c8287",
+        "cloth0": "#736c51",
+        "cloth1": "#b3a87f",
+        "cloth2": "#fff0b5",
+        "cloth3": "#fff7d6"
+      }
+    },
+    "spritemaker_ribbon_merchant": {
+      "general": false,
+      "name": "Jasper Gleam",
+      "materials": {
+        "skin0": "#75513f",
+        "skin1": "#9b6b53",
+        "skin2": "#bd8365",
+        "skin3": "#ca9c84",
+        "hair0": "#39272a",
+        "hair1": "#553a3f",
+        "hair2": "#714d54",
+        "hair3": "#9c8287",
+        "cloth0": "#736c51",
+        "cloth1": "#b3a87f",
+        "cloth2": "#fff0b5",
+        "cloth3": "#fff7d6"
+      }
+    },
+    "spritemaker_rw_bp_aldis": {
+      "general": false,
+      "name": "Gate-Warden Aldis Fray",
+      "materials": {
+        "skin0": "#8b725f",
+        "skin1": "#b8977e",
+        "skin2": "#e0b89a",
+        "skin3": "#e6c6ae",
+        "hair0": "#45252d",
+        "hair1": "#683844",
+        "hair2": "#8a4a5a",
+        "hair3": "#ad808c",
+        "cloth0": "#623e4c",
+        "cloth1": "#986176",
+        "cloth2": "#d98aa8",
+        "cloth3": "#eabfcf"
+      }
+    },
+    "spritemaker_rw_bp_pernille": {
+      "general": false,
+      "name": "Pernille Spoolwright",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#2d1d25",
+        "hair1": "#442c38",
+        "hair2": "#5a3a4a",
+        "hair3": "#8c7580",
+        "cloth0": "#583744",
+        "cloth1": "#895569",
+        "cloth2": "#c47a96",
+        "cloth3": "#dfb6c5"
+      }
+    },
+    "spritemaker_rw_bp_trader": {
+      "general": false,
+      "name": "Olle Tasselmonger",
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#1d191c",
+        "hair1": "#2c262a",
+        "hair2": "#3a3238",
+        "hair3": "#757074",
+        "cloth0": "#614851",
+        "cloth1": "#97707e",
+        "cloth2": "#d8a0b4",
+        "cloth3": "#eacbd6"
+      }
+    },
+    "spritemaker_rw_tp_ysolde": {
+      "general": false,
+      "name": "Whorl-Warden Ysolde Fringe",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#6c6a74",
+        "hair1": "#a29fae",
+        "hair2": "#d8d4e8",
+        "hair3": "#e4e1ef",
+        "cloth0": "#453b5a",
+        "cloth1": "#6c5b8c",
+        "cloth2": "#9a82c8",
+        "cloth3": "#c7bae1"
+      }
+    },
+    "spritemaker_rw_tp_calder": {
+      "general": false,
+      "name": "Calder Plumebinder",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#151519",
+        "hair1": "#202026",
+        "hair2": "#2a2a32",
+        "hair3": "#6a6a70",
+        "cloth0": "#3e3353",
+        "cloth1": "#615081",
+        "cloth2": "#8a72b8",
+        "cloth3": "#bfb1d8"
+      }
+    },
+    "spritemaker_rw_tp_trader": {
+      "general": false,
+      "name": "Wilma Sequin",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#25252c",
+        "hair1": "#383842",
+        "hair2": "#4a4a58",
+        "hair3": "#80808a",
+        "cloth0": "#4c435e",
+        "cloth1": "#766892",
+        "cloth2": "#a894d0",
+        "cloth3": "#cfc4e5"
+      }
+    },
+    "spritemaker_rw_gr_ruben": {
+      "general": false,
+      "name": "Rest-Warden Ruben Marigold",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#6c644d",
+        "hair1": "#a29674",
+        "hair2": "#d8c89a",
+        "hair3": "#e4d9b8",
+        "cloth0": "#614b23",
+        "cloth1": "#977437",
+        "cloth2": "#d8a64e",
+        "cloth3": "#eace9e"
+      }
+    },
+    "spritemaker_rw_gr_lisbet": {
+      "general": false,
+      "name": "Lisbet Jinglewright",
+      "materials": {
+        "skin0": "#8b7563",
+        "skin1": "#b89a83",
+        "skin2": "#e0bca0",
+        "skin3": "#e6c9b3",
+        "hair0": "#35251d",
+        "hair1": "#50382c",
+        "hair2": "#6a4a3a",
+        "hair3": "#978075",
+        "cloth0": "#5a431c",
+        "cloth1": "#8c682b",
+        "cloth2": "#c8943e",
+        "cloth3": "#e1c495"
+      }
+    },
+    "spritemaker_rw_gr_trader": {
+      "general": false,
+      "name": "Hugo Rosehip",
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#2d1515",
+        "hair1": "#442020",
+        "hair2": "#5a2a2a",
+        "hair3": "#8c6a6a",
+        "cloth0": "#615332",
+        "cloth1": "#97814e",
+        "cloth2": "#d8b870",
+        "cloth3": "#ead8b0"
+      }
     }
   },
   "tops": {
@@ -15054,7 +15339,22 @@
     "spritemaker_sv_wf_ottar": 79,
     "spritemaker_sv_wf_trader": 82,
     "spritemaker_sv_er_ingrid": 83,
-    "spritemaker_sv_er_trader": 82
+    "spritemaker_sv_er_trader": 82,
+    "spritemaker_ribbon_host": 87,
+    "spritemaker_ribbon_medic": 82,
+    "spritemaker_ribbon_tailor": 78,
+    "spritemaker_ribbon_keeper": 87,
+    "spritemaker_ribbon_naturalist": 88,
+    "spritemaker_ribbon_merchant": 87,
+    "spritemaker_rw_bp_aldis": 85,
+    "spritemaker_rw_bp_pernille": 78,
+    "spritemaker_rw_bp_trader": 80,
+    "spritemaker_rw_tp_ysolde": 89,
+    "spritemaker_rw_tp_calder": 87,
+    "spritemaker_rw_tp_trader": 74,
+    "spritemaker_rw_gr_ruben": 85,
+    "spritemaker_rw_gr_lisbet": 73,
+    "spritemaker_rw_gr_trader": 72
   },
   "bounds": {
     "sentinel": [
@@ -19178,6 +19478,96 @@
       8,
       73,
       91
+    ],
+    "spritemaker_ribbon_host": [
+      29,
+      3,
+      79,
+      91
+    ],
+    "spritemaker_ribbon_medic": [
+      29,
+      8,
+      74,
+      91
+    ],
+    "spritemaker_ribbon_tailor": [
+      29,
+      12,
+      71,
+      91
+    ],
+    "spritemaker_ribbon_keeper": [
+      29,
+      3,
+      73,
+      91
+    ],
+    "spritemaker_ribbon_naturalist": [
+      22,
+      2,
+      73,
+      91
+    ],
+    "spritemaker_ribbon_merchant": [
+      25,
+      3,
+      75,
+      91
+    ],
+    "spritemaker_rw_bp_aldis": [
+      29,
+      5,
+      81,
+      91
+    ],
+    "spritemaker_rw_bp_pernille": [
+      31,
+      12,
+      69,
+      91
+    ],
+    "spritemaker_rw_bp_trader": [
+      25,
+      10,
+      82,
+      91
+    ],
+    "spritemaker_rw_tp_ysolde": [
+      29,
+      1,
+      76,
+      91
+    ],
+    "spritemaker_rw_tp_calder": [
+      29,
+      3,
+      75,
+      91
+    ],
+    "spritemaker_rw_tp_trader": [
+      31,
+      16,
+      69,
+      91
+    ],
+    "spritemaker_rw_gr_ruben": [
+      29,
+      5,
+      80,
+      91
+    ],
+    "spritemaker_rw_gr_lisbet": [
+      31,
+      17,
+      72,
+      91
+    ],
+    "spritemaker_rw_gr_trader": [
+      31,
+      18,
+      68,
+      91
     ]
   },
   "sourceHistory": {
@@ -19697,7 +20087,33 @@
     "sv_wf_ottar": "spritemaker_sv_wf_ottar",
     "sv_wf_trader": "spritemaker_sv_wf_trader",
     "sv_er_ingrid": "spritemaker_sv_er_ingrid",
-    "sv_er_trader": "spritemaker_sv_er_trader"
+    "sv_er_trader": "spritemaker_sv_er_trader",
+    "travel_jubilee": "spritemaker_meadow_travel_master",
+    "travel_bunting": "spritemaker_meadow_travel_master",
+    "travel_tassel": "spritemaker_meadow_travel_master",
+    "travel_garland": "spritemaker_meadow_travel_master",
+    "travel_pavilion": "spritemaker_meadow_travel_master",
+    "fisher_ribbon_0": "spritemaker_meadow_fisher",
+    "spirit_guide_21_0": "spritemaker_meadow_spirit",
+    "spirit_guide_21_1": "spritemaker_meadow_spirit",
+    "spirit_guide_21_2": "spritemaker_meadow_spirit",
+    "spirit_guide_21_3": "spritemaker_meadow_spirit",
+    "spirit_guide_21_4": "spritemaker_meadow_spirit",
+    "ribbon_host": "spritemaker_ribbon_host",
+    "ribbon_medic": "spritemaker_ribbon_medic",
+    "ribbon_tailor": "spritemaker_ribbon_tailor",
+    "ribbon_keeper": "spritemaker_ribbon_keeper",
+    "ribbon_naturalist": "spritemaker_ribbon_naturalist",
+    "ribbon_merchant": "spritemaker_ribbon_merchant",
+    "rw_bp_aldis": "spritemaker_rw_bp_aldis",
+    "rw_bp_pernille": "spritemaker_rw_bp_pernille",
+    "rw_bp_trader": "spritemaker_rw_bp_trader",
+    "rw_tp_ysolde": "spritemaker_rw_tp_ysolde",
+    "rw_tp_calder": "spritemaker_rw_tp_calder",
+    "rw_tp_trader": "spritemaker_rw_tp_trader",
+    "rw_gr_ruben": "spritemaker_rw_gr_ruben",
+    "rw_gr_lisbet": "spritemaker_rw_gr_lisbet",
+    "rw_gr_trader": "spritemaker_rw_gr_trader"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -21907,6 +22323,96 @@
       "updatedAt": "2026-12-01T07:01:37.644Z",
       "sourceSha256": "ba71ce1213eac06933ad0b41a4cc86f82764f0e55546a96b1be9af404d5fc5a8",
       "atlasSha256": "d2a8a5bbdebb910724e260d529f00c92ba37565e86ff67e8da86610218098c1e"
+    },
+    "spritemaker_ribbon_host": {
+      "id": "spr_mx4dwf20_esy1v",
+      "updatedAt": "2026-12-01T08:01:41.486Z",
+      "sourceSha256": "c4efe56943addb8c2322c4d22888ee66a7001fb1de3ccc7ef24b7a152d7970c7",
+      "atlasSha256": "14cc6988a1b66bcfd92513d9c767dbca75d6b159f9e8cb9421afec9aeb4726ee"
+    },
+    "spritemaker_ribbon_medic": {
+      "id": "spr_mx4dwf3g_570gn",
+      "updatedAt": "2026-12-01T08:01:43.040Z",
+      "sourceSha256": "e2abcef62068d2d534e3be3b3d89fa2f8123ecdd1236df43cc61e4983b1d0a58",
+      "atlasSha256": "09283e39056b7aef0c9bf02917f5336948beb6b55232210615cb38b7e1c7be17"
+    },
+    "spritemaker_ribbon_tailor": {
+      "id": "spr_mx4dwf4z_v7tb6",
+      "updatedAt": "2026-12-01T08:01:44.559Z",
+      "sourceSha256": "faf8bd3f6ad6c6028e341a084fe4cbe31ba11966c74428f7c25013726f3bb089",
+      "atlasSha256": "345ec1061a000d2b0ff6a0b5716cc863d44bde188016198cb74c70346ade315a"
+    },
+    "spritemaker_ribbon_keeper": {
+      "id": "spr_mx4dwf6h_9qs8c",
+      "updatedAt": "2026-12-01T08:01:45.736Z",
+      "sourceSha256": "87e1cb937ff26a2b2b4955c1334e53b2586deee909b5dd0a9d3bcf9c298c0493",
+      "atlasSha256": "5291a374d759003a5a3bcd5b1bb9356c7542b2f87448bf97ae50849f6de6d988"
+    },
+    "spritemaker_ribbon_naturalist": {
+      "id": "spr_mx4dwf7z_32dp3",
+      "updatedAt": "2026-12-01T08:01:45.882Z",
+      "sourceSha256": "9edfe29e1d0946879cd2dd0f236b70ab4cabb50fae72077047381384ecf9f47e",
+      "atlasSha256": "b888ce42ed3246798e26996369e6067ee2d9516c0f7cf5e459770fd19c68a777"
+    },
+    "spritemaker_ribbon_merchant": {
+      "id": "spr_mx4dwf9a_tbixg",
+      "updatedAt": "2026-12-01T08:01:47.367Z",
+      "sourceSha256": "dc316bb904c86a28496a70b962c4ca5e61655ecd30ff487a97945d04d1ee0573",
+      "atlasSha256": "616f0730b2293e31fc999083709cfdc435ffab3cbde9c492e1ea8212769ef19a"
+    },
+    "spritemaker_rw_bp_aldis": {
+      "id": "spr_mx4dwfa9_egvjb",
+      "updatedAt": "2026-12-01T08:01:48.783Z",
+      "sourceSha256": "e54415b68292cc50c1e0ada348b1cb812f0346bea92bf6b091c621350c1bbdac",
+      "atlasSha256": "fa8b8c6acd24a4150eb4c35a9454b7bb2f32195b3f4bf8613d2d6580ad7870b9"
+    },
+    "spritemaker_rw_bp_pernille": {
+      "id": "spr_mx4dwfb9_h387s",
+      "updatedAt": "2026-12-01T08:01:48.938Z",
+      "sourceSha256": "af74d6ddc0b79fdc09c8f38267341a1cc323c639f114ffa59f13477887e5385f",
+      "atlasSha256": "b4bf9b0ebc34822054ccfc5f64550b8299122a32a93d14dd71430a533463ae72"
+    },
+    "spritemaker_rw_bp_trader": {
+      "id": "spr_mx4dwfcf_k1s7k",
+      "updatedAt": "2026-12-01T08:01:49.991Z",
+      "sourceSha256": "ff07a46764c6fecb92b9d9c872fcc2695487b91aa8acf57a50ef1b3165dc176e",
+      "atlasSha256": "de131df2ccdcc8a2fa57db1f6bab6aacea7e405d81111f6bbc4ae3c7ad7641b5"
+    },
+    "spritemaker_rw_tp_ysolde": {
+      "id": "spr_mx4dwfdh_r6r4w",
+      "updatedAt": "2026-12-01T08:01:51.383Z",
+      "sourceSha256": "96fc5e6b84da4a792362de22970905052b226cfa7bd780ce83006f2291ced0b9",
+      "atlasSha256": "85053d25fc5f8999ad4912ef60567ce85a7a0053e83129faaf07d8b97ac6e6d4"
+    },
+    "spritemaker_rw_tp_calder": {
+      "id": "spr_mx4dwfei_1cmys",
+      "updatedAt": "2026-12-01T08:01:51.587Z",
+      "sourceSha256": "3d8003f30889725c0269aa67aebcd5ecc127d0870d374aee29a15d56c4f2c1e3",
+      "atlasSha256": "f39a075bcac13761a5de244727b2b1299ea500d3aae707bb0ff75128e64b68c7"
+    },
+    "spritemaker_rw_tp_trader": {
+      "id": "spr_mx4dwffn_47jed",
+      "updatedAt": "2026-12-01T08:01:52.908Z",
+      "sourceSha256": "e69b5de10c899ce1aaf62cdf6e95feefc6c60521ae85c239fd3b995ab8060407",
+      "atlasSha256": "abfbbb62127dbaa4a144e349162074a61a9461d0f0f3cd30119c522e02c40717"
+    },
+    "spritemaker_rw_gr_ruben": {
+      "id": "spr_mx4dwfgr_ub15e",
+      "updatedAt": "2026-12-01T08:01:53.905Z",
+      "sourceSha256": "e7025012d3b52e7f8faaa342c699903c5c8a1268122eb455418020bb285695c1",
+      "atlasSha256": "073ade8c84e0edc70be9249e3e3495f41482dd286d4fe5b26b4f584bb8ae6c88"
+    },
+    "spritemaker_rw_gr_lisbet": {
+      "id": "spr_mx4dwfhu_fgidr",
+      "updatedAt": "2026-12-01T08:01:54.061Z",
+      "sourceSha256": "ebb494a8d88b4c33caa8b8eb2b24e15a1768d2c1a4ae9cd20ba2c71ea7981592",
+      "atlasSha256": "f6546ab1042e57fab6995fb8b9526dd8d684eba25bb30e2a1e6a048f9c5bce95"
+    },
+    "spritemaker_rw_gr_trader": {
+      "id": "spr_mx4dwfjd_y1nmq",
+      "updatedAt": "2026-12-01T08:01:55.218Z",
+      "sourceSha256": "c666a3381ae9e3c16181fe39e5e8cccf0f2f718db10e3368ee886d328162da16",
+      "atlasSha256": "400beadfcde4924fd0bddb7c5cb7ffa3733f38ca2b85729b71aa2baf8450c774"
     }
   }
 }

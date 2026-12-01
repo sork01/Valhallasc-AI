@@ -54,20 +54,20 @@
     "ribbon_host": "3413a27c6453acd0",
     "ribbon_keeper": "aa742e2a645055ca",
     "ribbon_travel": "f626ddf4f43862a3",
-    "ribbongecko": "34dddc1baab0761b",
-    "balloonbeetle": "bdad37a853357e8d",
-    "paintedmacaw": "cce66e3246600b01",
-    "jesterling": "2fa9c4920f43be8e",
-    "paradegryphon": "b6039b7b2b193ac7",
-    "maskcolossus": "e5fb7e1d82a96e2d"
+    "ribbongecko": "spr_mx4drey0_jhwh4",
+    "balloonbeetle": "spr_mx4drf4k_0ivbp",
+    "paintedmacaw": "spr_mx4drfav_yjmqw",
+    "jesterling": "spr_mx4drdzx_zepiu",
+    "paradegryphon": "spr_mx4dreg4_xn0u6",
+    "maskcolossus": "spr_mx4dre83_d1lhw"
   },
   "tops": {
-    "ribbongecko": 31,
-    "balloonbeetle": 90,
-    "paintedmacaw": 68,
-    "jesterling": 76,
-    "paradegryphon": 73,
-    "maskcolossus": 88,
+    "ribbongecko": 65,
+    "balloonbeetle": 140,
+    "paintedmacaw": 110,
+    "jesterling": 115,
+    "paradegryphon": 139,
+    "maskcolossus": 165,
     "ribbon_host": 80,
     "ribbon_keeper": 83,
     "ribbon_travel": 81
@@ -76,63 +76,109 @@
   "kindFrames": {
     "ribbongecko": {
       "frame": [
-        128,
-        40
+        192,
+        104
       ],
       "anchor": [
-        59,
-        34
+        88,
+        98
       ]
     },
     "balloonbeetle": {
       "frame": [
-        92,
-        99
+        168,
+        156
       ],
       "anchor": [
-        40,
-        93
+        78,
+        150
       ]
     },
     "paintedmacaw": {
       "frame": [
-        100,
-        80
+        168,
+        136
       ],
       "anchor": [
-        46,
-        74
+        78,
+        130
       ]
     },
     "jesterling": {
       "frame": [
-        88,
-        86
+        168,
+        144
       ],
       "anchor": [
-        26,
-        80
+        74,
+        138
       ]
     },
     "paradegryphon": {
       "frame": [
-        129,
-        88
+        192,
+        170
       ],
       "anchor": [
-        63,
-        82
+        88,
+        164
       ]
     },
     "maskcolossus": {
       "frame": [
-        120,
-        96
+        192,
+        172
       ],
       "anchor": [
-        41,
-        90
+        84,
+        166
       ]
     }
+  },
+  "spritemakerProjects": {
+    "jesterling": {
+      "id": "spr_mx4drdzx_zepiu",
+      "updatedAt": "2026-12-01T07:33:25.051Z",
+      "name": "Valhalla Jesterling — Ribbonwild Redraw (168×144)",
+      "variant": null
+    },
+    "maskcolossus": {
+      "id": "spr_mx4dre83_d1lhw",
+      "updatedAt": "2026-12-01T07:33:25.339Z",
+      "name": "Valhalla The Masquerade Colossus — Ribbonwild Redraw (192×172)",
+      "variant": null
+    },
+    "paradegryphon": {
+      "id": "spr_mx4dreg4_xn0u6",
+      "updatedAt": "2026-12-01T07:33:25.633Z",
+      "name": "Valhalla The Parade Gryphon — Ribbonwild Redraw (192×170)",
+      "variant": null
+    },
+    "ribbongecko": {
+      "id": "spr_mx4drey0_jhwh4",
+      "updatedAt": "2026-12-01T07:33:26.222Z",
+      "name": "Valhalla Ribbon Gecko — Ribbonwild Redraw (192×104)",
+      "variant": null
+    },
+    "balloonbeetle": {
+      "id": "spr_mx4drf4k_0ivbp",
+      "updatedAt": "2026-12-01T07:33:26.449Z",
+      "name": "Valhalla Balloon Beetle — Ribbonwild Redraw (168×156)",
+      "variant": null
+    },
+    "paintedmacaw": {
+      "id": "spr_mx4drfav_yjmqw",
+      "updatedAt": "2026-12-01T07:33:26.659Z",
+      "name": "Valhalla Painted Macaw — Ribbonwild Redraw (168×136)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "jesterling": true,
+    "maskcolossus": true,
+    "paradegryphon": true,
+    "ribbongecko": true,
+    "balloonbeetle": true,
+    "paintedmacaw": true
   }
 }

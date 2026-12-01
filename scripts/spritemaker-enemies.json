@@ -8691,6 +8691,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "eaa9fe807414356c584de960a3c407354713f6b98f3077583ad9e64a7d5848a4"
+    },
+    {
+      "bank": "ribbonwild",
+      "kind": "jesterling",
+      "atlas": "ribbonwild_jesterling.png",
+      "project": "spr_mx4drdzx_zepiu",
+      "variant": null,
+      "updatedAt": "2026-12-01T07:33:25.051Z",
+      "projectSha256": "97802e20d31fade46b09c8b04c7ebf4c27e0cc5a09ca7bb1ce82413612f4c9db",
+      "frame": [
+        168,
+        144
+      ],
+      "anchor": [
+        74,
+        138
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "177ebd5dc137dc182cc750e08cdba074586e683c9044e39a2207688be85b28be"
+    },
+    {
+      "bank": "ribbonwild",
+      "kind": "maskcolossus",
+      "atlas": "ribbonwild_maskcolossus.png",
+      "project": "spr_mx4dre83_d1lhw",
+      "variant": null,
+      "updatedAt": "2026-12-01T07:33:25.339Z",
+      "projectSha256": "3803c739037e4333a952bd6b204ea91daf997d956904ae4974ea778835a295ac",
+      "frame": [
+        192,
+        172
+      ],
+      "anchor": [
+        84,
+        166
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "3e684de6c2c6aee94c5b023287f9cbe4b715604330775de474b8e08f717ec072"
+    },
+    {
+      "bank": "ribbonwild",
+      "kind": "paradegryphon",
+      "atlas": "ribbonwild_paradegryphon.png",
+      "project": "spr_mx4dreg4_xn0u6",
+      "variant": null,
+      "updatedAt": "2026-12-01T07:33:25.633Z",
+      "projectSha256": "07c17c857358b08b0c255f4eb7e0e0a5469cc49e47b9acea5a6c8c8bf5df7203",
+      "frame": [
+        192,
+        170
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "a91e8fc6d550f1a6f4814b73c274a7b5bb7d1086704964feac80f755e245ef45"
+    },
+    {
+      "bank": "ribbonelites",
+      "kind": "whorlshell",
+      "atlas": "ribbonelites_whorlshell.png",
+      "project": "spr_mx4dreo7_uxjkb",
+      "variant": null,
+      "updatedAt": "2026-12-01T07:33:25.984Z",
+      "projectSha256": "5109f7bc96a83bc11cc3c3d5bbe00c8d13454c56e935649d092248b0fe07d5bd",
+      "frame": [
+        192,
+        160
+      ],
+      "anchor": [
+        92,
+        154
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "fcf431d7f17e267f9fdcd54da747617f11f70438a0b68e57681fb8b6b1882195"
+    },
+    {
+      "bank": "ribbonwild",
+      "kind": "ribbongecko",
+      "atlas": "ribbonwild_ribbongecko.png",
+      "project": "spr_mx4drey0_jhwh4",
+      "variant": null,
+      "updatedAt": "2026-12-01T07:33:26.222Z",
+      "projectSha256": "c4f0419f35819892209736566bbda3bbd9fff41a3328486de4b614974e05682e",
+      "frame": [
+        192,
+        104
+      ],
+      "anchor": [
+        88,
+        98
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "1e5a5e27f5324b2bc989691cce17cbc6ef57c59f00c5016a8930557f504d19ea"
+    },
+    {
+      "bank": "ribbonwild",
+      "kind": "balloonbeetle",
+      "atlas": "ribbonwild_balloonbeetle.png",
+      "project": "spr_mx4drf4k_0ivbp",
+      "variant": null,
+      "updatedAt": "2026-12-01T07:33:26.449Z",
+      "projectSha256": "11beec356dda3a7481f5112d5c84afcec83f4b0d6d9b6c13e5ad2f5e50e02699",
+      "frame": [
+        168,
+        156
+      ],
+      "anchor": [
+        78,
+        150
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "24498799cae26532235db471f138bc79ff2b187d4cf52ebf4eb5bdb152ecb823"
+    },
+    {
+      "bank": "ribbonwild",
+      "kind": "paintedmacaw",
+      "atlas": "ribbonwild_paintedmacaw.png",
+      "project": "spr_mx4drfav_yjmqw",
+      "variant": null,
+      "updatedAt": "2026-12-01T07:33:26.659Z",
+      "projectSha256": "7d81c9a18c954d2e49eb7c9b61b3606c19fa174a59a10860e3818cde9483be4d",
+      "frame": [
+        168,
+        136
+      ],
+      "anchor": [
+        78,
+        130
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "a8d1a03b9256cd8af26ca5e9f68ccd6ee6524caae98cc6a0c18e187eacd5da3f"
     }
   ]
 }

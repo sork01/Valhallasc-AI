@@ -604,3 +604,33 @@ its forepaws walking in turn, so one forefoot is always planted. The old `sunwar
 `sunward_elite_redraw.py` and `make_sunward_sprites.py` routes now export and verify only the pinned sheets and refuse
 build/refresh. `sunward-slime-art` runs the shared SpriteMaker contract. Editable sources and review page: SpriteMaker
 `data/exports/sunward-20261201/`.
+
+## The Ribbonwild (2026-12-01, silent update)
+
+Owner: "do every NPC and enemy in ribbonwild", with sharp sprites. The Ribbon Gecko, Balloon Beetle, Painted Macaw,
+Jesterling and the elites The Parade Gryphon, The Masquerade Colossus and The Whorlshell are pinned SpriteMaker projects
+in the `ribbonwild` and `ribbonelites` banks, bringing the registry to 178 sheets from 175 projects and 173 sequential
+walk cycles. No version bump or release note. World data and stats are unchanged, and the three older villager entries in
+`ribbonwild.txt` are untouched. `es_foe_17` stands in the zone but borrows raid art.
+
+The enemies are drawn at the Obsidian Orrery's resolution, so each gets a new native frame with 10 fps clips (width x
+height, anchor): ribbongecko 192x104 (88,98), balloonbeetle 168x156 (78,150), paintedmacaw 168x136 (78,130), jesterling
+168x144 (74,138), paradegryphon 192x170 (88,164), maskcolossus 192x172 (84,166), whorlshell 192x160 (92,154). Health-bar
+tops: gecko 31->65, beetle 90->140, macaw 68->110, jesterling 76->115, gryphon 73->139, colossus 88->165, whorlshell
+76->123.
+
+**Draw scales (owner's choice).** At the earlier `field.js` scales the Colossus would have stood about 115% of the
+900-unit view and the Gryphon 87%. The owner chose lower scales: gecko 1.65->1.15, beetle 1.8->1.25, macaw 1.75->1.2,
+jesterling 1.7->1.2, gryphon 2.7->1.65, colossus 3.0->1.65. The Whorlshell stays at 1.5. Health-bar height on the view
+(top x scale x 2.1): Colossus about 64%, Gryphon 54%, Whorlshell 43%, Beetle 41%, Jesterling 32%, Macaw 31%, Gecko 17%.
+
+All seven face east. Palettes follow the earlier art. Only the Balloon Beetle flies: every idle, walk, attack and hurt
+key stays at least 12 px above the anchor row. The legless Whorlshell creeps on a rippling sole. The Jesterling and the
+Colossus keep torso and both arms facing the head's way (their build folder's `facing.mjs` guards it).
+`ribbonwild_slime_redraw.py` (and so `make_ribbonwild_sprites.py`) and `ribbon_elite_redraw.py` export and verify only
+the pinned sheets and refuse build/refresh. `ribbonwild-slime-art` runs the shared SpriteMaker contract.
+`rollback_ribbonwild_art.py` restores pre-SpriteMaker art and was not run. Townsfolk: `docs/spritemaker-npcs.md`.
+Editable sources and review page: SpriteMaker `data/exports/ribbonwild-20261201/`.
+
+Known limits: walk loops were reviewed as still keys; long strike effects are compressed at the frame edge; with the hero
+right below the Colossus its crown can leave the view.

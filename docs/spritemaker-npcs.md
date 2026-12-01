@@ -457,3 +457,16 @@ art; no look authors one). Hettie Cobb and the three outpost traders lose the bo
 what their looks say. The Meeting Stones and mailboxes are not people. The procedural-Spirit-Guide control moved from
 `spirit_guide_20_0` to `spirit_guide_21_0` (Ribbonwild). Editable sources: SpriteMaker
 `data/exports/sunward-npcs-20261201/`.
+
+## The Ribbonwild (2026-12-01, silent update)
+
+Fifteen new designs (humans, as in the earlier art): six people at Jubilee Crossroads and three at each of the three
+outposts (Bunting, Tassel and Garland); the Travel Masters, Spirit Guides and Fisher reuse the Greenmeadow designs. With
+Sunward Vale that makes 383 designs and 538 placements. Skin and hair follow the authored look and cloth the NPC colour.
+The six Jubilee folk share one look and colour, so hair, headwear, coat, second colour and prop tell them apart, and each
+court wears its own rosette (Jubilee pink, teal and violet; Bunting rose; Tassel violet; Garland gold). Headwear follows
+each person's current drawing. Only the Rest-Warden Ruben Marigold is bearded (named art; no look authors one). Jasper
+Gleam and the three outpost traders lose the borrowed merchant beard and turban and wear what their looks say (Jasper a
+feather cap, the traders nothing). Meeting Stones and mailboxes are not people. The three villager entries sharing
+`ribbonwild.txt` are unchanged. The procedural-Spirit-Guide control moved from `spirit_guide_21_0` to
+`spirit_guide_22_0` (Tanglecrown). Editable sources: SpriteMaker `data/exports/ribbonwild-npcs-20261201/`.
