@@ -11955,6 +11955,312 @@
       },
       "walkCycle": true,
       "atlasSha256": "b5e5418affe3dd9bb6797c104794f701dedd90630805c298cf763cc152f0a890"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "astro_gearling",
+      "atlas": "cathedral_astro_gearling.png",
+      "project": "spr_mx4y5aka_e6aqy",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:04:06.185Z",
+      "projectSha256": "a9c86e02bf0372f44419fe384ce67b0dee566b87d3cac09088f62f0590704351",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "010511f349605c110817415cca8cf86831933a91b3d5578a50ed95640ce9ab39"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "astro_starling",
+      "atlas": "cathedral_astro_starling.png",
+      "project": "spr_mx4y5auo_i49wz",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:04:06.580Z",
+      "projectSha256": "731888a3aa4c5289544ba765f2a9507846af28d671f8cbfd13ef8779290189f6",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "2de0de68fefe647d1c787f571d9ed8fd0489d029c3e5f07a87ca0b919167b254"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "astro_sentinel",
+      "atlas": "cathedral_astro_sentinel.png",
+      "project": "spr_mx4y5b5p_aa6zi",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:17:13.687Z",
+      "projectSha256": "d081664763951f4b56450ba7d16dc415bfa03ba2dffaa8a6f0db8301775f3fef",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "b3f6884d023191e5c268b3cc383c379c6d26485dca8901f04725726d55af72b5"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "astro_warden",
+      "atlas": "cathedral_astro_warden.png",
+      "project": "spr_mx4y5bfe_dzx2g",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:04:07.284Z",
+      "projectSha256": "357b3f1d5c4eda6e2ef829f81d9cb19cd96d4e1d394ed6daf0cb5e118954c3d7",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "09597d9e07e38ea83d5f9a30202030c66cc27fd7f91f24804de535a31e977304"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "astro_navigator",
+      "atlas": "cathedral_astro_navigator.png",
+      "project": "spr_mx4y5bpb_3m4p8",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:04:07.663Z",
+      "projectSha256": "349d2c620fb850472143b439faa73d062c1d393430faa0fa7c071c9baedccd7b",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "bdb18c583466b2604fd124ce28c5a1042791e0068ee14cd3418ac448d929db36"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "astro_axis",
+      "atlas": "cathedral_astro_axis.png",
+      "project": "spr_mx4y5c02_tgn7s",
+      "variant": null,
+      "updatedAt": "2026-12-01T17:04:08.161Z",
+      "projectSha256": "8aaf13ddaaf5e4b56003203d935f6f8334a56cdf9c2054f13822135174eab7e7",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "fed031abc7a78ceb7909411d63984da40cd84e97967539800022c643c35ff7cf"
     }
   ]
 }

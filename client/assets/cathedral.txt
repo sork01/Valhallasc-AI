@@ -235,12 +235,12 @@
     "seed_warden": "spr_mx4tp2r8_swq3j",
     "seed_germinator": "spr_mx4tp34i_qqdi3",
     "seed_worldseed": "spr_mx4tp3ip_jjox0",
-    "astro_gearling": "fedc88bf48d85116",
-    "astro_starling": "b205896238d7dab4",
-    "astro_sentinel": "09e9dbd031298814",
-    "astro_warden": "69c4be21bec843b9",
-    "astro_navigator": "f95bd925aad9ed50",
-    "astro_axis": "26468296452d64a5",
+    "astro_gearling": "spr_mx4y5aka_e6aqy",
+    "astro_starling": "spr_mx4y5auo_i49wz",
+    "astro_sentinel": "spr_mx4y5b5p_aa6zi",
+    "astro_warden": "spr_mx4y5bfe_dzx2g",
+    "astro_navigator": "spr_mx4y5bpb_3m4p8",
+    "astro_axis": "spr_mx4y5c02_tgn7s",
     "thunder_spark": "8ad51bbeda9d8429",
     "thunder_ray": "853b78ef204b839c",
     "thunder_guard": "4c1fa519a8e66044",
@@ -383,12 +383,12 @@
     "seed_warden": 122,
     "seed_germinator": 145,
     "seed_worldseed": 155,
-    "astro_gearling": 42,
-    "astro_starling": 59,
-    "astro_sentinel": 58,
-    "astro_warden": 64,
-    "astro_navigator": 58,
-    "astro_axis": 66,
+    "astro_gearling": 86,
+    "astro_starling": 105,
+    "astro_sentinel": 112,
+    "astro_warden": 127,
+    "astro_navigator": 117,
+    "astro_axis": 150,
     "thunder_spark": 63,
     "thunder_ray": 102,
     "thunder_guard": 61,
@@ -2374,6 +2374,42 @@
       "updatedAt": "2026-12-01T15:27:49.604Z",
       "name": "Valhalla The Rain Crown — Rain Crown Redraw (176×172)",
       "variant": null
+    },
+    "astro_gearling": {
+      "id": "spr_mx4y5aka_e6aqy",
+      "updatedAt": "2026-12-01T17:04:06.185Z",
+      "name": "Valhalla Brass Gearling — Sunken Astrolabe Redraw (176×172)",
+      "variant": null
+    },
+    "astro_starling": {
+      "id": "spr_mx4y5auo_i49wz",
+      "updatedAt": "2026-12-01T17:04:06.580Z",
+      "name": "Valhalla Fallen Starling — Sunken Astrolabe Redraw (176×172)",
+      "variant": null
+    },
+    "astro_sentinel": {
+      "id": "spr_mx4y5b5p_aa6zi",
+      "updatedAt": "2026-12-01T17:17:13.687Z",
+      "name": "Valhalla Orrery Sentinel — Sunken Astrolabe Redraw (176×172)",
+      "variant": null
+    },
+    "astro_warden": {
+      "id": "spr_mx4y5bfe_dzx2g",
+      "updatedAt": "2026-12-01T17:04:07.284Z",
+      "name": "Valhalla Meridian Warden — Sunken Astrolabe Redraw (176×172)",
+      "variant": null
+    },
+    "astro_navigator": {
+      "id": "spr_mx4y5bpb_3m4p8",
+      "updatedAt": "2026-12-01T17:04:07.663Z",
+      "name": "Valhalla The Lost Navigator — Sunken Astrolabe Redraw (176×172)",
+      "variant": null
+    },
+    "astro_axis": {
+      "id": "spr_mx4y5c02_tgn7s",
+      "updatedAt": "2026-12-01T17:04:08.161Z",
+      "name": "Valhalla Axis of the Buried Sky — Sunken Astrolabe Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2447,6 +2483,12 @@
     "rain_crown_guard": true,
     "rain_crown_gatekeeper": true,
     "rain_crown_sibyl": true,
-    "rain_crown_sovereign": true
+    "rain_crown_sovereign": true,
+    "astro_gearling": true,
+    "astro_starling": true,
+    "astro_sentinel": true,
+    "astro_warden": true,
+    "astro_navigator": true,
+    "astro_axis": true
   }
 }

@@ -557,3 +557,12 @@ and a knotted teal sweatband. That makes 490 designs and 679 placements. The tem
 stands in the Tanglecrown and belongs to that batch; the Meeting Stone is not a person. Editable source: SpriteMaker
 `data/exports/rain-crown-npcs-20261201/`.
 
+
+## The Sunken Astrolabe (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_34`), is **human** (owner's answer) and has a design of
+their own: authored skin, brown hair, bald, no beard, rust sleeves in the NPC cloth colour, a navy instrument-maker's
+apron with a brass star badge, a rolled star chart at the hip, a spare brass great wheel and a steel meridian ring on a
+back frame, a brass gear hammer with a turquoise hub stone and a headband with a loupe pushed up off the brow. That makes
+491 designs and 680 placements. The Astrolabe seer stands in the Lapis Erg and belongs to that zone's batch; the Meeting
+Stone is not a person. Editable source: SpriteMaker `data/exports/sunken-astrolabe-npcs-20261201/`.

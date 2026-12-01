@@ -777,3 +777,19 @@ fixed boss health bar when the hero stands just below it. `raincrown_slime_redra
 pinned sheets and refuses build/refresh. Editable sources: SpriteMaker `data/exports/rain-crown-20261201/` (build kit in
 `build/`).
 
+
+## The Sunken Astrolabe (2026-12-01, silent update)
+
+Six enemies of zone 34 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and
+clip rates 6/10/12/10/8): Brass Gearling, Fallen Starling, Orrery Sentinel, Meridian Warden, The Lost Navigator and Axis
+of the Buried Sky. The Starling and the Axis fly (at least 12 px above the floor in living keys). The torso and both arms
+of the Sentinel, Warden and Navigator face the way the head does. The Axis's ring arcs pass outside its face. The zone has
+no boss helpers and no other kind borrows these six atlases. That makes 241 enemy sheets from 238 projects and 236 walk
+cycles.
+
+The art is drawn at the sharper dungeon resolution. **Draw scales (owner's choice, from a size comparison picture):** five
+draw below the bank's `stats × 0.72` rule, Starling 1.08→0.95, Sentinel 1.30→1.05, Warden 1.58→1.2, Navigator
+1.66→1.3, Axis 2.02→1.35 (one line in `field.js`; stats and the server are unchanged). The Gearling keeps 0.9 and so
+stands about twice as tall on screen as before. A large enemy's head can still pass behind the fixed boss health bar when
+the hero stands just below it. `astrolabe_slime_redraw.py` exports and verifies only the pinned sheets and refuses
+build/refresh. Editable sources: SpriteMaker `data/exports/sunken-astrolabe-20261201/` (build kit in `build/`).

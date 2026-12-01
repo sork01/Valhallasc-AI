@@ -15490,6 +15490,36 @@
       "zones": [
         32
       ]
+    },
+    {
+      "key": "astrolabe_dungeon_repair_34",
+      "design": "spritemaker_astrolabe_dungeon_repair_34",
+      "project": "spr_mx4yj4bc_pbj4a",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T17:14:50.934Z",
+      "projectSha256": "153ddba6d91919bc14bfadd768056191435b1f9bfd6c951ba4280cc45785f4ab",
+      "atlasRgbaSha256": "bacf10a624bd88c54edd280507b5a08e88ca19f6b90e91ba6490534ea4013992",
+      "npcIds": [
+        "dungeon_repair_34"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        34
+      ]
     }
   ]
 }
