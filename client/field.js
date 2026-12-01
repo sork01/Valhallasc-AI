@@ -1373,6 +1373,8 @@
   for (const [kind, scale] of Object.entries({ eye_lenswarden: 1.25, eye_undertide: 1.25, eye_unblinking: 1.35 })) SLIME[kind].scale = scale;
   // The Elder Hollow bosses too: the Heart of the Elder fits the view below the 2.02 its stats would give (owner).
   for (const [kind, scale] of Object.entries({ elder_gatekeeper: 1.25, elder_matron: 1.25, elder_heart: 1.5 })) SLIME[kind].scale = scale;
+  // The Pavilion's bosses and Silkguard draw below stats x .72, so their sharper art stays on screen (owner).
+  for (const [kind, scale] of Object.entries({ pavilion_silkguard: 1, pavilion_mirror: 1.25, pavilion_weaver: 1.25, pavilion_sovereign: 1.35 })) SLIME[kind].scale = scale;
   const VAULT_KINDS = ['thrall', 'archer', 'acolyte', 'gatewarden', 'choir', 'colossus', 'hollowking'], BOSS_KINDS = [...VAULT_KINDS.slice(3), 'tideglass_heron','hourpetal_stag','moonskein_weaver','moonwell_echo', ...CATHEDRAL_ENEMIES.filter(e => e.boss).map(e => e.kind)];
   // Grey at five levels below, green at equal level, yellow in between green and red (six above).
   const levelColor = (level, playerLevel = hero?.level || 1) => {

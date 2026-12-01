@@ -15429,6 +15429,36 @@
       "zones": [
         30
       ]
+    },
+    {
+      "key": "thousandfold_dungeon_repair_31",
+      "design": "spritemaker_thousandfold_dungeon_repair_31",
+      "project": "spr_mx4raoon_pl42j",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T13:52:20.107Z",
+      "projectSha256": "cc126a9dadc41499694c363f1deff5d41bb9d304fc2fedb81b1796fc020b3791",
+      "atlasRgbaSha256": "e96ad56a8ed9650dba2935b7d6c344f49ee97b9365f3ee6cc19c0b64862986cc",
+      "npcIds": [
+        "dungeon_repair_31"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        31
+      ]
     }
   ]
 }
