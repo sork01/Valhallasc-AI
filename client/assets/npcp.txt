@@ -841,7 +841,9 @@
     "spritemaker_astrolabe_dungeon_repair_34": "spr_mx4yj4bc_pbj4a",
     "spritemaker_blooming_dungeon_repair_36": "spr_mx50482q_bvptc",
     "spritemaker_solar_dungeon_repair_37": "spr_mx52geil_6u4p1",
-    "spritemaker_thunderheart_dungeon_repair_35": "spr_mx4yj7zq_l84ki"
+    "spritemaker_thunderheart_dungeon_repair_35": "spr_mx4yj7zq_l84ki",
+    "spritemaker_blackhour_null_witness": "spr_mx56wvtx_sajno",
+    "spritemaker_blackhour_dungeon_repair_44": "spr_mx56wvvr_srhji"
   },
   "designs": {
     "sentinel": {
@@ -16812,6 +16814,42 @@
         "cloth2": "#b96e45",
         "cloth3": "#c48563"
       }
+    },
+    "spritemaker_blackhour_null_witness": {
+      "general": false,
+      "name": "Eydis, the Missing Minute",
+      "materials": {
+        "skin0": "#7c676a",
+        "skin1": "#a4888c",
+        "skin2": "#c8a6ab",
+        "skin3": "#d3b8bc",
+        "hair0": "#3c3447",
+        "hair1": "#594d6b",
+        "hair2": "#77678e",
+        "hair3": "#a095b0",
+        "cloth0": "#524368",
+        "cloth1": "#7f68a2",
+        "cloth2": "#b694e8",
+        "cloth3": "#c2a5ec"
+      }
+    },
+    "spritemaker_blackhour_dungeon_repair_44": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#c48563"
+      }
     }
   },
   "tops": {
@@ -17627,7 +17665,9 @@
     "spritemaker_astrolabe_dungeon_repair_34": 73,
     "spritemaker_blooming_dungeon_repair_36": 73,
     "spritemaker_solar_dungeon_repair_37": 73,
-    "spritemaker_thunderheart_dungeon_repair_35": 74
+    "spritemaker_thunderheart_dungeon_repair_35": 74,
+    "spritemaker_blackhour_null_witness": 82,
+    "spritemaker_blackhour_dungeon_repair_44": 73
   },
   "bounds": {
     "sentinel": [
@@ -22507,6 +22547,18 @@
       16,
       74,
       91
+    ],
+    "spritemaker_blackhour_null_witness": [
+      29,
+      8,
+      72,
+      91
+    ],
+    "spritemaker_blackhour_dungeon_repair_44": [
+      22,
+      17,
+      73,
+      91
     ]
   },
   "sourceHistory": {
@@ -23197,7 +23249,9 @@
     "dungeon_repair_34": "spritemaker_astrolabe_dungeon_repair_34",
     "dungeon_repair_36": "spritemaker_blooming_dungeon_repair_36",
     "dungeon_repair_37": "spritemaker_solar_dungeon_repair_37",
-    "dungeon_repair_35": "spritemaker_thunderheart_dungeon_repair_35"
+    "dungeon_repair_35": "spritemaker_thunderheart_dungeon_repair_35",
+    "null_witness": "spritemaker_blackhour_null_witness",
+    "dungeon_repair_44": "spritemaker_blackhour_dungeon_repair_44"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -26163,6 +26217,18 @@
       "updatedAt": "2026-12-01T17:14:55.712Z",
       "sourceSha256": "c8750a601cca6a22cdc78d750e77e62901bd6ef4113f4a5ad8295d8f0c72dbdb",
       "atlasSha256": "130968847898b9ca9a91ae45ecfa6d605d11231bc381f7c322b5f2593556918d"
+    },
+    "spritemaker_blackhour_null_witness": {
+      "id": "spr_mx56wvtx_sajno",
+      "updatedAt": "2026-12-01T21:09:30.047Z",
+      "sourceSha256": "1016e05fc43c9da826b4fc4727d31d8eaab5c4a2517a55f8d346cca48b6f3a97",
+      "atlasSha256": "0d121d0daef74c635f76f0ca63afb9264f1f5931bcb4447b13915901326f8d7b"
+    },
+    "spritemaker_blackhour_dungeon_repair_44": {
+      "id": "spr_mx56wvvr_srhji",
+      "updatedAt": "2026-12-01T21:09:30.111Z",
+      "sourceSha256": "37adfeffb85a28e4274997a44e788d2a220d39d3eb51ecac908acf0fc5cef5d7",
+      "atlasSha256": "1183015996f939b1c4f2d3c7133b4cb6bfb2ff6eb76a02f5c89ae9747db890dd"
     }
   }
 }

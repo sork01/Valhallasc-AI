@@ -1,81 +1,92 @@
 #!/usr/bin/env python3
-"""Exported metal/current semantics, physical corpse volume and preservation."""
-import hashlib,json,os,sys
-# Release-gate only: these compare against the pre-slice backup, which cannot hold once later art slices have shipped.
-GATE = __import__('os').environ.get('SLICE_RELEASE_GATE') == '1'
+"""Check material-specific deaths in the exported Black Hour Foundry atlases, independently of the model renderer.
+
+MUTATE_KIND=<kind> replaces that kind's death with its idle key in memory and must fail.
+"""
+import json
+import os
 from pathlib import Path
+import sys
 import numpy as np
 from PIL import Image
-ROOT=Path(__file__).resolve().parents[1]
-BACKUP=Path('/media/raid/valhallasc-data/foundry-slime-original-20261111')
-sys.path.insert(0,str(ROOT/'scripts'))
-import foundry_slime_redraw as R
-from rollback_foundry_art import without_foundry
-meta=json.loads(R.MANIFEST.read_text())
-base=json.loads((BACKUP/'client/assets/cathedral.txt').read_text())
-checks=0
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import kindframe
+
+# The material ramps of the pinned SpriteMaker sources (see their scripts).
+IRON = ['#06060b', '#12131c', '#222434', '#363a52', '#545a7a', '#8c93b4']
+NVIO = ['#0e0420', '#220a48', '#3c1678', '#5c2aa8', '#8a50dc', '#cfa8ff']
+BRONZE = ['#1e0b04', '#46200a', '#7a4214', '#ae6a22', '#da9a3c', '#ffd88a']
+PEARL = ['#262640', '#5e6084', '#9a9ec0', '#cdd2e8', '#eef0fa']
+# glows: cyan plasma, violet dead current and hot furnace acid (their rims, bodies and hearts)
+TEAL_GLOW = ['#08948c', '#2cf2d8', '#defff8']
+VIO_GLOW = ['#4a14b8', '#a86cff', '#f2e6ff']
+ACID_HOT = ['#8a9c0c', '#fbffd0']
+
+meta = json.loads((ROOT / 'client/assets/cathedral.txt').read_text())
+checks = 0
+FLYING = ('null_coil', 'null_conductor')
+FRAMES = {'null_breaker': (192, 160, 76, 152)}
 
 
-def check(value,label):
+def check(value, label):
     global checks
-    assert value,label
-    checks+=1
+    assert value, label
+    checks += 1
     print(f'{checks}: {label}')
 
 
-def cell(kind,clip,n):
-    w,h,_,_=R.kindframe.frame_of(meta,kind)
-    row=meta['clips'][clip]['row']
-    return np.array(Image.open(R.atlas_path(kind)).convert('RGBA').crop((n*w,row*h,(n+1)*w,(row+1)*h)))
+def cell(kind, clip, n):
+    if os.environ.get('MUTATE_KIND') == kind and clip == 'die':
+        clip, n = 'idle', 0
+    w, h, _, _ = kindframe.frame_of(meta, kind)
+    atlas = Image.open(ROOT / f'client/assets/cathedral_{kind}.png').convert('RGBA')
+    row = meta['clips'][clip]['row']
+    return np.array(atlas.crop((n * w, row * h, (n + 1) * w, (row + 1) * h)))
 
 
-def material(im,ramp):
-    colors=np.array([list(bytes.fromhex(R.PALETTE[i][1:])) for i in ramp])
-    return (im[:,:,None,:3]==colors).all(-1).any(-1)&(im[:,:,3]>0)
+def material(im, ramp):
+    colors = np.array([list(bytes.fromhex(c[1:])) for c in ramp])
+    return (im[:, :, None, :3] == colors).all(-1).any(-1) & (im[:, :, 3] > 0)
+
+
+def area(im, *ramps):
+    return int(sum(material(im, r).sum() for r in ramps))
 
 
 def bounds(mask):
-    y,x=np.nonzero(mask)
-    assert len(y),'material vanished'
-    return int(x.min()),int(y.min()),int(x.max()),int(y.max())
+    ys, xs = np.nonzero(mask)
+    assert len(ys), 'Material vanished'
+    return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
 
 
-if GATE: check(without_foundry(meta)==without_foundry(base),'all 140 unrelated Cathedral kinds and other manifest fields preserved')
-hashes=json.loads((BACKUP/'manifest.txt').read_text())['unrelatedPngs']
-if GATE: check(all(hashlib.sha256((R.ASSETS/name).read_bytes()).hexdigest()==digest for name,digest in hashes.items()),f'all {len(hashes)} unrelated native PNGs unchanged')
-selected=os.environ.get('FOUNDRY_MATERIAL_KINDS',','.join(R.KINDS)).split(',')
-assert selected and all(k in R.KINDS for k in selected)
-for kind in selected:
-    w,h,ax,ay=R.kindframe.frame_of(meta,kind)
-    check((w,h,ax,ay)==R.kind_frame(kind),f'{kind}: declared frame and anchor')
-    attacks=[cell(kind,'attack',n) for n in range(8)]
-    deaths=[cell(kind,'die',n) for n in range(8)]
-    check(len({im.tobytes() for im in attacks})==len({im.tobytes() for im in deaths})==8,f'{kind}: eight distinct attacks and deaths')
-    lows=[bounds(im[:,:,3]>0)[3] for im in deaths]
-    check(lows[-1]==ay and all(a<=b for a,b in zip(lows,lows[1:])),f'{kind}: death grounded or descends monotonically')
-    idle,dead=cell(kind,'idle',0),deaths[-1]
-    if os.environ.get('MUTATE_MATERIAL')==kind:dead=idle.copy()
-    check(material(idle,R.CURRENT).sum()>8 and material(dead,R.CURRENT).sum()==0,f'{kind}: current and illuminated facial apertures shut off')
-    metal=R.IRON+R.AMETHYST+R.GOLD
-    check(material(dead,metal).sum()>material(idle,metal).sum()*.65,f'{kind}: forged metal retains solid mass, never melts or dissipates')
-    # Material orientation and mechanism checks differ by the machine's anatomy.
-    ib,db=bounds(idle[:,:,3]>0),bounds(dead[:,:,3]>0)
-    if kind=='null_hauler':
-        check(abs(db[0]-ib[0])>=8 and abs(db[2]-ib[2])>=4,'Hauler: kiln and attached exhaust stacks tip off the four piston legs')
-        check(material(dead,R.IRON).sum()>500,'Hauler: ribs, stacks, head and feet remain iron')
-    elif kind=='null_breaker':
-        check(db[3]-db[1]<(ib[3]-ib[1])*.85,'Breaker: legs buckle and armoured body and axe lie sideways')
-        check(material(dead,R.GOLD).sum()>50,'Breaker: physical pendulum shaft and counterweight remain')
-    elif kind=='null_coil':
-        check(db[2]-db[0]<(ib[2]-ib[0])*.90,'Coil: organ-pipe array rotates onto its side')
-        check(material(attacks[4],R.CURRENT).sum()>material(idle,R.CURRENT).sum()*1.3,'Coil: current lashes extend from the terminal array during the strike')
-    elif kind=='null_bell':
-        check(db[3]-db[1]<(ib[3]-ib[1])*.88,'Vark: cast bell rolls sideways and legs fold')
-        check(material(dead,R.AMETHYST).sum()>material(idle,R.AMETHYST).sum()*.65,'Vark: solid bell crown and skirt remain after the clapper darkens')
-    elif kind=='null_conductor':
-        check(db[3]-db[1]<(ib[3]-ib[1])*.75 and db[2]-db[0]>ib[2]-ib[0],'Iona: mask, gear halo and articulated current arms settle sideways')
-        check(material(attacks[4],R.CURRENT).sum()>material(idle,R.CURRENT).sum(),'Iona: six-arm cast carries visible current along connected appendages')
+# kind: (materials that must survive the fall, the share of their idle area they keep, what they are)
+KEEP = {
+    'null_hauler': ([(NVIO,), (BRONZE,)], [.65, .40], 'violet kiln and its brass bands'),
+    'null_breaker': ([(NVIO,), (IRON,), (BRONZE,)], [.65, .70, .40], 'violet plates, black iron and brass'),
+    'null_coil': ([(BRONZE,), (NVIO,)], [.50, .25], 'brass bands and the violet cabinet'),
+    'null_bell': ([(NVIO,), (BRONZE,)], [.65, .30], 'the violet-cast bell and its brass bands'),
+    'null_conductor': ([(PEARL,), (NVIO,)], [.50, .15], 'the pale mask and the coat settled in folds'),
+    'null_hour': ([(IRON,), (PEARL,)], [.50, .90], 'the black iron drum and the loose hands'),
+}
+for kind, (groups, shares, label) in KEEP.items():
+    idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
+    w, h, ax, ay = kindframe.frame_of(meta, kind)
+    check((w, h, ax, ay) == FRAMES.get(kind, (176, 172, 88, 164)), f'{kind}: {w}x{h} frame and ({ax}, {ay}) anchor')
+    for ramps, share in zip(groups, shares):
+        ratio = area(dead, *ramps) / area(idle, *ramps)
+        check(ratio > share, f'{kind}: {label} stays solid ({ratio:.2f} > {share})')
+    check(area(idle, TEAL_GLOW, VIO_GLOW, ACID_HOT) > 40 and area(dead, TEAL_GLOW, VIO_GLOW, ACID_HOT) == 0,
+          f'{kind}: plasma, dead current and furnace glow go out')
+    lows = [bounds(cell(kind, 'die', n)[:, :, 3] > 0)[3] for n in range(8)]
+    if kind in FLYING:
+        idle_low = bounds(idle[:, :, 3] > 0)[3]
+        check(idle_low <= ay - 12, f'{kind}: hovers well above anchor row {ay} (lowest {idle_low})')
+        check(lows[0] < ay and lows[-1] == ay and all(a <= b for a, b in zip(lows, lows[1:])),
+              f'{kind}: falls from its hover onto the floor and stays down ({lows})')
     else:
-        check(abs(db[0]-ib[0])>12 and db[2]-db[0]<(ib[2]-ib[0])*.9,'Thirteenth Hour: clock chassis rolls and limbs fold into its fallen case')
-        check(material(dead,R.GOLD).sum()>50,'Thirteenth Hour: physical hour marks and gear teeth survive shutdown')
-print(f'foundry-materials: {checks} checks')
+        check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 30 and lows[-1] == ay,
+              f'{kind}: collapses into a low heap on the floor')
+
+print(f'foundry-materials: {checks} checks passed')

@@ -15610,6 +15610,66 @@
       "zones": [
         35
       ]
+    },
+    {
+      "key": "blackhour_null_witness",
+      "design": "spritemaker_blackhour_null_witness",
+      "project": "spr_mx56wvtx_sajno",
+      "name": "Eydis, the Missing Minute",
+      "updatedAt": "2026-12-01T21:09:30.047Z",
+      "projectSha256": "1016e05fc43c9da826b4fc4727d31d8eaab5c4a2517a55f8d346cca48b6f3a97",
+      "atlasRgbaSha256": "fffd5178d620f93d259ba673ffe2b6569d7dd543403717ea0232da8ed29493e0",
+      "npcIds": [
+        "null_witness"
+      ],
+      "materials": {
+        "skin0": "#7c676a",
+        "skin1": "#a4888c",
+        "skin2": "#c8a6ab",
+        "skin3": "#d3b8bc",
+        "hair0": "#3c3447",
+        "hair1": "#594d6b",
+        "hair2": "#77678e",
+        "hair3": "#a095b0",
+        "cloth0": "#524368",
+        "cloth1": "#7f68a2",
+        "cloth2": "#b694e8",
+        "cloth3": "#c2a5ec"
+      },
+      "spirit": false,
+      "zones": [
+        44
+      ]
+    },
+    {
+      "key": "blackhour_dungeon_repair_44",
+      "design": "spritemaker_blackhour_dungeon_repair_44",
+      "project": "spr_mx56wvvr_srhji",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T21:09:30.111Z",
+      "projectSha256": "37adfeffb85a28e4274997a44e788d2a220d39d3eb51ecac908acf0fc5cef5d7",
+      "atlasRgbaSha256": "9386fd9d3937710f0ff7c78ce9bea099bd8479b7770f0c1b3d2eef085d9037a9",
+      "npcIds": [
+        "dungeon_repair_44"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#c48563"
+      },
+      "spirit": false,
+      "zones": [
+        44
+      ]
     }
   ]
 }

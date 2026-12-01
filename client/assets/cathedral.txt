@@ -295,12 +295,12 @@
     "keel_cargomaw": "spr_mx3ccfnf_x129d",
     "keel_bosun": "spr_mx3ccgfj_g6757",
     "keel_captain": "spr_mx3cchcm_qp7eb",
-    "null_hauler": "4fe1c5e26eb58f13",
-    "null_breaker": "061f884379fa4fd7",
-    "null_coil": "86e4febf8ac3bafe",
-    "null_bell": "1a0c2717bc6fc677",
-    "null_conductor": "145fefb59b0e4ffc",
-    "null_hour": "42f2c63de6f74f4f",
+    "null_hauler": "spr_mx56tifx_l90ns",
+    "null_breaker": "spr_mx56tio9_gsgta",
+    "null_coil": "spr_mx56tiyt_fdly2",
+    "null_bell": "spr_mx56tj4k_8c4ab",
+    "null_conductor": "spr_mx56tjb0_24zk2",
+    "null_hour": "spr_mx56tjgv_u7dkt",
     "ew_ashback": "spr_mx3odstu_8gyav",
     "ew_glasswing": "spr_mx3odt3w_7n03z",
     "ew_slagjaw": "spr_mx3odt95_3hy9f",
@@ -443,12 +443,12 @@
     "keel_cargomaw": 107,
     "keel_bosun": 94,
     "keel_captain": 93,
-    "null_hauler": 70,
-    "null_breaker": 60,
-    "null_coil": 74,
-    "null_bell": 74,
-    "null_conductor": 77,
-    "null_hour": 71,
+    "null_hauler": 143,
+    "null_breaker": 130,
+    "null_coil": 154,
+    "null_bell": 152,
+    "null_conductor": 158,
+    "null_hour": 149,
     "ew_ashback": 80,
     "ew_glasswing": 143,
     "ew_slagjaw": 91,
@@ -2524,6 +2524,42 @@
       "updatedAt": "2026-12-01T17:03:41.128Z",
       "name": "Valhalla Heart of the Stormgate — Thunderheart Redraw (176×172)",
       "variant": null
+    },
+    "null_hauler": {
+      "id": "spr_mx56tifx_l90ns",
+      "updatedAt": "2026-12-01T21:06:52.996Z",
+      "name": "Valhalla Kilnback Hauler — Black Hour Foundry Redraw (176×172)",
+      "variant": null
+    },
+    "null_breaker": {
+      "id": "spr_mx56tio9_gsgta",
+      "updatedAt": "2026-12-01T21:06:53.377Z",
+      "name": "Valhalla Pendulum Breaker — Black Hour Foundry Redraw (192×160)",
+      "variant": null
+    },
+    "null_coil": {
+      "id": "spr_mx56tiyt_fdly2",
+      "updatedAt": "2026-12-01T21:06:53.584Z",
+      "name": "Valhalla Coil Cathedral — Black Hour Foundry Redraw (176×172)",
+      "variant": null
+    },
+    "null_bell": {
+      "id": "spr_mx56tj4k_8c4ab",
+      "updatedAt": "2026-12-01T21:06:53.815Z",
+      "name": "Valhalla Vark, the Twelve-Ton Bell — Black Hour Foundry Redraw (176×172)",
+      "variant": null
+    },
+    "null_conductor": {
+      "id": "spr_mx56tjb0_24zk2",
+      "updatedAt": "2026-12-01T21:06:54.026Z",
+      "name": "Valhalla Iona, Mistress of the Dead Current — Black Hour Foundry Redraw (176×172)",
+      "variant": null
+    },
+    "null_hour": {
+      "id": "spr_mx56tjgv_u7dkt",
+      "updatedAt": "2026-12-01T21:06:54.243Z",
+      "name": "Valhalla The Thirteenth Hour — Black Hour Foundry Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2622,6 +2658,12 @@
     "thunder_guard": true,
     "thunder_conductor": true,
     "thunder_bastion": true,
-    "thunder_heart": true
+    "thunder_heart": true,
+    "null_hauler": true,
+    "null_breaker": true,
+    "null_coil": true,
+    "null_bell": true,
+    "null_conductor": true,
+    "null_hour": true
   }
 }

@@ -847,3 +847,19 @@ Editable sources: SpriteMaker `data/exports/thunderheart-20261201/` (build kit i
 ## Near shoulder and arm of the humanoid models (2026-12-01)
 
 Eleven humanoid dungeon enemies (Crucible Guard, Ashwarden, Heliomancer, Cinderling, Orrery Sentinel, Meridian Warden, Vineglass Guardian, Thornkeeper, Slatebound Guard, Storm Conductor, Thunder Bastion) were redrawn so the character's right (near) shoulder moves with the arm and the elbow bends naturally. In the shared rig, `arm()` picks the near elbow below the shoulder-to-hand line (`elbowBelow`), the near shoulder root rolls 20% of the way to the hand (`armRoot`), and the shoulder piece is centred on that root through `padAt()` and drawn right after the arm, before the weapon. Far arms and death heaps are unchanged. `tests/spritemaker-arms.cjs` reads each living key's drawn arm back through a probe and asserts the elbow side, that the piece sits on the root and that the shoulder moves (`MUTATE_ARMS=elbow|roll|pad` must fail). Only these 11 kinds were re-exported.
+## The Black Hour Foundry (2026-12-01, silent update)
+
+Six enemies of zone 44 in the shared `cathedral` bank (east only; native 176×172 with anchor (88,164), the Pendulum Breaker
+192×160 with anchor (76,152), clip rates 6/10/12/10/8): Kilnback Hauler, Pendulum Breaker, Coil Cathedral, Vark the
+Twelve-Ton Bell, Iona the Mistress of the Dead Current and The Thirteenth Hour. Coil Cathedral and Iona hover (at least 12 px
+above the floor in living keys). The torso and both arms of the Hauler, Breaker, Vark, Iona and the Hour face the way the
+head does. The zone has no boss helpers and no other kind borrows these six atlases. That makes 266 enemy sheets from
+263 projects and 261 walk cycles.
+
+The art is drawn at the sharper dungeon resolution in black foundry iron, null violet casing, brass and acid yellow with
+cyan and violet current, all in a few bold two-tone shapes (a second, darker value family so violet never sits on violet).
+**Draw scales:** about twice as tall as the old art, so each kind draws below the old `null_` 1.9 / 2.6 rule and keeps about
+its old size on screen: null_hauler 1.0, null_breaker 1.0, null_coil 0.9, null_bell 1.3, null_conductor 1.2, null_hour 1.3 (one line in `field.js`; stats and the server are
+unchanged). `foundry_slime_redraw.py` exports and verifies only the pinned sheets and refuses build/refresh.
+Editable sources: SpriteMaker `data/exports/blackhour-20261201/` (build kit in `build/`).
+

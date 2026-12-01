@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const registry = JSON.parse(fs.readFileSync(path.join(root, 'scripts/spritemaker-enemies.json'))).entries;
 const cycles = registry.filter(e => e.walkCycle);
-assert.equal(cycles.length, 255, 'Every imported non-slime has a continuous locomotion loop');
+assert.equal(cycles.length, 261, 'Every imported non-slime has a continuous locomotion loop');
 const field = process.env.MUTATE_SPRITEMAKER_WALK ? execFileSync('git', ['show', '1bc47793:client/field.js'], { cwd: root, encoding: 'utf8' }) : fs.readFileSync(path.join(root, 'client/field.js'), 'utf8');
 const start = field.indexOf('  function slimeFrame('), end = field.indexOf('\n  function drawSlimeSprite', start);
 assert(start > 0 && end > start);
@@ -59,4 +59,4 @@ for (const e of registry) {
   assert.equal(select({ ...actor, hurtT: .2, state: 'lunge', hop: .2 }, 0)[0], 'hurt');
   assert.equal(select({ ...actor, state: 'lunge', st: .2, hop: .2 }, 0)[0], 'attack');
 }
-console.log('PASS: 255 editor walk cycles, 16,320 sequential game walk keys, stable bodies/grounded steps; slime hops and combat priority preserved');
+console.log('PASS: 261 editor walk cycles, 16,704 sequential game walk keys, stable bodies/grounded steps; slime hops and combat priority preserved');

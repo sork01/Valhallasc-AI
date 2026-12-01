@@ -1385,6 +1385,9 @@
   for (const [kind, scale] of Object.entries({ solar_emberling: .85, solar_sunmoth: .95, solar_crucible_guard: 1.15, solar_ashwarden: 1.3, solar_heliomancer: 1.3, solar_heart: 1.4, solar_cinder: 1.35 })) SLIME[kind].scale = scale;
   // The Thunderheart Gate: its sharper bosses and the Slatebound Guard draw below that rule too, so they fit the view (owner).
   for (const [kind, scale] of Object.entries({ thunder_guard: 1, thunder_conductor: 1.35, thunder_bastion: 1.35, thunder_heart: 1.55 })) SLIME[kind].scale = scale;
+  // The Black Hour Foundry: the sharper drawings are about twice as tall as the old ones, so every kind draws below the
+  // null_ 1.9 / 2.6 rule and keeps about its old size on screen.
+  for (const [kind, scale] of Object.entries({ null_hauler: 1.0, null_breaker: 1.0, null_coil: 0.9, null_bell: 1.3, null_conductor: 1.2, null_hour: 1.3 })) SLIME[kind].scale = scale;
   const VAULT_KINDS = ['thrall', 'archer', 'acolyte', 'gatewarden', 'choir', 'colossus', 'hollowking'], BOSS_KINDS = [...VAULT_KINDS.slice(3), 'tideglass_heron','hourpetal_stag','moonskein_weaver','moonwell_echo', ...CATHEDRAL_ENEMIES.filter(e => e.boss).map(e => e.kind)];
   // Grey at five levels below, green at equal level, yellow in between green and red (six above).
   const levelColor = (level, playerLevel = hero?.level || 1) => {
