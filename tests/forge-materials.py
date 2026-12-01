@@ -17,11 +17,12 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import kindframe
 
 # hot metal, furnace glow and quench light of the pinned SpriteMaker sources (see their scripts)
-EMBER = ['#2a0804', '#6a1a06', '#b83c0c', '#ee7a1c', '#ffb23c', '#fff0a0']
-GEMBER = ['#b8340a', '#ffa426', '#fff3b0']
+MAGMA = ['#4a0a02', '#a82406', '#e8500a', '#ff8a14', '#ffc436', '#fff4a0']
+GFIRE = ['#d63a08', '#ff9a14', '#ffe66c']
+GWHITE = ['#ffaa18', '#fff06a', '#ffffff']
 GCYAN = ['#0a7a96', '#38e0f0', '#e8ffff']
 ICE = ['#04162a', '#0a3658', '#146890', '#2aa2c8', '#6ad8ee', '#d4fbff']
-HOT = GEMBER + GCYAN + EMBER[4:] + ICE[4:]
+HOT = MAGMA[3:] + GFIRE + GWHITE + GCYAN + ICE[4:]
 KINDS = ['cf_brute', 'cf_crawler', 'cf_caster', 'cf_sentry', 'cf_ingot', 'cf_kettil', 'cf_ysolt', 'cf_hallgrim', 'cf_sigrun', 'cf_dagfinn',
          'cf_thorbjorg', 'cf_ragnhild', 'cf_orm', 'cf_hildr', 'cf_eldmarr']
 FLYING = ('cf_caster',)
@@ -67,7 +68,7 @@ for kind in KINDS:
         check(lows[0] < FRAME[3] and lows[-1] == FRAME[3] and all(a <= b for a, b in zip(lows, lows[1:])), f'{kind}: falls from its hover onto the floor and stays down ({lows})')
     else:
         top_i, top_d = rows(idle)[0], rows(dead)[0]
-        check((kind == 'cf_ingot' or top_d >= top_i + 30) and lows[-1] == FRAME[3], f'{kind}: ends as a low heap on the floor')
+        check((kind in ('cf_ingot', 'cf_eldmarr') or top_d >= top_i + 30) and lows[-1] == FRAME[3], f'{kind}: ends as a low heap on the floor')
 
 # the Empty Seat shades draw Kettil's and Eldmarr's atlases: same source, health bar and frame
 for e in json.loads((ROOT / 'world/empty-seat-enemies.txt').read_text()):

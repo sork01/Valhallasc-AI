@@ -895,7 +895,7 @@ gold and dusk violet, all in bold two-tone shapes. **Draw scales (owner's choice
 screen"):** all six draw below the bank's `stats × 0.72` rule: solstice_flurry 0.62, solstice_owl 0.75, solstice_guard 0.9, solstice_watcher 1.15, solstice_harbinger 1.15, solstice_heart 1.35 (one
 line in `field.js`; stats and the server are unchanged). `solstice_slime_redraw.py` exports and verifies only the pinned
 sheets and refuses build/refresh. Editable sources: SpriteMaker `data/exports/solstice-20261201/` (build kit in `build/`).
-## The Chained Forge (2026-12-01, silent update)
+## The Chained Forge (2026-12-01, silent update; redrawn the same day after "soulless" feedback)
 
 Fifteen enemies of the level-99 raid (zone 46) in the shared `cathedral` bank (east only; native 176×172 with anchor (72,164),
 unchanged because the Empty Seat shades borrow Kettil's and Eldmarr's atlases; clip rates 6/10/12/10/8): the four pack kinds
@@ -905,10 +905,16 @@ Cinderfoot, Orm Ashwalker, Hildr Lastlink and Eldmarr the Ember-Lord). The Chann
 living keys); the Ingot never moves and its walk is only a faint rocking. Torso and both arms of every humanoid face the way the
 head does. That makes 294 enemy sheets from 291 projects and 289 walk cycles.
 
-Black blued iron and obsidian under hot orange, quench cyan and smith red, in a few bold two-tone shapes. **Draw scales** keep
-about the old on-screen size (owner's answer): cf_brute 1.1, cf_crawler 1.35, cf_caster 1.75, cf_sentry 1.2, cf_ingot 1.0, cf_kettil 1.15, cf_ysolt 1.6, cf_hallgrim 1.2, cf_sigrun 1.25, cf_dagfinn 1.3, cf_thorbjorg 1.25, cf_ragnhild 1.15, cf_orm 1.25, cf_hildr 1.2, cf_eldmarr 1.25, one table in `field.js`
-(stats and the server unchanged). The ten Empty Seat shades (`es_foe_*`) that borrow Kettil's and Eldmarr's art draw at 0.5
-and 0.65 (were 1.1 and 1.65) and `scripts/boss_add_art_aliases.py` refreshes their source, health bar and frame after every
-export. `ember_firelord` keeps its own atlas. `forge_slime_redraw.py` exports and verifies only the pinned sheets and refuses
-build/refresh. Editable sources: SpriteMaker `data/exports/forge-20261201/` (build kit in `build/`).
+The first pass (grey iron, small faces, plain props) was rejected by the owner as soulless and not epic. The remake uses the Solar
+Crucible toolkit (`forge2.js`: faceted `glass` armour, straps, flame `tongue`s, fissures, molten pools, capes, link rings) with a
+shared humanoid builder (`hum2.js`: angry void face, human face, braziers, link rings) and gives each kind an iconic silhouette:
+Eldmarr a flame-bearded skull-helm under a crown of nine iron links, an open furnace chest, a fire cape and a runed cleaver carried
+behind his back that he chops down in a burst of flame; Kettil a chain-mantled jailer with a burning chain-flail; Ysolt flame hair, a
+back bellows organ and a flame jet; Ragnhild a fan of organ pipes like a peacock's tail; Hildr a winged mirror knight with a halo of
+shards; and so on. **Draw scales** keep about the old on-screen size (owner's answer), except Eldmarr, who is about 8% bigger than
+before as the last boss: cf_brute 0.9, cf_crawler 1.1, cf_caster 1.3, cf_sentry 0.95, cf_ingot 0.65, cf_kettil 1.05, cf_ysolt 1.25, cf_hallgrim 1.1, cf_sigrun 1.15, cf_dagfinn 1.1, cf_thorbjorg 1.25, cf_ragnhild 1.05, cf_orm 1.15, cf_hildr 1.25, cf_eldmarr 1.4 (one table in `field.js`; stats and the server unchanged).
+The ten Empty Seat shades (`es_foe_*`) that borrow Kettil's and Eldmarr's art draw at 0.45 and 0.65 (were 1.1 and 1.65) and
+`scripts/boss_add_art_aliases.py` refreshes their source, health bar and frame after every export. `ember_firelord` keeps its own
+atlas. `forge_slime_redraw.py` exports and verifies only the pinned sheets and refuses build/refresh. Editable sources: SpriteMaker
+`data/exports/forge-20261201/` (build kit in `build/`).
 

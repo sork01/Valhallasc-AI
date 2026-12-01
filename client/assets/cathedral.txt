@@ -456,32 +456,32 @@
     "ew_chainmaw": 108,
     "ew_bellows": 109,
     "ew_crown": 117,
-    "cf_brute": 105,
-    "cf_crawler": 91,
-    "cf_caster": 116,
-    "cf_sentry": 111,
-    "cf_kettil": 131,
-    "cf_ysolt": 114,
-    "cf_hallgrim": 119,
-    "cf_sigrun": 129,
-    "cf_ingot": 36,
-    "cf_dagfinn": 124,
-    "cf_thorbjorg": 144,
-    "cf_ragnhild": 135,
-    "cf_orm": 127,
-    "cf_hildr": 159,
-    "cf_eldmarr": 147,
+    "cf_brute": 129,
+    "cf_crawler": 109,
+    "cf_caster": 152,
+    "cf_sentry": 145,
+    "cf_kettil": 143,
+    "cf_ysolt": 147,
+    "cf_hallgrim": 132,
+    "cf_sigrun": 138,
+    "cf_ingot": 59,
+    "cf_dagfinn": 143,
+    "cf_thorbjorg": 140,
+    "cf_ragnhild": 158,
+    "cf_orm": 136,
+    "cf_hildr": 156,
+    "cf_eldmarr": 144,
     "ember_firelord": 74,
-    "es_foe_02": 131,
-    "es_foe_04": 131,
-    "es_foe_06": 131,
-    "es_foe_08": 147,
-    "es_foe_11": 131,
-    "es_foe_15": 131,
-    "es_foe_17": 131,
-    "es_foe_18": 131,
-    "es_foe_22": 131,
-    "es_foe_25": 147
+    "es_foe_02": 143,
+    "es_foe_04": 143,
+    "es_foe_06": 143,
+    "es_foe_08": 144,
+    "es_foe_11": 143,
+    "es_foe_15": 143,
+    "es_foe_17": 143,
+    "es_foe_18": 143,
+    "es_foe_22": 143,
+    "es_foe_25": 144
   },
   "kindFrames": {
     "reliccrab": {
@@ -2641,91 +2641,91 @@
     },
     "cf_brute": {
       "id": "spr_mx597qln_s9d3m",
-      "updatedAt": "2026-12-01T22:13:55.930Z",
+      "updatedAt": "2026-12-01T23:15:38.398Z",
       "name": "Valhalla Slaghammer Brute — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_crawler": {
       "id": "spr_mx597qsf_sw0sj",
-      "updatedAt": "2026-12-01T22:13:56.175Z",
+      "updatedAt": "2026-12-01T23:15:38.466Z",
       "name": "Valhalla Ventspitter Crawler — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_caster": {
       "id": "spr_mx597qz8_l346o",
-      "updatedAt": "2026-12-01T22:26:53.599Z",
+      "updatedAt": "2026-12-01T23:15:38.531Z",
       "name": "Valhalla Crucible Channeler — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_sentry": {
       "id": "spr_mx597r4r_ojx0s",
-      "updatedAt": "2026-12-01T22:13:56.601Z",
+      "updatedAt": "2026-12-01T23:15:38.612Z",
       "name": "Valhalla Obsidian Bulwark — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_ingot": {
       "id": "spr_mx597rb2_9es65",
-      "updatedAt": "2026-12-01T22:29:07.751Z",
+      "updatedAt": "2026-12-01T23:15:38.672Z",
       "name": "Valhalla Numbered Ingot — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_kettil": {
       "id": "spr_mx597rgk_r6y6f",
-      "updatedAt": "2026-12-01T22:13:57.043Z",
+      "updatedAt": "2026-12-01T23:15:38.757Z",
       "name": "Valhalla Kettil Linkbearer — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_ysolt": {
       "id": "spr_mx597rnd_79xh3",
-      "updatedAt": "2026-12-01T22:13:57.259Z",
+      "updatedAt": "2026-12-01T23:15:38.844Z",
       "name": "Valhalla Ysolt Bellowsmaid — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_hallgrim": {
       "id": "spr_mx597rtc_5gwfx",
-      "updatedAt": "2026-12-01T22:13:57.485Z",
+      "updatedAt": "2026-12-01T23:15:38.924Z",
       "name": "Valhalla Hallgrim Anvilhand — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_sigrun": {
       "id": "spr_mx597rzm_9eq27",
-      "updatedAt": "2026-12-01T22:13:57.692Z",
+      "updatedAt": "2026-12-01T23:15:39.003Z",
       "name": "Valhalla Sigrun Slagmother — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_dagfinn": {
       "id": "spr_mx597s5d_80qo8",
-      "updatedAt": "2026-12-01T22:13:57.919Z",
+      "updatedAt": "2026-12-01T23:15:39.091Z",
       "name": "Valhalla Dagfinn Tongsbearer — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_thorbjorg": {
       "id": "spr_mx597sbo_4fpbp",
-      "updatedAt": "2026-12-01T22:21:04.724Z",
+      "updatedAt": "2026-12-01T23:15:39.180Z",
       "name": "Valhalla Thorbjorg Quenchwife — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_ragnhild": {
       "id": "spr_mx597shw_s4365",
-      "updatedAt": "2026-12-01T22:13:58.354Z",
+      "updatedAt": "2026-12-01T23:15:39.253Z",
       "name": "Valhalla Ragnhild Cinderfoot — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_orm": {
       "id": "spr_mx597snr_gpp9x",
-      "updatedAt": "2026-12-01T22:13:58.592Z",
+      "updatedAt": "2026-12-01T23:15:39.343Z",
       "name": "Valhalla Orm Ashwalker — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_hildr": {
       "id": "spr_mx597sui_fp7kp",
-      "updatedAt": "2026-12-01T22:13:58.861Z",
+      "updatedAt": "2026-12-01T23:15:39.424Z",
       "name": "Valhalla Hildr Lastlink — Chained Forge Redraw (176×172)",
       "variant": null
     },
     "cf_eldmarr": {
       "id": "spr_mx597t1v_twaha",
-      "updatedAt": "2026-12-01T22:13:59.132Z",
+      "updatedAt": "2026-12-01T23:15:39.508Z",
       "name": "Valhalla Eldmarr, the Ember-Lord — Chained Forge Redraw (176×172)",
       "variant": null
     }
