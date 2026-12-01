@@ -13,7 +13,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 entries = json.loads((ROOT / 'scripts/spritemaker-enemies.json').read_text())['entries']
-assert len(entries) == 135 and len({e['project'] for e in entries}) == 132
+assert len(entries) == 142 and len({e['project'] for e in entries}) == 139
 assert len({e['kind'] for e in entries}) == len(entries)
 corrected = {e['project'] for e in json.loads(subprocess.check_output(['git', 'show', '795127cb:scripts/spritemaker-enemies.json'], cwd=ROOT))['entries']}
 assert len(corrected) == 35
@@ -47,11 +47,11 @@ for e in entries:
             box = (0, row*h, 8*w, (row+1)*h)
             assert atlas.crop(box).tobytes() == original.crop(box).tobytes(), (e['kind'], 'non-walk artwork changed')
     if e.get('walkCycle'):
-        if e['kind'] not in ('wisp', 'wraith', 'ashwing', 'orchardqueen', 'whitewail', 'choir', 'angler', 'siren', 'ghostmaw', 'skyray', 'voidmoth', 'orbitseer', 'barrow_spinner', 'span_caster', 'keel_lantern', 'choirsinger', 'starseraph', 'silkwing', 'lanternwraith', 'ew_glasswing', 'stormgull', 'glassray', 'maelstromheart'):   # three swim; the Skyray, the Void Moth, the Orbit Seer, the Spindle Shade, the Refractor, the Bilge Lantern, the Bound Singer, the Tide Seraph, the Silkwing, the Lantern Wraith, the Glasswing, the Stormgull, the Glassray and the Maelstrom Heart fly
+        if e['kind'] not in ('wisp', 'wraith', 'ashwing', 'orchardqueen', 'whitewail', 'choir', 'angler', 'siren', 'ghostmaw', 'skyray', 'voidmoth', 'orbitseer', 'barrow_spinner', 'span_caster', 'keel_lantern', 'choirsinger', 'starseraph', 'silkwing', 'lanternwraith', 'ew_glasswing', 'stormgull', 'glassray', 'maelstromheart', 'dew_moth', 'lumen_eel', 'moonwell_echo'):   # three swim; the Skyray, the Void Moth, the Orbit Seer, the Spindle Shade, the Refractor, the Bilge Lantern, the Bound Singer, the Tide Seraph, the Silkwing, the Lantern Wraith, the Glasswing, the Stormgull, the Glassray, the Maelstrom Heart, the Dew Moth, the Lumen Eel and the Moonwell Echo fly
             for n in range(8):
                 bottom = atlas.crop((n*w, h, (n+1)*w, 2*h)).getbbox()[3] - 1
                 assert e['anchor'][1] - 1 <= bottom <= e['anchor'][1] + 1, (e['kind'], n, 'airborne or sunken walking key')
-    if e['kind'] in ('skyray', 'voidmoth', 'orbitseer', 'barrow_spinner', 'span_caster', 'keel_lantern', 'choirsinger', 'starseraph', 'silkwing', 'lanternwraith', 'ew_glasswing', 'stormgull', 'glassray', 'maelstromheart'):
+    if e['kind'] in ('skyray', 'voidmoth', 'orbitseer', 'barrow_spinner', 'span_caster', 'keel_lantern', 'choirsinger', 'starseraph', 'silkwing', 'lanternwraith', 'ew_glasswing', 'stormgull', 'glassray', 'maelstromheart', 'dew_moth', 'lumen_eel', 'moonwell_echo'):
         for name, spec in meta['clips'].items():
             if name == 'die': continue
             for n in range(spec['n']):
@@ -73,7 +73,7 @@ for e in entries:
             expected = 7 if (e['kind'], name) in [('beetle', 'attack'), ('big', 'die')] else 8
             assert len(seen) == expected, (e['kind'], name, len(seen))
     assert meta['tops'][e['kind']] == e['anchor'][1] - top
-print('135 pinned atlases: geometry, 4,590 cells, authored attack/death keys, tops and shared metadata pass')
+print('142 pinned atlases: geometry, 4,828 cells, authored attack/death keys, tops and shared metadata pass')
 
 routes = dict(meadow_slime_redraw='ironhide', meadow_elite_redraw='greenmeadow', crags_slime_redraw='crags',
               crags_elite_redraw='cragselites', rime_slime_redraw='rime', rime_elite_redraw='rimeelites',
@@ -86,18 +86,20 @@ routes = dict(meadow_slime_redraw='ironhide', meadow_elite_redraw='greenmeadow',
               longship_slime_redraw='cathedral', cloister_slime_redraw='cathedral',
               reliquary_slime_redraw='cathedral', nave_slime_redraw='cathedral',
               moonspore_slime_redraw='moonspore', emberwake_slime_redraw='cathedral',
-              stormglass_slime_redraw='stormglass', storm_elite_redraw='stormelites')
+              stormglass_slime_redraw='stormglass', storm_elite_redraw='stormelites',
+              moonwell_slime_redraw='moonwell,moonwell_garden')
 # The historical makers extend a shared 256-colour palette on import; isolate them.
 route_check = r"""
 import importlib, inspect, sys
-from unittest.mock import patch
+from unittest.mock import call, patch
 sys.path.insert(0, sys.argv[3])
 module = importlib.import_module(sys.argv[1]); bank = sys.argv[2]
 # A maker of the shared Cathedral bank must name its own kinds, never export or verify the whole bank.
 own = [list(module.KINDS)] if bank == 'cathedral' else []
 for command in ('export', 'verify'):
     with patch('spritemaker_enemy_export.run') as run:
-        getattr(module, command)(); run.assert_called_once_with(command, bank, *own)
+        # the Moonwell maker owns two banks: the Echo's manifest and the garden's
+        getattr(module, command)(); assert run.call_args_list == [call(command, b, *own) for b in bank.split(',')], run.call_args_list
 for command in ('build', 'refresh'):
     with patch('spritemaker_enemy_export.preserve', side_effect=SystemExit('preserved')) as preserve:
         try:
@@ -110,7 +112,7 @@ for command in ('build', 'refresh'):
 """
 for name, bank in routes.items():
     subprocess.run([sys.executable, '-c', route_check, name, bank, str(ROOT / 'scripts')], check=True)
-print('Twenty-eight maintained maker routes use SpriteMaker and refuse legacy build/refresh')
+print('Twenty-nine maintained maker routes use SpriteMaker and refuse legacy build/refresh')
 
 # The two Cathedral boss helpers have their own pinned sheets: the shared helper maker must not rebuild or re-export them.
 import boss_helper_art

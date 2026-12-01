@@ -658,7 +658,8 @@
     "spritemaker_storm_fp_trader": "spr_mx40ggl7_s0wya",
     "spritemaker_storm_bh_torvald": "spr_mx40ggm1_8vu95",
     "spritemaker_storm_bh_sigrid": "spr_mx40ggmu_wr878",
-    "spritemaker_storm_bh_trader": "spr_mx40ggnn_1rlls"
+    "spritemaker_storm_bh_trader": "spr_mx40ggnn_1rlls",
+    "spritemaker_moonwell_dungeon_repair_18": "spr_mx43fuqs_9r2pu"
   },
   "designs": {
     "sentinel": {
@@ -13282,6 +13283,24 @@
         "cloth2": "#a8b4b8",
         "cloth3": "#cfd6d8"
       }
+    },
+    "spritemaker_moonwell_dungeon_repair_18": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      }
     }
   },
   "tops": {
@@ -13914,7 +13933,8 @@
     "spritemaker_storm_fp_trader": 73,
     "spritemaker_storm_bh_torvald": 89,
     "spritemaker_storm_bh_sigrid": 82,
-    "spritemaker_storm_bh_trader": 73
+    "spritemaker_storm_bh_trader": 73,
+    "spritemaker_moonwell_dungeon_repair_18": 73
   },
   "bounds": {
     "sentinel": [
@@ -17696,6 +17716,12 @@
       17,
       65,
       91
+    ],
+    "spritemaker_moonwell_dungeon_repair_18": [
+      23,
+      17,
+      74,
+      91
     ]
   },
   "sourceHistory": {
@@ -18122,7 +18148,8 @@
     "storm_fp_trader": "spritemaker_storm_fp_trader",
     "storm_bh_torvald": "spritemaker_storm_bh_torvald",
     "storm_bh_sigrid": "spritemaker_storm_bh_sigrid",
-    "storm_bh_trader": "spritemaker_storm_bh_trader"
+    "storm_bh_trader": "spritemaker_storm_bh_trader",
+    "dungeon_repair_18": "spritemaker_moonwell_dungeon_repair_18"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -19990,6 +20017,12 @@
       "updatedAt": "2026-12-01T01:22:17.837Z",
       "sourceSha256": "e731ea260db510016a38183c2deb1d08b246f4393345b80f0ee76f1ef93dad19",
       "atlasSha256": "0902684fcd8f01f4591565f1ade3aac17bfc88d6d67ea042ea91261adbb9283b"
+    },
+    "spritemaker_moonwell_dungeon_repair_18": {
+      "id": "spr_mx43fuqs_9r2pu",
+      "updatedAt": "2026-12-01T02:44:30.465Z",
+      "sourceSha256": "240001ab2c2461a333e5dac66adac8102ab723440054794d2e6c22db37bdd6fe",
+      "atlasSha256": "157a84ba7d434e3b5aa099a663c395ad5e0f2667b27e9ca03a8ba1d5f219a120"
     }
   }
 }

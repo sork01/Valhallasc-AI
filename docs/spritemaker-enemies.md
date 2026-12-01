@@ -1,5 +1,31 @@
 # SpriteMaker enemy artwork — 1.16.1 candidate
 
+## The Moonwell (2026-12-01, silent update)
+
+Owner: "do every NPC and enemy in moonwell", with sharp sprites. The seven Moonwell kinds (zone 18: Dew Moth, Lumen
+Eel, Rootbell, and the bosses Tideglass Heron, Hourpetal Stag, Moonskein Weaver and the Moonwell Echo) are pinned
+SpriteMaker projects, bringing the registry to 142 sheets from 139 projects and 137 sequential walk cycles. The two
+manifests are kept: `moonwell.txt` (the Echo, atlas `moonwell_echo.png`) and `moonwell_garden.txt` (the other six,
+atlases `moonwell_<kind>.png`), so `field.js` is unchanged. No version bump or release note. World data, stats and
+draw scales are unchanged. The Moonwell has no boss helpers, and no other kind borrows these atlases.
+
+They are drawn at the Obsidian Orrery's resolution, so each gets a new, larger native frame (clip rates stay 10 fps)
+and is larger on screen than before; the bosses are in the size range of the Orrery's elites. Health-bar tops: dew_moth
+78→118, lumen_eel 67→93, rootbell 50→105, tideglass_heron 74→131, hourpetal_stag 89→127, moonskein_weaver 73→132,
+moonwell_echo 105→142. Idle hitboxes follow
+the new silhouettes. All seven face east; the Weaver and the Echo were front views, and the Weaver's torso and four arms
+face the way its mask does.
+
+The Dew Moth, the Lumen Eel and the Echo fly (every idle, walk, attack and hurt key at least 12 px above the anchor
+row). `moonwell_slime_redraw.py` (and so `make_moonwell_sprites.py` and `make_moonwell_garden_sprites.py`) exports and
+verifies only the pinned sheets and refuses build and refresh. `tests/moonwell-slime-art.cjs` runs the shared
+SpriteMaker contract for both banks (`MUTATE_SHEET=moonwell_<kind>.png` is the failing control). The older
+`rollback_moonwell_art.py` restores pre-SpriteMaker art and was not run. Editable sources: SpriteMaker
+`data/exports/moonwell-20261201/`.
+
+Known limits: walk loops were reviewed as still keys; a few corpse and slam keys lose up to four pixel rows at the floor
+line; reach near the cell's sides is folded inward by the shared model kit.
+
 ## The Drowned Cathedral (2026-11-30, silent update)
 
 Owner: "do every NPC and enemy in the drowned cathedrals", with sharp sprites. The nineteen enemies of the three wings

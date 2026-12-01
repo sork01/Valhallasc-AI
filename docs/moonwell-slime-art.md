@@ -1,5 +1,9 @@
 # The Moonwell enemy artwork (candidate, owner approval pending)
 
+**Superseded on the sprite test branch (2026-12-01):** the Moonwell art now lives in pinned SpriteMaker projects
+(`docs/spritemaker-enemies.md`). The text below describes the earlier PixelFlow candidate; `build` and `refresh` are
+refused and `export`/`verify` use the pinned sheets.
+
 **Status:** private candidate on `feat/moonwell-slime-art` in `/media/raid/valhallasc-data/moonwell-slime-work`. Not deployed, no version bump until the owner has seen the FileDrop pictures and approved. Client-only. The Moonwell is zone 18 in the docs and index 17 in `world/map.txt`; look it up by name in tests.
 
 **Owner direction (2026-11-04):** every enemy unique and mean, no shared round-eye-plus-blush face. Each kind has its own eye routine: faceted compound eyes (dew_moth), blind milky eyes under a bone brow (lumen_eel), two pinpoint lights inside the dark of a bell (rootbell), a slit-pupil raptor eye (tideglass_heron), hollow skull sockets (hourpetal_stag), one vertical seam eye over a stitched mouth (moonskein_weaver), angular shard sockets over a glowing fissure (moonwell_echo). No `slit()` reuse and no blush. Defaults chosen without asking (veto welcome): dew_moth, lumen_eel and the Echo hover; the other four stand on the ground; heron, stag and weaver are the elites, the Echo is the final boss.

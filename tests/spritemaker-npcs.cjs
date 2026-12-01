@@ -13,20 +13,41 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 311); assert.equal(Object.keys(meta.npcOverrides).length, 419);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats and one Undervault design;
+  assert.equal(catalog.entries.length, 312); assert.equal(Object.keys(meta.npcOverrides).length, 420);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats, one Moonwell and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 15: 23, 16: 9, 17: 27, 19: 24, 41: 2, 42: 2, 43: 2, 45: 24 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 41: 2, 42: 2, 43: 2, 45: 24 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
     assert.deepEqual(people.filter(n => !meta.npcOverrides[n.id] && !['mailbox', 'stone', 'scenery'].includes(n.art) && !n.id.startsWith('festival_')).map(n => n.id), [], 'zone ' + zone + ' people without a drawing');
   }
-  // The Repair Smiths of the Undervault, the three Cathedral wings, Nornroot Barrow, the Shattered Span and the Drowned Longship are each drawn on their own: the other dungeons'
+  // The Repair Smiths of the Undervault, the three Cathedral wings, the Moonwell, Nornroot Barrow, the Shattered Span and the Drowned Longship are each drawn on their own: the other dungeons'
   // smiths, with the same look and colour, keep the shared art.
   const smiths = [world, ...world.zones].flatMap(z => z.npcs || []).filter(n => n.id.startsWith('dungeon_repair_'));
   assert.equal(smiths.length, 21, 'one Repair Smith per dungeon and the Chained Forge');
-  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id).sort(), ['dungeon_repair_10', 'dungeon_repair_11', 'dungeon_repair_12', 'dungeon_repair_41', 'dungeon_repair_42', 'dungeon_repair_43', 'dungeon_repair_5'], 'only the Undervault, Cathedral, Nornroot, Span and Longship smiths are redrawn');
+  assert.deepEqual(smiths.filter(n => meta.npcOverrides[n.id]).map(n => n.id).sort(), ['dungeon_repair_10', 'dungeon_repair_11', 'dungeon_repair_12', 'dungeon_repair_18', 'dungeon_repair_41', 'dungeon_repair_42', 'dungeon_repair_43', 'dungeon_repair_5'], 'only the Undervault, Cathedral, Moonwell, Nornroot, Span and Longship smiths are redrawn');
+  // The Moonwell's smith (human, owner 2026-12-01): the only person in the zone, with the authored bald head and brown hair,
+  // the NPC cloth colour, no beard, and an own kit whose well-water cistern shows behind the shoulder in every idle key.
+  assert.deepEqual(world.zones[17].npcs.map(n => n.id), ['dungeon_repair_18']);
+  {
+    const n = world.zones[17].npcs[0];
+    assert.equal(meta.npcOverrides[n.id], 'spritemaker_moonwell_dungeon_repair_18');
+    const e = catalog.entries.find(v => v.design === meta.npcOverrides[n.id]); assert(!e.swim, n.id + ': human');
+    const p = read('scripts/spritemaker-projects/' + e.project + '.json'), script = p.layers.find(l => l.id === 'npc_cel').script;
+    const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+    assert.equal(made.skin[2], n.look.skin.toLowerCase(), n.id + ': authored skin'); assert.equal(made.hairRamp[2], n.look.hair.toLowerCase(), n.id + ': authored hair');
+    assert.equal(made.cloth[2], n.color.toLowerCase(), n.id + ': NPC cloth colour'); assert.equal(made.hair, 'bald'); assert(!made.beard, n.id + ': no authored beard');
+    assert(made.prop === 'moonmallet' && made.moonapron && made.dewtank && made.loupe, n.id + ': moon-garden kit');
+    const control = structuredClone(p), without = script.replace('wings();moonBack();', 'wings();');
+    assert.notEqual(without, script, n.id + ': cistern call'); control.layers.find(l => l.id === 'npc_cel').script = without;
+    for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+      const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
+      let outside = 0;
+      for (let i = 3; i < a.rgba.length; i += 4) if (a.rgba[i] && !b.rgba[i]) outside++;
+      assert(outside > 100, n.id + ': visible cistern (' + outside + ')');
+    }
+  }
   assert.equal(meta.npcOverrides.dungeon_repair_43, 'spritemaker_keel_dungeon_repair_43');
   assert.equal(meta.npcOverrides.dungeon_repair_5, 'spritemaker_vault_dungeon_repair_5');
   assert.equal(meta.npcOverrides.dungeon_repair_41, 'spritemaker_nornroot_dungeon_repair_41');

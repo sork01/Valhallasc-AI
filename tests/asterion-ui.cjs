@@ -69,8 +69,8 @@ async function call(name,args={}){const r=await client.callTool({name,arguments:
   check(data.quests===23&&data.travel?.join()==='travel_breakwater,travel_rodstead,travel_fulgur,travel_bankhold'&&data.stone==='stone','Quest hub (23 quests, Fisher quests aside), Travel Master (its four Spark links) and interactive Meeting Stone load');
   check(data.art&&data.map>=19&&data.legend===60&&data.music,'Art, world map and dybase2 music hook load');
   check(data.well.join(',')==='The Moonwell,moonwell,4,60,moonwell_echo,20,4'&&data.gardenArt,'Floating Moonwell garden and four bosses load');
-  check(STUB||data.sprite.join(',')==='768,480','PixelFlow boss atlas loads in its five-clip format');
-  check(STUB||data.gardenSprite===768,'Six new five-clip monster atlases load');
+  check(STUB||data.sprite.join(',')==='1536,800','SpriteMaker boss atlas loads in its five-clip format (192x160 cells)');
+  check(STUB||data.gardenSprite===1536,'Six five-clip monster atlases load (the Weaver in 192x150 cells)');
   await page.waitForFunction(()=>valhalla.moonwellMusic?.running&&!valhalla.hmusic?.running,null,{timeout:10000,polling:100});
   check(await page.evaluate(()=>valhalla.moonwellMusic.running&&!valhalla.hmusic.running),'The garden has its own luminous score');
   await stage(18,102,104);

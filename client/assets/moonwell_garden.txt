@@ -48,82 +48,128 @@
     }
   },
   "sprites": {
-    "dew_moth": "e7398d89791d45c1",
-    "lumen_eel": "98476b90e0aa779a",
-    "rootbell": "dfb31e19bf6b2c75",
-    "tideglass_heron": "ec54d26e3542dbb8",
-    "hourpetal_stag": "ca46ce18eb3e8c3b",
-    "moonskein_weaver": "17c46d9a130f0958"
+    "dew_moth": "spr_mx43bbb5_33cba",
+    "lumen_eel": "spr_mx43bbgm_wfiyp",
+    "rootbell": "spr_mx43bb6d_w1igg",
+    "tideglass_heron": "spr_mx43bam6_8sy72",
+    "hourpetal_stag": "spr_mx43barv_nhgnj",
+    "moonskein_weaver": "spr_mx43baxl_ys325"
   },
   "tops": {
-    "dew_moth": 78,
-    "lumen_eel": 67,
-    "rootbell": 50,
-    "tideglass_heron": 74,
-    "hourpetal_stag": 89,
-    "moonskein_weaver": 73
+    "dew_moth": 118,
+    "lumen_eel": 93,
+    "rootbell": 105,
+    "tideglass_heron": 131,
+    "hourpetal_stag": 127,
+    "moonskein_weaver": 132
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "dew_moth": {
       "frame": [
-        100,
-        90
+        152,
+        136
       ],
       "anchor": [
-        39,
-        84
+        76,
+        130
       ]
     },
     "lumen_eel": {
       "frame": [
-        128,
-        77
+        192,
+        122
       ],
       "anchor": [
-        55,
-        71
+        104,
+        116
       ]
     },
     "rootbell": {
       "frame": [
-        103,
-        63
+        168,
+        124
       ],
       "anchor": [
-        41,
-        57
+        76,
+        118
       ]
     },
     "tideglass_heron": {
       "frame": [
-        138,
-        83
+        184,
+        150
       ],
       "anchor": [
-        48,
-        77
+        82,
+        144
       ]
     },
     "hourpetal_stag": {
       "frame": [
-        147,
-        100
+        192,
+        152
       ],
       "anchor": [
-        43,
-        94
+        90,
+        146
       ]
     },
     "moonskein_weaver": {
       "frame": [
-        87,
-        83
+        192,
+        150
       ],
       "anchor": [
-        35,
-        77
+        80,
+        144
       ]
     }
+  },
+  "spritemakerProjects": {
+    "tideglass_heron": {
+      "id": "spr_mx43bam6_8sy72",
+      "updatedAt": "2026-12-01T02:40:57.927Z",
+      "name": "Valhalla The Tideglass Heron — Moonwell Redraw (184×150)",
+      "variant": null
+    },
+    "hourpetal_stag": {
+      "id": "spr_mx43barv_nhgnj",
+      "updatedAt": "2026-12-01T02:40:58.131Z",
+      "name": "Valhalla The Hourpetal Stag — Moonwell Redraw (192×152)",
+      "variant": null
+    },
+    "moonskein_weaver": {
+      "id": "spr_mx43baxl_ys325",
+      "updatedAt": "2026-12-01T02:40:58.289Z",
+      "name": "Valhalla The Moonskein Weaver — Moonwell Redraw (192×150)",
+      "variant": null
+    },
+    "rootbell": {
+      "id": "spr_mx43bb6d_w1igg",
+      "updatedAt": "2026-12-01T02:40:58.621Z",
+      "name": "Valhalla Rootbell — Moonwell Redraw (168×124)",
+      "variant": null
+    },
+    "dew_moth": {
+      "id": "spr_mx43bbb5_33cba",
+      "updatedAt": "2026-12-01T02:40:58.818Z",
+      "name": "Valhalla Dew Moth — Moonwell Redraw (152×136)",
+      "variant": null
+    },
+    "lumen_eel": {
+      "id": "spr_mx43bbgm_wfiyp",
+      "updatedAt": "2026-12-01T02:40:58.986Z",
+      "name": "Valhalla Lumen Eel — Moonwell Redraw (192×122)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "tideglass_heron": true,
+    "hourpetal_stag": true,
+    "moonskein_weaver": true,
+    "rootbell": true,
+    "dew_moth": true,
+    "lumen_eel": true
   }
 }

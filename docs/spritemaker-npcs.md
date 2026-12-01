@@ -1,5 +1,18 @@
 # SpriteMaker townsfolk
 
+## The Moonwell (2026-12-01, silent update)
+
+Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note. The public game
+is unchanged. The only person in the Moonwell is its Repair Smith (`dungeon_repair_18`), who is **human** (owner's
+answer, 2026-12-01) although the game counts the Moonwell as underwater.
+
+312 pinned designs now serve 420 placements. The smith keeps the authored skin, brown hair, bald head and rust cloth
+colour and wears no beard (the look authors none). Their own kit: a night-blue apron with a silver crescent, a glass
+cistern of well water with a moonlily vine, a dew lamp, a jeweller's moon lens on a silver brow band and a
+crescent-headed mallet. The other dungeon smiths without a design of their own keep the shared art.
+
+Editable source: SpriteMaker `data/exports/moonwell-npcs-20261201/`. Not reviewed in a hand-played session.
+
 ## Asterion (2026-12-01, silent update)
 
 Installed on `feat/spritemaker-zone-enemies` at the owner's request, with no version bump or release note. The public game

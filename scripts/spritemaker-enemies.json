@@ -6855,6 +6855,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "cb6a4a5b2c2aca6d55f3ae07e5870f1754cc6f76608b6a70ee27010540dd595b"
+    },
+    {
+      "bank": "moonwell_garden",
+      "kind": "tideglass_heron",
+      "atlas": "moonwell_tideglass_heron.png",
+      "project": "spr_mx43bam6_8sy72",
+      "variant": null,
+      "updatedAt": "2026-12-01T02:40:57.927Z",
+      "projectSha256": "679db29116f39e6f4cfc68eb8e46d7f303fdcf7c78780fc469a92a0c00138e2f",
+      "frame": [
+        184,
+        150
+      ],
+      "anchor": [
+        82,
+        144
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "547781c13e98d1d28303fcba9c209076e3531a89c12514abfbaf976850c9157f"
+    },
+    {
+      "bank": "moonwell_garden",
+      "kind": "hourpetal_stag",
+      "atlas": "moonwell_hourpetal_stag.png",
+      "project": "spr_mx43barv_nhgnj",
+      "variant": null,
+      "updatedAt": "2026-12-01T02:40:58.131Z",
+      "projectSha256": "6b1bf0784d1f4e81f5f284141fdb905c01131db7fb27f7fa4a768466da9e497f",
+      "frame": [
+        192,
+        152
+      ],
+      "anchor": [
+        90,
+        146
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "d9bc3be5b32da12da8dad52a917868d105b92cc18524a7a78149f7a12c6c605f"
+    },
+    {
+      "bank": "moonwell_garden",
+      "kind": "moonskein_weaver",
+      "atlas": "moonwell_moonskein_weaver.png",
+      "project": "spr_mx43baxl_ys325",
+      "variant": null,
+      "updatedAt": "2026-12-01T02:40:58.289Z",
+      "projectSha256": "1345e75e746094d17ac952daf345f097093a5b7f23701b2a45d15c98318edb20",
+      "frame": [
+        192,
+        150
+      ],
+      "anchor": [
+        80,
+        144
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "171b3127c8083146b4ead5d618c4809070c2a5f00ceaa8d734b35e14494ada8f"
+    },
+    {
+      "bank": "moonwell",
+      "kind": "moonwell_echo",
+      "atlas": "moonwell_echo.png",
+      "project": "spr_mx43bb1y_ern7b",
+      "variant": null,
+      "updatedAt": "2026-12-01T02:40:58.448Z",
+      "projectSha256": "d27310dfd185955d5ec59f205fe66640c1fbbb27ce7df216d7b512a3006947a6",
+      "frame": [
+        192,
+        160
+      ],
+      "anchor": [
+        90,
+        154
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "d1d241a1804ce8c66098d4db0badf56f90d5ba59c70291e53f4db65cdeedce32"
+    },
+    {
+      "bank": "moonwell_garden",
+      "kind": "rootbell",
+      "atlas": "moonwell_rootbell.png",
+      "project": "spr_mx43bb6d_w1igg",
+      "variant": null,
+      "updatedAt": "2026-12-01T02:40:58.621Z",
+      "projectSha256": "eef8d2342cfc2621ee7a7aa74f47a5d2bf2e2ba37d0f149aefc4a956c9bdfea2",
+      "frame": [
+        168,
+        124
+      ],
+      "anchor": [
+        76,
+        118
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "eb522ebabdc31a0f2fa3f57e664c7dcd8bf4e1023d2abd6cc21fa35274423f7d"
+    },
+    {
+      "bank": "moonwell_garden",
+      "kind": "dew_moth",
+      "atlas": "moonwell_dew_moth.png",
+      "project": "spr_mx43bbb5_33cba",
+      "variant": null,
+      "updatedAt": "2026-12-01T02:40:58.818Z",
+      "projectSha256": "00fa068781b7bbbd182b3cdfe5067af2b3209d4f6ea62305fb7edef3731cb5dd",
+      "frame": [
+        152,
+        136
+      ],
+      "anchor": [
+        76,
+        130
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "db35813167b9faa044a203fa8090ea60f813ee0eec96c532e1cee67bb51bce00"
+    },
+    {
+      "bank": "moonwell_garden",
+      "kind": "lumen_eel",
+      "atlas": "moonwell_lumen_eel.png",
+      "project": "spr_mx43bbgm_wfiyp",
+      "variant": null,
+      "updatedAt": "2026-12-01T02:40:58.986Z",
+      "projectSha256": "8d3344727d0f7569e5dc67b114cd5c15fbe03a155f3d77db36cccfe153608319",
+      "frame": [
+        192,
+        122
+      ],
+      "anchor": [
+        104,
+        116
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "bfcc51879bcd8adcc924bbc906feabce7b48d130c87b92f3103d9b022dfd7a98"
     }
   ]
 }

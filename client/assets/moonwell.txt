@@ -43,22 +43,33 @@
     }
   },
   "sprites": {
-    "moonwell_echo": "f961f9c017e35657"
+    "moonwell_echo": "spr_mx43bb1y_ern7b"
   },
   "tops": {
-    "moonwell_echo": 105
+    "moonwell_echo": 142
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "moonwell_echo": {
       "frame": [
-        168,
-        115
+        192,
+        160
       ],
       "anchor": [
-        74,
-        109
+        90,
+        154
       ]
     }
+  },
+  "spritemakerProjects": {
+    "moonwell_echo": {
+      "id": "spr_mx43bb1y_ern7b",
+      "updatedAt": "2026-12-01T02:40:58.448Z",
+      "name": "Valhalla The Moonwell Echo — Moonwell Redraw (192×160)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "moonwell_echo": true
   }
 }

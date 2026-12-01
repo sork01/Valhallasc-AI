@@ -9961,6 +9961,36 @@
       "zones": [
         19
       ]
+    },
+    {
+      "key": "moonwell_dungeon_repair_18",
+      "design": "spritemaker_moonwell_dungeon_repair_18",
+      "project": "spr_mx43fuqs_9r2pu",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T02:44:30.465Z",
+      "projectSha256": "240001ab2c2461a333e5dac66adac8102ab723440054794d2e6c22db37bdd6fe",
+      "atlasRgbaSha256": "404de59ccc217bf1b9081dbd765974ca5e3346b3f293846c95b7ed3dd23985aa",
+      "npcIds": [
+        "dungeon_repair_18"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        18
+      ]
     }
   ]
 }
