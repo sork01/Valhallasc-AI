@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Production export/verify now use pinned SpriteMaker projects; drawings below are historical.
 """The Thunderheart Gate: six original native PixelFlow enemies.
 preview|extents|build|refresh KIND|export|verify.
 Preserves all 140 unrelated Cathedral kinds and saved editor changes on export.
@@ -190,40 +191,15 @@ def api_draw(sid, offset, data):
 
 
 def build(kinds=None):
-    assert '--replace' not in sys.argv, '--replace is refused; use refresh KIND to overwrite named frames'
-    saved = registry()
-    suffix = os.environ.get('SOURCE_SUFFIX', '')
-    for kind in KINDS:
-        kw, kh, _, _ = kind_frame(kind)
-        if kind in saved:
-            sp = old.api('get?sprite_id=' + saved[kind])['sprite']
-            assert (sp['width'], sp['height'], len(sp['frames'])) == (kw, kh, 34), f'existing source {kind} is not {kw}x{kh}x34'
-            print(kind, saved[kind], 'existing source preserved', flush=True)
-            continue
-        data = frames(kind)
-        np.savez_compressed(ROOT / f'scripts/thunderheart_slime_{kind}_raw.npz', **data)
-        sid = old.api('create', {
-            'name': f'{PREFIX}{kind}{suffix}_all', 'width': kw, 'height': kh, 'frames': 34, 'layers': 1,
-            'fps': 10, 'palette': PALETTE, 'persist': True, 'ops': [{'op': 'set_layer', 'layer': 0, 'name': kind}],
-        })['sprite_id']
-        try:
-            total = api_draw(sid, 0, data)
-        except Exception:
-            old.api('delete', {'sprite_id': sid})
-            raise
-        saved[kind] = sid
-        save_registry(saved)
-        print(kind, sid, total, 'frames saved', flush=True)
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
 
-def refresh():
-    names = [k for k in sys.argv[2:] if k in KINDS]
-    assert names, 'name the kinds to refresh'
-    saved = registry()
-    for kind in names:
-        data = frames(kind)
-        np.savez_compressed(ROOT / f'scripts/thunderheart_slime_{kind}_raw.npz', **data)
-        print('Refreshed', kind, saved[kind], api_draw(saved[kind], 0, data), 'frames', flush=True)
+def refresh(kinds=None):
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
 
 def cel_grid(cel, w=W, h=H):
@@ -238,63 +214,15 @@ def atlas_path(kind):
 
 
 def export(kinds=None):
-    saved = registry()
-    assert set(saved) == set(KINDS)
-    live = json.loads(MANIFEST.read_text())
-    unrelated = [k for k in live['kinds'] if k not in KINDS]
-    assert len(unrelated) == 140
-    villagers = {k: (live['sprites'].get(k), live['tops'].get(k), live.get('kindFrames', {}).get(k)) for k in unrelated}
-    meta = json.loads(json.dumps(live))
-    proof, atlases = {}, {}
-    for kind in KINDS:
-        kw, kh, kax, kay = kind_frame(kind)
-        sp = old.api('get?sprite_id=' + saved[kind])['sprite']
-        assert (sp['width'], sp['height'], len(sp['frames'])) == (kw, kh, 34)
-        atlas = Image.new('RGBA', kindframe.atlas_size(kw, kh))
-        offset, rows = 0, []
-        for row, (clip, (fps, count)) in enumerate(CLIPS.items()):
-            assert meta['clips'][clip] == dict(fps=fps, n=count, row=row, editorStart=offset), clip
-            for n in range(count):
-                im = rgba(cel_grid(sp['frames'][offset + n]['cels'][0], kw, kh), sp['palette'])
-                bounds = im.getbbox()
-                kindframe.check_bounds(bounds, kw, kh)
-                atlas.alpha_composite(im, (n * kw, row * kh))
-                rows.append(dict(clip=clip, n=n, sha256=hashlib.sha256(im.tobytes()).hexdigest(), bounds=bounds))
-            offset += count
-        meta['sprites'][kind] = saved[kind]
-        meta['tops'][kind] = kindframe.top_of([r['bounds'] for r in rows if r['clip'] == 'idle'], kay)
-        kindframe.set_kind_frame(meta, kind, kw, kh, kax, kay)
-        atlases[kind] = atlas
-        proof[kind] = dict(source=saved[kind], frames=rows)
-    for k in unrelated:
-        assert (meta['sprites'].get(k), meta['tops'].get(k), meta.get('kindFrames', {}).get(k)) == villagers[k]
-    for kind, atlas in atlases.items():
-        path = atlas_path(kind)
-        atlas.save(path, optimize=True)
-        proof[kind]['atlasSha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
-    MANIFEST.write_text(json.dumps(meta, indent=2) + '\n')
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / 'editor-export-proof.json').write_text(json.dumps(proof, indent=2) + '\n')
-    print('Exported 204 saved PixelFlow frames and derived health-bar tops.')
+    # Maintained source: pinned SpriteMaker project; legacy drawings remain for reference.
+    # The Cathedral bank is shared, so only the Thunderheart kinds are written.
+    from spritemaker_enemy_export import run
+    return run('export', 'cathedral', [k for k in (kinds or KINDS) if k in KINDS])
 
 
 def verify(kinds=None):
-    saved = registry()
-    meta = json.loads(MANIFEST.read_text())
-    for kind in KINDS:
-        kw, kh, kax, kay = kind_frame(kind)
-        assert kindframe.frame_of(meta, kind) == (kw, kh, kax, kay)
-        sp = old.api('get?sprite_id=' + saved[kind])['sprite']
-        atlas = Image.open(atlas_path(kind)).convert('RGBA')
-        assert atlas.size == kindframe.atlas_size(kw, kh)
-        offset = 0
-        for row, (_, (_, count)) in enumerate(CLIPS.items()):
-            for n in range(count):
-                expected = rgba(cel_grid(sp['frames'][offset + n]['cels'][0], kw, kh), sp['palette'])
-                actual = atlas.crop((n * kw, row * kh, (n + 1) * kw, (row + 1) * kh))
-                assert np.array_equal(np.array(expected), np.array(actual)), (kind, row, n)
-            offset += count
-        print(kind, '34 saved editor frames equal exported atlas')
+    from spritemaker_enemy_export import run
+    return run('verify', 'cathedral', [k for k in (kinds or KINDS) if k in KINDS])
 
 
 def preview():

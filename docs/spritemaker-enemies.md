@@ -828,3 +828,18 @@ art still stands about 1.4 (Cinder) to 2.2 (Sunmoth) times taller on screen than
 exports and verifies only the pinned sheets and refuses build/refresh. Editable sources: SpriteMaker
 `data/exports/solar-crucible-20261201/` (build kit in `build/`).
 
+## The Thunderheart Gate (2026-12-01, silent update)
+
+Six enemies of zone 35 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and
+clip rates 6/10/12/10/8): Forked Spark, Stormglass Ray, Slatebound Guard, Storm Conductor, The Thunder Bastion and Heart
+of the Stormgate. The Spark, the Ray and the Heart fly (at least 12 px above the floor in living keys). The torso and both
+arms of the Guard, Conductor and Bastion face the way the head does. The zone has no boss helpers and no other kind
+borrows these six atlases. That makes 260 enemy sheets from 257 projects and 255 walk cycles.
+
+The art is drawn at the sharper dungeon resolution, with lightning as filled zigzag shapes instead of thin lines.
+**Draw scales (owner's choice, from an in-game picture):** the Slatebound Guard and the three bosses draw below the bank's
+`stats × 0.72` rule, Guard 1.33→1.0, Conductor 1.66→1.35, Bastion 1.84→1.35, Heart 2.16→1.55 (one line in `field.js`;
+stats and the server are unchanged). The Spark and Ray keep their scales, so their visible art stands about 2.6 and 1.5
+times taller on screen than before (the lowered four about 1.4 to 1.6 times). `thunderheart_slime_redraw.py` exports and verifies only the pinned sheets and refuses build/refresh.
+Editable sources: SpriteMaker `data/exports/thunderheart-20261201/` (build kit in `build/`).
+

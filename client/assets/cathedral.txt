@@ -241,12 +241,12 @@
     "astro_warden": "spr_mx4y5bfe_dzx2g",
     "astro_navigator": "spr_mx4y5bpb_3m4p8",
     "astro_axis": "spr_mx4y5c02_tgn7s",
-    "thunder_spark": "8ad51bbeda9d8429",
-    "thunder_ray": "853b78ef204b839c",
-    "thunder_guard": "4c1fa519a8e66044",
-    "thunder_conductor": "5f56daa3d062c33a",
-    "thunder_bastion": "664577d6948ea045",
-    "thunder_heart": "d741bd17311337b8",
+    "thunder_spark": "spr_mx4y4pxh_hb3cx",
+    "thunder_ray": "spr_mx4y4q8l_1amin",
+    "thunder_guard": "spr_mx4y4qir_o67t0",
+    "thunder_conductor": "spr_mx4y4qs1_o9u0d",
+    "thunder_bastion": "spr_mx4y4qzq_jt7yf",
+    "thunder_heart": "spr_mx4y4r8x_ojuwa",
     "bloom_spore": "spr_mx500haa_s1haq",
     "bloom_moth": "spr_mx500hjc_pltdo",
     "bloom_guard": "spr_mx500hro_xuut9",
@@ -389,12 +389,12 @@
     "astro_warden": 127,
     "astro_navigator": 117,
     "astro_axis": 150,
-    "thunder_spark": 63,
-    "thunder_ray": 102,
-    "thunder_guard": 61,
-    "thunder_conductor": 60,
-    "thunder_bastion": 65,
-    "thunder_heart": 66,
+    "thunder_spark": 110,
+    "thunder_ray": 134,
+    "thunder_guard": 118,
+    "thunder_conductor": 106,
+    "thunder_bastion": 138,
+    "thunder_heart": 126,
     "bloom_spore": 115,
     "bloom_moth": 141,
     "bloom_guard": 110,
@@ -2488,6 +2488,42 @@
       "updatedAt": "2026-12-01T18:55:31.287Z",
       "name": "Valhalla Cinder of the Crucible — Solar Crucible Redraw (176×172)",
       "variant": null
+    },
+    "thunder_spark": {
+      "id": "spr_mx4y4pxh_hb3cx",
+      "updatedAt": "2026-12-01T17:03:39.470Z",
+      "name": "Valhalla Forked Spark — Thunderheart Redraw (176×172)",
+      "variant": null
+    },
+    "thunder_ray": {
+      "id": "spr_mx4y4q8l_1amin",
+      "updatedAt": "2026-12-01T17:27:05.556Z",
+      "name": "Valhalla Stormglass Ray — Thunderheart Redraw (176×172)",
+      "variant": null
+    },
+    "thunder_guard": {
+      "id": "spr_mx4y4qir_o67t0",
+      "updatedAt": "2026-12-01T17:03:40.170Z",
+      "name": "Valhalla Slatebound Guard — Thunderheart Redraw (176×172)",
+      "variant": null
+    },
+    "thunder_conductor": {
+      "id": "spr_mx4y4qs1_o9u0d",
+      "updatedAt": "2026-12-01T17:19:51.149Z",
+      "name": "Valhalla Storm Conductor — Thunderheart Redraw (176×172)",
+      "variant": null
+    },
+    "thunder_bastion": {
+      "id": "spr_mx4y4qzq_jt7yf",
+      "updatedAt": "2026-12-01T17:19:56.141Z",
+      "name": "Valhalla The Thunder Bastion — Thunderheart Redraw (176×172)",
+      "variant": null
+    },
+    "thunder_heart": {
+      "id": "spr_mx4y4r8x_ojuwa",
+      "updatedAt": "2026-12-01T17:03:41.128Z",
+      "name": "Valhalla Heart of the Stormgate — Thunderheart Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2580,6 +2616,12 @@
     "solar_ashwarden": true,
     "solar_heliomancer": true,
     "solar_heart": true,
-    "solar_cinder": true
+    "solar_cinder": true,
+    "thunder_spark": true,
+    "thunder_ray": true,
+    "thunder_guard": true,
+    "thunder_conductor": true,
+    "thunder_bastion": true,
+    "thunder_heart": true
   }
 }

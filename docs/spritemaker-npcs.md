@@ -582,3 +582,12 @@ crucible lid and a spare crucible on a carrying frame, a forge hammer with a mol
 pushed up on the bald crown. That makes 493 designs and 682 placements. The Meeting Stone is not a person.
 Editable source: SpriteMaker `data/exports/solar-crucible-npcs-20261201/`.
 
+## The Thunderheart Gate (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_35`), is **human** (owner's answer) and has a design of
+their own: authored skin, brown hair, bald, no beard, the NPC cloth colour, brass storm goggles pushed up on the crown, a
+storm-blue oilskin apron with a gold bolt, a coil of copper wire and tuning irons at the belt, a copper coil and two
+lightning rods on a back board and a slate rod maul with copper striking caps. That makes 494 designs and 683
+placements. The Meeting Stone is not a person, and the Stormgate travel master and storm warden stand in the Cairnspine
+and belong to that batch. Editable source: SpriteMaker `data/exports/thunderheart-npcs-20261201/`.
+

@@ -15580,6 +15580,36 @@
       "zones": [
         37
       ]
+    },
+    {
+      "key": "thunderheart_dungeon_repair_35",
+      "design": "spritemaker_thunderheart_dungeon_repair_35",
+      "project": "spr_mx4yj7zq_l84ki",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T17:14:55.712Z",
+      "projectSha256": "c8750a601cca6a22cdc78d750e77e62901bd6ef4113f4a5ad8295d8f0c72dbdb",
+      "atlasRgbaSha256": "fd5229dd6cedf3f301fd3f743b390424dcd00b0af700acf3b9592134ba9efcdc",
+      "npcIds": [
+        "dungeon_repair_35"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#c48563"
+      },
+      "spirit": false,
+      "zones": [
+        35
+      ]
     }
   ]
 }

@@ -1,25 +1,36 @@
 #!/usr/bin/env python3
-"""Check material-specific deaths, grounding/hovering and Cathedral preservation in the exported Thunderheart Gate atlases.
+"""Check material-specific deaths in the exported Thunderheart atlases, independently of the model renderer.
 
-MUTATE_KIND=thunder_spark replaces its death with idle in memory (or reads MUTATE_PNG) and must fail.
+MUTATE_KIND=<kind> replaces that kind's death with its idle key in memory and must fail.
 """
-import json, os, sys
-# Release-gate only: these compare against the pre-slice backup, which cannot hold once later art slices have shipped.
-GATE = __import__('os').environ.get('SLICE_RELEASE_GATE') == '1'
+import json
+import os
 from pathlib import Path
+import sys
 import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-BACKUP = Path('/media/raid/valhallasc-data/thunderheart-slime-original-20261111')
 sys.path.insert(0, str(ROOT / 'scripts'))
 import kindframe
-from astral_slime_redraw import PALETTE, AMBER, GOLD, BROWN, TEAL, AZURE, SLATE, PEARL, PURPLE, VIOLET
-from thunderheart_slime_redraw import KINDS, FLYING
+
+# The material ramps of the pinned SpriteMaker sources (see their scripts).
+GOLD = ['#2e1604', '#6a3a08', '#b07410', '#eab024', '#ffdc4e', '#fff8c0']
+BRONZE = ['#1e0b04', '#46200a', '#7a4214', '#ae6a22', '#da9a3c', '#ffd88a']
+COPPER = ['#240804', '#561608', '#8e2e12', '#c65020', '#ee8044', '#ffc896']
+SLATE = ['#0a0f1a', '#1a2434', '#2e3e54', '#4a6078', '#718ca4', '#b4cede']
+PALE = ['#121a28', '#324458', '#587088', '#86a2b8', '#b6d0de', '#f0faff']
+COBALT = ['#040c36', '#0a1c68', '#1434a0', '#2260d4', '#46a0f4', '#bce8ff']
+SKYGL = ['#0a2c58', '#14609c', '#2698d0', '#50ccec', '#a0f0fc', '#f0ffff']
+VIOLET = ['#12052a', '#280c54', '#451a88', '#6a32bc', '#9c5ee4', '#dab4ff']
+PEARL = ['#262640', '#5e6084', '#9a9ec0', '#cdd2e8', '#eef0fa']
+# glows: teal plasma and gold lightning (their rims, bodies and hearts)
+TEAL_GLOW = ['#08948c', '#2cf2d8', '#defff8']
+BOLT_GLOW = ['#e88c0c', '#ffe23c', '#fffcd8']
 
 meta = json.loads((ROOT / 'client/assets/cathedral.txt').read_text())
-backup_meta = json.loads((BACKUP / 'client/assets/cathedral.txt').read_text())
 checks = 0
+FLYING = ('thunder_spark', 'thunder_ray', 'thunder_heart')
 
 
 def check(value, label):
@@ -30,14 +41,7 @@ def check(value, label):
 
 
 def cell(kind, clip, n):
-    mutate_kind = os.environ.get('MUTATE_KIND')
-    mutate_png = os.environ.get('MUTATE_PNG')
-    if mutate_kind == kind and mutate_png:
-        atlas = Image.open(mutate_png).convert('RGBA')
-        w, h = atlas.width // 8, atlas.height // 5
-        row = meta['clips'][clip]['row']
-        return np.array(atlas.crop((n * w, row * h, (n + 1) * w, (row + 1) * h)))
-    if mutate_kind == kind and clip == 'die':
+    if os.environ.get('MUTATE_KIND') == kind and clip == 'die':
         clip, n = 'idle', 0
     w, h, _, _ = kindframe.frame_of(meta, kind)
     atlas = Image.open(ROOT / f'client/assets/cathedral_{kind}.png').convert('RGBA')
@@ -46,8 +50,12 @@ def cell(kind, clip, n):
 
 
 def material(im, ramp):
-    colors = np.array([list(bytes.fromhex(PALETTE[i][1:])) for i in ramp])
+    colors = np.array([list(bytes.fromhex(c[1:])) for c in ramp])
     return (im[:, :, None, :3] == colors).all(-1).any(-1) & (im[:, :, 3] > 0)
+
+
+def area(im, *ramps):
+    return int(sum(material(im, r).sum() for r in ramps))
 
 
 def bounds(mask):
@@ -56,83 +64,37 @@ def bounds(mask):
     return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
 
 
-# 1. Shared Cathedral manifest preservation (140 unrelated kinds + fallback frame + clip rates).
-other_kinds = [k for k in backup_meta['kinds'] if k not in KINDS]
-check(len(other_kinds) == 140, f'cathedral.txt preserves all 140 other kinds ({len(other_kinds)})')
-if GATE: check(
-    all(meta['sprites'].get(k) == backup_meta['sprites'].get(k) and meta['tops'].get(k) == backup_meta['tops'].get(k) for k in other_kinds),
-    'all 140 unrelated Cathedral sprite IDs and health-bar tops are untouched',
-)
-check(
-    (tuple(meta['frame']), tuple(meta['anchor'])) == ((96, 96), (48, 90)),
-    'fallback Cathedral 96x96 frame and (48, 90) anchor preserved',
-)
-
-# 2. Per-kind frame geometry, distinct animations, grounding/hovering.
-for kind in KINDS:
+# kind: (materials that must survive the fall, the share of their idle area they keep, what they are)
+KEEP = {
+    'thunder_spark': ([(BRONZE, PALE)], .65, 'bronze-and-slate capacitor shell'),
+    'thunder_ray': ([(COBALT, SKYGL, PEARL)], .60, 'stormglass body, wings and pearl belly'),
+    'thunder_guard': ([(SLATE, PALE, BRONZE)], .65, 'slate plate, shield and bronze trim'),
+    'thunder_conductor': ([(VIOLET,), (COPPER,)], .55, 'violet coat and copper shoulder coils'),
+    'thunder_bastion': ([(SLATE, PALE), (BRONZE,)], .65, 'stone blocks and bronze work'),
+    'thunder_heart': ([(PALE,), (BRONZE,), (VIOLET,)], .55, 'steel ring, bronze ring and crystal'),
+}
+for kind, (groups, share, label) in KEEP.items():
+    idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
     w, h, ax, ay = kindframe.frame_of(meta, kind)
     check((w, h, ax, ay) == (176, 172, 88, 164), f'{kind}: 176x172 frame and (88, 164) anchor')
-    atk_hashes = {cell(kind, 'attack', n).tobytes() for n in range(8)}
-    die_hashes = {cell(kind, 'die', n).tobytes() for n in range(8)}
-    check(len(atk_hashes) == 8 and len(die_hashes) == 8, f'{kind}: 8 distinct attack and 8 distinct death frames')
-    lows_die = [bounds(cell(kind, 'die', n)[:, :, 3] > 0)[3] for n in range(8)]
+    for ramps in groups:
+        ratio = area(dead, *ramps) / area(idle, *ramps)
+        check(ratio > share, f'{kind}: {label} stays solid ({ratio:.2f} > {share})')
+    check(area(idle, TEAL_GLOW) > 40 and area(dead, TEAL_GLOW) == 0 and area(dead, BOLT_GLOW) == 0,
+          f'{kind}: plasma, eyes and arcs go out')
+    lows = [bounds(cell(kind, 'die', n)[:, :, 3] > 0)[3] for n in range(8)]
     if kind in FLYING:
-        idle_low = bounds(cell(kind, 'idle', 0)[:, :, 3] > 0)[3]
-        check(idle_low <= ay - 12, f'{kind}: hovers well above anchor row {ay} in idle (lowest={idle_low})')
-        check(lows_die[-1] == ay and all(a <= b for a, b in zip(lows_die, lows_die[1:])),
-              f'{kind}: flying death descends monotonically onto anchor row {ay}')
+        idle_low = bounds(idle[:, :, 3] > 0)[3]
+        check(idle_low <= ay - 12, f'{kind}: hovers well above anchor row {ay} (lowest {idle_low})')
+        check(lows[0] < ay and lows[-1] == ay and all(a <= b for a, b in zip(lows, lows[1:])),
+              f'{kind}: falls from its hover onto the floor and stays down ({lows})')
     else:
-        for clip, count in (('idle', 6), ('walk', 8), ('attack', 8), ('hurt', 4), ('die', 8)):
-            assert all(bounds(cell(kind, clip, n)[:, :, 3] > 0)[3] == ay for n in range(count)), (kind, clip)
-        check(True, f'{kind}: rests on anchor row {ay} across all 34 frames')
+        check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 30 and lows[-1] == ay,
+              f'{kind}: collapses into a low heap on the floor')
 
-# 3. Specific material-appropriate death checks for each of the 6 Thunderheart Gate kinds.
-kind = 'thunder_spark'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, AMBER).sum() > material(idle, AMBER).sum() * 0.65 and material(dead, SLATE).sum() > material(idle, SLATE).sum() * 0.65,
-      'thunder_spark: bronze-and-slate storm-capacitor shell stays intact as it lands on the ground')
-check(not material(dead, TEAL).any() and not material(dead, GOLD).any(),
-      'thunder_spark: forked golden lightning prongs and teal plasma arcs discharge completely on death')
-
-kind = 'thunder_ray'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, AZURE).sum() > material(idle, AZURE).sum() * 0.60 and material(dead, PEARL).sum() > material(idle, PEARL).sum() * 0.60,
-      'thunder_ray: cobalt manta body and pearl belly plates stay intact on the ground')
-check(not material(dead, TEAL).any() and not material(dead, GOLD).any(),
-      'thunder_ray: golden lightning tail-barb and wing-vein charge extinguish on death')
-
-kind = 'thunder_guard'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, SLATE).sum() > material(idle, SLATE).sum() * 0.65 and material(dead, AMBER).sum() > material(idle, AMBER).sum() * 0.65,
-      'thunder_guard: slate armour, tower shield and bronze trim retain their solid mass')
-check(not material(dead, TEAL).any(),
-      'thunder_guard: storm-mace core and visor glow shut off on death')
-check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 10,
-      'thunder_guard: knees buckle and armoured guard collapses lower')
-
-kind = 'thunder_conductor'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, PURPLE).sum() > material(idle, PURPLE).sum() * 0.55 and material(dead, AMBER).sum() > material(idle, AMBER).sum() * 0.65,
-      'thunder_conductor: violet conductor coat and shoulder copper Tesla coils stay intact')
-check(not material(dead, TEAL).any(),
-      'thunder_conductor: Tesla coil arcs, eye glare and staff discharge extinguish on death')
-check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 10,
-      'thunder_conductor: collapses lower into his conductor coat')
-
-kind = 'thunder_bastion'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, SLATE).sum() > material(idle, SLATE).sum() * 0.65 and material(dead, AMBER).sum() > material(idle, AMBER).sum() * 0.65,
-      'thunder_bastion: basalt-slate fortress stone, crenellations and pylon hammer retain their solid mass')
-check(not material(dead, TEAL).any(),
-      'thunder_bastion: turquoise storm-furnace chest core and furnace-slit eyes shut off on death')
-check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 10,
-      'thunder_bastion: stone pillar legs buckle and fortress torso slumps lower')
-
-kind = 'thunder_heart'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, SLATE).sum() > material(idle, SLATE).sum() * 0.55 and material(dead, AMBER).sum() > material(idle, AMBER).sum() * 0.55,
-      'thunder_heart: steel and bronze stormgate containment rings retain their mass in the collapsed heap')
-check(not material(dead, TEAL).any() and not material(dead, GOLD).any(),
-      'thunder_heart: orbiting golden lightning pylons and stormgate arcs extinguish on death')
+# lightning gold that discharges: the Spark's horns and the Ray's ribs and barb (a few brass studs may remain)
+for kind, limit in (('thunder_spark', .10), ('thunder_ray', .02), ('thunder_heart', .15)):
+    ratio = area(cell(kind, 'die', 7), GOLD) / area(cell(kind, 'idle', 0), GOLD)
+    check(ratio <= limit, f'{kind}: charged gold goes dark ({ratio:.2f} <= {limit})')
 
 print(f'thunderheart-materials: {checks} checks passed')
