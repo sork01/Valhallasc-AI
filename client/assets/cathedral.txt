@@ -259,12 +259,12 @@
     "solar_ashwarden": "spr_mx524k6w_uhflg",
     "solar_heliomancer": "spr_mx524kga_ygasg",
     "solar_heart": "spr_mx524kou_ktzvd",
-    "amber_page": "72829a6edfe8151f",
-    "amber_moth": "e6680702d6dbbdfd",
-    "amber_sentinel": "f8fb0bd8e0cb3af9",
-    "amber_curator": "b55a6c9239a54146",
-    "amber_chronicle": "edeb25b4f2637140",
-    "amber_memory": "1dedbe85d6adf7ff",
+    "amber_page": "spr_mx56xne5_c4s49",
+    "amber_moth": "spr_mx56xnn6_vlqqn",
+    "amber_sentinel": "spr_mx56xnvy_g040o",
+    "amber_curator": "spr_mx56xo41_4edp2",
+    "amber_chronicle": "spr_mx56xoby_oupls",
+    "amber_memory": "spr_mx56xojc_ifg9c",
     "solstice_flurry": "b1bc37890e38c354",
     "solstice_owl": "8b3db14761a3a178",
     "solstice_guard": "cb8d575f9bdfdc70",
@@ -276,7 +276,7 @@
     "seed_sprout": "spr_mx4tp3wu_lyjr6",
     "seed_treant": "spr_mx4tp49m_77irz",
     "solar_cinder": "spr_mx524kwm_xod7p",
-    "amber_cocoon": "556c4cbc0e04ffe1",
+    "amber_cocoon": "spr_mx56xorw_34a24",
     "barrow_scarab": "spr_mx39f5bd_zaa5o",
     "barrow_hound": "spr_mx39f4x6_un28m",
     "barrow_spinner": "spr_mx39f5ot_gdovb",
@@ -407,12 +407,12 @@
     "solar_ashwarden": 137,
     "solar_heliomancer": 142,
     "solar_heart": 155,
-    "amber_page": 77,
-    "amber_moth": 60,
-    "amber_sentinel": 60,
-    "amber_curator": 56,
-    "amber_chronicle": 92,
-    "amber_memory": 87,
+    "amber_page": 110,
+    "amber_moth": 141,
+    "amber_sentinel": 109,
+    "amber_curator": 114,
+    "amber_chronicle": 116,
+    "amber_memory": 146,
     "solstice_flurry": 68,
     "solstice_owl": 60,
     "solstice_guard": 65,
@@ -424,7 +424,7 @@
     "seed_sprout": 95,
     "seed_treant": 114,
     "solar_cinder": 127,
-    "amber_cocoon": 62,
+    "amber_cocoon": 109,
     "barrow_scarab": 62,
     "barrow_hound": 83,
     "barrow_spinner": 125,
@@ -2560,6 +2560,48 @@
       "updatedAt": "2026-12-01T21:06:54.243Z",
       "name": "Valhalla The Thirteenth Hour — Black Hour Foundry Redraw (176×172)",
       "variant": null
+    },
+    "amber_page": {
+      "id": "spr_mx56xne5_c4s49",
+      "updatedAt": "2026-12-01T21:10:06.060Z",
+      "name": "Valhalla Living Page — Amber Archive Redraw (176×172)",
+      "variant": null
+    },
+    "amber_moth": {
+      "id": "spr_mx56xnn6_vlqqn",
+      "updatedAt": "2026-12-01T21:10:06.377Z",
+      "name": "Valhalla Script Moth — Amber Archive Redraw (176×172)",
+      "variant": null
+    },
+    "amber_sentinel": {
+      "id": "spr_mx56xnvy_g040o",
+      "updatedAt": "2026-12-01T21:10:06.668Z",
+      "name": "Valhalla Archive Sentinel — Amber Archive Redraw (176×172)",
+      "variant": null
+    },
+    "amber_curator": {
+      "id": "spr_mx56xo41_4edp2",
+      "updatedAt": "2026-12-01T21:10:06.952Z",
+      "name": "Valhalla Curator — Amber Archive Redraw (176×172)",
+      "variant": null
+    },
+    "amber_chronicle": {
+      "id": "spr_mx56xoby_oupls",
+      "updatedAt": "2026-12-01T21:16:02.527Z",
+      "name": "Valhalla Living Chronicle — Amber Archive Redraw (176×172)",
+      "variant": null
+    },
+    "amber_memory": {
+      "id": "spr_mx56xojc_ifg9c",
+      "updatedAt": "2026-12-01T21:10:07.528Z",
+      "name": "Valhalla Last Memory — Amber Archive Redraw (176×172)",
+      "variant": null
+    },
+    "amber_cocoon": {
+      "id": "spr_mx56xorw_34a24",
+      "updatedAt": "2026-12-01T21:10:07.793Z",
+      "name": "Valhalla Amber Cocoon — Amber Archive Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2664,6 +2706,13 @@
     "null_coil": true,
     "null_bell": true,
     "null_conductor": true,
-    "null_hour": true
+    "null_hour": true,
+    "amber_page": true,
+    "amber_moth": true,
+    "amber_sentinel": true,
+    "amber_curator": true,
+    "amber_chronicle": true,
+    "amber_memory": true,
+    "amber_cocoon": true
   }
 }

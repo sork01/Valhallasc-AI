@@ -1,5 +1,10 @@
 # The Amber Archive enemy art candidate
 
+**Superseded on the ValhallaSprites test branch (2026-12-01):** the seven enemies are now pinned SpriteMaker projects; see
+`docs/spritemaker-enemies.md`. The legacy export/verify commands run those pinned sources, build/refresh are refused and
+`rollback_amber_art.py` does not apply to the new manifest. `tests/amber-materials.py` now checks the new material
+ramps and `tests/amber-slime-art.cjs` runs the shared SpriteMaker contract. The rest of this page is history.
+
 Owner accepted all enemy sprites on 2026-11-12. Integrated for Beta 1.44.0; see
 [the combined release](enemy-sprites-release.md). The private-candidate status
 below records the original review stage and is superseded by that approval.

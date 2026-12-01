@@ -15670,6 +15670,36 @@
       "zones": [
         44
       ]
+    },
+    {
+      "key": "amber_dungeon_repair_38",
+      "design": "spritemaker_amber_dungeon_repair_38",
+      "project": "spr_mx570bte_c2xwt",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T21:12:10.729Z",
+      "projectSha256": "74192f70e0915aa010a38389df5a89fb9f70ab6b6b79d58a824d71d11a444050",
+      "atlasRgbaSha256": "ebc1c7616a7d1e37e345dfe63fb10bd64f02493aa25e35cf19e30df884bc01c9",
+      "npcIds": [
+        "dungeon_repair_38"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        38
+      ]
     }
   ]
 }

@@ -863,3 +863,20 @@ its old size on screen: null_hauler 1.0, null_breaker 1.0, null_coil 0.9, null_b
 unchanged). `foundry_slime_redraw.py` exports and verifies only the pinned sheets and refuses build/refresh.
 Editable sources: SpriteMaker `data/exports/blackhour-20261201/` (build kit in `build/`).
 
+
+## The Amber Archive (2026-12-01, silent update)
+
+Seven enemies of zone 38 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and
+clip rates 6/10/12/10/8): Living Page, Script Moth, Archive Sentinel, The Curator, The Living Chronicle, The Last Memory and
+the Last Memory's Amber Stasis add, the Amber Cocoon. The Page, the Moth, the Chronicle and the Last Memory fly (at least
+12 px above the floor in living keys). The torso and both arms of the Sentinel and the Curator face the way the head does.
+The Cocoon sleeps as an ambusher until Amber Stasis wakes it; it has its own atlas and `boss_helper_art.py` pins it. That
+makes 273 enemy sheets from 270 projects and 268 walk cycles.
+
+The art is drawn at the sharper dungeon resolution on cool dark bodies (indigo plate, oxblood leather, violet spirit) with
+amber, brass and paper as accents, because the Archive floor is warm tan. **Draw scales (owner's choice, from a comparison
+picture, "fit on screen"):** all seven draw below the bank's `stats × 0.72` rule, Page 0.94→0.8, Moth 1.08→0.85, Sentinel
+1.37→1.1, Curator 1.8→1.25, Chronicle 1.73→1.6, Last Memory 2.23→1.4, Cocoon 1.15→0.95 (one line in `field.js`; stats and the
+server are unchanged). The Chronicle's new art is only 86 px tall, so its scale falls least. `amber_slime_redraw.py` exports
+and verifies only the pinned sheets and refuses build/refresh. Editable sources: SpriteMaker
+`data/exports/amber-archive-20261201/` (build kit in `build/`).

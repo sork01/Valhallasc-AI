@@ -18,8 +18,8 @@ import boss_helper_cel_redraw as HC
 MAKERS = {'choirsinger': 'make_cathedral_sprites', 'reliquarypearl': 'make_cathedral_sprites',
           'seed_sprout': 'make_seed_vault_sprites', 'seed_treant': 'make_seed_vault_sprites',
           'solar_cinder': 'make_solar_sprites', 'amber_cocoon': 'make_yearwheel_dungeon_sprites'}
-# Redrawn in SpriteMaker (scripts/spritemaker-enemies.json): the Cathedral two 2026-11-30, the Seed Vault two and the Solar Crucible's Cinder 2026-12-01.
-PINNED = ('choirsinger', 'reliquarypearl', 'seed_sprout', 'seed_treant', 'solar_cinder')
+# Redrawn in SpriteMaker (scripts/spritemaker-enemies.json): the Cathedral two 2026-11-30, the Seed Vault two, the Solar Crucible's Cinder and the Amber Archive's Cocoon 2026-12-01.
+PINNED = ('choirsinger', 'reliquarypearl', 'seed_sprout', 'seed_treant', 'solar_cinder', 'amber_cocoon')
 BORROWED = {'choirsinger': 'tidecantor', 'reliquarypearl': 'pearlwidow', 'seed_sprout': 'seed_mote',
             'seed_treant': 'seed_rootguard', 'solar_cinder': 'solar_heart', 'amber_cocoon': 'amber_sentinel'}
 

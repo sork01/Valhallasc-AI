@@ -600,3 +600,11 @@ smoked brass goggles on the crown, a black foundry apron with an acid hazard hem
 pendulum maul. That makes 496 designs and 685 placements. Editable source: SpriteMaker
 `data/exports/blackhour-npcs-20261201/`.
 
+
+## The Amber Archive (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_38`), is **human** (owner's answer) and has a design of their
+own: authored skin, brown hair, bald, no beard, the NPC cloth colour, an ink-blue apron badged with a brass book glyph, a
+scroll frame with rolled scrolls and a spare ink bottle on the back, a ring of keys and a quill at the belt, a bookbinder's
+hammer, ink-blue cuffs and reading spectacles pushed up on the bald crown. That makes 497 designs and 686 placements.
+The Meeting Stone is not a person. Editable source: SpriteMaker `data/exports/amber-archive-npcs-20261201/`.
