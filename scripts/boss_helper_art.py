@@ -18,8 +18,8 @@ import boss_helper_cel_redraw as HC
 MAKERS = {'choirsinger': 'make_cathedral_sprites', 'reliquarypearl': 'make_cathedral_sprites',
           'seed_sprout': 'make_seed_vault_sprites', 'seed_treant': 'make_seed_vault_sprites',
           'solar_cinder': 'make_solar_sprites', 'amber_cocoon': 'make_yearwheel_dungeon_sprites'}
-# Redrawn in SpriteMaker 2026-11-30 (scripts/spritemaker-enemies.json).
-PINNED = ('choirsinger', 'reliquarypearl')
+# Redrawn in SpriteMaker (scripts/spritemaker-enemies.json): the Cathedral two 2026-11-30, the Seed Vault two 2026-12-01.
+PINNED = ('choirsinger', 'reliquarypearl', 'seed_sprout', 'seed_treant')
 BORROWED = {'choirsinger': 'tidecantor', 'reliquarypearl': 'pearlwidow', 'seed_sprout': 'seed_mote',
             'seed_treant': 'seed_rootguard', 'solar_cinder': 'solar_heart', 'amber_cocoon': 'amber_sentinel'}
 
@@ -84,7 +84,7 @@ def main():
         return HC.main()
     pinned = [k for k in kinds if k in PINNED]
     if pinned:
-        # The Cathedral helpers' art is pinned SpriteMaker work: never build them here.
+        # These helpers' art is pinned SpriteMaker work: never build them here.
         from spritemaker_enemy_export import preserve, run
         if command in ('build', 'all') and [k for k in sys.argv[2:] if k in PINNED]:
             preserve()

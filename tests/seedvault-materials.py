@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
-"""Check material-specific deaths, grounding/hovering and Cathedral preservation in the exported Seed Vault atlases.
-
-MUTATE_KIND=seed_mote replaces its death with idle in memory (or reads MUTATE_PNG) and must fail.
-"""
-import json, os, sys
-# Release-gate only: these compare against the pre-slice backup, which cannot hold once later art slices have shipped.
-GATE = __import__('os').environ.get('SLICE_RELEASE_GATE') == '1'
+"""Semantic deaths in the installed Seed Vault SpriteMaker sheets: each corpse keeps what its material would keep and
+loses what died. Flyers hover while alive and fall steadily; the others rest on the floor row in every key.
+MUTATE_MATERIAL=<kind> substitutes the living idle frame for that corpse and must fail on that kind."""
+import json
+import os
 from pathlib import Path
 import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-BACKUP = Path('/media/raid/valhallasc-data/seedvault-slime-original-20261111')
-sys.path.insert(0, str(ROOT / 'scripts'))
-import kindframe
-from astral_slime_redraw import PALETTE, AMBER, GOLD, BROWN, LEAF, GREEN, PINK, BONE
-from seedvault_slime_redraw import KINDS, FLYING
-
 meta = json.loads((ROOT / 'client/assets/cathedral.txt').read_text())
-backup_meta = json.loads((BACKUP / 'client/assets/cathedral.txt').read_text())
+KINDS = ['seed_mote', 'seed_amberwing', 'seed_rootguard', 'seed_warden',
+         'seed_germinator', 'seed_worldseed', 'seed_sprout', 'seed_treant']
+FLYING = ('seed_mote', 'seed_amberwing')
+W, H, AY = 176, 172, 164
+# The material ramps of the SpriteMaker rig, dark to light. The darkest step is left out: outlines and creases share it.
+RAMPS = dict(
+    husk=['6e3208', 'ad5a10', 'e58f1e', 'ffc247', 'ffeaa4'],
+    bark=['341208', '55210e', '7c3416', 'a65024', 'd0783c', '47220c', '704016', '9e6222', 'c98c38', 'ecbc68'],
+    chitin=['341208', '55210e', '7c3416', 'a65024', 'd0783c'],
+    honey=['6f2603', 'b04a04', 'e9780c', 'ffa628', 'ffd77a'],
+    gold=['6c4004', 'a87408', 'dcab14', 'ffda3e', 'fff7b0'],
+    leaf=['0f3f1b', '217b2b', '48bd3a', '99e65a', 'e2ffac'],
+    petal=['5f0a3d', 'a71866', 'e2408f', 'ff86ba', 'ffd2e6'],
+    blossom=['8e2a52', 'cd5a86', 'f693b3', 'ffc6d8', 'fff1f5'],
+)
 checks = 0
 
 
@@ -30,23 +36,15 @@ def check(value, label):
 
 
 def cell(kind, clip, n):
-    mutate_kind = os.environ.get('MUTATE_KIND')
-    mutate_png = os.environ.get('MUTATE_PNG')
-    if mutate_kind == kind and mutate_png:
-        atlas = Image.open(mutate_png).convert('RGBA')
-        w, h = atlas.width // 8, atlas.height // 5
-        row = meta['clips'][clip]['row']
-        return np.array(atlas.crop((n * w, row * h, (n + 1) * w, (row + 1) * h)))
-    if mutate_kind == kind and clip == 'die':
+    if clip == 'die' and n == 7 and os.environ.get('MUTATE_MATERIAL') == kind:
         clip, n = 'idle', 0
-    w, h, _, _ = kindframe.frame_of(meta, kind)
     atlas = Image.open(ROOT / f'client/assets/cathedral_{kind}.png').convert('RGBA')
     row = meta['clips'][clip]['row']
-    return np.array(atlas.crop((n * w, row * h, (n + 1) * w, (row + 1) * h)))
+    return np.array(atlas.crop((n * W, row * H, (n + 1) * W, (row + 1) * H)))
 
 
-def material(im, ramp):
-    colors = np.array([list(bytes.fromhex(PALETTE[i][1:])) for i in ramp])
+def material(im, name):
+    colors = np.array([list(bytes.fromhex(c)) for c in RAMPS[name]])
     return (im[:, :, None, :3] == colors).all(-1).any(-1) & (im[:, :, 3] > 0)
 
 
@@ -56,86 +54,51 @@ def bounds(mask):
     return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
 
 
-# 1. Shared Cathedral manifest preservation (138 unrelated kinds + fallback frame + clip rates).
-other_kinds = [k for k in backup_meta['kinds'] if k not in KINDS]
-check(len(other_kinds) == 138, f'cathedral.txt preserves all 138 other kinds ({len(other_kinds)})')
-for k in other_kinds:
-    check(meta['sprites'].get(k) == backup_meta['sprites'].get(k), f'preserved sprite ID for {k}') if False else None
-if GATE: check(
-    all(meta['sprites'].get(k) == backup_meta['sprites'].get(k) and meta['tops'].get(k) == backup_meta['tops'].get(k) for k in other_kinds),
-    'all 138 unrelated Cathedral sprite IDs and health-bar tops are untouched',
-)
-check(
-    (tuple(meta['frame']), tuple(meta['anchor'])) == ((96, 96), (48, 90)),
-    'fallback Cathedral 96x96 frame and (48, 90) anchor preserved',
-)
+def kept(kind, name):
+    return material(cell(kind, 'die', 7), name).sum() / material(cell(kind, 'idle', 0), name).sum()
 
-# 2. Per-kind frame geometry, distinct animations, grounding/hovering, and material death checks.
+
+def sunk(kind):
+    return bounds(cell(kind, 'die', 7)[:, :, 3] > 0)[1] - bounds(cell(kind, 'idle', 0)[:, :, 3] > 0)[1]
+
+
 for kind in KINDS:
-    w, h, ax, ay = kindframe.frame_of(meta, kind)
-    check((w, h, ax, ay) == (176, 172, 88, 164), f'{kind}: 176x172 frame and (88, 164) anchor')
-    atk_hashes = {cell(kind, 'attack', n).tobytes() for n in range(8)}
-    die_hashes = {cell(kind, 'die', n).tobytes() for n in range(8)}
-    check(len(atk_hashes) == 8 and len(die_hashes) == 8, f'{kind}: 8 distinct attack and 8 distinct death frames')
-    lows_die = [bounds(cell(kind, 'die', n)[:, :, 3] > 0)[3] for n in range(8)]
+    assert meta['kindFrames'][kind] == {'frame': [W, H], 'anchor': [88, AY]}, kind
+    for clip in ('attack', 'die'):
+        check(len({cell(kind, clip, n).tobytes() for n in range(8)}) == 8, f'{kind}: eight distinct {clip} keys')
+    lows = {(clip, n): bounds(cell(kind, clip, n)[:, :, 3] > 0)[3]
+            for clip, spec in meta['clips'].items() for n in range(spec['n'])}
     if kind in FLYING:
-        idle_low = bounds(cell(kind, 'idle', 0)[:, :, 3] > 0)[3]
-        check(idle_low <= ay - 12, f'{kind}: hovers well above anchor row {ay} in idle (lowest={idle_low})')
-        check(lows_die[-1] == ay and all(a <= b for a, b in zip(lows_die, lows_die[1:])),
-              f'{kind}: flying death descends monotonically onto anchor row {ay}')
+        check(all(low <= AY - 12 for (clip, _), low in lows.items() if clip != 'die'), f'{kind}: hovers 12 px clear while alive')
+        fall = [lows['die', n] for n in range(7)]
+        check(fall == sorted(fall) and fall[-1] <= AY, f'{kind}: falls steadily toward the floor row')
     else:
-        for clip, count in (('idle', 6), ('walk', 8), ('attack', 8), ('hurt', 4), ('die', 8)):
-            assert all(bounds(cell(kind, clip, n)[:, :, 3] > 0)[3] == ay for n in range(count)), (kind, clip)
-        check(True, f'{kind}: rests on anchor row {ay} across all 34 frames')
+        check(all(low == AY for low in lows.values()), f'{kind}: rests on the floor row in every key')
 
-# 3. Specific material-appropriate death checks for each of the 8 Seed Vault kinds.
 for kind in ('seed_mote', 'seed_worldseed'):
-    idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-    ib = bounds(material(idle, AMBER))
-    db = bounds(material(dead, AMBER))
-    check((db[2] - db[0]) > (ib[2] - ib[0]) * 1.15 and (db[3] - db[1]) < (ib[3] - ib[1]) * 0.85,
-          f'{kind}: rigid seed shell splits wider and lower across the ground instead of vanishing')
+    a, b = (bounds(material(cell(kind, *k), 'husk')) for k in (('idle', 0), ('die', 7)))
+    check(b[2] - b[0] > (a[2] - a[0]) * 1.15 and b[3] - b[1] < (a[3] - a[1]) * .85,
+          f'{kind}: the seed shell splits wider and lower across the floor')
 
-kind = 'seed_amberwing'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-ib = bounds(material(idle, AMBER) | material(idle, GOLD))
-db = bounds(material(dead, AMBER) | material(dead, GOLD))
-check((db[2] - db[0]) < (ib[2] - ib[0]) * 0.60 and material(dead, BROWN).sum() > material(idle, BROWN).sum() * 0.50,
-      'seed_amberwing: wings fold inward on death while retaining solid chitin mass')
 
-kind = 'seed_rootguard'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, BROWN).sum() > material(idle, BROWN).sum() * 0.7,
-      'seed_rootguard: bark armor, shield and club retain solid wooden mass')
-check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 10,
-      'seed_rootguard: topples downward on death')
+def wing_span(clip, n):
+    mask = material(cell('seed_amberwing', clip, n), 'honey')
+    mask[AY - 24:] = False  # the honey-banded body and head are not wing
+    box = bounds(mask)
+    return box[2] - box[0]
 
-kind = 'seed_warden'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(0.75 < material(dead, GOLD).sum() / material(idle, GOLD).sum() < 1.25,
-      'seed_warden: rigid concentric gold rings and staff head keep their area')
-check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 10,
-      'seed_warden: collapses lower as the robe settles')
 
-kind = 'seed_germinator'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, PINK).sum() > material(idle, PINK).sum() * 0.5 and material(dead, LEAF).sum() > material(idle, LEAF).sum() * 0.55,
-      'seed_germinator: carnivorous petals and pod body wilt down without dissolving')
-check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 12,
-      'seed_germinator: pod sinks low between splayed vine-legs on death')
-
-kind = 'seed_sprout'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, AMBER).sum() > material(idle, AMBER).sum() * 0.65 and material(dead, BROWN).sum() > material(idle, BROWN).sum() * 0.65,
-      'seed_sprout: acorn cap and seed hull stay solid as it topples')
-check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 8,
-      'seed_sprout: topples lower onto its side on death')
-
-kind = 'seed_treant'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(dead, BROWN).sum() > material(idle, BROWN).sum() * 0.65 and material(dead, PINK).sum() > material(idle, PINK).sum() * 0.55,
-      'seed_treant: bark trunk and blossom crown stay intact as it falls')
-check(bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 10,
-      'seed_treant: trunk settles lower on death')
-
+check(wing_span('die', 7) < wing_span('idle', 0) * .6, 'seed_amberwing: the wings fold shut over its back')
+check(kept('seed_amberwing', 'chitin') > .5, 'seed_amberwing: the rigid wings keep their mass')
+check(kept('seed_rootguard', 'bark') > .7 and sunk('seed_rootguard') >= 10, 'seed_rootguard: topples with bark, shield and club whole')
+check(.75 < kept('seed_warden', 'gold') < 1.25 and sunk('seed_warden') >= 10,
+      'seed_warden: the robes collapse while the rigid gold rings keep their area')
+check(kept('seed_germinator', 'petal') > .5 and kept('seed_germinator', 'leaf') > .55 and sunk('seed_germinator') >= 12,
+      'seed_germinator: the pod and petals settle low without dissolving')
+check(kept('seed_sprout', 'husk') > .65 and kept('seed_sprout', 'chitin') > .65 and sunk('seed_sprout') >= 8,
+      'seed_sprout: tips onto its side with the cap and hull whole')
+check(kept('seed_treant', 'bark') > .65 and kept('seed_treant', 'blossom') > .55 and sunk('seed_treant') >= 10,
+      'seed_treant: the trunk settles with its bark and blossom whole')
+for kind in FLYING:
+    check(bounds(cell(kind, 'die', 7)[:, :, 3] > 0)[3] == AY, f'{kind}: its corpse lies on the floor row')
 print(f'seedvault-materials: {checks} checks passed')

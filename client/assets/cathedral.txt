@@ -229,12 +229,12 @@
     "rain_crown_gatekeeper": "43bbd58541a82100",
     "rain_crown_sibyl": "69122624349fb35e",
     "rain_crown_sovereign": "dfc75558c8a13f18",
-    "seed_mote": "359353a06a459b31",
-    "seed_amberwing": "019c2b1d1989fdac",
-    "seed_rootguard": "87dbe7bb469121c9",
-    "seed_warden": "adc206a4a5734702",
-    "seed_germinator": "9407aa92547dcaae",
-    "seed_worldseed": "1f0805a5731e983c",
+    "seed_mote": "spr_mx4tp1eq_8erm7",
+    "seed_amberwing": "spr_mx4tp1wj_mmpbv",
+    "seed_rootguard": "spr_mx4tp2cg_pd8lp",
+    "seed_warden": "spr_mx4tp2r8_swq3j",
+    "seed_germinator": "spr_mx4tp34i_qqdi3",
+    "seed_worldseed": "spr_mx4tp3ip_jjox0",
     "astro_gearling": "fedc88bf48d85116",
     "astro_starling": "b205896238d7dab4",
     "astro_sentinel": "09e9dbd031298814",
@@ -273,8 +273,8 @@
     "solstice_heart": "ad4688477cdf218e",
     "choirsinger": "spr_mx3hasj9_apv6c",
     "reliquarypearl": "spr_mx3hasz3_axz7f",
-    "seed_sprout": "eb156dd6173dfd20",
-    "seed_treant": "2fde0d88c7ed35cc",
+    "seed_sprout": "spr_mx4tp3wu_lyjr6",
+    "seed_treant": "spr_mx4tp49m_77irz",
     "solar_cinder": "152360ad1558a592",
     "amber_cocoon": "556c4cbc0e04ffe1",
     "barrow_scarab": "spr_mx39f5bd_zaa5o",
@@ -377,12 +377,12 @@
     "rain_crown_gatekeeper": 53,
     "rain_crown_sibyl": 79,
     "rain_crown_sovereign": 87,
-    "seed_mote": 65,
-    "seed_amberwing": 68,
-    "seed_rootguard": 60,
-    "seed_warden": 60,
-    "seed_germinator": 59,
-    "seed_worldseed": 65,
+    "seed_mote": 137,
+    "seed_amberwing": 140,
+    "seed_rootguard": 112,
+    "seed_warden": 122,
+    "seed_germinator": 145,
+    "seed_worldseed": 155,
     "astro_gearling": 42,
     "astro_starling": 59,
     "astro_sentinel": 58,
@@ -421,8 +421,8 @@
     "solstice_heart": 88,
     "choirsinger": 90,
     "reliquarypearl": 75,
-    "seed_sprout": 46,
-    "seed_treant": 54,
+    "seed_sprout": 95,
+    "seed_treant": 114,
     "solar_cinder": 58,
     "amber_cocoon": 62,
     "barrow_scarab": 62,
@@ -2290,6 +2290,54 @@
       "updatedAt": "2026-12-01T13:28:43.594Z",
       "name": "Valhalla Heart of the Elder — Elder Hollow Redraw (176×172)",
       "variant": null
+    },
+    "seed_mote": {
+      "id": "spr_mx4tp1eq_8erm7",
+      "updatedAt": "2026-12-01T14:59:29.628Z",
+      "name": "Valhalla Awakened Seedling — Seed Vault Redraw (176×172)",
+      "variant": null
+    },
+    "seed_amberwing": {
+      "id": "spr_mx4tp1wj_mmpbv",
+      "updatedAt": "2026-12-01T15:14:07.352Z",
+      "name": "Valhalla Amberwing Moth — Seed Vault Redraw (176×172)",
+      "variant": null
+    },
+    "seed_rootguard": {
+      "id": "spr_mx4tp2cg_pd8lp",
+      "updatedAt": "2026-12-01T14:59:30.734Z",
+      "name": "Valhalla Heartroot Guard — Seed Vault Redraw (176×172)",
+      "variant": null
+    },
+    "seed_warden": {
+      "id": "spr_mx4tp2r8_swq3j",
+      "updatedAt": "2026-12-01T14:59:31.212Z",
+      "name": "Valhalla Warden of Rings — Seed Vault Redraw (176×172)",
+      "variant": null
+    },
+    "seed_germinator": {
+      "id": "spr_mx4tp34i_qqdi3",
+      "updatedAt": "2026-12-01T15:17:34.435Z",
+      "name": "Valhalla The Germinator — Seed Vault Redraw (176×172)",
+      "variant": null
+    },
+    "seed_worldseed": {
+      "id": "spr_mx4tp3ip_jjox0",
+      "updatedAt": "2026-12-01T14:59:32.232Z",
+      "name": "Valhalla Heart of the Worldseed — Seed Vault Redraw (176×172)",
+      "variant": null
+    },
+    "seed_sprout": {
+      "id": "spr_mx4tp3wu_lyjr6",
+      "updatedAt": "2026-12-01T14:59:32.691Z",
+      "name": "Valhalla Worldseed Seed — Seed Vault Redraw (176×172)",
+      "variant": null
+    },
+    "seed_treant": {
+      "id": "spr_mx4tp49m_77irz",
+      "updatedAt": "2026-12-01T15:14:13.936Z",
+      "name": "Valhalla Bloom Treant — Seed Vault Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2349,6 +2397,14 @@
     "elder_barkguard": true,
     "elder_gatekeeper": true,
     "elder_matron": true,
-    "elder_heart": true
+    "elder_heart": true,
+    "seed_mote": true,
+    "seed_amberwing": true,
+    "seed_rootguard": true,
+    "seed_warden": true,
+    "seed_germinator": true,
+    "seed_worldseed": true,
+    "seed_sprout": true,
+    "seed_treant": true
   }
 }
