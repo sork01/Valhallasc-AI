@@ -352,7 +352,11 @@
         "travel_craterwatch",
         "travel_cinderquay",
         "travel_glasshold",
-        "travel_asterion"
+        "travel_asterion",
+        "travel_breakwater",
+        "travel_rodstead",
+        "travel_fulgur",
+        "travel_bankhold"
       ],
       "materials": {
         "skin0": "#937a64",
@@ -381,6 +385,7 @@
         15,
         16,
         17,
+        19,
         45
       ]
     },
@@ -755,7 +760,8 @@
         "fisher_orrery_0",
         "fisher_moonspore_0",
         "fisher_ew_0",
-        "fisher_asterion_0"
+        "fisher_asterion_0",
+        "fisher_storm_0"
       ],
       "materials": {
         "skin0": "#88664f",
@@ -783,6 +789,7 @@
         15,
         16,
         17,
+        19,
         45
       ]
     },
@@ -840,7 +847,11 @@
         "spirit_guide_45_2",
         "spirit_guide_45_3",
         "spirit_guide_45_4",
-        "spirit_guide_17_0"
+        "spirit_guide_17_0",
+        "spirit_guide_19_0",
+        "spirit_guide_19_1",
+        "spirit_guide_19_2",
+        "spirit_guide_19_3"
       ],
       "materials": {
         "skin0": "#081a2c",
@@ -863,6 +874,7 @@
         15,
         16,
         17,
+        19,
         45
       ]
     },
@@ -9498,6 +9510,456 @@
       "spirit": false,
       "zones": [
         17
+      ]
+    },
+    {
+      "key": "stormglass_warden",
+      "design": "spritemaker_stormglass_warden",
+      "project": "spr_mx40ggak_hilgw",
+      "name": "Captain Thora Vale",
+      "updatedAt": "2026-12-01T01:22:02.312Z",
+      "projectSha256": "9c27b96679725cdca579aace65fde090858556b8d336d63e955544d02e56dfec",
+      "atlasRgbaSha256": "0f78ce74b5d26ea1d4866a678cfa22c2fbd00cbebae62ce8abc5d838afe0b6cd",
+      "npcIds": [
+        "stormglass_warden"
+      ],
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "stormglass_healer",
+      "design": "spritemaker_stormglass_healer",
+      "project": "spr_mx40ggc4_zk2si",
+      "name": "Iven Saltmender",
+      "updatedAt": "2026-12-01T01:22:03.890Z",
+      "projectSha256": "e1e4167543a282c3e5e22729c2ddbf3c069b5aca89c57a4ab95edcf79b093c82",
+      "atlasRgbaSha256": "eacd44484b275d2b581ea9d47e655bbfb8ec579d9fb69818653a81076588dee9",
+      "npcIds": [
+        "stormglass_healer"
+      ],
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "stormglass_scout",
+      "design": "spritemaker_stormglass_scout",
+      "project": "spr_mx40ggdj_28swy",
+      "name": "Nera Kestrel",
+      "updatedAt": "2026-12-01T01:22:05.172Z",
+      "projectSha256": "9fc962b356a3675781c49f43caf07aebc22d4eb0e9888dd3addb2708d4027819",
+      "atlasRgbaSha256": "f5a6f3c16bd5138383cd342a1f351668cbe6e8aa1683ffcf055424a5551eb08b",
+      "npcIds": [
+        "stormglass_scout"
+      ],
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "stormglass_scholar",
+      "design": "spritemaker_stormglass_scholar",
+      "project": "spr_mx40ggep_1y24k",
+      "name": "Orrin Glass",
+      "updatedAt": "2026-12-01T01:22:06.482Z",
+      "projectSha256": "df42775d336b0b19ad36eb9b51b57effc2f071c4cc51eb22e3a7f50180a48e46",
+      "atlasRgbaSha256": "a4fddc71265a82b9e5aa8aa8c9437dc9f094b7f455a8ab0af0f88c86860792bb",
+      "npcIds": [
+        "stormglass_scholar"
+      ],
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "stormglass_trader",
+      "design": "spritemaker_stormglass_trader",
+      "project": "spr_mx40ggfl_hmnpb",
+      "name": "Bela Netwise",
+      "updatedAt": "2026-12-01T01:22:06.601Z",
+      "projectSha256": "9deb0cff095d28b12e013d1f5bdc1a493cbf5f3988e64daa1d125122173a94ea",
+      "atlasRgbaSha256": "7b793e89d059ba36eee705317329ad9b5ebf5b9c940d80dbfc86ac03dd3e2528",
+      "npcIds": [
+        "stormglass_trader"
+      ],
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "stormglass_watcher",
+      "design": "spritemaker_stormglass_watcher",
+      "project": "spr_mx40ggge_pzk2m",
+      "name": "Mara of the Last Light",
+      "updatedAt": "2026-12-01T01:22:07.773Z",
+      "projectSha256": "fa2fc4a75263444dce9bb2f544204bfb0f93a2a3edf0790d7c3ab232c395ce37",
+      "atlasRgbaSha256": "eaccd3d8707aa621a662968c3e7f010d55cee790cee99f0ae7afbb5e1f0bd503",
+      "npcIds": [
+        "stormglass_watcher"
+      ],
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "storm_rs_edda",
+      "design": "spritemaker_storm_rs_edda",
+      "project": "spr_mx40ggh7_l85e6",
+      "name": "Rod-Warden Edda Ironrod",
+      "updatedAt": "2026-12-01T01:22:08.930Z",
+      "projectSha256": "bb293272b03b0b55a1f6fcbbcb1eac6dbf279a3d18634b68d8499236683f3bc4",
+      "atlasRgbaSha256": "454b6b2f87167f5ca90d63b15806e0c70b8d8326c48bece093260b8af62f3ee5",
+      "npcIds": [
+        "storm_rs_edda"
+      ],
+      "materials": {
+        "skin0": "#8b7563",
+        "skin1": "#b89a83",
+        "skin2": "#e0bca0",
+        "skin3": "#e6c9b3",
+        "hair0": "#646a70",
+        "hair1": "#969fa8",
+        "hair2": "#c8d4e0",
+        "hair3": "#d9e1e9",
+        "cloth0": "#40515e",
+        "cloth1": "#647e92",
+        "cloth2": "#8fb4d0",
+        "cloth3": "#c1d6e5"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "storm_rs_jorun",
+      "design": "spritemaker_storm_rs_jorun",
+      "project": "spr_mx40ggi2_7yd47",
+      "name": "Jorun Reedweave",
+      "updatedAt": "2026-12-01T01:22:10.468Z",
+      "projectSha256": "033fc5919c4a1a436a6f54bb6b7c0f15c8b8e27f1dd0988716da186d59d19204",
+      "atlasRgbaSha256": "e2750ec14b0f014616ad9f78337ac02751c9a2be48bf69a117e6bafed5994449",
+      "npcIds": [
+        "storm_rs_jorun"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#1d1d25",
+        "hair1": "#2c2c38",
+        "hair2": "#3a3a4a",
+        "hair3": "#757580",
+        "cloth0": "#3d4c48",
+        "cloth1": "#5f7670",
+        "cloth2": "#88a8a0",
+        "cloth3": "#becfcb"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "storm_rs_trader",
+      "design": "spritemaker_storm_rs_trader",
+      "project": "spr_mx40ggiw_z4wvy",
+      "name": "Hild Seepmonger",
+      "updatedAt": "2026-12-01T01:22:11.402Z",
+      "projectSha256": "08fa4b66fa47c36e3293b5c727cb34615dbdd7e543d563c3fb5dd931ab7c0514",
+      "atlasRgbaSha256": "a53f7d6491c3ce64e1de5cb228cc6401fbb90be48a023faf27cd28599806c85c",
+      "npcIds": [
+        "storm_rs_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#452d1d",
+        "hair1": "#68442c",
+        "hair2": "#8a5a3a",
+        "hair3": "#ad8c75",
+        "cloth0": "#48585a",
+        "cloth1": "#6f898d",
+        "cloth2": "#9fc3c9",
+        "cloth3": "#cadee1"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "storm_fp_halv",
+      "design": "spritemaker_storm_fp_halv",
+      "project": "spr_mx40ggjp_8phe3",
+      "name": "Lightkeeper Halv Stormeye",
+      "updatedAt": "2026-12-01T01:22:12.542Z",
+      "projectSha256": "8695903adfdccda25ac77b8505ee7745b1ff495a61aafbd3d0f2b5534034a54b",
+      "atlasRgbaSha256": "5ebc1127a82454863a358f64da8fcded72cc7bb4b58d987c2f3344052e5bb99c",
+      "npcIds": [
+        "storm_fp_halv"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#707276",
+        "hair1": "#a8abb1",
+        "hair2": "#e0e4ec",
+        "hair3": "#e9ecf2",
+        "cloth0": "#515a65",
+        "cloth1": "#7e8c9d",
+        "cloth2": "#b4c8e0",
+        "cloth3": "#d6e1ee"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "storm_fp_ingrid",
+      "design": "spritemaker_storm_fp_ingrid",
+      "project": "spr_mx40ggkf_7d6qq",
+      "name": "Ingrid Fulgursmith",
+      "updatedAt": "2026-12-01T01:22:13.709Z",
+      "projectSha256": "844d23118e108870d60e7642bd3c0e1dc72a0d12a2d2919bcf1d0cb6a9926ec9",
+      "atlasRgbaSha256": "b64c150f44fa72e8c2e3a34479ce2dbb5836b8aa31a1100ca2af3716ddd1c1aa",
+      "npcIds": [
+        "storm_fp_ingrid"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#351d15",
+        "hair1": "#502c20",
+        "hair2": "#6a3a2a",
+        "hair3": "#97756a",
+        "cloth0": "#4c535a",
+        "cloth1": "#76818c",
+        "cloth2": "#a8b8c8",
+        "cloth3": "#cfd8e1"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "storm_fp_trader",
+      "design": "spritemaker_storm_fp_trader",
+      "project": "spr_mx40ggl7_s0wya",
+      "name": "Brand Saltsworn",
+      "updatedAt": "2026-12-01T01:22:14.616Z",
+      "projectSha256": "943efa0c4d6c8df6c2a53278f2542f03f6e15232dffcbb4952c27e6ab5d7a566",
+      "atlasRgbaSha256": "e38e2ea4995df1e8b81794a61a274d4ef24491eea76b105bb49d71c0b3213832",
+      "npcIds": [
+        "storm_fp_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#25252d",
+        "hair1": "#383844",
+        "hair2": "#4a4a5a",
+        "hair3": "#80808c",
+        "cloth0": "#535e5e",
+        "cloth1": "#819292",
+        "cloth2": "#b8d0d0",
+        "cloth3": "#d8e5e5"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "storm_bh_torvald",
+      "design": "spritemaker_storm_bh_torvald",
+      "project": "spr_mx40ggm1_8vu95",
+      "name": "Bank-Warden Torvald Seawall",
+      "updatedAt": "2026-12-01T01:22:15.485Z",
+      "projectSha256": "ea477c11b4bd08050cfacb00594292184de60de8e866118e0c5a2300aaa07e88",
+      "atlasRgbaSha256": "42da3580f960d21f00fa8d88d0e0267e1f254e2d526920229a24c2d899fe9335",
+      "npcIds": [
+        "storm_bh_torvald"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#686a6e",
+        "hair1": "#9b9fa5",
+        "hair2": "#cfd4dc",
+        "hair3": "#dde1e7",
+        "cloth0": "#454f56",
+        "cloth1": "#6c7b86",
+        "cloth2": "#9ab0c0",
+        "cloth3": "#c7d4dc"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "storm_bh_sigrid",
+      "design": "spritemaker_storm_bh_sigrid",
+      "project": "spr_mx40ggmu_wr878",
+      "name": "Sigrid Stonewright",
+      "updatedAt": "2026-12-01T01:22:16.797Z",
+      "projectSha256": "03d023151189c6c47d03914e276ad81757e0efc2072500a0d94463c9fd389741",
+      "atlasRgbaSha256": "f9b4fd43d299a0b1cb9670e619197c73086e7c6f8849897673b374f695d77029",
+      "npcIds": [
+        "storm_bh_sigrid"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#15151d",
+        "hair1": "#20202c",
+        "hair2": "#2a2a3a",
+        "hair3": "#6a6a75",
+        "cloth0": "#4c5153",
+        "cloth1": "#767e81",
+        "cloth2": "#a8b4b8",
+        "cloth3": "#cfd6d8"
+      },
+      "spirit": false,
+      "zones": [
+        19
+      ]
+    },
+    {
+      "key": "storm_bh_trader",
+      "design": "spritemaker_storm_bh_trader",
+      "project": "spr_mx40ggnn_1rlls",
+      "name": "Osk Wallbarrow",
+      "updatedAt": "2026-12-01T01:22:17.837Z",
+      "projectSha256": "e731ea260db510016a38183c2deb1d08b246f4393345b80f0ee76f1ef93dad19",
+      "atlasRgbaSha256": "ff649e1a34d52644db183cccae5cffc285e17caae8028bbbb29b73d47f452a9d",
+      "npcIds": [
+        "storm_bh_trader"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1d25",
+        "hair1": "#442c38",
+        "hair2": "#5a3a4a",
+        "hair3": "#8c7580",
+        "cloth0": "#4c5153",
+        "cloth1": "#767e81",
+        "cloth2": "#a8b4b8",
+        "cloth3": "#cfd6d8"
+      },
+      "spirit": false,
+      "zones": [
+        19
       ]
     }
   ]

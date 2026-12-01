@@ -384,3 +384,14 @@ bellows. Named outpost people keep the headwear, beard, prop and signature of th
 traders stop borrowing the bearded merchant and follow their authored look (no beard) with what their greeting offers:
 stew pot and spare boot, bread basket, thread basket and wicks. No version bump, release note, world or code change.
 Editable sources: SpriteMaker `data/exports/emberwake-npcs-20261130/`.
+
+## The Stormglass Flats (2026-12-01, silent update)
+
+Fifteen new designs (humans, as in the earlier art): the six Breakwater Camp people, three each at Rodstead, Fulgur Post
+and Bankhold; the Travel Masters, Spirit Guides and Fisher reuse the Greenmeadow designs. With Asterion that makes 311 designs and
+419 placements. Skin and hair follow the authored look and cloth the NPC colour. The six camp people share one look and
+colour, so headwear, coat, prop and details tell them apart (headwear there follows the role: only Iven keeps the authored
+hood). Torvald keeps the beard of the named design (no look authors one); the four traders
+lose the borrowed merchant beard and turban, and the three outpost traders are bare-headed as their looks say. Meeting
+Stones and mailboxes are not people. Editable sources: SpriteMaker `data/exports/stormglass-npcs-20261201/`.
+

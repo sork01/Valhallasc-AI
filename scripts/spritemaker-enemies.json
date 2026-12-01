@@ -6498,6 +6498,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "ef2998feb82f07189baca9a3b534e68b010ced306619195d6dfe778dda7e62da"
+    },
+    {
+      "bank": "stormglass",
+      "kind": "breakersentinel",
+      "atlas": "stormglass_breakersentinel.png",
+      "project": "spr_mx408cex_j6v8c",
+      "variant": null,
+      "updatedAt": "2026-12-01T01:14:41.539Z",
+      "projectSha256": "61433b8a22f42a313cd4ac909e504b424a5246de24ae533acdd16f015e8e7506",
+      "frame": [
+        176,
+        144
+      ],
+      "anchor": [
+        76,
+        138
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "684190abc1122981fc1b610cb267e0259fca36ee1154491227afde2c211bf719"
+    },
+    {
+      "bank": "stormglass",
+      "kind": "maelstromheart",
+      "atlas": "stormglass_maelstromheart.png",
+      "project": "spr_mx408cng_caxvb",
+      "variant": null,
+      "updatedAt": "2026-12-01T01:14:41.973Z",
+      "projectSha256": "1f03345609b504287c723a7b3516a6349c61f0c79d13a234cf4878c2ebf151ad",
+      "frame": [
+        176,
+        132
+      ],
+      "anchor": [
+        88,
+        126
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "019d5acb22ce8c59e489e3f13b5a46e4c01ce19a16c80d0b5c4c362254f846e8"
+    },
+    {
+      "bank": "stormglass",
+      "kind": "saltclaw",
+      "atlas": "stormglass_saltclaw.png",
+      "project": "spr_mx408czi_pjoi5",
+      "variant": null,
+      "updatedAt": "2026-12-01T01:14:42.330Z",
+      "projectSha256": "99ee1b05c884da58c7350974701bcf7eaea8d36a4d156af4a73880b2c53ec095",
+      "frame": [
+        176,
+        120
+      ],
+      "anchor": [
+        82,
+        114
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "d5f0856b8c0434c3ce21f9f1060b0e4aa41ca3dc7809c7671a7cac8330784d41"
+    },
+    {
+      "bank": "stormglass",
+      "kind": "stormgull",
+      "atlas": "stormglass_stormgull.png",
+      "project": "spr_mx408d9f_1s8kg",
+      "variant": null,
+      "updatedAt": "2026-12-01T01:14:42.556Z",
+      "projectSha256": "cc54fff53fa386e23acc4c8693c4240c9bd1a99e3e61cfc0eb1cffbd6ec3414b",
+      "frame": [
+        176,
+        150
+      ],
+      "anchor": [
+        88,
+        144
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "24832093a345adca3b5040d135ac9249d8a5ae4c9de24d6afa947aa6de2feb9b"
+    },
+    {
+      "bank": "stormglass",
+      "kind": "glassray",
+      "atlas": "stormglass_glassray.png",
+      "project": "spr_mx408dfm_fo3yv",
+      "variant": null,
+      "updatedAt": "2026-12-01T01:14:42.879Z",
+      "projectSha256": "cf3def0e530674bf6567ada911085ec9dab3f166a963bb5b7cbd0420efdb34d8",
+      "frame": [
+        176,
+        140
+      ],
+      "anchor": [
+        88,
+        134
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "b61fca4839829ce7bcabd793062b30038d15b9e2c93b919e50c4cdd4c63678c0"
+    },
+    {
+      "bank": "stormelites",
+      "kind": "lamphermit",
+      "atlas": "stormelites_lamphermit.png",
+      "project": "spr_mx408don_270cx",
+      "variant": null,
+      "updatedAt": "2026-12-01T01:14:43.213Z",
+      "projectSha256": "61a20c7cb43ee3a7bb43b1e24d570437cb0f10a0e4e80c15f57afdcbe54b7b15",
+      "frame": [
+        192,
+        152
+      ],
+      "anchor": [
+        88,
+        146
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "dfcab59e5ca02d1a8f728170f9f52bf1cc42fc5d185f6b22dae81e8b68fce33c"
+    },
+    {
+      "bank": "stormelites",
+      "kind": "stormtusk",
+      "atlas": "stormelites_stormtusk.png",
+      "project": "spr_mx408dxz_y1sc5",
+      "variant": null,
+      "updatedAt": "2026-12-01T01:14:43.651Z",
+      "projectSha256": "43dab2f2796964bee2b335b03fb9420338d044a42a1d2a1675f5aae1f7e00bb6",
+      "frame": [
+        192,
+        132
+      ],
+      "anchor": [
+        93,
+        126
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "cb6a4a5b2c2aca6d55f3ae07e5870f1754cc6f76608b6a70ee27010540dd595b"
     }
   ]
 }

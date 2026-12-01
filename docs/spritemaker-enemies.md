@@ -440,3 +440,29 @@ new atlases. `rollback_emberwake_art.py` restores pre-SpriteMaker art and was no
 Known limits: walk loops were reviewed as still keys, a large elite can reach up behind the fixed boss health bar when
 the hero stands right below it, long strikes are compressed at the frame edge, and a few keys lose some pixel rows at
 the ground line.
+
+## The Stormglass Flats (2026-12-01, silent update)
+
+No version bump or release note. The five Stormglass enemies (Saltclaw, Stormgull, Glassray, Breaker Sentinel and The
+Maelstrom Heart, bank `stormglass`) and the two newer elites (The Lamphouse Hermit and The Stormtusk, bank `stormelites`)
+are pinned SpriteMaker projects, bringing the registry to 135 sheets from 132 projects and 130 sequential walk cycles.
+Clip rates (10 fps), stats and `field.js` draw scales are unchanged. The art is drawn at the Obsidian Orrery's
+resolution, so the enemies are larger in game, and every kind has a new native frame (width x height, anchor): saltclaw
+176x120 (82,114), stormgull 176x150 (88,144), glassray 176x140 (88,134), breakersentinel 176x144 (76,138),
+maelstromheart 176x132 (88,126), lamphermit 192x152 (88,146), stormtusk 192x132 (93,126). Health-bar tops change:
+saltclaw 32->80, stormgull 72->118, glassray 59->123, breakersentinel 65->110, maelstromheart 62->99, lamphermit
+116->125, stormtusk 39->77. Idle hitboxes follow the silhouettes.
+
+All seven face east in profile or three-quarter view (the Sentinel, Glassray and Heart were front views). The Stormgull,
+Glassray and Maelstrom Heart fly: every idle, walk, attack and hurt key stays at least 12 px above the anchor row. The
+Sentinel keeps torso and both arms facing the way its head does, and now rests its anchor flukes-down so the face stays
+clear; its lantern slit has no bars, and the Heart's eye is a lidded eyeball with three stitches (the earlier notes said
+both could read as mouths). `es_foe_15` (Furnace Spark) stands in the zone but borrows the raid's `cf_kettil` art and is
+not part of this. `stormglass_slime_redraw.py` (and so `make_stormglass_sprites.py`) and `storm_elite_redraw.py` export
+and verify only the pinned sheets and refuse build/refresh. `tests/stormglass-slime-art.cjs` now runs the shared
+SpriteMaker contract for both banks. `rollback_stormglass_art.py` restores pre-SpriteMaker art and was not run.
+Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker `data/exports/stormglass-20261201/`.
+
+Known limits: walk loops were reviewed as still keys, a large elite can reach past the top of the view when the hero
+stands right below it, long strikes are compressed at the frame edge, and a few keys lose some pixel rows at the ground
+line.

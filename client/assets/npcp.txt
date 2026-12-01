@@ -643,7 +643,22 @@
     "spritemaker_as_ew_citysmith": "spr_mx3zf74s_8ytg8",
     "spritemaker_as_transmog": "spr_mx3zf75u_5ob68",
     "spritemaker_as_alchemy_asterion": "spr_mx3zf76t_aogvh",
-    "spritemaker_as_enchanting": "spr_mx3zf77v_izctm"
+    "spritemaker_as_enchanting": "spr_mx3zf77v_izctm",
+    "spritemaker_stormglass_warden": "spr_mx40ggak_hilgw",
+    "spritemaker_stormglass_healer": "spr_mx40ggc4_zk2si",
+    "spritemaker_stormglass_scout": "spr_mx40ggdj_28swy",
+    "spritemaker_stormglass_scholar": "spr_mx40ggep_1y24k",
+    "spritemaker_stormglass_trader": "spr_mx40ggfl_hmnpb",
+    "spritemaker_stormglass_watcher": "spr_mx40ggge_pzk2m",
+    "spritemaker_storm_rs_edda": "spr_mx40ggh7_l85e6",
+    "spritemaker_storm_rs_jorun": "spr_mx40ggi2_7yd47",
+    "spritemaker_storm_rs_trader": "spr_mx40ggiw_z4wvy",
+    "spritemaker_storm_fp_halv": "spr_mx40ggjp_8phe3",
+    "spritemaker_storm_fp_ingrid": "spr_mx40ggkf_7d6qq",
+    "spritemaker_storm_fp_trader": "spr_mx40ggl7_s0wya",
+    "spritemaker_storm_bh_torvald": "spr_mx40ggm1_8vu95",
+    "spritemaker_storm_bh_sigrid": "spr_mx40ggmu_wr878",
+    "spritemaker_storm_bh_trader": "spr_mx40ggnn_1rlls"
   },
   "designs": {
     "sentinel": {
@@ -12997,6 +13012,276 @@
         "cloth2": "#b7a5dd",
         "cloth3": "#d7ceec"
       }
+    },
+    "spritemaker_stormglass_warden": {
+      "general": false,
+      "name": "Captain Thora Vale",
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      }
+    },
+    "spritemaker_stormglass_healer": {
+      "general": false,
+      "name": "Iven Saltmender",
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      }
+    },
+    "spritemaker_stormglass_scout": {
+      "general": false,
+      "name": "Nera Kestrel",
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      }
+    },
+    "spritemaker_stormglass_scholar": {
+      "general": false,
+      "name": "Orrin Glass",
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      }
+    },
+    "spritemaker_stormglass_trader": {
+      "general": false,
+      "name": "Bela Netwise",
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      }
+    },
+    "spritemaker_stormglass_watcher": {
+      "general": false,
+      "name": "Mara of the Last Light",
+      "materials": {
+        "skin0": "#6b4f43",
+        "skin1": "#8d6959",
+        "skin2": "#ac806c",
+        "skin3": "#bd9989",
+        "hair0": "#6c7a74",
+        "hair1": "#a1b7ae",
+        "hair2": "#d7f4e8",
+        "hair3": "#e3f7ef",
+        "cloth0": "#4c6467",
+        "cloth1": "#769ca0",
+        "cloth2": "#a8dfe4",
+        "cloth3": "#cfedf0"
+      }
+    },
+    "spritemaker_storm_rs_edda": {
+      "general": false,
+      "name": "Rod-Warden Edda Ironrod",
+      "materials": {
+        "skin0": "#8b7563",
+        "skin1": "#b89a83",
+        "skin2": "#e0bca0",
+        "skin3": "#e6c9b3",
+        "hair0": "#646a70",
+        "hair1": "#969fa8",
+        "hair2": "#c8d4e0",
+        "hair3": "#d9e1e9",
+        "cloth0": "#40515e",
+        "cloth1": "#647e92",
+        "cloth2": "#8fb4d0",
+        "cloth3": "#c1d6e5"
+      }
+    },
+    "spritemaker_storm_rs_jorun": {
+      "general": false,
+      "name": "Jorun Reedweave",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#1d1d25",
+        "hair1": "#2c2c38",
+        "hair2": "#3a3a4a",
+        "hair3": "#757580",
+        "cloth0": "#3d4c48",
+        "cloth1": "#5f7670",
+        "cloth2": "#88a8a0",
+        "cloth3": "#becfcb"
+      }
+    },
+    "spritemaker_storm_rs_trader": {
+      "general": false,
+      "name": "Hild Seepmonger",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#452d1d",
+        "hair1": "#68442c",
+        "hair2": "#8a5a3a",
+        "hair3": "#ad8c75",
+        "cloth0": "#48585a",
+        "cloth1": "#6f898d",
+        "cloth2": "#9fc3c9",
+        "cloth3": "#cadee1"
+      }
+    },
+    "spritemaker_storm_fp_halv": {
+      "general": false,
+      "name": "Lightkeeper Halv Stormeye",
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#707276",
+        "hair1": "#a8abb1",
+        "hair2": "#e0e4ec",
+        "hair3": "#e9ecf2",
+        "cloth0": "#515a65",
+        "cloth1": "#7e8c9d",
+        "cloth2": "#b4c8e0",
+        "cloth3": "#d6e1ee"
+      }
+    },
+    "spritemaker_storm_fp_ingrid": {
+      "general": false,
+      "name": "Ingrid Fulgursmith",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#351d15",
+        "hair1": "#502c20",
+        "hair2": "#6a3a2a",
+        "hair3": "#97756a",
+        "cloth0": "#4c535a",
+        "cloth1": "#76818c",
+        "cloth2": "#a8b8c8",
+        "cloth3": "#cfd8e1"
+      }
+    },
+    "spritemaker_storm_fp_trader": {
+      "general": false,
+      "name": "Brand Saltsworn",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#25252d",
+        "hair1": "#383844",
+        "hair2": "#4a4a5a",
+        "hair3": "#80808c",
+        "cloth0": "#535e5e",
+        "cloth1": "#819292",
+        "cloth2": "#b8d0d0",
+        "cloth3": "#d8e5e5"
+      }
+    },
+    "spritemaker_storm_bh_torvald": {
+      "general": false,
+      "name": "Bank-Warden Torvald Seawall",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#686a6e",
+        "hair1": "#9b9fa5",
+        "hair2": "#cfd4dc",
+        "hair3": "#dde1e7",
+        "cloth0": "#454f56",
+        "cloth1": "#6c7b86",
+        "cloth2": "#9ab0c0",
+        "cloth3": "#c7d4dc"
+      }
+    },
+    "spritemaker_storm_bh_sigrid": {
+      "general": false,
+      "name": "Sigrid Stonewright",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#15151d",
+        "hair1": "#20202c",
+        "hair2": "#2a2a3a",
+        "hair3": "#6a6a75",
+        "cloth0": "#4c5153",
+        "cloth1": "#767e81",
+        "cloth2": "#a8b4b8",
+        "cloth3": "#cfd6d8"
+      }
+    },
+    "spritemaker_storm_bh_trader": {
+      "general": false,
+      "name": "Osk Wallbarrow",
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1d25",
+        "hair1": "#442c38",
+        "hair2": "#5a3a4a",
+        "hair3": "#8c7580",
+        "cloth0": "#4c5153",
+        "cloth1": "#767e81",
+        "cloth2": "#a8b4b8",
+        "cloth3": "#cfd6d8"
+      }
     }
   },
   "tops": {
@@ -13614,7 +13899,22 @@
     "spritemaker_as_ew_citysmith": 74,
     "spritemaker_as_transmog": 74,
     "spritemaker_as_alchemy_asterion": 74,
-    "spritemaker_as_enchanting": 81
+    "spritemaker_as_enchanting": 81,
+    "spritemaker_stormglass_warden": 89,
+    "spritemaker_stormglass_healer": 82,
+    "spritemaker_stormglass_scout": 80,
+    "spritemaker_stormglass_scholar": 79,
+    "spritemaker_stormglass_trader": 76,
+    "spritemaker_stormglass_watcher": 83,
+    "spritemaker_storm_rs_edda": 89,
+    "spritemaker_storm_rs_jorun": 81,
+    "spritemaker_storm_rs_trader": 73,
+    "spritemaker_storm_fp_halv": 83,
+    "spritemaker_storm_fp_ingrid": 73,
+    "spritemaker_storm_fp_trader": 73,
+    "spritemaker_storm_bh_torvald": 89,
+    "spritemaker_storm_bh_sigrid": 82,
+    "spritemaker_storm_bh_trader": 73
   },
   "bounds": {
     "sentinel": [
@@ -17306,6 +17606,96 @@
       9,
       72,
       91
+    ],
+    "spritemaker_stormglass_warden": [
+      29,
+      1,
+      73,
+      91
+    ],
+    "spritemaker_stormglass_healer": [
+      29,
+      8,
+      69,
+      91
+    ],
+    "spritemaker_stormglass_scout": [
+      27,
+      10,
+      69,
+      91
+    ],
+    "spritemaker_stormglass_scholar": [
+      27,
+      11,
+      73,
+      91
+    ],
+    "spritemaker_stormglass_trader": [
+      25,
+      14,
+      75,
+      91
+    ],
+    "spritemaker_stormglass_watcher": [
+      29,
+      7,
+      78,
+      91
+    ],
+    "spritemaker_storm_rs_edda": [
+      29,
+      1,
+      72,
+      91
+    ],
+    "spritemaker_storm_rs_jorun": [
+      24,
+      9,
+      66,
+      91
+    ],
+    "spritemaker_storm_rs_trader": [
+      25,
+      17,
+      66,
+      91
+    ],
+    "spritemaker_storm_fp_halv": [
+      29,
+      7,
+      76,
+      91
+    ],
+    "spritemaker_storm_fp_ingrid": [
+      25,
+      17,
+      72,
+      91
+    ],
+    "spritemaker_storm_fp_trader": [
+      31,
+      17,
+      65,
+      91
+    ],
+    "spritemaker_storm_bh_torvald": [
+      26,
+      1,
+      75,
+      91
+    ],
+    "spritemaker_storm_bh_sigrid": [
+      31,
+      8,
+      65,
+      91
+    ],
+    "spritemaker_storm_bh_trader": [
+      25,
+      17,
+      65,
+      91
     ]
   },
   "sourceHistory": {
@@ -17708,7 +18098,31 @@
     "ew_citysmith": "spritemaker_as_ew_citysmith",
     "asterion_transmog": "spritemaker_as_transmog",
     "alchemy_asterion": "spritemaker_as_alchemy_asterion",
-    "asterion_enchanting": "spritemaker_as_enchanting"
+    "asterion_enchanting": "spritemaker_as_enchanting",
+    "travel_breakwater": "spritemaker_meadow_travel_master",
+    "travel_rodstead": "spritemaker_meadow_travel_master",
+    "travel_fulgur": "spritemaker_meadow_travel_master",
+    "travel_bankhold": "spritemaker_meadow_travel_master",
+    "fisher_storm_0": "spritemaker_meadow_fisher",
+    "spirit_guide_19_0": "spritemaker_meadow_spirit",
+    "spirit_guide_19_1": "spritemaker_meadow_spirit",
+    "spirit_guide_19_2": "spritemaker_meadow_spirit",
+    "spirit_guide_19_3": "spritemaker_meadow_spirit",
+    "stormglass_warden": "spritemaker_stormglass_warden",
+    "stormglass_healer": "spritemaker_stormglass_healer",
+    "stormglass_scout": "spritemaker_stormglass_scout",
+    "stormglass_scholar": "spritemaker_stormglass_scholar",
+    "stormglass_trader": "spritemaker_stormglass_trader",
+    "stormglass_watcher": "spritemaker_stormglass_watcher",
+    "storm_rs_edda": "spritemaker_storm_rs_edda",
+    "storm_rs_jorun": "spritemaker_storm_rs_jorun",
+    "storm_rs_trader": "spritemaker_storm_rs_trader",
+    "storm_fp_halv": "spritemaker_storm_fp_halv",
+    "storm_fp_ingrid": "spritemaker_storm_fp_ingrid",
+    "storm_fp_trader": "spritemaker_storm_fp_trader",
+    "storm_bh_torvald": "spritemaker_storm_bh_torvald",
+    "storm_bh_sigrid": "spritemaker_storm_bh_sigrid",
+    "storm_bh_trader": "spritemaker_storm_bh_trader"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -19486,6 +19900,96 @@
       "updatedAt": "2026-12-01T00:52:01.500Z",
       "sourceSha256": "def323b9723609179278ef8eccb6c5a0396550c99abd12c4e3b3cc81fb8b0908",
       "atlasSha256": "331869f588b51982b6a33da9c622cbe3f163886e5a959997c26b7cacd5740f9a"
+    },
+    "spritemaker_stormglass_warden": {
+      "id": "spr_mx40ggak_hilgw",
+      "updatedAt": "2026-12-01T01:22:02.312Z",
+      "sourceSha256": "9c27b96679725cdca579aace65fde090858556b8d336d63e955544d02e56dfec",
+      "atlasSha256": "eb124795a3cd85c394ebc3b3c83113627987b84111f5f2cb1701b2ad5fde26ec"
+    },
+    "spritemaker_stormglass_healer": {
+      "id": "spr_mx40ggc4_zk2si",
+      "updatedAt": "2026-12-01T01:22:03.890Z",
+      "sourceSha256": "e1e4167543a282c3e5e22729c2ddbf3c069b5aca89c57a4ab95edcf79b093c82",
+      "atlasSha256": "02812cd168ef107d0a0d253ec5adb1176648228f25a613d659e513936ba73031"
+    },
+    "spritemaker_stormglass_scout": {
+      "id": "spr_mx40ggdj_28swy",
+      "updatedAt": "2026-12-01T01:22:05.172Z",
+      "sourceSha256": "9fc962b356a3675781c49f43caf07aebc22d4eb0e9888dd3addb2708d4027819",
+      "atlasSha256": "04950c338ad1468c7b305d688075b88a2f055afb006ba7951ed942d03b13c1c6"
+    },
+    "spritemaker_stormglass_scholar": {
+      "id": "spr_mx40ggep_1y24k",
+      "updatedAt": "2026-12-01T01:22:06.482Z",
+      "sourceSha256": "df42775d336b0b19ad36eb9b51b57effc2f071c4cc51eb22e3a7f50180a48e46",
+      "atlasSha256": "25eab7667234bb6fafc6f9bc7350cc65c382db26d0ba6964eb98398dca42ec8a"
+    },
+    "spritemaker_stormglass_trader": {
+      "id": "spr_mx40ggfl_hmnpb",
+      "updatedAt": "2026-12-01T01:22:06.601Z",
+      "sourceSha256": "9deb0cff095d28b12e013d1f5bdc1a493cbf5f3988e64daa1d125122173a94ea",
+      "atlasSha256": "da1c68055bae329cbb17b1f6e6a7b07793953b1dc3f9491a1327205bc1b9a951"
+    },
+    "spritemaker_stormglass_watcher": {
+      "id": "spr_mx40ggge_pzk2m",
+      "updatedAt": "2026-12-01T01:22:07.773Z",
+      "sourceSha256": "fa2fc4a75263444dce9bb2f544204bfb0f93a2a3edf0790d7c3ab232c395ce37",
+      "atlasSha256": "00b4483a3b1b96e7b9527260bab54e823af4c6ee1cb751fef9485a1f758b6d2b"
+    },
+    "spritemaker_storm_rs_edda": {
+      "id": "spr_mx40ggh7_l85e6",
+      "updatedAt": "2026-12-01T01:22:08.930Z",
+      "sourceSha256": "bb293272b03b0b55a1f6fcbbcb1eac6dbf279a3d18634b68d8499236683f3bc4",
+      "atlasSha256": "069ea29ba35f1350cdac381af9a951d3dab8677fe8c6d770bbcd4f2692d337cd"
+    },
+    "spritemaker_storm_rs_jorun": {
+      "id": "spr_mx40ggi2_7yd47",
+      "updatedAt": "2026-12-01T01:22:10.468Z",
+      "sourceSha256": "033fc5919c4a1a436a6f54bb6b7c0f15c8b8e27f1dd0988716da186d59d19204",
+      "atlasSha256": "85cf15fcaee3dee539f1a492e4e0fa8e58c8054b6ba21be421603cbc3d3cfbd6"
+    },
+    "spritemaker_storm_rs_trader": {
+      "id": "spr_mx40ggiw_z4wvy",
+      "updatedAt": "2026-12-01T01:22:11.402Z",
+      "sourceSha256": "08fa4b66fa47c36e3293b5c727cb34615dbdd7e543d563c3fb5dd931ab7c0514",
+      "atlasSha256": "2a30be7c8a6741562f6eb485993e719922cb7454a9c1e1686f3cab39ffc7cfac"
+    },
+    "spritemaker_storm_fp_halv": {
+      "id": "spr_mx40ggjp_8phe3",
+      "updatedAt": "2026-12-01T01:22:12.542Z",
+      "sourceSha256": "8695903adfdccda25ac77b8505ee7745b1ff495a61aafbd3d0f2b5534034a54b",
+      "atlasSha256": "635614bd92c2642a46ebcc44f000fba8e7b557b900a98ac1474a393c2cbdb9a9"
+    },
+    "spritemaker_storm_fp_ingrid": {
+      "id": "spr_mx40ggkf_7d6qq",
+      "updatedAt": "2026-12-01T01:22:13.709Z",
+      "sourceSha256": "844d23118e108870d60e7642bd3c0e1dc72a0d12a2d2919bcf1d0cb6a9926ec9",
+      "atlasSha256": "8853b4b09a7992fb4b6cd12d0221bc8bc3ed77ff0cbea909a4d35552afc9aa48"
+    },
+    "spritemaker_storm_fp_trader": {
+      "id": "spr_mx40ggl7_s0wya",
+      "updatedAt": "2026-12-01T01:22:14.616Z",
+      "sourceSha256": "943efa0c4d6c8df6c2a53278f2542f03f6e15232dffcbb4952c27e6ab5d7a566",
+      "atlasSha256": "af04a92f41af6be2c4c54bfcde59f4156d9ec95dad7efb626be15a8206ce9535"
+    },
+    "spritemaker_storm_bh_torvald": {
+      "id": "spr_mx40ggm1_8vu95",
+      "updatedAt": "2026-12-01T01:22:15.485Z",
+      "sourceSha256": "ea477c11b4bd08050cfacb00594292184de60de8e866118e0c5a2300aaa07e88",
+      "atlasSha256": "e670a9a03693bec2503c09329997ce778fec375d95f8b5245b42289bf4eae357"
+    },
+    "spritemaker_storm_bh_sigrid": {
+      "id": "spr_mx40ggmu_wr878",
+      "updatedAt": "2026-12-01T01:22:16.797Z",
+      "sourceSha256": "03d023151189c6c47d03914e276ad81757e0efc2072500a0d94463c9fd389741",
+      "atlasSha256": "cd5444d1019cdf5a220e52492d17c158aabc59f263f9978f32cc6031c4e3c6ad"
+    },
+    "spritemaker_storm_bh_trader": {
+      "id": "spr_mx40ggnn_1rlls",
+      "updatedAt": "2026-12-01T01:22:17.837Z",
+      "sourceSha256": "e731ea260db510016a38183c2deb1d08b246f4393345b80f0ee76f1ef93dad19",
+      "atlasSha256": "0902684fcd8f01f4591565f1ade3aac17bfc88d6d67ea042ea91261adbb9283b"
     }
   }
 }

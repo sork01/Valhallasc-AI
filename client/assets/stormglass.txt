@@ -47,70 +47,109 @@
     }
   },
   "sprites": {
-    "saltclaw": "556f7e4e2e5afd7e",
-    "stormgull": "793128c99438e6e2",
-    "glassray": "fb4494d6d181b64d",
-    "breakersentinel": "22e635b74ca3ec6a",
-    "maelstromheart": "a7a1dc3ea471a80b"
+    "saltclaw": "spr_mx408czi_pjoi5",
+    "stormgull": "spr_mx408d9f_1s8kg",
+    "glassray": "spr_mx408dfm_fo3yv",
+    "breakersentinel": "spr_mx408cex_j6v8c",
+    "maelstromheart": "spr_mx408cng_caxvb"
   },
   "tops": {
-    "saltclaw": 32,
-    "stormgull": 72,
-    "glassray": 59,
-    "breakersentinel": 65,
-    "maelstromheart": 62
+    "saltclaw": 80,
+    "stormgull": 118,
+    "glassray": 123,
+    "breakersentinel": 110,
+    "maelstromheart": 99
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "saltclaw": {
       "frame": [
-        100,
-        62
+        176,
+        120
       ],
       "anchor": [
-        46,
-        56
+        82,
+        114
       ]
     },
     "stormgull": {
       "frame": [
-        85,
-        80
+        176,
+        150
       ],
       "anchor": [
-        42,
-        74
+        88,
+        144
       ]
     },
     "glassray": {
       "frame": [
-        113,
-        77
+        176,
+        140
       ],
       "anchor": [
-        56,
-        71
+        88,
+        134
       ]
     },
     "breakersentinel": {
       "frame": [
-        120,
-        93
+        176,
+        144
       ],
       "anchor": [
-        41,
-        87
+        76,
+        138
       ]
     },
     "maelstromheart": {
       "frame": [
-        102,
-        70
+        176,
+        132
       ],
       "anchor": [
-        51,
-        64
+        88,
+        126
       ]
     }
+  },
+  "spritemakerProjects": {
+    "breakersentinel": {
+      "id": "spr_mx408cex_j6v8c",
+      "updatedAt": "2026-12-01T01:14:41.539Z",
+      "name": "Valhalla Breaker Sentinel — Stormglass Redraw (176×144)",
+      "variant": null
+    },
+    "maelstromheart": {
+      "id": "spr_mx408cng_caxvb",
+      "updatedAt": "2026-12-01T01:14:41.973Z",
+      "name": "Valhalla The Maelstrom Heart — Stormglass Redraw (176×132)",
+      "variant": null
+    },
+    "saltclaw": {
+      "id": "spr_mx408czi_pjoi5",
+      "updatedAt": "2026-12-01T01:14:42.330Z",
+      "name": "Valhalla Saltclaw — Stormglass Redraw (176×120)",
+      "variant": null
+    },
+    "stormgull": {
+      "id": "spr_mx408d9f_1s8kg",
+      "updatedAt": "2026-12-01T01:14:42.556Z",
+      "name": "Valhalla Stormgull — Stormglass Redraw (176×150)",
+      "variant": null
+    },
+    "glassray": {
+      "id": "spr_mx408dfm_fo3yv",
+      "updatedAt": "2026-12-01T01:14:42.879Z",
+      "name": "Valhalla Glassray — Stormglass Redraw (176×140)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "breakersentinel": true,
+    "maelstromheart": true,
+    "saltclaw": true,
+    "stormgull": true,
+    "glassray": true
   }
 }

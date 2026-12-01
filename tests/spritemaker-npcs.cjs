@@ -13,10 +13,10 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 296); assert.equal(Object.keys(meta.npcOverrides).length, 395);
-  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera and one Undervault design;
+  assert.equal(catalog.entries.length, 311); assert.equal(Object.keys(meta.npcOverrides).length, 419);
+  // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
-  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 15: 23, 16: 9, 17: 27, 41: 2, 42: 2, 43: 2, 45: 24 };
+  const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 15: 23, 16: 9, 17: 27, 19: 24, 41: 2, 42: 2, 43: 2, 45: 24 };
   for (const [zone, count] of Object.entries(expected)) {
     const people = Number(zone) ? world.zones[zone - 1].npcs : world.npcs;
     assert.equal(people.filter(n => meta.npcOverrides[n.id]).length, count, 'zone ' + zone + ' placements');
@@ -173,6 +173,29 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
   }
   assert.equal(kits.size, 13, 'headwear and prop differ');
   for (const n of world.zones[44].npcs) {
+    const key = n.id.startsWith('travel_') ? 'travel_master' : n.id.startsWith('fisher_') ? 'fisher' : n.id.startsWith('spirit_guide_') ? 'spirit' : null;
+    if (key) assert.equal(meta.npcOverrides[n.id], catalog.entries.find(e => e.key === key).design, n.id + ': shared design');
+  }
+  // The Stormglass Flats (humans, as in the earlier art): fifteen people with a drawing each, although the six at Breakwater
+  // Camp share one authored look and NPC colour. Skin and hair keep the authored look and cloth the NPC colour. Only the
+  // Bank-Warden wears a beard (the current named design; no look authors one), the four traders stop borrowing the bearded
+  // merchant, and the three outpost traders go bare-headed as their looks say. Headwear and prop together tell everyone apart.
+  const flats = world.zones[18].npcs.filter(n => meta.npcOverrides[n.id]?.startsWith('spritemaker_storm'));
+  assert.equal(flats.length, 15); assert.equal(new Set(flats.map(n => meta.npcOverrides[n.id])).size, 15, 'Stormglass: a drawing each');
+  const gear = new Set(), carried = new Set();
+  for (const n of flats) {
+    assert.equal(meta.npcOverrides[n.id], 'spritemaker_' + n.id, n.id + ': own design');
+    const e = catalog.entries.find(v => v.design === meta.npcOverrides[n.id]); assert(!e.swim, n.id + ': human');
+    const script = read('scripts/spritemaker-projects/' + e.project + '.json').layers.find(l => l.id === 'npc_cel').script;
+    const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+    assert.equal(made.skin[2], n.look.skin.toLowerCase(), n.id + ': authored skin'); assert.equal(made.hairRamp[2], n.look.hair.toLowerCase(), n.id + ': authored hair');
+    assert.equal(made.cloth[2], n.color.toLowerCase(), n.id + ': NPC cloth colour');
+    assert.equal(!!made.beard, n.id === 'storm_bh_torvald', n.id + ': beard only on the Bank-Warden');
+    if (/^storm_.._trader$/.test(n.id)) assert.equal(made.hat, 'none', n.id + ': no authored hat');
+    gear.add(made.hat + '/' + made.prop); carried.add(made.prop);
+  }
+  assert.equal(gear.size, 15, 'headwear and prop differ'); assert.equal(carried.size, 15, 'a prop each');
+  for (const n of world.zones[18].npcs) {
     const key = n.id.startsWith('travel_') ? 'travel_master' : n.id.startsWith('fisher_') ? 'fisher' : n.id.startsWith('spirit_guide_') ? 'spirit' : null;
     if (key) assert.equal(meta.npcOverrides[n.id], catalog.entries.find(e => e.key === key).design, n.id + ': shared design');
   }

@@ -44,34 +44,52 @@
     }
   },
   "sprites": {
-    "lamphermit": "0d5639cda21f9396",
-    "stormtusk": "00a4de9a09301051"
+    "lamphermit": "spr_mx408don_270cx",
+    "stormtusk": "spr_mx408dxz_y1sc5"
   },
   "tops": {
-    "lamphermit": 116,
-    "stormtusk": 39
+    "lamphermit": 125,
+    "stormtusk": 77
   },
-  "artStyle": "storm-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "lamphermit": {
       "frame": [
         192,
-        134
+        152
       ],
       "anchor": [
-        80,
-        122
+        88,
+        146
       ]
     },
     "stormtusk": {
       "frame": [
         192,
-        120
+        132
       ],
       "anchor": [
-        68,
-        106
+        93,
+        126
       ]
     }
+  },
+  "spritemakerProjects": {
+    "lamphermit": {
+      "id": "spr_mx408don_270cx",
+      "updatedAt": "2026-12-01T01:14:43.213Z",
+      "name": "Valhalla The Lamphouse Hermit — Stormglass Redraw (192×152)",
+      "variant": null
+    },
+    "stormtusk": {
+      "id": "spr_mx408dxz_y1sc5",
+      "updatedAt": "2026-12-01T01:14:43.651Z",
+      "name": "Valhalla The Stormtusk — Stormglass Redraw (192×132)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "lamphermit": true,
+    "stormtusk": true
   }
 }
