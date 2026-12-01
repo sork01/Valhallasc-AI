@@ -1375,6 +1375,8 @@
   for (const [kind, scale] of Object.entries({ elder_gatekeeper: 1.25, elder_matron: 1.25, elder_heart: 1.5 })) SLIME[kind].scale = scale;
   // The Seed Vault's sharper art draws smaller than stats x .72 where it would leave the view (owner).
   for (const [kind, scale] of Object.entries({ seed_rootguard: 1, seed_warden: 1.2, seed_germinator: 1.2, seed_worldseed: 1.25, seed_treant: 1.05 })) SLIME[kind].scale = scale;
+  // Temple of the Rain Crown: its sharper bosses and the Monsoon Guard draw below that rule too, so they fit the view (owner).
+  for (const [kind, scale] of Object.entries({ rain_crown_guard: 1, rain_crown_gatekeeper: 1.35, rain_crown_sibyl: 1.2, rain_crown_sovereign: 1.3 })) SLIME[kind].scale = scale;
   const VAULT_KINDS = ['thrall', 'archer', 'acolyte', 'gatewarden', 'choir', 'colossus', 'hollowking'], BOSS_KINDS = [...VAULT_KINDS.slice(3), 'tideglass_heron','hourpetal_stag','moonskein_weaver','moonwell_echo', ...CATHEDRAL_ENEMIES.filter(e => e.boss).map(e => e.kind)];
   // Grey at five levels below, green at equal level, yellow in between green and red (six above).
   const levelColor = (level, playerLevel = hero?.level || 1) => {

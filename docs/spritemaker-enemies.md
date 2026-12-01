@@ -761,3 +761,19 @@ refuses build/refresh; `seedvault-slime-art` runs the shared SpriteMaker contrac
 `tests/seedvault-materials.py` was rewritten for the new art; `MUTATE_MATERIAL=<kind>` substitutes the living idle frame
 for that corpse and fails for each of the eight. Editable sources: SpriteMaker `data/exports/seed-vault-20261201/`
 (build kit in `build/`).
+## Temple of the Rain Crown (2026-12-01, silent update)
+
+Six enemies of zone 32 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and
+clip rates 6/10/12/10/8): Crowned Droplet, Jade Rain Oracle, Monsoon Guard, Keeper of the Floodgate, Sibyl of the Rain
+and The Rain Crown. The Droplet, the Sibyl and the Rain Crown fly (at least 12 px above the floor in living keys). The
+torso and both arms of the Oracle, Guard, Keeper and Sibyl face the way the head does. The zone has no boss helpers and
+no other kind borrows these six atlases. That makes 235 enemy sheets from 232 projects and 230 walk cycles.
+
+The art is drawn at the sharper dungeon resolution. **Draw scales (owner's choice, from an in-game picture):** the
+Monsoon Guard and the three bosses draw below the bank's `stats × 0.72` rule, Guard 1.30→1.0, Keeper 1.51→1.35, Sibyl
+1.58→1.2, Rain Crown 1.98→1.3 (one line in `field.js`; stats and the server are unchanged). The Droplet and Oracle keep
+their scales and so stand about 2.1 and 2.3 times taller on screen than before. A boss's head can still pass behind the
+fixed boss health bar when the hero stands just below it. `raincrown_slime_redraw.py` exports and verifies only the
+pinned sheets and refuses build/refresh. Editable sources: SpriteMaker `data/exports/rain-crown-20261201/` (build kit in
+`build/`).
+

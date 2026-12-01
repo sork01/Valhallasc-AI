@@ -223,12 +223,12 @@
     "pavilion_mirror": "8867bd430ecd5f49",
     "pavilion_weaver": "35bc5b0dd748cc15",
     "pavilion_sovereign": "2bf7746f04ea01e8",
-    "rain_crown_droplet": "71a3b14a49f3c83a",
-    "rain_crown_oracle": "4d2820ab57795dd3",
-    "rain_crown_guard": "6bdb872224b5bda4",
-    "rain_crown_gatekeeper": "43bbd58541a82100",
-    "rain_crown_sibyl": "69122624349fb35e",
-    "rain_crown_sovereign": "dfc75558c8a13f18",
+    "rain_crown_droplet": "spr_mx4upfkj_ya2dq",
+    "rain_crown_oracle": "spr_mx4upg04_rkwsb",
+    "rain_crown_guard": "spr_mx4upgcj_u72ux",
+    "rain_crown_gatekeeper": "spr_mx4upgn3_vvd0b",
+    "rain_crown_sibyl": "spr_mx4upgz4_oprc7",
+    "rain_crown_sovereign": "spr_mx4uph9p_e7enu",
     "seed_mote": "spr_mx4tp1eq_8erm7",
     "seed_amberwing": "spr_mx4tp1wj_mmpbv",
     "seed_rootguard": "spr_mx4tp2cg_pd8lp",
@@ -371,12 +371,12 @@
     "pavilion_mirror": 60,
     "pavilion_weaver": 44,
     "pavilion_sovereign": 69,
-    "rain_crown_droplet": 73,
-    "rain_crown_oracle": 53,
-    "rain_crown_guard": 49,
-    "rain_crown_gatekeeper": 53,
-    "rain_crown_sibyl": 79,
-    "rain_crown_sovereign": 87,
+    "rain_crown_droplet": 121,
+    "rain_crown_oracle": 120,
+    "rain_crown_guard": 120,
+    "rain_crown_gatekeeper": 118,
+    "rain_crown_sibyl": 152,
+    "rain_crown_sovereign": 153,
     "seed_mote": 137,
     "seed_amberwing": 140,
     "seed_rootguard": 112,
@@ -2338,6 +2338,42 @@
       "updatedAt": "2026-12-01T15:14:13.936Z",
       "name": "Valhalla Bloom Treant — Seed Vault Redraw (176×172)",
       "variant": null
+    },
+    "rain_crown_droplet": {
+      "id": "spr_mx4upfkj_ya2dq",
+      "updatedAt": "2026-12-01T15:27:47.511Z",
+      "name": "Valhalla Crowned Droplet — Rain Crown Redraw (176×172)",
+      "variant": null
+    },
+    "rain_crown_oracle": {
+      "id": "spr_mx4upg04_rkwsb",
+      "updatedAt": "2026-12-01T15:27:47.963Z",
+      "name": "Valhalla Jade Rain Oracle — Rain Crown Redraw (176×172)",
+      "variant": null
+    },
+    "rain_crown_guard": {
+      "id": "spr_mx4upgcj_u72ux",
+      "updatedAt": "2026-12-01T15:39:33.997Z",
+      "name": "Valhalla Monsoon Guard — Rain Crown Redraw (176×172)",
+      "variant": null
+    },
+    "rain_crown_gatekeeper": {
+      "id": "spr_mx4upgn3_vvd0b",
+      "updatedAt": "2026-12-01T15:40:11.238Z",
+      "name": "Valhalla Keeper of the Floodgate — Rain Crown Redraw (176×172)",
+      "variant": null
+    },
+    "rain_crown_sibyl": {
+      "id": "spr_mx4upgz4_oprc7",
+      "updatedAt": "2026-12-01T15:37:12.188Z",
+      "name": "Valhalla Sibyl of the Rain — Rain Crown Redraw (176×172)",
+      "variant": null
+    },
+    "rain_crown_sovereign": {
+      "id": "spr_mx4uph9p_e7enu",
+      "updatedAt": "2026-12-01T15:27:49.604Z",
+      "name": "Valhalla The Rain Crown — Rain Crown Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2405,6 +2441,12 @@
     "seed_germinator": true,
     "seed_worldseed": true,
     "seed_sprout": true,
-    "seed_treant": true
+    "seed_treant": true,
+    "rain_crown_droplet": true,
+    "rain_crown_oracle": true,
+    "rain_crown_guard": true,
+    "rain_crown_gatekeeper": true,
+    "rain_crown_sibyl": true,
+    "rain_crown_sovereign": true
   }
 }

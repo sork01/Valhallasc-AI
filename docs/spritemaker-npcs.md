@@ -548,3 +548,12 @@ common treefolk bark and leaf; cloth keeps the NPC colour, and they have no bear
 apron with a sprouting-seed badge, a husk-seed mallet banded in bark and a rack of two spare staves and a ribbed seed
 shield. That makes 489 designs and 678 placements. The Seed Vault custodian stands in Veyrroot Heartwood and belongs to
 that batch; the Meeting Stone is not a person. Editable source: SpriteMaker `data/exports/seed-vault-npcs-20261201/`.
+## Temple of the Rain Crown (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_32`), is **human** (owner's answer) and has a design of
+their own: authored skin, brown hair, bald, no beard, the NPC cloth colour, a teal oilcloth apron with a gilt raindrop,
+a coil of gate rope and iron wedges at the belt, a spare sluice wheel on a back frame, a violet floodstone gate hammer
+and a knotted teal sweatband. That makes 490 designs and 679 placements. The temple scholar (`tangle_scholar`)
+stands in the Tanglecrown and belongs to that batch; the Meeting Stone is not a person. Editable source: SpriteMaker
+`data/exports/rain-crown-npcs-20261201/`.
+

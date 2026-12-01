@@ -11649,6 +11649,312 @@
       },
       "walkCycle": true,
       "atlasSha256": "66d5296f344c94a4c63ad5ed06727d249a5802c05ce169740b890970949fc4ab"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "rain_crown_droplet",
+      "atlas": "cathedral_rain_crown_droplet.png",
+      "project": "spr_mx4upfkj_ya2dq",
+      "variant": null,
+      "updatedAt": "2026-12-01T15:27:47.511Z",
+      "projectSha256": "c70f8edc26189880f2559030779e5bc3ef053093cbe8a73f2f6b82cbc6409690",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "137e7ed358575bbdc1e029089033de2ed5c61a031ba92611f8939ff6b85ad165"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "rain_crown_oracle",
+      "atlas": "cathedral_rain_crown_oracle.png",
+      "project": "spr_mx4upg04_rkwsb",
+      "variant": null,
+      "updatedAt": "2026-12-01T15:27:47.963Z",
+      "projectSha256": "cc43de8d11e6c0b65d6843e824f42b267e9bcc9aec738c9118220c99e10785c9",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "0c71fd451e5b8c160efaa5a6fe3300db57b652d4f1e7b48c5a44bf927fb9523d"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "rain_crown_guard",
+      "atlas": "cathedral_rain_crown_guard.png",
+      "project": "spr_mx4upgcj_u72ux",
+      "variant": null,
+      "updatedAt": "2026-12-01T15:39:33.997Z",
+      "projectSha256": "96cc2df2d753e521c3d546ebe3a9ee1dfd02ee91f994bae645b2754ab23fb5cf",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "e26142308f79448b32f450d274f8bdfe4a9408adda1156b3db8c42f635aad27e"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "rain_crown_gatekeeper",
+      "atlas": "cathedral_rain_crown_gatekeeper.png",
+      "project": "spr_mx4upgn3_vvd0b",
+      "variant": null,
+      "updatedAt": "2026-12-01T15:40:11.238Z",
+      "projectSha256": "bb478f5cedff41d5630b15730498ea681111e1c33b7aa51e15ff09bcf9f7a24f",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "54b8418a2fe97061280a5090f593521ac44466c725a5c8c86718b6b2100614f2"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "rain_crown_sibyl",
+      "atlas": "cathedral_rain_crown_sibyl.png",
+      "project": "spr_mx4upgz4_oprc7",
+      "variant": null,
+      "updatedAt": "2026-12-01T15:37:12.188Z",
+      "projectSha256": "db14d0b94037f932277d191ba783f406afbb2f77d1d107f41134ee58826cbe6a",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "6f83e5e7ae9b45176a6de86b2e8edc5619b3bea5a5d469dfcf3d2188f2d5e7b6"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "rain_crown_sovereign",
+      "atlas": "cathedral_rain_crown_sovereign.png",
+      "project": "spr_mx4uph9p_e7enu",
+      "variant": null,
+      "updatedAt": "2026-12-01T15:27:49.604Z",
+      "projectSha256": "17e92471583945bd02546e8f91ca59bbb3139a71399730ab3162ac140ed05b9d",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "b5e5418affe3dd9bb6797c104794f701dedd90630805c298cf763cc152f0a890"
     }
   ]
 }

@@ -15460,6 +15460,36 @@
       "zones": [
         33
       ]
+    },
+    {
+      "key": "rain_crown_dungeon_repair_32",
+      "design": "spritemaker_rain_crown_dungeon_repair_32",
+      "project": "spr_mx4urj0u_ca6q5",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T15:29:24.776Z",
+      "projectSha256": "de61dd312b0b2171fef47e2aa547e757c6f865a9e1cf90d24be2f0f714d81ba4",
+      "atlasRgbaSha256": "febe9a6ce2907c7c87fa029332fec436d43883050a6837323186f2e5c3d0470a",
+      "npcIds": [
+        "dungeon_repair_32"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        32
+      ]
     }
   ]
 }
