@@ -43,22 +43,33 @@
     }
   },
   "sprites": {
-    "shatterhorn": "f04174527d8b7856"
+    "shatterhorn": "spr_mx443bib_st8lk"
   },
   "tops": {
-    "shatterhorn": 80
+    "shatterhorn": 109
   },
-  "artStyle": "prism-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "shatterhorn": {
       "frame": [
-        190,
-        96
+        192,
+        136
       ],
       "anchor": [
         90,
-        88
+        130
       ]
     }
+  },
+  "spritemakerProjects": {
+    "shatterhorn": {
+      "id": "spr_mx443bib_st8lk",
+      "updatedAt": "2026-12-01T03:02:45.731Z",
+      "name": "Valhalla Shatterhorn — Prismwaste Redraw (192×136)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "shatterhorn": true
   }
 }

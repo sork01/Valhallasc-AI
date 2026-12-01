@@ -1,5 +1,7 @@
 # Prismwaste enemy artwork (Beta 1.39.21)
 
+**Superseded on the ValhallaSprites test branch (2026-12-01):** the six Prismwaste enemies and Shatterhorn are now pinned SpriteMaker projects; see `docs/spritemaker-enemies.md`. The legacy export/verify commands below run those pinned sources and build/refresh are refused. The rest of this page is history.
+
 **Deployed 2026-11-04 as Beta 1.39.21**, source `7041676` fast-forwarded from `feat/prism-slime-art` after the owner approved the corrected Mirage Jackal tail and requested “ok deploy and finish skill”. All nine changed public client hashes match, all 7,819 other local asset hashes are unchanged, both health endpoints are healthy, PID 1654327 and its executable are unchanged, and no test flags or new journal errors were found. Client-only release, with no build/restart or DB changes. Receipt `test-results/prism-release-20261104.json`.
 
 Six new editable native PixelFlow sources use Greenmeadow's glossy shading, large highlighted eyes (`#fffbea`), blush and chunky details. Each kind gets its own frame and anchor in `client/assets/prism.txt`; the 96×96, (48,90) fallback, 34-frame/five-clip layout, original 10 fps timing, kind IDs and game draw scales are preserved. The idle opaque pixels determine click bounds; planted feet, health-bar tops, shadows and portraits use the existing per-kind client path.

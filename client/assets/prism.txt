@@ -48,82 +48,128 @@
     }
   },
   "sprites": {
-    "miragejackal": "a7a7d194727e8f71",
-    "shardscarab": "a320707216edfeb6",
-    "glassharrier": "96ca59774a9b433c",
-    "prismsentinel": "9d2105e426ee6c70",
-    "mirrorqueen": "ccac96cfa50e7469",
-    "sunshard": "fc641927dad58174"
+    "miragejackal": "spr_mx443a9d_89gwn",
+    "shardscarab": "spr_mx443aj0_jk3d2",
+    "glassharrier": "spr_mx443asw_l06s4",
+    "prismsentinel": "spr_mx4439rq_nb5ge",
+    "mirrorqueen": "spr_mx443b4p_5v9v9",
+    "sunshard": "spr_mx443a27_d8x08"
   },
   "tops": {
-    "miragejackal": 69,
-    "shardscarab": 58,
-    "glassharrier": 99,
-    "prismsentinel": 92,
-    "mirrorqueen": 94,
-    "sunshard": 93
+    "miragejackal": 96,
+    "shardscarab": 89,
+    "glassharrier": 123,
+    "prismsentinel": 113,
+    "mirrorqueen": 127,
+    "sunshard": 107
   },
-  "artStyle": "greenmeadow-slime",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "miragejackal": {
       "frame": [
-        152,
-        104
+        176,
+        128
       ],
       "anchor": [
-        60,
-        98
+        84,
+        122
       ]
     },
     "shardscarab": {
       "frame": [
-        148,
-        108
+        176,
+        120
       ],
       "anchor": [
-        62,
-        102
+        81,
+        114
       ]
     },
     "glassharrier": {
       "frame": [
-        160,
-        124
+        176,
+        150
       ],
       "anchor": [
-        66,
-        118
+        86,
+        144
       ]
     },
     "prismsentinel": {
       "frame": [
-        168,
-        136
+        176,
+        152
       ],
       "anchor": [
-        62,
-        130
+        74,
+        146
       ]
     },
     "mirrorqueen": {
       "frame": [
-        164,
-        140
+        176,
+        160
       ],
       "anchor": [
-        62,
-        134
+        76,
+        154
       ]
     },
     "sunshard": {
       "frame": [
-        160,
-        140
+        176,
+        144
       ],
       "anchor": [
-        64,
-        134
+        86,
+        138
       ]
     }
+  },
+  "spritemakerProjects": {
+    "prismsentinel": {
+      "id": "spr_mx4439rq_nb5ge",
+      "updatedAt": "2026-12-01T03:02:43.365Z",
+      "name": "Valhalla Prism Sentinel — Prismwaste Redraw (176×152)",
+      "variant": null
+    },
+    "sunshard": {
+      "id": "spr_mx443a27_d8x08",
+      "updatedAt": "2026-12-01T03:02:43.624Z",
+      "name": "Valhalla The Sunshard — Prismwaste Redraw (176×144)",
+      "variant": null
+    },
+    "miragejackal": {
+      "id": "spr_mx443a9d_89gwn",
+      "updatedAt": "2026-12-01T03:02:43.971Z",
+      "name": "Valhalla Mirage Jackal — Prismwaste Redraw (176×128)",
+      "variant": null
+    },
+    "shardscarab": {
+      "id": "spr_mx443aj0_jk3d2",
+      "updatedAt": "2026-12-01T03:02:44.330Z",
+      "name": "Valhalla Shard Scarab — Prismwaste Redraw (176×120)",
+      "variant": null
+    },
+    "glassharrier": {
+      "id": "spr_mx443asw_l06s4",
+      "updatedAt": "2026-12-01T03:02:44.747Z",
+      "name": "Valhalla Glass Harrier — Prismwaste Redraw (176×150)",
+      "variant": null
+    },
+    "mirrorqueen": {
+      "id": "spr_mx443b4p_5v9v9",
+      "updatedAt": "2026-12-01T03:02:45.243Z",
+      "name": "Valhalla The Mirror Queen — Prismwaste Redraw (176×160)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "prismsentinel": true,
+    "sunshard": true,
+    "miragejackal": true,
+    "shardscarab": true,
+    "glassharrier": true,
+    "mirrorqueen": true
   }
 }

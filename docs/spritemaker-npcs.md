@@ -408,3 +408,15 @@ hood). Torvald keeps the beard of the named design (no look authors one); the fo
 lose the borrowed merchant beard and turban, and the three outpost traders are bare-headed as their looks say. Meeting
 Stones and mailboxes are not people. Editable sources: SpriteMaker `data/exports/stormglass-npcs-20261201/`.
 
+
+## The Prismwaste (2026-12-01, silent update)
+
+Fourteen new designs (humans, as in the earlier art): the five Last Shade people and three each at Mirrorfall, Whitesun
+Post and Cairnfoot; the Travel Masters, Spirit Guides and Fisher reuse the Greenmeadow designs. With the Moonwell that
+makes 326 designs and 443 placements. Skin and hair follow the authored look and cloth the NPC colour. The five Last Shade people share one
+look and colour, so hair, headwear, coat and prop tell them apart, and each wears a cut-prism pin. Headwear and beard
+otherwise follow the current named art (Marek keeps his beard and wears smoked lenses low on the nose, so the blink still
+shows; Teo has a band and Ottilie a veil although their looks differ). The traders lose the borrowed merchant beard and
+turban, and the three outpost traders are bare-headed as their looks say. Mailboxes are not people. The procedural
+Spirit Guide control in the townsfolk tests moved from Prismwaste (`spirit_guide_14_0`) to Sunward
+(`spirit_guide_20_0`). Editable sources: SpriteMaker `data/exports/prismwaste-npcs-20261201/`.

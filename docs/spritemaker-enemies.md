@@ -492,3 +492,29 @@ Townsfolk: `docs/spritemaker-npcs.md`. Editable sources: SpriteMaker `data/expor
 Known limits: walk loops were reviewed as still keys, a large elite can reach past the top of the view when the hero
 stands right below it, long strikes are compressed at the frame edge, and a few keys lose some pixel rows at the ground
 line.
+
+## The Prismwaste (2026-12-01, silent update)
+
+No version bump or release note. The six Prismwaste enemies (Mirage Jackal, Shard Scarab, Glass Harrier, Prism Sentinel,
+The Mirror Queen and The Sunshard, bank `prism`) and Shatterhorn (bank `prismelites`) are pinned SpriteMaker projects,
+bringing the registry to 149 sheets from 146 projects and 144 sequential walk cycles. Clip rates (10 fps), stats and
+`field.js` draw scales are unchanged. The art is drawn at the Obsidian Orrery's resolution, so the enemies are larger in
+game, and every kind has a new native frame (width x height, anchor): miragejackal 176x128 (84,122), shardscarab 176x120
+(81,114), glassharrier 176x150 (86,144), prismsentinel 176x152 (74,146), mirrorqueen 176x160 (76,154), sunshard 176x144
+(86,138), shatterhorn 192x136 (90,130). Health-bar tops change: miragejackal 69->96, shardscarab 58->89, glassharrier
+99->123, prismsentinel 92->113, mirrorqueen 94->127, sunshard 93->107, shatterhorn 80->109. Idle hitboxes follow the
+silhouettes. Health-bar height on the 900-unit view (top x scale x 2.1): Sunshard about 60%, Mirror Queen 59%, Prism
+Sentinel 49%, Glass Harrier 40%, Shatterhorn 38%, Shard Scarab 32%, Mirage Jackal 30%.
+
+All seven face east in profile or three-quarter view (the Sentinel, Queen and Sunshard were front views). Palettes follow
+the earlier art; the round eyes and blush are gone. The Glass Harrier and the Sunshard fly, as before: every idle, walk,
+attack and hurt key stays at least 12 px above the anchor row. The Sentinel and the Queen keep torso and both arms facing
+the way the head does. The Jackal's tail prism stays rigid along the tail (the owner rejected a floppy one in 2026-11-04).
+`ember_firelord` and `es_foe_11` (Gilded Witness) stand in the zone but borrow raid art and are not part of this.
+`prism_slime_redraw.py` (and so `make_prism_sprites.py`) and `prism_elite_redraw.py` export and verify only the pinned
+sheets and refuse build/refresh. `tests/prism-slime-art.cjs` now runs the shared SpriteMaker contract for both banks.
+`rollback_prism_art.py` restores pre-SpriteMaker art and was not run. Townsfolk: `docs/spritemaker-npcs.md`. Editable
+sources: SpriteMaker `data/exports/prismwaste-20261201/`.
+
+Known limits: walk loops were reviewed as still keys, a large elite can reach up behind the fixed boss health bar when
+the hero stands right below it, long strike effects are compressed at the frame edge.

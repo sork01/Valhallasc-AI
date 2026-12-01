@@ -7212,6 +7212,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "bfcc51879bcd8adcc924bbc906feabce7b48d130c87b92f3103d9b022dfd7a98"
+    },
+    {
+      "bank": "prism",
+      "kind": "prismsentinel",
+      "atlas": "prism_prismsentinel.png",
+      "project": "spr_mx4439rq_nb5ge",
+      "variant": null,
+      "updatedAt": "2026-12-01T03:02:43.365Z",
+      "projectSha256": "99763e58591a6b244d7a914d34d0af359c18ea5e0b4fbe08847e07b6d3421d3e",
+      "frame": [
+        176,
+        152
+      ],
+      "anchor": [
+        74,
+        146
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "e189ad8219eae98c95b222eb628891eab8a16864b03b876582bf8e01b729328c"
+    },
+    {
+      "bank": "prism",
+      "kind": "sunshard",
+      "atlas": "prism_sunshard.png",
+      "project": "spr_mx443a27_d8x08",
+      "variant": null,
+      "updatedAt": "2026-12-01T03:02:43.624Z",
+      "projectSha256": "a0f99284f728272b0c55ff065b9fe9ffaea0b0207ac2dfa7c89b9b237bed0cd5",
+      "frame": [
+        176,
+        144
+      ],
+      "anchor": [
+        86,
+        138
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "bd433b9532d4a60cc0d7a55e0206f8d8ad4ef238c47880755a068e1a73dd8814"
+    },
+    {
+      "bank": "prism",
+      "kind": "miragejackal",
+      "atlas": "prism_miragejackal.png",
+      "project": "spr_mx443a9d_89gwn",
+      "variant": null,
+      "updatedAt": "2026-12-01T03:02:43.971Z",
+      "projectSha256": "e94f430cac6dfd95742754dbd54399da02917523aba15e79a1033db8d39f43e1",
+      "frame": [
+        176,
+        128
+      ],
+      "anchor": [
+        84,
+        122
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "55a2a9bf7143d2dcac4c26b3f0276874771f51a5cfc4e1731c7da953c1c09c95"
+    },
+    {
+      "bank": "prism",
+      "kind": "shardscarab",
+      "atlas": "prism_shardscarab.png",
+      "project": "spr_mx443aj0_jk3d2",
+      "variant": null,
+      "updatedAt": "2026-12-01T03:02:44.330Z",
+      "projectSha256": "782671b40a3c060a2b14e3cde0e43c08854cff724b83616dfb99d9fecf4ce5e3",
+      "frame": [
+        176,
+        120
+      ],
+      "anchor": [
+        81,
+        114
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "28c51017a4309c6feaa2ed630c631eabb4b843e3e5533624cd5e1cdd69646a77"
+    },
+    {
+      "bank": "prism",
+      "kind": "glassharrier",
+      "atlas": "prism_glassharrier.png",
+      "project": "spr_mx443asw_l06s4",
+      "variant": null,
+      "updatedAt": "2026-12-01T03:02:44.747Z",
+      "projectSha256": "95a9224402c26a3045f00fc23204e988611b9ce12ea3f8fefb44487292650571",
+      "frame": [
+        176,
+        150
+      ],
+      "anchor": [
+        86,
+        144
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "7d691197dc000c062da9c47d7d52d56455a23c74037acae60c727c973220552c"
+    },
+    {
+      "bank": "prism",
+      "kind": "mirrorqueen",
+      "atlas": "prism_mirrorqueen.png",
+      "project": "spr_mx443b4p_5v9v9",
+      "variant": null,
+      "updatedAt": "2026-12-01T03:02:45.243Z",
+      "projectSha256": "16be8f055c3cb119c12bc6a59b1f2ada337602e11dedc4be24db7294dcd8a78c",
+      "frame": [
+        176,
+        160
+      ],
+      "anchor": [
+        76,
+        154
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "5a53d927d54eadcc008e6de22bd30c0e7f8b53639255498e457f018e4e391ef3"
+    },
+    {
+      "bank": "prismelites",
+      "kind": "shatterhorn",
+      "atlas": "prismelites_shatterhorn.png",
+      "project": "spr_mx443bib_st8lk",
+      "variant": null,
+      "updatedAt": "2026-12-01T03:02:45.731Z",
+      "projectSha256": "958c21ba3fef737f36bfead25b3dbfbb11ddb72f8a16b1ced160a6a233acdf6f",
+      "frame": [
+        192,
+        136
+      ],
+      "anchor": [
+        90,
+        130
+      ],
+      "clips": {
+        "idle": {
+          "fps": 10,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 10,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 10,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "6598dfbb4dcee08bb3438ce11e9185849993b4d0cb998eb7eeb23b177fc1eb72"
     }
   ]
 }

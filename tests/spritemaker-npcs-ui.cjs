@@ -3,7 +3,7 @@ require('./lib/touch.cjs').requireMemoryLimit();
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('./lib/playwright.cjs');
 const root=path.resolve(__dirname,'..'),read=p=>JSON.parse(fs.readFileSync(path.join(root,p))),full=read('scripts/spritemaker-npcs.json'),map=read('world/map.txt');
 // ZONES=4 limits a run to one town's placements: the bounded runner's memory cap allows one town comfortably. Zone 0 is the top level.
-const ZONES=(process.env.ZONES||'0,1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17,18,19,41,42,43,45').split(',').map(Number),people=ZONES.flatMap(z=>(z?map.zones[z-1]:map).npcs),here=new Set(people.map(n=>n.id));
+const ZONES=(process.env.ZONES||'0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,41,42,43,45').split(',').map(Number),people=ZONES.flatMap(z=>(z?map.zones[z-1]:map).npcs),here=new Set(people.map(n=>n.id));
 const catalog={...full,entries:full.entries.map(e=>({...e,npcIds:e.npcIds.filter(id=>here.has(id))})).filter(e=>e.npcIds.length)},overridden=full.entries.flatMap(e=>e.npcIds);
 assert(catalog.entries.length,'no SpriteMaker people in ZONES');
 // Only the people under test reach the page: the full map once hit the memory cap.
@@ -48,7 +48,7 @@ const world={npcs:people,city:map.city};
     n.moving=false;demand(NpcArt.frame(n,.01).clip==='idle'&&!NpcArt.frame(n,.01).mirrored,n.id+': stop');demand(NpcArt.frame(n,.02,true).clip==='talk',n.id+': talk');stops++;if(n.art==='spirit_guide')spirits++;
    }
    const assigned=new Set(overridden);let controls=0;for(const [id,who]of Object.entries(NpcArt.manifest.npcs)){if(assigned.has(id))continue;demand(NpcArt.frame({id,moving:false},0).art===who.art,id+': unrelated NPC assignment changed');controls++;}
-   demand(NpcArt.frame({id:'spirit_guide_14_0',art:'spirit_guide'},0)===null,'Unassigned spirit should use its existing procedural fallback');
+   demand(NpcArt.frame({id:'spirit_guide_20_0',art:'spirit_guide'},0)===null,'Unassigned spirit should use its existing procedural fallback');
    const canvas=document.getElementById('lineup'),out=canvas.getContext('2d');catalog.entries.forEach((en,i)=>{const n={...npcs.find(n=>n.design===en.design),moving:false};out.fillStyle='white';out.fillText(n.name,20+(i%6)*195,24+Math.floor(i/6)*235);out.save();out.translate(105+(i%6)*195,220+Math.floor(i/6)*235);out.scale(1.6,1.6);NpcArt.draw(out,n,0);out.restore();});
    return{placements:npcs.length,frames,heads,wraps,stops,spirits,swimmers,unrelatedAssignmentControls:controls};
   },{npcs,catalog,overridden});

@@ -356,7 +356,11 @@
         "travel_breakwater",
         "travel_rodstead",
         "travel_fulgur",
-        "travel_bankhold"
+        "travel_bankhold",
+        "travel_last_shade",
+        "travel_mirrorfall",
+        "travel_whitesun",
+        "travel_cairnfoot"
       ],
       "materials": {
         "skin0": "#937a64",
@@ -382,6 +386,7 @@
         6,
         7,
         13,
+        14,
         15,
         16,
         17,
@@ -761,7 +766,8 @@
         "fisher_moonspore_0",
         "fisher_ew_0",
         "fisher_asterion_0",
-        "fisher_storm_0"
+        "fisher_storm_0",
+        "fisher_prism_0"
       ],
       "materials": {
         "skin0": "#88664f",
@@ -786,6 +792,7 @@
         6,
         7,
         13,
+        14,
         15,
         16,
         17,
@@ -851,7 +858,11 @@
         "spirit_guide_19_0",
         "spirit_guide_19_1",
         "spirit_guide_19_2",
-        "spirit_guide_19_3"
+        "spirit_guide_19_3",
+        "spirit_guide_14_0",
+        "spirit_guide_14_1",
+        "spirit_guide_14_2",
+        "spirit_guide_14_3"
       ],
       "materials": {
         "skin0": "#081a2c",
@@ -871,6 +882,7 @@
         8,
         9,
         13,
+        14,
         15,
         16,
         17,
@@ -9990,6 +10002,426 @@
       "spirit": false,
       "zones": [
         18
+      ]
+    },
+    {
+      "key": "prism_keeper",
+      "design": "spritemaker_prism_keeper",
+      "project": "spr_mx44cgv9_pdi2z",
+      "name": "Mara Vey",
+      "updatedAt": "2026-12-01T03:11:28.323Z",
+      "projectSha256": "da3ec1fadd57b88e3e47ca5bcae4eee49c80258216813126f9cbc1dcebf923e8",
+      "atlasRgbaSha256": "792caa8af626116d42b14e88478be70826bda36d494f23c0d3c6af1db5b6bf9e",
+      "npcIds": [
+        "prism_keeper"
+      ],
+      "materials": {
+        "skin0": "#887463",
+        "skin1": "#b49983",
+        "skin2": "#dcbba0",
+        "skin3": "#e3c9b3",
+        "hair0": "#6b5844",
+        "hair1": "#a18366",
+        "hair2": "#d6af88",
+        "hair3": "#e2c7ac",
+        "cloth0": "#6e583c",
+        "cloth1": "#ab895e",
+        "cloth2": "#f4c486",
+        "cloth3": "#f9dfbc"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_healer",
+      "design": "spritemaker_prism_healer",
+      "project": "spr_mx44cgwu_h40us",
+      "name": "Sela Dawnglass",
+      "updatedAt": "2026-12-01T03:11:30.430Z",
+      "projectSha256": "dafde133245330aaed1aacef1323bb3eaae6510f2fac2cd6143713f474ea4b7f",
+      "atlasRgbaSha256": "dec245328b6aa3ad2c8a3553f6fbdc854b1dbd2f32c5256e3cf08419124938eb",
+      "npcIds": [
+        "prism_healer"
+      ],
+      "materials": {
+        "skin0": "#887463",
+        "skin1": "#b49983",
+        "skin2": "#dcbba0",
+        "skin3": "#e3c9b3",
+        "hair0": "#6b5844",
+        "hair1": "#a18366",
+        "hair2": "#d6af88",
+        "hair3": "#e2c7ac",
+        "cloth0": "#6e583c",
+        "cloth1": "#ab895e",
+        "cloth2": "#f4c486",
+        "cloth3": "#f9dfbc"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_scout",
+      "design": "spritemaker_prism_scout",
+      "project": "spr_mx44cgy6_adqa2",
+      "name": "Tarin Glassrunner",
+      "updatedAt": "2026-12-01T03:11:32.393Z",
+      "projectSha256": "66051cd9662cb3e7fb15700240a0994c3b359d003447aef54880272d11dd7688",
+      "atlasRgbaSha256": "d6004714bdb2e53a337a01154cc5b749307d0c0a0d75d6d2d0067257a5f65194",
+      "npcIds": [
+        "prism_scout"
+      ],
+      "materials": {
+        "skin0": "#887463",
+        "skin1": "#b49983",
+        "skin2": "#dcbba0",
+        "skin3": "#e3c9b3",
+        "hair0": "#6b5844",
+        "hair1": "#a18366",
+        "hair2": "#d6af88",
+        "hair3": "#e2c7ac",
+        "cloth0": "#6e583c",
+        "cloth1": "#ab895e",
+        "cloth2": "#f4c486",
+        "cloth3": "#f9dfbc"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_scholar",
+      "design": "spritemaker_prism_scholar",
+      "project": "spr_mx44cgzu_hjp1a",
+      "name": "Asha of the Lens",
+      "updatedAt": "2026-12-01T03:11:34.590Z",
+      "projectSha256": "21603b6cde9a461a8c29db97f1329290fbea831746fe8b150d523a39c56576f2",
+      "atlasRgbaSha256": "535465f1c61f3fc461970833bde7127a1c9c7636078d887c2d4e4066350db349",
+      "npcIds": [
+        "prism_scholar"
+      ],
+      "materials": {
+        "skin0": "#887463",
+        "skin1": "#b49983",
+        "skin2": "#dcbba0",
+        "skin3": "#e3c9b3",
+        "hair0": "#6b5844",
+        "hair1": "#a18366",
+        "hair2": "#d6af88",
+        "hair3": "#e2c7ac",
+        "cloth0": "#6e583c",
+        "cloth1": "#ab895e",
+        "cloth2": "#f4c486",
+        "cloth3": "#f9dfbc"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_trader",
+      "design": "spritemaker_prism_trader",
+      "project": "spr_mx44ch14_dihpl",
+      "name": "Pell Ashcoin",
+      "updatedAt": "2026-12-01T03:11:36.358Z",
+      "projectSha256": "206bc803d663bfbea3ff6ca961467bac23363f0d2bd142c99dda8ab0dce43e9d",
+      "atlasRgbaSha256": "e1e2883c1dc3d3c7bb833bd554a1156cee8af5b6932d374f62ebcafbc388673b",
+      "npcIds": [
+        "prism_trader"
+      ],
+      "materials": {
+        "skin0": "#887463",
+        "skin1": "#b49983",
+        "skin2": "#dcbba0",
+        "skin3": "#e3c9b3",
+        "hair0": "#6b5844",
+        "hair1": "#a18366",
+        "hair2": "#d6af88",
+        "hair3": "#e2c7ac",
+        "cloth0": "#6e583c",
+        "cloth1": "#ab895e",
+        "cloth2": "#f4c486",
+        "cloth3": "#f9dfbc"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_mf_ilsa",
+      "design": "spritemaker_prism_mf_ilsa",
+      "project": "spr_mx44ch26_td1q9",
+      "name": "Court-Warden Ilsa Mirrorwell",
+      "updatedAt": "2026-12-01T03:11:37.991Z",
+      "projectSha256": "28ff28e935962355c3824ccbf0ad44082c68dfe3a327214e3fdd69d1df6669cc",
+      "atlasRgbaSha256": "fe3b684f1114f0f1e2bb59f99ef05088c831917ea8ef907c3dc206eb2be21295",
+      "npcIds": [
+        "prism_mf_ilsa"
+      ],
+      "materials": {
+        "skin0": "#8b7563",
+        "skin1": "#b89a83",
+        "skin2": "#e0bca0",
+        "skin3": "#e6c9b3",
+        "hair0": "#6c6470",
+        "hair1": "#a296a8",
+        "hair2": "#d8c8e0",
+        "hair3": "#e4d9e9",
+        "cloth0": "#61485a",
+        "cloth1": "#97708c",
+        "cloth2": "#d8a0c8",
+        "cloth3": "#eacbe1"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_mf_dov",
+      "design": "spritemaker_prism_mf_dov",
+      "project": "spr_mx44ch34_bwt0r",
+      "name": "Dov Glintwright",
+      "updatedAt": "2026-12-01T03:11:39.934Z",
+      "projectSha256": "7c6544776162e1cbec1155b2a0f4b60d6f6fdae8d08c9249a51dab562aa03101",
+      "atlasRgbaSha256": "de00e895e048f3a170a8da292895ecd24a9a7dc76ed7ec8558ff5ff08a47475c",
+      "npcIds": [
+        "prism_mf_dov"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#1d151d",
+        "hair1": "#2c202c",
+        "hair2": "#3a2a3a",
+        "hair3": "#756a75",
+        "cloth0": "#5a4c53",
+        "cloth1": "#8c7681",
+        "cloth2": "#c8a8b8",
+        "cloth3": "#e1cfd8"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_mf_trader",
+      "design": "spritemaker_prism_mf_trader",
+      "project": "spr_mx44ch3z_g4ogg",
+      "name": "Hester Brinecask",
+      "updatedAt": "2026-12-01T03:11:41.441Z",
+      "projectSha256": "b67e4cb38a9c135b9584f8837b274398fa8abbac5ed05dbe73638af9d8a3c50b",
+      "atlasRgbaSha256": "5e89bad2b0cfa68c236212fdfc50901adeb3a5a3ab35bb4ea826267d44904e41",
+      "npcIds": [
+        "prism_mf_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#54341d",
+        "hair1": "#7e4e2c",
+        "hair2": "#a8683a",
+        "hair3": "#c29575",
+        "cloth0": "#65513e",
+        "cloth1": "#9d7e61",
+        "cloth2": "#e0b48a",
+        "cloth3": "#eed6bf"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_ws_marek",
+      "design": "spritemaker_prism_ws_marek",
+      "project": "spr_mx44ch55_oqnht",
+      "name": "Beacon-Keeper Marek Dawnholt",
+      "updatedAt": "2026-12-01T03:11:43.228Z",
+      "projectSha256": "5425420fe39c7e71aa651f6dfdcda72a23cb317c3246fec07eebaf1abff930d3",
+      "atlasRgbaSha256": "740d618e39be76aa672cc5e934781653f9c1cada70e9edb6ee0c48c171e508bf",
+      "npcIds": [
+        "prism_ws_marek"
+      ],
+      "materials": {
+        "skin0": "#876d57",
+        "skin1": "#b29073",
+        "skin2": "#d9b08c",
+        "skin3": "#e1c0a3",
+        "hair0": "#747064",
+        "hair1": "#aea896",
+        "hair2": "#e8e0c8",
+        "hair3": "#efe9d9",
+        "cloth0": "#6c6141",
+        "cloth1": "#a89765",
+        "cloth2": "#f0d890",
+        "cloth3": "#f7eac2"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_ws_ottilie",
+      "design": "spritemaker_prism_ws_ottilie",
+      "project": "spr_mx44ch6d_8ka4k",
+      "name": "Ottilie Sunveil",
+      "updatedAt": "2026-12-01T03:11:43.441Z",
+      "projectSha256": "18d5d2be66d5f06aeaaed4f2843cb1dbc4753992a7f263632493d8f5c48d66b3",
+      "atlasRgbaSha256": "343b6116ba1ae03c155a9320b4b785d7c2e3a35ed3684acfb7af2b22b5dd3763",
+      "npcIds": [
+        "prism_ws_ottilie"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#3d1d15",
+        "hair1": "#5c2c20",
+        "hair2": "#7a3a2a",
+        "hair3": "#a2756a",
+        "cloth0": "#685648",
+        "cloth1": "#a28670",
+        "cloth2": "#e8c0a0",
+        "cloth3": "#f2dccb"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_ws_trader",
+      "design": "spritemaker_prism_ws_trader",
+      "project": "spr_mx44ch7p_f0a88",
+      "name": "Bram Saltwick",
+      "updatedAt": "2026-12-01T03:11:44.989Z",
+      "projectSha256": "8676f262eaee1d35102b35d0864540123bae7be384319df1630284dc24649465",
+      "atlasRgbaSha256": "4ebc523c619015885719dad5c31df57c244965f6e4c27983b90725bbc9eb9184",
+      "npcIds": [
+        "prism_ws_trader"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#2d2515",
+        "hair1": "#443820",
+        "hair2": "#5a4a2a",
+        "hair3": "#8c806a",
+        "cloth0": "#6c6148",
+        "cloth1": "#a89770",
+        "cloth2": "#f0d8a0",
+        "cloth3": "#f7eacb"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_cf_runa",
+      "design": "spritemaker_prism_cf_runa",
+      "project": "spr_mx44ch9e_s4b5h",
+      "name": "Cairn-Warden Runa Greyflint",
+      "updatedAt": "2026-12-01T03:11:46.630Z",
+      "projectSha256": "a9b1ebc996c0c4952190be98ae52f72463d9657ef12a1117727ccd2293928eeb",
+      "atlasRgbaSha256": "9a0bcbf8fdb5f93a5d5478b8d5fbebadecae9e02ef50e94a89225e2df551c6e5",
+      "npcIds": [
+        "prism_cf_runa"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#686874",
+        "hair1": "#9b9bae",
+        "hair2": "#cfcfe8",
+        "hair3": "#ddddef",
+        "cloth0": "#4c4c5a",
+        "cloth1": "#76768c",
+        "cloth2": "#a8a8c8",
+        "cloth3": "#cfcfe1"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_cf_teo",
+      "design": "spritemaker_prism_cf_teo",
+      "project": "spr_mx44chac_yh2g2",
+      "name": "Teo Fangmaker",
+      "updatedAt": "2026-12-01T03:11:49.279Z",
+      "projectSha256": "617a6c630a3928d25793b15c0b5a992999957c0d993e0181e8c8b77d1e0c0526",
+      "atlasRgbaSha256": "a47f75bb8c8dde9807dbafa45664afbdc0ec4510a62a01ff94a3169636c3a46d",
+      "npcIds": [
+        "prism_cf_teo"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#15151d",
+        "hair1": "#20202c",
+        "hair2": "#2a2a3a",
+        "hair3": "#6a6a75",
+        "cloth0": "#4c443d",
+        "cloth1": "#766a5f",
+        "cloth2": "#a89888",
+        "cloth3": "#cfc6be"
+      },
+      "spirit": false,
+      "zones": [
+        14
+      ]
+    },
+    {
+      "key": "prism_cf_trader",
+      "design": "spritemaker_prism_cf_trader",
+      "project": "spr_mx44chbm_hmr8y",
+      "name": "Odile Cragsalt",
+      "updatedAt": "2026-12-01T03:11:50.879Z",
+      "projectSha256": "bcee50f3e6e9f670dd7ebe7e5cea0e2fcedbe5b4112ae45e2588e4796eee6e6e",
+      "atlasRgbaSha256": "b4bba2d5650876b245aba38fce07494ee2777570de7c7a48c1f4a5f3c789e8b4",
+      "npcIds": [
+        "prism_cf_trader"
+      ],
+      "materials": {
+        "skin0": "#7d604c",
+        "skin1": "#a57f64",
+        "skin2": "#c99b7a",
+        "skin3": "#d4af95",
+        "hair0": "#2d1d25",
+        "hair1": "#442c38",
+        "hair2": "#5a3a4a",
+        "hair3": "#8c7580",
+        "cloth0": "#534841",
+        "cloth1": "#817065",
+        "cloth2": "#b8a090",
+        "cloth3": "#d8cbc2"
+      },
+      "spirit": false,
+      "zones": [
+        14
       ]
     }
   ]
