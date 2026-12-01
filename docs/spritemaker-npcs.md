@@ -574,3 +574,11 @@ spare panes of stained glass on a carrying frame, pruning snips, a sea-glass mal
 with one blossom. That makes 492 designs and 681 placements. The Meeting Stone is not a person. Editable
 source: SpriteMaker `data/exports/blooming-npcs-20261201/`.
 
+## The Solar Crucible (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_37`), is **human** (owner's answer) and has a design of their
+own: authored skin, brown hair, bald, no beard, the NPC cloth colour, a blue-iron apron badged with a gold sun, a spare
+crucible lid and a spare crucible on a carrying frame, a forge hammer with a molten face, iron cuffs and smoked goggles
+pushed up on the bald crown. That makes 493 designs and 682 placements. The Meeting Stone is not a person.
+Editable source: SpriteMaker `data/exports/solar-crucible-npcs-20261201/`.
+

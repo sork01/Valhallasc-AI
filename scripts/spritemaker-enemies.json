@@ -12567,6 +12567,363 @@
       },
       "walkCycle": true,
       "atlasSha256": "9565c2d19f431541516b631e7a00f3b5cfd6e4fa98a356e501d12ebcc9831bfc"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solar_emberling",
+      "atlas": "cathedral_solar_emberling.png",
+      "project": "spr_mx524jhk_6c7ju",
+      "variant": null,
+      "updatedAt": "2026-12-01T18:55:29.497Z",
+      "projectSha256": "87a09e03ccd515468875e6f9ab9bdc6be4cc3b29dd167d8f259be6d485b4d885",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "87e0e62a90d3c6bba732e9cb89bb3849e3276736d31ec6f394169f302065a1df"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solar_sunmoth",
+      "atlas": "cathedral_solar_sunmoth.png",
+      "project": "spr_mx524jq6_16zwt",
+      "variant": null,
+      "updatedAt": "2026-12-01T18:55:29.801Z",
+      "projectSha256": "c6a7ab821d0ec08c0a378b13049ed6f61f8fffbb94db39e3629d6ff048a80203",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "2609648c623ed93648ee5489c1819aeaf24b521cd884f816817f1846bef5656c"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solar_crucible_guard",
+      "atlas": "cathedral_solar_crucible_guard.png",
+      "project": "spr_mx524jym_v8ye4",
+      "variant": null,
+      "updatedAt": "2026-12-01T18:55:30.098Z",
+      "projectSha256": "f4aba388c3ec35ef3b30a9360f032e3675b2d720fbf70f6b2fc68a585cb53516",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "fb81ea8d8108251a949199fd0fbb1d3c849bcb2ef2abfd0a36fc9068a012d4f0"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solar_ashwarden",
+      "atlas": "cathedral_solar_ashwarden.png",
+      "project": "spr_mx524k6w_uhflg",
+      "variant": null,
+      "updatedAt": "2026-12-01T18:55:30.435Z",
+      "projectSha256": "83e8542bb527fef18541263fcd3a94920bcbe18fc0b2a52ba3c36c2230429c69",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "f3a8eda5a7ef295351fa1138092451ad72836e1e59535591a8571baf3c1124b9"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solar_heliomancer",
+      "atlas": "cathedral_solar_heliomancer.png",
+      "project": "spr_mx524kga_ygasg",
+      "variant": null,
+      "updatedAt": "2026-12-01T18:55:30.745Z",
+      "projectSha256": "502b4b92cd5d8c8b3d263369ecd490ee014c62b871a4ca8836823d69d698f420",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "9d348c3ed65ffca5827dc86fec1e7e9e5f63d44c472002af97ce5372501697dc"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solar_heart",
+      "atlas": "cathedral_solar_heart.png",
+      "project": "spr_mx524kou_ktzvd",
+      "variant": null,
+      "updatedAt": "2026-12-01T18:55:31.025Z",
+      "projectSha256": "d77a6c4fcfdb9f95facc72078fc4397ce31345cf8b68d12c7a67f4883b238fc2",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "cbac7f6c5460d0f416d5c126403c08c13be724629a54b490776409f6ece70d78"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solar_cinder",
+      "atlas": "cathedral_solar_cinder.png",
+      "project": "spr_mx524kwm_xod7p",
+      "variant": null,
+      "updatedAt": "2026-12-01T18:55:31.287Z",
+      "projectSha256": "1f8d5be0c776d6d4182a4c2304a20ce91368cb907952fdb16a38b85e85f34ea4",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "7f1f31846821d9a606260cb2058967fad2db87eb9946b7422162d227149bfeec"
     }
   ]
 }

@@ -809,3 +809,22 @@ about 1.4 (Guardian) to 2.25 (Spore) times taller on screen than before. `bloomi
 only the pinned sheets and refuses build/refresh. Editable sources: SpriteMaker `data/exports/blooming-20261201/` (build
 kit in `build/`).
 
+## The Solar Crucible (2026-12-01, silent update)
+
+Seven enemies of zone 37 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and
+clip rates 6/10/12/10/8): Cinderling, Sunmoth, Crucible Guard, Ashwarden, The Heliomancer, Heart of the Crucible and the
+Heart's boss add, Cinder of the Crucible. The Sunmoth and the Heart fly (at least 12 px above the floor in living keys).
+The torso and both arms of the Guard, the Ashwarden, the Heliomancer, the Cinder and the Cinderling face the way the head
+does. The Heart's fin wheel turns a quarter over its walk clip: gold and obsidian fins alternate, so a smaller turn would
+snap at the loop. The Cinder sleeps as an ambusher until Twin Suns wakes it and has its own atlas (its map entry says
+`art: heart` but names no `artFrom`); `boss_helper_art.py` pins it. That makes 254 enemy sheets from 251 projects
+and 249 walk cycles.
+
+The art is drawn at the sharper dungeon resolution on cool dark bodies (blue-black iron, obsidian, basalt) so the fire and
+gold sit on the warm vault floor. **Draw scales (owner's choice, from a comparison picture, "fit on screen"):** all seven
+draw below the bank's `stats × 0.72` rule, Cinderling 0.97→0.85, Sunmoth 1.12→0.95, Guard 1.37→1.15, Ashwarden 1.76→1.3,
+Heliomancer 1.73→1.3, Heart 2.23→1.4, Cinder 2.16→1.35 (one line in `field.js`; stats and the server are unchanged). Visible
+art still stands about 1.4 (Cinder) to 2.2 (Sunmoth) times taller on screen than before. `crucible_slime_redraw.py`
+exports and verifies only the pinned sheets and refuses build/refresh. Editable sources: SpriteMaker
+`data/exports/solar-crucible-20261201/` (build kit in `build/`).
+

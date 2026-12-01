@@ -15550,6 +15550,36 @@
       "zones": [
         36
       ]
+    },
+    {
+      "key": "solar_dungeon_repair_37",
+      "design": "spritemaker_solar_dungeon_repair_37",
+      "project": "spr_mx52geil_6u4p1",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T19:04:42.640Z",
+      "projectSha256": "2d63b9f94aa190f910a7da978fa40844e134c717f962ba59c8abe86eaebc7abe",
+      "atlasRgbaSha256": "c040ae8352a905fccedc9d2461c048b958a7c04df22bee3eecb3b5f253dc308d",
+      "npcIds": [
+        "dungeon_repair_37"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        37
+      ]
     }
   ]
 }

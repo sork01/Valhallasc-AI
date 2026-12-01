@@ -1,24 +1,39 @@
 #!/usr/bin/env python3
-"""Check material-specific deaths, grounding/hovering and Cathedral preservation in the exported Solar Crucible atlases.
+"""Check material-specific deaths, grounding and hovering in the exported Solar Crucible atlases, independently of the
+model renderer. Fire, seams, eyes and lights go out; iron, brass, basalt, cloth and wings keep their own colours.
 
-MUTATE_KIND=solar_emberling replaces its death with idle in memory (or reads MUTATE_PNG) and must fail.
+MUTATE_KIND=solar_emberling replaces its final corpse key with the living idle key in memory and must fail on a material
+or landing check (the other seven death keys stay, so the distinct-key count still passes).
 """
-import json, os, sys
-# Release-gate only: these compare against the pre-slice backup, which cannot hold once later art slices have shipped.
-GATE = __import__('os').environ.get('SLICE_RELEASE_GATE') == '1'
+import json
+import os
 from pathlib import Path
+import sys
 import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-BACKUP = Path('/media/raid/valhallasc-data/crucible-slime-original-20261111')
 sys.path.insert(0, str(ROOT / 'scripts'))
 import kindframe
-from astral_slime_redraw import PALETTE, AMBER, GOLD, BROWN, SLATE, PURPLE, CRIMSON, CORAL
-from crucible_slime_redraw import KINDS, FLYING
+
+# The material ramps and glows of the pinned SpriteMaker sources (their scripts, SpriteMaker data/exports/solar-crucible-20261201).
+IRON = ['#070712', '#161830', '#262c52', '#3e4a7e', '#6676ae', '#b8c8f0']      # blue-black forge iron
+OBSID = ['#0c0614', '#1e102c', '#341c4a', '#54306e', '#8454a6', '#cca2e8']
+BASALT = ['#0c090e', '#1d1720', '#312732', '#4c3c48', '#735c68', '#b89ca4']
+BRASS = ['#251003', '#59300a', '#935a10', '#d29220', '#ffc93e', '#fff09c']
+EMBER = ['#2a0803', '#681705', '#a83008', '#e45a0e', '#ff9420', '#ffd25c']
+CRIMSON = ['#1e030a', '#4c0817', '#7e1222', '#b4222c', '#e4483a', '#ff9c78']
+ASH = ['#131217', '#2a2830', '#46434f', '#696573', '#96919f', '#d4cfda']
+MAGMA = ['#4a0a02', '#a82406', '#e8500a', '#ff8a14', '#ffc436', '#fff4a0']      # fire and molten metal
+SUNWING = ['#3a1c04', '#9a560a', '#d88c14', '#ffbe2c', '#ffe468', '#fffac8']
+SKIN = ['#1c0b06', '#44200f', '#6e371a', '#9c5528', '#c87c40', '#f0b06c']
+SLAG = ['#140e16', '#33263a', '#52405a', '#78607a', '#a88ca0', '#e0c8d0']
+COAL = ['#150a0a', '#2c1614', '#48241c', '#6a3628', '#945240', '#c88a6a']
+LIGHTS = ['#d63a08', '#ff9a14', '#ffe66c', '#e07c10', '#ffd02c', '#fff8c0', '#ffaa18', '#fff06a', '#ffffff', '#8e0a14', '#ff3420', '#ffb070']
+KINDS = ['solar_emberling', 'solar_sunmoth', 'solar_crucible_guard', 'solar_ashwarden', 'solar_heliomancer', 'solar_heart', 'solar_cinder']
+FLYING = ('solar_sunmoth', 'solar_heart')
 
 meta = json.loads((ROOT / 'client/assets/cathedral.txt').read_text())
-backup_meta = json.loads((BACKUP / 'client/assets/cathedral.txt').read_text())
 checks = 0
 
 
@@ -30,14 +45,7 @@ def check(value, label):
 
 
 def cell(kind, clip, n):
-    mutate_kind = os.environ.get('MUTATE_KIND')
-    mutate_png = os.environ.get('MUTATE_PNG')
-    if mutate_kind == kind and mutate_png:
-        atlas = Image.open(mutate_png).convert('RGBA')
-        w, h = atlas.width // 8, atlas.height // 5
-        row = meta['clips'][clip]['row']
-        return np.array(atlas.crop((n * w, row * h, (n + 1) * w, (row + 1) * h)))
-    if mutate_kind == kind and clip == 'die':
+    if os.environ.get('MUTATE_KIND') == kind and clip == 'die' and n == 7:
         clip, n = 'idle', 0
     w, h, _, _ = kindframe.frame_of(meta, kind)
     atlas = Image.open(ROOT / f'client/assets/cathedral_{kind}.png').convert('RGBA')
@@ -46,7 +54,7 @@ def cell(kind, clip, n):
 
 
 def material(im, ramp):
-    colors = np.array([list(bytes.fromhex(PALETTE[i][1:])) for i in ramp])
+    colors = np.array([list(bytes.fromhex(c[1:])) for c in ramp])
     return (im[:, :, None, :3] == colors).all(-1).any(-1) & (im[:, :, 3] > 0)
 
 
@@ -56,90 +64,77 @@ def bounds(mask):
     return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
 
 
-# 1. Shared Cathedral manifest preservation (139 unrelated kinds + fallback frame + clip rates).
-other_kinds = [k for k in backup_meta['kinds'] if k not in KINDS]
-check(len(other_kinds) == 139, f'cathedral.txt preserves all 139 other kinds ({len(other_kinds)})')
-if GATE: check(
-    all(meta['sprites'].get(k) == backup_meta['sprites'].get(k) and meta['tops'].get(k) == backup_meta['tops'].get(k) for k in other_kinds),
-    'all 139 unrelated Cathedral sprite IDs and health-bar tops are untouched',
-)
-check(
-    (tuple(meta['frame']), tuple(meta['anchor'])) == ((96, 96), (48, 90)),
-    'fallback Cathedral 96x96 frame and (48, 90) anchor preserved',
-)
+def keeps(kind, ramp, least, label):
+    idle, dead = material(cell(kind, 'idle', 0), ramp).sum(), material(cell(kind, 'die', 7), ramp).sum()
+    check(idle > 100 and dead > idle * least, f'{kind}: {label} ({dead / max(idle, 1):.2f}, at least {least})')
 
-# 2. Per-kind frame geometry, distinct animations, grounding/hovering, and material death checks.
+
+def goes_out(kind, ramp, label, most=0):
+    idle, dead = material(cell(kind, 'idle', 0), ramp).sum(), material(cell(kind, 'die', 7), ramp).sum()
+    check(idle > 30 and dead <= most, f'{kind}: {label} ({idle} -> {dead} pixels)')
+
+
+def sinks(kind, least, label):
+    top = lambda clip, n: bounds(cell(kind, clip, n)[:, :, 3] > 0)[1]
+    check(top('die', 7) >= top('idle', 0) + least, f'{kind}: {label} ({top("die", 7) - top("idle", 0)} px lower)')
+
+
 for kind in KINDS:
     w, h, ax, ay = kindframe.frame_of(meta, kind)
     check((w, h, ax, ay) == (176, 172, 88, 164), f'{kind}: 176x172 frame and (88, 164) anchor')
-    atk_hashes = {cell(kind, 'attack', n).tobytes() for n in range(8)}
-    die_hashes = {cell(kind, 'die', n).tobytes() for n in range(8)}
-    check(len(atk_hashes) == 8 and len(die_hashes) == 8, f'{kind}: 8 distinct attack and 8 distinct death frames')
-    lows_die = [bounds(cell(kind, 'die', n)[:, :, 3] > 0)[3] for n in range(8)]
+    for clip in ('attack', 'die'):
+        check(len({cell(kind, clip, n).tobytes() for n in range(8)}) == 8, f'{kind}: 8 distinct {clip} frames')
     if kind in FLYING:
-        idle_low = bounds(cell(kind, 'idle', 0)[:, :, 3] > 0)[3]
-        check(idle_low <= ay - 12, f'{kind}: hovers well above anchor row {ay} in idle (lowest={idle_low})')
-        check(lows_die[-1] == ay and all(a <= b for a, b in zip(lows_die, lows_die[1:])),
-              f'{kind}: flying death descends monotonically onto anchor row {ay}')
+        living = [bounds(cell(kind, clip, n)[:, :, 3] > 0)[3] for clip, count in (('idle', 6), ('walk', 8), ('attack', 8), ('hurt', 4)) for n in range(count)]
+        check(max(living) <= ay - 12, f'{kind}: every living key hovers at least 12 px above the floor ({ay - max(living)})')
+        lows = [bounds(cell(kind, 'die', n)[:, :, 3] > 0)[3] for n in range(8)]
+        check(lows[-1] == ay and all(a <= b for a, b in zip(lows, lows[1:])), f'{kind}: falls steadily to the floor and stays ({lows})')
     else:
-        for clip, count in (('idle', 6), ('walk', 8), ('attack', 8), ('hurt', 4), ('die', 8)):
-            assert all(bounds(cell(kind, clip, n)[:, :, 3] > 0)[3] == ay for n in range(count)), (kind, clip)
-        check(True, f'{kind}: rests on anchor row {ay} across all 34 frames')
+        low = {bounds(cell(kind, clip, n)[:, :, 3] > 0)[3] for clip, count in (('idle', 6), ('walk', 8), ('attack', 8), ('hurt', 4), ('die', 8)) for n in range(count)}
+        check(low == {ay}, f'{kind}: rests on the floor row in all 34 frames ({sorted(low)})')
 
-# 3. Specific material-appropriate death checks for each of the 7 Solar Crucible kinds.
-kind = 'solar_emberling'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(idle, GOLD).sum() >= 25 and material(dead, GOLD).sum() == 0,
-      'solar_emberling: blazing solar flame crown gutters out completely on death')
-ib = bounds(material(idle, BROWN) | material(idle, SLATE))
-db = bounds(material(dead, BROWN) | material(dead, SLATE))
-check((db[2] - db[0]) > (ib[2] - ib[0]) * 1.15 and bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 14,
-      'solar_emberling: basalt coal shell splits wider and lower across the ground row')
+goes_out('solar_emberling', MAGMA, 'the flame crown and every seam gutter out')
+goes_out('solar_emberling', EMBER, 'the hot head and the live coal go cold')
+goes_out('solar_emberling', LIGHTS, 'the white-hot eyes go out')
+keeps('solar_emberling', IRON, .45, 'the blue-iron pot keeps its colour')
+check(material(cell('solar_emberling', 'die', 7), COAL).sum() > 100, 'solar_emberling: the head lies as dead coal')
+sinks('solar_emberling', 35, 'the imp comes down to the floor')
 
-kind = 'solar_sunmoth'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(idle, GOLD).sum() >= 30 and material(dead, GOLD).sum() < material(idle, GOLD).sum() * 0.45,
-      'solar_sunmoth: eclipse-eye glints, compound eyes and solar proboscis extinguish on death')
-ib = bounds(material(idle, AMBER) | material(idle, CORAL))
-db = bounds(material(dead, AMBER) | material(dead, CORAL))
-check((db[2] - db[0]) < (ib[2] - ib[0]) * 0.60 and material(dead, BROWN).sum() > material(idle, BROWN).sum() * 0.65,
-      'solar_sunmoth: sunburst wings fold inward while solid chitin thorax and abdomen remain intact')
+goes_out('solar_sunmoth', LIGHTS, 'the eyes and the spark go out')
+keeps('solar_sunmoth', SUNWING, .12, 'the gold forewing stays visible lying open')
+keeps('solar_sunmoth', IRON, .8, 'the iron body stays whole')
+sinks('solar_sunmoth', 50, 'the moth falls to the floor')
 
-kind = 'solar_crucible_guard'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(idle, GOLD).sum() >= 30 and material(dead, GOLD).sum() == 0,
-      'solar_crucible_guard: bubbling molten helm, furnace ribs and hammer core cool and go dark on death')
-check(material(dead, SLATE).sum() > material(idle, SLATE).sum() * 0.70 and bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 10,
-      'solar_crucible_guard: dark-iron armour, cauldron shield and hammer slump lower onto the ground row')
+goes_out('solar_crucible_guard', MAGMA, 'the molten gold and the grate burn out of every part')
+goes_out('solar_crucible_guard', LIGHTS, 'the visor eyes go out')
+keeps('solar_crucible_guard', IRON, .70, 'the blue-iron armour keeps its area')
+keeps('solar_crucible_guard', BRASS, .55, 'the spilled gold sets as brass')
+keeps('solar_crucible_guard', CRIMSON, .20, 'the crimson cape pools under the fallen guard')
+sinks('solar_crucible_guard', 40, 'the guard folds onto the floor')
 
-kind = 'solar_ashwarden'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check((material(idle, GOLD) | material(idle, CORAL)).sum() >= 20 and (material(dead, GOLD) | material(dead, CORAL)).sum() == 0,
-      'solar_ashwarden: shoulder ember-braziers, visor slits and greatblade magma edge extinguish on death')
-check((material(dead, SLATE) | material(dead, PURPLE)).sum() > (material(idle, SLATE) | material(idle, PURPLE)).sum() * 0.70 and bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 10,
-      'solar_ashwarden: obsidian helm, ash-mantle and greatblade slump lower onto the ground row')
+goes_out('solar_ashwarden', MAGMA, 'braziers, seams and the blade edge go out')
+goes_out('solar_ashwarden', LIGHTS, 'the visor slits go out')
+keeps('solar_ashwarden', OBSID, .50, 'the obsidian plate keeps its area')
+keeps('solar_ashwarden', ASH, .55, 'the ash mantle and the spilled urn remain')
+sinks('solar_ashwarden', 55, 'the warden slumps into its ash')
 
-kind = 'solar_heliomancer'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check(material(idle, GOLD).sum() >= 80 and material(dead, GOLD).sum() == 0,
-      'solar_heliomancer: radiant sun-disc halo and scepter solar core extinguish on death')
-check((material(dead, CRIMSON) | material(dead, AMBER) | material(dead, BROWN)).sum() > (material(idle, CRIMSON) | material(idle, AMBER) | material(idle, BROWN)).sum() * 0.70 and bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 10,
-      'solar_heliomancer: solar vestments, miter and scepter collapse into a low heap on the ground row')
+goes_out('solar_heliomancer', MAGMA, 'the beard of fire burns out')
+goes_out('solar_heliomancer', LIGHTS, 'the eyes and the suns go dark')
+keeps('solar_heliomancer', CRIMSON, .35, 'the crimson vestments keep their mass')
+keeps('solar_heliomancer', BRASS, .50, 'halo, mitre and scepter stay as dim gold')
+keeps('solar_heliomancer', SKIN, .70, 'the face lies under the mitre')
+sinks('solar_heliomancer', 55, 'the prelate settles into his vestments')
 
-kind = 'solar_heart'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check((material(idle, GOLD) | material(idle, CORAL)).sum() >= 80 and (material(dead, GOLD) | material(dead, CORAL)).sum() == 0,
-      'solar_heart: roaring solar corona and blazing core extinguish on death')
-check((material(dead, SLATE) | material(dead, BROWN)).sum() > (material(idle, SLATE) | material(idle, BROWN)).sum() * 0.65 and bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 18,
-      'solar_heart: dark-iron crucible bowl and containment fins collapse onto the ground row')
+goes_out('solar_heart', MAGMA, 'the corona, the seams and the molten gold go out')
+goes_out('solar_heart', LIGHTS, 'all three eyes go out')
+keeps('solar_heart', IRON, .55, 'both halves of the iron crucible remain')
+keeps('solar_heart', BRASS, .55, 'the bands and the fallen fins stay brass')
+sinks('solar_heart', 40, 'the crucible splits onto the floor')
 
-kind = 'solar_cinder'
-idle, dead = cell(kind, 'idle', 0), cell(kind, 'die', 7)
-check((material(idle, GOLD) | material(idle, CORAL) | material(idle, CRIMSON)).sum() >= 40 and (material(dead, GOLD) | material(dead, CORAL) | material(dead, CRIMSON)).sum() == 0,
-      'solar_cinder: internal magma fissures and lava-hollow eyes gutter out on death')
-ib = bounds(material(idle, SLATE) | material(idle, BROWN))
-db = bounds(material(dead, SLATE) | material(dead, BROWN))
-check((db[2] - db[0]) > (ib[2] - ib[0]) * 1.15 and bounds(dead[:, :, 3] > 0)[1] >= bounds(idle[:, :, 3] > 0)[1] + 12,
-      'solar_cinder: basalt-slag carapace splits wider and lower across the ground row')
+goes_out('solar_cinder', MAGMA, 'every magma seam goes black')
+goes_out('solar_cinder', LIGHTS, 'the eyes go out')
+keeps('solar_cinder', BASALT, .45, 'the basalt halves keep their area')
+keeps('solar_cinder', SLAG, .25, 'the slag fists lie beside them')
+sinks('solar_cinder', 50, 'the boulder splits into two low heaps')
 
 print(f'crucible-materials: {checks} checks passed')

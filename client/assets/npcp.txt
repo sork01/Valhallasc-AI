@@ -839,7 +839,8 @@
     "spritemaker_seed_vault_dungeon_repair_33": "spr_mx4upoaw_dbjb9",
     "spritemaker_rain_crown_dungeon_repair_32": "spr_mx4urj0u_ca6q5",
     "spritemaker_astrolabe_dungeon_repair_34": "spr_mx4yj4bc_pbj4a",
-    "spritemaker_blooming_dungeon_repair_36": "spr_mx50482q_bvptc"
+    "spritemaker_blooming_dungeon_repair_36": "spr_mx50482q_bvptc",
+    "spritemaker_solar_dungeon_repair_37": "spr_mx52geil_6u4p1"
   },
   "designs": {
     "sentinel": {
@@ -16774,6 +16775,24 @@
         "cloth2": "#b96e45",
         "cloth3": "#d9af99"
       }
+    },
+    "spritemaker_solar_dungeon_repair_37": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      }
     }
   },
   "tops": {
@@ -17587,7 +17606,8 @@
     "spritemaker_seed_vault_dungeon_repair_33": 85,
     "spritemaker_rain_crown_dungeon_repair_32": 73,
     "spritemaker_astrolabe_dungeon_repair_34": 73,
-    "spritemaker_blooming_dungeon_repair_36": 73
+    "spritemaker_blooming_dungeon_repair_36": 73,
+    "spritemaker_solar_dungeon_repair_37": 73
   },
   "bounds": {
     "sentinel": [
@@ -22455,6 +22475,12 @@
       17,
       73,
       91
+    ],
+    "spritemaker_solar_dungeon_repair_37": [
+      20,
+      17,
+      73,
+      91
     ]
   },
   "sourceHistory": {
@@ -23143,7 +23169,8 @@
     "dungeon_repair_33": "spritemaker_seed_vault_dungeon_repair_33",
     "dungeon_repair_32": "spritemaker_rain_crown_dungeon_repair_32",
     "dungeon_repair_34": "spritemaker_astrolabe_dungeon_repair_34",
-    "dungeon_repair_36": "spritemaker_blooming_dungeon_repair_36"
+    "dungeon_repair_36": "spritemaker_blooming_dungeon_repair_36",
+    "dungeon_repair_37": "spritemaker_solar_dungeon_repair_37"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -26097,6 +26124,12 @@
       "updatedAt": "2026-12-01T17:59:15.193Z",
       "sourceSha256": "d90b8ebd36cc584d19acf9daacd7a6022c466994fce02681e9cc68f62f88c5e0",
       "atlasSha256": "2e66cec3d4b0450a3abdc8f4d777a877c9b583d6f7dccf946670c3de4ba55d95"
+    },
+    "spritemaker_solar_dungeon_repair_37": {
+      "id": "spr_mx52geil_6u4p1",
+      "updatedAt": "2026-12-01T19:04:42.640Z",
+      "sourceSha256": "2d63b9f94aa190f910a7da978fa40844e134c717f962ba59c8abe86eaebc7abe",
+      "atlasSha256": "8d929afc263a63aadd3661dbd09512aba744e0daeb7410caf698f0963f0f876e"
     }
   }
 }

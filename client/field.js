@@ -1381,6 +1381,8 @@
   for (const [kind, scale] of Object.entries({ astro_starling: .95, astro_sentinel: 1.05, astro_warden: 1.2, astro_navigator: 1.3, astro_axis: 1.35 })) SLIME[kind].scale = scale;
   // The Blooming Labyrinth: its sharper art draws below stats x .72 so the Heart fits the view (owner).
   for (const [kind, scale] of Object.entries({ bloom_spore: .8, bloom_moth: .85, bloom_guard: 1.05, bloom_thornkeeper: 1.35, bloom_mirror: 1.25, bloom_heart: 1.35 })) SLIME[kind].scale = scale;
+  // The Solar Crucible: its sharper art draws below stats x .72 so the Heart and the Cinder fit the view together (owner).
+  for (const [kind, scale] of Object.entries({ solar_emberling: .85, solar_sunmoth: .95, solar_crucible_guard: 1.15, solar_ashwarden: 1.3, solar_heliomancer: 1.3, solar_heart: 1.4, solar_cinder: 1.35 })) SLIME[kind].scale = scale;
   const VAULT_KINDS = ['thrall', 'archer', 'acolyte', 'gatewarden', 'choir', 'colossus', 'hollowking'], BOSS_KINDS = [...VAULT_KINDS.slice(3), 'tideglass_heron','hourpetal_stag','moonskein_weaver','moonwell_echo', ...CATHEDRAL_ENEMIES.filter(e => e.boss).map(e => e.kind)];
   // Grey at five levels below, green at equal level, yellow in between green and red (six above).
   const levelColor = (level, playerLevel = hero?.level || 1) => {

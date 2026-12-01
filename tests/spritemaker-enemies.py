@@ -13,7 +13,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 entries = json.loads((ROOT / 'scripts/spritemaker-enemies.json').read_text())['entries']
-assert len(entries) == 247 and len({e['project'] for e in entries}) == 244
+assert len(entries) == 254 and len({e['project'] for e in entries}) == 251
 assert len({e['kind'] for e in entries}) == len(entries)
 corrected = {e['project'] for e in json.loads(subprocess.check_output(['git', 'show', '795127cb:scripts/spritemaker-enemies.json'], cwd=ROOT))['entries']}
 assert len(corrected) == 35
@@ -47,11 +47,11 @@ for e in entries:
             box = (0, row*h, 8*w, (row+1)*h)
             assert atlas.crop(box).tobytes() == original.crop(box).tobytes(), (e['kind'], 'non-walk artwork changed')
     if e.get('walkCycle'):
-        if e['kind'] not in ('wisp', 'wraith', 'ashwing', 'orchardqueen', 'whitewail', 'choir', 'angler', 'siren', 'ghostmaw', 'skyray', 'voidmoth', 'orbitseer', 'barrow_spinner', 'span_caster', 'keel_lantern', 'choirsinger', 'starseraph', 'silkwing', 'lanternwraith', 'ew_glasswing', 'stormgull', 'glassray', 'maelstromheart', 'dew_moth', 'lumen_eel', 'moonwell_echo', 'glassharrier', 'sunshard', 'slateraven', 'stormcondor', 'auroramanta', 'balloonbeetle', 'rainseraph', 'sunwheel', 'firephoenix', 'lanternowl', 'canopyglider', 'lanternhornet', 'lanternqueen', 'eye_drifter', 'eye_unblinking', 'elder_moth', 'seed_mote', 'seed_amberwing', 'rain_crown_droplet', 'rain_crown_sibyl', 'rain_crown_sovereign', 'astro_starling', 'astro_axis', 'bloom_spore', 'bloom_moth', 'bloom_mirror', 'bloom_heart'):   # three swim; the Skyray, the Void Moth, the Orbit Seer, the Spindle Shade, the Refractor, the Bilge Lantern, the Bound Singer, the Tide Seraph, the Silkwing, the Lantern Wraith, the Glasswing, the Stormgull, the Glassray, the Maelstrom Heart, the Dew Moth, the Lumen Eel, the Moonwell Echo, the Glass Harrier, the Sunshard, the Slate Raven, the Storm Condor, the Aurora Manta, the Balloon Beetle and the Canopy Glider, the Silt Drifter, the Unblinking Eye and the Lantern Moth fly; the Awakened Seedling and the Amberwing Moth too; so do the Rain Seraph, the Sunwheel, the Fire Phoenix and the Lantern Owl; the Fallen Starling and the Axis of the Buried Sky fly; the Glasspetal Spore, the Prismwing Moth, the Petal Mirror and the Heart of the Labyrinth fly
+        if e['kind'] not in ('wisp', 'wraith', 'ashwing', 'orchardqueen', 'whitewail', 'choir', 'angler', 'siren', 'ghostmaw', 'skyray', 'voidmoth', 'orbitseer', 'barrow_spinner', 'span_caster', 'keel_lantern', 'choirsinger', 'starseraph', 'silkwing', 'lanternwraith', 'ew_glasswing', 'stormgull', 'glassray', 'maelstromheart', 'dew_moth', 'lumen_eel', 'moonwell_echo', 'glassharrier', 'sunshard', 'slateraven', 'stormcondor', 'auroramanta', 'balloonbeetle', 'rainseraph', 'sunwheel', 'firephoenix', 'lanternowl', 'canopyglider', 'lanternhornet', 'lanternqueen', 'eye_drifter', 'eye_unblinking', 'elder_moth', 'seed_mote', 'seed_amberwing', 'rain_crown_droplet', 'rain_crown_sibyl', 'rain_crown_sovereign', 'astro_starling', 'astro_axis', 'bloom_spore', 'bloom_moth', 'bloom_mirror', 'bloom_heart', 'solar_sunmoth', 'solar_heart'):   # three swim; the Skyray, the Void Moth, the Orbit Seer, the Spindle Shade, the Refractor, the Bilge Lantern, the Bound Singer, the Tide Seraph, the Silkwing, the Lantern Wraith, the Glasswing, the Stormgull, the Glassray, the Maelstrom Heart, the Dew Moth, the Lumen Eel, the Moonwell Echo, the Glass Harrier, the Sunshard, the Slate Raven, the Storm Condor, the Aurora Manta, the Balloon Beetle and the Canopy Glider, the Silt Drifter, the Unblinking Eye and the Lantern Moth fly; the Awakened Seedling and the Amberwing Moth too; so do the Rain Seraph, the Sunwheel, the Fire Phoenix and the Lantern Owl; the Fallen Starling and the Axis of the Buried Sky fly; the Glasspetal Spore, the Prismwing Moth, the Petal Mirror and the Heart of the Labyrinth fly; the Sunmoth and the Heart of the Crucible fly
             for n in range(8):
                 bottom = atlas.crop((n*w, h, (n+1)*w, 2*h)).getbbox()[3] - 1
                 assert e['anchor'][1] - 1 <= bottom <= e['anchor'][1] + 1, (e['kind'], n, 'airborne or sunken walking key')
-    if e['kind'] in ('skyray', 'voidmoth', 'orbitseer', 'barrow_spinner', 'span_caster', 'keel_lantern', 'choirsinger', 'starseraph', 'silkwing', 'lanternwraith', 'ew_glasswing', 'stormgull', 'glassray', 'maelstromheart', 'dew_moth', 'lumen_eel', 'moonwell_echo', 'glassharrier', 'sunshard', 'slateraven', 'stormcondor', 'auroramanta', 'balloonbeetle', 'rainseraph', 'sunwheel', 'firephoenix', 'lanternowl', 'canopyglider', 'lanternhornet', 'lanternqueen', 'eye_drifter', 'eye_unblinking', 'elder_moth', 'seed_mote', 'seed_amberwing', 'rain_crown_droplet', 'rain_crown_sibyl', 'rain_crown_sovereign', 'astro_starling', 'astro_axis', 'bloom_spore', 'bloom_moth', 'bloom_mirror', 'bloom_heart'):
+    if e['kind'] in ('skyray', 'voidmoth', 'orbitseer', 'barrow_spinner', 'span_caster', 'keel_lantern', 'choirsinger', 'starseraph', 'silkwing', 'lanternwraith', 'ew_glasswing', 'stormgull', 'glassray', 'maelstromheart', 'dew_moth', 'lumen_eel', 'moonwell_echo', 'glassharrier', 'sunshard', 'slateraven', 'stormcondor', 'auroramanta', 'balloonbeetle', 'rainseraph', 'sunwheel', 'firephoenix', 'lanternowl', 'canopyglider', 'lanternhornet', 'lanternqueen', 'eye_drifter', 'eye_unblinking', 'elder_moth', 'seed_mote', 'seed_amberwing', 'rain_crown_droplet', 'rain_crown_sibyl', 'rain_crown_sovereign', 'astro_starling', 'astro_axis', 'bloom_spore', 'bloom_moth', 'bloom_mirror', 'bloom_heart', 'solar_sunmoth', 'solar_heart'):
         for name, spec in meta['clips'].items():
             if name == 'die': continue
             for n in range(spec['n']):
@@ -125,9 +125,9 @@ for name, bank in routes.items():
     subprocess.run([sys.executable, '-c', route_check, name, bank, str(ROOT / 'scripts')], check=True)
 print('Forty-seven maintained maker routes use SpriteMaker and refuse legacy build/refresh')
 
-# The two Cathedral and two Seed Vault boss helpers have their own pinned sheets: the shared helper maker must not rebuild or re-export them.
+# The two Cathedral and two Seed Vault boss helpers and the Solar Crucible's Cinder have their own pinned sheets: the shared helper maker must not rebuild or re-export them.
 import boss_helper_art
-PINNED_HELPERS = ['choirsinger', 'reliquarypearl', 'seed_sprout', 'seed_treant']
+PINNED_HELPERS = ['choirsinger', 'reliquarypearl', 'seed_sprout', 'seed_treant', 'solar_cinder']
 for command in ('export', 'verify'):
     with patch.object(sys, 'argv', ['boss_helper_art.py', command, *PINNED_HELPERS]), \
             patch('spritemaker_enemy_export.run') as run, patch.object(boss_helper_art, 'by_maker', return_value={}) as legacy:

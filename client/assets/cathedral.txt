@@ -253,12 +253,12 @@
     "bloom_thornkeeper": "spr_mx500hzz_o0n6i",
     "bloom_mirror": "spr_mx500i8p_2yifi",
     "bloom_heart": "spr_mx500igm_ath3g",
-    "solar_emberling": "e7594982ee3d3da6",
-    "solar_sunmoth": "18849de5452c5ee9",
-    "solar_crucible_guard": "f8ae545abb94816e",
-    "solar_ashwarden": "23d4d0c9a8a7c6ce",
-    "solar_heliomancer": "0a25bf053743460c",
-    "solar_heart": "0e592ddf1d957a6b",
+    "solar_emberling": "spr_mx524jhk_6c7ju",
+    "solar_sunmoth": "spr_mx524jq6_16zwt",
+    "solar_crucible_guard": "spr_mx524jym_v8ye4",
+    "solar_ashwarden": "spr_mx524k6w_uhflg",
+    "solar_heliomancer": "spr_mx524kga_ygasg",
+    "solar_heart": "spr_mx524kou_ktzvd",
     "amber_page": "72829a6edfe8151f",
     "amber_moth": "e6680702d6dbbdfd",
     "amber_sentinel": "f8fb0bd8e0cb3af9",
@@ -275,7 +275,7 @@
     "reliquarypearl": "spr_mx3hasz3_axz7f",
     "seed_sprout": "spr_mx4tp3wu_lyjr6",
     "seed_treant": "spr_mx4tp49m_77irz",
-    "solar_cinder": "152360ad1558a592",
+    "solar_cinder": "spr_mx524kwm_xod7p",
     "amber_cocoon": "556c4cbc0e04ffe1",
     "barrow_scarab": "spr_mx39f5bd_zaa5o",
     "barrow_hound": "spr_mx39f4x6_un28m",
@@ -401,12 +401,12 @@
     "bloom_thornkeeper": 122,
     "bloom_mirror": 147,
     "bloom_heart": 161,
-    "solar_emberling": 53,
-    "solar_sunmoth": 71,
-    "solar_crucible_guard": 58,
-    "solar_ashwarden": 61,
-    "solar_heliomancer": 63,
-    "solar_heart": 69,
+    "solar_emberling": 107,
+    "solar_sunmoth": 141,
+    "solar_crucible_guard": 109,
+    "solar_ashwarden": 137,
+    "solar_heliomancer": 142,
+    "solar_heart": 155,
     "amber_page": 77,
     "amber_moth": 60,
     "amber_sentinel": 60,
@@ -423,7 +423,7 @@
     "reliquarypearl": 75,
     "seed_sprout": 95,
     "seed_treant": 114,
-    "solar_cinder": 58,
+    "solar_cinder": 127,
     "amber_cocoon": 62,
     "barrow_scarab": 62,
     "barrow_hound": 83,
@@ -2446,6 +2446,48 @@
       "updatedAt": "2026-12-01T17:56:22.294Z",
       "name": "Valhalla Heart of the Labyrinth — Blooming Labyrinth Redraw (176×172)",
       "variant": null
+    },
+    "solar_emberling": {
+      "id": "spr_mx524jhk_6c7ju",
+      "updatedAt": "2026-12-01T18:55:29.497Z",
+      "name": "Valhalla Cinderling — Solar Crucible Redraw (176×172)",
+      "variant": null
+    },
+    "solar_sunmoth": {
+      "id": "spr_mx524jq6_16zwt",
+      "updatedAt": "2026-12-01T18:55:29.801Z",
+      "name": "Valhalla Sunmoth — Solar Crucible Redraw (176×172)",
+      "variant": null
+    },
+    "solar_crucible_guard": {
+      "id": "spr_mx524jym_v8ye4",
+      "updatedAt": "2026-12-01T18:55:30.098Z",
+      "name": "Valhalla Crucible Guard — Solar Crucible Redraw (176×172)",
+      "variant": null
+    },
+    "solar_ashwarden": {
+      "id": "spr_mx524k6w_uhflg",
+      "updatedAt": "2026-12-01T18:55:30.435Z",
+      "name": "Valhalla Ashwarden — Solar Crucible Redraw (176×172)",
+      "variant": null
+    },
+    "solar_heliomancer": {
+      "id": "spr_mx524kga_ygasg",
+      "updatedAt": "2026-12-01T18:55:30.745Z",
+      "name": "Valhalla The Heliomancer — Solar Crucible Redraw (176×172)",
+      "variant": null
+    },
+    "solar_heart": {
+      "id": "spr_mx524kou_ktzvd",
+      "updatedAt": "2026-12-01T18:55:31.025Z",
+      "name": "Valhalla Heart of the Crucible — Solar Crucible Redraw (176×172)",
+      "variant": null
+    },
+    "solar_cinder": {
+      "id": "spr_mx524kwm_xod7p",
+      "updatedAt": "2026-12-01T18:55:31.287Z",
+      "name": "Valhalla Cinder of the Crucible — Solar Crucible Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2531,6 +2573,13 @@
     "bloom_guard": true,
     "bloom_thornkeeper": true,
     "bloom_mirror": true,
-    "bloom_heart": true
+    "bloom_heart": true,
+    "solar_emberling": true,
+    "solar_sunmoth": true,
+    "solar_crucible_guard": true,
+    "solar_ashwarden": true,
+    "solar_heliomancer": true,
+    "solar_heart": true,
+    "solar_cinder": true
   }
 }
