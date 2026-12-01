@@ -15429,6 +15429,37 @@
       "zones": [
         30
       ]
+    },
+    {
+      "key": "seed_vault_dungeon_repair_33",
+      "design": "spritemaker_seed_vault_dungeon_repair_33",
+      "project": "spr_mx4upoaw_dbjb9",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T15:27:58.303Z",
+      "projectSha256": "5fce42b822a3175b19a86fbdc045c02f67ebf75b56f30bd3de592f883dcdc97d",
+      "atlasRgbaSha256": "db05fac7908eb4b0285ce1d9784bba1326ead360a79526d089b0f0e18154ed89",
+      "npcIds": [
+        "dungeon_repair_33"
+      ],
+      "materials": {
+        "skin0": "#594736",
+        "skin1": "#755e47",
+        "skin2": "#8f7357",
+        "skin3": "#a58f79",
+        "hair0": "#3d4a27",
+        "hair1": "#5c6e3a",
+        "hair2": "#7a934d",
+        "hair3": "#a2b382",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#c78b6a"
+      },
+      "spirit": false,
+      "species": "treefolk",
+      "zones": [
+        33
+      ]
     }
   ]
 }
