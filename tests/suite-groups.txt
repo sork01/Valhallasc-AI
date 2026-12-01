@@ -142,6 +142,7 @@
    "spritemaker-enemies",
    "spritemaker-walk",
    "spritemaker-npcs",
+   "spritemaker-npcs-export",
    "spritemaker-npcs-ui"
   ],
   "triggers": [
@@ -161,6 +162,7 @@
    "world/gear-art.txt",
    "scripts/spritemaker-*",
    "scripts/export_spritemaker_enemies.mjs",
+   "scripts/export_spritemaker_npcs.mjs",
    "scripts/spritemaker_enemy_export.py"
   ],
   "ignore": [

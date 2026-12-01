@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Reproduce native NPC sheets from reviewed, pinned SpriteMaker saves.
 // Preview RGBA hashes guard the artwork; exports never read mutable editor state.
+// Both commands draw only new or changed designs: a sheet that already holds its pinned source and reviewed pixels is
+// checked without drawing it again. ALL=1 draws every design (use after a SpriteMaker renderer change).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -24,6 +26,23 @@ export async function run(command = 'verify') {
   // Each person's zone: the top-level list is zone 0, zones[i] is zone i + 1.
   const zoneOf = new Map([world, ...world.zones].flatMap((z, i) => (z.npcs || []).map(n => [n.id, i])));
   const claimed = new Set(), pending = [], report = [], designs = new Set(), keys = new Set();
+  // The record of an installed sheet that still matches the pinned source, the reviewed pixels and its measured top
+  // and bounds, otherwise nothing.
+  const installed = (e, file) => {
+    const known = meta.spritemakerProjects?.[e.design];
+    if (!known || known.id !== e.project || known.updatedAt !== e.updatedAt || known.sourceSha256 !== e.projectSha256) return null;
+    if (!meta.tops[e.design] || !meta.bounds[e.design] || !fs.existsSync(file)) return null;
+    const png = fs.readFileSync(file);
+    if (sha(png) !== known.atlasSha256) return null;
+    const { rgba } = decodePng(png);
+    if (sha(rgba) !== e.atlasRgbaSha256) return null;
+    let top = 96, left = 96, right = 0, bottom = 0;
+    for (let i = 3; i < rgba.length; i += 4) if (rgba[i]) {
+      const x = ((i - 3) / 4) % 768 % 96, y = Math.floor((i - 3) / 4 / 768) % 96;
+      top = Math.min(top, y); left = Math.min(left, x); right = Math.max(right, x + 1); bottom = Math.max(bottom, y + 1);
+    }
+    return meta.tops[e.design] === 90 - top && meta.bounds[e.design].join() === [left, top, right, bottom].join() ? known : null;
+  };
   for (const e of catalog.entries) {
     assert(!keys.has(e.key) && !designs.has(e.design), e.key + ': duplicate key or design'); keys.add(e.key); designs.add(e.design);
     const bytes = fs.readFileSync(path.join(root, 'scripts/spritemaker-projects', e.project + '.json'));
@@ -32,12 +51,14 @@ export async function run(command = 'verify') {
     assert.equal(p.id, e.project); assert.equal(p.updatedAt, e.updatedAt);
     assert.deepEqual([p.canvas.width, p.canvas.height], catalog.frame);
     assert.deepEqual(p.canvas.anchor, catalog.anchor); assert.deepEqual(p.canvas.directions, catalog.directions);
+    const file = path.join(root, 'client/assets/npcp_' + e.design + '.png');
+    const known = process.env.ALL === '1' ? null : installed(e, file);
     const w = 768, h = 288, rgba = new Uint8Array(w * h * 4); let top = 96, left = 96, right = 0, bottom = 0;
     for (const [name, c] of Object.entries(catalog.clips)) {
       const clip = p.clips.find(v => v.id === name);
       assert(clip); assert.equal(clip.frameCount, c.n); assert.equal(clip.fps, c.fps);
       assert.equal(clip.loop, 'forward'); assert(!clip.frameDurations, e.key + ': custom timing');
-      for (let f = 0; f < c.n; f++) {
+      for (let f = 0; !known && f < c.n; f++) {
         const b = renderFrame(p, { clipId: name, direction: c.direction, frameIndex: f, noCache: true });
         const box = b.boundingBox();
         assert(!box.empty && box.x > 0 && box.y > 0 && box.x + box.width < 96 && box.y + box.height <= 91,
@@ -47,10 +68,13 @@ export async function run(command = 'verify') {
         for (let y = 0; y < 96; y++) rgba.set(b.rgba.subarray(y * 384, (y + 1) * 384), ((c.row * 96 + y) * w + f * 96) * 4);
       }
     }
-    assert.equal(sha(rgba), e.atlasRgbaSha256, e.key + ': differs from reviewed native artwork');
-    const png = Buffer.from(encodePngRgba(w, h, rgba));
-    assert.equal(sha(decodePng(png).rgba), e.atlasRgbaSha256, e.key + ': packed pixels');
-    pending.push([path.join(root, 'client/assets/npcp_' + e.design + '.png'), png]);
+    let atlasSha256 = known?.atlasSha256;
+    if (!known) {
+      assert.equal(sha(rgba), e.atlasRgbaSha256, e.key + ': differs from reviewed native artwork');
+      const png = Buffer.from(encodePngRgba(w, h, rgba));
+      assert.equal(sha(decodePng(png).rgba), e.atlasRgbaSha256, e.key + ': packed pixels');
+      pending.push([file, png]); atlasSha256 = sha(png);
+    }
     for (const id of e.npcIds) {
       assert(zoneOf.has(id) && !claimed.has(id), id + ': missing or duplicated'); claimed.add(id);
       assert((e.zones || [0]).includes(zoneOf.get(id)), `${e.key}: ${id} is in zone ${zoneOf.get(id)}, outside the entry's zones`);
@@ -58,15 +82,19 @@ export async function run(command = 'verify') {
     }
     meta.sprites[e.design] = e.project;
     meta.designs[e.design] = { general: false, name: e.name, materials: e.materials, ...(e.spirit ? { species: 'spirit' } : {}), ...(e.species ? { species: e.species } : {}), ...(e.swim ? { species: 'merfolk', swim: e.swim } : {}) };
-    meta.tops[e.design] = 90 - top; meta.bounds[e.design] = [left, top, right, bottom];
-    (meta.spritemakerProjects ||= {})[e.design] = { id: e.project, updatedAt: e.updatedAt, sourceSha256: e.projectSha256, atlasSha256: sha(png) };
-    report.push({ key: e.key, project: e.project, atlasSha256: sha(png), cells: 20 });
+    if (!known) { meta.tops[e.design] = 90 - top; meta.bounds[e.design] = [left, top, right, bottom]; }
+    (meta.spritemakerProjects ||= {})[e.design] = { id: e.project, updatedAt: e.updatedAt, sourceSha256: e.projectSha256, atlasSha256 };
+    report.push({ key: e.key, project: e.project, atlasSha256, cells: 20, drawn: !known });
   }
   pending.push([target, Buffer.from(JSON.stringify(meta, null, 2) + '\n')]);
   if (command === 'verify') for (const [file, bytes] of pending)
     assert(fs.readFileSync(file).equals(bytes), path.relative(root, file) + ': differs from pinned source');
-  else for (const [file, bytes] of pending) { fs.writeFileSync(file + '.tmp', bytes); fs.renameSync(file + '.tmp', file); }
-  console.log(`${command}: ${report.length} native NPC atlases, ${report.length * 20} cells, ${claimed.size} placements`);
+  else for (const [file, bytes] of pending) {
+    if (fs.existsSync(file) && fs.readFileSync(file).equals(bytes)) continue;
+    fs.writeFileSync(file + '.tmp', bytes); fs.renameSync(file + '.tmp', file);
+  }
+  const drawn = report.filter(v => v.drawn).length;
+  console.log(`${command}: ${report.length} native NPC atlases (${drawn} drawn, ${report.length - drawn} already installed), ${drawn * 20} cells drawn, ${claimed.size} placements`);
   return report;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) run(process.argv[2]).catch(e => { console.error(e); process.exitCode = 1; });

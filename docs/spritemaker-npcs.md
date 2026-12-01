@@ -310,8 +310,16 @@ material mask. No server build or restart is required.
 node scripts/export_spritemaker_npcs.mjs verify
 node scripts/export_spritemaker_npcs.mjs export
 node tests/spritemaker-npcs.cjs
+node tests/spritemaker-npcs-export.cjs
 bash scripts/test-touch-bounded.sh tests/spritemaker-npcs-ui.cjs
 ```
+
+**Only new or changed designs are drawn.** `export` and `verify` leave a sheet alone when it was made from the pinned
+source and its file, pixels, measured top and bounds still match; people assignments are still applied and checked.
+`spritemaker-npcs.cjs` runs its drawing checks only for designs whose pinned source differs from the catalogue last
+pushed (`BASE=<commit>` compares with another one); its other assertions cover every design. `ALL=1` draws every design
+in all three (many minutes): use it after a SpriteMaker renderer change or after adding a drawing check for older
+designs.
 
 The exporter validates all sources before writing; it rejects renderer drift
 from the reviewed native RGBA hashes, incorrect timing, dimensions/anchor,

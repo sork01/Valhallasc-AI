@@ -3,6 +3,13 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const crypto = require('node:crypto'), { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..'), read = p => JSON.parse(fs.readFileSync(path.join(root, p)));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+// Only new or changed designs are drawn: those whose pinned source differs from the catalogue last pushed (or from
+// BASE=<commit>). Every other assertion covers all designs. ALL=1 draws every design: use it after a SpriteMaker
+// renderer change or after adding a drawing check for older designs.
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const lastPushed = () => { try { return git('merge-base', 'HEAD', '@{upstream}'); } catch { return 'HEAD'; } };
+const unchanged = new Map(process.env.ALL === '1' ? [] : JSON.parse(git('show', (process.env.BASE || lastPushed()) + ':scripts/spritemaker-npcs.json')).entries.map(e => [e.design, e.projectSha256]));
+const fresh = e => unchanged.get(e.design) !== e.projectSha256;
 (async () => {
   const { catalog, run } = await import('../scripts/export_spritemaker_npcs.mjs');
   await run('verify');
@@ -41,7 +48,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     assert(made.prop === 'moonmallet' && made.moonapron && made.dewtank && made.loupe, n.id + ': moon-garden kit');
     const control = structuredClone(p), without = script.replace('wings();moonBack();', 'wings();');
     assert.notEqual(without, script, n.id + ': cistern call'); control.layers.find(l => l.id === 'npc_cel').script = without;
-    for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+    for (let frameIndex = 0; fresh(e) && frameIndex < 6; frameIndex++) {
       const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
       let outside = 0;
       for (let i = 3; i < a.rgba.length; i += 4) if (a.rgba[i] && !b.rgba[i]) outside++;
@@ -63,7 +70,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     assert(made.prop === 'glazehammer' && made.eyeapron && made.panes && made.visor, n.id + ': lens-glazier kit');
     const control = structuredClone(p), without = script.replace('wings();eyeBack();', 'wings();');
     assert.notEqual(without, script, n.id + ': lens frame call'); control.layers.find(l => l.id === 'npc_cel').script = without;
-    for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+    for (let frameIndex = 0; fresh(e) && frameIndex < 6; frameIndex++) {
       const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
       let outside = 0;
       for (let i = 3; i < a.rgba.length; i += 4) if (a.rgba[i] && !b.rgba[i]) outside++;
@@ -86,7 +93,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     assert(made.prop === 'rootmallet' && made.barkapron && made.staves && made.sprig, n.id + ': living-wood joiner kit');
     const control = structuredClone(p), without = script.replace('wings();hollowBack();', 'wings();');
     assert.notEqual(without, script, n.id + ': stave frame call'); control.layers.find(l => l.id === 'npc_cel').script = without;
-    for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+    for (let frameIndex = 0; fresh(e) && frameIndex < 6; frameIndex++) {
       const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
       let outside = 0;
       for (let i = 3; i < a.rgba.length; i += 4) if (a.rgba[i] && !b.rgba[i]) outside++;
@@ -109,6 +116,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     assert.equal(made.skin[2], '#8f7357', n.id + ': common bark'); assert.equal(made.hairRamp[2], '#7a934d', n.id + ': common leaf');
     assert.equal(made.cloth[2], n.color.toLowerCase(), n.id + ': NPC cloth colour'); assert(!made.beard, n.id + ': no authored beard');
     assert(made.prop === 'seedmallet' && made.seedRack && made.seedBadge && made.barkSlabs, n.id + ': seed-vault smith kit');
+    if (fresh(e)) {
     const without = (from, to) => { const control = structuredClone(p); assert(script.includes(from), n.id + ': control hook ' + from);
       control.layers.find(l => l.id === 'npc_cel').script = script.replace(from, to); return control; };
     const differs = (control, clipId, direction, frameIndex) => {
@@ -129,6 +137,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
       for (let f = 0; f < count; f++)
         assert.equal(differs(clear, clipId, direction, f).filter(i => { const x = i % 96, y = Math.floor(i / 96); return y >= 30 && y <= 33 && x >= lo && x <= hi; }).length, 0,
           n.id + ': something crosses an eye in ' + clipId + ' ' + f);
+    }
   }
   assert.equal(meta.npcOverrides.dungeon_repair_43, 'spritemaker_keel_dungeon_repair_43');
   assert.equal(meta.npcOverrides.dungeon_repair_5, 'spritemaker_vault_dungeon_repair_5');
@@ -150,7 +159,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     assert.equal(made.hat, 'helm'); assert.equal(made.hatRamp[2], n.look.hatColor.toLowerCase(), 'authored helm colour');
     const control = structuredClone(p), without = script.replace('wings();spanBack();', 'spanBack();');
     assert.notEqual(without, script, 'Torvald: wing call'); control.layers.find(l => l.id === 'npc_cel').script = without;
-    for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+    for (let frameIndex = 0; fresh(e) && frameIndex < 6; frameIndex++) {
       const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
       let outside = 0;
       for (let y = 30; y < 70; y++) for (let x = 0; x < 96; x++) { const i = (y * 96 + x) * 4;
@@ -367,6 +376,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     if (n.id.endsWith('_trader')) assert.equal(made.hat, n.look.hat, n.id + ': authored headwear');
     assert.equal(made.pin, badge(n.id), n.id + ': hamlet badge');
     crowns.add(made.hat + '/' + made.prop); tools.add(made.prop);
+    if (!fresh(e)) continue;
     const control = structuredClone(p);
     // Count only the tool's own drawing: the rig draws a plain shaft under every tall tool. Brita's loaf is the rig's own.
     const empty = script.replace('prop();sunProp();hands();', n.id === 'sv_wf_trader' ? 'hands();' : 'prop();hands();');
@@ -400,6 +410,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     assert.deepEqual(made.badge, court(n.id), n.id + ': court rosette');
     ribbonHats.add(made.hat + '/' + made.prop); ribbonProps.add(made.prop);
     // Count only each addition's own drawing: the prop (the rig draws a plain shaft under every tall one) and the rosette.
+    if (!fresh(e)) continue;
     for (const [what, from, to] of [['prop', 'prop();ribProp();hands();', 'prop();hands();'], ['rosette', 'if(N.badge){const q=body(', 'if(false){const q=body(']]) {
       const control = structuredClone(p), without = script.replace(from, to);
       assert.notEqual(without, script, e.key + ': ' + what + ' call'); control.layers.find(l => l.id === 'npc_cel').script = without;
@@ -432,6 +443,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     if (n.id.endsWith('_trader')) assert.equal(made.hat, n.look.hat, n.id + ': authored headwear');
     assert.equal(made.pin, camp(n.id), n.id + ': camp badge');
     looks.add(made.hat + '/' + made.prop); kit.add(made.prop);
+    if (!fresh(e)) continue;
     const control = structuredClone(p);
     // Count only the tool's own drawing: the rig draws a plain shaft under every tall tool. The tracker's bow, the scale
     // smith's hammer and Bao's bread are the rig's own.
@@ -489,6 +501,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
       assert.equal(!!made.beard, n.id === 'hw_logwarden', e.key + ': beard');
       children += made.child ? 1 : 0; assert.equal(!!made.child, n.id.startsWith('hw_kid_'), e.key + ': child build');
       outfits.add([made.hat, made.prop, made.coat, made.antler, made.bud].join('/'));
+      if (!fresh(e)) continue;
       const boughs = script.replace('glasses();treeAnt();', 'glasses();');
       assert.notEqual(boughs, script, e.key + ': bough call');
       assert(changed(p, boughs, 'idle', 'S', 0).length > 40, e.key + ': visible boughs');
@@ -533,6 +546,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
       looks.add(made.hair + '/' + made.hat + '/' + made.prop); kit.add(made.prop);
       // Count only the tool's own drawing: the rig draws a plain shaft under every tall tool. Aurel's bow and Oda's
       // hammer are the rig's own.
+      if (!fresh(e)) continue;
       const control = structuredClone(p), empty = script.replace('prop();yrProp();hands();', ['yr_sp_3', 'yr_su_2'].includes(n.id) ? 'hands();' : 'prop();hands();');
       assert.notEqual(empty, script, e.key + ': prop call'); control.layers.find(l => l.id === 'npc_cel').script = empty;
       const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex: 0, noCache: true }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex: 0, noCache: true });
@@ -562,6 +576,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     if (/^cn_.._trader$/.test(n.id)) assert.equal(made.hat, 'none', n.id + ': no authored hat');
     assert.equal(!!made.cairnPin, n.id.startsWith('cairn_'), n.id + ': the cairn pin marks the Boulderwatch eight');
     gearOn.add(made.hat + '/' + made.prop); inHand.add(made.prop);
+    if (!fresh(e)) continue;
     const control = structuredClone(p);
     const empty = script.replace('prop();cairnProp();hands();', 'hands();');
     assert.notEqual(empty, script, e.key + ': prop call'); control.layers.find(l => l.id === 'npc_cel').script = empty;
@@ -596,7 +611,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     // The city's gold orbit goes round every head and leaves the eyes clear.
     const control = structuredClone(p), without = script.replace('ringsFront();extras();', 'extras();');
     assert.notEqual(without, script, key + ': orbit call'); control.layers.find(l => l.id === 'npc_cel').script = without;
-    for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+    for (let frameIndex = 0; fresh(e) && frameIndex < 6; frameIndex++) {
       const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
       let drawn = 0, overEyes = 0;
       for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) {
@@ -607,7 +622,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
       assert(drawn > 30, key + ': visible orbit (' + drawn + ')'); assert.equal(overEyes, 0, key + ': orbit over the eyes'); ringed++;
     }
   }
-  assert.equal(outfits.size, 24, 'Asterion: headwear and prop differ'); assert.equal(ringed, 144);
+  assert.equal(outfits.size, 24, 'Asterion: headwear and prop differ'); assert.equal(ringed, 6 * asterion.filter(n => fresh(catalog.entries.find(v => v.design === meta.npcOverrides[n.id]))).length);
   for (const [id, key] of [['travel_asterion', 'travel_master'], ['fisher_asterion_0', 'fisher'], ['spirit_guide_17_0', 'spirit']])
     assert.equal(meta.npcOverrides[id], catalog.entries.find(e => e.key === key).design, id + ': shared design');
   // Astralhollow (humans, owner): sixteen people with a drawing each, although seven court people share one authored look and
@@ -634,7 +649,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
     if (!winged.includes(e.key)) continue;
     const control = structuredClone(p), without = script.replace('wings();propBack();', 'propBack();');
     assert.notEqual(without, script, e.key + ': wing call'); control.layers.find(l => l.id === 'npc_cel').script = without;
-    for (let frameIndex = 0; frameIndex < 6; frameIndex++) {
+    for (let frameIndex = 0; fresh(e) && frameIndex < 6; frameIndex++) {
       const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex, noCache: true });
       let outside = 0;
       for (let y = 30; y < 70; y++) for (let x = 0; x < 96; x++) { const i = (y * 96 + x) * 4;
@@ -642,11 +657,11 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
       assert(outside > 100, e.key + ': visible wings (' + outside + ')'); feathered++;
     }
   }
-  assert.equal(catalog.entries.filter(e => e.key.startsWith('sky_')).length, 18); assert.equal(feathered, 54);
+  assert.equal(catalog.entries.filter(e => e.key.startsWith('sky_')).length, 18); assert.equal(catalog.entries.filter(e => winged.includes(e.key)).length, 9); assert.equal(feathered, 6 * catalog.entries.filter(e => winged.includes(e.key) && fresh(e)).length);
   let steady = 0, covered = 0, standing = 0;
   for (const e of catalog.entries) {
     const p = read('scripts/spritemaker-projects/' + e.project + '.json');
-    if (e.spirit) continue;
+    if (e.spirit || !fresh(e)) continue;
     const script = p.layers.find(l => l.id === 'npc_cel').script;
     const n = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
     const walk = Array.from({ length: 8 }, (_, frameIndex) => renderFrame(p, { clipId: 'walk', direction: 'SE', frameIndex }));
@@ -680,5 +695,5 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
       covered++;
     }
   }
-  console.log(`NPC regressions: ${steady} steady walk heads, ${standing} straight standing legs, ${covered} garment/leg controls; old assignments, world and artwork preserved`);
+  console.log(`NPC regressions: ${catalog.entries.filter(fresh).length} of ${catalog.entries.length} designs drawn (new or changed); ${steady} steady walk heads, ${standing} straight standing legs, ${covered} garment/leg controls; old assignments, world and artwork preserved`);
 })().catch(e => { console.error(e); process.exitCode = 1; });
