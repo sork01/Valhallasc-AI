@@ -408,7 +408,7 @@
     "solar_heliomancer": 142,
     "solar_heart": 155,
     "amber_page": 110,
-    "amber_moth": 141,
+    "amber_moth": 140,
     "amber_sentinel": 109,
     "amber_curator": 114,
     "amber_chronicle": 116,
@@ -2563,13 +2563,13 @@
     },
     "amber_page": {
       "id": "spr_mx56xne5_c4s49",
-      "updatedAt": "2026-12-01T21:10:06.060Z",
+      "updatedAt": "2026-12-01T21:40:20.905Z",
       "name": "Valhalla Living Page — Amber Archive Redraw (176×172)",
       "variant": null
     },
     "amber_moth": {
       "id": "spr_mx56xnn6_vlqqn",
-      "updatedAt": "2026-12-01T21:10:06.377Z",
+      "updatedAt": "2026-12-01T21:40:19.746Z",
       "name": "Valhalla Script Moth — Amber Archive Redraw (176×172)",
       "variant": null
     },
@@ -2587,7 +2587,7 @@
     },
     "amber_chronicle": {
       "id": "spr_mx56xoby_oupls",
-      "updatedAt": "2026-12-01T21:16:02.527Z",
+      "updatedAt": "2026-12-01T21:40:19.895Z",
       "name": "Valhalla Living Chronicle — Amber Archive Redraw (176×172)",
       "variant": null
     },

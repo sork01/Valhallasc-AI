@@ -13237,8 +13237,8 @@
       "atlas": "cathedral_amber_page.png",
       "project": "spr_mx56xne5_c4s49",
       "variant": null,
-      "updatedAt": "2026-12-01T21:10:06.060Z",
-      "projectSha256": "1004eeb692183181937ba2cc3e57da4a41bdd68f074c1f0ce6e4291316deab38",
+      "updatedAt": "2026-12-01T21:40:20.905Z",
+      "projectSha256": "87e6520cd4dca5db93dd66494fa4fa786c06d47beec7f289b78ee92fb0d9b331",
       "frame": [
         176,
         172
@@ -13280,7 +13280,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "705ba1a1a123de7f3eb43b921999ac33d9dbfa6b34fa37b11b3833c72b65fcbe"
+      "atlasSha256": "c900f13c5ebc6d830968d5b4bb4198f6a46f2e9aeffa40722ec07f2c48e9d394"
     },
     {
       "bank": "cathedral",
@@ -13288,8 +13288,8 @@
       "atlas": "cathedral_amber_moth.png",
       "project": "spr_mx56xnn6_vlqqn",
       "variant": null,
-      "updatedAt": "2026-12-01T21:10:06.377Z",
-      "projectSha256": "a3df3f450eb8ca7006e6f819be5a9cb53ab32fcaa63bfdd5dbfaf8b33466c11a",
+      "updatedAt": "2026-12-01T21:40:19.746Z",
+      "projectSha256": "d3792840fc1aab50f82eb839565997d9610fa1313e29f89db2ab52daaf02ced2",
       "frame": [
         176,
         172
@@ -13331,7 +13331,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "3fc0be2e0b7d97cf44cf05c77e162792a78d83c10d93c95e5b83999f29c00385"
+      "atlasSha256": "e851cd2b75dff8a8be46cb344c9e4a35c06cfb090355b11db2dd4c5361b02552"
     },
     {
       "bank": "cathedral",
@@ -13441,8 +13441,8 @@
       "atlas": "cathedral_amber_chronicle.png",
       "project": "spr_mx56xoby_oupls",
       "variant": null,
-      "updatedAt": "2026-12-01T21:16:02.527Z",
-      "projectSha256": "13e24a68ca33043a88485e5d9d301e72e3e06c209286a5cd285395640db924ee",
+      "updatedAt": "2026-12-01T21:40:19.895Z",
+      "projectSha256": "9240f410b6ef7c3db34310f8ecda5d54b0b63a223b2c22aa280b521631cd7982",
       "frame": [
         176,
         172
@@ -13484,7 +13484,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "dbf8449a791d636a291279de6ba11a5088bd7e9ccab4c5d68537bb1ee01568b8"
+      "atlasSha256": "ec53c0ac8448134b6a8f5ca7873de4e8768feaa6bc63ae9ee45028e1d4480159"
     },
     {
       "bank": "cathedral",

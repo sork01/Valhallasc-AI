@@ -96,7 +96,7 @@ keeps('amber_moth', AMB, .4, 'the amber forewing stays visible lying open')
 keeps('amber_moth', INKB, .4, 'the indigo body stays')
 sinks('amber_moth', 70, 'the moth falls to the floor')
 
-keeps('amber_page', PARCH, .01, 'the paper lies in a heap')
+keeps('amber_page', PARCH, .04, 'the paper lies in a heap')
 check(material(cell('amber_page', 'die', 7), OXB).sum() > 100, 'amber_page: the wax seal stays on the floor')
 sinks('amber_page', 80, 'the page drops to the floor')
 
