@@ -1369,6 +1369,8 @@
   const MOONWELL_KINDS = ['dew_moth','lumen_eel','rootbell','tideglass_heron','hourpetal_stag','moonskein_weaver'];
   if(SLIME.ember_firelord) SLIME.ember_firelord.scale=1.5;
   for (const e of CATHEDRAL_ENEMIES.filter(e => e.kind.startsWith('es_foe_'))) SLIME[e.kind].scale = e.artFrom === 'cf_eldmarr' ? 1.65 : 1.1;
+  // The Eye Below bosses draw below stats x .72: their sharper art keeps the Unblinking Eye on screen (owner).
+  for (const [kind, scale] of Object.entries({ eye_lenswarden: 1.25, eye_undertide: 1.25, eye_unblinking: 1.35 })) SLIME[kind].scale = scale;
   const VAULT_KINDS = ['thrall', 'archer', 'acolyte', 'gatewarden', 'choir', 'colossus', 'hollowking'], BOSS_KINDS = [...VAULT_KINDS.slice(3), 'tideglass_heron','hourpetal_stag','moonskein_weaver','moonwell_echo', ...CATHEDRAL_ENEMIES.filter(e => e.boss).map(e => e.kind)];
   // Grey at five levels below, green at equal level, yellow in between green and red (six above).
   const levelColor = (level, playerLevel = hero?.level || 1) => {

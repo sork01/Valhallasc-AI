@@ -513,3 +513,12 @@ Torv Coilbreaker (authored look) and Haldan Coppersong (his named drawing) have 
 outpost traders lose the borrowed beards and turbans. The Meeting Stones and mailboxes are not people. The
 procedural-Spirit-Guide control stays `spirit_guide_25_0` (the Lapis Erg). Editable sources: SpriteMaker
 `data/exports/yearwheel-npcs-20261201/`.
+
+## The Eye Below (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_29`), has a human design of their own: authored skin, brown
+hair, bald, no beard, the NPC cloth colour, a teal apron with an eye badge, a back frame of three spare lenses, a
+glazier's hammer and a square sight on a brow band. That makes 487 designs and 676 placements. The Meeting Stone is not a
+person, and the entrance warden stands in the Stormglass Flats. The other dungeons without an own smith keep the shared
+art. Editable source: SpriteMaker `data/exports/eye-below-npcs-20261201/`.
+

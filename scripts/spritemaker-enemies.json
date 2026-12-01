@@ -10629,6 +10629,312 @@
       },
       "walkCycle": true,
       "atlasSha256": "9bbb1a7c454a4e7c6771b5d44127d26ef01d1dd9b161016f1a3849c93a4035c9"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "eye_drifter",
+      "atlas": "cathedral_eye_drifter.png",
+      "project": "spr_mx4n7rcf_s14g6",
+      "variant": null,
+      "updatedAt": "2026-12-01T11:58:06.076Z",
+      "projectSha256": "b637b3f696978ecab3225d69bffcbed910f415d5a82d3aa91446e8ed9d1368ff",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "f5589d030d0a3072681de31715326628694a62a403611a67d2364f4dd310bc12"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "eye_adept",
+      "atlas": "cathedral_eye_adept.png",
+      "project": "spr_mx4n7s3q_0j0cy",
+      "variant": null,
+      "updatedAt": "2026-12-01T11:58:06.713Z",
+      "projectSha256": "dbd231b39b94499374ca9dd3e9f1c72ad66c0626f2fe0066efaa957d54439a8b",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "47004291d2831ddbf5690c4bdc11c06125f12df1de4b78e37cda9ccdd50135a9"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "eye_lurker",
+      "atlas": "cathedral_eye_lurker.png",
+      "project": "spr_mx4n7slh_uo1sl",
+      "variant": null,
+      "updatedAt": "2026-12-01T11:58:07.594Z",
+      "projectSha256": "b8855ebd6da3fe7958f6d581f78fc340933ae06f6c39ef566e9a3ec5bc7d19a5",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "3d77e709b0074fb56daeae26c208605d049a1219d34378cfc4b85d1dded1cec5"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "eye_lenswarden",
+      "atlas": "cathedral_eye_lenswarden.png",
+      "project": "spr_mx4n7t9v_c3qjz",
+      "variant": null,
+      "updatedAt": "2026-12-01T11:58:08.375Z",
+      "projectSha256": "48b4c60bb7a529210e87396359a8526c91e3308813873d034cc2c17a2844e26b",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "a8515650867c4dbccb6d583bd1ea6fdfb4aa30655dc72812640ee69cc9ad73c7"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "eye_undertide",
+      "atlas": "cathedral_eye_undertide.png",
+      "project": "spr_mx4n7tvk_ihgbz",
+      "variant": null,
+      "updatedAt": "2026-12-01T11:58:09.107Z",
+      "projectSha256": "5fc5d25a07c8b845a49dd490de982138e088d3aff3226a07a2b05c88a95fb5ae",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "efdc874b2e4f595f9edc0179f91299e6b8c07f053c3caed5d04b81d951078a7d"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "eye_unblinking",
+      "atlas": "cathedral_eye_unblinking.png",
+      "project": "spr_mx4n7ufz_xhkp5",
+      "variant": null,
+      "updatedAt": "2026-12-01T11:58:09.863Z",
+      "projectSha256": "eb794f03278b233b4fc269588ed261c5a1469b6071177fc852937e2ed78c27e2",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "bd8bb6e82b6044edd8383980ebe4f1b63deb78c65928ff3df43a318cd972e4cc"
     }
   ]
 }

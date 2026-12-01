@@ -205,12 +205,12 @@
     "starseraph": "spr_mx3haxhu_pjswh",
     "tidejudicator": "spr_mx3haxu8_vpmji",
     "hierophant": "spr_mx3hay3r_fk3rg",
-    "eye_drifter": "a44e790d87d43cdc",
-    "eye_lurker": "71b4258c6a3d9546",
-    "eye_adept": "65fa46bfb8b94457",
-    "eye_lenswarden": "bceb4c1da3564610",
-    "eye_undertide": "c74c9d21b40eefbb",
-    "eye_unblinking": "5fe7fd198e15004f",
+    "eye_drifter": "spr_mx4n7rcf_s14g6",
+    "eye_lurker": "spr_mx4n7slh_uo1sl",
+    "eye_adept": "spr_mx4n7s3q_0j0cy",
+    "eye_lenswarden": "spr_mx4n7t9v_c3qjz",
+    "eye_undertide": "spr_mx4n7tvk_ihgbz",
+    "eye_unblinking": "spr_mx4n7ufz_xhkp5",
     "elder_thornling": "e0108ef21fc96fdf",
     "elder_moth": "2ef4d15a290513e2",
     "elder_barkguard": "3ca0909651b129ee",
@@ -353,12 +353,12 @@
     "starseraph": 137,
     "tidejudicator": 122,
     "hierophant": 140,
-    "eye_drifter": 76,
-    "eye_lurker": 34,
-    "eye_adept": 57,
-    "eye_lenswarden": 56,
-    "eye_undertide": 57,
-    "eye_unblinking": 92,
+    "eye_drifter": 102,
+    "eye_lurker": 86,
+    "eye_adept": 115,
+    "eye_lenswarden": 126,
+    "eye_undertide": 126,
+    "eye_unblinking": 147,
     "elder_thornling": 39,
     "elder_moth": 70,
     "elder_barkguard": 62,
@@ -2218,6 +2218,42 @@
       "updatedAt": "2026-11-30T19:43:02.073Z",
       "name": "Valhalla The Uncrowned Ember — Emberwake Redraw (176×172)",
       "variant": null
+    },
+    "eye_drifter": {
+      "id": "spr_mx4n7rcf_s14g6",
+      "updatedAt": "2026-12-01T11:58:06.076Z",
+      "name": "Valhalla Silt Drifter — Eye Below Redraw (176×172)",
+      "variant": null
+    },
+    "eye_adept": {
+      "id": "spr_mx4n7s3q_0j0cy",
+      "updatedAt": "2026-12-01T11:58:06.713Z",
+      "name": "Valhalla Veil Adept — Eye Below Redraw (176×172)",
+      "variant": null
+    },
+    "eye_lurker": {
+      "id": "spr_mx4n7slh_uo1sl",
+      "updatedAt": "2026-12-01T11:58:07.594Z",
+      "name": "Valhalla Glassjaw Lurker — Eye Below Redraw (176×172)",
+      "variant": null
+    },
+    "eye_lenswarden": {
+      "id": "spr_mx4n7t9v_c3qjz",
+      "updatedAt": "2026-12-01T11:58:08.375Z",
+      "name": "Valhalla The Lenswarden — Eye Below Redraw (176×172)",
+      "variant": null
+    },
+    "eye_undertide": {
+      "id": "spr_mx4n7tvk_ihgbz",
+      "updatedAt": "2026-12-01T11:58:09.107Z",
+      "name": "Valhalla The Undertide Sibyl — Eye Below Redraw (176×172)",
+      "variant": null
+    },
+    "eye_unblinking": {
+      "id": "spr_mx4n7ufz_xhkp5",
+      "updatedAt": "2026-12-01T11:58:09.863Z",
+      "name": "Valhalla The Unblinking Eye — Eye Below Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2265,6 +2301,12 @@
     "ew_cinderhorn": true,
     "ew_chainmaw": true,
     "ew_bellows": true,
-    "ew_crown": true
+    "ew_crown": true,
+    "eye_drifter": true,
+    "eye_adept": true,
+    "eye_lurker": true,
+    "eye_lenswarden": true,
+    "eye_undertide": true,
+    "eye_unblinking": true
   }
 }

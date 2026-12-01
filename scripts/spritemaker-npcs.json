@@ -15369,6 +15369,36 @@
       "zones": [
         28
       ]
+    },
+    {
+      "key": "eye_below_dungeon_repair_29",
+      "design": "spritemaker_eye_below_dungeon_repair_29",
+      "project": "spr_mx4n9uw5_sarvk",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T11:59:43.034Z",
+      "projectSha256": "82b3576b3c7bc306c6dca0064d9d5ea4abadd5bc869cf74c61c288bd94a6829d",
+      "atlasRgbaSha256": "3b00640a77ddfe051eccae9ef1ec24a6bc8fe467886f8b492158e56fe713e815",
+      "npcIds": [
+        "dungeon_repair_29"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        29
+      ]
     }
   ]
 }

@@ -833,7 +833,8 @@
     "spritemaker_yo_th_trader": "spr_mx4kq2c3_stbiv",
     "spritemaker_yo_lf_tove": "spr_mx4kq2d4_j574p",
     "spritemaker_yo_lf_arvid": "spr_mx4kq2e2_cm5ee",
-    "spritemaker_yo_lf_trader": "spr_mx4kq2f6_cmb4a"
+    "spritemaker_yo_lf_trader": "spr_mx4kq2f6_cmb4a",
+    "spritemaker_eye_below_dungeon_repair_29": "spr_mx4n9uw5_sarvk"
   },
   "designs": {
     "sentinel": {
@@ -16659,6 +16660,24 @@
         "cloth2": "#e6b45c",
         "cloth3": "#f1d6a5"
       }
+    },
+    "spritemaker_eye_below_dungeon_repair_29": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      }
     }
   },
   "tops": {
@@ -17466,7 +17485,8 @@
     "spritemaker_yo_th_trader": 74,
     "spritemaker_yo_lf_tove": 89,
     "spritemaker_yo_lf_arvid": 76,
-    "spritemaker_yo_lf_trader": 82
+    "spritemaker_yo_lf_trader": 82,
+    "spritemaker_eye_below_dungeon_repair_29": 73
   },
   "bounds": {
     "sentinel": [
@@ -22298,6 +22318,12 @@
       8,
       71,
       91
+    ],
+    "spritemaker_eye_below_dungeon_repair_29": [
+      22,
+      17,
+      74,
+      91
     ]
   },
   "sourceHistory": {
@@ -22980,7 +23006,8 @@
     "yo_th_trader": "spritemaker_yo_th_trader",
     "yo_lf_tove": "spritemaker_yo_lf_tove",
     "yo_lf_arvid": "spritemaker_yo_lf_arvid",
-    "yo_lf_trader": "spritemaker_yo_lf_trader"
+    "yo_lf_trader": "spritemaker_yo_lf_trader",
+    "dungeon_repair_29": "spritemaker_eye_below_dungeon_repair_29"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -25898,6 +25925,12 @@
       "updatedAt": "2026-12-01T10:48:20.436Z",
       "sourceSha256": "025769028524e206e4125e181777924433844ce0b03d0e81f35205524ed8b63e",
       "atlasSha256": "f6b384cfb881f18fca40285c54ad1452459c728423fcd881d0f2fb4f45b945b0"
+    },
+    "spritemaker_eye_below_dungeon_repair_29": {
+      "id": "spr_mx4n9uw5_sarvk",
+      "updatedAt": "2026-12-01T11:59:43.034Z",
+      "sourceSha256": "82b3576b3c7bc306c6dca0064d9d5ea4abadd5bc869cf74c61c288bd94a6829d",
+      "atlasSha256": "ee85b5fe71a6e146c52e57caad570b3fe894c9fa22749f8cad1f81fcc337aaf3"
     }
   }
 }

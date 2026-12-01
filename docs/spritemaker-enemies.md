@@ -710,3 +710,19 @@ stag 1.35 (before: regulars 1.8, bank elites 3.1, stag 1.5). The loaders now ask
 the earlier sheets. `yearwheel_slime_redraw.py` and `year_elite_redraw.py` export the pinned sheets and refuse
 build/refresh; `rollback_yearwheel_art.py` refuses the new manifest. Editable sources: SpriteMaker
 `data/exports/yearwheel-20261201/` (build kit in `build/`).
+
+## The Eye Below (2026-12-01, silent update)
+
+Six enemies of zone 29 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and
+clip rates 6/10/12/10/8): Silt Drifter, Veil Adept, Glassjaw Lurker, The Lenswarden, The Undertide Sibyl and The
+Unblinking Eye. The Drifter and the Eye fly (at least 12 px above the floor in living keys). The torso and both arms of
+the Adept, the Lenswarden and the Sibyl face the way the head does. That makes 215 enemy sheets from 212 projects and
+210 walk cycles.
+
+The art is drawn at the sharper dungeon resolution. **Draw scales (owner's choice, from a picture):** the three bosses
+draw below the bank's `stats × 0.72` rule, Lenswarden 1.58→1.25, Sibyl 1.58→1.25, Unblinking Eye 1.94→1.35 (one line in
+`field.js`; stats and the server are unchanged). The regulars keep their scales and so stand about 1.7 to 2.5 times
+taller on screen than before. `eye_slime_redraw.py` exports and verifies only the pinned sheets and refuses
+build/refresh; `eye-slime-art` runs the shared SpriteMaker contract. Editable sources: SpriteMaker
+`data/exports/eye-below-20261201/` (build kit in `build/`).
+
