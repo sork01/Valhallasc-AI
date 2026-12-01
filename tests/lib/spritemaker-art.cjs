@@ -9,7 +9,7 @@ const crypto = require('node:crypto');
 const { chromium } = require('./playwright.cjs');
 const root = path.resolve(__dirname, '../..');
 
-module.exports = async function run(banks = [], kinds = []) {
+module.exports = async function run(banks = [], kinds = [], scales = {}) {
   const entries = JSON.parse(fs.readFileSync(path.join(root, 'scripts/spritemaker-enemies.json'))).entries
     .filter(e => (!banks.length || banks.includes(e.bank)) && (!kinds.length || kinds.includes(e.kind)));
   assert(entries.length);
@@ -93,6 +93,7 @@ module.exports = async function run(banks = [], kinds = []) {
           const ready = Field.drawTargetPortrait({ kind }, portrait);
           output.push({ kind, sha256: await hash(await (await fetch(image.src)).arrayBuffer()), frame: [f.w, f.h], anchor: [f.ax, f.ay],
             project: src.meta.spritemakerProjects[kind].id, top: Field._debug.slimeDefinitions[kind].top, expectedTop: src.meta.tops[kind],
+            scale: Field._debug.slimeDefinitions[kind].scale,
             ready, visible: portrait.getContext('2d').getImageData(0, 0, 96, 96).data.some((v, i) => i % 4 === 3 && v), draws });
         }
         return output;
@@ -104,6 +105,7 @@ module.exports = async function run(banks = [], kinds = []) {
         assert.equal(actual.project, e.project); assert.deepEqual(actual.frame, e.frame); assert.deepEqual(actual.anchor, e.anchor);
         assert.equal(actual.top, actual.expectedTop, e.kind + ': measured health-bar top applied');
         assert(actual.ready && actual.visible, e.kind + ': visible production portrait');
+        if (e.kind in scales) assert(Math.abs(actual.scale - scales[e.kind]) < 1e-9, `${e.kind}: draw scale ${actual.scale}, expected ${scales[e.kind]}`);
       }
       receipt.push(...results); await page.close();
       console.log(`${receipt.length}/${entries.length}: SpriteMaker loader, portrait, health bar and both-facing playback pass`);

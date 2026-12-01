@@ -726,3 +726,18 @@ taller on screen than before. `eye_slime_redraw.py` exports and verifies only th
 build/refresh; `eye-slime-art` runs the shared SpriteMaker contract. Editable sources: SpriteMaker
 `data/exports/eye-below-20261201/` (build kit in `build/`).
 
+## The Elder Hollow (2026-12-01, silent update)
+
+Six enemies of zone 30 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and
+clip rates 6/10/12/10/8): Thornling, Lantern Moth, Barkguard, The Knotted Gatekeeper, The Pollen Matron and Heart of
+the Elder. The Moth flies (at least 12 px above the floor in living keys). The torso and both arms of the Barkguard,
+Gatekeeper and Matron face the way the head does. The zone has no boss helpers and no other kind borrows these six
+atlases. That makes 221 enemy sheets from 218 projects and 216 walk cycles.
+
+The art is drawn at the sharper dungeon resolution. **Draw scales (owner's choice, from an in-game picture of the
+Heart):** the three bosses draw below the bank's `stats × 0.72` rule, Gatekeeper 1.58→1.25, Matron 1.51→1.25, Heart
+2.02→1.50 (one line in `field.js`; stats and the server are unchanged). The regulars keep their scales and so stand
+about 1.6 to 2.8 times taller on screen than before (the Moth the most). `elder_slime_redraw.py` exports and verifies
+only the pinned sheets and refuses build/refresh; `elder-slime-art` runs the shared SpriteMaker contract and checks the
+six draw scales. Editable sources: SpriteMaker `data/exports/elder-hollow-20261201/` (build kit in `build/`).
+

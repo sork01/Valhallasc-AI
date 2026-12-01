@@ -15399,6 +15399,36 @@
       "zones": [
         29
       ]
+    },
+    {
+      "key": "elder_hollow_dungeon_repair_30",
+      "design": "spritemaker_elder_hollow_dungeon_repair_30",
+      "project": "spr_mx4qk0so_2jea3",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T13:31:36.093Z",
+      "projectSha256": "eaebe4c322fb5df56b0055526e9aeeca75f8888cf62bed63643561abc86eff0e",
+      "atlasRgbaSha256": "9919a7da5e35e0f5cc60afdefc02acbecbdeea1437167a873fa1c13c5aa9f4f2",
+      "npcIds": [
+        "dungeon_repair_30"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      },
+      "spirit": false,
+      "zones": [
+        30
+      ]
     }
   ]
 }

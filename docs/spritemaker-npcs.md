@@ -522,3 +522,12 @@ glazier's hammer and a square sight on a brow band. That makes 487 designs and 6
 person, and the entrance warden stands in the Stormglass Flats. The other dungeons without an own smith keep the shared
 art. Editable source: SpriteMaker `data/exports/eye-below-npcs-20261201/`.
 
+## The Elder Hollow (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_30`), is **human** (owner's answer) and has a design of
+their own: authored skin, brown hair, bald, no beard, the NPC cloth colour, a moss-green bark-leather apron with a leaf
+badge, a resin pot and a drawknife, a back frame of pale elder staves with a shield blank and living shoots, an
+iron-hooped rootwood mallet and a leaf sprig on a headband. That makes 488 designs and 677 placements. The Elder Hollow
+keeper (`sun_keeper`) stands in Sunward Vale and belongs to that batch; the Meeting Stone is not a person. Editable
+source: SpriteMaker `data/exports/elder-hollow-npcs-20261201/`.
+

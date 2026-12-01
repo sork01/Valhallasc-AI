@@ -211,12 +211,12 @@
     "eye_lenswarden": "spr_mx4n7t9v_c3qjz",
     "eye_undertide": "spr_mx4n7tvk_ihgbz",
     "eye_unblinking": "spr_mx4n7ufz_xhkp5",
-    "elder_thornling": "e0108ef21fc96fdf",
-    "elder_moth": "2ef4d15a290513e2",
-    "elder_barkguard": "3ca0909651b129ee",
-    "elder_gatekeeper": "c30845bf264e862c",
-    "elder_matron": "8b5f365a2bc7e82d",
-    "elder_heart": "7eff5c6170c86474",
+    "elder_thornling": "spr_mx4qg9fq_wwhic",
+    "elder_moth": "spr_mx4qg9u9_751x7",
+    "elder_barkguard": "spr_mx4qga7i_20mev",
+    "elder_gatekeeper": "spr_mx4qgakd_b5ueo",
+    "elder_matron": "spr_mx4qgay1_4sesf",
+    "elder_heart": "spr_mx4qgbbe_6868e",
     "pavilion_foldling": "107b28b9962b908b",
     "pavilion_inkmoth": "c37280112de1df35",
     "pavilion_silkguard": "1db30dcf725667e9",
@@ -359,12 +359,12 @@
     "eye_lenswarden": 126,
     "eye_undertide": 126,
     "eye_unblinking": 147,
-    "elder_thornling": 39,
-    "elder_moth": 70,
-    "elder_barkguard": 62,
-    "elder_gatekeeper": 72,
-    "elder_matron": 62,
-    "elder_heart": 62,
+    "elder_thornling": 69,
+    "elder_moth": 139,
+    "elder_barkguard": 100,
+    "elder_gatekeeper": 136,
+    "elder_matron": 142,
+    "elder_heart": 134,
     "pavilion_foldling": 55,
     "pavilion_inkmoth": 73,
     "pavilion_silkguard": 65,
@@ -2254,6 +2254,42 @@
       "updatedAt": "2026-12-01T11:58:09.863Z",
       "name": "Valhalla The Unblinking Eye — Eye Below Redraw (176×172)",
       "variant": null
+    },
+    "elder_thornling": {
+      "id": "spr_mx4qg9fq_wwhic",
+      "updatedAt": "2026-12-01T13:28:41.163Z",
+      "name": "Valhalla Thornling — Elder Hollow Redraw (176×172)",
+      "variant": null
+    },
+    "elder_moth": {
+      "id": "spr_mx4qg9u9_751x7",
+      "updatedAt": "2026-12-01T13:28:41.640Z",
+      "name": "Valhalla Lantern Moth — Elder Hollow Redraw (176×172)",
+      "variant": null
+    },
+    "elder_barkguard": {
+      "id": "spr_mx4qga7i_20mev",
+      "updatedAt": "2026-12-01T13:28:42.104Z",
+      "name": "Valhalla Barkguard — Elder Hollow Redraw (176×172)",
+      "variant": null
+    },
+    "elder_gatekeeper": {
+      "id": "spr_mx4qgakd_b5ueo",
+      "updatedAt": "2026-12-01T13:28:42.596Z",
+      "name": "Valhalla The Knotted Gatekeeper — Elder Hollow Redraw (176×172)",
+      "variant": null
+    },
+    "elder_matron": {
+      "id": "spr_mx4qgay1_4sesf",
+      "updatedAt": "2026-12-01T13:54:23.758Z",
+      "name": "Valhalla The Pollen Matron — Elder Hollow Redraw (176×172)",
+      "variant": null
+    },
+    "elder_heart": {
+      "id": "spr_mx4qgbbe_6868e",
+      "updatedAt": "2026-12-01T13:28:43.594Z",
+      "name": "Valhalla Heart of the Elder — Elder Hollow Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2307,6 +2343,12 @@
     "eye_lurker": true,
     "eye_lenswarden": true,
     "eye_undertide": true,
-    "eye_unblinking": true
+    "eye_unblinking": true,
+    "elder_thornling": true,
+    "elder_moth": true,
+    "elder_barkguard": true,
+    "elder_gatekeeper": true,
+    "elder_matron": true,
+    "elder_heart": true
   }
 }

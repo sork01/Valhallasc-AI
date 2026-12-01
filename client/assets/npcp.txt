@@ -834,7 +834,8 @@
     "spritemaker_yo_lf_tove": "spr_mx4kq2d4_j574p",
     "spritemaker_yo_lf_arvid": "spr_mx4kq2e2_cm5ee",
     "spritemaker_yo_lf_trader": "spr_mx4kq2f6_cmb4a",
-    "spritemaker_eye_below_dungeon_repair_29": "spr_mx4n9uw5_sarvk"
+    "spritemaker_eye_below_dungeon_repair_29": "spr_mx4n9uw5_sarvk",
+    "spritemaker_elder_hollow_dungeon_repair_30": "spr_mx4qk0so_2jea3"
   },
   "designs": {
     "sentinel": {
@@ -16678,6 +16679,24 @@
         "cloth2": "#b96e45",
         "cloth3": "#d9af99"
       }
+    },
+    "spritemaker_elder_hollow_dungeon_repair_30": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      }
     }
   },
   "tops": {
@@ -17486,7 +17505,8 @@
     "spritemaker_yo_lf_tove": 89,
     "spritemaker_yo_lf_arvid": 76,
     "spritemaker_yo_lf_trader": 82,
-    "spritemaker_eye_below_dungeon_repair_29": 73
+    "spritemaker_eye_below_dungeon_repair_29": 73,
+    "spritemaker_elder_hollow_dungeon_repair_30": 73
   },
   "bounds": {
     "sentinel": [
@@ -22324,6 +22344,12 @@
       17,
       74,
       91
+    ],
+    "spritemaker_elder_hollow_dungeon_repair_30": [
+      18,
+      17,
+      75,
+      91
     ]
   },
   "sourceHistory": {
@@ -23007,7 +23033,8 @@
     "yo_lf_tove": "spritemaker_yo_lf_tove",
     "yo_lf_arvid": "spritemaker_yo_lf_arvid",
     "yo_lf_trader": "spritemaker_yo_lf_trader",
-    "dungeon_repair_29": "spritemaker_eye_below_dungeon_repair_29"
+    "dungeon_repair_29": "spritemaker_eye_below_dungeon_repair_29",
+    "dungeon_repair_30": "spritemaker_elder_hollow_dungeon_repair_30"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -25931,6 +25958,12 @@
       "updatedAt": "2026-12-01T11:59:43.034Z",
       "sourceSha256": "82b3576b3c7bc306c6dca0064d9d5ea4abadd5bc869cf74c61c288bd94a6829d",
       "atlasSha256": "ee85b5fe71a6e146c52e57caad570b3fe894c9fa22749f8cad1f81fcc337aaf3"
+    },
+    "spritemaker_elder_hollow_dungeon_repair_30": {
+      "id": "spr_mx4qk0so_2jea3",
+      "updatedAt": "2026-12-01T13:31:36.093Z",
+      "sourceSha256": "eaebe4c322fb5df56b0055526e9aeeca75f8888cf62bed63643561abc86eff0e",
+      "atlasSha256": "1db8d2ee94c6ac4399c110ed4b4ce2748bffbcfd0dac927e51ec66d0564087ba"
     }
   }
 }
