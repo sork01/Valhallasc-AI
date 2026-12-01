@@ -265,12 +265,12 @@
     "amber_curator": "spr_mx56xo41_4edp2",
     "amber_chronicle": "spr_mx56xoby_oupls",
     "amber_memory": "spr_mx56xojc_ifg9c",
-    "solstice_flurry": "b1bc37890e38c354",
-    "solstice_owl": "8b3db14761a3a178",
-    "solstice_guard": "cb8d575f9bdfdc70",
-    "solstice_watcher": "6b9197351ae2e2a7",
-    "solstice_harbinger": "68c1c0853685b94c",
-    "solstice_heart": "ad4688477cdf218e",
+    "solstice_flurry": "spr_mx58o48h_kgpxm",
+    "solstice_owl": "spr_mx58o4j9_vmfxt",
+    "solstice_guard": "spr_mx58o4t6_0i7ml",
+    "solstice_watcher": "spr_mx58o52j_2qbhq",
+    "solstice_harbinger": "spr_mx58o5c2_ak3wi",
+    "solstice_heart": "spr_mx58o5n2_y4f2g",
     "choirsinger": "spr_mx3hasj9_apv6c",
     "reliquarypearl": "spr_mx3hasz3_axz7f",
     "seed_sprout": "spr_mx4tp3wu_lyjr6",
@@ -413,12 +413,12 @@
     "amber_curator": 114,
     "amber_chronicle": 116,
     "amber_memory": 146,
-    "solstice_flurry": 68,
-    "solstice_owl": 60,
-    "solstice_guard": 65,
-    "solstice_watcher": 72,
-    "solstice_harbinger": 102,
-    "solstice_heart": 88,
+    "solstice_flurry": 152,
+    "solstice_owl": 138,
+    "solstice_guard": 127,
+    "solstice_watcher": 134,
+    "solstice_harbinger": 157,
+    "solstice_heart": 136,
     "choirsinger": 90,
     "reliquarypearl": 75,
     "seed_sprout": 95,
@@ -2602,6 +2602,42 @@
       "updatedAt": "2026-12-01T21:10:07.793Z",
       "name": "Valhalla Amber Cocoon — Amber Archive Redraw (176×172)",
       "variant": null
+    },
+    "solstice_flurry": {
+      "id": "spr_mx58o48h_kgpxm",
+      "updatedAt": "2026-12-01T21:58:40.539Z",
+      "name": "Valhalla Whispering Flurry — Silent Solstice Redraw (176×172)",
+      "variant": null
+    },
+    "solstice_owl": {
+      "id": "spr_mx58o4j9_vmfxt",
+      "updatedAt": "2026-12-01T21:58:40.896Z",
+      "name": "Valhalla Night Owl — Silent Solstice Redraw (176×172)",
+      "variant": null
+    },
+    "solstice_guard": {
+      "id": "spr_mx58o4t6_0i7ml",
+      "updatedAt": "2026-12-01T21:58:41.235Z",
+      "name": "Valhalla Rime Guard — Silent Solstice Redraw (176×172)",
+      "variant": null
+    },
+    "solstice_watcher": {
+      "id": "spr_mx58o52j_2qbhq",
+      "updatedAt": "2026-12-01T21:58:41.565Z",
+      "name": "Valhalla The Frost Watcher — Silent Solstice Redraw (176×172)",
+      "variant": null
+    },
+    "solstice_harbinger": {
+      "id": "spr_mx58o5c2_ak3wi",
+      "updatedAt": "2026-12-01T21:58:41.958Z",
+      "name": "Valhalla Harbinger of Night — Silent Solstice Redraw (176×172)",
+      "variant": null
+    },
+    "solstice_heart": {
+      "id": "spr_mx58o5n2_y4f2g",
+      "updatedAt": "2026-12-01T21:58:42.359Z",
+      "name": "Valhalla Heart of the Longest Night — Silent Solstice Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2713,6 +2749,12 @@
     "amber_curator": true,
     "amber_chronicle": true,
     "amber_memory": true,
-    "amber_cocoon": true
+    "amber_cocoon": true,
+    "solstice_flurry": true,
+    "solstice_owl": true,
+    "solstice_guard": true,
+    "solstice_watcher": true,
+    "solstice_harbinger": true,
+    "solstice_heart": true
   }
 }

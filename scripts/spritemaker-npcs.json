@@ -15700,6 +15700,36 @@
       "zones": [
         38
       ]
+    },
+    {
+      "key": "solstice_dungeon_repair_39",
+      "design": "spritemaker_solstice_dungeon_repair_39",
+      "project": "spr_mx58ufmr_x0wjm",
+      "name": "Repair Smith",
+      "updatedAt": "2026-12-01T22:03:45.369Z",
+      "projectSha256": "a62e35967852daed0fb6c62118e61f82b22c7d82977ce5e22703996679999d36",
+      "atlasRgbaSha256": "80a738040c36b5a91172a98f2e6aa1186f16b2ac3f8fbd419b14889cf1da50cb",
+      "npcIds": [
+        "dungeon_repair_39"
+      ],
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#c48563"
+      },
+      "spirit": false,
+      "zones": [
+        39
+      ]
     }
   ]
 }

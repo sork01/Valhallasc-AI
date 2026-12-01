@@ -1,4 +1,6 @@
 # Silent Solstice enemy artwork candidate
+**Superseded on the ValhallaSprites test branch (2026-12-01):** the six enemies are now pinned SpriteMaker projects; see `docs/spritemaker-enemies.md`. The legacy export/verify commands run those pinned sources, build/refresh are refused and `rollback_solstice_art.py` does not apply to the new manifest. `tests/solstice-materials.py` and `tests/solstice-harbinger-face.py` check the new material ramps and `tests/solstice-slime-art.cjs` runs the shared SpriteMaker contract. The rest of this page is history.
+
 
 Owner accepted all enemy sprites on 2026-11-12. Integrated for Beta 1.44.0; see
 [the combined release](enemy-sprites-release.md). The private-candidate status

@@ -16,7 +16,7 @@ const root = path.resolve(__dirname, '..');
 const registry = JSON.parse(fs.readFileSync(path.join(root, 'scripts/spritemaker-enemies.json'))).entries;
 const KINDS = ['solar_emberling', 'solar_crucible_guard', 'solar_ashwarden', 'solar_heliomancer', 'astro_sentinel', 'astro_warden',
   'bloom_guard', 'bloom_thornkeeper', 'thunder_guard', 'thunder_conductor', 'thunder_bastion', 'amber_sentinel', 'amber_curator',
-  'null_hauler', 'null_breaker', 'null_bell', 'null_conductor', 'null_hour'];
+  'null_hauler', 'null_breaker', 'null_bell', 'null_conductor', 'null_hour', 'solstice_guard', 'solstice_watcher', 'solstice_harbinger'];
 const NO_PAD = new Set(['thunder_conductor']); // its shoulder piece is a coil placed from armRoot(), not drawn through padAt()
 const CLIPS = [['idle', 6], ['walk', 8], ['attack', 8], ['hurt', 4]];
 const MUTATE = process.env.MUTATE_ARMS || '';

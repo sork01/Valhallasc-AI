@@ -13893,6 +13893,312 @@
       },
       "walkCycle": true,
       "atlasSha256": "210c9abea910143f66779d158271d02101869aed14dbd6b3f6ec57ffb978fad1"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solstice_flurry",
+      "atlas": "cathedral_solstice_flurry.png",
+      "project": "spr_mx58o48h_kgpxm",
+      "variant": null,
+      "updatedAt": "2026-12-01T21:58:40.539Z",
+      "projectSha256": "0b188b21c7e0df1e2288aa2fa1737ae48ab42a1c5d38244e91f67d3101193282",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "2df870a93fd1520352596dd579c8b102a643d4a9d277f06e4383947e010566fc"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solstice_owl",
+      "atlas": "cathedral_solstice_owl.png",
+      "project": "spr_mx58o4j9_vmfxt",
+      "variant": null,
+      "updatedAt": "2026-12-01T21:58:40.896Z",
+      "projectSha256": "c8be52601519a3defc99c677e4398857def66f0a302595b731e76eaa6f68903f",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "fff70dd986615f77d86f06ee5783822ff8b3acf2e3bcf5d0032b405ae03e9180"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solstice_guard",
+      "atlas": "cathedral_solstice_guard.png",
+      "project": "spr_mx58o4t6_0i7ml",
+      "variant": null,
+      "updatedAt": "2026-12-01T21:58:41.235Z",
+      "projectSha256": "26cea1b2564ffe519639b2083cd004df6356efbbf4383de1c7878dc8bdc54813",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "956bcea240ccbeba88fa2ab9061325911d3d7f7a8dcd58d1a9035472aa23c3ee"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solstice_watcher",
+      "atlas": "cathedral_solstice_watcher.png",
+      "project": "spr_mx58o52j_2qbhq",
+      "variant": null,
+      "updatedAt": "2026-12-01T21:58:41.565Z",
+      "projectSha256": "7f2bc20ae82dc9beb8660b37d28d26b632ee02fe07276bdc3480f22e9da362dd",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "2724fc425d00dbc99d550b8235f3a3f33e3c62144b42ad79e86404690ce9dc21"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solstice_harbinger",
+      "atlas": "cathedral_solstice_harbinger.png",
+      "project": "spr_mx58o5c2_ak3wi",
+      "variant": null,
+      "updatedAt": "2026-12-01T21:58:41.958Z",
+      "projectSha256": "141473473b734eed2c79186cab05d748e1f0356284785ff3c0ad09e03257344d",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "38e44efaebf84d1ceae77934e50803b60d977a9c930e097498776fa1b0289fbb"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "solstice_heart",
+      "atlas": "cathedral_solstice_heart.png",
+      "project": "spr_mx58o5n2_y4f2g",
+      "variant": null,
+      "updatedAt": "2026-12-01T21:58:42.359Z",
+      "projectSha256": "19e40118eea08f60d867634c8780f346e343033c36150500a9606f4fc17fd3f5",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "cb3bb1de52c80ac9aa1b43369dd669217fa96f5c29dcb06fbb123959f44761f3"
     }
   ]
 }

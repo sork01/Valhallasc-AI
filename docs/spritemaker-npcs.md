@@ -608,3 +608,11 @@ own: authored skin, brown hair, bald, no beard, the NPC cloth colour, an ink-blu
 scroll frame with rolled scrolls and a spare ink bottle on the back, a ring of keys and a quill at the belt, a bookbinder's
 hammer, ink-blue cuffs and reading spectacles pushed up on the bald crown. That makes 497 designs and 686 placements.
 The Meeting Stone is not a person. Editable source: SpriteMaker `data/exports/amber-archive-npcs-20261201/`.
+
+## The Silent Solstice (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_39`), is **human** (owner's answer, 2026-12-01) and has a
+design of their own: authored skin, brown hair, bald, no beard, the NPC cloth colour, a navy headband with a gold sun
+disc, a navy leather apron with a snow-fur hem, sun badge and hip ice chisel, a carrying board with a hanging candle
+lantern and spare ice pick, and an ice-block maul. That makes 498 designs and 687 placements. The Meeting Stone
+is not a person. Editable source: SpriteMaker `data/exports/solstice-npcs-20261201/`.

@@ -880,3 +880,18 @@ picture, "fit on screen"):** all seven draw below the bank's `stats × 0.72` rul
 server are unchanged). The Chronicle's new art is only 86 px tall, so its scale falls least. `amber_slime_redraw.py` exports
 and verifies only the pinned sheets and refuses build/refresh. Editable sources: SpriteMaker
 `data/exports/amber-archive-20261201/` (build kit in `build/`).
+
+## The Silent Solstice (2026-12-01, silent update)
+
+Six enemies of zone 39 in the shared `cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and
+clip rates 6/10/12/10/8): Whispering Flurry, Night Owl, Rime Guard, The Frost Watcher, Harbinger of Night and Heart of
+the Longest Night. The Flurry, the Harbinger and the Heart fly (at least 12 px above the floor in living keys). The torso
+and both arms of the Rime Guard, The Frost Watcher and the Harbinger of Night face the way the head does and their near
+shoulder is drawn through `padAt()`. The zone has no boss helpers and no other kind borrows these six atlases. That
+makes 279 enemy sheets from 276 projects and 274 walk cycles.
+
+The art is drawn at the sharper dungeon resolution in midnight navy plate and plumage, glacier ice, packed snow, candle
+gold and dusk violet, all in bold two-tone shapes. **Draw scales (owner's choice, from a comparison picture, "fit on
+screen"):** all six draw below the bank's `stats × 0.72` rule: solstice_flurry 0.62, solstice_owl 0.75, solstice_guard 0.9, solstice_watcher 1.15, solstice_harbinger 1.15, solstice_heart 1.35 (one
+line in `field.js`; stats and the server are unchanged). `solstice_slime_redraw.py` exports and verifies only the pinned
+sheets and refuses build/refresh. Editable sources: SpriteMaker `data/exports/solstice-20261201/` (build kit in `build/`).
