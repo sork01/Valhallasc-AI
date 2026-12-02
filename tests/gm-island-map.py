@@ -21,7 +21,10 @@ if os.environ.get('MUTATE'):
     build=generator.build
     def broken():
         z=build()
-        if os.environ['MUTATE']=='access':z['gmOnly']=False
+        if os.environ['MUTATE']=='decor':
+            for d in z['islandDecor']:
+                if d['town']=='easter':d['kind']='christmasTree'
+        elif os.environ['MUTATE']=='access':z['gmOnly']=False
         else:z['spawn']['y']=343
         return z
     generator.build=broken
@@ -62,4 +65,28 @@ with tempfile.TemporaryDirectory(prefix='valhalla-gm-island-') as tmp:
     assert detached['zones'][46]['gmOnly'] and not detached['zones'][46]['npcs']
     generator.install();later=json.loads(target.read_text())
     assert later['zones'][46]==island and later['zones'][-1]==future,'later zone IDs and contents preserved'
+    # Festival dressing (client-only `islandDecor`): every village wears its own season all year.
+    import math,collections
+    decor=island['islandDecor'];by=collections.defaultdict(list)
+    for d in decor: by[d['town']].append(d)
+    assert set(by)=={t['id'] for t in island['gmIsland']['towns']},'every village is dressed'
+    for t in island['gmIsland']['towns']:
+        mine=by[t['id']];kit=generator.KITS[t['id']]
+        allowed={kit[k] for k in ('wreath','garland','lights','lantern','candles','tall')}|set(kit['small'])
+        assert len(mine)>=30,(t['id'],len(mine))
+        assert {d['kind'] for d in mine}<=allowed,(t['id'],{d['kind'] for d in mine}-allowed)
+        assert {kit['wreath'],kit['garland'],kit['lights'],kit['lantern'],kit['tall']}<={d['kind'] for d in mine},t['id']
+        assert sum(d['kind']==kit['wreath'] and d['z']>0 for d in mine)==4,'a wreath on every cottage door'
+        for d in mine:
+            assert abs(d['x']-t['x'])<19.3 and abs(d['y']-t['y'])<17.3,'inside the village'
+            assert not d.get('season'),'calendar-independent: a season tag would hide it out of season'
+            assert all(math.hypot(d['x']-n['x'],d['y']-n['y'])>2.2 for n in island['npcs']),'clear of every person'
+            assert all(math.hypot(d['x']-p['x'],d['y']-p['y'])>6 for p in island['portals'])
+    assert not any(n.get('season') for n in island['npcs']) and not any(o.get('season') for n in island['npcs'] for o in n['offers']),'island people are never season-gated'
+    assert not any(n['id'].startswith('gmi_festival') or 'dance' in n['id'] for n in island['npcs']),'no Festival Spirit on the island'
+    plain=generator.decorate;generator.decorate=lambda z:[]
+    try: undressed=generator.build()
+    finally: generator.decorate=plain
+    assert undressed['objects']==island['objects'] and undressed['npcs']==island['npcs'],'dressing never moves existing scenery or people'
+    assert generator.build()['islandDecor']==decor,'dressing is deterministic'
     print('gm-island-map: public preservation, access, arrival clearance, six towns, NPC art, island routes and repeatability pass',hashlib.sha256(first).hexdigest())

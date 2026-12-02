@@ -13,6 +13,36 @@ has four cottages, a host and a Spark Travel master. Island Spark routes connect
 only to island villages, are free, and are discovered on entry. Public routes never acquire these stops.
 The island uses clear outdoor weather and never rolls random treasure chests.
 
+## Festival dressing (2026-12-02)
+
+Each village is dressed with its own season's kit all year, independent of the calendar.
+The generator writes `islandDecor` on the island zone (about 40 client-only pieces per
+village, no collision, no `season` tag): a wreath and garland on every cottage door, lamps
+and candles round the plaza, strings of lights across the plaza and the village entry,
+doorstep clusters, and a distributed fill of that season's props (trees, snowmen, gifts,
+pumpkins, scarecrows, baskets, eggs, hearts, roses, birches, tables). `KITS` in
+`scripts/generate_gm_island.py` names the kinds; `decorate()` uses no random state, so
+the island's existing objects, people and scatter are byte-identical (the test proves it).
+
+Client: `Seasonal.decor(47)` returns `islandDecor` whatever the calendar says; the
+keeper of each village wears that season's costume (`seasonOf` in `client/seasonal.js`
+takes the nearest village within 24 tiles; Spark Keepers stay plain, as in the public
+cities); every season's lamps glow at night on the island (the public glow list is
+unchanged); Midnight Quay keeps its fireworks all year, only over that village.
+Midnight Quay has its own kit in `client/newyear.js` (`newyearWreath`, `newyearGarland`,
+`newyearLights`, `newyearLantern`, `newyearBalloons`, `newyearClock`, plus a party hat and
+bow tie for its keeper), because the calendar's New Year only has the launchpad and fireworks.
+The public cities are untouched: they still dress only while their event runs.
+
+Deliberately absent: `festival_dance_*` landmarks (they grant Festival Spirit, and island
+loadouts carry no seasonal bonuses) and event quests, hires or summons (calendar-driven).
+
+Regenerate without a full world sync: `python3 scripts/generate_gm_island.py`, then
+rewrite `client/world.js` from `world/map.txt` with `JSON.stringify` (the file is
+`'use strict';\nwindow.WORLD_MAP = ` + JSON + `;\n`; check first that it reproduces the committed file).
+Checks: `python3 tests/gm-island-map.py` (`MUTATE=decor` must fail) and the real-art run of
+`tests/gm-island-ui.cjs` (`MUTATE_SEASONAL=1` serves `83a697bc:client/seasonal.js` (the commit before the change; never `main`, which will hold the new file) and must fail).
+
 Enter with the GM Test menu's **Visit GM Island** button, `/island`, `/tp island`,
 or the GM gate at Greenmeadow (276, 226). The gate is hidden from ordinary clients.
 Admission uses `Character.gm` and `Map.gm_only` on the server, including direct

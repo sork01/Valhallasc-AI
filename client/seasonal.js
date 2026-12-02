@@ -3,13 +3,22 @@
 (() => {
   let events=[], claims={}, key='';
   const areas=[WORLD_MAP,...WORLD_MAP.zones];
-  const hosts=new Set(['baker','city_bard','nacre_gardener','asterion_singer','hw_baker']);
+  const hosts=new Set(['baker','city_bard','nacre_gardener','asterion_singer','hw_baker','gmi_host_halloween']);
+  // GM Island: each village wears its own season all year, whatever the calendar says (`islandDecor` in the zone, client-only).
+  const island=Math.max(0,areas.findIndex(z=>z.gmOnly)),towns=areas[island]?.gmIsland?.towns||[];
+  const onIsland=()=>island>0&&(window.Field?.zone||0)===island;
+  const townOf=(x,y)=>towns.reduce((a,b)=>Math.hypot(x-b.x,y-b.y)<Math.hypot(x-a.x,y-a.y)?b:a,towns[0]);
+  const villageOf=n=>{const t=towns.length&&townOf(n.x,n.y);return t&&Math.hypot(n.x-t.x,n.y-t.y)<24?t.id:null;};
   const halloween=()=>events.some(e=>e.id==='halloween');
   const valentine=()=>events.some(e=>e.id==='valentine');
   const solstice=()=>events.some(e=>e.id==='solstice');
   const easter=()=>events.some(e=>e.id==='easter');
   const christmas=()=>events.some(e=>e.id==='christmas');
-  const eligible=n=>(halloween()||christmas()||easter()||solstice()||valentine()) && [0,4,9,17,24].includes(window.Field?.zone||0) && /* Skaldholm, Nacrehold, Asterion and Heartwood are cities from edge to edge (their decor already covers the whole zone); only Alderhaven sits inside a larger zone, so only zone 0 is limited to its city box. */ ((window.Field?.zone||0)!==0||[areas[0]?.city].some(h=>h&&n.x>=h.x0&&n.x<=h.x1&&n.y>=h.y0&&n.y<=h.y1)) && !n.travelStop && !['stone','scenery','mailbox'].includes(n.art) && n.id.indexOf('meetingstone')<0 && n.art!=='stone';
+  const calendarEligible=n=>(halloween()||christmas()||easter()||solstice()||valentine()) && [0,4,9,17,24].includes(window.Field?.zone||0) && /* Skaldholm, Nacrehold, Asterion and Heartwood are cities from edge to edge (their decor already covers the whole zone); only Alderhaven sits inside a larger zone, so only zone 0 is limited to its city box. */ ((window.Field?.zone||0)!==0||[areas[0]?.city].some(h=>h&&n.x>=h.x0&&n.x<=h.x1&&n.y>=h.y0&&n.y<=h.y1)) && !n.travelStop && !['stone','scenery','mailbox'].includes(n.art) && n.id.indexOf('meetingstone')<0 && n.art!=='stone';
+  // The season dressing an NPC wears: the island village it stands in, else the calendar's (valentine, solstice, easter, christmas, halloween).
+  const seasonOf=n=>onIsland()?(!n.travelStop&&!['stone','scenery','mailbox'].includes(n.art)?villageOf(n):null):!calendarEligible(n)?null:valentine()?'valentine':solstice()?'solstice':easter()?'easter':christmas()?'christmas':'halloween';
+  const eligible=n=>seasonOf(n)!==null;
+  const dress={valentine:()=>window.Valentines,solstice:()=>window.Solstice,easter:()=>window.Easter,christmas:()=>window.Christmas,newyear:()=>window.NewYear};
   const line=(g,points,color,width=2)=>{g.strokeStyle=color;g.lineWidth=width;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();};
   const ellipse=(g,x,y,rx,ry,color)=>{g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();};
   City.art.festivalPumpkins={box:[132,110,66,96],draw(g,o){
@@ -62,21 +71,23 @@
     ellipse(g,0,-147,34,6,'#3b264c');g.fillStyle='#523761';g.beginPath();g.moveTo(-22,-147);g.lineTo(-8,-178);g.lineTo(24,-147);g.closePath();g.fill();
     for(const side of [-1,1])for(let i=0;i<4;i++)line(g,[[side*36,-93+i*2],[side*(44+i),-102+i*5]],'#dfbc74',2);
   }};
+  // Lamps and candles that glow at night. The public set is unchanged; the island adds every season's lamps (all year, so all lit).
+  const GLOW=new Set(['festivalPumpkins','festivalLantern','festivalCandles','christmasTree','christmasGrandTree','christmasLantern','christmasCandles','christmasLights','easterLantern','easterCandles','easterLights','easterEgg','easterGrandEgg','solsticeLantern']);
+  const ISLAND_GLOW=new Set([...GLOW,'valentineLantern','valentineCandles','solsticeLights','valentineLights','newyearLantern','newyearLights','newyearClock']);
   window.Seasonal={
     update(next,nextClaims){const signature=JSON.stringify([next||[],nextClaims||{}]);if(signature===key)return;
       key=signature;events=next||[];claims=nextClaims||{};window.Quests?.seasonChanged();window.WorldMap?.seasonChanged();return true;},
     get active(){return events.length>0;},
     isActive(id){return events.some(e=>e.id===id);},
     questState(q){if(!q.season)return null;const event=events.find(e=>e.id===q.season);return !event?'inactive':claims[q.id]===(q.seasonCadence==='daily'?event.day:event.year)?'completed':'open';},
-    decor(zone){return ![0,4,9,17,24].includes(zone)?[]:halloween()?areas[zone]?.seasonDecor||[]:christmas()?areas[zone]?.christmasDecor||[]:easter()?areas[zone]?.easterDecor||[]:solstice()?areas[zone]?.solsticeDecor||[]:valentine()?areas[zone]?.valentineDecor||[]:[];},
+    onIsland,villageOf,
+    decor(zone){return zone===island&&island>0?areas[zone].islandDecor||[]:![0,4,9,17,24].includes(zone)?[]:halloween()?areas[zone]?.seasonDecor||[]:christmas()?areas[zone]?.christmasDecor||[]:easter()?areas[zone]?.easterDecor||[]:solstice()?areas[zone]?.solsticeDecor||[]:valentine()?areas[zone]?.valentineDecor||[]:[];},
     hat(n){return eligible(n)&&hosts.has(n.id);},
-    headTop(n,base){return eligible(n)&&valentine()?Math.max(base,window.Valentines?.headTop?.(n)||base):eligible(n)&&solstice()?Math.max(base,window.Solstice?.headTop?.(n)||base):eligible(n)&&easter()?Math.max(base,window.Easter?.headTop?.(n)||base):eligible(n)&&christmas()?Math.max(base,window.Christmas?.headTop?.(n)||base):base+(this.hat(n)?28:0);},
+    headTop(n,base){const s=seasonOf(n),m=s&&dress[s]?.();return m?Math.max(base,m.headTop?.(n)||base):base+(this.hat(n)?28:0);},
     drawNpc(g,n,t,top,talk=false){
-      if(!eligible(n))return;
-      if(valentine()){window.Valentines?.drawNpc(g,n,t,top,talk);return;}
-      if(solstice()){window.Solstice?.drawNpc(g,n,t,top,talk);return;}
-      if(easter()){window.Easter?.drawNpc(g,n,t,top,talk);return;}
-      if(christmas()){window.Christmas?.drawNpc(g,n,t,top,talk);return;}
+      const s=seasonOf(n);if(s===null)return;
+      const m=dress[s]?.();if(m){m.drawNpc?.(g,n,t,top,talk);return;}
+      if(s!=='halloween')return;
       const scale=n.look?.scale||1,pose=window.NpcArt?.frame(n,t),bob=pose?.clip==='walk'?Math.abs(Math.sin(pose.step*Math.PI/4))*1.4:0;
       g.save();g.lineJoin='round';const y=-top*.58;
       g.fillStyle='#3a244a';g.strokeStyle='#1f1b32';g.lineWidth=2;
@@ -89,7 +100,7 @@
       }
       g.restore();
     },
-    glow(g,zone,w2s){if(!this.active)return;g.save();g.globalCompositeOperation='screen';
-      for(const o of this.decor(zone)){if(!['festivalPumpkins','festivalLantern','festivalCandles','christmasTree','christmasGrandTree','christmasLantern','christmasCandles','christmasLights','easterLantern','easterCandles','easterLights','easterEgg','easterGrandEgg','solsticeLantern'].includes(o.kind))continue;const [x,y]=w2s(o.x,o.y,o.kind==='festivalLantern'?88:20);g.globalAlpha=.13;ellipse(g,x,y,46,24,'#ffbf6c');}g.restore();}
+    glow(g,zone,w2s){const own=zone===island&&island>0;if(!this.active&&!own)return;g.save();g.globalCompositeOperation='screen';
+      for(const o of this.decor(zone)){if(!(own?ISLAND_GLOW:GLOW).has(o.kind))continue;const [x,y]=w2s(o.x,o.y,o.kind==='festivalLantern'?88:20);g.globalAlpha=.13;ellipse(g,x,y,46,24,'#ffbf6c');}g.restore();}
   };
 })();
