@@ -166,6 +166,10 @@ impl World {
         }
         if self.spawns[id].ambush.as_deref() == Some(SUMMON) {
             if s.dead {
+                // The normal update is skipped for these slots, so the death clock and the
+                // hurt flash must run here, or the body freezes on its first frame.
+                s.die_t += TICK;
+                s.hurt_t = (s.hurt_t - TICK).max(0.);
                 return true;
             }
             if s.x < ARENA[0] || s.y < ARENA[1] || s.x > ARENA[2] || s.y > ARENA[3] {

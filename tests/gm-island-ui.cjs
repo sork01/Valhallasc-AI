@@ -75,6 +75,7 @@ const connected = page => page.waitForFunction(() => Online.connected && !!Field
     check(/10 pieces/.test(await page.locator('.gmi-status').innerText()),'NPC applies full class loadout');
     await at('gmi_summoner');await page.locator('#gmi-search').fill('Hollow King');
     check(await page.locator('#gmi-enemy option').count()>0,'boss searchable by rendered name');
+    check(await page.evaluate(()=>{const o=document.querySelector('#gmi-enemy').selectedOptions[0];return !!o&&document.querySelector('#gmi-level').value===o.dataset.level;}),'summon level follows the selected opponent after searching');
     await page.locator('#gmi-enemy').selectOption('hollowking');await page.locator('#gmi-level').fill('60');await page.locator('#gmi-count').fill('2');
     await page.locator('[data-gmi=summon]').click();await page.waitForFunction(()=>document.querySelector('.gmi-status').textContent==='Done.');
     await page.waitForFunction(()=>Field.slimes.filter(s=>s.kind==='hollowking'&&!s.dead).length===2);

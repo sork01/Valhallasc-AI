@@ -405,6 +405,12 @@ fn gm_island_summons_use_new_bounded_slots_no_loot_and_leave_public_foes_untouch
     assert!(w.drops.is_empty());
     w.update_slime(id);
     assert!(w.slimes[id].dead);
+    // The body must play its death out (die_t advances) instead of freezing on the hurt frame.
+    for _ in 0..60 {
+        w.update_slime(id);
+    }
+    assert!(w.slimes[id].die_t >= 2., "die_t {}", w.slimes[id].die_t);
+    assert_eq!(w.slimes[id].hurt_t, 0.);
     beside(&mut w, "gmi_summoner");
     assert!(
         w.run_debug(
