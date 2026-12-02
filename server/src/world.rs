@@ -309,6 +309,8 @@ mod leadshoes;
 mod longship_tests;
 mod mercs;
 #[cfg(test)]
+mod escort_look_tests;
+#[cfg(test)]
 mod mount_sources_tests;
 #[cfg(test)]
 mod mount_speed_tests;

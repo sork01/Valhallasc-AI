@@ -318,8 +318,9 @@
     }
   }
   // Distance from the feet to the top of each NPC's head gear (the guard's banner, the baker's hat), so the nameplate sits just above it.
-  const baseHeadTop=n=>n.art==='mailbox'?96:n.art==='spirit_guide'?(window.NpcArt?.top(n)||112):window.NpcArt?.top(n) || (n.art==='stone'?330:n.art==='scenery'?90:n.art?.startsWith('sun_')?113:n.look?.species==='merfolk'?120:n.look?(n.look.prop?145:n.look.hat?(n.look.hat==='straw'||n.look.hat==='feather'?112:108):98)*(n.look.scale||1)+4:n.id==='gatekeeper'?125:n.id==='baker'?114:101);
-  const headTop=n=>window.Seasonal?.headTop?.(n,baseHeadTop(n))??baseHeadTop(n);
+  const ownModel=n=>!!n.escort&&!!window.EscortLook?.ready(n);   // a stranded person drawn as the player they become (escort-look.js)
+  const baseHeadTop=n=>ownModel(n)?window.EscortLook.top:n.art==='mailbox'?96:n.art==='spirit_guide'?(window.NpcArt?.top(n)||112):window.NpcArt?.top(n) || (n.art==='stone'?330:n.art==='scenery'?90:n.art?.startsWith('sun_')?113:n.look?.species==='merfolk'?120:n.look?(n.look.prop?145:n.look.hat?(n.look.hat==='straw'||n.look.hat==='feather'?112:108):98)*(n.look.scale||1)+4:n.id==='gatekeeper'?125:n.id==='baker'?114:101);
+  const headTop=n=>ownModel(n)?baseHeadTop(n):window.Seasonal?.headTop?.(n,baseHeadTop(n))??baseHeadTop(n);
   // World of Warcraft nameplate: yellow name over a <Role> line, both in a heavy black outline, with the quest mark above them.
   function plate(g,value,y,size,color) {
     g.font=`${size}px "Jua", sans-serif`;g.textAlign='center';g.lineJoin='round';g.lineWidth=size>14?5:3;g.strokeStyle='#000';
@@ -400,10 +401,11 @@
     const bob=L&&moving?Math.abs(Math.sin(t*9+n.x*3))*2.4:Math.sin(t*2+n.x)*1.2;
     ellipse(g,0,1,21*sc,9*sc,'#233d3833');
     if(near){g.strokeStyle='#ffe2a2';g.lineWidth=2;g.beginPath();g.ellipse(0,0,27,12,0,0,Math.PI*2);g.stroke();}
-    g.save();g.scale(sc,sc);if(n.art!=='mailbox'&&!window.NpcArt?.frame(n,t,current?.id===n.id))g.translate(0,-bob);
+    const own=ownModel(n);g.save();g.scale(sc,sc);if(n.art!=='mailbox'&&!own&&!window.NpcArt?.frame(n,t,current?.id===n.id))g.translate(0,-bob);
     if(n.art==='stone'||n.art==='scenery'){}    // a speaking stone or tablet is drawn as an object
     else if(n.art==='mailbox'){window.Mail?.draw(g);}
     else if(n.art==='spirit_guide'){if(!window.NpcArt?.draw(g,n,t,current?.id===n.id,portrait))drawSpiritGuide(g,n,t);}
+    else if(own&&window.EscortLook.draw(g,n,t)){}
     else if(window.NpcArt?.draw(g,n,t,current?.id===n.id,portrait)){}
     else if(n.art?.startsWith('sun_') && Field.sunwardSprites?.img[n.art]){
       const src=Field.sunwardSprites,{frame:[w,h],clips}=src.meta,step=Math.floor(t*6)%clips.idle.n;
@@ -460,7 +462,7 @@
     if(n.id==='baker'){ellipse(g,-9,-103,10,9,'#f6ecd2');ellipse(g,8,-103,12,10,'#f6ecd2');g.fillStyle='#f6ecd2';g.fillRect(-17,-103,34,12);}
     }
     g.restore();
-    window.Seasonal?.drawNpc(g,n,t,baseHeadTop(n),current?.id===n.id);
+    if(!own)window.Seasonal?.drawNpc(g,n,t,baseHeadTop(n),current?.id===n.id);
     g.restore();
     if(!portrait&&!skipPlate)drawNpcPlate(g,n,sx,sy,near);
   }
