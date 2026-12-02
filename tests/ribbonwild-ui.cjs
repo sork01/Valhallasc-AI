@@ -30,7 +30,7 @@ async function call(name,args={}){const r=await client.callTool({name,arguments:
   await page.waitForFunction(()=>!!Field.ribbonwildSprites?.img.maskcolossus,null,{timeout:60000});
   const data=await page.evaluate(()=>{const zones=Field._debug.zones,z=zones[21],src=Field.ribbonwildSprites;return {count:zones.length,name:z.name,theme:z.theme,levels:z.levels,quests:z.quests.length,npcs:z.npcs.length,spawns:z.slimes.length,kinds:src.meta.kinds,sizes:src.meta.kinds.map(k=>{const f=Field.frameOf(src,k);return [src.img[k].naturalWidth,src.img[k].naturalHeight,f.w*8,f.h*5];}),art:['pinwheel','fan_topiary','festival_bloom','silk_pavilion','grand_pavilion_gate'].every(k=>!!City.art[k]),layout:WorldMap._layout.length,seal:z.futureInstance,gate:zones[20].portals.find(p=>p.id==='sun_ribbon_gate'),travel:z.npcs.find(n=>n.id==='travel_jubilee'),host:z.npcs.find(n=>n.id==='ribbon_host'),keeper:z.npcs.find(n=>n.id==='ribbon_keeper')};});
   check(data.count>21&&data.name===MAP.name&&data.theme==='ribbonwild'&&data.levels.join(',')===MAP.levels.join(','),'Level 70–75 zone loads');
-  check(data.kinds.length===9&&(STUB||data.sizes.every(([w,h,ew,eh])=>w===ew&&h===eh)),'Nine PixelFlow atlases load');
+  check(data.kinds.length===6&&(STUB||data.sizes.every(([w,h,ew,eh])=>w===ew&&h===eh)),'Six enemy atlases load (the old villager frames are not loaded)');
   check(data.art&&data.layout>=30,'Festival art and world map load');
   check(data.npcs===MAP.npcs.length&&data.quests===MAP.quests.length&&data.spawns===MAP.slimes.length,'Quest hub and encounters load');
   check(data.seal?.status==='open'&&data.seal?.name==='The Thousandfold Pavilion'&&data.gate?.to===21,'Epic entrance is open and reachable');

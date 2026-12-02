@@ -29,7 +29,7 @@ async function call(name,args={}){const r=await client.callTool({name,arguments:
   const data=await page.evaluate(()=>{const zones=Field._debug.zones,z=zones[22],src=Field.tanglecrownSprites;return {count:zones.length,name:z.name,theme:z.theme,levels:z.levels,quests:z.quests.length,npcs:z.npcs.length,spawns:z.slimes.length,kinds:src.meta.kinds,sizes:src.meta.kinds.map(k=>{const f=Field.frameOf(src,k);return [src.img[k].naturalWidth,src.img[k].naturalHeight,f.w*8,f.h*5];}),art:['kapok_tree','strangler_fig','jungle_water','banyan_lodge','rain_crown_temple'].every(k=>!!City.art[k]),layout:WorldMap._layout.length,seal:z.futureInstance,gate:zones[21].portals.find(p=>p.id==='ribbon_tangle_gate'),travel:z.npcs.find(n=>n.id==='travel_banyan'),host:z.npcs.find(n=>n.id==='tangle_warden'),keeper:z.npcs.find(n=>n.id==='tangle_scholar')};});
   const Zt=MAP.zones[21];
   check(data.count===MAP.zones.length+1&&data.name==='The Tanglecrown'&&data.theme==='tanglecrown'&&data.levels.join(',')==='75,80','Level 75–80 zone loads');
-  check(data.kinds.length===9&&(STUB||data.sizes.every(([w,h,ew,eh])=>w===ew&&h===eh)),'Nine PixelFlow atlases load');
+  check(data.kinds.length===6&&(STUB||data.sizes.every(([w,h,ew,eh])=>w===ew&&h===eh)),'Six enemy atlases load (the old villager frames are not loaded)');
   check(data.art&&data.layout>=30,'Jungle art and world map load');
   check(data.npcs===Zt.npcs.length&&data.quests===Zt.quests.length&&data.spawns===Zt.slimes.length,'Every NPC, quest and encounter of the Tanglecrown loads');
   check(data.seal?.status==='open'&&data.seal?.name==='Temple of the Rain Crown'&&data.gate?.to===22,'Epic entrance is open and reachable');

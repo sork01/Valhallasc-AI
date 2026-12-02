@@ -1366,6 +1366,9 @@
   const YEAR_KINDS = ['brooknewt','sundarter','acornmimic','snowstoat','bloomtortoise','petalchimera','rainseraph','glasslion','sunwheel','firephoenix','lanternowl','harvestreaper','ambermantis','rimesaber','snowgiant','longnightwyrm'];
   const CAIRN_KINDS = ['screeferret','stoneibex','slateraven','ridgeadder','cairnbehemoth','whitebarktitan','stormcondor'];
   const FROSTWAKE_KINDS = ['snowhare','iceotter','frostheron','glaciercrab','bellmammoth','auroramanta','crevasseleviathan'];
+  // The old per-zone villager frames (PixelFlow era) stay in the bank manifests for history, but every person is drawn by NpcArt now: never load them.
+  const OLD_VILLAGER_KINDS = new Set(['sun_miller','sun_keeper','sun_travel','ribbon_host','ribbon_keeper','ribbon_travel','tangle_warden','tangle_scholar','tangle_travel','heart_matriarch','heart_archivist','heart_oracle','heart_travel','lapis_keeper','lapis_cartographer','lapis_warden','lapis_seer','lapis_travel','frostwake_captain','frostwake_surveyor','frostwake_bellkeeper','frostwake_skywatcher','frostwake_ribkeeper','frostwake_travel','cairn_warden','cairn_surveyor','cairn_stonesinger','cairn_grovekeeper','cairn_windseer','cairn_travel',...['sp','su','au','wi'].flatMap(k=>['year_'+k+'_keeper','year_'+k+'_travel'])]);
+  const withoutVillagers = meta => ({ ...meta, kinds: meta.kinds.filter(k => !OLD_VILLAGER_KINDS.has(k)) });
   const MOONWELL_KINDS = ['dew_moth','lumen_eel','rootbell','tideglass_heron','hourpetal_stag','moonskein_weaver'];
   if(SLIME.ember_firelord) SLIME.ember_firelord.scale=1.5;
   for (const e of CATHEDRAL_ENEMIES.filter(e => e.kind.startsWith('es_foe_'))) SLIME[e.kind].scale = e.artFrom === 'cf_eldmarr' ? 0.65 : 0.45;
@@ -3859,33 +3862,33 @@
   }
   function loadSunwardSprites() {
     if (sunwardSrc) return;
-    const kinds=[...SUNWARD_KINDS,'sun_miller','sun_keeper','sun_travel'];
-    if (stubOn()) { sunwardSrc=stubEnemies(kinds,{meadowhare:'#ca9',sunbacksnail:'#ac9',brushfox:'#d85',spadebadger:'#aab',honeyjaw:'#b86',wickerwarden:'#db9',sun_miller:'#8ab',sun_keeper:'#8a8',sun_travel:'#acb'}); return; }
-    return fetch('assets/sunward.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
+    const kinds=SUNWARD_KINDS;
+    if (stubOn()) { sunwardSrc=stubEnemies(kinds,{meadowhare:'#ca9',sunbacksnail:'#ac9',brushfox:'#d85',spadebadger:'#aab',honeyjaw:'#b86',wickerwarden:'#db9'}); return; }
+    return fetch('assets/sunward.txt').then(r=>r.ok?r.json():Promise.reject()).then(withoutVillagers).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
       const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/sunward_${k}.png`;
     }))).then(imgs=>{sunwardSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{sunwardSrc=null;});
   }
   function loadRibbonwildSprites() {
     if (ribbonwildSrc) return;
-    const kinds=[...RIBBONWILD_KINDS,'ribbon_host','ribbon_keeper','ribbon_travel'];
-    if (stubOn()) { ribbonwildSrc=stubEnemies(kinds,{ribbongecko:'#3cc',balloonbeetle:'#b7d',paintedmacaw:'#5bd',jesterling:'#e8a',paradegryphon:'#d9b',maskcolossus:'#ad9',ribbon_host:'#e8a',ribbon_keeper:'#a9d',ribbon_travel:'#7dc'}); return; }
-    return fetch('assets/ribbonwild.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
+    const kinds=RIBBONWILD_KINDS;
+    if (stubOn()) { ribbonwildSrc=stubEnemies(kinds,{ribbongecko:'#3cc',balloonbeetle:'#b7d',paintedmacaw:'#5bd',jesterling:'#e8a',paradegryphon:'#d9b',maskcolossus:'#ad9'}); return; }
+    return fetch('assets/ribbonwild.txt').then(r=>r.ok?r.json():Promise.reject()).then(withoutVillagers).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
       const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/ribbonwild_${k}.png`;
     }))).then(imgs=>{ribbonwildSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{ribbonwildSrc=null;});
   }
   function loadTanglecrownSprites() {
     if (tanglecrownSrc) return;
-    const kinds=[...TANGLECROWN_KINDS,'tangle_warden','tangle_scholar','tangle_travel'];
-    if (stubOn()) { tanglecrownSrc=stubEnemies(kinds,{orchidmantis:'#ae8',canopyglider:'#7cb',poolcaiman:'#7a9',drumgorilla:'#a87',jadeanaconda:'#4b9',crownjaguar:'#da7',tangle_warden:'#5a8',tangle_scholar:'#8aa',tangle_travel:'#8ca'}); return; }
-    return fetch('assets/tanglecrown.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
+    const kinds=TANGLECROWN_KINDS;
+    if (stubOn()) { tanglecrownSrc=stubEnemies(kinds,{orchidmantis:'#ae8',canopyglider:'#7cb',poolcaiman:'#7a9',drumgorilla:'#a87',jadeanaconda:'#4b9',crownjaguar:'#da7'}); return; }
+    return fetch('assets/tanglecrown.txt').then(r=>r.ok?r.json():Promise.reject()).then(withoutVillagers).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
       const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/tanglecrown_${k}.png`;
     }))).then(imgs=>{tanglecrownSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{tanglecrownSrc=null;});
   }
   function loadWorldheartSprites() {
     if (worldheartSrc) return;
-    const kinds=[...WORLDHEART_KINDS,'heart_matriarch','heart_archivist','heart_oracle','heart_travel'];
-    if (stubOn()) { worldheartSrc=stubEnemies(kinds,{sapbeetle:'#da9',lanternhornet:'#dd9',mosslemur:'#ad9',barkmimic:'#b98',heart_matriarch:'#9c8',heart_archivist:'#9cc',heart_oracle:'#9dc',heart_travel:'#cda'}); return; }
-    return fetch('assets/worldheart.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
+    const kinds=WORLDHEART_KINDS;
+    if (stubOn()) { worldheartSrc=stubEnemies(kinds,{sapbeetle:'#da9',lanternhornet:'#dd9',mosslemur:'#ad9',barkmimic:'#b98'}); return; }
+    return fetch('assets/worldheart.txt').then(r=>r.ok?r.json():Promise.reject()).then(withoutVillagers).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
       const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/worldheart_${k}.png`;
     }))).then(imgs=>{worldheartSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{worldheartSrc=null;});
   }
@@ -4010,25 +4013,25 @@
   }
   function loadLapisSprites() {
     if (lapisSrc) return;
-    const kinds=[...LAPIS_KINDS,'lapis_keeper','lapis_cartographer','lapis_warden','lapis_seer','lapis_travel'];
-    if (stubOn()) { lapisSrc=stubEnemies(kinds,{sandhopper:'#db9',dunefennec:'#eaa',glassscorpion:'#7bc',sunvulture:'#ca9',dunecolossus:'#da9',mirageroc:'#8bd',lapis_keeper:'#8bd',lapis_cartographer:'#bab',lapis_warden:'#da9',lapis_seer:'#9bd',lapis_travel:'#8cb'}); return; }
-    return fetch('assets/lapis.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
+    const kinds=LAPIS_KINDS;
+    if (stubOn()) { lapisSrc=stubEnemies(kinds,{sandhopper:'#db9',dunefennec:'#eaa',glassscorpion:'#7bc',sunvulture:'#ca9',dunecolossus:'#da9',mirageroc:'#8bd'}); return; }
+    return fetch('assets/lapis.txt').then(r=>r.ok?r.json():Promise.reject()).then(withoutVillagers).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
       const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/lapis_${k}.png`;
     }))).then(imgs=>{lapisSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{lapisSrc=null;});
   }
   function loadFrostwakeSprites() {
     if (frostwakeSrc) return;
-    const kinds=[...FROSTWAKE_KINDS,'frostwake_captain','frostwake_surveyor','frostwake_bellkeeper','frostwake_skywatcher','frostwake_ribkeeper','frostwake_travel'];
+    const kinds=FROSTWAKE_KINDS;
     if (stubOn()) { frostwakeSrc=stubEnemies(kinds,{snowhare:'#eef',iceotter:'#9ce',frostheron:'#def',glaciercrab:'#7bd',bellmammoth:'#cdf',auroramanta:'#8dc',crevasseleviathan:'#7ae'}); return; }
-    return fetch('assets/frostwake.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
+    return fetch('assets/frostwake.txt').then(r=>r.ok?r.json():Promise.reject()).then(withoutVillagers).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
       const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/frostwake_${k}.png`;
     }))).then(imgs=>{frostwakeSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{frostwakeSrc=null;});
   }
   function loadCairnSprites() {
     if (cairnSrc) return;
-    const kinds=[...CAIRN_KINDS,'cairn_warden','cairn_surveyor','cairn_stonesinger','cairn_grovekeeper','cairn_windseer','cairn_travel'];
+    const kinds=CAIRN_KINDS;
     if (stubOn()) { cairnSrc=stubEnemies(kinds,{screeferret:'#cba',stoneibex:'#ba9',slateraven:'#789',ridgeadder:'#9a8',cairnbehemoth:'#b9a',whitebarktitan:'#edc',stormcondor:'#8bb'}); return; }
-    return fetch('assets/cairn.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
+    return fetch('assets/cairn.txt').then(r=>r.ok?r.json():Promise.reject()).then(withoutVillagers).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
       const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/cairn_${k}.png`;
     }))).then(imgs=>{cairnSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{cairnSrc=null;});
   }
@@ -4059,9 +4062,9 @@
   }
   function loadYearSprites() {
     if (yearSrc) return;
-    const kinds=[...YEAR_KINDS,...['sp','su','au','wi'].flatMap(k=>['year_'+k+'_keeper','year_'+k+'_travel'])];
+    const kinds=YEAR_KINDS;
     if(stubOn()){yearSrc=stubEnemies(kinds,{});return;}
-    return fetch('assets/yearwheel.txt').then(r=>r.ok?r.json():Promise.reject()).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
+    return fetch('assets/yearwheel.txt').then(r=>r.ok?r.json():Promise.reject()).then(withoutVillagers).then(meta=>Promise.all(meta.kinds.map(k=>new Promise((res,rej)=>{
       const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=`assets/yearwheel_${k}.png?v=sm1`;
     }))).then(imgs=>{yearSrc={meta,img:Object.fromEntries(meta.kinds.map((k,n)=>[k,imgs[n]]))}; for (const k of meta.kinds) if (SLIME[k] && meta.tops?.[k]) SLIME[k].top = meta.tops[k];})).catch(()=>{yearSrc=null;});
   }

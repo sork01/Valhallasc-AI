@@ -26,12 +26,12 @@ async function call(name,args={}){const r=await client.callTool({name,arguments:
   await page.waitForFunction(()=>Online.connected&&Field.hero?.hp>0,null,{timeout:60000});
   // a new hero starts in Saltby (zone 0): the zone's sprites load only once the hero is in it, so teleport first
   await page.evaluate(()=>Online.send({type:'debug',ref:500,command:{op:'teleport',zone:23,x:210,y:241}}));
-  await page.waitForFunction(()=>Field.zone===23&&!!Field.worldheartSprites?.img.heart_oracle,null,{timeout:60000});
+  await page.waitForFunction(()=>Field.zone===23&&!!Field.worldheartSprites?.img.barkmimic,null,{timeout:60000});
   const data=await page.evaluate(()=>{const zones=Field._debug.zones,a=zones[23],b=zones[24],src=Field.worldheartSprites;return {count:zones.length,outer:a.name,inner:b.name,themes:[a.theme,b.theme],levels:[a.levels,b.levels],npcs:[a.npcs.length,b.npcs.length],quests:[a.quests.length,b.quests.length],enemies:a.slimes.length,seal:b.futureInstance,gates:[zones[22].portals.find(p=>p.id==='tangle_worldheart_gate'),a.portals.find(p=>p.id==='canopy_hollow_gate'),b.portals.find(p=>p.id==='hollow_canopy_gate')],kinds:src.meta.kinds,sizes:src.meta.kinds.map(k=>[src.img[k].naturalWidth,src.img[k].naturalHeight]),expected:src.meta.kinds.map(k=>{const f=src.meta.kindFrames?.[k]?.frame||src.meta.frame;return [f[0]*8,f[1]*5];}),art:['worldheart_trunk','hollow_arch','heartwood_core','heartwood_vault'].every(k=>!!City.art[k]),layout:WorldMap._layout.length,travel:a.npcs.find(n=>n.id==='travel_veyrroot')};});
   check(data.count===MAP.zones.length+1&&data.outer==='Veyrroot Canopy'&&data.inner==='Veyrroot Heartwood'&&data.themes.join(',')==='worldtree,heartwood','Outside and inside city maps load');
   check(data.levels[0].join(',')===OUTER.levels.join(',')&&data.levels[1].join(',')===INNER.levels.join(',')&&data.enemies===OUTER.slimes.length&&INNER.slimes.length===0,'The wild canopy keeps its encounters and the Heartwood has none');
   check(data.npcs[0]===OUTER.npcs.length&&data.npcs[1]===INNER.npcs.length&&data.quests.join(',')===`${OUTER.quests.length},${INNER.quests.length}`,'Every NPC and quest of both floors loads');
-  check(data.kinds.length===8&&(STUB||data.sizes.every(([w,h],i)=>w===data.expected[i][0]&&h===data.expected[i][1])),'Eight Veyrroot atlases load at their own native frames');
+  check(data.kinds.length===4&&(STUB||data.sizes.every(([w,h],i)=>w===data.expected[i][0]&&h===data.expected[i][1])),'Four Veyrroot enemy atlases load at their own native frames (the old villager frames are not loaded)');
   check(data.art&&data.layout>=29,'Living-tree art and world-map placements load');
   check(data.gates.every(Boolean)&&data.gates[0].to===23&&data.gates[1].to===24&&data.gates[2].to===23,'Jungle, canopy and hollow gates load');
   check(data.travel?.travelLinks.includes('travel_banyan')&&data.travel?.art==='heart_travel','Travel Master Lio has unique art and return service');

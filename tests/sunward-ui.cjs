@@ -41,7 +41,7 @@ async function call(name,args={}){const r=await client.callTool({name,arguments:
       travel:z.npcs.find(n=>n.id==='travel_millbridge'),miller:z.npcs.find(n=>n.id==='sun_miller'),keeper:z.npcs.find(n=>n.id==='sun_keeper'),trees:z.objects.filter(o=>['oak_tree','birch_tree','apple_tree','willow_tree'].includes(o.kind)).length};
   });
   check(data.count===MAP.zones.length+1&&data.name===SUN.name&&data.theme==='sunward'&&data.levels.join(',')===SUN.levels.join(','),`Zone 20 and levels load (${JSON.stringify({count:data.count,name:data.name,levels:data.levels})})`);
-  check(data.kinds.length===9&&(STUB||data.sizes.every(([w,h,ew,eh])=>w===ew&&h===eh)),'Six enemy and three NPC PixelFlow atlases load');
+  check(data.kinds.length===6&&(STUB||data.sizes.every(([w,h,ew,eh])=>w===ew&&h===eh)),'Six enemy atlases load (the old villager frames are not loaded)');
   check(data.art&&data.layout===MAP.zones.length+1&&data.legend&&data.trees>=170,`Real trees, mill, bridges and world map catalog load (${JSON.stringify({art:data.art,layout:data.layout,legend:data.legend,trees:data.trees})})`);
   check(data.npcs===SUN.npcs.length&&data.quests===SUN.quests.length&&data.spawns===SUN.slimes.length,`Camp, quest hub and encounters load (${JSON.stringify({npcs:data.npcs,quests:data.quests,spawns:data.spawns})})`);
   check(data.seal?.status==='open'&&data.seal?.name==='The Elder Hollow'&&data.gate?.to===20,'The Elder Hollow is open (futureInstance status) and Sunward Cut exists');

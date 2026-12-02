@@ -30,7 +30,7 @@ async function call(name,args={}){const r=await client.callTool({name,arguments:
   // counts come from the authored zone (world/map.txt, 2026-11-15 redesign: 33 people, 29 quests, 130 enemies), not a fixed number
   const MAP=JSON.parse(fs.readFileSync(path.join(root,'world/map.txt'),'utf8')).zones[24];
   check(data.npcs===MAP.npcs.length&&data.quests===MAP.quests.length&&data.enemies===MAP.slimes.length&&data.oases===3,`Oases, quest hub and encounters load (${data.npcs} people, ${data.quests} quests, ${data.enemies} enemies)`);
-  check(data.kinds.length===11&&(STUB||data.sizes.every(([w,h,ew,eh])=>w===ew&&h===eh)),'Eleven PixelFlow atlases load');
+  check(data.kinds.length===6&&(STUB||data.sizes.every(([w,h,ew,eh])=>w===ew&&h===eh)),'Six enemy atlases load (the old villager frames are not loaded)');
   check(data.art&&data.placed,'Desert scenery and the Lapis Erg world-map tile load');
   check(data.gates.every(Boolean)&&data.gates[0].to===25&&data.gates[1].to===23,'Reciprocal Sunroad gates load');
   check(data.travel?.travelLinks.includes('travel_veyrroot')&&data.travel?.art==='lapis_travel','Travel Master Nadir has unique art and return service');
