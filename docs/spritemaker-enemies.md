@@ -918,3 +918,26 @@ The ten Empty Seat shades (`es_foe_*`) that borrow Kettil's and Eldmarr's art dr
 atlas. `forge_slime_redraw.py` exports and verifies only the pinned sheets and refuses build/refresh. Editable sources: SpriteMaker
 `data/exports/forge-20261201/` (build kit in `build/`).
 
+## The Thousandfold Pavilion (2026-12-01, silent update)
+
+Owner: "do every NPC and enemy in the thousandfold pavillion", with sharp sprites. Six enemies of zone 31 in the shared
+`cathedral` bank (east only, the existing native 176×172 frame, anchor (88,164) and clip rates 6/10/12/10/8): Paper
+Foldling, Inkwing Moth, Silkguard, The Mirror Dancer, The Thousandfold Weaver and Sovereign of the Last Fold. The Inkwing
+Moth flies (at least 12 px above the floor in living keys). The torso and both arms of the Silkguard, Mirror Dancer and
+Sovereign face the way the head does. The zone has no boss helpers and no other kind borrows these six atlases. That
+makes 300 enemy sheets from 297 projects and 295 walk cycles.
+
+The art is drawn at the sharper dungeon resolution. Idle art, old → new in native pixels: Foldling 61×55→131×107, Moth
+61×42→127×106, Silkguard 39×65→71×133, Mirror Dancer 57×60→124×126, Weaver 66×43→149×113, Sovereign 52×69→109×156.
+
+**Draw scales (owner's choice, from an in-game picture of the three bosses).** At the bank's `stats × 0.72` rule the new
+Sovereign ran off the top of the screen. The owner chose lower scales for the bosses and for the regular Silkguard, which
+would otherwise have stood taller than the Mirror Dancer: Silkguard 1.30→1.0, Mirror Dancer 1.55→1.25, Weaver 1.58→1.25,
+Sovereign 1.98→1.35 (one line in `field.js`; stats and the server are unchanged). The Foldling (0.94) and Moth (1.04)
+keep their scales and so stand about 2 and 2.5 times taller on screen than before. `pavilion_slime_redraw.py` exports and
+verifies only the pinned sheets and refuses build/refresh; `pavilion-slime-art` runs the shared SpriteMaker contract.
+Editable sources, review page and size pictures: SpriteMaker `data/exports/thousandfold-20261201/` (build kit in
+`build/`).
+
+Known limits: a few mid-fall and corpse keys of the Silkguard and Weaver are clipped 3–4 px at the floor; the widest
+attack keys are compressed at the frame sides.

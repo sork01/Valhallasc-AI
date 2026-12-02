@@ -847,7 +847,8 @@
     "spritemaker_amber_dungeon_repair_38": "spr_mx570bte_c2xwt",
     "spritemaker_solstice_dungeon_repair_39": "spr_mx58ufmr_x0wjm",
     "spritemaker_chainedforge_cf_quartermaster": "spr_mx59a0h8_rq1mu",
-    "spritemaker_chainedforge_dungeon_repair_46": "spr_mx59a0ir_0uhe0"
+    "spritemaker_chainedforge_dungeon_repair_46": "spr_mx59a0ir_0uhe0",
+    "spritemaker_thousandfold_dungeon_repair_31": "spr_mx4raoon_pl42j"
   },
   "designs": {
     "sentinel": {
@@ -16926,6 +16927,24 @@
         "cloth2": "#b96e45",
         "cloth3": "#c48563"
       }
+    },
+    "spritemaker_thousandfold_dungeon_repair_31": {
+      "general": false,
+      "name": "Repair Smith",
+      "materials": {
+        "skin0": "#88664f",
+        "skin1": "#b48669",
+        "skin2": "#dca480",
+        "skin3": "#e3b699",
+        "hair0": "#35241c",
+        "hair1": "#4f3529",
+        "hair2": "#694737",
+        "hair3": "#967e73",
+        "cloth0": "#53321f",
+        "cloth1": "#824d30",
+        "cloth2": "#b96e45",
+        "cloth3": "#d9af99"
+      }
     }
   },
   "tops": {
@@ -17747,7 +17766,8 @@
     "spritemaker_amber_dungeon_repair_38": 73,
     "spritemaker_solstice_dungeon_repair_39": 73,
     "spritemaker_chainedforge_cf_quartermaster": 82,
-    "spritemaker_chainedforge_dungeon_repair_46": 73
+    "spritemaker_chainedforge_dungeon_repair_46": 73,
+    "spritemaker_thousandfold_dungeon_repair_31": 73
   },
   "bounds": {
     "sentinel": [
@@ -22663,6 +22683,12 @@
       17,
       72,
       91
+    ],
+    "spritemaker_thousandfold_dungeon_repair_31": [
+      18,
+      17,
+      76,
+      91
     ]
   },
   "sourceHistory": {
@@ -23359,7 +23385,8 @@
     "dungeon_repair_38": "spritemaker_amber_dungeon_repair_38",
     "dungeon_repair_39": "spritemaker_solstice_dungeon_repair_39",
     "cf_quartermaster": "spritemaker_chainedforge_cf_quartermaster",
-    "dungeon_repair_46": "spritemaker_chainedforge_dungeon_repair_46"
+    "dungeon_repair_46": "spritemaker_chainedforge_dungeon_repair_46",
+    "dungeon_repair_31": "spritemaker_thousandfold_dungeon_repair_31"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -26361,6 +26388,12 @@
       "updatedAt": "2026-12-01T22:15:41.876Z",
       "sourceSha256": "f26369d4605e8c5175b44c09f86eccab88604ca12c93c6a10fb4049aa5795234",
       "atlasSha256": "cf15645303f2a6e0ebca647498f69a9681263d6c81c84d49b9f728cfcf71a153"
+    },
+    "spritemaker_thousandfold_dungeon_repair_31": {
+      "id": "spr_mx4raoon_pl42j",
+      "updatedAt": "2026-12-01T13:52:20.107Z",
+      "sourceSha256": "cc126a9dadc41499694c363f1deff5d41bb9d304fc2fedb81b1796fc020b3791",
+      "atlasSha256": "dfc50f0482dfd16198ff3f8e7804badfd2a7b1c83558388975a28e0b6c0a0b6d"
     }
   }
 }

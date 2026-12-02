@@ -217,12 +217,12 @@
     "elder_gatekeeper": "spr_mx4qgakd_b5ueo",
     "elder_matron": "spr_mx4qgay1_4sesf",
     "elder_heart": "spr_mx4qgbbe_6868e",
-    "pavilion_foldling": "107b28b9962b908b",
-    "pavilion_inkmoth": "c37280112de1df35",
-    "pavilion_silkguard": "1db30dcf725667e9",
-    "pavilion_mirror": "8867bd430ecd5f49",
-    "pavilion_weaver": "35bc5b0dd748cc15",
-    "pavilion_sovereign": "2bf7746f04ea01e8",
+    "pavilion_foldling": "spr_mx4rak1h_duzvn",
+    "pavilion_inkmoth": "spr_mx4rakrj_0j109",
+    "pavilion_silkguard": "spr_mx4ralhm_ohait",
+    "pavilion_mirror": "spr_mx4ram63_aq9tg",
+    "pavilion_weaver": "spr_mx4ran0t_drrqd",
+    "pavilion_sovereign": "spr_mx4ranr8_bvg1g",
     "rain_crown_droplet": "spr_mx4upfkj_ya2dq",
     "rain_crown_oracle": "spr_mx4upg04_rkwsb",
     "rain_crown_guard": "spr_mx4upgcj_u72ux",
@@ -365,12 +365,12 @@
     "elder_gatekeeper": 136,
     "elder_matron": 142,
     "elder_heart": 134,
-    "pavilion_foldling": 55,
-    "pavilion_inkmoth": 73,
-    "pavilion_silkguard": 65,
-    "pavilion_mirror": 60,
-    "pavilion_weaver": 44,
-    "pavilion_sovereign": 69,
+    "pavilion_foldling": 109,
+    "pavilion_inkmoth": 129,
+    "pavilion_silkguard": 132,
+    "pavilion_mirror": 128,
+    "pavilion_weaver": 112,
+    "pavilion_sovereign": 157,
     "rain_crown_droplet": 121,
     "rain_crown_oracle": 120,
     "rain_crown_guard": 120,
@@ -2728,6 +2728,42 @@
       "updatedAt": "2026-12-02T05:39:30.219Z",
       "name": "Valhalla Eldmarr, the Ember-Lord — Chained Forge Redraw (176×172)",
       "variant": null
+    },
+    "pavilion_foldling": {
+      "id": "spr_mx4rak1h_duzvn",
+      "updatedAt": "2026-12-01T13:52:14.996Z",
+      "name": "Valhalla Paper Foldling — Pavilion Redraw (176×172)",
+      "variant": null
+    },
+    "pavilion_inkmoth": {
+      "id": "spr_mx4rakrj_0j109",
+      "updatedAt": "2026-12-01T13:52:15.933Z",
+      "name": "Valhalla Inkwing Moth — Pavilion Redraw (176×172)",
+      "variant": null
+    },
+    "pavilion_silkguard": {
+      "id": "spr_mx4ralhm_ohait",
+      "updatedAt": "2026-12-01T13:52:16.813Z",
+      "name": "Valhalla Silkguard — Pavilion Redraw (176×172)",
+      "variant": null
+    },
+    "pavilion_mirror": {
+      "id": "spr_mx4ram63_aq9tg",
+      "updatedAt": "2026-12-01T13:52:17.916Z",
+      "name": "Valhalla The Mirror Dancer — Pavilion Redraw (176×172)",
+      "variant": null
+    },
+    "pavilion_weaver": {
+      "id": "spr_mx4ran0t_drrqd",
+      "updatedAt": "2026-12-01T13:52:18.874Z",
+      "name": "Valhalla The Thousandfold Weaver — Pavilion Redraw (176×172)",
+      "variant": null
+    },
+    "pavilion_sovereign": {
+      "id": "spr_mx4ranr8_bvg1g",
+      "updatedAt": "2026-12-01T13:52:19.821Z",
+      "name": "Valhalla Sovereign of the Last Fold — Pavilion Redraw (176×172)",
+      "variant": null
     }
   },
   "walkCycles": {
@@ -2860,6 +2896,12 @@
     "cf_ragnhild": true,
     "cf_orm": true,
     "cf_hildr": true,
-    "cf_eldmarr": true
+    "cf_eldmarr": true,
+    "pavilion_foldling": true,
+    "pavilion_inkmoth": true,
+    "pavilion_silkguard": true,
+    "pavilion_mirror": true,
+    "pavilion_weaver": true,
+    "pavilion_sovereign": true
   }
 }

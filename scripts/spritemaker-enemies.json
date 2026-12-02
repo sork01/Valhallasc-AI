@@ -14964,6 +14964,312 @@
       },
       "walkCycle": true,
       "atlasSha256": "b6ba2e0f78f15dc2578dc56b5347726f3c20f340970ea11d5a283a8a0970a9e0"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "pavilion_foldling",
+      "atlas": "cathedral_pavilion_foldling.png",
+      "project": "spr_mx4rak1h_duzvn",
+      "variant": null,
+      "updatedAt": "2026-12-01T13:52:14.996Z",
+      "projectSha256": "a571b96e87058de1ea800408f7cf0f24979a5d53a9af027268a864050fc068c8",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "a51718a218b03776f4fa01e7b89ba7bd969112b4c9c1b601ffd0fee80dd02507"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "pavilion_inkmoth",
+      "atlas": "cathedral_pavilion_inkmoth.png",
+      "project": "spr_mx4rakrj_0j109",
+      "variant": null,
+      "updatedAt": "2026-12-01T13:52:15.933Z",
+      "projectSha256": "25ffa7a4cf62780b53fb7b39482c4059052e6a2966b6807a4dea9bb6d1b7e52f",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "20df0be8c20320a7bb34314a14c7df4d88aa13ddb50a1fdd0cc09a952080decc"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "pavilion_silkguard",
+      "atlas": "cathedral_pavilion_silkguard.png",
+      "project": "spr_mx4ralhm_ohait",
+      "variant": null,
+      "updatedAt": "2026-12-01T13:52:16.813Z",
+      "projectSha256": "37599eaa9e1eef5b3b96397e6307260b16371e05fcb7310d43942ff89fc26f58",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "2a11f8a54a27db2316279a709b3741a3f60f8bef4779f945e0c3812401ebf56a"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "pavilion_mirror",
+      "atlas": "cathedral_pavilion_mirror.png",
+      "project": "spr_mx4ram63_aq9tg",
+      "variant": null,
+      "updatedAt": "2026-12-01T13:52:17.916Z",
+      "projectSha256": "f249e7b410865f4d16f2c2872577f0378fb5412bb6560c609613eed8bb8335b0",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "e21fbf9772e9ec3dc69149a7cbc44d2bc8b2483584436bc3a77e1be471c9a2c6"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "pavilion_weaver",
+      "atlas": "cathedral_pavilion_weaver.png",
+      "project": "spr_mx4ran0t_drrqd",
+      "variant": null,
+      "updatedAt": "2026-12-01T13:52:18.874Z",
+      "projectSha256": "1f3d161343df82433a83adcb521a5619fb5ea2d80b9df3156a955adfcfb96a7b",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "56a654dc21286e8f11db17ec7e0353875666c4f77231055593eccfa35520a82e"
+    },
+    {
+      "bank": "cathedral",
+      "kind": "pavilion_sovereign",
+      "atlas": "cathedral_pavilion_sovereign.png",
+      "project": "spr_mx4ranr8_bvg1g",
+      "variant": null,
+      "updatedAt": "2026-12-01T13:52:19.821Z",
+      "projectSha256": "d67d33831bd49260b28a344586e3ca24ceb329faf6947226e60d0dd16a653024",
+      "frame": [
+        176,
+        172
+      ],
+      "anchor": [
+        88,
+        164
+      ],
+      "clips": {
+        "idle": {
+          "fps": 6,
+          "n": 6,
+          "row": 0,
+          "editorStart": 0
+        },
+        "walk": {
+          "fps": 10,
+          "n": 8,
+          "row": 1,
+          "editorStart": 6
+        },
+        "attack": {
+          "fps": 12,
+          "n": 8,
+          "row": 2,
+          "editorStart": 14
+        },
+        "hurt": {
+          "fps": 10,
+          "n": 4,
+          "row": 3,
+          "editorStart": 22
+        },
+        "die": {
+          "fps": 8,
+          "n": 8,
+          "row": 4,
+          "editorStart": 26
+        }
+      },
+      "walkCycle": true,
+      "atlasSha256": "264cb4795759c57463ef3e2b625e06a4062f01e296607a48ce96474bc17b10ad"
     }
   ]
 }

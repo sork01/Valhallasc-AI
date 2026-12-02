@@ -624,3 +624,12 @@ contract seal and a brass balance in her hand. The Repair Smith (`dungeon_repair
 sweatband, a scorched leather apron with a ragged ember hem, an anvil-and-tongs pack and a forge hammer. That makes 500
 designs and 689 placements. Editable source: SpriteMaker `data/exports/forge-npcs-20261201/`.
 
+## The Thousandfold Pavilion (2026-12-01, silent update)
+
+The dungeon's one person, its Repair Smith (`dungeon_repair_31`), has a **human** design of their own (the dungeon is
+dry): authored skin, brown hair, bald, no beard, the NPC cloth colour, a plum work apron with a folded paper-crane badge,
+a pocket of paste brush and slips, a bamboo back frame carrying an open fan and a furled lacquer parasol, a lacquer
+barrel mallet and a rose headband with a tiny paper crane. That makes 501 designs and 690 placements. The Pavilion
+keykeeper (`ribbon_keeper`) stands in the Ribbonwild and already has a drawing; `travel_pavilion` uses the shared Travel
+Master; the mailbox and Meeting Stone are not people. Editable source: SpriteMaker
+`data/exports/thousandfold-npcs-20261201/`.

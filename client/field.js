@@ -1396,6 +1396,8 @@
   for (const [kind, scale] of Object.entries({ amber_page: .8, amber_moth: .85, amber_sentinel: 1.1, amber_curator: 1.25, amber_chronicle: 1.6, amber_memory: 1.4, amber_cocoon: .95 })) SLIME[kind].scale = scale;
   // The Silent Solstice: its sharper art draws below stats x .72 so every kind fits the view (owner).
   for (const [kind, scale] of Object.entries({ solstice_flurry: 0.62, solstice_owl: 0.75, solstice_guard: 0.9, solstice_watcher: 1.15, solstice_harbinger: 1.15, solstice_heart: 1.35 })) SLIME[kind].scale = scale;
+  // The Pavilion's bosses and Silkguard draw below stats x .72, so their sharper art stays on screen (owner).
+  for (const [kind, scale] of Object.entries({ pavilion_silkguard: 1, pavilion_mirror: 1.25, pavilion_weaver: 1.25, pavilion_sovereign: 1.35 })) SLIME[kind].scale = scale;
   const VAULT_KINDS = ['thrall', 'archer', 'acolyte', 'gatewarden', 'choir', 'colossus', 'hollowking'], BOSS_KINDS = [...VAULT_KINDS.slice(3), 'tideglass_heron','hourpetal_stag','moonskein_weaver','moonwell_echo', ...CATHEDRAL_ENEMIES.filter(e => e.boss).map(e => e.kind)];
   // Grey at five levels below, green at equal level, yellow in between green and red (six above).
   const levelColor = (level, playerLevel = hero?.level || 1) => {
