@@ -56,7 +56,10 @@ this rule. Ordinary saves found on the island return to Greenmeadow.
 * Torvald the Quartermaster and Saga the Class Mentor: choose level 1–99, any of
   the five classes and common/green/blue/purple/orange gear. Each slot receives
   the highest available piece of the requested rarity at or below the level.
-  A rarity with no available pieces is refused. Two rings receive separate
+  A rarity with no available pieces is refused. Orange pieces all carry a source
+  (`orange_pool`, levels 10–99, six slots; `chained_forge`, level 99, class pieces
+  plus pants, necklace and accessory), so the filter accepts those two sources for
+  orange only; below level 10 orange is refused. Two rings receive separate
   instances. A new test character uses recommended attributes, retains the GM's
   race/gender and has no rebirth, alchemy or seasonal damage bonuses. GM golden
   equipment and its lethal-strike override are absent from test loadouts.
