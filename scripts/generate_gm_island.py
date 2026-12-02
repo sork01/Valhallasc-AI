@@ -24,6 +24,91 @@ TOWNS = [
 ]
 
 
+# Each village is dressed all year with its own season's kit. Pieces are client-only
+# (`islandDecor`, like the public cities' `seasonDecor`): no collision, no `season` tag,
+# so nothing here depends on the calendar. Midnight Quay's kit is new (client/newyear.js).
+KITS = {
+    'christmas': dict(wreath='christmasWreath', garland='christmasGarland', lights='christmasLights',
+                      lantern='christmasLantern', candles='christmasCandles',
+                      small=['christmasGifts', 'christmasSnowman'], tall='christmasTree', color='#d74848'),
+    'newyear': dict(wreath='newyearWreath', garland='newyearGarland', lights='newyearLights',
+                    lantern='newyearLantern', candles='newyearBalloons',
+                    small=['newyearBalloons', 'newyearLantern'], tall='newyearClock', color='#e0b84e'),
+    'halloween': dict(wreath='festivalWreath', garland='festivalWeb', lights='festivalBunting',
+                      lantern='festivalLantern', candles='festivalCandles',
+                      small=['festivalPumpkins', 'festivalCandles'], tall='festivalScarecrow', color='#d48b45'),
+    'solstice': dict(wreath='solsticeWreath', garland='solsticeGarland', lights='solsticeLights',
+                     lantern='solsticeLantern', candles='solsticeFlowers',
+                     small=['solsticeFlowers', 'solsticeTable'], tall='solsticeBirch', color='#e2ba5c'),
+    'easter': dict(wreath='easterWreath', garland='easterGarland', lights='easterLights',
+                   lantern='easterLantern', candles='easterCandles',
+                   small=['easterBasket', 'easterFlowers'], tall='easterEgg', color='#9bc78f'),
+    'valentine': dict(wreath='valentineWreath', garland='valentineGarland', lights='valentineLights',
+                      lantern='valentineLantern', candles='valentineCandles',
+                      small=['valentineRoses', 'valentineBouquet'], tall='valentineHeart', color='#e08aa0'),
+}
+COTTAGES = [(-13, -10), (13, -10), (-13, 11), (13, 11)]
+
+
+def decorate(z):
+    """Festival dressing for the six villages: facades, doorsteps, plaza ring, strings of
+    lights across the entry, and a distributed fill. Deterministic, uses no random state."""
+    decor, segments = [], [(a, b) for path in z['paths'] for a, b in zip(path, path[1:])]
+    solids = [o for o in z['objects'] if o['kind'] != 'gmi_target_pad']
+
+    def solid(x, y):
+        for o in solids:
+            if o.get('width'):
+                if abs(x-o['x']) < o['width']/2+1.0 and abs(y-o['y']) < o['depth']/2+1.0: return True
+            elif math.hypot(x-o['x'], y-o['y']) < o['r']+1.2: return True
+        return False
+
+    for season, name, tx, ty, _, _, _, _ in TOWNS:
+        kit = KITS[season]
+        mine = []
+
+        def inside(x, y): return abs(x-tx) < 19.2 and abs(y-ty) < 17.2
+
+        def free(x, y, gap=2.4, road=2.3):
+            return (inside(x, y) and not solid(x, y)
+                    and all(math.hypot(x-n['x'], y-n['y']) > 2.2 for n in z['npcs'])
+                    and all(math.hypot(x-p['x'], y-p['y']) > 6 for p in z['portals'])
+                    and min(distance((x, y), a, b) for a, b in segments) > road
+                    and all(math.hypot(x-d['x'], y-d['y']) > gap for d in mine if not d['z']))
+
+        def add(kind, x, y, h=0):
+            mine.append(dict(kind=kind, x=round(x, 2), y=round(y, 2), z=h, r=0, v=len(mine) % 3,
+                             color=kit['color'], town=season))
+
+        # Facades: the door wall of every cottage (+y side) wears a wreath and a garland.
+        for i, (dx, dy) in enumerate(COTTAGES):
+            cx, cy = tx+dx, ty+dy
+            add(kit['wreath'], cx, cy+2.2, 76)
+            add(kit['garland'], cx, cy+2.2, 118 if season != 'halloween' else 130)
+            for side in (-1, 1):
+                if free(cx+side*3.4, cy+3.2): add(kit['lantern'] if side < 0 else kit['small'][i % 2], cx+side*3.4, cy+3.2)
+        # The plaza: a ring of lamps round the centrepiece and strings of lights across it.
+        for k in range(8):
+            a = (k+.5)*math.pi/4
+            x, y = tx+8.6*math.cos(a), ty+8.6*math.sin(a)
+            if free(x, y, 2.0): add(kit['lantern'] if k % 2 else kit['candles'], x, y)
+        for dx, dy in ((0, -9.8), (0, 9.8), (-9.8, 0), (9.8, 0)):
+            if free(tx+dx, ty+dy, 2.0, 1.4): add(kit['lights'], tx+dx, ty+dy)
+        # The village entry (south): a gate of lights between two lamps.
+        add(kit['lights'], tx, ty+15.6)
+        for side in (-1, 1):
+            if free(tx+side*4.6, ty+15.2, 2.0, 1.6): add(kit['lantern'], tx+side*4.6, ty+15.2)
+        # Distributed fill, as in the public cities, cycling the kit so no two neighbours match.
+        order = [kit['small'][0], kit['lantern'], kit['tall'], kit['small'][1], kit['candles']]
+        step = 5.2
+        for row in range(7):
+            for col in range(8):
+                x, y = tx-18.2+col*step+(row % 2)*2.2, ty-15.6+row*step
+                if free(x, y, 3.4): add(order[(row*3+col) % len(order)], x, y)
+        decor += mine
+    return decor
+
+
 def distance(p, a, b):
     dx, dy = b[0] - a[0], b[1] - a[1]
     t = max(0, min(1, ((p[0]-a[0])*dx + (p[1]-a[1])*dy) / (dx*dx+dy*dy or 1)))
@@ -114,6 +199,7 @@ def build():
         if any(math.hypot(x-tx,y-ty)<29 for tx,ty in centres): continue
         town = min(TOWNS,key=lambda t:math.hypot(x-t[2],y-t[3]))
         obj(town[-1], x+.5,y+.5,.55)
+    z['islandDecor'] = decorate(z)
     validate(z)
     return z
 

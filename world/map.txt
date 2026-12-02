@@ -1653994,7 +1653994,2359 @@
             "y": 217
           }
         ]
-      }
+      },
+      "islandDecor": [
+        {
+          "kind": "christmasWreath",
+          "x": 132,
+          "y": 114.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasGarland",
+          "x": 132,
+          "y": 114.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLantern",
+          "x": 128.6,
+          "y": 115.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasWreath",
+          "x": 158,
+          "y": 114.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasGarland",
+          "x": 158,
+          "y": 114.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLantern",
+          "x": 154.6,
+          "y": 115.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasWreath",
+          "x": 132,
+          "y": 135.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasGarland",
+          "x": 132,
+          "y": 135.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasWreath",
+          "x": 158,
+          "y": 135.2,
+          "z": 76,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasGarland",
+          "x": 158,
+          "y": 135.2,
+          "z": 118,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasCandles",
+          "x": 152.95,
+          "y": 125.29,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLantern",
+          "x": 137.05,
+          "y": 125.29,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasCandles",
+          "x": 137.05,
+          "y": 118.71,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLantern",
+          "x": 141.71,
+          "y": 114.05,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasCandles",
+          "x": 148.29,
+          "y": 114.05,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLantern",
+          "x": 152.95,
+          "y": 118.71,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLights",
+          "x": 145,
+          "y": 112.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLights",
+          "x": 145,
+          "y": 131.8,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLights",
+          "x": 135.2,
+          "y": 122,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLights",
+          "x": 145,
+          "y": 137.6,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLantern",
+          "x": 149.6,
+          "y": 137.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLantern",
+          "x": 132.0,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasTree",
+          "x": 137.2,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasSnowman",
+          "x": 142.4,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasCandles",
+          "x": 147.6,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasGifts",
+          "x": 152.8,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLantern",
+          "x": 158.0,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasTree",
+          "x": 132.0,
+          "y": 116.8,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasTree",
+          "x": 158.0,
+          "y": 116.8,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasSnowman",
+          "x": 163.2,
+          "y": 116.8,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasCandles",
+          "x": 129.0,
+          "y": 122.0,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasLantern",
+          "x": 139.4,
+          "y": 122.0,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasTree",
+          "x": 126.8,
+          "y": 127.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasSnowman",
+          "x": 132.0,
+          "y": 127.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasSnowman",
+          "x": 158.0,
+          "y": 127.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasCandles",
+          "x": 163.2,
+          "y": 127.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasCandles",
+          "x": 132.0,
+          "y": 137.6,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "christmasCandles",
+          "x": 158.0,
+          "y": 137.6,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d74848",
+          "town": "christmas"
+        },
+        {
+          "kind": "newyearWreath",
+          "x": 260,
+          "y": 114.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearGarland",
+          "x": 260,
+          "y": 114.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 256.6,
+          "y": 115.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearWreath",
+          "x": 286,
+          "y": 114.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearGarland",
+          "x": 286,
+          "y": 114.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 282.6,
+          "y": 115.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearWreath",
+          "x": 260,
+          "y": 135.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearGarland",
+          "x": 260,
+          "y": 135.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearWreath",
+          "x": 286,
+          "y": 135.2,
+          "z": 76,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearGarland",
+          "x": 286,
+          "y": 135.2,
+          "z": 118,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 282.6,
+          "y": 136.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearBalloons",
+          "x": 280.95,
+          "y": 125.29,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 265.05,
+          "y": 125.29,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearBalloons",
+          "x": 265.05,
+          "y": 118.71,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 269.71,
+          "y": 114.05,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearBalloons",
+          "x": 276.29,
+          "y": 114.05,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 280.95,
+          "y": 118.71,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLights",
+          "x": 273,
+          "y": 112.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLights",
+          "x": 273,
+          "y": 131.8,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLights",
+          "x": 282.8,
+          "y": 122,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLights",
+          "x": 273,
+          "y": 137.6,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 268.4,
+          "y": 137.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 277.6,
+          "y": 137.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 260.0,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearClock",
+          "x": 265.2,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 270.4,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearBalloons",
+          "x": 275.6,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearBalloons",
+          "x": 280.8,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 286.0,
+          "y": 106.4,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearClock",
+          "x": 260.0,
+          "y": 116.8,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearClock",
+          "x": 286.0,
+          "y": 116.8,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 291.2,
+          "y": 116.8,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 277.8,
+          "y": 122.0,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearBalloons",
+          "x": 288.2,
+          "y": 122.0,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearClock",
+          "x": 254.8,
+          "y": 127.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 260.0,
+          "y": 127.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearLantern",
+          "x": 286.0,
+          "y": 127.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearBalloons",
+          "x": 291.2,
+          "y": 127.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearBalloons",
+          "x": 260.0,
+          "y": 137.6,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "newyearBalloons",
+          "x": 286.0,
+          "y": 137.6,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e0b84e",
+          "town": "newyear"
+        },
+        {
+          "kind": "festivalWreath",
+          "x": 302,
+          "y": 209.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalWeb",
+          "x": 302,
+          "y": 209.2,
+          "z": 130,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalLantern",
+          "x": 298.6,
+          "y": 210.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalWreath",
+          "x": 328,
+          "y": 209.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalWeb",
+          "x": 328,
+          "y": 209.2,
+          "z": 130,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalLantern",
+          "x": 324.6,
+          "y": 210.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalWreath",
+          "x": 302,
+          "y": 230.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalWeb",
+          "x": 302,
+          "y": 230.2,
+          "z": 130,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalWreath",
+          "x": 328,
+          "y": 230.2,
+          "z": 76,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalWeb",
+          "x": 328,
+          "y": 230.2,
+          "z": 130,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalLantern",
+          "x": 324.6,
+          "y": 231.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 322.95,
+          "y": 220.29,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalLantern",
+          "x": 318.29,
+          "y": 224.95,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 307.05,
+          "y": 213.71,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 318.29,
+          "y": 209.05,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalLantern",
+          "x": 322.95,
+          "y": 213.71,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalBunting",
+          "x": 315,
+          "y": 207.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalBunting",
+          "x": 315,
+          "y": 226.8,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalBunting",
+          "x": 305.2,
+          "y": 217,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalBunting",
+          "x": 324.8,
+          "y": 217,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalBunting",
+          "x": 315,
+          "y": 232.6,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalLantern",
+          "x": 310.4,
+          "y": 232.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalLantern",
+          "x": 319.6,
+          "y": 232.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalLantern",
+          "x": 302.0,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 312.4,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 317.6,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalPumpkins",
+          "x": 322.8,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalLantern",
+          "x": 328.0,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalScarecrow",
+          "x": 302.0,
+          "y": 211.8,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalScarecrow",
+          "x": 328.0,
+          "y": 211.8,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 333.2,
+          "y": 211.8,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 299.0,
+          "y": 217.0,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 319.8,
+          "y": 217.0,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalPumpkins",
+          "x": 330.2,
+          "y": 217.0,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 307.2,
+          "y": 222.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 328.0,
+          "y": 222.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 333.2,
+          "y": 222.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 302.0,
+          "y": 232.6,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "festivalCandles",
+          "x": 328.0,
+          "y": 232.6,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#d48b45",
+          "town": "halloween"
+        },
+        {
+          "kind": "solsticeWreath",
+          "x": 262,
+          "y": 294.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeGarland",
+          "x": 262,
+          "y": 294.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 258.6,
+          "y": 295.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeWreath",
+          "x": 288,
+          "y": 294.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeGarland",
+          "x": 288,
+          "y": 294.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 284.6,
+          "y": 295.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeWreath",
+          "x": 262,
+          "y": 315.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeGarland",
+          "x": 262,
+          "y": 315.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeWreath",
+          "x": 288,
+          "y": 315.2,
+          "z": 76,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeGarland",
+          "x": 288,
+          "y": 315.2,
+          "z": 118,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 284.6,
+          "y": 316.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeFlowers",
+          "x": 282.95,
+          "y": 305.29,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 278.29,
+          "y": 309.95,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeFlowers",
+          "x": 271.71,
+          "y": 309.95,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 267.05,
+          "y": 305.29,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeFlowers",
+          "x": 267.05,
+          "y": 298.71,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 271.71,
+          "y": 294.05,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 282.95,
+          "y": 298.71,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLights",
+          "x": 275,
+          "y": 292.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLights",
+          "x": 275,
+          "y": 311.8,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLights",
+          "x": 284.8,
+          "y": 302,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLights",
+          "x": 275,
+          "y": 317.6,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 270.4,
+          "y": 317.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 279.6,
+          "y": 317.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeBirch",
+          "x": 267.2,
+          "y": 286.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeTable",
+          "x": 272.4,
+          "y": 286.4,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeFlowers",
+          "x": 277.6,
+          "y": 286.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeLantern",
+          "x": 288.0,
+          "y": 286.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeBirch",
+          "x": 262.0,
+          "y": 296.8,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeBirch",
+          "x": 288.0,
+          "y": 296.8,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeTable",
+          "x": 293.2,
+          "y": 296.8,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeTable",
+          "x": 279.8,
+          "y": 302.0,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeFlowers",
+          "x": 290.2,
+          "y": 302.0,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeBirch",
+          "x": 256.8,
+          "y": 307.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeTable",
+          "x": 262.0,
+          "y": 307.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeTable",
+          "x": 288.0,
+          "y": 307.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeFlowers",
+          "x": 293.2,
+          "y": 307.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeFlowers",
+          "x": 262.0,
+          "y": 317.6,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "solsticeFlowers",
+          "x": 288.0,
+          "y": 317.6,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e2ba5c",
+          "town": "solstice"
+        },
+        {
+          "kind": "easterWreath",
+          "x": 132,
+          "y": 294.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterGarland",
+          "x": 132,
+          "y": 294.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 128.6,
+          "y": 295.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterWreath",
+          "x": 158,
+          "y": 294.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterGarland",
+          "x": 158,
+          "y": 294.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterWreath",
+          "x": 132,
+          "y": 315.2,
+          "z": 76,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterGarland",
+          "x": 132,
+          "y": 315.2,
+          "z": 118,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterWreath",
+          "x": 158,
+          "y": 315.2,
+          "z": 76,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterGarland",
+          "x": 158,
+          "y": 315.2,
+          "z": 118,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 154.6,
+          "y": 316.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterCandles",
+          "x": 152.95,
+          "y": 305.29,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 148.29,
+          "y": 309.95,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterCandles",
+          "x": 141.71,
+          "y": 309.95,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 137.05,
+          "y": 305.29,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterCandles",
+          "x": 137.05,
+          "y": 298.71,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterCandles",
+          "x": 148.29,
+          "y": 294.05,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 152.95,
+          "y": 298.71,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLights",
+          "x": 145,
+          "y": 292.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLights",
+          "x": 145,
+          "y": 311.8,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLights",
+          "x": 135.2,
+          "y": 302,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLights",
+          "x": 145,
+          "y": 317.6,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 140.4,
+          "y": 317.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 149.6,
+          "y": 317.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 132.0,
+          "y": 286.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterFlowers",
+          "x": 142.4,
+          "y": 286.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterCandles",
+          "x": 147.6,
+          "y": 286.4,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterBasket",
+          "x": 152.8,
+          "y": 286.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 158.0,
+          "y": 286.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterEgg",
+          "x": 132.0,
+          "y": 296.8,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterEgg",
+          "x": 158.0,
+          "y": 296.8,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterFlowers",
+          "x": 163.2,
+          "y": 296.8,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterCandles",
+          "x": 129.0,
+          "y": 302.0,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterLantern",
+          "x": 139.4,
+          "y": 302.0,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterEgg",
+          "x": 126.8,
+          "y": 307.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterFlowers",
+          "x": 132.0,
+          "y": 307.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterFlowers",
+          "x": 158.0,
+          "y": 307.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterCandles",
+          "x": 163.2,
+          "y": 307.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterCandles",
+          "x": 132.0,
+          "y": 317.6,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "easterCandles",
+          "x": 158.0,
+          "y": 317.6,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#9bc78f",
+          "town": "easter"
+        },
+        {
+          "kind": "valentineWreath",
+          "x": 93,
+          "y": 209.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineGarland",
+          "x": 93,
+          "y": 209.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 89.6,
+          "y": 210.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineWreath",
+          "x": 119,
+          "y": 209.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineGarland",
+          "x": 119,
+          "y": 209.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 115.6,
+          "y": 210.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineWreath",
+          "x": 93,
+          "y": 230.2,
+          "z": 76,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineGarland",
+          "x": 93,
+          "y": 230.2,
+          "z": 118,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineWreath",
+          "x": 119,
+          "y": 230.2,
+          "z": 76,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineGarland",
+          "x": 119,
+          "y": 230.2,
+          "z": 118,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 115.6,
+          "y": 231.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineCandles",
+          "x": 102.71,
+          "y": 224.95,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 98.05,
+          "y": 220.29,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineCandles",
+          "x": 98.05,
+          "y": 213.71,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 102.71,
+          "y": 209.05,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 113.95,
+          "y": 213.71,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLights",
+          "x": 106,
+          "y": 207.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLights",
+          "x": 106,
+          "y": 226.8,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLights",
+          "x": 96.2,
+          "y": 217,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLights",
+          "x": 115.8,
+          "y": 217,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLights",
+          "x": 106,
+          "y": 232.6,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 101.4,
+          "y": 232.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 110.6,
+          "y": 232.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 93.0,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineHeart",
+          "x": 98.2,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineBouquet",
+          "x": 103.4,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineCandles",
+          "x": 108.6,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 119.0,
+          "y": 201.4,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineHeart",
+          "x": 93.0,
+          "y": 211.8,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineHeart",
+          "x": 119.0,
+          "y": 211.8,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineBouquet",
+          "x": 124.2,
+          "y": 211.8,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineCandles",
+          "x": 90.0,
+          "y": 217.0,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineLantern",
+          "x": 100.4,
+          "y": 217.0,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineRoses",
+          "x": 121.2,
+          "y": 217.0,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineHeart",
+          "x": 87.8,
+          "y": 222.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineBouquet",
+          "x": 93.0,
+          "y": 222.2,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineHeart",
+          "x": 113.8,
+          "y": 222.2,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineBouquet",
+          "x": 119.0,
+          "y": 222.2,
+          "z": 0,
+          "r": 0,
+          "v": 1,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineCandles",
+          "x": 93.0,
+          "y": 232.6,
+          "z": 0,
+          "r": 0,
+          "v": 2,
+          "color": "#e08aa0",
+          "town": "valentine"
+        },
+        {
+          "kind": "valentineCandles",
+          "x": 119.0,
+          "y": 232.6,
+          "z": 0,
+          "r": 0,
+          "v": 0,
+          "color": "#e08aa0",
+          "town": "valentine"
+        }
+      ]
     }
   ],
   "crosses": [

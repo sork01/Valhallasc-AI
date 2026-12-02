@@ -37,6 +37,8 @@ async function newPlayer(cookie) {
   await context.addInitScript(() => { window.__valhallaTestSprites = !location.search.includes('real'); if (!localStorage.getItem('valhallasc.save.v1')) localStorage.setItem('valhallasc.save.v1', JSON.stringify({ lang: 'en', sound: false, char: null, draft: null })); });
   await context.addCookies([{ name: 'sso_session', value: cookie, url }]);
   const page = await context.newPage(); page.errors = [];
+  // MUTATE_SEASONAL=1 serves seasonal.js from before the island dressing (83a697bc), so the new assertions must fail.
+  if (process.env.MUTATE_SEASONAL) await page.route(/\/seasonal\.js/, route => route.fulfill({ contentType: 'text/javascript', body: require('node:child_process').execFileSync('git', ['show', '83a697bc:client/seasonal.js'], { cwd: root }).toString() }));
   page.on('pageerror', e => page.errors.push(e.message));
   await page.goto(url + (process.env.REAL_SPRITES ? '?real=1' : ''));
   return page;
@@ -109,7 +111,20 @@ const connected = page => page.waitForFunction(() => Online.connected && !!Field
       await page.evaluate(async season=>{const n=WORLD_MAP.zones[46].gmIsland.towns.find(t=>t.id===season);await GM.request({op:'teleport',zone:47,x:n.x+4,y:n.y-6});},town);
       await page.waitForTimeout(1200);await page.screenshot({path:path.join(dir,town+'.png')});
       check(true,`${town} village renders`);
+      // Dressed all year, whatever the calendar says: its own season's pieces, a dressed keeper, an undressed Spark Keeper (as in the public cities).
+      const dressing=await page.evaluate(season=>{
+        const zone=WORLD_MAP.zones[46],mine=Seasonal.decor(47).filter(d=>d.town===season),keeper=zone.npcs.find(n=>n.id==='gmi_host_'+season),spark=zone.npcs.find(n=>n.id==='gmi_travel_'+season);
+        const art=mine.filter(d=>!City.art[d.kind]).map(d=>d.kind);
+        const hero={x:zone.gmIsland.towns.find(t=>t.id===season).x,y:zone.gmIsland.towns.find(t=>t.id===season).y};
+        return {count:mine.length,missingArt:[...new Set(art)],village:Seasonal.villageOf?.(keeper),keeperTaller:Seasonal.headTop(keeper,100)>100,sparkSame:Seasonal.headTop(spark,100)===100,
+          fireworks:NewYear.fireworksPlan(47,hero,0,true,1440,900).length,calendarOn:Seasonal.active};
+      },town);
+      check(dressing.count>=30&&dressing.missingArt.length===0,`${town}: ${dressing.count} festival pieces, all with art (${dressing.missingArt})`);
+      check(dressing.village===town&&dressing.keeperTaller&&dressing.sparkSame,`${town}: keeper wears the season, Spark Keeper unchanged`);
+      check(town==='newyear'?dressing.fireworks>0:(dressing.calendarOn||dressing.fireworks===0),`${town}: fireworks only over Midnight Quay`);
     }
+    // Public cities stay calendar-gated: with no event running, Alderhaven has no festival dressing.
+    check(await page.evaluate(()=>Seasonal.active||(Seasonal.decor(0).length===0&&Seasonal.decor(4).length===0)),'public cities are not dressed out of season');
     await page.locator('#wm-open').click();check(await page.locator('#worldmap').isVisible(),'island detailed map opens');
     await page.screenshot({path:path.join(dir,'island-map.png')});await page.locator('#wm-close').click();
     }
