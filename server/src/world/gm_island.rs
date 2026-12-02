@@ -457,7 +457,13 @@ impl World {
                     i.kind == kind
                         && i.rarity == rarity
                         && i.required_level <= level
-                        && i.source.is_none()
+                        && (i.source.is_none()
+                            // Every orange piece has a source (the orange pool, or the raid at 99).
+                            || (rarity == "legendary"
+                                && matches!(
+                                    i.source.as_deref(),
+                                    Some("orange_pool" | "chained_forge")
+                                )))
                         && i.class.is_none_or(|c| c == class)
                 })
                 .max_by(|a, b| {

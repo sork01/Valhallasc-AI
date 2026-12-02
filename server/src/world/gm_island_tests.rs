@@ -280,6 +280,37 @@ fn gm_island_dummy_survives_extreme_damage_and_measures_the_normal_hit() {
 }
 
 #[test]
+fn gm_island_orange_loadouts_exist_for_every_class_from_level_10() {
+    let mut w = world();
+    let _rx = enter(&mut w);
+    for class in gauntlet::CLASSES {
+        for level in [10, 35, 60, 99] {
+            beside(&mut w, "gmi_quartermaster");
+            w.run_debug(
+                1,
+                command(
+                    "setup",
+                    Some("gmi_quartermaster"),
+                    Some(class),
+                    Some(level),
+                    Some("legendary"),
+                    None,
+                    None,
+                ),
+            )
+            .unwrap_or_else(|e| panic!("{class:?} level {level}: {e}"));
+            let c = &w.players[&1].character;
+            assert!(
+                c.equipment
+                    .values()
+                    .any(|id| item(id).unwrap().rarity == "legendary"),
+                "{class:?} level {level} wears no orange piece"
+            );
+        }
+    }
+}
+
+#[test]
 fn gm_island_all_class_loadouts_are_normal_and_original_character_survives_save() {
     let mut w = world();
     let _rx = enter(&mut w);
