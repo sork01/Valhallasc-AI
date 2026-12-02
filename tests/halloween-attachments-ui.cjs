@@ -42,12 +42,12 @@ const check=(v,s)=>{assert.ok(v,s);console.log(++checks+': '+s);};
      g.save();g.translate(160,260);Seasonal.drawNpc(g,n,t,NpcArt.top(n),talk);g.restore();g.ellipse=ell;
      frames++;if(!brim){bad.push({id:n.id,clip,step,why:'no brim'});continue;}
      let count=0;for(let y=Math.floor(brim.y-brim.ry);y<=Math.ceil(brim.y+brim.ry*2);y++)for(let x=Math.floor(brim.x-brim.rx*.5);x<=Math.ceil(brim.x+brim.rx*.5);x++)if(y>=0&&y<320&&x>=0&&x<320&&body[(y*320+x)*4+3])count++;
-     if(count<12)bad.push({id:n.id,clip,step,mirrored,count});
+     const brow=260+NpcArt.head(n,t,talk).brow,onBrow=brim.y<=brow&&brim.y>=brow-9;if(count<12||!onBrow)bad.push({id:n.id,clip,step,mirrored,count,brimY:brim.y-260,browY:brow-260});
     }
    }
    return{people:people.length,frames,bad:bad.slice(0,8)};
   });
-  check(result.bad.length===0,`City ${zone}: the witch hat overlaps the real head/headwear in ${result.frames} poses: ${JSON.stringify(result.bad)}`);frames+=result.frames;hats+=result.people;
+  check(result.bad.length===0,`City ${zone}: the witch hat overlaps the real head/headwear and sits just above the eyebrows in ${result.frames} poses: ${JSON.stringify(result.bad)}`);frames+=result.frames;hats+=result.people;
  }
  check(hats>=4&&frames>=100,`Hat hosts covered: ${hats} hosts, ${frames} poses`);
  check(errors.length===0,'No browser errors: '+errors.join('; '));console.log(`halloween-attachments-ui: ${checks} checks; ${w.runDir}`);

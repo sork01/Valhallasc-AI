@@ -154,25 +154,36 @@
           if (px[(y * w + x) * 4 + 3] > 100) { capL = Math.min(capL, x); capR = Math.max(capR, x); }
         }
         const capX = capR >= capL ? (capL + capR) / 2 - ax : cx - ax;
-        // Widest opaque span of the hair/headgear a few rows under the crown: a worn hat must cover it, not balance on top of it.
+        // The brow line: the first row of the face, from its top, with two or more dark pixels in its middle (eyebrows or eyes). A worn hat's brim sits just above it.
+        const faceTop = Math.min(...ys), faceBottom = Math.max(...ys), faceW = right - left + 1;
+        let brow = Math.round(faceTop + (faceBottom - faceTop) * .2);
+        for (let y = faceTop; y <= faceTop + (faceBottom - faceTop) * .6; y++) {
+          let dark = 0;
+          for (let x = Math.ceil(left + faceW * .22); x <= Math.floor(right - faceW * .22); x++) {
+            const i = (y * w + x) * 4;
+            if (px[i + 3] > 100 && px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11 < 95) dark++;
+          }
+          if (dark >= 2) { brow = y; break; }
+        }
+        // Widest opaque span of the hair/headgear at that line: the hat must cover it, not balance on it.
         let hairL = Infinity, hairR = -Infinity;
-        for (let y = crown + 2; y <= crown + 6; y++) for (let x = Math.max(0, Math.floor(cx - half * 3)); x <= Math.min(w - 1, Math.ceil(cx + half * 3)); x++) {
+        for (let y = brow - 1; y <= brow + 1; y++) for (let x = Math.max(0, Math.floor(cx - half * 2.7)); x <= Math.min(w - 1, Math.ceil(cx + half * 2.7)); x++) {
           if (px[(y * w + x) * 4 + 3] > 100) { hairL = Math.min(hairL, x); hairR = Math.max(hairR, x); }
         }
         const hair = hairR >= hairL ? (hairR - hairL + 1) / 2 : 0;
-        heads.set(key, { x: cx - ax, y: crown + 1 - ay, width: Math.max(10, (right - left + 1) / 2 + 1), collar: Math.max(...ys) + 2 - ay, top: capX, hair });
+        heads.set(key, { x: cx - ax, y: crown + 1 - ay, width: Math.max(10, (right - left + 1) / 2 + 1), collar: Math.max(...ys) + 2 - ay, top: capX, hair, brow: brow - ay });
       }
     }
     const socket = heads.get(key); if (!socket) return null;
     const scale = pose.m.scale * (n.look?.scale || 1);
-    let x = socket.x * scale * (pose.mirrored ? -1 : 1), y = socket.y * scale, collar = socket.collar * scale, topX = socket.top * scale * (pose.mirrored ? -1 : 1);
+    let x = socket.x * scale * (pose.mirrored ? -1 : 1), y = socket.y * scale, brow = socket.brow * scale, collar = socket.collar * scale, topX = socket.top * scale * (pose.mirrored ? -1 : 1);
     const sw = swimPose(n, t, pose, false);
     if (sw) {
       const py = -(pose.m.anchor[1] - sw.geo.waist) * scale, c = Math.cos(sw.angle), s = Math.sin(sw.angle), ry = y - py;
       const turnedX = x * c - ry * s, turnedY = py + x * s + ry * c, lift = sw.lift * (n.look?.scale || 1);
-      collar += turnedY - y - lift; topX = topX * c - ry * s; x = turnedX; y = turnedY - lift;
+      collar += turnedY - y - lift; brow = py + x * s + (brow - py) * c - lift; topX = topX * c - ry * s; x = turnedX; y = turnedY - lift;
     }
-    return { x, y, width: socket.width * scale, collar, top: topX, hair: socket.hair * scale, mirrored: !!pose.mirrored };
+    return { x, y, width: socket.width * scale, collar, top: topX, hair: socket.hair * scale, brow, mirrored: !!pose.mirrored };
   }
   window.NpcArt = { ready, draw, frame, head, top(n) { const a = art(n); return a && a.m.tops?.[a.art] ? (a.m.tops[a.art] * a.m.scale + 3 + (swimmer(n) ? LIFT : 0)) * (n.look?.scale || 1) : null; },
     readyFor(npcs) { return !!meta && npcs.every(n => { const a = art(n); return !a || !!source(a.key); }); },

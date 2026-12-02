@@ -86,14 +86,14 @@
     decor(zone){return zone===island&&island>0?areas[zone].islandDecor||[]:![0,4,9,17,24].includes(zone)?[]:halloween()?areas[zone]?.seasonDecor||[]:christmas()?areas[zone]?.christmasDecor||[]:easter()?areas[zone]?.easterDecor||[]:solstice()?areas[zone]?.solsticeDecor||[]:valentine()?areas[zone]?.valentineDecor||[]:[];},
     hat(n){return eligible(n)&&hosts.has(n.id);},
     headTop(n,base){const s=seasonOf(n),m=s&&dress[s]?.();if(m)return Math.max(base,m.headTop?.(n)||base);
-      const h=this.hat(n)&&window.NpcArt?.head?.(n,0),f=h&&window.Christmas?.fit?.(h);return f?Math.max(base,-h.y-f.sink+36*f.s):base+(this.hat(n)?28:0);},
+      const h=this.hat(n)&&window.NpcArt?.head?.(n,0),f=h&&window.Christmas?.fit?.(h);return f?Math.max(base,-f.hy+36*f.s):base+(this.hat(n)?28:0);},
     drawNpc(g,n,t,top,talk=false){
       const s=seasonOf(n);if(s===null)return;
       const m=dress[s]?.();if(m){m.drawNpc?.(g,n,t,top,talk);return;}
       if(s!=='halloween')return;
       const head=window.NpcArt?.head?.(n,t,talk);
       if(head){ // Bat bow at the collar and the witch hat sunk onto the real head, from the same socket Christmas uses.
-        const k=head.width/17,f=window.Christmas.fit(head),K=k*f.k,y=head.collar+4*k,hy=head.y+f.sink;
+        const k=head.width/17,f=window.Christmas.fit(head),K=k*f.k,y=head.collar+4*k,hy=f.hy;
         g.save();g.lineJoin='round';g.translate(head.x,0);g.fillStyle='#3a244a';g.strokeStyle='#1f1b32';g.lineWidth=2;
         for(const side of [-1,1]){g.beginPath();g.moveTo(0,y);g.lineTo(side*16*k,y-8*k);g.lineTo(side*12*k,y+7*k);g.closePath();g.fill();g.stroke();}
         ellipse(g,0,y,5*k,5*k,'#f1a23c');
