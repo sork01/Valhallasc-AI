@@ -20,7 +20,7 @@ const fresh = e => unchanged.get(e.design) !== e.projectSha256;
     for (const [key, value] of Object.entries(old[prop])) assert.deepEqual(meta[prop][key], value, 'Unrelated NPC ' + key);
   for (const file of ['world/map.txt', 'client/assets/npc.txt'])
     assert.equal(execFileSync('git', ['hash-object', file], { cwd: root, encoding: 'utf8' }).trim(), execFileSync('git', ['rev-parse', '37eab3fe:' + file], { cwd: root, encoding: 'utf8' }).trim(), file + ' unchanged');
-  assert.equal(catalog.entries.length, 518); assert.equal(Object.keys(meta.npcOverrides).length, 718);
+  assert.equal(catalog.entries.length, 530); assert.equal(Object.keys(meta.npcOverrides).length, 736);
   // 26 Greenmeadow, 14 Emberfall Crags, 14 Rimeveil, 16 Gloamfen, 45 Skaldholm, 26 Wyrdwood, 18 Bifrost Reach, 19 Ran's Deep, 35 Nacrehold, 16 Astralhollow, 14 Obsidian Orrery, 6 Moonspore Canopy, two Nornroot Barrow, two Shattered Span, two Drowned Longship, 24 Asterion, three Drowned Cathedral, thirteen Emberwake Caldera, fifteen Stormglass Flats, one Moonwell, fourteen Prismwaste, fourteen Cairnspine, fourteen Frostwake Shelf, fourteen Sunward Vale, fifteen Ribbonwild, sixteen Tanglecrown, 52 Veyrroot treefolk, thirty-five Yearwheel and one Undervault design;
   // the Travel Master, Spirit Guide and Fisher also serve the other zones (Rán's Deep and Nacrehold have their own merfolk Travel Masters).
   const world = read('world/map.txt'), expected = { 0: 33, 1: 23, 2: 23, 3: 25, 4: 47, 5: 1, 6: 37, 7: 27, 8: 26, 9: 36, 10: 1, 11: 1, 12: 1, 13: 25, 14: 23, 15: 23, 16: 9, 17: 27, 18: 1, 19: 24, 20: 23, 21: 26, 22: 27, 23: 25, 24: 35, 26: 23, 27: 23, 41: 2, 42: 2, 43: 2, 44: 2, 45: 24, 46: 2, 28: 50, 29: 1, 30: 1, 33: 1, 32: 1, 34: 1, 36: 1, 37: 1, 38: 1, 35: 1, 39: 1, 31: 1 };
@@ -737,6 +737,36 @@ const fresh = e => unchanged.get(e.design) !== e.projectSha256;
     assert.equal(shapes.size, 17, 'Lapis Erg: a costume each'); assert.equal(tools.size, 14, 'Lapis Erg: fourteen different tools'); assert(crowns.size >= 14, 'Lapis Erg: headwear and tool differ');
     for (const n of world.zones[24].npcs) {
       const key = n.id.startsWith('travel_') ? 'travel_master' : n.id.startsWith('fisher_') ? 'fisher' : n.id.startsWith('spirit_guide_') ? 'spirit' : null;
+      if (key) assert.equal(meta.npcOverrides[n.id], catalog.entries.find(e => e.key === key).design, n.id + ': shared design');
+    }
+  }
+  // GM Island (a GM-only zone; all human): twelve people with a drawing and a tool each. The six festival-village keepers wear
+  // their season (a different hat and hat colour each); the six island staff keep the role of their old figure. Skin and hair
+  // keep the identity of the old figure and cloth the NPC colour; only the ferryman wears a beard. The six Spark Keepers share the
+  // common Travel Master design. Every tool must really be drawn.
+  {
+    const isle = world.zones[46].npcs.filter(n => meta.npcOverrides[n.id] === 'spritemaker_' + n.id);
+    assert.equal(isle.length, 12); const tools = new Set(), shapes = new Set(), hats = new Set();
+    for (const n of isle) {
+      const e = catalog.entries.find(v => v.design === meta.npcOverrides[n.id]); assert(!e.swim, n.id + ': human');
+      const p = read('scripts/spritemaker-projects/' + e.project + '.json'), script = p.layers.find(l => l.id === 'npc_cel').script;
+      const made = JSON.parse(script.split('const N = ')[1].split(';\n')[0]);
+      const who = read('client/assets/npc.txt').npcs[n.id];
+      assert.equal(made.skin[2], who.identity.skin.toLowerCase(), n.id + ': identity skin'); assert.equal(made.hairRamp[2], who.identity.hair.toLowerCase(), n.id + ': identity hair'); assert.equal(made.cloth[2], who.color.toLowerCase(), n.id + ': NPC cloth colour');
+      assert.equal(!!made.beard, n.id === 'gmi_ferryman', n.id + ': beard only on the ferryman');
+      if (n.id.startsWith('gmi_host_')) hats.add(made.hat + '/' + made.hatRamp[2]);
+      tools.add(made.prop); shapes.add(JSON.stringify({ ...made, skin: 0, hairRamp: 0, cloth: 0, hatRamp: 0, apronRamp: 0 }));
+      if (!fresh(e)) continue;
+      const control = structuredClone(p), empty = script.replace('prop();hands();', 'hands();');
+      assert.notEqual(empty, script, e.key + ': prop call'); control.layers.find(l => l.id === 'npc_cel').script = empty;
+      const a = renderFrame(p, { clipId: 'idle', direction: 'S', frameIndex: 0, noCache: true }), b = renderFrame(control, { clipId: 'idle', direction: 'S', frameIndex: 0, noCache: true });
+      let drawn = 0;
+      for (let i = 0; i < 96 * 96 * 4; i += 4) if ([0, 1, 2, 3].some(k => a.rgba[i + k] !== b.rgba[i + k])) drawn++;
+      assert(drawn > 40, e.key + ': visible tool (' + drawn + ')');
+    }
+    assert.equal(shapes.size, 12, 'GM Island: a costume each'); assert.equal(tools.size, 12, 'GM Island: a tool each'); assert.equal(hats.size, 6, 'GM Island: each keeper wears their season');
+    for (const n of world.zones[46].npcs) {
+      const key = n.id.startsWith('gmi_travel_') ? 'travel_master' : null;
       if (key) assert.equal(meta.npcOverrides[n.id], catalog.entries.find(e => e.key === key).design, n.id + ': shared design');
     }
   }

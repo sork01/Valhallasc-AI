@@ -394,7 +394,13 @@
         "travel_wallwatch",
         "travel_eastwell",
         "travel_saltpan",
-        "travel_astro"
+        "travel_astro",
+        "gmi_travel_christmas",
+        "gmi_travel_newyear",
+        "gmi_travel_halloween",
+        "gmi_travel_solstice",
+        "gmi_travel_easter",
+        "gmi_travel_valentine"
       ],
       "materials": {
         "skin0": "#937a64",
@@ -432,7 +438,8 @@
         26,
         27,
         28,
-        45
+        45,
+        47
       ]
     },
     {
@@ -16343,6 +16350,366 @@
       "spirit": false,
       "zones": [
         25
+      ]
+    },
+    {
+      "key": "gmi_host_christmas",
+      "design": "spritemaker_gmi_host_christmas",
+      "project": "spr_mx5t2wlw_21uj1",
+      "name": "Hollyhaven Keeper",
+      "updatedAt": "2026-12-02T07:30:02.539Z",
+      "projectSha256": "665d442f9dddb8a2b590eb8fa6e039816450e24a530db7923a24591e417882bd",
+      "atlasRgbaSha256": "06714c8cbc2f8c8f2fbcaa5801d8feac9741c44076977f8cd307fb7a4f7400f6",
+      "npcIds": [
+        "gmi_host_christmas"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_host_newyear",
+      "design": "spritemaker_gmi_host_newyear",
+      "project": "spr_mx5t2wnk_ir8y8",
+      "name": "Midnight Quay Keeper",
+      "updatedAt": "2026-12-02T07:30:02.601Z",
+      "projectSha256": "fd6a975f1a8638849d13f0b777a6cf3d4c1236f8c340ad519575f00ec9098727",
+      "atlasRgbaSha256": "573edfb1f8a6d57cdc2cb14b050db6401b9b577c0a8a8d19007b717c0dfcc05c",
+      "npcIds": [
+        "gmi_host_newyear"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_host_halloween",
+      "design": "spritemaker_gmi_host_halloween",
+      "project": "spr_mx5t2wpk_ryiz5",
+      "name": "Pumpkin Hollow Keeper",
+      "updatedAt": "2026-12-02T07:30:02.680Z",
+      "projectSha256": "21874af384fa1eac8bc1dd4ac9823fc8b48e06e5d446c2a3c29e0066a8d3caf7",
+      "atlasRgbaSha256": "ec2914050418ebcce366aef1c6c8e3dce6a4499c60bfba1367c292d10ade6e26",
+      "npcIds": [
+        "gmi_host_halloween"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_host_solstice",
+      "design": "spritemaker_gmi_host_solstice",
+      "project": "spr_mx5t2wrl_troxq",
+      "name": "Sunribbon Keeper",
+      "updatedAt": "2026-12-02T07:30:02.743Z",
+      "projectSha256": "a3002db5845083eacfc83ba51973a93829e4d1211d538a224eb35110d5051f96",
+      "atlasRgbaSha256": "39cdc240e0664da632d41d52fd72438b21a4e1ea4542e6da02069618ba907333",
+      "npcIds": [
+        "gmi_host_solstice"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_host_easter",
+      "design": "spritemaker_gmi_host_easter",
+      "project": "spr_mx5t2wtb_zp1ff",
+      "name": "Blossombell Keeper",
+      "updatedAt": "2026-12-02T07:30:02.843Z",
+      "projectSha256": "5da67c87ba733d886e9f5211f6df4afe998c7bb5b16ef614a6c3a472ed132efb",
+      "atlasRgbaSha256": "0d34d4730d9e9f62846fbc7d39990b357b295b981220290df1d9ae170bed3f33",
+      "npcIds": [
+        "gmi_host_easter"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_host_valentine",
+      "design": "spritemaker_gmi_host_valentine",
+      "project": "spr_mx5t2wvz_5b6jt",
+      "name": "Roseheart Keeper",
+      "updatedAt": "2026-12-02T07:30:02.903Z",
+      "projectSha256": "f28059cc7c61b602205aba509f3bde4f40c2caf7242d811b766cd842b573aaa7",
+      "atlasRgbaSha256": "6fba39b8342dfc927adc5506b8af77b0f54c0f063a8cc557fee22be2504598d5",
+      "npcIds": [
+        "gmi_host_valentine"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_summoner",
+      "design": "spritemaker_gmi_summoner",
+      "project": "spr_mx5t2wxj_gxd27",
+      "name": "Edda the Summoner",
+      "updatedAt": "2026-12-02T07:30:02.959Z",
+      "projectSha256": "613694d911df218676e8ed0eba1e2ff964da6c39c53a8f74311e1998460f63b7",
+      "atlasRgbaSha256": "c0385ca8af95e0626b1ed6e407a5b365a7d8f6071836092a4d179129f1bced2d",
+      "npcIds": [
+        "gmi_summoner"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_quartermaster",
+      "design": "spritemaker_gmi_quartermaster",
+      "project": "spr_mx5t2wyy_xxzvy",
+      "name": "Torvald the Quartermaster",
+      "updatedAt": "2026-12-02T07:30:03.000Z",
+      "projectSha256": "9e36e8f921f0a777d9dcef2323bfec07a170b4fd9af579a491df54eada9eced9",
+      "atlasRgbaSha256": "4793a400dd1aa40fe0107665ab6793a5cf7abfd2d19e6fddf518cb0604182263",
+      "npcIds": [
+        "gmi_quartermaster"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#453328",
+        "hair1": "#684c3c",
+        "hair2": "#8a6550",
+        "hair3": "#ad9385",
+        "cloth0": "#4d3524",
+        "cloth1": "#785338",
+        "cloth2": "#ac7650",
+        "cloth3": "#d1b49f"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_mentor",
+      "design": "spritemaker_gmi_mentor",
+      "project": "spr_mx5t2x01_dxoqx",
+      "name": "Saga the Class Mentor",
+      "updatedAt": "2026-12-02T07:30:03.042Z",
+      "projectSha256": "f779a2f58b74e298016d029ba27e45e0d06bbd558931be7e10f2731ceb891fda",
+      "atlasRgbaSha256": "b48aa7183a0364e2b737f5f2b80aeffd04b7b3d385b307e7df374ffde5045bfb",
+      "npcIds": [
+        "gmi_mentor"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#757470",
+        "hair1": "#b0aea7",
+        "hair2": "#eae8df",
+        "hair3": "#f0efe9",
+        "cloth0": "#686662",
+        "cloth1": "#a29f99",
+        "cloth2": "#e7e3da",
+        "cloth3": "#f2f0eb"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_recruiter",
+      "design": "spritemaker_gmi_recruiter",
+      "project": "spr_mx5t2x1b_kkm5o",
+      "name": "Runa the Recruiter",
+      "updatedAt": "2026-12-02T07:30:03.090Z",
+      "projectSha256": "8323073594adff30b9b8700c132320e5a1fca1dc29ab06675121aea8ad443373",
+      "atlasRgbaSha256": "902004db9622fa9066630e059837ef494261a8d36108535f8a65327037309a2f",
+      "npcIds": [
+        "gmi_recruiter"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#2c3748",
+        "cloth1": "#45566f",
+        "cloth2": "#627b9f",
+        "cloth3": "#a9b6ca"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_trainer",
+      "design": "spritemaker_gmi_trainer",
+      "project": "spr_mx5t2x2g_s0nyf",
+      "name": "Bjorn the Trainer",
+      "updatedAt": "2026-12-02T07:30:03.128Z",
+      "projectSha256": "feeeed5c6e7cac9bd589949b983759c7f7f7ae9a6a5da0a635e119ba304032ed",
+      "atlasRgbaSha256": "6f9fbb654416d0cd1e4cb62070ef04494b4292a66217a4003f761b2b8a459822",
+      "npcIds": [
+        "gmi_trainer"
+      ],
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#2c3748",
+        "cloth1": "#45566f",
+        "cloth2": "#627b9f",
+        "cloth3": "#a9b6ca"
+      },
+      "spirit": false,
+      "zones": [
+        47
+      ]
+    },
+    {
+      "key": "gmi_ferryman",
+      "design": "spritemaker_gmi_ferryman",
+      "project": "spr_mx5t2x3i_hrn9b",
+      "name": "Isle Warden",
+      "updatedAt": "2026-12-02T07:30:03.165Z",
+      "projectSha256": "7574a539d32bad3d037cf5fcc1616efaaa44f7b549bd1f8f71627c02eb4f5b72",
+      "atlasRgbaSha256": "f6c0fb1768161a57ba21790ea24a12ed4d77fd5da9afe49e689ff61e3d1fa51b",
+      "npcIds": [
+        "gmi_ferryman"
+      ],
+      "materials": {
+        "skin0": "#77563f",
+        "skin1": "#9d7154",
+        "skin2": "#c08a66",
+        "skin3": "#cda185",
+        "hair0": "#6c6962",
+        "hair1": "#a29e93",
+        "hair2": "#d8d2c4",
+        "hair3": "#e4e0d6",
+        "cloth0": "#24313e",
+        "cloth1": "#374c61",
+        "cloth2": "#4f6d8a",
+        "cloth3": "#9eafbf"
+      },
+      "spirit": false,
+      "zones": [
+        47
       ]
     }
   ]

@@ -1,0 +1,28 @@
+{
+  "frame": [
+    128,
+    160
+  ],
+  "anchor": [
+    64,
+    154
+  ],
+  "clips": {
+    "idle": {
+      "row": 0,
+      "n": 6,
+      "fps": 6
+    },
+    "hurt": {
+      "row": 1,
+      "n": 4,
+      "fps": 10
+    }
+  },
+  "project": {
+    "id": "spr_mx5t6n1z_r4x9b",
+    "updatedAt": "2026-12-02T07:35:39.142Z",
+    "sourceSha256": "6ca3a635658656b22a7a8d3d5994b4ed743dbd06be4a503baff4a6d482b5fa7e"
+  },
+  "atlasRgbaSha256": "5c22ccee7a62a1598e4cddb476654367722a671116b5acc1623970a0ed6aefea"
+}

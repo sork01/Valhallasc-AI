@@ -65,7 +65,20 @@
   City.art.gmi_rail={box:[230,140,115,90],draw(g,o){const w=o.width||.4,d=o.depth||.4;K.prism(g,w,d,45,'#c3b48c','#827759','#534f48');}};
   City.art.gmi_pillar={box:[180,260,90,210],draw(g){K.prism(g,1.1,1.1,150,'#bfb8a3','#888480','#62626b');K.prism(g,1.6,1.6,15,'#e5cc88','#ab915e','#776c55');K.ellipse(g,0,-160,18,10,'#e9d892');}};
   City.art.gmi_target_pad={box:[190,100,95,50],ground:true,draw(g){K.ellipse(g,0,0,67,29,'#918167','#d5bc82',3);}};
+  // The Training Dummy is a pinned SpriteMaker sheet (assets/gmi_dummy.png, see docs/gm-island.md); until it has loaded, or if it
+  // cannot, the original canvas drawing below is used.
+  let dummyArt=null,dummyAsked=false;
+  function loadDummyArt(){
+    if(dummyAsked)return;dummyAsked=true;
+    Promise.all([fetch('assets/gmi_dummy.txt').then(r=>r.ok?r.json():Promise.reject()),new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='assets/gmi_dummy.png';})])
+      .then(([meta,img])=>{dummyArt={meta,img};}).catch(()=>{});
+  }
   function dummy(g,s,t){
+    loadDummyArt();
+    if(dummyArt){
+      const {meta,img}=dummyArt,[fw,fh]=meta.frame,hurt=s.hurtT>0,c=meta.clips[hurt?'hurt':'idle'],f=Math.floor(Math.max(0,t)*c.fps)%c.n;
+      g.drawImage(img,f*fw,c.row*fh,fw,fh,-meta.anchor[0],-meta.anchor[1],fw,fh);return;
+    }
     const sway=s.hurtT>0?Math.sin(t*35)*3:0;
     g.save();g.translate(sway,0);
     K.prism(g,1.1,.8,12,'#ac9771','#776649','#544838');

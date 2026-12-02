@@ -1,0 +1,25 @@
+{
+  "project": "spr_mx5t6n1z_r4x9b",
+  "updatedAt": "2026-12-02T07:35:39.142Z",
+  "projectSha256": "6ca3a635658656b22a7a8d3d5994b4ed743dbd06be4a503baff4a6d482b5fa7e",
+  "frame": [
+    128,
+    160
+  ],
+  "anchor": [
+    64,
+    154
+  ],
+  "clips": {
+    "idle": {
+      "row": 0,
+      "n": 6,
+      "fps": 6
+    },
+    "hurt": {
+      "row": 1,
+      "n": 4,
+      "fps": 10
+    }
+  }
+}

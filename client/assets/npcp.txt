@@ -865,7 +865,19 @@
     "spritemaker_lapis_lp_sp_trader": "spr_mx5rfdpg_o89ue",
     "spritemaker_lapis_lp_ew_karim": "spr_mx5rfdqb_3c2qz",
     "spritemaker_lapis_lp_ew_lunet": "spr_mx5rfdr8_oqg0i",
-    "spritemaker_lapis_lp_ew_trader": "spr_mx5rfds0_fyfiv"
+    "spritemaker_lapis_lp_ew_trader": "spr_mx5rfds0_fyfiv",
+    "spritemaker_gmi_host_christmas": "spr_mx5t2wlw_21uj1",
+    "spritemaker_gmi_host_newyear": "spr_mx5t2wnk_ir8y8",
+    "spritemaker_gmi_host_halloween": "spr_mx5t2wpk_ryiz5",
+    "spritemaker_gmi_host_solstice": "spr_mx5t2wrl_troxq",
+    "spritemaker_gmi_host_easter": "spr_mx5t2wtb_zp1ff",
+    "spritemaker_gmi_host_valentine": "spr_mx5t2wvz_5b6jt",
+    "spritemaker_gmi_summoner": "spr_mx5t2wxj_gxd27",
+    "spritemaker_gmi_quartermaster": "spr_mx5t2wyy_xxzvy",
+    "spritemaker_gmi_mentor": "spr_mx5t2x01_dxoqx",
+    "spritemaker_gmi_recruiter": "spr_mx5t2x1b_kkm5o",
+    "spritemaker_gmi_trainer": "spr_mx5t2x2g_s0nyf",
+    "spritemaker_gmi_ferryman": "spr_mx5t2x3i_hrn9b"
   },
   "designs": {
     "sentinel": {
@@ -17268,6 +17280,222 @@
         "cloth2": "#b7e5dc",
         "cloth3": "#d7f1ec"
       }
+    },
+    "spritemaker_gmi_host_christmas": {
+      "general": false,
+      "name": "Hollyhaven Keeper",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      }
+    },
+    "spritemaker_gmi_host_newyear": {
+      "general": false,
+      "name": "Midnight Quay Keeper",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      }
+    },
+    "spritemaker_gmi_host_halloween": {
+      "general": false,
+      "name": "Pumpkin Hollow Keeper",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      }
+    },
+    "spritemaker_gmi_host_solstice": {
+      "general": false,
+      "name": "Sunribbon Keeper",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      }
+    },
+    "spritemaker_gmi_host_easter": {
+      "general": false,
+      "name": "Blossombell Keeper",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      }
+    },
+    "spritemaker_gmi_host_valentine": {
+      "general": false,
+      "name": "Roseheart Keeper",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      }
+    },
+    "spritemaker_gmi_summoner": {
+      "general": false,
+      "name": "Edda the Summoner",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#72777a",
+        "hair1": "#abb2b7",
+        "hair2": "#e4edf4",
+        "hair3": "#ecf2f7",
+        "cloth0": "#34615e",
+        "cloth1": "#519792",
+        "cloth2": "#74d7d0",
+        "cloth3": "#b3e9e5"
+      }
+    },
+    "spritemaker_gmi_quartermaster": {
+      "general": false,
+      "name": "Torvald the Quartermaster",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#453328",
+        "hair1": "#684c3c",
+        "hair2": "#8a6550",
+        "hair3": "#ad9385",
+        "cloth0": "#4d3524",
+        "cloth1": "#785338",
+        "cloth2": "#ac7650",
+        "cloth3": "#d1b49f"
+      }
+    },
+    "spritemaker_gmi_mentor": {
+      "general": false,
+      "name": "Saga the Class Mentor",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#757470",
+        "hair1": "#b0aea7",
+        "hair2": "#eae8df",
+        "hair3": "#f0efe9",
+        "cloth0": "#686662",
+        "cloth1": "#a29f99",
+        "cloth2": "#e7e3da",
+        "cloth3": "#f2f0eb"
+      }
+    },
+    "spritemaker_gmi_recruiter": {
+      "general": false,
+      "name": "Runa the Recruiter",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#2c3748",
+        "cloth1": "#45566f",
+        "cloth2": "#627b9f",
+        "cloth3": "#a9b6ca"
+      }
+    },
+    "spritemaker_gmi_trainer": {
+      "general": false,
+      "name": "Bjorn the Trainer",
+      "materials": {
+        "skin0": "#937a64",
+        "skin1": "#c2a284",
+        "skin2": "#edc5a1",
+        "skin3": "#f1d1b4",
+        "hair0": "#3b2c21",
+        "hair1": "#584231",
+        "hair2": "#755841",
+        "hair3": "#9e8a7a",
+        "cloth0": "#2c3748",
+        "cloth1": "#45566f",
+        "cloth2": "#627b9f",
+        "cloth3": "#a9b6ca"
+      }
+    },
+    "spritemaker_gmi_ferryman": {
+      "general": false,
+      "name": "Isle Warden",
+      "materials": {
+        "skin0": "#77563f",
+        "skin1": "#9d7154",
+        "skin2": "#c08a66",
+        "skin3": "#cda185",
+        "hair0": "#6c6962",
+        "hair1": "#a29e93",
+        "hair2": "#d8d2c4",
+        "hair3": "#e4e0d6",
+        "cloth0": "#24313e",
+        "cloth1": "#374c61",
+        "cloth2": "#4f6d8a",
+        "cloth3": "#9eafbf"
+      }
     }
   },
   "tops": {
@@ -18107,7 +18335,19 @@
     "spritemaker_lapis_lp_sp_trader": 73,
     "spritemaker_lapis_lp_ew_karim": 89,
     "spritemaker_lapis_lp_ew_lunet": 72,
-    "spritemaker_lapis_lp_ew_trader": 73
+    "spritemaker_lapis_lp_ew_trader": 73,
+    "spritemaker_gmi_host_christmas": 82,
+    "spritemaker_gmi_host_newyear": 74,
+    "spritemaker_gmi_host_halloween": 82,
+    "spritemaker_gmi_host_solstice": 78,
+    "spritemaker_gmi_host_easter": 77,
+    "spritemaker_gmi_host_valentine": 75,
+    "spritemaker_gmi_summoner": 82,
+    "spritemaker_gmi_quartermaster": 71,
+    "spritemaker_gmi_mentor": 74,
+    "spritemaker_gmi_recruiter": 86,
+    "spritemaker_gmi_trainer": 74,
+    "spritemaker_gmi_ferryman": 86
   },
   "bounds": {
     "sentinel": [
@@ -23131,6 +23371,78 @@
       17,
       65,
       91
+    ],
+    "spritemaker_gmi_host_christmas": [
+      29,
+      8,
+      68,
+      91
+    ],
+    "spritemaker_gmi_host_newyear": [
+      29,
+      16,
+      77,
+      91
+    ],
+    "spritemaker_gmi_host_halloween": [
+      29,
+      8,
+      67,
+      91
+    ],
+    "spritemaker_gmi_host_solstice": [
+      31,
+      12,
+      65,
+      91
+    ],
+    "spritemaker_gmi_host_easter": [
+      29,
+      13,
+      72,
+      91
+    ],
+    "spritemaker_gmi_host_valentine": [
+      29,
+      15,
+      71,
+      91
+    ],
+    "spritemaker_gmi_summoner": [
+      31,
+      8,
+      65,
+      91
+    ],
+    "spritemaker_gmi_quartermaster": [
+      31,
+      19,
+      65,
+      91
+    ],
+    "spritemaker_gmi_mentor": [
+      29,
+      16,
+      69,
+      91
+    ],
+    "spritemaker_gmi_recruiter": [
+      29,
+      4,
+      72,
+      91
+    ],
+    "spritemaker_gmi_trainer": [
+      26,
+      16,
+      74,
+      91
+    ],
+    "spritemaker_gmi_ferryman": [
+      29,
+      4,
+      68,
+      91
     ]
   },
   "sourceHistory": {
@@ -23856,7 +24168,25 @@
     "lp_sp_trader": "spritemaker_lapis_lp_sp_trader",
     "lp_ew_karim": "spritemaker_lapis_lp_ew_karim",
     "lp_ew_lunet": "spritemaker_lapis_lp_ew_lunet",
-    "lp_ew_trader": "spritemaker_lapis_lp_ew_trader"
+    "lp_ew_trader": "spritemaker_lapis_lp_ew_trader",
+    "gmi_travel_christmas": "spritemaker_meadow_travel_master",
+    "gmi_travel_newyear": "spritemaker_meadow_travel_master",
+    "gmi_travel_halloween": "spritemaker_meadow_travel_master",
+    "gmi_travel_solstice": "spritemaker_meadow_travel_master",
+    "gmi_travel_easter": "spritemaker_meadow_travel_master",
+    "gmi_travel_valentine": "spritemaker_meadow_travel_master",
+    "gmi_host_christmas": "spritemaker_gmi_host_christmas",
+    "gmi_host_newyear": "spritemaker_gmi_host_newyear",
+    "gmi_host_halloween": "spritemaker_gmi_host_halloween",
+    "gmi_host_solstice": "spritemaker_gmi_host_solstice",
+    "gmi_host_easter": "spritemaker_gmi_host_easter",
+    "gmi_host_valentine": "spritemaker_gmi_host_valentine",
+    "gmi_summoner": "spritemaker_gmi_summoner",
+    "gmi_quartermaster": "spritemaker_gmi_quartermaster",
+    "gmi_mentor": "spritemaker_gmi_mentor",
+    "gmi_recruiter": "spritemaker_gmi_recruiter",
+    "gmi_trainer": "spritemaker_gmi_trainer",
+    "gmi_ferryman": "spritemaker_gmi_ferryman"
   },
   "spritemakerProjects": {
     "spritemaker_meadow_gatekeeper": {
@@ -26966,6 +27296,78 @@
       "updatedAt": "2026-12-02T06:43:45.422Z",
       "sourceSha256": "bacbaf671f1461464c161cbc4a90017584b2a7f1745acb2634f850cabc5f6f2f",
       "atlasSha256": "0eb3669c692225f3cb863023aad95e61df0fd740587e4d6f993e64c1bf242074"
+    },
+    "spritemaker_gmi_host_christmas": {
+      "id": "spr_mx5t2wlw_21uj1",
+      "updatedAt": "2026-12-02T07:30:02.539Z",
+      "sourceSha256": "665d442f9dddb8a2b590eb8fa6e039816450e24a530db7923a24591e417882bd",
+      "atlasSha256": "2d136c9106a5ac62515dd34fecbf77ff5761466e74e0adbba62355f8bbd7f387"
+    },
+    "spritemaker_gmi_host_newyear": {
+      "id": "spr_mx5t2wnk_ir8y8",
+      "updatedAt": "2026-12-02T07:30:02.601Z",
+      "sourceSha256": "fd6a975f1a8638849d13f0b777a6cf3d4c1236f8c340ad519575f00ec9098727",
+      "atlasSha256": "65c6194cd109cde9bbb743198e861a435cff465a507dde5c51a51098befb1d8d"
+    },
+    "spritemaker_gmi_host_halloween": {
+      "id": "spr_mx5t2wpk_ryiz5",
+      "updatedAt": "2026-12-02T07:30:02.680Z",
+      "sourceSha256": "21874af384fa1eac8bc1dd4ac9823fc8b48e06e5d446c2a3c29e0066a8d3caf7",
+      "atlasSha256": "287bfbeef55d60c532b5ca1b556e1344d1473633ce32243987136bd93f8fde11"
+    },
+    "spritemaker_gmi_host_solstice": {
+      "id": "spr_mx5t2wrl_troxq",
+      "updatedAt": "2026-12-02T07:30:02.743Z",
+      "sourceSha256": "a3002db5845083eacfc83ba51973a93829e4d1211d538a224eb35110d5051f96",
+      "atlasSha256": "3452bf71f40c18256179ae6b233bda8efa1b9fc879145d1b3a8d39e31f5d888f"
+    },
+    "spritemaker_gmi_host_easter": {
+      "id": "spr_mx5t2wtb_zp1ff",
+      "updatedAt": "2026-12-02T07:30:02.843Z",
+      "sourceSha256": "5da67c87ba733d886e9f5211f6df4afe998c7bb5b16ef614a6c3a472ed132efb",
+      "atlasSha256": "7e5220e0db7de4319aaca4dae9070a5443e657e950622932a7a79010a6656bb2"
+    },
+    "spritemaker_gmi_host_valentine": {
+      "id": "spr_mx5t2wvz_5b6jt",
+      "updatedAt": "2026-12-02T07:30:02.903Z",
+      "sourceSha256": "f28059cc7c61b602205aba509f3bde4f40c2caf7242d811b766cd842b573aaa7",
+      "atlasSha256": "e774f73dd04dae312bf993ef5c0425b2fcdd8eeeccc97259d378785ccd91de14"
+    },
+    "spritemaker_gmi_summoner": {
+      "id": "spr_mx5t2wxj_gxd27",
+      "updatedAt": "2026-12-02T07:30:02.959Z",
+      "sourceSha256": "613694d911df218676e8ed0eba1e2ff964da6c39c53a8f74311e1998460f63b7",
+      "atlasSha256": "42938092c7073b003513270cbdb06837bbc8430c502e18919bced696764f97e3"
+    },
+    "spritemaker_gmi_quartermaster": {
+      "id": "spr_mx5t2wyy_xxzvy",
+      "updatedAt": "2026-12-02T07:30:03.000Z",
+      "sourceSha256": "9e36e8f921f0a777d9dcef2323bfec07a170b4fd9af579a491df54eada9eced9",
+      "atlasSha256": "83b54318b38d74e61c960a898f651dc73c731ea8506bcc205f6ec7b4358774a6"
+    },
+    "spritemaker_gmi_mentor": {
+      "id": "spr_mx5t2x01_dxoqx",
+      "updatedAt": "2026-12-02T07:30:03.042Z",
+      "sourceSha256": "f779a2f58b74e298016d029ba27e45e0d06bbd558931be7e10f2731ceb891fda",
+      "atlasSha256": "7d7a8b38d6ca33adbe4bbdc2f759fb9c291b498ffa96c854460d53a90bab7c98"
+    },
+    "spritemaker_gmi_recruiter": {
+      "id": "spr_mx5t2x1b_kkm5o",
+      "updatedAt": "2026-12-02T07:30:03.090Z",
+      "sourceSha256": "8323073594adff30b9b8700c132320e5a1fca1dc29ab06675121aea8ad443373",
+      "atlasSha256": "5fb2db34ec73751e8079d6620d14b09e16e9b3f7b9b257c5e3c0acb3ed6f7d14"
+    },
+    "spritemaker_gmi_trainer": {
+      "id": "spr_mx5t2x2g_s0nyf",
+      "updatedAt": "2026-12-02T07:30:03.128Z",
+      "sourceSha256": "feeeed5c6e7cac9bd589949b983759c7f7f7ae9a6a5da0a635e119ba304032ed",
+      "atlasSha256": "992db3d02b07a579ea24e8e4333bc77ef09abb2b6332d11c9a7ae9027d8ee7b0"
+    },
+    "spritemaker_gmi_ferryman": {
+      "id": "spr_mx5t2x3i_hrn9b",
+      "updatedAt": "2026-12-02T07:30:03.165Z",
+      "sourceSha256": "7574a539d32bad3d037cf5fcc1616efaaa44f7b549bd1f8f71627c02eb4f5b72",
+      "atlasSha256": "87e828fa755e789c5f45fb24fc5f982c6e5ff3b128fa8de783e286abe7b7eecb"
     }
   }
 }

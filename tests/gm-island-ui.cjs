@@ -91,6 +91,13 @@ const connected = page => page.waitForFunction(() => Online.connected && !!Field
       check(true,'real GM sprite and all island NPC atlases finish loading');
       check((await page.locator('#world-weather').innerText()).includes('Clear'),'island weather HUD reports clear outdoor weather');
       check(await page.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=96;return Field.drawTargetPortrait({kind:'gmi_dummy'},c);}), 'dummy target portrait finishes drawing');
+      check(await page.evaluate(async()=>{
+        const draw=()=>{const c=document.createElement('canvas');c.width=128;c.height=160;const g=c.getContext('2d');g.translate(64,154);GMIsland.dummy(g,{hurtT:0},0);return g.getImageData(0,0,128,160).data;};
+        draw();await new Promise(r=>setTimeout(r,1000));const a=draw();
+        const im=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.src='assets/gmi_dummy.png';});
+        const e=document.createElement('canvas');e.width=128;e.height=160;e.getContext('2d').drawImage(im,0,0,128,160,0,0,128,160);const b=e.getContext('2d').getImageData(0,0,128,160).data;
+        for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return a.some((v,i)=>i%4===3&&v>0);
+      }), 'the Training Dummy draws its SpriteMaker sheet');
       await page.evaluate(()=>GM.request({op:'teleport',zone:47,x:209,y:265}));
       await page.waitForTimeout(6000);
     }

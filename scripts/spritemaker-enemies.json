@@ -15889,14 +15889,14 @@
       "atlas": "halloween_hollow_rider.png",
       "project": "spr_mx5r67oh_9vkb2",
       "variant": null,
-      "updatedAt": "2026-12-02T06:38:40.335Z",
-      "projectSha256": "9f03627fca477ba33f87cc1ceca063266c2b0c92d5725a0491c101db216c3c50",
+      "updatedAt": "2026-12-02T07:28:41.213Z",
+      "projectSha256": "59a3106266566ed055cb4f4c01bf1a8256ed4137d6b515a94ab03c249b2d7c57",
       "frame": [
-        192,
+        176,
         180
       ],
       "anchor": [
-        78,
+        88,
         172
       ],
       "clips": {
@@ -15932,7 +15932,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "dfa6911e24ff279459643acdedb73f3554f225ee95efb7cf5449060b2672b682"
+      "atlasSha256": "fb96250ae2348f06b7a19957f3ca868b5d28156ffd28ed68bc331176a78185ad"
     }
   ]
 }

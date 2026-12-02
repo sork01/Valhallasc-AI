@@ -641,6 +641,15 @@ dry zones): Sahra Bluewell, Nima Reedglass, Ivo Starfold, Basma Silk, Tarek Wind
 Dunereins, the three Wallwatch folk, the three Saltpan folk and the three Eastwell folk. Skin and hair keep the authored look, a
 hood keeps its authored colour, cloth keeps the NPC colour and nobody wears a beard; each carries a different tool (bucket,
 alembic, map, scales, bow, halberd, telescope, reins, pelts, satchel, spear, tongs, purse, ledger). The four Travel Masters, five
-Spirit Guides and the Fisher share the common designs. That makes 518 designs and 718 placements. The test's "other zones keep their
+Spirit Guides and the Fisher share the common designs. That makes 518 designs and 718 placements (530 and 736 with GM Island, below). The test's "other zones keep their
 procedural Spirit Guide" control moved to the Skaldholm festival dancer (`festival_dance_christmas_4`), because no Spirit Guide is
 unassigned any more. Editable source: SpriteMaker `data/exports/lapis-npcs-20261202/`.
+
+## GM Island (2026-12-02, silent update)
+
+Owner: "redo them". The twelve people of the GM-only island have a drawing of their own, all **human**: the six festival-village
+keepers (Hollyhaven, Midnight Quay, Pumpkin Hollow, Sunribbon, Blossombell, Roseheart; each a different hat and hat colour, from a
+bobble beanie to a bonnet) and the six island staff (Edda the Summoner, Torvald the Quartermaster, Saga the Class Mentor, Runa the
+Recruiter, Bjorn the Trainer, the Isle Warden), each with a different tool. They keep the identity of the old figure (skin, hair,
+NPC colour); only the Isle Warden wears a beard. The six Spark Keepers (`gmi_travel_*`) share the common Travel Master. That makes
+530 designs and 736 placements. Editable source: SpriteMaker `data/exports/gmi-npcs-20261202/`.

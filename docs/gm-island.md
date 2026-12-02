@@ -180,3 +180,12 @@ Update `vault_tests.rs::COPY`, the Forge copy list (46/108/109) and total-map
 assertion alongside insertion. The GM-menu normal-dungeon hire assertion now
 expects the existing `Some(copy)` contract instead of its obsolete `None`; no
 mercenary contract implementation changed for that assertion.
+
+## Training Dummy art and the island's people (2026-12-02)
+
+The Training Dummy is a pinned SpriteMaker save (`scripts/spritemaker-gmi-dummy.json`, project `spr_mx5t6n1z_r4x9b`, a 128x160 frame, idle 6 keys
+at 6 fps and hurt 4 keys at 10 fps) drawn to `client/assets/gmi_dummy.png` + `gmi_dummy.txt` by `scripts/export_gmi_dummy.mjs pin|export|verify`.
+`GMIsland.dummy` in `client/gm-island.js` loads the sheet and plays the hurt keys while the dummy is hit; until the sheet has loaded, or if it
+cannot, the original canvas drawing is used (so the target portrait and tests never wait). Tests: `tests/gmi-dummy-art.cjs`, a check in
+`tests/gm-island-ui.cjs`. The island's twelve people are SpriteMaker designs too: see `docs/spritemaker-npcs.md`.
+
