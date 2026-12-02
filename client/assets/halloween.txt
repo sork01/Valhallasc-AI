@@ -46,16 +46,16 @@
     }
   },
   "tops": {
-    "hollow_rider": 157
+    "hollow_rider": 129
   },
   "kindFrames": {
     "hollow_rider": {
       "frame": [
-        176,
+        192,
         180
       ],
       "anchor": [
-        88,
+        78,
         172
       ]
     }
@@ -63,7 +63,7 @@
   "spritemakerProjects": {
     "hollow_rider": {
       "id": "spr_mx5r67oh_9vkb2",
-      "updatedAt": "2026-12-02T07:28:41.213Z",
+      "updatedAt": "2026-12-02T07:53:29.721Z",
       "name": "Valhalla The Hollow Rider — Lapis Redraw (192×180)",
       "variant": null
     }

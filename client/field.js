@@ -1399,7 +1399,7 @@
   // The Pavilion's bosses and Silkguard draw below stats x .72, so their sharper art stays on screen (owner).
   for (const [kind, scale] of Object.entries({ pavilion_silkguard: 1, pavilion_mirror: 1.25, pavilion_weaver: 1.25, pavilion_sovereign: 1.35 })) SLIME[kind].scale = scale;
   // The Lapis Erg enemies and the six festival bosses are drawn sharper and larger; these scales keep them near their old size on screen.
-  for (const [kind, scale] of Object.entries({ sandhopper: 0.9, dunefennec: 1.2, glassscorpion: 1.2, sunvulture: 1.25, dunecolossus: 1.5, mirageroc: 1.4, cobaltbasilisk: 1.5, grinch: 0.95, bloomwarden: 0.9, hollow_rider: 0.8, starrocketeer: 0.95, birchcrown: 0.9, briarheart: 1.0 })) SLIME[kind].scale = scale;
+  for (const [kind, scale] of Object.entries({ sandhopper: 0.9, dunefennec: 1.2, glassscorpion: 1.2, sunvulture: 1.25, dunecolossus: 1.5, mirageroc: 1.4, cobaltbasilisk: 1.5, grinch: 0.95, bloomwarden: 0.9, hollow_rider: 1.0, starrocketeer: 0.95, birchcrown: 0.9, briarheart: 1.0 })) SLIME[kind].scale = scale;
   const VAULT_KINDS = ['thrall', 'archer', 'acolyte', 'gatewarden', 'choir', 'colossus', 'hollowking'], BOSS_KINDS = [...VAULT_KINDS.slice(3), 'tideglass_heron','hourpetal_stag','moonskein_weaver','moonwell_echo', ...CATHEDRAL_ENEMIES.filter(e => e.boss).map(e => e.kind)];
   // Grey at five levels below, green at equal level, yellow in between green and red (six above).
   const levelColor = (level, playerLevel = hero?.level || 1) => {
