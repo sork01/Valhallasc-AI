@@ -177,6 +177,7 @@
   "suites": [
    "christmas-art-ui",
    "christmas-attachments-ui",
+   "halloween-attachments-ui",
    "christmas-ui",
    "cities-seasonal-ui",
    "easter-art-ui",

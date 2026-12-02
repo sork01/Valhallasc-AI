@@ -154,7 +154,13 @@
           if (px[(y * w + x) * 4 + 3] > 100) { capL = Math.min(capL, x); capR = Math.max(capR, x); }
         }
         const capX = capR >= capL ? (capL + capR) / 2 - ax : cx - ax;
-        heads.set(key, { x: cx - ax, y: crown + 1 - ay, width: Math.max(10, (right - left + 1) / 2 + 1), collar: Math.max(...ys) + 2 - ay, top: capX });
+        // Widest opaque span of the hair/headgear a few rows under the crown: a worn hat must cover it, not balance on top of it.
+        let hairL = Infinity, hairR = -Infinity;
+        for (let y = crown + 2; y <= crown + 6; y++) for (let x = Math.max(0, Math.floor(cx - half * 3)); x <= Math.min(w - 1, Math.ceil(cx + half * 3)); x++) {
+          if (px[(y * w + x) * 4 + 3] > 100) { hairL = Math.min(hairL, x); hairR = Math.max(hairR, x); }
+        }
+        const hair = hairR >= hairL ? (hairR - hairL + 1) / 2 : 0;
+        heads.set(key, { x: cx - ax, y: crown + 1 - ay, width: Math.max(10, (right - left + 1) / 2 + 1), collar: Math.max(...ys) + 2 - ay, top: capX, hair });
       }
     }
     const socket = heads.get(key); if (!socket) return null;
@@ -166,7 +172,7 @@
       const turnedX = x * c - ry * s, turnedY = py + x * s + ry * c, lift = sw.lift * (n.look?.scale || 1);
       collar += turnedY - y - lift; topX = topX * c - ry * s; x = turnedX; y = turnedY - lift;
     }
-    return { x, y, width: socket.width * scale, collar, top: topX, mirrored: !!pose.mirrored };
+    return { x, y, width: socket.width * scale, collar, top: topX, hair: socket.hair * scale, mirrored: !!pose.mirrored };
   }
   window.NpcArt = { ready, draw, frame, head, top(n) { const a = art(n); return a && a.m.tops?.[a.art] ? (a.m.tops[a.art] * a.m.scale + 3 + (swimmer(n) ? LIFT : 0)) * (n.look?.scale || 1) : null; },
     readyFor(npcs) { return !!meta && npcs.every(n => { const a = art(n); return !a || !!source(a.key); }); },

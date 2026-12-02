@@ -62,12 +62,14 @@
    for(const[i,t]of lines.entries()){const text=window.Locale?.translate(t)||t;g.strokeText(text,x,y+i*25);g.fillText(text,x,y+i*25);}g.restore();
   },
   head(n,t,talk=false){return window.NpcArt?.head?.(n,t,talk)||{x:0,y:-98*(n.look?.scale||1),width:17*(n.look?.scale||1),collar:-58*(n.look?.scale||1)};},
-  headTop(n,t=0){const head=this.head(n,t);return -head.y+31*head.width/17;},
+  // A worn hat sinks into the hair/headgear and is as wide as it, so it sits on the head instead of balancing on top.
+  fit(head){const s=head.width/17;return{s,k:Math.max(1,((head.hair||0)+2*s)/(17*s)),sink:4*s};},
+  headTop(n,t=0){const head=this.head(n,t),f=this.fit(head);return -head.y-f.sink+31*f.s;},
   drawNpc(g,n,t,top,talk=false){
    const head=this.head(n,t,talk),scale=head.width/17;g.save();g.translate(head.x,0);
    line(g,[[-11*scale,head.collar],[12*scale,head.collar],[8*scale,head.collar+22*scale]],'#cc4c58',7*scale);ellipse(g,0,head.collar,4*scale,4*scale,'#edcf87');
-   const hy=head.y;
-   poly(g,[[-17*scale,hy],[-12*scale,hy-29*scale],[8*scale,hy-23*scale],[19*scale,hy-10*scale],[5*scale,hy-17*scale],[16*scale,hy]],'#d85761','#783c4b',1.5);line(g,[[-17*scale,hy],[16*scale,hy]],'#f1f1da',7*scale);ellipse(g,19*scale,hy-10*scale,5*scale,5*scale,'#faf2d8');g.restore();
+   const f=this.fit(head),hy=head.y+f.sink,K=scale*f.k;
+   poly(g,[[-17*K,hy],[-12*K,hy-29*scale],[8*K,hy-23*scale],[19*K,hy-10*scale],[5*K,hy-17*scale],[16*K,hy]],'#d85761','#783c4b',1.5);line(g,[[-17*K,hy],[16*K,hy]],'#f1f1da',7*scale);ellipse(g,19*K,hy-10*scale,5*scale,5*scale,'#faf2d8');g.restore();
   }
  };
 })();

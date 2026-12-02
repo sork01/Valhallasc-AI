@@ -71,6 +71,7 @@ const check=(v,s)=>{assert.ok(v,s);console.log(++checks+': '+s);};
   fs.writeFileSync(path.join(w.runDir,`christmas-npc-fit-${zone}.png`),Buffer.from(result.sheet.split(',')[1],'base64'));
   await p.screenshot({path:path.join(w.runDir,`christmas-fit-city-${zone}.png`)});
  }
- check(oldFloating>5,`The prior nameplate-height placement is visibly detached in ${oldFloating} sampled poses`);
+ // The hat is now as wide as the hair/headgear and sinks into it, so the legacy height (drawn with the new brim width) floats in fewer poses: it must still float in some.
+ check(oldFloating>0,`The prior nameplate-height placement is visibly detached in ${oldFloating} sampled poses`);
  check(errors.length===0,'No browser errors: '+errors.join('; '));console.log(`christmas-attachments-ui: ${checks} checks, ${total} NPCs / ${frameCount} poses; ${w.runDir}`);
  }finally{await browser?.close();await w.stop();}})().catch(e=>{console.error(e);process.exitCode=1;});
