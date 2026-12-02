@@ -413,12 +413,12 @@
     "amber_curator": 114,
     "amber_chronicle": 116,
     "amber_memory": 146,
-    "solstice_flurry": 152,
+    "solstice_flurry": 151,
     "solstice_owl": 138,
-    "solstice_guard": 127,
-    "solstice_watcher": 134,
-    "solstice_harbinger": 157,
-    "solstice_heart": 136,
+    "solstice_guard": 119,
+    "solstice_watcher": 133,
+    "solstice_harbinger": 161,
+    "solstice_heart": 140,
     "choirsinger": 90,
     "reliquarypearl": 75,
     "seed_sprout": 95,
@@ -2605,37 +2605,37 @@
     },
     "solstice_flurry": {
       "id": "spr_mx58o48h_kgpxm",
-      "updatedAt": "2026-12-01T21:58:40.539Z",
+      "updatedAt": "2026-12-02T05:35:05.614Z",
       "name": "Valhalla Whispering Flurry — Silent Solstice Redraw (176×172)",
       "variant": null
     },
     "solstice_owl": {
       "id": "spr_mx58o4j9_vmfxt",
-      "updatedAt": "2026-12-01T21:58:40.896Z",
+      "updatedAt": "2026-12-02T05:35:06.076Z",
       "name": "Valhalla Night Owl — Silent Solstice Redraw (176×172)",
       "variant": null
     },
     "solstice_guard": {
       "id": "spr_mx58o4t6_0i7ml",
-      "updatedAt": "2026-12-01T21:58:41.235Z",
+      "updatedAt": "2026-12-02T05:35:06.416Z",
       "name": "Valhalla Rime Guard — Silent Solstice Redraw (176×172)",
       "variant": null
     },
     "solstice_watcher": {
       "id": "spr_mx58o52j_2qbhq",
-      "updatedAt": "2026-12-01T21:58:41.565Z",
+      "updatedAt": "2026-12-02T05:35:06.634Z",
       "name": "Valhalla The Frost Watcher — Silent Solstice Redraw (176×172)",
       "variant": null
     },
     "solstice_harbinger": {
       "id": "spr_mx58o5c2_ak3wi",
-      "updatedAt": "2026-12-01T21:58:41.958Z",
+      "updatedAt": "2026-12-02T05:35:06.848Z",
       "name": "Valhalla Harbinger of Night — Silent Solstice Redraw (176×172)",
       "variant": null
     },
     "solstice_heart": {
       "id": "spr_mx58o5n2_y4f2g",
-      "updatedAt": "2026-12-01T21:58:42.359Z",
+      "updatedAt": "2026-12-02T05:35:07.068Z",
       "name": "Valhalla Heart of the Longest Night — Silent Solstice Redraw (176×172)",
       "variant": null
     },
