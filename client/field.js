@@ -1372,7 +1372,7 @@
   // The Chained Forge: the sharper drawings are about twice as tall as the old ones, so every kind draws below the old
   // 1.95 / 2.6 / 3.2 rule and keeps about its old size on screen. The Empty Seat shades that borrow Kettil's and Eldmarr's
   // atlases (0.45 and 0.65 above, were 1.1 and 1.65) follow the same ratio.
-  for (const [kind, scale] of Object.entries({ cf_brute: 0.9, cf_crawler: 1.1, cf_caster: 1.3, cf_sentry: 0.95, cf_ingot: 0.65, cf_kettil: 1.05, cf_ysolt: 1.25, cf_hallgrim: 1.1, cf_sigrun: 1.15, cf_dagfinn: 1.1, cf_thorbjorg: 1.25, cf_ragnhild: 1.05, cf_orm: 1.15, cf_hildr: 1.25, cf_eldmarr: 1.4 })) SLIME[kind].scale = scale;
+  for (const [kind, scale] of Object.entries({ cf_brute: 0.8, cf_crawler: 1.1, cf_caster: 1.3, cf_sentry: 0.9, cf_ingot: 0.65, cf_kettil: 1.05, cf_ysolt: 1.25, cf_hallgrim: 1.1, cf_sigrun: 1.1, cf_dagfinn: 1.1, cf_thorbjorg: 1.2, cf_ragnhild: 0.95, cf_orm: 1.1, cf_hildr: 1.2, cf_eldmarr: 1.35 })) SLIME[kind].scale = scale;
   // The Eye Below bosses draw below stats x .72: their sharper art keeps the Unblinking Eye on screen (owner).
   for (const [kind, scale] of Object.entries({ eye_lenswarden: 1.25, eye_undertide: 1.25, eye_unblinking: 1.35 })) SLIME[kind].scale = scale;
   // The Elder Hollow bosses too: the Heart of the Elder fits the view below the 2.02 its stats would give (owner).

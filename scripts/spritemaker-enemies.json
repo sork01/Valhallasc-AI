@@ -14206,8 +14206,8 @@
       "atlas": "cathedral_cf_brute.png",
       "project": "spr_mx597qln_s9d3m",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:38.398Z",
-      "projectSha256": "7be7b762038e8040274fbec89d2c93c445037129ab24999ea955eb9f80de7954",
+      "updatedAt": "2026-12-02T05:39:28.992Z",
+      "projectSha256": "f9379a8ff1ffb115c1ceee1f98628213d31fccd5af6fd51885083deaedffb381",
       "frame": [
         176,
         172
@@ -14249,7 +14249,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "6294f842bc72b5323e0ea58ed2d7cc3a5dbef5742aa32bdd3cead67d1d72aaaf"
+      "atlasSha256": "97914dd61db50e64b8bae1d80c584bf45fcb7eeba8a3c53e9f6367c493d8c992"
     },
     {
       "bank": "cathedral",
@@ -14257,8 +14257,8 @@
       "atlas": "cathedral_cf_crawler.png",
       "project": "spr_mx597qsf_sw0sj",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:38.466Z",
-      "projectSha256": "f3a2a94a8eb13d78542048d1c895da450bc39c9e00dd0dcad589faea133dbd5f",
+      "updatedAt": "2026-12-02T05:39:29.065Z",
+      "projectSha256": "839c56fa378bb59c2c18ac99c9aeb2a0a2b008d334c167faf6805949c9e3a2f2",
       "frame": [
         176,
         172
@@ -14300,7 +14300,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "243c6858f19ae80cf059b97149587f5c35a1d574c8e50acddda236340c50bf76"
+      "atlasSha256": "48f2a3c41149c03d971eaff81c7d2d351e24657a6cf75aac3dc5f1f2c6765602"
     },
     {
       "bank": "cathedral",
@@ -14308,8 +14308,8 @@
       "atlas": "cathedral_cf_caster.png",
       "project": "spr_mx597qz8_l346o",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:38.531Z",
-      "projectSha256": "7b08a4a7a7857cba88b617afe6ce6417c5a93d62d4e81ec3cf5a9f8e134148be",
+      "updatedAt": "2026-12-02T05:39:29.148Z",
+      "projectSha256": "d483f221717675a2e43ca50eed2f1a1527273620347ec49bc051ce2d923523fa",
       "frame": [
         176,
         172
@@ -14351,7 +14351,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "86197d6668eda18477151b6fb994f85d68267ffc70805ada797ea1c6422e8603"
+      "atlasSha256": "91dcf22a8847a6da940325885c8f8b0c094db842f34f85a39bc0b9a6da03c9d8"
     },
     {
       "bank": "cathedral",
@@ -14359,8 +14359,8 @@
       "atlas": "cathedral_cf_sentry.png",
       "project": "spr_mx597r4r_ojx0s",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:38.612Z",
-      "projectSha256": "b5ad0634d72fd7fc88b114fe6378e940aaddf0fb6fc851554d434e957bd398ee",
+      "updatedAt": "2026-12-02T05:39:29.235Z",
+      "projectSha256": "84cec7c0b4a038725be532474f492d80bee6a0ed4116e733889ef25157ee309b",
       "frame": [
         176,
         172
@@ -14402,7 +14402,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "5176d77828e2469de87b995e30f25b768fb6f55887629bbafe891f315735a915"
+      "atlasSha256": "54a377c195e4fdc99a9ae26986e895dbb2a83ad6bd3a0f57d866083ea99ae943"
     },
     {
       "bank": "cathedral",
@@ -14410,8 +14410,8 @@
       "atlas": "cathedral_cf_ingot.png",
       "project": "spr_mx597rb2_9es65",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:38.672Z",
-      "projectSha256": "7254dd196ce84c513da6e642eecd2e2ed7693c34e59d55e0b9782c04506d4a56",
+      "updatedAt": "2026-12-02T05:39:29.300Z",
+      "projectSha256": "0ccd528a6cd158a8b208f47044a31b16a98adc193a75323d2b357b080544cfb0",
       "frame": [
         176,
         172
@@ -14461,8 +14461,8 @@
       "atlas": "cathedral_cf_kettil.png",
       "project": "spr_mx597rgk_r6y6f",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:38.757Z",
-      "projectSha256": "68369598a2306e0b688e48f616ce4db5a7442c69a408983b39ed76c642ec387b",
+      "updatedAt": "2026-12-02T05:39:29.405Z",
+      "projectSha256": "24057ffb1eb507e8408b9e9429c93baffdace8963a9b1822d300376fdcd9c832",
       "frame": [
         176,
         172
@@ -14504,7 +14504,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "0e17dabf8cbb9307177f14ac24019233941a21d0325061e9baccef6bade53030"
+      "atlasSha256": "2b7b6cee0d55c25786e3824b41e383ee02a8c14c8089536295829fbc5732aa78"
     },
     {
       "bank": "cathedral",
@@ -14512,8 +14512,8 @@
       "atlas": "cathedral_cf_ysolt.png",
       "project": "spr_mx597rnd_79xh3",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:38.844Z",
-      "projectSha256": "fa4796f82ee3fbcdd8f721b8ecbaceb8f54ce79e528128165b9a0dc83001ba26",
+      "updatedAt": "2026-12-02T05:39:29.488Z",
+      "projectSha256": "279f554842657120d40ff5b1eea9d1f270b233cb0066541ebc8c1cc18ede3e2a",
       "frame": [
         176,
         172
@@ -14555,7 +14555,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "43aadf3fc2e6be3e431ece2dde07af5be54d8011c4d178ac018de1a3d06fd506"
+      "atlasSha256": "2f4f602f0efb6a92cec0652b91c9e82d3d44121d0553a0ab32c02507eb061731"
     },
     {
       "bank": "cathedral",
@@ -14563,8 +14563,8 @@
       "atlas": "cathedral_cf_hallgrim.png",
       "project": "spr_mx597rtc_5gwfx",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:38.924Z",
-      "projectSha256": "5679a96abf76d444096a744052d54b78b9ba56ae75dd7f03781ce95a983f3c7c",
+      "updatedAt": "2026-12-02T05:39:29.575Z",
+      "projectSha256": "da1e0c2071780930887d58a810922ca4fcb88c4d4cc1987f89a6a19a5683b847",
       "frame": [
         176,
         172
@@ -14606,7 +14606,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "d4ea097a772be45c53d8c5c737138984e4f05997e56996657146f39b55130fb5"
+      "atlasSha256": "000272b049c77b641560dbc82917d3969f8d45cf8c37331ccc9d57835e56f613"
     },
     {
       "bank": "cathedral",
@@ -14614,8 +14614,8 @@
       "atlas": "cathedral_cf_sigrun.png",
       "project": "spr_mx597rzm_9eq27",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:39.003Z",
-      "projectSha256": "46f2263e5cef008c719b6289072d349fc1a31e6b3d6ccb731848826c455179dc",
+      "updatedAt": "2026-12-02T05:39:29.663Z",
+      "projectSha256": "426a6dbb4fbe3c052ec15293c74addbb2d3dc766900851ed1c566d37b9f0bc9c",
       "frame": [
         176,
         172
@@ -14657,7 +14657,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "9733301c075f5605eb306951a25a2ebb1e5bc7ecd951d9269fda8cb8ee57c066"
+      "atlasSha256": "f13458e41e4442f3dc463ecbbcccf08c29a453279bee57abb0308e02c900cbc1"
     },
     {
       "bank": "cathedral",
@@ -14665,8 +14665,8 @@
       "atlas": "cathedral_cf_dagfinn.png",
       "project": "spr_mx597s5d_80qo8",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:39.091Z",
-      "projectSha256": "516591c5e0b9ba3c0e70536dab11f4bd06472069e49926c53a70791793573a98",
+      "updatedAt": "2026-12-02T05:39:29.756Z",
+      "projectSha256": "d32cd899fedfa3f8b9a57964506fdbd2d32bd2998e6eb313bf3a3b7431af6696",
       "frame": [
         176,
         172
@@ -14708,7 +14708,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "b57b82f61930925ef7b4d79d3c32dd0d8af9574e9636ee6d30b8a685a074ef5f"
+      "atlasSha256": "3423be08f04f06c58ed1072b9c436c817437646c077955dd9bc2db4c9246c987"
     },
     {
       "bank": "cathedral",
@@ -14716,8 +14716,8 @@
       "atlas": "cathedral_cf_thorbjorg.png",
       "project": "spr_mx597sbo_4fpbp",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:39.180Z",
-      "projectSha256": "1adcef4e656505d5268a5306563e3317779644a20e9195b401d6ad4346744b94",
+      "updatedAt": "2026-12-02T05:39:29.842Z",
+      "projectSha256": "a0089b819cc264939c5757a456dad71fc9d64cdd5c948ec2d73cf72eb5f113dc",
       "frame": [
         176,
         172
@@ -14759,7 +14759,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "32ee94cc51f2d9f517e95846ff6d1a523ff75153c29191cc4870b156337ad776"
+      "atlasSha256": "1728c0b5e1112cb818a912abac53576784672b17a518fc508443cd8be68da12a"
     },
     {
       "bank": "cathedral",
@@ -14767,8 +14767,8 @@
       "atlas": "cathedral_cf_ragnhild.png",
       "project": "spr_mx597shw_s4365",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:39.253Z",
-      "projectSha256": "2136efffd00879aecbe038a1c2571ea0dbc6e578cc94757f1098f4b719ddcdc0",
+      "updatedAt": "2026-12-02T05:39:29.922Z",
+      "projectSha256": "a7e0ca756a35d3c8c29805b673f6d54caaec71783f73e85b89118d83451aaf2b",
       "frame": [
         176,
         172
@@ -14810,7 +14810,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "c29d4d58a03d5f5de80ee002366aef9261764f540820296d05409d81ce56d125"
+      "atlasSha256": "9b949e8c063edb4fcddce8ce81496d94bfbedb5df6bd3e20b000f1a523d0ccef"
     },
     {
       "bank": "cathedral",
@@ -14818,8 +14818,8 @@
       "atlas": "cathedral_cf_orm.png",
       "project": "spr_mx597snr_gpp9x",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:39.343Z",
-      "projectSha256": "9e68b9f554b3339049d2c28aff687d8d7b7e5c404e1c96c06e5a1fcd10e06a9e",
+      "updatedAt": "2026-12-02T05:39:30.023Z",
+      "projectSha256": "1a3b2d8cbf59c40f222ecac7fd97441cd7478dada10e4be9c4c6c59870408f1d",
       "frame": [
         176,
         172
@@ -14861,7 +14861,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "360adbf9ca525f8facb87a342dadaa36b6509488297f7873de30238de724ea5f"
+      "atlasSha256": "3c77898aab239b334f33866b99ec39e07dc73b63b6dea000d6f9bf2e3fb1fb77"
     },
     {
       "bank": "cathedral",
@@ -14869,8 +14869,8 @@
       "atlas": "cathedral_cf_hildr.png",
       "project": "spr_mx597sui_fp7kp",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:39.424Z",
-      "projectSha256": "e95092d477372acfc8148f6e80b98268d6fb83603b3b9258536b780a3e675c1f",
+      "updatedAt": "2026-12-02T05:39:30.126Z",
+      "projectSha256": "cab8920475bcc3047980015af83bc8546a2f695c9226303755a3d5f3288063c8",
       "frame": [
         176,
         172
@@ -14912,7 +14912,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "a33609f4dedd79f769d2a53471ff0bbdfea1629018ec35cf7e73bef0f176de92"
+      "atlasSha256": "3ed934dbf72197fa6565f2a019e027bc1ecd1fc99cf9d2b1fb19210009d379b2"
     },
     {
       "bank": "cathedral",
@@ -14920,8 +14920,8 @@
       "atlas": "cathedral_cf_eldmarr.png",
       "project": "spr_mx597t1v_twaha",
       "variant": null,
-      "updatedAt": "2026-12-01T23:15:39.508Z",
-      "projectSha256": "b49f693530ddba84cc2cd95f12fbd0dbf602aaa6aaef72dd0d5f35be8efae77d",
+      "updatedAt": "2026-12-02T05:39:30.219Z",
+      "projectSha256": "fa86cccf4554d33ecbfb5e8f8dc4e761a088e7b8efdb6f76a1061ce64d14fd7c",
       "frame": [
         176,
         172
@@ -14963,7 +14963,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "0aa4dd471f7f35aad9c25fa0cfe773ce02de1d250d364995beb260ca3fbc0f09"
+      "atlasSha256": "b6ba2e0f78f15dc2578dc56b5347726f3c20f340970ea11d5a283a8a0970a9e0"
     }
   ]
 }

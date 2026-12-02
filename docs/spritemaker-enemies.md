@@ -905,7 +905,7 @@ Cinderfoot, Orm Ashwalker, Hildr Lastlink and Eldmarr the Ember-Lord). The Chann
 living keys); the Ingot never moves and its walk is only a faint rocking. Torso and both arms of every humanoid face the way the
 head does. That makes 294 enemy sheets from 291 projects and 289 walk cycles.
 
-The first pass (grey iron, small faces, plain props) was rejected by the owner as soulless and not epic. The remake uses the Solar
+The first pass (grey iron, small faces, plain props) was rejected by the owner as soulless and not epic. The second pass was drawn in profile and rejected again ("I don't want side view; look at the Sunken Astrolabe; this is an isometric game"): all 15 now face the camera, with a centred symmetrical head, both shoulders spread and the weapon held at one side (near, screen-left, hand in front; the other arm behind). The Channeler alone is turned three-quarter toward the right and throws its orb that way. The remake uses the Solar
 Crucible toolkit (`forge2.js`: faceted `glass` armour, straps, flame `tongue`s, fissures, molten pools, capes, link rings) with a
 shared humanoid builder (`hum2.js`: angry void face, human face, braziers, link rings) and gives each kind an iconic silhouette:
 Eldmarr a flame-bearded skull-helm under a crown of nine iron links, an open furnace chest, a fire cape and a runed cleaver carried
