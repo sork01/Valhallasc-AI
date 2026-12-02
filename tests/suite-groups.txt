@@ -119,6 +119,7 @@
    "solstice-art-ui",
    "solstice-harbinger-face",
    "solstice-materials",
+   "seasonal-boss-art",
    "solstice-slime-art",
    "spadeclaw-art",
    "span-materials",
