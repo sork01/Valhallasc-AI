@@ -34,15 +34,15 @@ for clip in ('idle', 'walk', 'attack', 'hurt'):
         if clip == 'hurt' and n == 0:
             continue  # White hit flash deliberately conceals all materials.
         im = np.array(atlas.crop((n * w, spec['row'] * h, (n + 1) * w, (spec['row'] + 1) * h)))
-        face_mask = mask(im[24:64, 76:116], SNOW).sum()
+        face_mask = mask(im[22:66, 72:114], SNOW).sum()
         assert face_mask >= 80, (clip, n, f'pale mask visible in hood ({face_mask} px)')
         if (clip, n) == ('idle', 3):
-            shut = mask(im[32:56, 82:112], EYE_SHUT).sum()
+            shut = mask(im[28:58, 72:112], EYE_SHUT).sum()
             assert shut >= 20, (clip, n, f'shut blink eyes ({shut} px)')
         else:
-            eyes = mask(im[28:58, 78:116], EYE_GLOW).sum()
+            eyes = mask(im[26:60, 72:114], EYE_GLOW).sum()
             assert eyes >= 15, (clip, n, f'glowing eyes visible ({eyes} px)')
-        mouth = mask(im[42:64, 82:114], MOUTH).sum()
+        mouth = mask(im[42:68, 74:112], MOUTH).sum()
         assert mouth >= 6, (clip, n, f'readable mouth below the eyes ({mouth} px)')
         robe = np.array([mask(im, [c]).sum() for c in DUSK_ROBE])
         assert robe.min() >= 200 and robe.max() / robe.sum() < 0.65, (

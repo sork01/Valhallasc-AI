@@ -13900,8 +13900,8 @@
       "atlas": "cathedral_solstice_flurry.png",
       "project": "spr_mx58o48h_kgpxm",
       "variant": null,
-      "updatedAt": "2026-12-01T21:58:40.539Z",
-      "projectSha256": "0b188b21c7e0df1e2288aa2fa1737ae48ab42a1c5d38244e91f67d3101193282",
+      "updatedAt": "2026-12-02T05:35:05.614Z",
+      "projectSha256": "69af6dbe3dc7b35aeb96f6b365bc5df20d6ed5e2a3072d03afea0b3e8b537618",
       "frame": [
         176,
         172
@@ -13943,7 +13943,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "2df870a93fd1520352596dd579c8b102a643d4a9d277f06e4383947e010566fc"
+      "atlasSha256": "d7b7d9ce072f61b9b9881c2b4d8c958f17cc1c31247d70eb5489d8857ee77f84"
     },
     {
       "bank": "cathedral",
@@ -13951,8 +13951,8 @@
       "atlas": "cathedral_solstice_owl.png",
       "project": "spr_mx58o4j9_vmfxt",
       "variant": null,
-      "updatedAt": "2026-12-01T21:58:40.896Z",
-      "projectSha256": "c8be52601519a3defc99c677e4398857def66f0a302595b731e76eaa6f68903f",
+      "updatedAt": "2026-12-02T05:35:06.076Z",
+      "projectSha256": "1baaaa1cdac2aba85c0712d4c8fc6c95bb71ca7335f061b15e17c4ddeb8f4039",
       "frame": [
         176,
         172
@@ -13994,7 +13994,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "fff70dd986615f77d86f06ee5783822ff8b3acf2e3bcf5d0032b405ae03e9180"
+      "atlasSha256": "89621512830cd2c0ec8760fb7e287b3967a249f23b5d9a30727c9d948f4e447e"
     },
     {
       "bank": "cathedral",
@@ -14002,8 +14002,8 @@
       "atlas": "cathedral_solstice_guard.png",
       "project": "spr_mx58o4t6_0i7ml",
       "variant": null,
-      "updatedAt": "2026-12-01T21:58:41.235Z",
-      "projectSha256": "26cea1b2564ffe519639b2083cd004df6356efbbf4383de1c7878dc8bdc54813",
+      "updatedAt": "2026-12-02T05:35:06.416Z",
+      "projectSha256": "cad8793843aa1dabe2752901cfea79f51a93c4eafc89dd4de3d97afa175baed2",
       "frame": [
         176,
         172
@@ -14045,7 +14045,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "956bcea240ccbeba88fa2ab9061325911d3d7f7a8dcd58d1a9035472aa23c3ee"
+      "atlasSha256": "769f46ff8b30b9ee9b4fa7e0f1542f1f7f4a8f92827111cce82d17729a3c048a"
     },
     {
       "bank": "cathedral",
@@ -14053,8 +14053,8 @@
       "atlas": "cathedral_solstice_watcher.png",
       "project": "spr_mx58o52j_2qbhq",
       "variant": null,
-      "updatedAt": "2026-12-01T21:58:41.565Z",
-      "projectSha256": "7f2bc20ae82dc9beb8660b37d28d26b632ee02fe07276bdc3480f22e9da362dd",
+      "updatedAt": "2026-12-02T05:35:06.634Z",
+      "projectSha256": "9c1f3ead2dbdaa644a7638a2358727a50a53f48a9f9c941c4cfa3e339c9a4b43",
       "frame": [
         176,
         172
@@ -14096,7 +14096,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "2724fc425d00dbc99d550b8235f3a3f33e3c62144b42ad79e86404690ce9dc21"
+      "atlasSha256": "b6d08c440b5f426d41d90d7ada9b14f49100015b0bf6e37d284c189b7e7a3ad5"
     },
     {
       "bank": "cathedral",
@@ -14104,8 +14104,8 @@
       "atlas": "cathedral_solstice_harbinger.png",
       "project": "spr_mx58o5c2_ak3wi",
       "variant": null,
-      "updatedAt": "2026-12-01T21:58:41.958Z",
-      "projectSha256": "141473473b734eed2c79186cab05d748e1f0356284785ff3c0ad09e03257344d",
+      "updatedAt": "2026-12-02T05:35:06.848Z",
+      "projectSha256": "c044f43e24235d0e5d93e5b70c9ceaefb21e2527f7ef34c328119d461937135c",
       "frame": [
         176,
         172
@@ -14147,7 +14147,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "38e44efaebf84d1ceae77934e50803b60d977a9c930e097498776fa1b0289fbb"
+      "atlasSha256": "d48c17ba892d6951a6da6e3843e196cf11b766c32d31feb9cb4df53a59e4ce84"
     },
     {
       "bank": "cathedral",
@@ -14155,8 +14155,8 @@
       "atlas": "cathedral_solstice_heart.png",
       "project": "spr_mx58o5n2_y4f2g",
       "variant": null,
-      "updatedAt": "2026-12-01T21:58:42.359Z",
-      "projectSha256": "19e40118eea08f60d867634c8780f346e343033c36150500a9606f4fc17fd3f5",
+      "updatedAt": "2026-12-02T05:35:07.068Z",
+      "projectSha256": "7cefe80fe029e7891cef2a0a839781c82a3a9154bc1dd4bc87fcba34a2f2d04e",
       "frame": [
         176,
         172
@@ -14198,7 +14198,7 @@
         }
       },
       "walkCycle": true,
-      "atlasSha256": "cb3bb1de52c80ac9aa1b43369dd669217fa96f5c29dcb06fbb123959f44761f3"
+      "atlasSha256": "66765fb1a0b184502ccc52efb67e7fac408d410a0ea4f3b1818b2197de9215fa"
     },
     {
       "bank": "cathedral",

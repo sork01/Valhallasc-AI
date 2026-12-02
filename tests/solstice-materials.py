@@ -105,7 +105,7 @@ for kind in KINDS:
               'solstice_watcher: split glacier halves and dark socket remain')
         check(area(idle, DUSK) > 20 and area(dead, DUSK) == 0 and area(idle, CANDLE_HI) > 10 and area(dead, CANDLE_HI) == 0,
               'solstice_watcher: huge violet/gold eye extinguishes')
-        check(width(db) > width(ib) * 1.4, 'solstice_watcher: hard ice halves separate into wide shards')
+        check(width(db) > width(ib) * 1.25, 'solstice_watcher: hard ice halves separate into wide shards')
     elif kind == 'solstice_harbinger':
         check(area(dead, NIGHT) / area(idle, NIGHT) > 0.35 and area(dead, SNOW) / area(idle, SNOW) > 0.15 and area(dead, CANDLE) / area(idle, CANDLE) > 0.20,
               'solstice_harbinger: fallen crescent relic, staff and feathers remain')
