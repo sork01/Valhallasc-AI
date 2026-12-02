@@ -53,16 +53,18 @@
       line(g,[[x-5,-h+4],[x-5,-h+14]],'#fff0b7',3);ellipse(g,x,-h-8,5,11,'#ec8131');ellipse(g,x,-h-8,2,6,'#fff1b1');
     }
   }};
-  City.art.festivalWreath={box:[100,110,50,70],draw(g,o){
+  City.art.festivalWreath={box:[100,110,50,70],wallMounted:true,draw(g,o){
+    g.save();if(o.z>0)g.transform(Math.sqrt(.8),Math.sqrt(.2),0,1,0,0);
     g.strokeStyle='#34243a';g.lineWidth=15;g.beginPath();g.ellipse(0,-12,25,26,0,0,Math.PI*2);g.stroke();
     for(let i=0;i<12;i++){const a=i*Math.PI/6;ellipse(g,Math.cos(a)*25,-12+Math.sin(a)*26,8,6,i%2?(o.color||'#9565a4'):'#c17b37');}
-    ellipse(g,0,15,13,11,'#e49b37');line(g,[[-8,10],[0,20],[8,10]],'#3d2842',3);
+    ellipse(g,0,15,13,11,'#e49b37');line(g,[[-8,10],[0,20],[8,10]],'#3d2842',3);g.restore();
   }};
-  City.art.festivalWeb={box:[145,140,72,105],draw(g,o){
+  City.art.festivalWeb={box:[145,165,72,105],wallMounted:true,draw(g,o){
+    g.save();if(o.z>0)g.transform(Math.sqrt(.8),Math.sqrt(.2),0,1,0,0);
     const p=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r*.8-14];g.strokeStyle='#e4dce4bb';g.lineWidth=2;
     for(let i=0;i<8;i++)line(g,[p(i*Math.PI/4,0),p(i*Math.PI/4,53)],'#e4dce4bb',2);
     for(const r of [16,31,47]){g.beginPath();for(let i=0;i<=8;i++){const q=p(i*Math.PI/4,r);i?g.lineTo(...q):g.moveTo(...q);}g.stroke();}
-    ellipse(g,20,16,5,8,'#3b2446');for(let i=0;i<4;i++)for(const side of [-1,1])line(g,[[20+side*4,13+i*3],[20+side*11,7+i*6]],'#3b2446',2);
+    ellipse(g,20,16,5,8,'#3b2446');for(let i=0;i<4;i++)for(const side of [-1,1])line(g,[[20+side*4,13+i*3],[20+side*11,7+i*6]],'#3b2446',2);g.restore();
   }};
   City.art.festivalScarecrow={box:[140,210,70,180],draw(g,o){
     line(g,[[0,0],[0,-142]],'#583c37',8);line(g,[[-39,-91],[39,-91]],'#66483c',6);
@@ -83,11 +85,25 @@
     onIsland,villageOf,
     decor(zone){return zone===island&&island>0?areas[zone].islandDecor||[]:![0,4,9,17,24].includes(zone)?[]:halloween()?areas[zone]?.seasonDecor||[]:christmas()?areas[zone]?.christmasDecor||[]:easter()?areas[zone]?.easterDecor||[]:solstice()?areas[zone]?.solsticeDecor||[]:valentine()?areas[zone]?.valentineDecor||[]:[];},
     hat(n){return eligible(n)&&hosts.has(n.id);},
-    headTop(n,base){const s=seasonOf(n),m=s&&dress[s]?.();return m?Math.max(base,m.headTop?.(n)||base):base+(this.hat(n)?28:0);},
+    headTop(n,base){const s=seasonOf(n),m=s&&dress[s]?.();if(m)return Math.max(base,m.headTop?.(n)||base);
+      const h=this.hat(n)&&window.NpcArt?.head?.(n,0),f=h&&window.Christmas?.fit?.(h);return f?Math.max(base,-f.hy+36*f.s):base+(this.hat(n)?28:0);},
     drawNpc(g,n,t,top,talk=false){
       const s=seasonOf(n);if(s===null)return;
       const m=dress[s]?.();if(m){m.drawNpc?.(g,n,t,top,talk);return;}
       if(s!=='halloween')return;
+      const head=window.NpcArt?.head?.(n,t,talk);
+      if(head){ // Bat bow at the collar and the witch hat sunk onto the real head, from the same socket Christmas uses.
+        const k=head.width/17,f=window.Christmas.fit(head),K=k*f.k,y=head.collar+4*k,hy=f.hy;
+        g.save();g.lineJoin='round';g.translate(head.x,0);g.fillStyle='#3a244a';g.strokeStyle='#1f1b32';g.lineWidth=2;
+        for(const side of [-1,1]){g.beginPath();g.moveTo(0,y);g.lineTo(side*16*k,y-8*k);g.lineTo(side*12*k,y+7*k);g.closePath();g.fill();g.stroke();}
+        ellipse(g,0,y,5*k,5*k,'#f1a23c');
+        if(hosts.has(n.id)){
+          ellipse(g,0,hy,27*K,6*k,'#30223f');
+          g.fillStyle='#654578';g.beginPath();g.moveTo(-17*K,hy);g.lineTo(-6*K,hy-33*k);g.lineTo(20*K,hy);g.closePath();g.fill();g.stroke();
+          line(g,[[-13*K,hy-7*k],[14*K,hy-7*k]],'#eea547',5*k);
+        }
+        g.restore();return;
+      }
       const scale=n.look?.scale||1,pose=window.NpcArt?.frame(n,t),bob=pose?.clip==='walk'?Math.abs(Math.sin(pose.step*Math.PI/4))*1.4:0;
       g.save();g.lineJoin='round';const y=-top*.58;
       g.fillStyle='#3a244a';g.strokeStyle='#1f1b32';g.lineWidth=2;

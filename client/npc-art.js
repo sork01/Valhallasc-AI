@@ -111,11 +111,8 @@
   // Inspect each source frame once; tinting does not change its silhouette/material mask.
   const heads = new Map();
   let headCanvas = null;
-  function head(n, t, talk = false) {
-    const pose = frame(n, t, talk); if (!pose) return null;
-    const img = source(pose.key); if (!img) return null;
-    const key = `${pose.key}|${pose.row}|${pose.step}`;
-    if (!heads.has(key)) {
+  // One frame's head measurements. `off` is the design's steady brow offset below the crown (see browOffset); without it the brow is read from this frame alone.
+  function scan(pose, img, off) {
       const [w, h] = pose.m.frame, [ax, ay] = pose.m.anchor;
       headCanvas ||= document.createElement('canvas'); headCanvas.width = w; headCanvas.height = h;
       const g = headCanvas.getContext('2d', { willReadFrequently: true });
@@ -136,8 +133,8 @@
         }
         if (component.length > face.length) face = component;
       }
-      if (face.length < 12) { heads.set(key, null); }
-      else {
+      if (face.length < 12) return null;
+      {
         const xs = face.map(i => i % w), ys = face.map(i => Math.floor(i / w));
         const left = Math.min(...xs), right = Math.max(...xs), cx = (left + right) / 2;
         const half = Math.max(5, (right - left) * .3); let crown = Math.min(...ys);
@@ -154,19 +151,56 @@
           if (px[(y * w + x) * 4 + 3] > 100) { capL = Math.min(capL, x); capR = Math.max(capR, x); }
         }
         const capX = capR >= capL ? (capL + capR) / 2 - ax : cx - ax;
-        heads.set(key, { x: cx - ax, y: crown + 1 - ay, width: Math.max(10, (right - left + 1) / 2 + 1), collar: Math.max(...ys) + 2 - ay, top: capX });
+        // The brow line: the first row of the face, from its top, with two or more dark pixels in its middle (eyebrows or eyes). A worn hat's brim sits just above it.
+        const faceTop = Math.min(...ys), faceBottom = Math.max(...ys), faceW = right - left + 1;
+        let brow = Math.round(faceTop + (faceBottom - faceTop) * .2);
+        for (let y = faceTop; y <= faceTop + (faceBottom - faceTop) * .6; y++) {
+          let dark = 0;
+          for (let x = Math.ceil(left + faceW * .22); x <= Math.floor(right - faceW * .22); x++) {
+            const i = (y * w + x) * 4;
+            if (px[i + 3] > 100 && px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11 < 95) dark++;
+          }
+          if (dark >= 2) { brow = y; break; }
+        }
+        // Eyebrows move between frames; the hat must not. Use the design's steady offset below the crown (the head still bobs, the offset does not).
+        const detBrow = brow; if (off != null) brow = crown + off;
+        // Widest opaque span of the hair/headgear at that line: the hat must cover it, not balance on it.
+        let hairL = Infinity, hairR = -Infinity;
+        for (let y = brow - 1; y <= brow + 1; y++) for (let x = Math.max(0, Math.floor(cx - half * 2.7)); x <= Math.min(w - 1, Math.ceil(cx + half * 2.7)); x++) {
+          if (px[(y * w + x) * 4 + 3] > 100) { hairL = Math.min(hairL, x); hairR = Math.max(hairR, x); }
+        }
+        const hair = hairR >= hairL ? (hairR - hairL + 1) / 2 : 0;
+        return { x: cx - ax, y: crown + 1 - ay, width: Math.max(10, (right - left + 1) / 2 + 1), collar: Math.max(...ys) + 2 - ay, top: capX, hair, brow: brow - ay, detBrow, crownRaw: crown };
       }
+  }
+  // Per design: the median distance from the crown down to the brow line over every idle, walk and talk frame, so one raised brow or blink cannot move a hat.
+  const browOffsets = new Map();
+  function browOffset(pose, img) {
+    if (browOffsets.has(pose.key)) return browOffsets.get(pose.key);
+    const found = [];
+    for (const name of ['idle', 'walk', 'talk']) {
+      const clip = pose.m.clips[name]; if (!clip) continue;
+      for (let step = 0; step < clip.n; step++) { const sc = scan({ ...pose, row: clip.row, step }, img); if (sc) found.push(sc.detBrow - sc.crownRaw); }
     }
+    found.sort((p, q) => p - q);
+    const off = found.length ? found[Math.floor(found.length / 2)] : null;
+    browOffsets.set(pose.key, off); return off;
+  }
+  function head(n, t, talk = false) {
+    const pose = frame(n, t, talk); if (!pose) return null;
+    const img = source(pose.key); if (!img) return null;
+    const key = `${pose.key}|${pose.row}|${pose.step}`;
+    if (!heads.has(key)) heads.set(key, scan(pose, img, browOffset(pose, img)));
     const socket = heads.get(key); if (!socket) return null;
     const scale = pose.m.scale * (n.look?.scale || 1);
-    let x = socket.x * scale * (pose.mirrored ? -1 : 1), y = socket.y * scale, collar = socket.collar * scale, topX = socket.top * scale * (pose.mirrored ? -1 : 1);
+    let x = socket.x * scale * (pose.mirrored ? -1 : 1), y = socket.y * scale, brow = socket.brow * scale, collar = socket.collar * scale, topX = socket.top * scale * (pose.mirrored ? -1 : 1);
     const sw = swimPose(n, t, pose, false);
     if (sw) {
       const py = -(pose.m.anchor[1] - sw.geo.waist) * scale, c = Math.cos(sw.angle), s = Math.sin(sw.angle), ry = y - py;
       const turnedX = x * c - ry * s, turnedY = py + x * s + ry * c, lift = sw.lift * (n.look?.scale || 1);
-      collar += turnedY - y - lift; topX = topX * c - ry * s; x = turnedX; y = turnedY - lift;
+      collar += turnedY - y - lift; brow = py + x * s + (brow - py) * c - lift; topX = topX * c - ry * s; x = turnedX; y = turnedY - lift;
     }
-    return { x, y, width: socket.width * scale, collar, top: topX, mirrored: !!pose.mirrored };
+    return { x, y, width: socket.width * scale, collar, top: topX, hair: socket.hair * scale, brow, mirrored: !!pose.mirrored };
   }
   window.NpcArt = { ready, draw, frame, head, top(n) { const a = art(n); return a && a.m.tops?.[a.art] ? (a.m.tops[a.art] * a.m.scale + 3 + (swimmer(n) ? LIFT : 0)) * (n.look?.scale || 1) : null; },
     readyFor(npcs) { return !!meta && npcs.every(n => { const a = art(n); return !a || !!source(a.key); }); },

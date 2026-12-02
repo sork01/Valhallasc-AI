@@ -59,6 +59,22 @@ impl Escort {
     }
 }
 
+/// The hero an escort becomes when its journey starts. The stranded person is drawn with this look from the start
+/// (the client rebuilds it from the same definition; `tests/escort-look.cjs` pins both sides to one fixture), so
+/// nothing about them changes when they join.
+pub(super) fn escort_character(def: &EscortDef, name: &str) -> Option<Character> {
+    let class = mercs::class_named(&def.class)?;
+    let mut character = Character::mercenary(class, def.level, name);
+    character.look.gender = if def.female {
+        Gender::Female
+    } else {
+        Gender::Male
+    };
+    character.look.hair_color = def.hair_color;
+    character.look.skin = def.skin;
+    Some(character)
+}
+
 impl World {
     /// The session of the escort that walks with this character, if any.
     pub(super) fn escort_of(&self, owner: &str) -> Option<u64> {
@@ -96,16 +112,8 @@ impl World {
                 format!("You are already escorting {name}.")
             });
         }
-        let class = mercs::class_named(&def.class)?;
         let owner = c.id.clone();
-        let mut character = Character::mercenary(class, def.level, &npc.name);
-        character.look.gender = if def.female {
-            Gender::Female
-        } else {
-            Gender::Male
-        };
-        character.look.hair_color = def.hair_color;
-        character.look.skin = def.skin;
+        let mut character = escort_character(def, &npc.name)?;
         character.zone = zone;
         let at = npc.position_at(self.time);
         let mut start = Point {
