@@ -442,7 +442,7 @@
       return p;
     }
     const parent=parentOf(index),gate=zones[parent]?.portals.find(p=>p.to===index);
-    return gate ? atlasPosition(parent,gate.x,gate.y) : PROVINCES.get(parent).seed;
+    return gate ? atlasPosition(parent,gate.x,gate.y) : (PROVINCES.get(parent)||PROVINCES.get(0)).seed;   // the GM island has no gate in Greenmeadow
   }
   const atlasArt = new Image();
   atlasArt.src = ATLAS.background;

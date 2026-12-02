@@ -62,12 +62,23 @@ fn gm_island_admission_ignores_test_shortcuts_and_forged_services() {
     ] {
         assert!(w.run_debug(1, c).is_err());
     }
-    let gate = w.maps[0]
-        .portals
-        .iter()
-        .find(|p| p.id == "gmi_gate")
-        .unwrap()
-        .clone();
+    // No public zone has a gate to the island (ordinary players must see no trace of it) ...
+    assert!(
+        w.maps
+            .iter()
+            .filter(|m| !m.gm_only)
+            .all(|m| m.portals.iter().all(|p| !w.maps[p.to].gm_only)),
+        "a public zone still has a portal into GM Island"
+    );
+    // ... and a forged one is still refused for an ordinary hero.
+    let mut gate = w.maps[z].portals[0].clone();
+    gate.id = "forged_island_gate".into();
+    gate.x = 276.;
+    gate.y = 226.;
+    gate.to = z;
+    gate.tx = 212.;
+    gate.ty = 337.;
+    w.maps[0].portals.push(gate.clone());
     let p = w.players.get_mut(&1).unwrap();
     p.character.x = gate.x;
     p.character.y = gate.y;
@@ -508,24 +519,22 @@ fn gm_island_public_king_timer_ignores_the_sandbox_king() {
 }
 
 #[test]
-fn gm_island_reciprocal_gates_and_warden_return_never_bounce() {
+fn gm_island_has_no_public_gate_and_every_way_out_never_bounces() {
     let mut w = world();
     let _rx = join(&mut w, 1, Class::Warrior);
     w.players.get_mut(&1).unwrap().character.gm = true;
     let zone = w.gm_island_zone().unwrap();
-    let gate = w.maps[0]
-        .portals
-        .iter()
-        .find(|p| p.id == "gmi_gate")
-        .unwrap()
-        .clone();
+    assert!(
+        w.maps
+            .iter()
+            .filter(|m| !m.gm_only)
+            .all(|m| m.portals.iter().all(|p| p.to != zone)),
+        "the only way in is the GM menu"
+    );
+    let start = w.players[&1].character.point();
     for _ in 0..2 {
-        let p = w.players.get_mut(&1).unwrap();
-        p.character.zone = 0;
-        p.character.x = gate.x;
-        p.character.y = gate.y;
-        p.portal_at = -99.;
-        w.use_portal(1);
+        w.run_debug(1, command("enter", None, None, None, None, None, None))
+            .unwrap();
         assert_eq!(w.players[&1].character.zone, zone);
         beside(&mut w, "gmi_ferryman");
         w.run_debug(
@@ -535,18 +544,10 @@ fn gm_island_reciprocal_gates_and_warden_return_never_bounce() {
         .unwrap();
         let c = &w.players[&1].character;
         assert_eq!(c.zone, 0);
-        assert!(
-            c.point().distance(Point {
-                x: gate.x,
-                y: gate.y
-            }) > gate.r.max(2.8)
-        );
+        assert!(c.point().distance(start) < 0.5);
     }
-    let p = w.players.get_mut(&1).unwrap();
-    p.character.x = gate.x;
-    p.character.y = gate.y;
-    p.portal_at = -99.;
-    w.use_portal(1);
+    w.run_debug(1, command("enter", None, None, None, None, None, None))
+        .unwrap();
     let gate = w.maps[zone].portals[0].clone();
     let p = w.players.get_mut(&1).unwrap();
     p.character.x = gate.x;

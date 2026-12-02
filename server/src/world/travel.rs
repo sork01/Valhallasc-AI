@@ -720,6 +720,19 @@ mod spark_tests {
                 .unwrap();
             npc.travel_links.push(to.into());
         }
+        // With no gate to the island in any public zone there is no crossing to fly over either.
+        assert!(w.spark_route(A, &island).is_none());
+        // Forge one, so the refusal itself stays covered.
+        let island_zone = w.travel_master(&island).unwrap().0;
+        let from_zone = w.travel_master(A).unwrap().0;
+        let mut forged = w.maps[island_zone].portals[0].clone();
+        forged.to = island_zone;
+        forged.tx = w.travel_master(&island).unwrap().1.x;
+        forged.ty = w.travel_master(&island).unwrap().1.y;
+        w.maps[from_zone].portals.push(forged);
+        let mut back = w.maps[island_zone].portals[0].clone();
+        back.to = from_zone;
+        w.maps[island_zone].portals.push(back);
         assert!(w.spark_route(A, &island).is_some());
         w.players.get_mut(&1).unwrap().character.travel_stops = vec![A.into(), island.clone()];
         stand(&mut w, A);

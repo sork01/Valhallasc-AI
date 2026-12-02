@@ -43,8 +43,10 @@ rewrite `client/world.js` from `world/map.txt` with `JSON.stringify` (the file i
 Checks: `python3 tests/gm-island-map.py` (`MUTATE=decor` must fail) and the real-art run of
 `tests/gm-island-ui.cjs` (`MUTATE_SEASONAL=1` serves `83a697bc:client/seasonal.js` (the commit before the change; never `main`, which will hold the new file) and must fail).
 
-Enter with the GM Test menu's **Visit GM Island** button, `/island`, `/tp island`,
-or the GM gate at Greenmeadow (276, 226). The gate is hidden from ordinary clients.
+Enter with the GM Test menu's **Visit GM Island** button, `/island` or `/tp island`.
+There is no gate in Greenmeadow (removed 2026-12-02): ordinary players saw it on the
+minimap and got "Only a GM may enter GM Island" when they walked over it, so no public
+zone has any portal, marker or message that mentions the island.
 Admission uses `Character.gm` and `Map.gm_only` on the server, including direct
 teleports, Meeting Stone acceptance and saved logins. Test shortcuts never bypass
 this rule. Ordinary saves found on the island return to Greenmeadow.
@@ -87,7 +89,7 @@ not populate the island. Existing ordinary characters acquire no saved field.
 ## Generation and validation
 
 `python3 scripts/generate_gm_island.py` is seeded and byte-stable, preserves all
-existing zones and installs the reciprocal gate. World sync detaches the island
+existing zones, installs the island's return gate and removes any `gmi_gate` an older run left in Greenmeadow. World sync detaches the island
 before public overlays, runs the generator after public Spark routes, and refreshes
 the weather/chest tables. When running the generator alone, also run
 `python3 scripts/weather_zones.py --write` and

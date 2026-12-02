@@ -66096,17 +66096,6 @@
         ],
         "side": -1
       }
-    },
-    {
-      "id": "gmi_gate",
-      "name": "GM Island",
-      "x": 276,
-      "y": 226,
-      "r": 1.5,
-      "to": 47,
-      "tx": 212,
-      "ty": 337,
-      "gmOnly": true
     }
   ],
   "paths": [

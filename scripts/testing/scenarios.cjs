@@ -5024,9 +5024,6 @@ scenarios.gm_island = {
       let refused=false; try {await w.debug(bot,op);} catch(e) {refused=/Only a GM/.test(e.message);}
       check(refused,`${op.op} refused for a normal character despite private test shortcuts`);
     }
-    const gate=map.portals.find(p=>p.id==='gmi_gate');
-    await w.debug(bot,{op:'teleport',zone:0,x:gate.x-3,y:gate.y});
-    await w.advance(700);await w.action(bot,{type:'move',x:gate.x,y:gate.y});await w.advance(1600);
-    check(w.player(bot).zone===0,'ordinary walking cannot enter the GM gate');
+    check(!map.portals.some(p=>p.to===island)&&!map.zones.some((z,i)=>i!==island-1&&(z.portals||[]).some(p=>p.to===island)),'no public zone has a gate to the GM Island');
   },
 };

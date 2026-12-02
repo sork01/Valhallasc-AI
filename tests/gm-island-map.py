@@ -42,12 +42,10 @@ with tempfile.TemporaryDirectory(prefix='valhalla-gm-island-') as tmp:
     old_land=sum(row.count('#') for row in original['shapeFloor'])
     land=sum(row.count('#') for row in island['shapeFloor'])
     assert abs(land/old_land-1)<.03,(land,old_land)
-    entry=next(p for p in m['portals'] if p['id']=='gmi_gate')
-    assert entry['gmOnly'] is True and entry['to']==zone
+    assert not any(p['id']=='gmi_gate' or p.get('to')==zone for z in m['zones'][:-1] for p in z['portals']) and not any(p['id']=='gmi_gate' or p.get('to')==zone for p in m['portals']),'no public gate to the island'
     for gate in island['portals']:
-        assert ((entry['tx']-gate['x'])**2+(entry['ty']-gate['y'])**2)**.5>gate['r']+2.8
         assert ((island['spawn']['x']-gate['x'])**2+(island['spawn']['y']-gate['y'])**2)**.5>gate['r']+2.8
-    without=copy.deepcopy(m);without['zones'].pop();without['portals'].remove(entry)
+    without=copy.deepcopy(m);without['zones'].pop()
     assert without==original,'every public zone and public service preserved'
     assigned=json.loads((root/'client/assets/npc.txt').read_text())['npcs']
     assert all(n['id'] in assigned for n in island['npcs'])

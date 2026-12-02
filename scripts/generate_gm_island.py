@@ -237,9 +237,9 @@ def install():
                        tx=m['spawn']['x'],ty=m['spawn']['y'])]
     if existing: m['zones'][index]=z
     else: m['zones'].append(z)
+    # No gate in Greenmeadow: GMs enter through /island or Test > Visit GM Island, so ordinary
+    # players never see a portal, a minimap mark or a refusal message. Drop one an older run left.
     m['portals']=[p for p in m['portals'] if p['id']!='gmi_gate']
-    m['portals'].append(dict(id='gmi_gate', name='GM Island', x=276,y=226,r=1.5,
-                             to=index+1,tx=212,ty=337,gmOnly=True))
     file.write_text(json.dumps(m,indent=2,ensure_ascii=False)+'\n')
     install_art(z)
     print('GM Island: zone',index+1,'land',sum(r.count('#') for r in z['shapeFloor']),
