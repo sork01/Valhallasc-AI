@@ -1,5 +1,22 @@
 [
   {
+    "version": "1.19.0",
+    "date": "2026-12-02",
+    "new": [
+      "Almost every other zone, dungeon and raid now has new enemy, elite and boss artwork, including the Chained Forge and the six festival bosses. Each has its own look and new walking and attack animations.",
+      "People in every town, camp and dungeon have new artwork and animations. The Repair Smith in each dungeon has a look of their own.",
+      "All twelve mounts have been drawn again with sharper detail and now run forwards."
+    ],
+    "changed": [
+      "Many large bosses and elites are drawn smaller than their new art first suggested, so they fit on the screen with you standing beside them.",
+      "The people of Rán's Deep, Nacrehold and the Drowned Longship are merfolk and swim, and the people of Veyrroot and Heartwood are treefolk.",
+      "Lotta, Ulf, Sif, Per, Eydis and Tamsin now look the way they will when they join you as escorts.",
+      "Christmas and Halloween hats sit on the forehead just above the eyebrows and stay at a steady height. Halloween wreaths and webs now hang on the wall they belong to.",
+      "The near shoulder and arm of eleven armed dungeon enemies now move and bend naturally, and the front arm of humanoid enemies no longer bends the wrong way."
+    ],
+    "removed": []
+  },
+  {
     "version": "1.18.1",
     "date": "2026-11-30",
     "new": [],
