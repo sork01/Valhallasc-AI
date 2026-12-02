@@ -1,3 +1,5 @@
+**Superseded on the ValhallaSprites test branch (2026-12-02):** the seven Lapis Erg enemies are now pinned SpriteMaker projects; see `docs/spritemaker-enemies.md`. The old makers export/verify those sheets and refuse build/refresh. The rest of this page is history.
+
 # The Lapis Erg enemy artwork (deployed as Beta 1.39.30)
 
 **Status:** deployed 2026-11-04 as Beta 1.39.30 (fast-forward merge `d9f588e`, client-only, server PID 1654327 and binary unchanged; receipt `test-results/lapis-release-20261104.json`). Built on `feat/lapis-slime-art` in `/media/raid/valhallasc-data/lapis-slime-work`. The Lapis Erg is zone 25 in the docs and index 24 in `world/map.txt`; look it up by name in tests.

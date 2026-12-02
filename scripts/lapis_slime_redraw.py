@@ -828,37 +828,16 @@ def api_draw(sid, offset, data):
     return offset
 
 
-def build():
-    if '--replace' in sys.argv:
-        raise SystemExit('--replace is refused; edit the saved sources and export.')
-    saved = registry()
-    existing = {s['name']: s['sprite_id'] for s in old.api('list')['sprites']}
-    data = {kind: frames(kind) for kind in KINDS}
-    for kind in KINDS:
-        if kind in saved:
-            print('Preserving saved source', kind, saved[kind], flush=True)
-            continue
-        name = PREFIX + kind + '_all' + os.environ.get('SOURCE_SUFFIX', '')  # a frame-size change needs a NEW source
-        assert name not in existing, 'Unregistered source already exists: ' + name
-        np.savez_compressed(ROOT / f'scripts/lapis_slime_{kind}_raw.npz', **data[kind])
-        kw, kh, _, _ = kind_frame(kind)
-        sid = old.api('create', dict(
-            name=name, width=kw, height=kh, frames=34, layers=1, fps=10,
-            palette=PALETTE, persist=True, ops=[dict(op='set_layer', layer=0, name=kind)]
-        ))['sprite_id']
-        saved[kind] = sid
-        REGISTRY.write_text(json.dumps(saved, indent=2) + '\n')
-        print(kind, sid, api_draw(sid, 0, data[kind]), 'frames saved', flush=True)
+def build(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
 
-def refresh():
-    names = [k for k in sys.argv[2:] if k in KINDS]
-    assert names, 'name the kinds to refresh'
-    saved = registry()
-    for kind in names:
-        data = frames(kind)
-        np.savez_compressed(ROOT / f'scripts/lapis_slime_{kind}_raw.npz', **data)
-        print('Refreshed', kind, saved[kind], api_draw(saved[kind], 0, data), 'frames', flush=True)
+def refresh(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
 
 def cel_grid(cel, w=W, h=H):
@@ -872,63 +851,16 @@ def atlas_path(kind):
     return ASSETS / f'lapis_{kind}.png'
 
 
-def export():
-    saved = registry()
-    assert set(saved) == set(KINDS)
-    live = json.loads(MANIFEST.read_text())
-    assert live['kinds'][-5:] == VILLAGERS, 'villager entries moved'
-    villagers = {k: (live['sprites'][k], live['tops'][k]) for k in VILLAGERS}
-    meta = json.loads(json.dumps(live))
-    meta['artStyle'] = 'lapis-slime'
-    proof, atlases = {}, {}
-    for kind in KINDS:
-        kw, kh, kax, kay = kind_frame(kind)
-        sp = old.api('get?sprite_id=' + saved[kind])['sprite']
-        assert (sp['width'], sp['height'], len(sp['frames'])) == (kw, kh, 34)
-        atlas = Image.new('RGBA', kindframe.atlas_size(kw, kh))
-        offset, rows = 0, []
-        for row, (clip, (fps, count)) in enumerate(CLIPS.items()):
-            assert meta['clips'][clip] == dict(fps=fps, n=count, row=row, editorStart=offset), clip
-            for n in range(count):
-                im = rgba(cel_grid(sp['frames'][offset + n]['cels'][0], kw, kh), sp['palette'])
-                bounds = im.getbbox()
-                kindframe.check_bounds(bounds, kw, kh)
-                atlas.alpha_composite(im, (n * kw, row * kh))
-                rows.append(dict(clip=clip, n=n, sha256=hashlib.sha256(im.tobytes()).hexdigest(), bounds=bounds))
-            offset += count
-        meta['sprites'][kind] = saved[kind]
-        meta['tops'][kind] = kindframe.top_of([r['bounds'] for r in rows if r['clip'] == 'idle'], kay)
-        kindframe.set_kind_frame(meta, kind, kw, kh, kax, kay)
-        atlases[kind] = atlas
-        proof[kind] = dict(source=saved[kind], frames=rows)
-    for k in VILLAGERS:   # the villager NPCs must come out exactly as they went in
-        assert (meta['sprites'][k], meta['tops'][k]) == villagers[k] and k not in (meta.get('kindFrames') or {})
-    for kind, atlas in atlases.items():
-        dest = atlas_path(kind)
-        atlas.save(dest, optimize=True)
-        proof[kind]['atlasSha256'] = hashlib.sha256(dest.read_bytes()).hexdigest()
-    MANIFEST.write_text(json.dumps(meta, indent=2) + '\n')
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / 'editor-export-proof.json').write_text(json.dumps(proof, indent=2) + '\n')
-    print('Exported 204 saved PixelFlow frames and derived health-bar tops.', flush=True)
+def export(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'lapis')
 
 
-def verify():
-    saved = registry()
-    for kind in KINDS:
-        meta = json.loads(MANIFEST.read_text())
-        assert meta['sprites'][kind] == saved[kind]
-        sp = old.api('get?sprite_id=' + saved[kind])['sprite']
-        kw, kh, _, _ = kindframe.frame_of(meta, kind)
-        atlas = Image.open(atlas_path(kind)).convert('RGBA')
-        assert atlas.size == kindframe.atlas_size(kw, kh), (kind, atlas.size)
-        offset = 0
-        for row, (clip, (_, count)) in enumerate(CLIPS.items()):
-            for n in range(count):
-                cell = atlas.crop((n * kw, row * kh, (n + 1) * kw, (row + 1) * kh))
-                assert cell.tobytes() == rgba(cel_grid(sp['frames'][offset + n]['cels'][0], kw, kh), sp['palette']).tobytes(), (kind, clip, n, 'editor mismatch')
-            offset += count
-        print(kind, '34 saved editor frames equal exported atlas', flush=True)
+def verify(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('verify', 'lapis')
 
 
 def extents():

@@ -13,7 +13,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 entries = json.loads((ROOT / 'scripts/spritemaker-enemies.json').read_text())['entries']
-assert len(entries) == 300 and len({e['project'] for e in entries}) == 297
+assert len(entries) == 313 and len({e['project'] for e in entries}) == 310
 assert len({e['kind'] for e in entries}) == len(entries)
 corrected = {e['project'] for e in json.loads(subprocess.check_output(['git', 'show', '795127cb:scripts/spritemaker-enemies.json'], cwd=ROOT))['entries']}
 assert len(corrected) == 35
@@ -100,6 +100,7 @@ routes = dict(meadow_slime_redraw='ironhide', meadow_elite_redraw='greenmeadow',
               elder_slime_redraw='cathedral',
               seedvault_slime_redraw='cathedral',
               pavilion_slime_redraw='cathedral',
+              lapis_slime_redraw='lapis', lapis_elite_redraw='lapiselites',
               make_worldheart_sprites='worldheart', veyr_elite_redraw='veyrelites',
               yearwheel_slime_redraw='yearwheel', year_elite_redraw='yearwheelelites')
 # The historical makers extend a shared 256-colour palette on import; isolate them.
@@ -126,7 +127,7 @@ for command in ('build', 'refresh'):
 """
 for name, bank in routes.items():
     subprocess.run([sys.executable, '-c', route_check, name, bank, str(ROOT / 'scripts')], check=True)
-print('Forty-eight maintained maker routes use SpriteMaker and refuse legacy build/refresh')
+print('Fifty maintained maker routes use SpriteMaker and refuse legacy build/refresh')
 
 # The two Cathedral and two Seed Vault boss helpers and the Solar Crucible's Cinder have their own pinned sheets: the shared helper maker must not rebuild or re-export them.
 import boss_helper_art

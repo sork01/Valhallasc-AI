@@ -1,6 +1,6 @@
 {
   "sprites": {
-    "birchcrown": "f9c56761469ca59b"
+    "birchcrown": "spr_mx5r67jh_lrj6p"
   },
   "frame": [
     96,
@@ -46,18 +46,30 @@
     }
   },
   "tops": {
-    "birchcrown": 72
+    "birchcrown": 163
   },
   "kindFrames": {
     "birchcrown": {
       "frame": [
         176,
-        172
+        180
       ],
       "anchor": [
-        64,
-        164
+        88,
+        172
       ]
     }
-  }
+  },
+  "spritemakerProjects": {
+    "birchcrown": {
+      "id": "spr_mx5r67jh_lrj6p",
+      "updatedAt": "2026-12-02T06:41:46.323Z",
+      "name": "Valhalla The Birchcrown Guardian — Lapis Redraw (176×180)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "birchcrown": true
+  },
+  "artStyle": "spritemaker"
 }

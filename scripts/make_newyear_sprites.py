@@ -60,27 +60,13 @@ def frame(clip,k,n):
     assert not(out[0].any() or out[-1].any() or out[:,0].any() or out[:,-1].any()),(clip,k)
     return out
 
-def build():
-    path=ROOT/'client/assets/newyear.txt'
-    assert not path.exists(),'Preserve existing source: use export after PixelFlow edits'
-    pf=mounts.pixel_api();sid=pf.create('valhallasc_newyear_starrocketeer_all',96,96,34,LOOK.palette,fps=10)
-    # Save provenance immediately, including if a later API request needs retry.
-    path.write_text(json.dumps(dict(sprites={'starrocketeer':sid}),indent=2)+'\n')
-    i=0
-    for clip,(_,n) in CLIPS.items():
-        for k in range(n):
-            grid=frame(clip,k,n)
-            pf.draw_grid(sid,i,0,grid);i+=1
-    print('PixelFlow Starfire Rocketeer',sid,flush=True)
-def export():
-    pf=mounts.pixel_api();path=ROOT/'client/assets/newyear.txt';meta=json.loads(path.read_text());sp,frames=pf.load(meta['sprites']['starrocketeer']);assert len(frames)==34
-    atlas=Image.new('RGBA',(768,480));offset=0;clips={}
-    for row,(clip,(fps,n)) in enumerate(CLIPS.items()):
-        for k in range(n):atlas.paste(Image.fromarray(pf.to_rgba(frames[offset+k][0],sp['palette'])),(k*96,row*96))
-        clips[clip]=dict(fps=fps,n=n,row=row,editorStart=offset);offset+=n
-    atlas.save(ROOT/'client/assets/newyear_starrocketeer.png',optimize=True)
-    meta.update(frame=[96,96],anchor=[48,90],kinds=['starrocketeer'],clips=clips)
-    path.write_text(json.dumps(meta,indent=2)+'\n')
-    print('Exported saved Starfire Rocketeer',flush=True)
+def build(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
+def export(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'newyear')
 if __name__=='__main__':
     {'build':build,'export':export}[sys.argv[1]]()

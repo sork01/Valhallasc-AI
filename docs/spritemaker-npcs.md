@@ -633,3 +633,14 @@ barrel mallet and a rose headband with a tiny paper crane. That makes 501 design
 keykeeper (`ribbon_keeper`) stands in the Ribbonwild and already has a drawing; `travel_pavilion` uses the shared Travel
 Master; the mailbox and Meeting Stone are not people. Editable source: SpriteMaker
 `data/exports/thousandfold-npcs-20261201/`.
+
+## The Lapis Erg people (2026-12-02, silent update)
+
+Seventeen people of the Lapis Erg have a drawing of their own (a dry desert: all **human**; the owner was not asked, as in the other
+dry zones): Sahra Bluewell, Nima Reedglass, Ivo Starfold, Basma Silk, Tarek Windstep, Ruma Sunward, Laleh of the Lens, Zahir
+Dunereins, the three Wallwatch folk, the three Saltpan folk and the three Eastwell folk. Skin and hair keep the authored look, a
+hood keeps its authored colour, cloth keeps the NPC colour and nobody wears a beard; each carries a different tool (bucket,
+alembic, map, scales, bow, halberd, telescope, reins, pelts, satchel, spear, tongs, purse, ledger). The four Travel Masters, five
+Spirit Guides and the Fisher share the common designs. That makes 518 designs and 718 placements. The test's "other zones keep their
+procedural Spirit Guide" control moved to the Skaldholm festival dancer (`festival_dance_christmas_4`), because no Spirit Guide is
+unassigned any more. Editable source: SpriteMaker `data/exports/lapis-npcs-20261202/`.

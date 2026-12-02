@@ -1,6 +1,6 @@
 {
   "sprites": {
-    "grinch": "4264f8b9a8c77a00"
+    "grinch": "spr_mx5r66vi_c2879"
   },
   "frame": [
     96,
@@ -46,18 +46,30 @@
     }
   },
   "tops": {
-    "grinch": 79
+    "grinch": 157
   },
   "kindFrames": {
     "grinch": {
       "frame": [
         176,
-        172
+        180
       ],
       "anchor": [
-        64,
-        164
+        88,
+        172
       ]
     }
-  }
+  },
+  "spritemakerProjects": {
+    "grinch": {
+      "id": "spr_mx5r66vi_c2879",
+      "updatedAt": "2026-12-02T06:41:45.611Z",
+      "name": "Valhalla The Grinch — Lapis Redraw (176×180)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "grinch": true
+  },
+  "artStyle": "spritemaker"
 }

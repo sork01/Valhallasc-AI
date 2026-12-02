@@ -941,3 +941,23 @@ Editable sources, review page and size pictures: SpriteMaker `data/exports/thous
 
 Known limits: a few mid-fall and corpse keys of the Silkguard and Weaver are clipped 3–4 px at the floor; the widest
 attack keys are compressed at the frame sides.
+
+## The Lapis Erg enemies and the six festival bosses (2026-12-02, silent update)
+
+Owner: "do all the sprites that are not remade already and make them sharp". Seven Lapis Erg enemies and the six festival
+bosses had no SpriteMaker art; all thirteen are pinned projects now (east only, new native frames, 10 fps in the `lapis` banks and
+6/10/12/10/8 in the festival banks). That makes 313 enemy sheets from 310 projects and 308 walk cycles.
+
+Lapis Erg (banks `lapis` and `lapiselites`): Sandhopper 192x128, Dune Fennec 192x120, Glass Scorpion 192x136, Sun Vulture 176x136,
+The Dune Colossus 176x172 (drawn facing the camera, with arms that hang from the shoulders), The Mirage Roc 192x176 and The Cobalt
+Basilisk 192x112. Nothing here flies. Festival bosses (one bank each, 176x180, the Hollow Rider 192x180): The Grinch (`christmas`), The
+Bloomwarden (`easter`), The Briarheart (`valentines`), The Starfire Rocketeer (`newyear`), The Birchcrown Guardian (`solstice`)
+and The Hollow Rider, a skeletal horse with a pumpkin-headed rider seen from the side (`halloween`). The five humanoids face the camera
+(the owner's rule since the Chained Forge); a near arm that hangs bends gently outward, a raised arm keeps its natural elbow.
+A native frame is at most 192 px each way, so the Cobalt Basilisk's tail and the Glass Scorpion were drawn to fit.
+
+**Draw scales are a proposal, not an answer from the owner:** Sandhopper 0.9, Fennec 1.2, Scorpion 1.2, Vulture 1.25, Colossus 1.5,
+Roc 1.4, Basilisk 1.5, Grinch 0.95, Bloomwarden 0.9, Hollow Rider 1.0, Rocketeer 0.95, Birchcrown 0.9, Briarheart 1.0, chosen to stand
+10-20% larger on screen than the old art and far sharper (one `field.js` line). The old makers `lapis_slime_redraw.py`,
+`lapis_elite_redraw.py`, `make_lapis_sprites.py` and the six `make_<festival>_sprites.py` export the pinned sheets only and refuse
+build/refresh. Editable sources: SpriteMaker `data/exports/lapis-20261202/` (build kit in `build/`).

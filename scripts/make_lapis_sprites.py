@@ -127,38 +127,14 @@ def preview():
    sheet.paste(pose,(10+col*205,28+row*220),pose)
    d.text((10+col*205,8+row*220),f'{kind} {clip}',fill='#fff2d3')
  out=ROOT/'test-results/lapis-cast.png';out.parent.mkdir(exist_ok=True);sheet.save(out);print(out)
-def build(replace=False):
- path=ASSETS/'lapis.txt'
- api=m._pf();sprites={};kinds=KINDS
- if path.exists():
-  if not replace:raise SystemExit('Lapis sprites already exist; export preserves edits. build --replace redoes the redrawn enemies only.')
-  sprites=json.loads(path.read_text())['sprites'];kinds=list(cel.KINDS)
-  for kind in kinds:assert api.api('delete',{'sprite_id':sprites.pop(kind)}).get('ok')
- for kind in kinds:
-  data=m.grids(kind)
-  np.savez_compressed(ROOT/'scripts'/f'lapis_{kind}_raw.npz',**{clip:np.stack(rows) for clip,rows in data.items()})
-  sid=api.create('valhallasc_lapis_'+kind+'_all',96,96,34,PALETTES[kind].hex,fps=10)
-  frame=0
-  try:
-   for clip,count in m.CLIPS:
-    for grid in data[clip]:api.draw_grid(sid,frame,0,grid);frame+=1
-  except Exception:
-   api.api('delete',{'sprite_id':sid});raise
-  sprites[kind]=sid;path.write_text(json.dumps(metadata(sprites),indent=2)+'\n')
-  print(kind,sid,flush=True)
-def export(verify=False):
- api=m._pf();path=ASSETS/'lapis.txt';sprites=json.loads(path.read_text())['sprites']
- for kind in KINDS:
-  sp,frames=api.load(sprites[kind]);assert(sp['width'],sp['height'],len(frames))==(96,96,34)
-  out=Image.new('RGBA',(96*8,96*len(m.CLIPS)));offset=0
-  for row,(clip,count) in enumerate(m.CLIPS):
-   for n in range(count):out.alpha_composite(Image.fromarray(api.to_rgba(frames[offset+n][0],sp['palette']),'RGBA'),(n*96,row*96))
-   offset+=count
-  target=ASSETS/f'lapis_{kind}.png'
-  if verify:assert out.tobytes()==Image.open(target).convert('RGBA').tobytes(),kind
-  else:out.save(target,optimize=True);print('exported',kind,flush=True)
- if verify:print('Lapis PixelFlow atlases verified')
- else:path.write_text(json.dumps(metadata(sprites),indent=2)+'\n')
+def build(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
+def export(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'lapis')
 if __name__=='__main__':
  # The six enemies are now the slime-style redo (scripts/lapis_slime_redraw.py); the helpers above stay importable.
  # The five NPCs (lapis_keeper, lapis_cartographer, lapis_warden, lapis_seer, lapis_travel) keep their old sources and are never rebuilt here.

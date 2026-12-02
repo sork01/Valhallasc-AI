@@ -59,26 +59,15 @@ def preview(frames):
         for k,f in enumerate(items):sheet.alpha_composite(Image.fromarray(table[f]),(k*96,0));g.text((k*96+4,96),f'{c} {k}',fill='white')
         sheet.resize((sheet.width*2,sheet.height*2),Image.Resampling.NEAREST).save(out/f'hollow_rider_{c}.png')
 
-def build(frames,update=False):
-    pf=mounts.pixel_api();path=ROOT/'client/assets/halloween.txt';meta=json.loads(path.read_text()) if path.exists() else {}
-    saved=meta.get('sprites',{}).get('hollow_rider')
-    assert update or not saved,'Use export to preserve saved art'
-    sid=saved if update else pf.create('valhallasc_halloween_hollow_rider_all',96,96,34,LOOK.palette,fps=10)
-    i=0
-    for items in frames.values():
-        for grid in items:
-            r=pf.api('draw',{'sprite_id':sid,'frame':i,'ops':[{'op':'grid','rows':grid.tolist(),'layer':0,'x':0,'y':0}]});assert r.get('ok'),r;i+=1
-    meta['sprites']={'hollow_rider':sid};path.write_text(json.dumps(meta,indent=2)+'\n');print('PixelFlow Hollow Rider',sid,flush=True)
+def build(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
 
-def export():
-    pf=mounts.pixel_api();path=ROOT/'client/assets/halloween.txt';meta=json.loads(path.read_text());sp,frames=pf.load(meta['sprites']['hollow_rider']);assert len(frames)==34
-    atlas=Image.new('RGBA',(96*8,96*5));offset=0;clips={}
-    for row,(c,(fps,n)) in enumerate(CLIPS.items()):
-        for k in range(n):atlas.paste(Image.fromarray(pf.to_rgba(frames[offset+k][0],sp['palette'])),(k*96,row*96))
-        clips[c]=dict(fps=fps,n=n,row=row,editorStart=offset);offset+=n
-    atlas.save(ROOT/'client/assets/halloween_hollow_rider.png',optimize=True)
-    meta.update(frame=[96,96],anchor=[48,90],kinds=['hollow_rider'],clips=clips)
-    path.write_text(json.dumps(meta,indent=2)+'\n');print('Exported saved Halloween elite art',flush=True)
+def export(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'halloween')
 
 if __name__=='__main__':
     command=sys.argv[1] if len(sys.argv)>1 else 'preview'

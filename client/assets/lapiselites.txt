@@ -43,22 +43,33 @@
     }
   },
   "sprites": {
-    "cobaltbasilisk": "1dcfb029f810a3da"
+    "cobaltbasilisk": "spr_mx5qkc98_lbiaw"
   },
   "tops": {
-    "cobaltbasilisk": 57
+    "cobaltbasilisk": 69
   },
-  "artStyle": "lapis-elite",
+  "artStyle": "spritemaker",
   "kindFrames": {
     "cobaltbasilisk": {
       "frame": [
         192,
-        84
+        112
       ],
       "anchor": [
-        94,
-        78
+        88,
+        106
       ]
     }
+  },
+  "spritemakerProjects": {
+    "cobaltbasilisk": {
+      "id": "spr_mx5qkc98_lbiaw",
+      "updatedAt": "2026-12-02T06:27:06.057Z",
+      "name": "Valhalla The Cobalt Basilisk — Lapis Redraw (248×120)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "cobaltbasilisk": true
   }
 }

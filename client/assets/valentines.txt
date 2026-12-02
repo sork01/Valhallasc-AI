@@ -1,6 +1,6 @@
 {
   "sprites": {
-    "briarheart": "8f83798d9259a107"
+    "briarheart": "spr_mx5r677z_hl3xm"
   },
   "frame": [
     96,
@@ -46,18 +46,30 @@
     }
   },
   "tops": {
-    "briarheart": 80
+    "briarheart": 137
   },
   "kindFrames": {
     "briarheart": {
       "frame": [
         176,
-        172
+        180
       ],
       "anchor": [
-        64,
-        164
+        88,
+        172
       ]
     }
-  }
+  },
+  "spritemakerProjects": {
+    "briarheart": {
+      "id": "spr_mx5r677z_hl3xm",
+      "updatedAt": "2026-12-02T06:41:46.000Z",
+      "name": "Valhalla The Briarheart — Lapis Redraw (176×180)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "briarheart": true
+  },
+  "artStyle": "spritemaker"
 }

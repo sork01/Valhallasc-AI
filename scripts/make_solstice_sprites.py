@@ -65,21 +65,14 @@ def preview(frames):
   sheet=Image.new('RGBA',(96*len(rows),110),'#344955');g=ImageDraw.Draw(sheet)
   for k,grid in enumerate(rows):sheet.alpha_composite(Image.fromarray(table[grid]),(k*96,0));g.text((k*96+3,96),f'{c} {k}',fill='white')
   sheet.resize((sheet.width*3,sheet.height*3),Image.Resampling.NEAREST).save(out/f'birchcrown_{c}.png')
-def build(frames,update=False):
- pf=mounts.pixel_api();path=ROOT/'client/assets/solstice.txt';meta=json.loads(path.read_text()) if path.exists() else {};saved=meta.get('sprites',{}).get('birchcrown');assert update or not saved,'Use export to preserve saved art'
- sid=saved if update else pf.create('valhallasc_solstice_birchcrown_all',96,96,34,LOOK.palette,fps=10)
- i=0
- for rows in frames.values():
-  for grid in rows:
-   response=pf.api('draw',{'sprite_id':sid,'frame':i,'ops':[{'op':'grid','rows':grid.tolist(),'layer':0,'x':0,'y':0}]});assert response.get('ok'),response;i+=1
- meta['sprites']={'birchcrown':sid};path.write_text(json.dumps(meta,indent=2)+'\n');print('PixelFlow Birchcrown Guardian',sid,flush=True)
-def export():
- pf=mounts.pixel_api();path=ROOT/'client/assets/solstice.txt';meta=json.loads(path.read_text());sp,frames=pf.load(meta['sprites']['birchcrown']);assert len(frames)==34
- atlas=Image.new('RGBA',(768,480));offset=0;clips={}
- for row,(c,(fps,n)) in enumerate(CLIPS.items()):
-  for k in range(n):atlas.paste(Image.fromarray(pf.to_rgba(frames[offset+k][0],sp['palette'])),(k*96,row*96))
-  clips[c]=dict(fps=fps,n=n,row=row,editorStart=offset);offset+=n
- atlas.save(ROOT/'client/assets/solstice_birchcrown.png',optimize=True);meta.update(frame=[96,96],anchor=[48,90],kinds=['birchcrown'],clips=clips);path.write_text(json.dumps(meta,indent=2)+'\n');print('Exported saved Birchcrown Guardian art',flush=True)
+def build(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
+def export(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'solstice')
 if __name__=='__main__':
  command=sys.argv[1] if len(sys.argv)>1 else 'preview'
  if command in ['preview','build','update']:

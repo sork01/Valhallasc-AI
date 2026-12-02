@@ -1,6 +1,6 @@
 {
   "sprites": {
-    "starrocketeer": "30079c5e7fb42d7e"
+    "starrocketeer": "spr_mx5r67dp_q8vof"
   },
   "frame": [
     96,
@@ -46,18 +46,30 @@
     }
   },
   "tops": {
-    "starrocketeer": 80
+    "starrocketeer": 163
   },
   "kindFrames": {
     "starrocketeer": {
       "frame": [
         176,
-        172
+        180
       ],
       "anchor": [
-        64,
-        164
+        88,
+        172
       ]
     }
-  }
+  },
+  "spritemakerProjects": {
+    "starrocketeer": {
+      "id": "spr_mx5r67dp_q8vof",
+      "updatedAt": "2026-12-02T06:41:46.162Z",
+      "name": "Valhalla The Starfire Rocketeer — Lapis Redraw (176×180)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "starrocketeer": true
+  },
+  "artStyle": "spritemaker"
 }

@@ -58,20 +58,20 @@
     "lapis_warden": "c9fe3d1af68fed67",
     "lapis_seer": "1c9dc5d148fef101",
     "lapis_travel": "a92127d3650b2884",
-    "sandhopper": "535fef92c3c75bf7",
-    "dunefennec": "ddbbe969d30b6d27",
-    "glassscorpion": "36760931f219d573",
-    "sunvulture": "ebe3414bf120c529",
-    "dunecolossus": "b952429dcb6f6070",
-    "mirageroc": "3442d18f81495d7e"
+    "sandhopper": "spr_mx5qkbbz_mwozp",
+    "dunefennec": "spr_mx5qkbkp_3bhwo",
+    "glassscorpion": "spr_mx5qkbpf_s8zil",
+    "sunvulture": "spr_mx5qkbvh_xiax2",
+    "dunecolossus": "spr_mx5qkceg_h6x8n",
+    "mirageroc": "spr_mx5qkc3a_1bu8t"
   },
   "tops": {
-    "sandhopper": 50,
-    "dunefennec": 51,
-    "glassscorpion": 47,
-    "sunvulture": 57,
-    "dunecolossus": 80,
-    "mirageroc": 113,
+    "sandhopper": 117,
+    "dunefennec": 88,
+    "glassscorpion": 84,
+    "sunvulture": 97,
+    "dunecolossus": 162,
+    "mirageroc": 155,
     "lapis_keeper": 82,
     "lapis_cartographer": 83,
     "lapis_warden": 83,
@@ -82,63 +82,109 @@
   "kindFrames": {
     "sandhopper": {
       "frame": [
-        102,
-        60
+        192,
+        128
       ],
       "anchor": [
-        55,
-        53
+        100,
+        122
       ]
     },
     "dunefennec": {
       "frame": [
-        98,
-        62
+        192,
+        120
       ],
       "anchor": [
-        47,
-        55
+        92,
+        114
       ]
     },
     "glassscorpion": {
       "frame": [
-        121,
-        79
+        192,
+        136
       ],
       "anchor": [
-        52,
-        72
+        96,
+        130
       ]
     },
     "sunvulture": {
       "frame": [
-        103,
-        77
+        176,
+        136
       ],
       "anchor": [
-        42,
-        64
+        62,
+        130
       ]
     },
     "dunecolossus": {
       "frame": [
-        110,
-        106
+        176,
+        172
       ],
       "anchor": [
-        50,
-        100
+        88,
+        164
       ]
     },
     "mirageroc": {
       "frame": [
-        116,
-        124
+        192,
+        176
       ],
       "anchor": [
-        56,
-        118
+        76,
+        170
       ]
     }
+  },
+  "spritemakerProjects": {
+    "sandhopper": {
+      "id": "spr_mx5qkbbz_mwozp",
+      "updatedAt": "2026-12-02T06:27:05.714Z",
+      "name": "Valhalla Sandhopper — Lapis Redraw (192×128)",
+      "variant": null
+    },
+    "dunefennec": {
+      "id": "spr_mx5qkbkp_3bhwo",
+      "updatedAt": "2026-12-02T06:27:05.867Z",
+      "name": "Valhalla Dune Fennec — Lapis Redraw (200×120)",
+      "variant": null
+    },
+    "glassscorpion": {
+      "id": "spr_mx5qkbpf_s8zil",
+      "updatedAt": "2026-12-02T06:27:05.881Z",
+      "name": "Valhalla Glass Scorpion — Lapis Redraw (216×136)",
+      "variant": null
+    },
+    "sunvulture": {
+      "id": "spr_mx5qkbvh_xiax2",
+      "updatedAt": "2026-12-02T06:27:06.035Z",
+      "name": "Valhalla Sun Vulture — Lapis Redraw (176×136)",
+      "variant": null
+    },
+    "mirageroc": {
+      "id": "spr_mx5qkc3a_1bu8t",
+      "updatedAt": "2026-12-02T06:27:06.043Z",
+      "name": "Valhalla The Mirage Roc — Lapis Redraw (224×176)",
+      "variant": null
+    },
+    "dunecolossus": {
+      "id": "spr_mx5qkceg_h6x8n",
+      "updatedAt": "2026-12-02T06:41:46.459Z",
+      "name": "Valhalla The Dune Colossus — Lapis Redraw (176×172)",
+      "variant": null
+    }
+  },
+  "walkCycles": {
+    "sandhopper": true,
+    "dunefennec": true,
+    "glassscorpion": true,
+    "sunvulture": true,
+    "mirageroc": true,
+    "dunecolossus": true
   }
 }

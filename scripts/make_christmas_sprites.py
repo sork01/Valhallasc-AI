@@ -67,21 +67,14 @@ def preview(frames):
   sheet=Image.new('RGBA',(96*len(rows),110),'#344955');g=ImageDraw.Draw(sheet)
   for k,grid in enumerate(rows):sheet.alpha_composite(Image.fromarray(table[grid]),(k*96,0));g.text((k*96+3,96),f'{c} {k}',fill='white')
   sheet.resize((sheet.width*3,sheet.height*3),Image.Resampling.NEAREST).save(out/f'grinch_{c}.png')
-def build(frames,update=False):
- pf=mounts.pixel_api();path=ROOT/'client/assets/christmas.txt';meta=json.loads(path.read_text()) if path.exists() else {};saved=meta.get('sprites',{}).get('grinch');assert update or not saved,'Use export to preserve saved art'
- sid=saved if update else pf.create('valhallasc_christmas_grinch_all',96,96,34,LOOK.palette,fps=10)
- i=0
- for rows in frames.values():
-  for grid in rows:
-   response=pf.api('draw',{'sprite_id':sid,'frame':i,'ops':[{'op':'grid','rows':grid.tolist(),'layer':0,'x':0,'y':0}]});assert response.get('ok'),response;i+=1
- meta['sprites']={'grinch':sid};path.write_text(json.dumps(meta,indent=2)+'\n');print('PixelFlow Grinch',sid,flush=True)
-def export():
- pf=mounts.pixel_api();path=ROOT/'client/assets/christmas.txt';meta=json.loads(path.read_text());sp,frames=pf.load(meta['sprites']['grinch']);assert len(frames)==34
- atlas=Image.new('RGBA',(768,480));offset=0;clips={}
- for row,(c,(fps,n)) in enumerate(CLIPS.items()):
-  for k in range(n):atlas.paste(Image.fromarray(pf.to_rgba(frames[offset+k][0],sp['palette'])),(k*96,row*96))
-  clips[c]=dict(fps=fps,n=n,row=row,editorStart=offset);offset+=n
- atlas.save(ROOT/'client/assets/christmas_grinch.png',optimize=True);meta.update(frame=[96,96],anchor=[48,90],kinds=['grinch'],clips=clips);path.write_text(json.dumps(meta,indent=2)+'\n');print('Exported saved Grinch art',flush=True)
+def build(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import preserve
+    preserve()
+def export(*args, **kwargs):
+    # Maintained source: pinned SpriteMaker projects; legacy drawings remain for reference.
+    from spritemaker_enemy_export import run
+    return run('export', 'christmas')
 if __name__=='__main__':
  command=sys.argv[1] if len(sys.argv)>1 else 'preview'
  if command in ['preview','build','update']:
