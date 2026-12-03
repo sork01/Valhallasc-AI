@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.19.1",
+    "date": "2026-12-03",
+    "new": [],
+    "changed": [
+      "GM Island test loadouts automatically fill the skillbar with the chosen class's unlocked skills.",
+      "Tutorial tips pause on GM Island and resume with your saved progress when you leave."
+    ],
+    "removed": []
+  },
+  {
     "version": "1.19.0",
     "date": "2026-12-02",
     "new": [

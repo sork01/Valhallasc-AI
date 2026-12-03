@@ -8,6 +8,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { chromium } = require('./lib/playwright.cjs');
 const root = path.resolve(__dirname, '..');
+const version = fs.readFileSync(path.join(root, 'client/index.html'), 'utf8').match(/class="version">([^<]+)/)[1];
 const timeout = (promise, ms, label) => Promise.race([promise, new Promise((_, reject) => { const timer = setTimeout(() => reject(Error(label)), ms); timer.unref(); })]);
 let server, fake, browser, url, logs = '', checks = 0;
 const check = (value, message) => { assert.ok(value, message); checks++; };
@@ -34,11 +35,20 @@ async function startServer(ssoUrl, db) {
 }
 async function newPlayer(cookie) {
   const context = await browser.newContext({ viewport: process.env.GMI_PHONE ? {width:740,height:360} : { width: 1440, height: 900 }, hasTouch:!!process.env.GMI_PHONE, reducedMotion: 'reduce' });
-  await context.addInitScript(() => { window.__valhallaTestSprites = !location.search.includes('real'); if (!localStorage.getItem('valhallasc.save.v1')) localStorage.setItem('valhallasc.save.v1', JSON.stringify({ lang: 'en', sound: false, char: null, draft: null })); });
+  await context.addInitScript(currentVersion => {
+    window.__valhallaTestSprites = !location.search.includes('real');
+    localStorage.setItem('valhallasc.whats-new.v1', currentVersion);
+    if (!localStorage.getItem('valhallasc.save.v1')) localStorage.setItem('valhallasc.save.v1', JSON.stringify({ lang: 'en', sound: false, char: null, draft: null }));
+  }, version);
   await context.addCookies([{ name: 'sso_session', value: cookie, url }]);
   const page = await context.newPage(); page.errors = [];
   // MUTATE_SEASONAL=1 serves seasonal.js from before the island dressing (83a697bc), so the new assertions must fail.
   if (process.env.MUTATE_SEASONAL) await page.route(/\/seasonal\.js/, route => route.fulfill({ contentType: 'text/javascript', body: require('node:child_process').execFileSync('git', ['show', '83a697bc:client/seasonal.js'], { cwd: root }).toString() }));
+  const mutated = { skills: 'skillbar', tutorial: 'tutorial' }[process.env.MUTATE_GMI];
+  if (mutated) {
+    const body = require('node:child_process').execFileSync('git', ['show', `b6993857:client/${mutated}.js`], { cwd: root });
+    await page.route(`**/${mutated}.js`, route => route.fulfill({ contentType: 'text/javascript', body }));
+  }
   page.on('pageerror', e => page.errors.push(e.message));
   await page.goto(url + (process.env.REAL_SPRITES ? '?real=1' : ''));
   return page;
@@ -56,6 +66,23 @@ const connected = page => page.waitForFunction(() => Online.connected && !!Field
   let page;
   try {
     page=await newPlayer(SORK); await signIn(page);await page.locator('#chars-gm').click();await connected(page);
+    const tutorial = page.locator('#tutorial-layer');
+    const skillSlots = () => page.locator('#skillbar-slots button').evaluateAll(buttons => buttons.map(button => button.dataset.skill));
+    let originalSlots;
+    if (!process.env.GMI_ART_ONLY) {
+      await page.locator('#connection-overlay').waitFor({ state: 'hidden' });
+      await page.evaluate(() => {
+        Tutorial.complete('repair');
+        Tutorial.disable();
+        Skillbar.show();
+        document.querySelector('#skill-clear').click();
+        document.querySelector('#skill-editor-slots [data-slot="12"]').click();
+        document.querySelector('#skill-library [data-skill="attack"]').click();
+        Skillbar.close();
+      });
+      originalSlots = await skillSlots();
+      assert.deepEqual(originalSlots, [...Array(11).fill(''), 'attack']);
+    }
     await page.evaluate(()=>GM.request({op:'set_time',hour:12,freeze:true}));
     await page.locator('#gmtest-open').click();await page.getByRole('button',{name:'Visit GM Island',exact:true}).click();
     await page.waitForFunction(()=>Field.zone===47&&Field.hero?.gm);
@@ -67,12 +94,23 @@ const connected = page => page.waitForFunction(() => Online.connected && !!Field
       await page.locator('.gmi-controls').waitFor();
     }
     if (!process.env.GMI_ART_ONLY) {
+    check(await tutorial.isHidden(), 'the tutorial stays hidden on arrival at GM Island');
     await at('gmi_quartermaster');
     check(await page.locator('.gmi-controls p').first().evaluate(p=>getComputedStyle(p).color)==='rgb(245, 232, 201)','service instructions have readable text');
     check(await page.locator('.gmi-controls').evaluate(p=>p.scrollWidth<=p.clientWidth+1),'service controls fit the panel width');
     await page.locator('#gmi-class').selectOption('mage');await page.locator('#gmi-level').fill('60');await page.locator('#gmi-gear').selectOption('rare');
     await page.locator('[data-gmi=setup]').click();await page.waitForFunction(()=>Field.hero.look.class==='mage'&&Field.hero.level===60);
     check(/10 pieces/.test(await page.locator('.gmi-status').innerText()),'NPC applies full class loadout');
+    await page.waitForSelector('#skillbar-slots [data-skill="twinbolt"]');
+    assert.deepEqual(await skillSlots(), [
+      'attack', 'twinbolt', 'arcaneward', 'fireball', 'barrage', 'chainlightning', 'blink', 'meteor', 'lifedrain', 'arcanestorm', 'starfall', '',
+    ], 'the mage loadout fills the skillbar in unlock order');
+    await page.evaluate(() => City.close());
+    check(await page.evaluate(() => {
+      Tutorial.render();
+      const { active, done, disabled } = Tutorial.state();
+      return !active && disabled && done.includes('repair');
+    }), 'the new loadout keeps the tutorial paused and preserves its progress');
     await at('gmi_summoner');await page.locator('#gmi-search').fill('Hollow King');
     check(await page.locator('#gmi-enemy option').count()>0,'boss searchable by rendered name');
     check(await page.evaluate(()=>{const o=document.querySelector('#gmi-enemy').selectedOptions[0];return !!o&&document.querySelector('#gmi-level').value===o.dataset.level;}),'summon level follows the selected opponent after searching');
@@ -87,9 +125,13 @@ const connected = page => page.waitForFunction(() => Online.connected && !!Field
     await at('gmi_trainer');await page.locator('[data-gmi=reset_dps]').click();await page.waitForFunction(()=>document.querySelector('.gmi-status').textContent==='Done.');
     await page.waitForTimeout(600);await page.locator('[data-gmi=refresh]').click();await page.waitForFunction(()=>document.querySelector('.gmi-status').textContent==='Done.');
     await page.screenshot({path:path.join(dir,'training-controls.png')});
-    await page.evaluate(()=>City.close());
+    await at('gmi_quartermaster');
+    await page.locator('#gmi-class').selectOption('warrior');
+    await page.locator('[data-gmi=setup]').click();
+    await page.waitForFunction(() => Field.hero.look.class === 'warrior' && Field.hero.level === 60);
+    await page.waitForSelector('#skillbar-slots [data-skill="cleave"]');
+    check((await skillSlots())[0] === 'attack', 'switching back fills the warrior loadout');
     } else {
-      await page.evaluate(()=>Tutorial.disable());
       await page.waitForFunction(()=>!!Field.warriorSprites&&NpcArt.readyFor(City.npcs),null,{timeout:60000});
       check(true,'real GM sprite and all island NPC atlases finish loading');
       check((await page.locator('#world-weather').innerText()).includes('Clear'),'island weather HUD reports clear outdoor weather');
@@ -131,6 +173,14 @@ const connected = page => page.waitForFunction(() => Online.connected && !!Field
     }
     await at('gmi_ferryman');await page.locator('[data-gmi=leave]').click();await page.waitForFunction(()=>Field.zone===0&&Field.hero.level===1&&Field.hero.look.class==='warrior');
     check(true,'leaving restores original GM class and level');
+    if (!process.env.GMI_ART_ONLY) {
+      await page.waitForSelector('#skillbar-slots [data-slot="12"][data-skill="attack"]');
+      assert.deepEqual(await skillSlots(), originalSlots, 'leaving restores the saved skillbar layout');
+      check(await page.evaluate(() => {
+        const { done, disabled } = Tutorial.state();
+        return disabled && done.includes('repair');
+      }), 'leaving restores tutorial progress and the disabled setting');
+    }
     check(page.errors.length===0,`no browser errors: ${page.errors.join('; ')}`);
     await page.context().close();page=null;
     console.log(`gm-island-ui: ${checks} checks passed; screenshots ${dir}`);

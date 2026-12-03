@@ -6,6 +6,7 @@ window.Tutorial = (() => {
     'target_attack', 'loot', 'quest_turnin', 'first_death', 'map', 'spark_travel', 'elite', 'rested', 'repair', 'bags_full', 'mail_bank', 'party_mercs',
     'profession_fishing', 'profession_blacksmithing', 'profession_enchanting', 'profession_alchemy'];
   const COARSE = () => !!(window.matchMedia?.('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) <= 500);
+  const onIsland = () => window.Field?.zoneTheme === 'gm_island';
 
   let hero = null;
   let lastHeroId = null;
@@ -850,7 +851,7 @@ window.Tutorial = (() => {
   }
 
   function complete(id) {
-    if (!MILESTONES.includes(id)) return;
+    if (onIsland() || !MILESTONES.includes(id)) return;
     if (!done.has(id)) {
       done.add(id);
       pendingComplete.add(id);
@@ -860,6 +861,7 @@ window.Tutorial = (() => {
   }
 
   function disable() {
+    if (onIsland()) return;
     if (!disabled) {
       disabled = true;
       pendingDisable = true;
@@ -869,6 +871,7 @@ window.Tutorial = (() => {
   }
 
   function reset() {
+    if (onIsland()) return;
     done.clear();
     disabled = false;
     pendingComplete.clear();
@@ -895,6 +898,12 @@ window.Tutorial = (() => {
       pendingComplete.clear();
       pendingDisable = false;
       hide();
+      return;
+    }
+    if (onIsland()) {
+      // The island sends a temporary character under the same ID. Resume the tutorial with the restored character.
+      if (hero) hide();
+      hero = null;
       return;
     }
     if (own.id !== lastHeroId) {
@@ -945,6 +954,7 @@ window.Tutorial = (() => {
   addEventListener('character-stats-change', scheduleRender);
   addEventListener('resize', scheduleRender);
   addEventListener('click', e => {
+    if (!hero) return;
     if (e.target.closest?.('#skill-library button, #skill-editor-slots button')) {
       skillDialogSeen = true;
       if (active?.id === 'new_skill' && active.sub === 'new_skill_panel') {

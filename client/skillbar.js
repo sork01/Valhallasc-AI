@@ -63,6 +63,7 @@
   };
   const icon = kind => `<svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${icons[kind]}</svg>`;
   let slots = [], skills = [], character = null, className = '', selected = 0, previousFocus = null, layoutLevel = 1, seenLevel = 0, signatureWeapon = null;
+  let islandLayout = false;
   const open = () => !$('skills-panel').hidden;
   function node(tag, text, cls) {
     const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n;
@@ -96,7 +97,10 @@
   const find = id => { const skill = skills.find(s => s.id === id); return unlocked(skill) ? skill : undefined; };
   const defaults = () => { const ready = skills.filter(unlocked).slice(0, SLOTS).map(s => s.id); return Array.from({ length: SLOTS }, (_, i) => ready[i] || null); };
   const remaining = skill => skill?.id === 'attack' ? Field.hero.atkCd || 0 : skill?.id === 'shadowstep' ? Field.hero.dashCd || 0 : Field.hero.skillCd?.[skill?.id] || 0;
-  function save() { Online.saveSkillSlots(slots, layoutLevel); render(); }
+  function save() {
+    if (!islandLayout) Online.saveSkillSlots(slots, layoutLevel);
+    render();
+  }
   // A skill earned since the layout was last saved goes into the first empty slot, so a new ability is ready at once.
   function learn() {
     seenLevel = level();
@@ -108,10 +112,15 @@
   function sync() {
     if (!Online.connected || !Online.currentToken) return;
     const cls = Field.hero.look?.class;
-    if (character === Online.currentToken && className === cls && signatureWeapon !== Field.hero.signatureWeapon) { signatureWeapon = Field.hero.signatureWeapon; skills = available(); render(); }
-    if (character === Online.currentToken && className === cls) { if (seenLevel !== level()) learn(); return; }
+    const onIsland = Field.zoneTheme === 'gm_island';
+    if (character === Online.currentToken && className === cls && islandLayout === onIsland) {
+      if (signatureWeapon !== Field.hero.signatureWeapon) { signatureWeapon = Field.hero.signatureWeapon; skills = available(); render(); }
+      if (seenLevel !== level()) learn();
+      return;
+    }
     character = Online.currentToken; className = cls; signatureWeapon = Field.hero.signatureWeapon; selected = 0; skills = available();
-    const saved = Online.skillSlots;
+    islandLayout = onIsland;
+    const saved = islandLayout ? null : Online.skillSlots;
     layoutLevel = Online.skillLevel ?? 1;
     // Keep a saved assignment when its ability now unlocks at a later level.
     // The slot stays unusable until the server grants the skill, then reappears
