@@ -1,15 +1,5 @@
 [
   {
-    "version": "1.19.1",
-    "date": "2026-12-03",
-    "new": [],
-    "changed": [
-      "GM Island test loadouts automatically fill the skillbar with the chosen class's unlocked skills.",
-      "Tutorial tips pause on GM Island and resume with your saved progress when you leave."
-    ],
-    "removed": []
-  },
-  {
     "version": "1.19.0",
     "date": "2026-12-02",
     "new": [
@@ -952,8 +942,7 @@
       "The DPS meter switch moved from the World Menu to Settings.",
       "Warrior Ground Slam, Mage Chain Lightning, Assassin Cyclone Blades and Hunter Explosive Arrow are now learned at level 20, and Charge, Blink, Shadow Veil and Hunter's Mark at level 24. Their ranks moved with them.",
       "The opening scene: the hero's legs now follow the ground covered while walking along the deck and down the gangplank, and stand still when the hero does.",
-      "Spark Travel flights no longer play the climb, dive and fall scenes, and do not use them up.",
-      "A game master can type /tp followed by a player's name to go to where that player is."
+      "Spark Travel flights no longer play the climb, dive and fall scenes, and do not use them up."
     ],
     "removed": [
       "The Mail, Equipment & Inventory, Achievements and DPS meter buttons from the World Menu, because mail has its own icon, the bags and character window open with a key or button, and the DPS switch is in Settings."
@@ -2534,8 +2523,7 @@
     "version": "Beta 1.20.0",
     "date": "2026-10-26",
     "new": [
-      "A movable DPS meter shows individual damage and DPS for players and mercenaries in your current area. It keeps the last fight until the next pull and can be hidden or shown from the World Menu.",
-      "The GM can view a searchable activity log for all players, including logins, level changes, travel, deaths, trades and rejected commands. The latest 5000 events are saved."
+      "A movable DPS meter shows individual damage and DPS for players and mercenaries in your current area. It keeps the last fight until the next pull and can be hidden or shown from the World Menu."
     ],
     "changed": [
       "Dying during a dungeon mob-pack fight returns only the player to the entrance. Surviving mercenaries stay and fight; fallen hires wait until the pull ends.",
@@ -2554,15 +2542,6 @@
     "changed": [
       "Forge raid fighters gain 200% extra attack per other fighter, including mercenaries. A full group gains 1800% extra attack.",
       "Eldmarr's cracking floor and lava have clear outlines above characters. Cracking tiles show a countdown so the boss cannot hide the warning."
-    ],
-    "removed": []
-  },
-  {
-    "version": "Beta 1.19.2",
-    "date": "2026-10-26",
-    "new": [],
-    "changed": [
-      "The GM test menu can enter the Chained Forge and hire nine mercenaries for a full raid group. Ordinary dungeons still hire four."
     ],
     "removed": []
   },
