@@ -46,7 +46,8 @@
     }else if(service==='summon'){
       const filter=make('input');filter.type='search';filter.placeholder='Find monster or boss';filter.setAttribute('aria-label','Find monster or boss');filter.id='gmi-search';
       const [w,enemy]=select('Opponent',[],'gmi-enemy');
-      const fill=()=>{const q=filter.value.toLowerCase(),was=enemy.value;enemy.replaceChildren();for(const e of packet.gmIsland.enemies){const name=window.Field?.enemyName(e.kind)||e.kind;if(!`${name} ${e.kind}`.toLowerCase().includes(q))continue;const o=make('option',`${e.boss?'Boss / elite · ':''}${name} · L${e.level}`);o.value=e.kind;o.dataset.level=e.level;enemy.append(o);}if([...enemy.options].some(o=>o.value===was))enemy.value=was;};
+      const opponents = [...packet.gmIsland.enemies].sort((a, b) => a.level - b.level);
+      const fill=()=>{const q=filter.value.toLowerCase(),was=enemy.value;enemy.replaceChildren();for(const e of opponents){const name=window.Field?.enemyName(e.kind)||e.kind;if(!`${name} ${e.kind}`.toLowerCase().includes(q))continue;const o=make('option',`${e.boss?'Boss / elite · ':''}${name} · L${e.level}`);o.value=e.kind;o.dataset.level=e.level;enemy.append(o);}if([...enemy.options].some(o=>o.value===was))enemy.value=was;};
       const syncLevel=()=>{level.value=enemy.selectedOptions[0]?.dataset.level||packet.level;};
       filter.addEventListener('input',()=>{const was=enemy.value;fill();if(enemy.value!==was)syncLevel();});fill();syncLevel();enemy.addEventListener('change',syncLevel);
       root.append(make('p','Summons appear in the arena. Up to 24 enemies; no rewards or automatic respawns.'),filter,w,lvlLabel,quantity,

@@ -44,7 +44,7 @@ async function newPlayer(cookie) {
   const page = await context.newPage(); page.errors = [];
   // MUTATE_SEASONAL=1 serves seasonal.js from before the island dressing (83a697bc), so the new assertions must fail.
   if (process.env.MUTATE_SEASONAL) await page.route(/\/seasonal\.js/, route => route.fulfill({ contentType: 'text/javascript', body: require('node:child_process').execFileSync('git', ['show', '83a697bc:client/seasonal.js'], { cwd: root }).toString() }));
-  const mutated = { skills: 'skillbar', tutorial: 'tutorial' }[process.env.MUTATE_GMI];
+  const mutated = { skills: 'skillbar', tutorial: 'tutorial', order: 'gm-island' }[process.env.MUTATE_GMI];
   if (mutated) {
     const body = require('node:child_process').execFileSync('git', ['show', `b6993857:client/${mutated}.js`], { cwd: root });
     await page.route(`**/${mutated}.js`, route => route.fulfill({ contentType: 'text/javascript', body }));
@@ -111,7 +111,16 @@ const connected = page => page.waitForFunction(() => Online.connected && !!Field
       const { active, done, disabled } = Tutorial.state();
       return !active && disabled && done.includes('repair');
     }), 'the new loadout keeps the tutorial paused and preserves its progress');
-    await at('gmi_summoner');await page.locator('#gmi-search').fill('Hollow King');
+    await at('gmi_summoner');
+    const opponentLevels = () => page.locator('#gmi-enemy option').evaluateAll(options => options.map(option => Number(option.dataset.level)));
+    const allLevels = await opponentLevels();
+    assert.ok(new Set(allLevels).size > 1, 'the summoner offers opponents at multiple levels');
+    assert.deepEqual(allLevels, [...allLevels].sort((a, b) => a - b), 'opponents are listed in ascending level order');
+    await page.locator('#gmi-search').fill('slime');
+    const filteredLevels = await opponentLevels();
+    assert.ok(new Set(filteredLevels).size > 1, 'the search returns opponents at multiple levels');
+    assert.deepEqual(filteredLevels, [...filteredLevels].sort((a, b) => a - b), 'search results stay in ascending level order');
+    await page.locator('#gmi-search').fill('Hollow King');
     check(await page.locator('#gmi-enemy option').count()>0,'boss searchable by rendered name');
     check(await page.evaluate(()=>{const o=document.querySelector('#gmi-enemy').selectedOptions[0];return !!o&&document.querySelector('#gmi-level').value===o.dataset.level;}),'summon level follows the selected opponent after searching');
     await page.locator('#gmi-enemy').selectOption('hollowking');await page.locator('#gmi-level').fill('60');await page.locator('#gmi-count').fill('2');
