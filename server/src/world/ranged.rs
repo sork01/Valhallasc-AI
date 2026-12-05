@@ -81,10 +81,8 @@ impl World {
             b.y += b.fy * b.speed * TICK;
             b.life -= TICK;
             let end = Point { x: b.x, y: b.y };
-            // A wall (or a pillar) stops it.
-            let mut probe = end;
-            self.maps[b.zone].collide(&mut probe, 0.05);
-            if probe.distance(end) > 1e-6 || b.life <= 0. {
+            // A wall (or a pillar) stops it; it flies over low scenery.
+            if !self.maps[b.zone].sight_clear(start, end, 0.05) || b.life <= 0. {
                 return false;
             }
             let victim = self
@@ -161,6 +159,42 @@ mod daze_tests {
             w.update_enemy_bolts();
             assert!(w.enemy_bolts.is_empty());
             assert_eq!(w.players[&1].daze, expected, "incoming x direction {fx}");
+        }
+    }
+
+    #[test]
+    fn enemy_shots_fly_over_low_scenery_and_stop_at_tall_objects_and_water() {
+        for (kind, reaches) in [("rock", true), ("bush", true), ("tree", false), ("water", false), ("lava", false)] {
+            let mut w = world();
+            calm(&mut w);
+            let _rx = join(&mut w, 1, Class::Warrior);
+            place(&mut w, 1, 0, at(276., 226.));
+            w.maps[0].objects = vec![
+                serde_json::from_str(&format!(r#"{{"kind":"{kind}","x":274.5,"y":226,"r":0.4}}"#)).unwrap(),
+            ];
+            let hp = w.players[&1].character.hp;
+            w.enemy_bolts.push(EnemyBolt {
+                id: 1,
+                zone: 0,
+                x: 273.,
+                y: 226.,
+                fx: 1.,
+                fy: 0.,
+                color: "red",
+                size: 1.,
+                kind: "archer".into(),
+                speed: 12.,
+                life: 1.,
+                damage: 20.,
+                attacker: 0,
+                level: 1,
+            });
+            w.players.get_mut(&1).unwrap().character.attributes.dexterity = 0;
+            for _ in 0..10 {
+                w.update_enemy_bolts();
+            }
+            assert!(w.enemy_bolts.is_empty(), "{kind}");
+            assert_eq!(w.players[&1].character.hp < hp, reaches, "{kind}");
         }
     }
 }

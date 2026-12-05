@@ -4049,7 +4049,7 @@ impl World {
                 .is_some_and(|target| {
                     !target.dead
                         && target.zone == p.character.zone
-                        && !self.maps[target.zone].line_clear(
+                        && !self.maps[target.zone].sight_clear(
                             p.character.point(),
                             target.point(),
                             0.05,
@@ -4718,7 +4718,7 @@ impl World {
                 let find_clear_approach = hired || s.kind == "weaver";
                 let clear = in_reach
                     && (!(find_clear_approach || class.ranged())
-                        || self.maps[p.character.zone].line_clear(here, s.point(), 0.05));
+                        || self.maps[p.character.zone].sight_clear(here, s.point(), 0.05));
                 if in_reach && (!find_clear_approach || clear) {
                     p.face = facing;
                     auto_attack = clear;
@@ -4742,7 +4742,7 @@ impl World {
                 dir = here.direction(point);
                 travel = distance - reach + 0.05;
             } else if p.cooldown <= 0. && p.dash <= 0.
-                && (!class.ranged() || self.maps[p.character.zone].line_clear(here, point, 0.05))
+                && (!class.ranged() || self.maps[p.character.zone].sight_clear(here, point, 0.05))
             {
                 arena_attack = Some(opponent);
             }
@@ -5226,7 +5226,7 @@ impl World {
                 let facing = point.direction(s.point());
                 d - s.hit_radius() <= reach
                     && (d < 0.6 || facing.x * face.x + facing.y * face.y > 0.15)
-                    && (s.kind != "weaver" || self.maps[zone].line_clear(point, s.point(), 0.05))
+                    && (s.kind != "weaver" || self.maps[zone].sight_clear(point, s.point(), 0.05))
             })
             .map(|s| s.id)
             .collect();
@@ -5364,9 +5364,9 @@ impl World {
             }
             if !nearby
                 .iter()
-                .any(|&i| self.maps[zone].line_clear(origin, self.slimes[i].point(), 0.05))
+                .any(|&i| self.maps[zone].sight_clear(origin, self.slimes[i].point(), 0.05))
                 && !foes.iter().any(|f| {
-                    self.maps[zone].line_clear(origin, self.players[f].character.point(), 0.05)
+                    self.maps[zone].sight_clear(origin, self.players[f].character.point(), 0.05)
                 })
             {
                 let _ = self.players[&session]
@@ -5377,7 +5377,7 @@ impl World {
         }
         if matches!(&skill.effect, Effect::Volley { .. } | Effect::Cone { .. })
             && target.and_then(|i| self.slimes.get(i)).is_some_and(|s| {
-                !s.dead && s.zone == zone && !self.maps[zone].line_clear(origin, s.point(), 0.05)
+                !s.dead && s.zone == zone && !self.maps[zone].sight_clear(origin, s.point(), 0.05)
             })
         {
             let _ = self.players[&session]
@@ -5396,7 +5396,7 @@ impl World {
                     },
                     |s| s.point(),
                 );
-            if !self.maps[zone].line_clear(origin, center, 0.05) {
+            if !self.maps[zone].sight_clear(origin, center, 0.05) {
                 let _ = self.players[&session]
                     .peer
                     .try_send(json!({"type":"error","text":"A wall blocks your skill."}));
@@ -5498,7 +5498,7 @@ impl World {
                         let d = origin.distance(s.point());
                         let facing = origin.direction(s.point());
                         (d < 0.6 || facing.x * face.x + facing.y * face.y > *dot)
-                            && self.maps[zone].line_clear(origin, s.point(), 0.05)
+                            && self.maps[zone].sight_clear(origin, s.point(), 0.05)
                     })
                     .collect();
                 for i in hit {
@@ -5510,7 +5510,7 @@ impl World {
                     let d = origin.distance(at);
                     let facing = origin.direction(at);
                     if (d < 0.6 || facing.x * face.x + facing.y * face.y > *dot)
-                        && self.maps[zone].line_clear(origin, at, 0.05)
+                        && self.maps[zone].sight_clear(origin, at, 0.05)
                     {
                         let (damage, crit) = self.roll_damage(session, *mult);
                         dealt += self.pvp_hit(session, f, damage, crit);
@@ -5522,7 +5522,7 @@ impl World {
                 let visible: Vec<_> = self
                     .enemies_near(zone, origin, *radius, &[])
                     .into_iter()
-                    .filter(|&i| self.maps[zone].line_clear(origin, self.slimes[i].point(), 0.05))
+                    .filter(|&i| self.maps[zone].sight_clear(origin, self.slimes[i].point(), 0.05))
                     .collect();
                 for i in visible {
                     let (damage, crit) = self.roll_damage(session, *mult);
@@ -5530,7 +5530,7 @@ impl World {
                 }
                 for f in self.foes_near(session, origin, *radius, &[]) {
                     let at = self.players[&f].character.point();
-                    if self.maps[zone].line_clear(origin, at, 0.05) {
+                    if self.maps[zone].sight_clear(origin, at, 0.05) {
                         let (damage, crit) = self.roll_damage(session, *mult);
                         dealt += self.pvp_hit(session, f, damage, crit);
                     }
@@ -5603,13 +5603,13 @@ impl World {
                         .enemies_near(zone, origin, *range, &[])
                         .into_iter()
                         .find(|&i| {
-                            self.maps[zone].line_clear(origin, self.slimes[i].point(), 0.05)
+                            self.maps[zone].sight_clear(origin, self.slimes[i].point(), 0.05)
                         });
                     let foe = self
                         .foes_near(session, origin, *range, &[])
                         .into_iter()
                         .find(|f| {
-                            self.maps[zone].line_clear(
+                            self.maps[zone].sight_clear(
                                 origin,
                                 self.players[f].character.point(),
                                 0.05,
@@ -5645,12 +5645,12 @@ impl World {
                     let slime = self
                         .enemies_near(zone, from, reach, &hit)
                         .into_iter()
-                        .find(|&i| self.maps[zone].line_clear(from, self.slimes[i].point(), 0.05));
+                        .find(|&i| self.maps[zone].sight_clear(from, self.slimes[i].point(), 0.05));
                     let foe = self
                         .foes_near(session, from, reach, &hit_foes)
                         .into_iter()
                         .find(|f| {
-                            self.maps[zone].line_clear(
+                            self.maps[zone].sight_clear(
                                 from,
                                 self.players[f].character.point(),
                                 0.05,
@@ -5701,7 +5701,7 @@ impl World {
                 let visible: Vec<_> = self
                     .enemies_near(zone, center, *radius, &[])
                     .into_iter()
-                    .filter(|&i| self.maps[zone].line_clear(center, self.slimes[i].point(), 0.05))
+                    .filter(|&i| self.maps[zone].sight_clear(center, self.slimes[i].point(), 0.05))
                     .collect();
                 for i in visible {
                     let (damage, crit) = self.roll_damage(session, *mult);
@@ -5709,7 +5709,7 @@ impl World {
                 }
                 for f in self.foes_near(session, center, *radius, &[]) {
                     let at = self.players[&f].character.point();
-                    if self.maps[zone].line_clear(center, at, 0.05) {
+                    if self.maps[zone].sight_clear(center, at, 0.05) {
                         let (damage, crit) = self.roll_damage(session, *mult);
                         dealt += self.pvp_hit(session, f, damage, crit);
                     }
@@ -6459,7 +6459,7 @@ impl World {
             .filter(|(_, point, d, reach, fighting)| {
                 (seeking && *fighting)
                     || ((*d < *reach || (hunting && (was_chasing || s.target.is_some())))
-                        && map.line_clear(s.point(), *point, 0.05))
+                        && map.sight_clear(s.point(), *point, 0.05))
             })
             .map(|(id, point, d, ..)| (id, point, d))
             .min_by(|a, b| a.2.total_cmp(&b.2));
@@ -6555,9 +6555,11 @@ impl World {
                         ENEMY_WINDUP_REACH + s.r + if slam > 0. { 0.9 } else { 0. },
                         |r| r.range,
                     );
-                    let visible = map.line_clear(s.point(), point, 0.05)
+                    let visible = map.sight_clear(s.point(), point, 0.05)
                         && (dungeon.is_none()
                             || d > attack_reach
+                            // A shot needs only sight; a blow in a dungeon needs room for the body to get there.
+                            || (ranged.is_some() && map.sight_clear(s.point(), point, s.r))
                             || pursuit::clear_line(map, s.point(), point, s.r));
                     let shoots = ranged.as_ref().is_some_and(|r| {
                         visible && d > Slime::melee_inside(&s.kind) + s.r && d < r.range * 3.
@@ -6999,7 +7001,7 @@ impl World {
             b.y += b.fy * 12. * TICK;
             b.t += TICK;
             let end = Point { x: b.x, y: b.y };
-            let blocked = !self.maps[b.zone].line_clear(start, end, 0.05);
+            let blocked = !self.maps[b.zone].sight_clear(start, end, 0.05);
             let mut hit: Vec<_> = self
                 .slimes
                 .iter()
@@ -7008,7 +7010,7 @@ impl World {
                         && s.zone == b.zone
                         && !b.hits.contains(&s.id)
                         && segment_distance(s.point(), start, end) < s.hit_radius() + 0.22
-                        && self.maps[b.zone].line_clear(start, s.point(), 0.05)
+                        && self.maps[b.zone].sight_clear(start, s.point(), 0.05)
                 })
                 .map(|s| (start.distance(s.point()), s.id))
                 .collect();
@@ -7026,7 +7028,7 @@ impl World {
                         .enemies_near(b.zone, center, b.blast, &[])
                         .into_iter()
                         .filter(|&i| {
-                            self.maps[b.zone].line_clear(center, self.slimes[i].point(), 0.05)
+                            self.maps[b.zone].sight_clear(center, self.slimes[i].point(), 0.05)
                         })
                         .collect();
                     for near in visible {
@@ -7064,7 +7066,7 @@ impl World {
                             && p.character.zone == b.zone
                             && segment_distance(p.character.point(), start, end)
                                 < PLAYER_RADIUS + 0.22
-                            && self.maps[b.zone].line_clear(start, p.character.point(), 0.05)
+                            && self.maps[b.zone].sight_clear(start, p.character.point(), 0.05)
                             && self.pvp_legal(b.owner, **s)
                     })
                     .map(|(s, p)| (start.distance(p.character.point()), *s))
@@ -7079,12 +7081,12 @@ impl World {
                     if b.blast > 0. {
                         for near in self.foes_near(b.owner, at, b.blast, &[]) {
                             let spot = self.players[&near].character.point();
-                            if self.maps[b.zone].line_clear(at, spot, 0.05) {
+                            if self.maps[b.zone].sight_clear(at, spot, 0.05) {
                                 self.pvp_hit(b.owner, near, b.damage, b.crit);
                             }
                         }
                         for near in self.enemies_near(b.zone, at, b.blast, &[]) {
-                            if self.maps[b.zone].line_clear(at, self.slimes[near].point(), 0.05) {
+                            if self.maps[b.zone].sight_clear(at, self.slimes[near].point(), 0.05) {
                                 self.hit_slime(near, b.owner, b.damage, b.crit);
                             }
                         }
@@ -7112,7 +7114,7 @@ impl World {
                         x: start.x + (end.x - start.x) * mid,
                         y: start.y + (end.y - start.y) * mid,
                     };
-                    if self.maps[b.zone].line_clear(start, at, 0.05) {
+                    if self.maps[b.zone].sight_clear(start, at, 0.05) {
                         clear = mid;
                     } else {
                         solid = mid;
@@ -13601,6 +13603,7 @@ mod tests {
         let _rx = join(&mut w, 1, Class::Hunter);
         w.maps[0].objects = vec![crate::model::Obstacle {
             surface: Default::default(),
+            low: false,
             x: 32.,
             y: 30.,
             r: 0.,

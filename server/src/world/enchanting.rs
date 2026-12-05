@@ -749,7 +749,7 @@ impl World {
             if time >= until || !shield || enemy.is_none() {
                 p.enchanting.ash = None;
             } else if let Some(enemy) = enemy
-                && !self.maps[zone].line_clear(p.character.point(), enemy.point(), 0.05)
+                && !self.maps[zone].sight_clear(p.character.point(), enemy.point(), 0.05)
             {
                 let max = p.character.max_hp();
                 p.character.hp = (p.character.hp + max * 0.2).min(max);

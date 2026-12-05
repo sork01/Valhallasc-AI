@@ -390,7 +390,7 @@ impl World {
             .copied()
             .ok_or("That flower patch has moved.")?;
         if c.point().distance(patch.point) > REACH
-            || !self.maps[c.zone].line_clear(c.point(), patch.point, 0.05)
+            || !self.maps[c.zone].sight_clear(c.point(), patch.point, 0.05)
         {
             return Err("Move closer to the flower patch.");
         }

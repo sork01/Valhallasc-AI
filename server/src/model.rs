@@ -2031,16 +2031,48 @@ pub enum FishingSurface {
     #[serde(other)]
     Other,
 }
+/// Object kinds drawn lower than a person's chest (under 80 px, measured by tests/tools/object-heights.cjs). They stop
+/// walking but not sight or shots. Walls and water stay out of the list whatever their height; an unlisted kind blocks.
+static LOW_OBJECTS: std::sync::LazyLock<std::collections::HashSet<String>> = std::sync::LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../world/low-objects.txt")).expect("low objects")
+});
+#[derive(Deserialize)]
+struct RawObstacle {
+    #[serde(default)]
+    kind: String,
+    x: f64,
+    y: f64,
+    r: f64,
+    #[serde(default)]
+    width: f64,
+    #[serde(default)]
+    depth: f64,
+}
+impl From<RawObstacle> for Obstacle {
+    fn from(o: RawObstacle) -> Self {
+        use serde::de::{IntoDeserializer, value::Error};
+        let kind = IntoDeserializer::<Error>::into_deserializer(o.kind.as_str());
+        Obstacle {
+            surface: FishingSurface::deserialize(kind).unwrap_or_default(),
+            low: LOW_OBJECTS.contains(&o.kind),
+            x: o.x,
+            y: o.y,
+            r: o.r,
+            width: o.width,
+            depth: o.depth,
+        }
+    }
+}
 #[derive(Clone, Deserialize)]
+#[serde(from = "RawObstacle")]
 pub struct Obstacle {
-    #[serde(default, rename = "kind")]
     pub surface: FishingSurface,
+    /// Low scenery: solid to walk into, but seen and shot over.
+    pub low: bool,
     pub x: f64,
     pub y: f64,
     pub r: f64,
-    #[serde(default)]
     pub width: f64,
-    #[serde(default)]
     pub depth: f64,
 }
 #[derive(Clone, Deserialize, Serialize)]
@@ -2468,8 +2500,15 @@ impl Map {
     pub fn allows_mount(&self, id: &str) -> bool {
         self.players == 0 && mount_def(id).is_some() && self.underwater() == (id == "seahorse")
     }
-    /// True when a straight shot stays clear of the same solid objects that block movement.
+    /// True when a straight walk stays clear of every solid object.
     pub fn line_clear(&self, start: Point, end: Point, radius: f64) -> bool {
+        self.trace(start, end, radius, false)
+    }
+    /// True when nothing tall stands between two points: sight and shots pass over low scenery.
+    pub fn sight_clear(&self, start: Point, end: Point, radius: f64) -> bool {
+        self.trace(start, end, radius, true)
+    }
+    fn trace(&self, start: Point, end: Point, radius: f64, sight: bool) -> bool {
         if ![start.x, start.y, end.x, end.y, radius]
             .iter()
             .all(|v| v.is_finite())
@@ -2485,16 +2524,17 @@ impl Map {
         }
         match self.grid.get(&self.objects, self.size) {
             Some(grid) => !grid.along((start.x, start.y), (end.x, end.y), radius, |id| {
-                Self::blocks_line(&self.objects[id as usize], start, end, radius)
+                let o = &self.objects[id as usize];
+                !(sight && o.low) && Self::blocks_line(o, start, end, radius)
             }),
-            None => self.line_clear_scan(start, end, radius),
+            None => self.trace_scan(start, end, radius, sight),
         }
     }
-    fn line_clear_scan(&self, start: Point, end: Point, radius: f64) -> bool {
+    fn trace_scan(&self, start: Point, end: Point, radius: f64, sight: bool) -> bool {
         !self
             .objects
             .iter()
-            .any(|o| Self::blocks_line(o, start, end, radius))
+            .any(|o| !(sight && o.low) && Self::blocks_line(o, start, end, radius))
     }
     fn blocks_line(o: &Obstacle, start: Point, end: Point, radius: f64) -> bool {
         if o.width > 0. && o.depth > 0. {
@@ -2679,8 +2719,14 @@ mod tests {
                 let clear_now = map.line_clear(start, end, radius);
                 assert_eq!(
                     clear_now,
-                    map.line_clear_scan(start, end, radius),
+                    map.trace_scan(start, end, radius, false),
                     "{} line {start:?} to {end:?} r {radius}",
+                    map.name
+                );
+                assert_eq!(
+                    map.sight_clear(start, end, radius),
+                    map.trace_scan(start, end, radius, true),
+                    "{} sight {start:?} to {end:?} r {radius}",
                     map.name
                 );
                 if clear_now {
@@ -2701,6 +2747,7 @@ mod tests {
         let mut map = Map {
             objects: vec![Obstacle {
                 surface: Default::default(),
+                low: false,
                 x: 5.,
                 y: 5.,
                 r: 1.,
@@ -2713,6 +2760,7 @@ mod tests {
         assert!(!map.line_clear(Point { x: 1., y: 5. }, Point { x: 9., y: 5. }, 0.));
         map.objects = vec![Obstacle {
             surface: Default::default(),
+            low: false,
             x: 5.,
             y: 9.,
             r: 1.,
@@ -2730,6 +2778,7 @@ mod tests {
         let mut map = Map {
             objects: vec![Obstacle {
                 surface: Default::default(),
+                low: false,
                 x: 5.,
                 y: 5.,
                 width: 1.,
@@ -2753,6 +2802,7 @@ mod tests {
         );
         map.objects = vec![Obstacle {
             surface: Default::default(),
+            low: false,
             x: 5.,
             y: 5.,
             width: 0.,
@@ -2789,6 +2839,40 @@ mod tests {
             },
             0.05,
         ));
+    }
+
+    #[test]
+    fn low_scenery_is_seen_over_while_tall_things_walls_water_and_lava_block() {
+        let a = Point { x: 2., y: 5. };
+        let b = Point { x: 8., y: 5. };
+        let one = |kind: &str, extra: &str| Map {
+            objects: vec![
+                serde_json::from_str(&format!(r#"{{"kind":"{kind}","x":5,"y":5{extra}}}"#)).unwrap(),
+            ],
+            size: 16,
+            ..Map::default()
+        };
+        for kind in ["rock", "bush", "hawthorn_bush", "bench", "barrels", "campfire", "deeprock"] {
+            let map = one(kind, r#","r":1.2"#);
+            assert!(map.sight_clear(a, b, 0.05), "{kind} is low");
+            assert!(!map.line_clear(a, b, 0.05), "{kind} still stops a walker");
+        }
+        for kind in ["tree", "pine", "cairn_boulder", "ew_basalt", "water", "jungle_water", "lava", "ew_lava", "void", "a_new_kind"] {
+            assert!(!one(kind, r#","r":0.4"#).sight_clear(a, b, 0.05), "{kind} blocks sight");
+        }
+        for kind in ["wall", "rampart", "cathedralwall", "span_balustrade", "house"] {
+            assert!(!one(kind, r#","r":0,"width":1,"depth":3"#).sight_clear(a, b, 0.05), "{kind} blocks sight");
+        }
+        let water = one("water", r#","r":1"#);
+        assert!(water.objects[0].surface == FishingSurface::Water && !water.objects[0].low);
+        for kind in LOW_OBJECTS.iter() {
+            assert!(
+                !["wall", "rampart", "hull", "water", "lava", "void"].iter().any(|part| kind.contains(part)),
+                "{kind} must block sight"
+            );
+        }
+        let world = Map::default();
+        assert!(world.objects.iter().any(|o| o.low) && world.objects.iter().any(|o| !o.low));
     }
 
     #[test]
@@ -2930,6 +3014,7 @@ mod tests {
             template: None,
             objects: vec![Obstacle {
                 surface: Default::default(),
+                low: false,
                 x: 5.,
                 y: 5.,
                 r: 0.4,

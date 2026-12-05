@@ -569,7 +569,7 @@ impl World {
         if point.distance(target_point) > attack_range(a.character.look.class) {
             return Err("Target is out of range.".into());
         }
-        if a.character.look.class.ranged() && !self.maps[zone].line_clear(point, target_point, 0.05)
+        if a.character.look.class.ranged() && !self.maps[zone].sight_clear(point, target_point, 0.05)
         {
             return Err("A wall blocks your shot.".into());
         }
@@ -1176,6 +1176,7 @@ mod tests {
         w.pvp_command(2, PvpCommand::DuelAccept { id: a });
         w.maps[0].objects = vec![crate::model::Obstacle {
             surface: Default::default(),
+            low: false,
             x: 277.5,
             y: 226.,
             r: 0.,

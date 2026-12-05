@@ -59,6 +59,7 @@ fn fishing_coast_accepts_sea_and_rejects_land_seams_lava_and_blockers() {
         width: 0.5,
         depth: 1.,
         surface: Default::default(),
+        low: false,
     });
     assert!(
         coast_landing(&map, shore, face, false).is_none(),

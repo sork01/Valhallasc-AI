@@ -1509,7 +1509,7 @@
   const SIGN_W = 28, SIGN_TOP = 70;   // the clickable body of a boss sign, in screen pixels
   const gatherOrigin = () => ({ x: hero.nx ?? hero.x, y: hero.ny ?? hero.y });
   const withinGatherReach = (point, target) =>
-    Math.hypot(point.x - target.x, point.y - target.y) <= 2.3 && segmentFree(point, target, .05);
+    Math.hypot(point.x - target.x, point.y - target.y) <= 2.3 && sightFree(point, target);
 
   function startGathering(target, source, list) {
     hero.target = null;
@@ -1622,12 +1622,15 @@
     const cx = Math.floor(x / hash.H), cy = Math.floor(y / hash.H);
     return cx >= 0 && cy >= 0 && cx < hash.w && cy < hash.w ? hash.cells[cy * hash.w + cx] : objects;
   };
-  // True when a body with `margin` clearance can walk the straight line a-b past every object.
-  function segmentFree(a, b, margin = .3) {
+  // Scenery lower than a person's chest: solid to walk into, but seen and shot over. Same list as world/low-objects.txt.
+  const LOW_OBJECTS = new Set(['amber_seal', 'anemone', 'astralshrub', 'astro_seal', 'barrels', 'bench', 'blackpebble', 'bloom_seal', 'bones', 'bush', 'cairn_lichen_rock', 'cairn_pebble', 'cairn_stack', 'campfire', 'cf_rally', 'christmasGifts', 'clam', 'cloisterbed', 'cloudpuff', 'cogstone', 'coral', 'deeprock', 'elder_seed', 'epiphyte_garden', 'epoch_crown', 'ew_echo', 'ew_link', 'ew_slag', 'ew_vent', 'ew_warmstone', 'ew_well', 'eye_lens_pillar', 'eye_rune', 'festivalPumpkins', 'festival_bloom', 'flowers', 'frostwake_crevasse', 'frostwake_iceflower', 'frostwake_snowdrift', 'giant_fern', 'glassstone', 'glow_mushroom', 'glowmoss', 'hawthorn_bush', 'haystack', 'lapis_blue_flower', 'lapis_dunegrass', 'moonlily', 'moonmirror', 'moonstone', 'moonwell', 'mosaic_disc', 'nest', 'null_seal', 'orchid_cluster', 'pavilion_seal', 'rain_crown_glyph', 'reliccase', 'rock', 'root_bench', 'saltbrush', 'sarcophagus', 'seafoam', 'seed_glyph', 'skyrock', 'solar_seal', 'solsticeFlowers', 'solstice_seal', 'span_floating_shard', 'sporefern', 'starbloom', 'starstone', 'starwell', 'stone_bridge', 'stormreed', 'thunder_seal', 'timegrass', 'valentineRoses', 'vr_amber_bloom', 'vr_fernbank', 'wildflowers', 'year_bluebell', 'year_leafpile', 'year_snowdrift']);
+  const sightFree = (a, b) => segmentFree(a, b, .05, true);
+  // True when a body with `margin` clearance can walk the straight line a-b past every object; `sight` looks over low ones.
+  function segmentFree(a, b, margin = .3, sight = false) {
     const steps = Math.max(1, Math.ceil(Math.hypot(a.x-b.x,a.y-b.y) / .1));
     for (let i=0;i<=steps;i++) {
       const x=a.x+(b.x-a.x)*i/steps, y=a.y+(b.y-a.y)*i/steps;
-      if(nearObjects(x,y).some(o => o.width ? Math.abs(x-o.x)<o.width/2+margin-1e-6 && Math.abs(y-o.y)<o.depth/2+margin-1e-6 : Math.hypot(x-o.x,y-o.y)<o.r+margin-1e-6)) return false;
+      if(nearObjects(x,y).some(o => !(sight && LOW_OBJECTS.has(o.kind)) && (o.width ? Math.abs(x-o.x)<o.width/2+margin-1e-6 && Math.abs(y-o.y)<o.depth/2+margin-1e-6 : Math.hypot(x-o.x,y-o.y)<o.r+margin-1e-6))) return false;
     }
     return true;
   }
@@ -1727,7 +1730,7 @@
     for (const enemy of slimes) {
       if (enemy.dead || enemy.hp <= 0 || enemy.state === 'waiting') continue;
       const at = { x: enemy.nx ?? enemy.x, y: enemy.ny ?? enemy.y }, distance = Math.hypot(at.x - here.x, at.y - here.y);
-      if (distance < bestDistance && distance <= range && (!visible || segmentFree(here, at, .05))) { nearest = enemy; bestDistance = distance; }
+      if (distance < bestDistance && distance <= range && (!visible || sightFree(here, at))) { nearest = enemy; bestDistance = distance; }
     }
     return nearest;
   }
@@ -1798,7 +1801,7 @@
     }
     if (now - blockedAttack.since < 350) return;
     const at = { x: target.nx ?? target.x, y: target.ny ?? target.y };
-    if (segmentFree(own, at, .05)) { blockedAttack = null; return; }
+    if (sightFree(own, at)) { blockedAttack = null; return; }
     if (now - blockedAttack.warned >= 2000) {
       Field.error('Out of line of sight.'); blockedAttack.warned = now;
     }

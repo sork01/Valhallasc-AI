@@ -1803,7 +1803,7 @@ impl World {
     /// Whether the eye at `from` sees `to`: no solid object and no standing cover in the way. The first piece of
     /// cover that blocks it is returned in `Err`.
     fn sight(&self, fight: &Fight, from: Point, to: Point) -> Result<(), Option<usize>> {
-        if !self.maps[fight.zone].line_clear(from, to, 0.05) {
+        if !self.maps[fight.zone].sight_clear(from, to, 0.05) {
             return Err(None);
         }
         for (n, c) in fight.cover.iter().enumerate() {

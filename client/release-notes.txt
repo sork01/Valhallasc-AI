@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.19.2",
+    "date": "2026-12-06",
+    "new": [],
+    "changed": [
+      "Small rocks, bushes and other low things no longer block line of sight. You and your enemies can see, shoot and cast over them, though you still walk around them. Walls, trees, big rocks, water and lava block as before."
+    ],
+    "removed": []
+  },
+  {
     "version": "1.19.1",
     "date": "2026-12-06",
     "new": [],

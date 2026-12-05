@@ -2315,6 +2315,7 @@ mod tests {
         sealed.objects = vec![
             crate::model::Obstacle {
                 surface: Default::default(),
+                low: false,
                 x: 30.,
                 y: 19.,
                 width: 24.,
@@ -2323,6 +2324,7 @@ mod tests {
             },
             crate::model::Obstacle {
                 surface: Default::default(),
+                low: false,
                 x: 30.,
                 y: 41.,
                 width: 24.,
@@ -2331,6 +2333,7 @@ mod tests {
             },
             crate::model::Obstacle {
                 surface: Default::default(),
+                low: false,
                 x: 18.,
                 y: 30.,
                 width: 1.,
@@ -2339,6 +2342,7 @@ mod tests {
             },
             crate::model::Obstacle {
                 surface: Default::default(),
+                low: false,
                 x: 42.,
                 y: 30.,
                 width: 1.,

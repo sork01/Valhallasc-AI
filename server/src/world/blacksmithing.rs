@@ -266,7 +266,7 @@ impl World {
             .copied()
             .ok_or("That vein has moved.")?;
         if c.point().distance(vein.point) > REACH
-            || !self.maps[c.zone].line_clear(c.point(), vein.point, 0.05)
+            || !self.maps[c.zone].sight_clear(c.point(), vein.point, 0.05)
         {
             return Err("Move closer to the ore vein.");
         }

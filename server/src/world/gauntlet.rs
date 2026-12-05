@@ -553,7 +553,7 @@ impl World {
         if ready
             && distance <= pvp::attack_range(class)
             && (!class.ranged()
-                || self.maps[self.players[&me].character.zone].line_clear(here, there, 0.05))
+                || self.maps[self.players[&me].character.zone].sight_clear(here, there, 0.05))
         {
             let foe_id = self.players[&foe].character.id.clone();
             self.pvp_command(me, PvpCommand::Attack { id: foe_id });

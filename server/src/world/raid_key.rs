@@ -64,7 +64,7 @@ impl World {
             x: cross.x,
             y: cross.y,
         };
-        if origin.distance(at) > REACH || !self.maps[zone].line_clear(origin, at, 0.05) {
+        if origin.distance(at) > REACH || !self.maps[zone].sight_clear(origin, at, 0.05) {
             return Err("Stand beside the cross to commune with it.".into());
         }
         let slot = self.raid_cross_slot(zone).ok_or("The cross is silent.")?;

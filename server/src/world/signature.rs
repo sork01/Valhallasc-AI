@@ -93,7 +93,7 @@ impl World {
             return;
         };
         let from = self.players[&owner].character.point();
-        if !self.maps[zone].line_clear(from, at, 0.05) {
+        if !self.maps[zone].sight_clear(from, at, 0.05) {
             return;
         }
         let previous = std::mem::replace(&mut self.cur_skill, "chainforged_proc".into());
@@ -138,7 +138,7 @@ impl World {
             Some(*t) != skip
                 && self
                     .forge_at(*t, zone)
-                    .is_some_and(|p| self.maps[zone].line_clear(at, p, 0.05))
+                    .is_some_and(|p| self.maps[zone].sight_clear(at, p, 0.05))
         });
         result.sort_by(|a, b| {
             self.forge_at(*a, zone)

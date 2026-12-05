@@ -75,7 +75,7 @@ impl World {
     fn set_target(&self, zone: usize, at: Point, range: f64, excluded: &[usize]) -> Option<usize> {
         self.enemies_near(zone, at, range, excluded)
             .into_iter()
-            .find(|&id| self.maps[zone].line_clear(at, self.slimes[id].point(), 0.05))
+            .find(|&id| self.maps[zone].sight_clear(at, self.slimes[id].point(), 0.05))
     }
 
     /// Returns the source whose 8-piece effect actually fired. A missing target does not spend its timer.
@@ -191,7 +191,7 @@ impl World {
                 let enemies = self.enemies_near(zone, origin, 4., &excluded);
                 let mut n = 0;
                 for id in enemies {
-                    if !self.maps[zone].line_clear(origin, self.slimes[id].point(), 0.05) {
+                    if !self.maps[zone].sight_clear(origin, self.slimes[id].point(), 0.05) {
                         continue;
                     }
                     self.set_hit(session, id, basic * 0.12);
@@ -373,7 +373,7 @@ impl World {
                         });
                     } else {
                         for id in self.enemies_near(zone, at, 2., &[]) {
-                            if self.maps[zone].line_clear(at, self.slimes[id].point(), 0.05) {
+                            if self.maps[zone].sight_clear(at, self.slimes[id].point(), 0.05) {
                                 self.set_hit(owner, id, damage);
                             }
                         }
