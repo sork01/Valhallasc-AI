@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.19.1",
+    "date": "2026-12-06",
+    "new": [],
+    "changed": [
+      "Treasure announcements, such as a chest appearing or a prize catch, are now a small, quiet line without the glow and pop, and they fade sooner."
+    ],
+    "removed": []
+  },
+  {
     "version": "1.19.0",
     "date": "2026-12-02",
     "new": [

@@ -48,7 +48,7 @@ const errors = [];
   const geo = await page.evaluate(() => {
     const stage = document.getElementById('stage').getBoundingClientRect(), line = document.querySelector('#announce .announce-line').getBoundingClientRect();
     const hit = document.elementFromPoint(line.left + line.width / 2, line.top + line.height / 2);
-    return { top: (line.top - stage.top) / stage.height, centre: (line.left + line.width / 2 - stage.left) / stage.width, readable: line.width > 100 && line.height > 20, pe: getComputedStyle(document.getElementById('announce')).pointerEvents, hitInside: !!hit?.closest('#announce') };
+    return { top: (line.top - stage.top) / stage.height, centre: (line.left + line.width / 2 - stage.left) / stage.width, readable: line.width > 100 && line.height > 12, pe: getComputedStyle(document.getElementById('announce')).pointerEvents, hitInside: !!hit?.closest('#announce') };
   });
   const chat = await page.locator('#chat-log').innerText();
   check((chat.match(/treasure chest has appeared/g) || []).length === 1, 'The same line is in the chat log once');
@@ -60,6 +60,13 @@ const errors = [];
   check(Math.abs(geo.centre - .5) < .01, `It is centred (${geo.centre.toFixed(3)})`);
   check(geo.readable, 'It has a readable size');
   check(geo.pe === 'none' && !geo.hitInside, 'The box has pointer-events none and a click at its centre reaches what is underneath');
+
+  const sizes = await page.evaluate(() => {
+    Announce.show('Size probe', 'info');
+    const size = kind => parseFloat(getComputedStyle(document.querySelector(`#announce .announce-line[data-kind="${kind}"]`)).fontSize);
+    return { treasure: size('treasure'), info: size('info') };
+  });
+  check(sizes.treasure < sizes.info * .75, `The treasure line is much smaller than other announcements (${sizes.treasure} / ${sizes.info}px)`);
 
   // --- stacking: three at most, newest last ---
   await page.evaluate(() => { for (const n of ['one', 'two', 'three', 'four']) Announce.show(`Test ${n}`, 'info'); });

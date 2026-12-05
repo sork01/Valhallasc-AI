@@ -59,7 +59,7 @@ A chest holds **one gold pile, one material stack, two equipment rolls and one o
 - On open: "<name> opened the treasure chest." On despawn with nobody opening it: "The treasure chest has vanished."
 - Players arriving later see the chest in their snapshot with its remaining seconds, and receive the spawn message once.
 
-**Delivery (`UI-ANNOUNCE`, 2026-10-21):** these lines no longer travel as `system` packets. They are `{"type":"announce","kind":"treasure","text":...}`; `client/announce.js` shows them as a big line about 25% down the stage (three at most, fading by themselves, `pointer-events: none`), and `online.js` writes the same text to the chat log and the System tab once. The King Slime emergence uses kind `boss`; the arena gauntlet fight start and result use kind `quest`. Check `tests/announce-ui.cjs`.
+**Delivery (`UI-ANNOUNCE`, 2026-10-21):** these lines no longer travel as `system` packets. They are `{"type":"announce","kind":"treasure","text":...}`; `client/announce.js` shows them as a big line about 25% down the stage (three at most, fading by themselves, `pointer-events: none`), and `online.js` writes the same text to the chat log and the System tab once. The King Slime emergence uses kind `boss`; the arena gauntlet fight start and result use kind `quest`. Since 1.19.1 the `treasure` kind has its own small style (no border, glow or pop) and stays 3 s instead of 5.2 s. Check `tests/announce-treasure.cjs` and `tests/announce-ui.cjs`.
 
 ## World-map marker
 

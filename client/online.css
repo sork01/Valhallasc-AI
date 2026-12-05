@@ -1082,6 +1082,7 @@
 .quest-progress .announce-line { max-width: 85%; padding: 0; border: 0; background: none; box-shadow: none; color: #ffd24a; font-size: max(calc(15px / var(--ui, .8)), 2cqw); line-height: 1.2; text-shadow: 0 1px 3px #000, 0 0 5px #000; animation: none; }
 .error-messages { position: absolute; left: 0; width: 100%; top: 5%; z-index: 64; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: .2cqw; }
 .announce-line { --ann-col: #f2d27a; margin: 0; max-width: 80%; padding: .7cqw 2.6cqw; border: 2px solid var(--ann-col); border-radius: .8cqw; background: #10152ed9; box-shadow: 0 0 1.4cqw var(--ann-col); color: #fff7e8; text-align: center; font: max(18px, 2.4cqw) 'Lilita One', 'Jua', sans-serif; text-shadow: 0 .15cqw .4cqw #000, 0 0 .8cqw var(--ann-col); opacity: 1; transition: opacity .7s ease; animation: announce-in .45s cubic-bezier(.15,1.4,.3,1) both; }
+.announce-line[data-kind="treasure"] { padding: .2cqw 1cqw; border: 0; border-radius: .5cqw; background: #10152e8c; box-shadow: none; color: #f2d27a; font-size: max(12px, 1.3cqw); line-height: 1.3; text-shadow: 0 1px 2px #000; animation: none; }
 .announce-line[data-kind="boss"] { --ann-col: #ff6a5a; }
 .announce-line[data-kind="quest"] { --ann-col: #64b5ff; }
 .announce-line[data-kind="info"] { --ann-col: #cfd6e6; }
