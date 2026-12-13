@@ -23,6 +23,7 @@ def jobs():
 
 
 def matches(item, task):
+    if (item.get('variant') or '').startswith('bespoke_'): return False
     if item['kind'] != task['kind'] or item.get('class') != task['className']: return False
     if task['group'] == 'chainforged': return item.get('source') == 'chained_forge'
     if task['group'] == 'cfpack': return item.get('source') == 'chained_forge_packs'
@@ -47,7 +48,7 @@ def apply(items):
     level_50 = {(i.get('class'), i['kind']): i['art'] for i in items
                 if i.get('requiredLevel') == 50 and not i.get('source') and i.get('art')}
     for item in items:
-        if item.get('requiredLevel') == 55 and not item.get('source'):
+        if item.get('requiredLevel') == 55 and not item.get('source') and not (item.get('variant') or '').startswith('bespoke_'):
             art = level_50.get((item.get('class'), item['kind']))
             if art: item['art'] = art
     return items
@@ -70,7 +71,7 @@ def append_icons(refresh_base=False):
         for item in items:
             if matches(item, task): at[item['id']] = cell
     for item in items:
-        if item.get('requiredLevel') != 55 or item.get('source'):
+        if item.get('requiredLevel') != 55 or item.get('source') or (item.get('variant') or '').startswith('bespoke_'):
             continue
         previous = next((old for old in items if old.get('requiredLevel') == 50
                          and not old.get('source') and old.get('class') == item.get('class')

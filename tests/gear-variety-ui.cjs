@@ -74,11 +74,13 @@ function requireMemoryLimit() {
         const sv = window.SV_TEXT?.[it?.name];
         return { id, name: it?.name, sv, art: it?.art, tint: it?.tint, hasCell: !!cell, hasIcon: !!(icon && (icon.tagName !== 'DIV' || (iconBg && iconBg !== 'none'))) };
       });
-      const ord = WORLD_ITEMS.filter(i => ['armor','headgear','shoulders','gloves','weapon','pants','necklace','accessory','cloak'].includes(i.kind)
+      const allOrd = WORLD_ITEMS.filter(i => ['armor','headgear','shoulders','gloves','weapon','pants','necklace','accessory','cloak'].includes(i.kind)
         && !i.source && !i.starter && ['common','uncommon','rare','epic'].includes(i.rarity));
+      const ord = allOrd.filter(i => !i.variant?.startsWith('bespoke_'));
+      const bespoke = allOrd.filter(i => i.variant?.startsWith('bespoke_'));
       let missingSv = 0, missingIcon = 0, missingArt = 0;
       const at = window.ITEM_ICONS?.at || {};
-      for (const i of ord) {
+      for (const i of allOrd) {
         if (!window.SV_TEXT?.[i.name]) missingSv++;
         const hasIcon = !!(at[i.id] || (i.art && WORLD_ITEMS.some(o => o.kind === i.kind && o.class === i.class && o.variant === i.art && at[o.id])));
         if (!hasIcon) missingIcon++;
@@ -86,12 +88,13 @@ function requireMemoryLimit() {
       }
       const l10 = ['warrior_armor_crimson_l10_gray', 'warrior_armor_crimson_l10_gray_b', 'warrior_armor_crimson_l10_gray_c']
         .map(id => WORLD_ITEMS.find(x => x.id === id));
-      return { bag, ordCount: ord.length, missingSv, missingIcon, missingArt, l10Arts: l10.filter(Boolean).map(s => s.art) };
+      return { bag, ordCount: ord.length, bespokeCount: bespoke.length, missingSv, missingIcon, missingArt, l10Arts: l10.filter(Boolean).map(s => s.art) };
     }, trio);
 
-    check(summary.ordCount === 5940, `browser loaded 5,940 ordinary gear items (got ${summary.ordCount})`);
-    check(summary.missingSv === 0, `0 missing Swedish strings across 5,940 items (got ${summary.missingSv})`);
-    check(summary.missingIcon === 0, `0 missing inventory icons across 5,940 items (got ${summary.missingIcon})`);
+    check(summary.ordCount === 5940, `browser loaded 5,940 ladder trio gear items (got ${summary.ordCount})`);
+    check(summary.bespokeCount === 1250, `browser loaded 1,250 bespoke unique class gear items (got ${summary.bespokeCount})`);
+    check(summary.missingSv === 0, `0 missing Swedish strings across ${summary.ordCount + summary.bespokeCount} items (got ${summary.missingSv})`);
+    check(summary.missingIcon === 0, `0 missing inventory icons across ${summary.ordCount + summary.bespokeCount} items (got ${summary.missingIcon})`);
     check(summary.missingArt === 0, `0 missing art/variant keys across drawable items (got ${summary.missingArt})`);
     for (const row of summary.bag) {
       check(row.hasCell && row.hasIcon, `rendered bag tile and icon for ${row.id}`);
@@ -105,6 +108,19 @@ function requireMemoryLimit() {
     await page.locator(`#inventory-list .inventory-item[data-item="${trio[1]}"] .item-tile`).dblclick();
     await page.waitForFunction(() => Field.hero.look.warriorArmor === 'azure_l30_purple_b', null, { timeout: 10000 });
     check(true, 'equipping _b updates hero worn look to azure_l30_purple_b');
+
+    // Give and equip a bespoke L30 epic armor + weapon pair live from the server and verify look + bag icon + Swedish!
+    const bespokePair = ['warrior_armor_bespoke_16', 'warrior_weapon_bespoke_16'];
+    for (const id of bespokePair) await debug({ op: 'give_item', item: id, quantity: 1 });
+    await page.waitForFunction(ids => ids.every(id => Inventory.bagQuantity(id) === 1), bespokePair, { timeout: 10000 });
+    await page.locator('#inventory-list .inventory-item[data-item="warrior_armor_bespoke_16"] .item-tile').dblclick();
+    await page.locator('#inventory-list .inventory-item[data-item="warrior_weapon_bespoke_16"] .item-tile').dblclick();
+    await page.waitForFunction(
+      () => Field.hero.look.warriorArmor === 'bespoke_warrior_16' && Field.hero.look.warriorWeapon === 'bespoke_warrior_16',
+      null,
+      { timeout: 10000 }
+    );
+    check(true, 'equipping bespoke L30 epic armor and weapon updates hero worn look live');
 
     assert.equal(errors.length, 0, `Page errors: ${errors.join('; ')}`);
     await ctx.close();

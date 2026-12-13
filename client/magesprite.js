@@ -335,7 +335,9 @@
     if (!response.ok) throw new Error('Character sprite metadata could not be loaded');
     const meta = await response.json(), parts = {}, loading = new Map();
     if (window.__valhallaTestSprites === true) return stubSource(meta);
+    if (job.slicer.due()) await job.slicer.yield();
     const sidecar = await loadBounds(url, meta), frames = Object.values(meta.clips).reduce((sum, C) => sum + C.n, 0) * 8;
+    if (job.slicer.due()) await job.slicer.yield();
     const boundsOf = part => { const text = sidecar[part]; const bytes = text ? bytesOf(text) : null; return bytes && bytes.length === frames * 4 ? bytes : null; };
     const lazy = new Set([...LAZY, ...(meta.lazyParts || [])]);
     const names = Object.keys(meta.parts).filter(part => !lazy.has(part));
@@ -404,21 +406,37 @@
       }
       return out;
     };
-    const traits = new Map(await Promise.all(RACIAL_ART.map(async race => [race, await loadTraits(race)])));
+    const traits = new Map();
+    for (const race of RACIAL_ART) {
+      traits.set(race, await loadTraits(race));
+      if (job.slicer.due()) await job.slicer.yield();
+    }
+    ensureCatalog();
+    if (job.slicer.due()) await job.slicer.yield();
     return { meta, parts, ensure, ensureDie, ensureFit, fits, fitted, traits };
   }
   // The catalog names every worn piece by a unique variant. An original piece is drawn as itself; a recolouring (items
   // with `art` and `tint`, built by scripts/gear_levels.py) is its base drawing painted with the tint, which uses the
   // terms of the CSS filters the inventory icon gets: hue-rotate degrees, saturate, brightness.
   const KIND = { armor: 'armor', weapon: 'weapon', head: 'headgear', shoulders: 'shoulders', gloves: 'gloves', pants: 'pants', necklace: 'necklace', accessory: 'accessory', cloak: 'cloak' };
-  let catalog = null, catalogSize = -1;
-  const gearIndex = () => {
+  const SLOT_BY_KIND = Object.fromEntries(Object.entries(KIND).map(([s, k]) => [k, s]));
+  const PROGRESSION = ['regearl25', 'regearl30', 'regearl35', 'regearl40', 'regearl45', 'regearl50', 'regearcloister', 'regearreliquary', 'regearnave'];
+  let catalog = null, allowedCatalog = null, catalogSize = -1;
+  const ensureCatalog = () => {
     const items = window.WORLD_ITEMS || [];
     if (!catalog || catalogSize !== items.length) {
       // Hierloom pieces reuse another piece's worn variant (docs/hierlooms.md) and carry no art of their own, so on a shared
       // kind|variant the entry that has art or a tint is the drawing; a later artless entry must not replace it.
       catalog = new Map();
+      allowedCatalog = Object.fromEntries(Object.keys(GENERIC).map(s => [s, new Set(PROGRESSION)]));
       for (const i of items) {
+        const s = SLOT_BY_KIND[i.kind];
+        if (s && allowedCatalog[s]) {
+          if (i.art) allowedCatalog[s].add(i.art);
+          if (i.variant && (i.variant.startsWith('bespoke_') || i.source === 'orange_pool' || i.rarity === 'gm')) {
+            allowedCatalog[s].add(i.variant);
+          }
+        }
         if (!i.variant) continue;
         const key = `${i.kind}|${i.variant}`, held = catalog.get(key);
         if (!held || !((held.art || held.tint) && !(i.art || i.tint))) catalog.set(key, i);
@@ -427,7 +445,7 @@
     }
     return catalog;
   };
-  const PROGRESSION = ['regearl25', 'regearl30', 'regearl35', 'regearl40', 'regearl45', 'regearl50', 'regearcloister', 'regearreliquary', 'regearnave'];
+  const gearIndex = ensureCatalog;
   const hasGear = (table, kind, variant) => Object.hasOwn(table, variant) || PROGRESSION.includes(variant) || gearIndex().has(`${kind}|${variant}`);
   const resolve = (slot, variant) => {
     const i = variant && variant !== 'none' ? gearIndex().get(`${KIND[slot]}|${variant}`) : null;
@@ -840,14 +858,14 @@
   }
   // Catalog art includes the later progression sets; pants, necklace and ring also have shared generic pieces.
   const CLASS_SLOTS = ['head', 'shoulders', 'gloves'];
-  const pieces = (C, look) => Object.fromEntries(Object.entries(GENERIC).map(([slot, generic]) => {
-    const allowed = [...(CLASS_SLOTS.includes(slot) ? [...(C.TIERS || []), generic] : [generic]), ...PROGRESSION,
-      ...(window.WORLD_ITEMS || []).filter(i => i.kind === KIND[slot] && i.art).map(i => i.art),
-      ...(window.WORLD_ITEMS || []).filter(i => i.source === 'orange_pool' && i.kind === KIND[slot]).map(i => i.variant),
-      // The game master's golden pieces: a class-independent item with variant gm (drawn only where the class atlas has the layer).
-      ...(window.WORLD_ITEMS || []).filter(i => i.rarity === 'gm' && i.kind === KIND[slot]).map(i => i.variant)];
-    return [slot, allowed.includes(resolve(slot, look?.[slot]).art) ? look[slot] : 'none'];
-  }));
+  const pieces = (C, look) => {
+    ensureCatalog();
+    return Object.fromEntries(Object.entries(GENERIC).map(([slot, generic]) => {
+      const resolved = resolve(slot, look?.[slot]).art;
+      const baseAllowed = resolved === generic || (CLASS_SLOTS.includes(slot) && (C.TIERS || []).includes(resolved));
+      return [slot, (baseAllowed || allowedCatalog[slot].has(resolved)) ? look[slot] : 'none'];
+    }));
+  };
   // Orange icons are inventory art. On a character, reuse the class's animated gear layers so the
   // chest, helm, hands and weapon follow every pose and facing at the correct depth.
   const ORANGE_PALETTES = [

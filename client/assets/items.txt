@@ -1,7 +1,7 @@
 {
  "size": 48,
  "cols": 10,
- "rows": 106,
+ "rows": 231,
  "at": {
   "warrior_headgear_crimson": [
    0,
@@ -21174,6 +21174,5006 @@
   "smith_gear_last_ember_mantle": [
    7,
    105
+  ],
+  "warrior_armor_bespoke_01": [
+   8,
+   105
+  ],
+  "warrior_headgear_bespoke_01": [
+   9,
+   105
+  ],
+  "warrior_shoulders_bespoke_01": [
+   0,
+   106
+  ],
+  "warrior_gloves_bespoke_01": [
+   1,
+   106
+  ],
+  "warrior_weapon_bespoke_01": [
+   2,
+   106
+  ],
+  "mage_armor_bespoke_01": [
+   3,
+   106
+  ],
+  "mage_headgear_bespoke_01": [
+   4,
+   106
+  ],
+  "mage_shoulders_bespoke_01": [
+   5,
+   106
+  ],
+  "mage_gloves_bespoke_01": [
+   6,
+   106
+  ],
+  "mage_weapon_bespoke_01": [
+   7,
+   106
+  ],
+  "assassin_armor_bespoke_01": [
+   8,
+   106
+  ],
+  "assassin_headgear_bespoke_01": [
+   9,
+   106
+  ],
+  "assassin_shoulders_bespoke_01": [
+   0,
+   107
+  ],
+  "assassin_gloves_bespoke_01": [
+   1,
+   107
+  ],
+  "assassin_weapon_bespoke_01": [
+   2,
+   107
+  ],
+  "priest_armor_bespoke_01": [
+   3,
+   107
+  ],
+  "priest_headgear_bespoke_01": [
+   4,
+   107
+  ],
+  "priest_shoulders_bespoke_01": [
+   5,
+   107
+  ],
+  "priest_gloves_bespoke_01": [
+   6,
+   107
+  ],
+  "priest_weapon_bespoke_01": [
+   7,
+   107
+  ],
+  "hunter_armor_bespoke_01": [
+   8,
+   107
+  ],
+  "hunter_headgear_bespoke_01": [
+   9,
+   107
+  ],
+  "hunter_shoulders_bespoke_01": [
+   0,
+   108
+  ],
+  "hunter_gloves_bespoke_01": [
+   1,
+   108
+  ],
+  "hunter_weapon_bespoke_01": [
+   2,
+   108
+  ],
+  "warrior_armor_bespoke_02": [
+   3,
+   108
+  ],
+  "warrior_headgear_bespoke_02": [
+   4,
+   108
+  ],
+  "warrior_shoulders_bespoke_02": [
+   5,
+   108
+  ],
+  "warrior_gloves_bespoke_02": [
+   6,
+   108
+  ],
+  "warrior_weapon_bespoke_02": [
+   7,
+   108
+  ],
+  "mage_armor_bespoke_02": [
+   8,
+   108
+  ],
+  "mage_headgear_bespoke_02": [
+   9,
+   108
+  ],
+  "mage_shoulders_bespoke_02": [
+   0,
+   109
+  ],
+  "mage_gloves_bespoke_02": [
+   1,
+   109
+  ],
+  "mage_weapon_bespoke_02": [
+   2,
+   109
+  ],
+  "assassin_armor_bespoke_02": [
+   3,
+   109
+  ],
+  "assassin_headgear_bespoke_02": [
+   4,
+   109
+  ],
+  "assassin_shoulders_bespoke_02": [
+   5,
+   109
+  ],
+  "assassin_gloves_bespoke_02": [
+   6,
+   109
+  ],
+  "assassin_weapon_bespoke_02": [
+   7,
+   109
+  ],
+  "priest_armor_bespoke_02": [
+   8,
+   109
+  ],
+  "priest_headgear_bespoke_02": [
+   9,
+   109
+  ],
+  "priest_shoulders_bespoke_02": [
+   0,
+   110
+  ],
+  "priest_gloves_bespoke_02": [
+   1,
+   110
+  ],
+  "priest_weapon_bespoke_02": [
+   2,
+   110
+  ],
+  "hunter_armor_bespoke_02": [
+   3,
+   110
+  ],
+  "hunter_headgear_bespoke_02": [
+   4,
+   110
+  ],
+  "hunter_shoulders_bespoke_02": [
+   5,
+   110
+  ],
+  "hunter_gloves_bespoke_02": [
+   6,
+   110
+  ],
+  "hunter_weapon_bespoke_02": [
+   7,
+   110
+  ],
+  "warrior_armor_bespoke_03": [
+   8,
+   110
+  ],
+  "warrior_headgear_bespoke_03": [
+   9,
+   110
+  ],
+  "warrior_shoulders_bespoke_03": [
+   0,
+   111
+  ],
+  "warrior_gloves_bespoke_03": [
+   1,
+   111
+  ],
+  "warrior_weapon_bespoke_03": [
+   2,
+   111
+  ],
+  "mage_armor_bespoke_03": [
+   3,
+   111
+  ],
+  "mage_headgear_bespoke_03": [
+   4,
+   111
+  ],
+  "mage_shoulders_bespoke_03": [
+   5,
+   111
+  ],
+  "mage_gloves_bespoke_03": [
+   6,
+   111
+  ],
+  "mage_weapon_bespoke_03": [
+   7,
+   111
+  ],
+  "assassin_armor_bespoke_03": [
+   8,
+   111
+  ],
+  "assassin_headgear_bespoke_03": [
+   9,
+   111
+  ],
+  "assassin_shoulders_bespoke_03": [
+   0,
+   112
+  ],
+  "assassin_gloves_bespoke_03": [
+   1,
+   112
+  ],
+  "assassin_weapon_bespoke_03": [
+   2,
+   112
+  ],
+  "priest_armor_bespoke_03": [
+   3,
+   112
+  ],
+  "priest_headgear_bespoke_03": [
+   4,
+   112
+  ],
+  "priest_shoulders_bespoke_03": [
+   5,
+   112
+  ],
+  "priest_gloves_bespoke_03": [
+   6,
+   112
+  ],
+  "priest_weapon_bespoke_03": [
+   7,
+   112
+  ],
+  "hunter_armor_bespoke_03": [
+   8,
+   112
+  ],
+  "hunter_headgear_bespoke_03": [
+   9,
+   112
+  ],
+  "hunter_shoulders_bespoke_03": [
+   0,
+   113
+  ],
+  "hunter_gloves_bespoke_03": [
+   1,
+   113
+  ],
+  "hunter_weapon_bespoke_03": [
+   2,
+   113
+  ],
+  "warrior_armor_bespoke_04": [
+   3,
+   113
+  ],
+  "warrior_headgear_bespoke_04": [
+   4,
+   113
+  ],
+  "warrior_shoulders_bespoke_04": [
+   5,
+   113
+  ],
+  "warrior_gloves_bespoke_04": [
+   6,
+   113
+  ],
+  "warrior_weapon_bespoke_04": [
+   7,
+   113
+  ],
+  "mage_armor_bespoke_04": [
+   8,
+   113
+  ],
+  "mage_headgear_bespoke_04": [
+   9,
+   113
+  ],
+  "mage_shoulders_bespoke_04": [
+   0,
+   114
+  ],
+  "mage_gloves_bespoke_04": [
+   1,
+   114
+  ],
+  "mage_weapon_bespoke_04": [
+   2,
+   114
+  ],
+  "assassin_armor_bespoke_04": [
+   3,
+   114
+  ],
+  "assassin_headgear_bespoke_04": [
+   4,
+   114
+  ],
+  "assassin_shoulders_bespoke_04": [
+   5,
+   114
+  ],
+  "assassin_gloves_bespoke_04": [
+   6,
+   114
+  ],
+  "assassin_weapon_bespoke_04": [
+   7,
+   114
+  ],
+  "priest_armor_bespoke_04": [
+   8,
+   114
+  ],
+  "priest_headgear_bespoke_04": [
+   9,
+   114
+  ],
+  "priest_shoulders_bespoke_04": [
+   0,
+   115
+  ],
+  "priest_gloves_bespoke_04": [
+   1,
+   115
+  ],
+  "priest_weapon_bespoke_04": [
+   2,
+   115
+  ],
+  "hunter_armor_bespoke_04": [
+   3,
+   115
+  ],
+  "hunter_headgear_bespoke_04": [
+   4,
+   115
+  ],
+  "hunter_shoulders_bespoke_04": [
+   5,
+   115
+  ],
+  "hunter_gloves_bespoke_04": [
+   6,
+   115
+  ],
+  "hunter_weapon_bespoke_04": [
+   7,
+   115
+  ],
+  "warrior_armor_bespoke_05": [
+   8,
+   115
+  ],
+  "warrior_headgear_bespoke_05": [
+   9,
+   115
+  ],
+  "warrior_shoulders_bespoke_05": [
+   0,
+   116
+  ],
+  "warrior_gloves_bespoke_05": [
+   1,
+   116
+  ],
+  "warrior_weapon_bespoke_05": [
+   2,
+   116
+  ],
+  "mage_armor_bespoke_05": [
+   3,
+   116
+  ],
+  "mage_headgear_bespoke_05": [
+   4,
+   116
+  ],
+  "mage_shoulders_bespoke_05": [
+   5,
+   116
+  ],
+  "mage_gloves_bespoke_05": [
+   6,
+   116
+  ],
+  "mage_weapon_bespoke_05": [
+   7,
+   116
+  ],
+  "assassin_armor_bespoke_05": [
+   8,
+   116
+  ],
+  "assassin_headgear_bespoke_05": [
+   9,
+   116
+  ],
+  "assassin_shoulders_bespoke_05": [
+   0,
+   117
+  ],
+  "assassin_gloves_bespoke_05": [
+   1,
+   117
+  ],
+  "assassin_weapon_bespoke_05": [
+   2,
+   117
+  ],
+  "priest_armor_bespoke_05": [
+   3,
+   117
+  ],
+  "priest_headgear_bespoke_05": [
+   4,
+   117
+  ],
+  "priest_shoulders_bespoke_05": [
+   5,
+   117
+  ],
+  "priest_gloves_bespoke_05": [
+   6,
+   117
+  ],
+  "priest_weapon_bespoke_05": [
+   7,
+   117
+  ],
+  "hunter_armor_bespoke_05": [
+   8,
+   117
+  ],
+  "hunter_headgear_bespoke_05": [
+   9,
+   117
+  ],
+  "hunter_shoulders_bespoke_05": [
+   0,
+   118
+  ],
+  "hunter_gloves_bespoke_05": [
+   1,
+   118
+  ],
+  "hunter_weapon_bespoke_05": [
+   2,
+   118
+  ],
+  "warrior_armor_bespoke_06": [
+   3,
+   118
+  ],
+  "warrior_headgear_bespoke_06": [
+   4,
+   118
+  ],
+  "warrior_shoulders_bespoke_06": [
+   5,
+   118
+  ],
+  "warrior_gloves_bespoke_06": [
+   6,
+   118
+  ],
+  "warrior_weapon_bespoke_06": [
+   7,
+   118
+  ],
+  "mage_armor_bespoke_06": [
+   8,
+   118
+  ],
+  "mage_headgear_bespoke_06": [
+   9,
+   118
+  ],
+  "mage_shoulders_bespoke_06": [
+   0,
+   119
+  ],
+  "mage_gloves_bespoke_06": [
+   1,
+   119
+  ],
+  "mage_weapon_bespoke_06": [
+   2,
+   119
+  ],
+  "assassin_armor_bespoke_06": [
+   3,
+   119
+  ],
+  "assassin_headgear_bespoke_06": [
+   4,
+   119
+  ],
+  "assassin_shoulders_bespoke_06": [
+   5,
+   119
+  ],
+  "assassin_gloves_bespoke_06": [
+   6,
+   119
+  ],
+  "assassin_weapon_bespoke_06": [
+   7,
+   119
+  ],
+  "priest_armor_bespoke_06": [
+   8,
+   119
+  ],
+  "priest_headgear_bespoke_06": [
+   9,
+   119
+  ],
+  "priest_shoulders_bespoke_06": [
+   0,
+   120
+  ],
+  "priest_gloves_bespoke_06": [
+   1,
+   120
+  ],
+  "priest_weapon_bespoke_06": [
+   2,
+   120
+  ],
+  "hunter_armor_bespoke_06": [
+   3,
+   120
+  ],
+  "hunter_headgear_bespoke_06": [
+   4,
+   120
+  ],
+  "hunter_shoulders_bespoke_06": [
+   5,
+   120
+  ],
+  "hunter_gloves_bespoke_06": [
+   6,
+   120
+  ],
+  "hunter_weapon_bespoke_06": [
+   7,
+   120
+  ],
+  "warrior_armor_bespoke_07": [
+   8,
+   120
+  ],
+  "warrior_headgear_bespoke_07": [
+   9,
+   120
+  ],
+  "warrior_shoulders_bespoke_07": [
+   0,
+   121
+  ],
+  "warrior_gloves_bespoke_07": [
+   1,
+   121
+  ],
+  "warrior_weapon_bespoke_07": [
+   2,
+   121
+  ],
+  "mage_armor_bespoke_07": [
+   3,
+   121
+  ],
+  "mage_headgear_bespoke_07": [
+   4,
+   121
+  ],
+  "mage_shoulders_bespoke_07": [
+   5,
+   121
+  ],
+  "mage_gloves_bespoke_07": [
+   6,
+   121
+  ],
+  "mage_weapon_bespoke_07": [
+   7,
+   121
+  ],
+  "assassin_armor_bespoke_07": [
+   8,
+   121
+  ],
+  "assassin_headgear_bespoke_07": [
+   9,
+   121
+  ],
+  "assassin_shoulders_bespoke_07": [
+   0,
+   122
+  ],
+  "assassin_gloves_bespoke_07": [
+   1,
+   122
+  ],
+  "assassin_weapon_bespoke_07": [
+   2,
+   122
+  ],
+  "priest_armor_bespoke_07": [
+   3,
+   122
+  ],
+  "priest_headgear_bespoke_07": [
+   4,
+   122
+  ],
+  "priest_shoulders_bespoke_07": [
+   5,
+   122
+  ],
+  "priest_gloves_bespoke_07": [
+   6,
+   122
+  ],
+  "priest_weapon_bespoke_07": [
+   7,
+   122
+  ],
+  "hunter_armor_bespoke_07": [
+   8,
+   122
+  ],
+  "hunter_headgear_bespoke_07": [
+   9,
+   122
+  ],
+  "hunter_shoulders_bespoke_07": [
+   0,
+   123
+  ],
+  "hunter_gloves_bespoke_07": [
+   1,
+   123
+  ],
+  "hunter_weapon_bespoke_07": [
+   2,
+   123
+  ],
+  "warrior_armor_bespoke_08": [
+   3,
+   123
+  ],
+  "warrior_headgear_bespoke_08": [
+   4,
+   123
+  ],
+  "warrior_shoulders_bespoke_08": [
+   5,
+   123
+  ],
+  "warrior_gloves_bespoke_08": [
+   6,
+   123
+  ],
+  "warrior_weapon_bespoke_08": [
+   7,
+   123
+  ],
+  "mage_armor_bespoke_08": [
+   8,
+   123
+  ],
+  "mage_headgear_bespoke_08": [
+   9,
+   123
+  ],
+  "mage_shoulders_bespoke_08": [
+   0,
+   124
+  ],
+  "mage_gloves_bespoke_08": [
+   1,
+   124
+  ],
+  "mage_weapon_bespoke_08": [
+   2,
+   124
+  ],
+  "assassin_armor_bespoke_08": [
+   3,
+   124
+  ],
+  "assassin_headgear_bespoke_08": [
+   4,
+   124
+  ],
+  "assassin_shoulders_bespoke_08": [
+   5,
+   124
+  ],
+  "assassin_gloves_bespoke_08": [
+   6,
+   124
+  ],
+  "assassin_weapon_bespoke_08": [
+   7,
+   124
+  ],
+  "priest_armor_bespoke_08": [
+   8,
+   124
+  ],
+  "priest_headgear_bespoke_08": [
+   9,
+   124
+  ],
+  "priest_shoulders_bespoke_08": [
+   0,
+   125
+  ],
+  "priest_gloves_bespoke_08": [
+   1,
+   125
+  ],
+  "priest_weapon_bespoke_08": [
+   2,
+   125
+  ],
+  "hunter_armor_bespoke_08": [
+   3,
+   125
+  ],
+  "hunter_headgear_bespoke_08": [
+   4,
+   125
+  ],
+  "hunter_shoulders_bespoke_08": [
+   5,
+   125
+  ],
+  "hunter_gloves_bespoke_08": [
+   6,
+   125
+  ],
+  "hunter_weapon_bespoke_08": [
+   7,
+   125
+  ],
+  "warrior_armor_bespoke_09": [
+   8,
+   125
+  ],
+  "warrior_headgear_bespoke_09": [
+   9,
+   125
+  ],
+  "warrior_shoulders_bespoke_09": [
+   0,
+   126
+  ],
+  "warrior_gloves_bespoke_09": [
+   1,
+   126
+  ],
+  "warrior_weapon_bespoke_09": [
+   2,
+   126
+  ],
+  "mage_armor_bespoke_09": [
+   3,
+   126
+  ],
+  "mage_headgear_bespoke_09": [
+   4,
+   126
+  ],
+  "mage_shoulders_bespoke_09": [
+   5,
+   126
+  ],
+  "mage_gloves_bespoke_09": [
+   6,
+   126
+  ],
+  "mage_weapon_bespoke_09": [
+   7,
+   126
+  ],
+  "assassin_armor_bespoke_09": [
+   8,
+   126
+  ],
+  "assassin_headgear_bespoke_09": [
+   9,
+   126
+  ],
+  "assassin_shoulders_bespoke_09": [
+   0,
+   127
+  ],
+  "assassin_gloves_bespoke_09": [
+   1,
+   127
+  ],
+  "assassin_weapon_bespoke_09": [
+   2,
+   127
+  ],
+  "priest_armor_bespoke_09": [
+   3,
+   127
+  ],
+  "priest_headgear_bespoke_09": [
+   4,
+   127
+  ],
+  "priest_shoulders_bespoke_09": [
+   5,
+   127
+  ],
+  "priest_gloves_bespoke_09": [
+   6,
+   127
+  ],
+  "priest_weapon_bespoke_09": [
+   7,
+   127
+  ],
+  "hunter_armor_bespoke_09": [
+   8,
+   127
+  ],
+  "hunter_headgear_bespoke_09": [
+   9,
+   127
+  ],
+  "hunter_shoulders_bespoke_09": [
+   0,
+   128
+  ],
+  "hunter_gloves_bespoke_09": [
+   1,
+   128
+  ],
+  "hunter_weapon_bespoke_09": [
+   2,
+   128
+  ],
+  "warrior_armor_bespoke_10": [
+   3,
+   128
+  ],
+  "warrior_headgear_bespoke_10": [
+   4,
+   128
+  ],
+  "warrior_shoulders_bespoke_10": [
+   5,
+   128
+  ],
+  "warrior_gloves_bespoke_10": [
+   6,
+   128
+  ],
+  "warrior_weapon_bespoke_10": [
+   7,
+   128
+  ],
+  "mage_armor_bespoke_10": [
+   8,
+   128
+  ],
+  "mage_headgear_bespoke_10": [
+   9,
+   128
+  ],
+  "mage_shoulders_bespoke_10": [
+   0,
+   129
+  ],
+  "mage_gloves_bespoke_10": [
+   1,
+   129
+  ],
+  "mage_weapon_bespoke_10": [
+   2,
+   129
+  ],
+  "assassin_armor_bespoke_10": [
+   3,
+   129
+  ],
+  "assassin_headgear_bespoke_10": [
+   4,
+   129
+  ],
+  "assassin_shoulders_bespoke_10": [
+   5,
+   129
+  ],
+  "assassin_gloves_bespoke_10": [
+   6,
+   129
+  ],
+  "assassin_weapon_bespoke_10": [
+   7,
+   129
+  ],
+  "priest_armor_bespoke_10": [
+   8,
+   129
+  ],
+  "priest_headgear_bespoke_10": [
+   9,
+   129
+  ],
+  "priest_shoulders_bespoke_10": [
+   0,
+   130
+  ],
+  "priest_gloves_bespoke_10": [
+   1,
+   130
+  ],
+  "priest_weapon_bespoke_10": [
+   2,
+   130
+  ],
+  "hunter_armor_bespoke_10": [
+   3,
+   130
+  ],
+  "hunter_headgear_bespoke_10": [
+   4,
+   130
+  ],
+  "hunter_shoulders_bespoke_10": [
+   5,
+   130
+  ],
+  "hunter_gloves_bespoke_10": [
+   6,
+   130
+  ],
+  "hunter_weapon_bespoke_10": [
+   7,
+   130
+  ],
+  "warrior_armor_bespoke_11": [
+   8,
+   130
+  ],
+  "warrior_headgear_bespoke_11": [
+   9,
+   130
+  ],
+  "warrior_shoulders_bespoke_11": [
+   0,
+   131
+  ],
+  "warrior_gloves_bespoke_11": [
+   1,
+   131
+  ],
+  "warrior_weapon_bespoke_11": [
+   2,
+   131
+  ],
+  "mage_armor_bespoke_11": [
+   3,
+   131
+  ],
+  "mage_headgear_bespoke_11": [
+   4,
+   131
+  ],
+  "mage_shoulders_bespoke_11": [
+   5,
+   131
+  ],
+  "mage_gloves_bespoke_11": [
+   6,
+   131
+  ],
+  "mage_weapon_bespoke_11": [
+   7,
+   131
+  ],
+  "assassin_armor_bespoke_11": [
+   8,
+   131
+  ],
+  "assassin_headgear_bespoke_11": [
+   9,
+   131
+  ],
+  "assassin_shoulders_bespoke_11": [
+   0,
+   132
+  ],
+  "assassin_gloves_bespoke_11": [
+   1,
+   132
+  ],
+  "assassin_weapon_bespoke_11": [
+   2,
+   132
+  ],
+  "priest_armor_bespoke_11": [
+   3,
+   132
+  ],
+  "priest_headgear_bespoke_11": [
+   4,
+   132
+  ],
+  "priest_shoulders_bespoke_11": [
+   5,
+   132
+  ],
+  "priest_gloves_bespoke_11": [
+   6,
+   132
+  ],
+  "priest_weapon_bespoke_11": [
+   7,
+   132
+  ],
+  "hunter_armor_bespoke_11": [
+   8,
+   132
+  ],
+  "hunter_headgear_bespoke_11": [
+   9,
+   132
+  ],
+  "hunter_shoulders_bespoke_11": [
+   0,
+   133
+  ],
+  "hunter_gloves_bespoke_11": [
+   1,
+   133
+  ],
+  "hunter_weapon_bespoke_11": [
+   2,
+   133
+  ],
+  "warrior_armor_bespoke_12": [
+   3,
+   133
+  ],
+  "warrior_headgear_bespoke_12": [
+   4,
+   133
+  ],
+  "warrior_shoulders_bespoke_12": [
+   5,
+   133
+  ],
+  "warrior_gloves_bespoke_12": [
+   6,
+   133
+  ],
+  "warrior_weapon_bespoke_12": [
+   7,
+   133
+  ],
+  "mage_armor_bespoke_12": [
+   8,
+   133
+  ],
+  "mage_headgear_bespoke_12": [
+   9,
+   133
+  ],
+  "mage_shoulders_bespoke_12": [
+   0,
+   134
+  ],
+  "mage_gloves_bespoke_12": [
+   1,
+   134
+  ],
+  "mage_weapon_bespoke_12": [
+   2,
+   134
+  ],
+  "assassin_armor_bespoke_12": [
+   3,
+   134
+  ],
+  "assassin_headgear_bespoke_12": [
+   4,
+   134
+  ],
+  "assassin_shoulders_bespoke_12": [
+   5,
+   134
+  ],
+  "assassin_gloves_bespoke_12": [
+   6,
+   134
+  ],
+  "assassin_weapon_bespoke_12": [
+   7,
+   134
+  ],
+  "priest_armor_bespoke_12": [
+   8,
+   134
+  ],
+  "priest_headgear_bespoke_12": [
+   9,
+   134
+  ],
+  "priest_shoulders_bespoke_12": [
+   0,
+   135
+  ],
+  "priest_gloves_bespoke_12": [
+   1,
+   135
+  ],
+  "priest_weapon_bespoke_12": [
+   2,
+   135
+  ],
+  "hunter_armor_bespoke_12": [
+   3,
+   135
+  ],
+  "hunter_headgear_bespoke_12": [
+   4,
+   135
+  ],
+  "hunter_shoulders_bespoke_12": [
+   5,
+   135
+  ],
+  "hunter_gloves_bespoke_12": [
+   6,
+   135
+  ],
+  "hunter_weapon_bespoke_12": [
+   7,
+   135
+  ],
+  "warrior_armor_bespoke_13": [
+   8,
+   135
+  ],
+  "warrior_headgear_bespoke_13": [
+   9,
+   135
+  ],
+  "warrior_shoulders_bespoke_13": [
+   0,
+   136
+  ],
+  "warrior_gloves_bespoke_13": [
+   1,
+   136
+  ],
+  "warrior_weapon_bespoke_13": [
+   2,
+   136
+  ],
+  "mage_armor_bespoke_13": [
+   3,
+   136
+  ],
+  "mage_headgear_bespoke_13": [
+   4,
+   136
+  ],
+  "mage_shoulders_bespoke_13": [
+   5,
+   136
+  ],
+  "mage_gloves_bespoke_13": [
+   6,
+   136
+  ],
+  "mage_weapon_bespoke_13": [
+   7,
+   136
+  ],
+  "assassin_armor_bespoke_13": [
+   8,
+   136
+  ],
+  "assassin_headgear_bespoke_13": [
+   9,
+   136
+  ],
+  "assassin_shoulders_bespoke_13": [
+   0,
+   137
+  ],
+  "assassin_gloves_bespoke_13": [
+   1,
+   137
+  ],
+  "assassin_weapon_bespoke_13": [
+   2,
+   137
+  ],
+  "priest_armor_bespoke_13": [
+   3,
+   137
+  ],
+  "priest_headgear_bespoke_13": [
+   4,
+   137
+  ],
+  "priest_shoulders_bespoke_13": [
+   5,
+   137
+  ],
+  "priest_gloves_bespoke_13": [
+   6,
+   137
+  ],
+  "priest_weapon_bespoke_13": [
+   7,
+   137
+  ],
+  "hunter_armor_bespoke_13": [
+   8,
+   137
+  ],
+  "hunter_headgear_bespoke_13": [
+   9,
+   137
+  ],
+  "hunter_shoulders_bespoke_13": [
+   0,
+   138
+  ],
+  "hunter_gloves_bespoke_13": [
+   1,
+   138
+  ],
+  "hunter_weapon_bespoke_13": [
+   2,
+   138
+  ],
+  "warrior_armor_bespoke_14": [
+   3,
+   138
+  ],
+  "warrior_headgear_bespoke_14": [
+   4,
+   138
+  ],
+  "warrior_shoulders_bespoke_14": [
+   5,
+   138
+  ],
+  "warrior_gloves_bespoke_14": [
+   6,
+   138
+  ],
+  "warrior_weapon_bespoke_14": [
+   7,
+   138
+  ],
+  "mage_armor_bespoke_14": [
+   8,
+   138
+  ],
+  "mage_headgear_bespoke_14": [
+   9,
+   138
+  ],
+  "mage_shoulders_bespoke_14": [
+   0,
+   139
+  ],
+  "mage_gloves_bespoke_14": [
+   1,
+   139
+  ],
+  "mage_weapon_bespoke_14": [
+   2,
+   139
+  ],
+  "assassin_armor_bespoke_14": [
+   3,
+   139
+  ],
+  "assassin_headgear_bespoke_14": [
+   4,
+   139
+  ],
+  "assassin_shoulders_bespoke_14": [
+   5,
+   139
+  ],
+  "assassin_gloves_bespoke_14": [
+   6,
+   139
+  ],
+  "assassin_weapon_bespoke_14": [
+   7,
+   139
+  ],
+  "priest_armor_bespoke_14": [
+   8,
+   139
+  ],
+  "priest_headgear_bespoke_14": [
+   9,
+   139
+  ],
+  "priest_shoulders_bespoke_14": [
+   0,
+   140
+  ],
+  "priest_gloves_bespoke_14": [
+   1,
+   140
+  ],
+  "priest_weapon_bespoke_14": [
+   2,
+   140
+  ],
+  "hunter_armor_bespoke_14": [
+   3,
+   140
+  ],
+  "hunter_headgear_bespoke_14": [
+   4,
+   140
+  ],
+  "hunter_shoulders_bespoke_14": [
+   5,
+   140
+  ],
+  "hunter_gloves_bespoke_14": [
+   6,
+   140
+  ],
+  "hunter_weapon_bespoke_14": [
+   7,
+   140
+  ],
+  "warrior_armor_bespoke_15": [
+   8,
+   140
+  ],
+  "warrior_headgear_bespoke_15": [
+   9,
+   140
+  ],
+  "warrior_shoulders_bespoke_15": [
+   0,
+   141
+  ],
+  "warrior_gloves_bespoke_15": [
+   1,
+   141
+  ],
+  "warrior_weapon_bespoke_15": [
+   2,
+   141
+  ],
+  "mage_armor_bespoke_15": [
+   3,
+   141
+  ],
+  "mage_headgear_bespoke_15": [
+   4,
+   141
+  ],
+  "mage_shoulders_bespoke_15": [
+   5,
+   141
+  ],
+  "mage_gloves_bespoke_15": [
+   6,
+   141
+  ],
+  "mage_weapon_bespoke_15": [
+   7,
+   141
+  ],
+  "assassin_armor_bespoke_15": [
+   8,
+   141
+  ],
+  "assassin_headgear_bespoke_15": [
+   9,
+   141
+  ],
+  "assassin_shoulders_bespoke_15": [
+   0,
+   142
+  ],
+  "assassin_gloves_bespoke_15": [
+   1,
+   142
+  ],
+  "assassin_weapon_bespoke_15": [
+   2,
+   142
+  ],
+  "priest_armor_bespoke_15": [
+   3,
+   142
+  ],
+  "priest_headgear_bespoke_15": [
+   4,
+   142
+  ],
+  "priest_shoulders_bespoke_15": [
+   5,
+   142
+  ],
+  "priest_gloves_bespoke_15": [
+   6,
+   142
+  ],
+  "priest_weapon_bespoke_15": [
+   7,
+   142
+  ],
+  "hunter_armor_bespoke_15": [
+   8,
+   142
+  ],
+  "hunter_headgear_bespoke_15": [
+   9,
+   142
+  ],
+  "hunter_shoulders_bespoke_15": [
+   0,
+   143
+  ],
+  "hunter_gloves_bespoke_15": [
+   1,
+   143
+  ],
+  "hunter_weapon_bespoke_15": [
+   2,
+   143
+  ],
+  "warrior_armor_bespoke_16": [
+   3,
+   143
+  ],
+  "warrior_headgear_bespoke_16": [
+   4,
+   143
+  ],
+  "warrior_shoulders_bespoke_16": [
+   5,
+   143
+  ],
+  "warrior_gloves_bespoke_16": [
+   6,
+   143
+  ],
+  "warrior_weapon_bespoke_16": [
+   7,
+   143
+  ],
+  "mage_armor_bespoke_16": [
+   8,
+   143
+  ],
+  "mage_headgear_bespoke_16": [
+   9,
+   143
+  ],
+  "mage_shoulders_bespoke_16": [
+   0,
+   144
+  ],
+  "mage_gloves_bespoke_16": [
+   1,
+   144
+  ],
+  "mage_weapon_bespoke_16": [
+   2,
+   144
+  ],
+  "assassin_armor_bespoke_16": [
+   3,
+   144
+  ],
+  "assassin_headgear_bespoke_16": [
+   4,
+   144
+  ],
+  "assassin_shoulders_bespoke_16": [
+   5,
+   144
+  ],
+  "assassin_gloves_bespoke_16": [
+   6,
+   144
+  ],
+  "assassin_weapon_bespoke_16": [
+   7,
+   144
+  ],
+  "priest_armor_bespoke_16": [
+   8,
+   144
+  ],
+  "priest_headgear_bespoke_16": [
+   9,
+   144
+  ],
+  "priest_shoulders_bespoke_16": [
+   0,
+   145
+  ],
+  "priest_gloves_bespoke_16": [
+   1,
+   145
+  ],
+  "priest_weapon_bespoke_16": [
+   2,
+   145
+  ],
+  "hunter_armor_bespoke_16": [
+   3,
+   145
+  ],
+  "hunter_headgear_bespoke_16": [
+   4,
+   145
+  ],
+  "hunter_shoulders_bespoke_16": [
+   5,
+   145
+  ],
+  "hunter_gloves_bespoke_16": [
+   6,
+   145
+  ],
+  "hunter_weapon_bespoke_16": [
+   7,
+   145
+  ],
+  "warrior_armor_bespoke_17": [
+   8,
+   145
+  ],
+  "warrior_headgear_bespoke_17": [
+   9,
+   145
+  ],
+  "warrior_shoulders_bespoke_17": [
+   0,
+   146
+  ],
+  "warrior_gloves_bespoke_17": [
+   1,
+   146
+  ],
+  "warrior_weapon_bespoke_17": [
+   2,
+   146
+  ],
+  "mage_armor_bespoke_17": [
+   3,
+   146
+  ],
+  "mage_headgear_bespoke_17": [
+   4,
+   146
+  ],
+  "mage_shoulders_bespoke_17": [
+   5,
+   146
+  ],
+  "mage_gloves_bespoke_17": [
+   6,
+   146
+  ],
+  "mage_weapon_bespoke_17": [
+   7,
+   146
+  ],
+  "assassin_armor_bespoke_17": [
+   8,
+   146
+  ],
+  "assassin_headgear_bespoke_17": [
+   9,
+   146
+  ],
+  "assassin_shoulders_bespoke_17": [
+   0,
+   147
+  ],
+  "assassin_gloves_bespoke_17": [
+   1,
+   147
+  ],
+  "assassin_weapon_bespoke_17": [
+   2,
+   147
+  ],
+  "priest_armor_bespoke_17": [
+   3,
+   147
+  ],
+  "priest_headgear_bespoke_17": [
+   4,
+   147
+  ],
+  "priest_shoulders_bespoke_17": [
+   5,
+   147
+  ],
+  "priest_gloves_bespoke_17": [
+   6,
+   147
+  ],
+  "priest_weapon_bespoke_17": [
+   7,
+   147
+  ],
+  "hunter_armor_bespoke_17": [
+   8,
+   147
+  ],
+  "hunter_headgear_bespoke_17": [
+   9,
+   147
+  ],
+  "hunter_shoulders_bespoke_17": [
+   0,
+   148
+  ],
+  "hunter_gloves_bespoke_17": [
+   1,
+   148
+  ],
+  "hunter_weapon_bespoke_17": [
+   2,
+   148
+  ],
+  "warrior_armor_bespoke_18": [
+   3,
+   148
+  ],
+  "warrior_headgear_bespoke_18": [
+   4,
+   148
+  ],
+  "warrior_shoulders_bespoke_18": [
+   5,
+   148
+  ],
+  "warrior_gloves_bespoke_18": [
+   6,
+   148
+  ],
+  "warrior_weapon_bespoke_18": [
+   7,
+   148
+  ],
+  "mage_armor_bespoke_18": [
+   8,
+   148
+  ],
+  "mage_headgear_bespoke_18": [
+   9,
+   148
+  ],
+  "mage_shoulders_bespoke_18": [
+   0,
+   149
+  ],
+  "mage_gloves_bespoke_18": [
+   1,
+   149
+  ],
+  "mage_weapon_bespoke_18": [
+   2,
+   149
+  ],
+  "assassin_armor_bespoke_18": [
+   3,
+   149
+  ],
+  "assassin_headgear_bespoke_18": [
+   4,
+   149
+  ],
+  "assassin_shoulders_bespoke_18": [
+   5,
+   149
+  ],
+  "assassin_gloves_bespoke_18": [
+   6,
+   149
+  ],
+  "assassin_weapon_bespoke_18": [
+   7,
+   149
+  ],
+  "priest_armor_bespoke_18": [
+   8,
+   149
+  ],
+  "priest_headgear_bespoke_18": [
+   9,
+   149
+  ],
+  "priest_shoulders_bespoke_18": [
+   0,
+   150
+  ],
+  "priest_gloves_bespoke_18": [
+   1,
+   150
+  ],
+  "priest_weapon_bespoke_18": [
+   2,
+   150
+  ],
+  "hunter_armor_bespoke_18": [
+   3,
+   150
+  ],
+  "hunter_headgear_bespoke_18": [
+   4,
+   150
+  ],
+  "hunter_shoulders_bespoke_18": [
+   5,
+   150
+  ],
+  "hunter_gloves_bespoke_18": [
+   6,
+   150
+  ],
+  "hunter_weapon_bespoke_18": [
+   7,
+   150
+  ],
+  "warrior_armor_bespoke_19": [
+   8,
+   150
+  ],
+  "warrior_headgear_bespoke_19": [
+   9,
+   150
+  ],
+  "warrior_shoulders_bespoke_19": [
+   0,
+   151
+  ],
+  "warrior_gloves_bespoke_19": [
+   1,
+   151
+  ],
+  "warrior_weapon_bespoke_19": [
+   2,
+   151
+  ],
+  "mage_armor_bespoke_19": [
+   3,
+   151
+  ],
+  "mage_headgear_bespoke_19": [
+   4,
+   151
+  ],
+  "mage_shoulders_bespoke_19": [
+   5,
+   151
+  ],
+  "mage_gloves_bespoke_19": [
+   6,
+   151
+  ],
+  "mage_weapon_bespoke_19": [
+   7,
+   151
+  ],
+  "assassin_armor_bespoke_19": [
+   8,
+   151
+  ],
+  "assassin_headgear_bespoke_19": [
+   9,
+   151
+  ],
+  "assassin_shoulders_bespoke_19": [
+   0,
+   152
+  ],
+  "assassin_gloves_bespoke_19": [
+   1,
+   152
+  ],
+  "assassin_weapon_bespoke_19": [
+   2,
+   152
+  ],
+  "priest_armor_bespoke_19": [
+   3,
+   152
+  ],
+  "priest_headgear_bespoke_19": [
+   4,
+   152
+  ],
+  "priest_shoulders_bespoke_19": [
+   5,
+   152
+  ],
+  "priest_gloves_bespoke_19": [
+   6,
+   152
+  ],
+  "priest_weapon_bespoke_19": [
+   7,
+   152
+  ],
+  "hunter_armor_bespoke_19": [
+   8,
+   152
+  ],
+  "hunter_headgear_bespoke_19": [
+   9,
+   152
+  ],
+  "hunter_shoulders_bespoke_19": [
+   0,
+   153
+  ],
+  "hunter_gloves_bespoke_19": [
+   1,
+   153
+  ],
+  "hunter_weapon_bespoke_19": [
+   2,
+   153
+  ],
+  "warrior_armor_bespoke_20": [
+   3,
+   153
+  ],
+  "warrior_headgear_bespoke_20": [
+   4,
+   153
+  ],
+  "warrior_shoulders_bespoke_20": [
+   5,
+   153
+  ],
+  "warrior_gloves_bespoke_20": [
+   6,
+   153
+  ],
+  "warrior_weapon_bespoke_20": [
+   7,
+   153
+  ],
+  "mage_armor_bespoke_20": [
+   8,
+   153
+  ],
+  "mage_headgear_bespoke_20": [
+   9,
+   153
+  ],
+  "mage_shoulders_bespoke_20": [
+   0,
+   154
+  ],
+  "mage_gloves_bespoke_20": [
+   1,
+   154
+  ],
+  "mage_weapon_bespoke_20": [
+   2,
+   154
+  ],
+  "assassin_armor_bespoke_20": [
+   3,
+   154
+  ],
+  "assassin_headgear_bespoke_20": [
+   4,
+   154
+  ],
+  "assassin_shoulders_bespoke_20": [
+   5,
+   154
+  ],
+  "assassin_gloves_bespoke_20": [
+   6,
+   154
+  ],
+  "assassin_weapon_bespoke_20": [
+   7,
+   154
+  ],
+  "priest_armor_bespoke_20": [
+   8,
+   154
+  ],
+  "priest_headgear_bespoke_20": [
+   9,
+   154
+  ],
+  "priest_shoulders_bespoke_20": [
+   0,
+   155
+  ],
+  "priest_gloves_bespoke_20": [
+   1,
+   155
+  ],
+  "priest_weapon_bespoke_20": [
+   2,
+   155
+  ],
+  "hunter_armor_bespoke_20": [
+   3,
+   155
+  ],
+  "hunter_headgear_bespoke_20": [
+   4,
+   155
+  ],
+  "hunter_shoulders_bespoke_20": [
+   5,
+   155
+  ],
+  "hunter_gloves_bespoke_20": [
+   6,
+   155
+  ],
+  "hunter_weapon_bespoke_20": [
+   7,
+   155
+  ],
+  "warrior_armor_bespoke_21": [
+   8,
+   155
+  ],
+  "warrior_headgear_bespoke_21": [
+   9,
+   155
+  ],
+  "warrior_shoulders_bespoke_21": [
+   0,
+   156
+  ],
+  "warrior_gloves_bespoke_21": [
+   1,
+   156
+  ],
+  "warrior_weapon_bespoke_21": [
+   2,
+   156
+  ],
+  "mage_armor_bespoke_21": [
+   3,
+   156
+  ],
+  "mage_headgear_bespoke_21": [
+   4,
+   156
+  ],
+  "mage_shoulders_bespoke_21": [
+   5,
+   156
+  ],
+  "mage_gloves_bespoke_21": [
+   6,
+   156
+  ],
+  "mage_weapon_bespoke_21": [
+   7,
+   156
+  ],
+  "assassin_armor_bespoke_21": [
+   8,
+   156
+  ],
+  "assassin_headgear_bespoke_21": [
+   9,
+   156
+  ],
+  "assassin_shoulders_bespoke_21": [
+   0,
+   157
+  ],
+  "assassin_gloves_bespoke_21": [
+   1,
+   157
+  ],
+  "assassin_weapon_bespoke_21": [
+   2,
+   157
+  ],
+  "priest_armor_bespoke_21": [
+   3,
+   157
+  ],
+  "priest_headgear_bespoke_21": [
+   4,
+   157
+  ],
+  "priest_shoulders_bespoke_21": [
+   5,
+   157
+  ],
+  "priest_gloves_bespoke_21": [
+   6,
+   157
+  ],
+  "priest_weapon_bespoke_21": [
+   7,
+   157
+  ],
+  "hunter_armor_bespoke_21": [
+   8,
+   157
+  ],
+  "hunter_headgear_bespoke_21": [
+   9,
+   157
+  ],
+  "hunter_shoulders_bespoke_21": [
+   0,
+   158
+  ],
+  "hunter_gloves_bespoke_21": [
+   1,
+   158
+  ],
+  "hunter_weapon_bespoke_21": [
+   2,
+   158
+  ],
+  "warrior_armor_bespoke_22": [
+   3,
+   158
+  ],
+  "warrior_headgear_bespoke_22": [
+   4,
+   158
+  ],
+  "warrior_shoulders_bespoke_22": [
+   5,
+   158
+  ],
+  "warrior_gloves_bespoke_22": [
+   6,
+   158
+  ],
+  "warrior_weapon_bespoke_22": [
+   7,
+   158
+  ],
+  "mage_armor_bespoke_22": [
+   8,
+   158
+  ],
+  "mage_headgear_bespoke_22": [
+   9,
+   158
+  ],
+  "mage_shoulders_bespoke_22": [
+   0,
+   159
+  ],
+  "mage_gloves_bespoke_22": [
+   1,
+   159
+  ],
+  "mage_weapon_bespoke_22": [
+   2,
+   159
+  ],
+  "assassin_armor_bespoke_22": [
+   3,
+   159
+  ],
+  "assassin_headgear_bespoke_22": [
+   4,
+   159
+  ],
+  "assassin_shoulders_bespoke_22": [
+   5,
+   159
+  ],
+  "assassin_gloves_bespoke_22": [
+   6,
+   159
+  ],
+  "assassin_weapon_bespoke_22": [
+   7,
+   159
+  ],
+  "priest_armor_bespoke_22": [
+   8,
+   159
+  ],
+  "priest_headgear_bespoke_22": [
+   9,
+   159
+  ],
+  "priest_shoulders_bespoke_22": [
+   0,
+   160
+  ],
+  "priest_gloves_bespoke_22": [
+   1,
+   160
+  ],
+  "priest_weapon_bespoke_22": [
+   2,
+   160
+  ],
+  "hunter_armor_bespoke_22": [
+   3,
+   160
+  ],
+  "hunter_headgear_bespoke_22": [
+   4,
+   160
+  ],
+  "hunter_shoulders_bespoke_22": [
+   5,
+   160
+  ],
+  "hunter_gloves_bespoke_22": [
+   6,
+   160
+  ],
+  "hunter_weapon_bespoke_22": [
+   7,
+   160
+  ],
+  "warrior_armor_bespoke_23": [
+   8,
+   160
+  ],
+  "warrior_headgear_bespoke_23": [
+   9,
+   160
+  ],
+  "warrior_shoulders_bespoke_23": [
+   0,
+   161
+  ],
+  "warrior_gloves_bespoke_23": [
+   1,
+   161
+  ],
+  "warrior_weapon_bespoke_23": [
+   2,
+   161
+  ],
+  "mage_armor_bespoke_23": [
+   3,
+   161
+  ],
+  "mage_headgear_bespoke_23": [
+   4,
+   161
+  ],
+  "mage_shoulders_bespoke_23": [
+   5,
+   161
+  ],
+  "mage_gloves_bespoke_23": [
+   6,
+   161
+  ],
+  "mage_weapon_bespoke_23": [
+   7,
+   161
+  ],
+  "assassin_armor_bespoke_23": [
+   8,
+   161
+  ],
+  "assassin_headgear_bespoke_23": [
+   9,
+   161
+  ],
+  "assassin_shoulders_bespoke_23": [
+   0,
+   162
+  ],
+  "assassin_gloves_bespoke_23": [
+   1,
+   162
+  ],
+  "assassin_weapon_bespoke_23": [
+   2,
+   162
+  ],
+  "priest_armor_bespoke_23": [
+   3,
+   162
+  ],
+  "priest_headgear_bespoke_23": [
+   4,
+   162
+  ],
+  "priest_shoulders_bespoke_23": [
+   5,
+   162
+  ],
+  "priest_gloves_bespoke_23": [
+   6,
+   162
+  ],
+  "priest_weapon_bespoke_23": [
+   7,
+   162
+  ],
+  "hunter_armor_bespoke_23": [
+   8,
+   162
+  ],
+  "hunter_headgear_bespoke_23": [
+   9,
+   162
+  ],
+  "hunter_shoulders_bespoke_23": [
+   0,
+   163
+  ],
+  "hunter_gloves_bespoke_23": [
+   1,
+   163
+  ],
+  "hunter_weapon_bespoke_23": [
+   2,
+   163
+  ],
+  "warrior_armor_bespoke_24": [
+   3,
+   163
+  ],
+  "warrior_headgear_bespoke_24": [
+   4,
+   163
+  ],
+  "warrior_shoulders_bespoke_24": [
+   5,
+   163
+  ],
+  "warrior_gloves_bespoke_24": [
+   6,
+   163
+  ],
+  "warrior_weapon_bespoke_24": [
+   7,
+   163
+  ],
+  "mage_armor_bespoke_24": [
+   8,
+   163
+  ],
+  "mage_headgear_bespoke_24": [
+   9,
+   163
+  ],
+  "mage_shoulders_bespoke_24": [
+   0,
+   164
+  ],
+  "mage_gloves_bespoke_24": [
+   1,
+   164
+  ],
+  "mage_weapon_bespoke_24": [
+   2,
+   164
+  ],
+  "assassin_armor_bespoke_24": [
+   3,
+   164
+  ],
+  "assassin_headgear_bespoke_24": [
+   4,
+   164
+  ],
+  "assassin_shoulders_bespoke_24": [
+   5,
+   164
+  ],
+  "assassin_gloves_bespoke_24": [
+   6,
+   164
+  ],
+  "assassin_weapon_bespoke_24": [
+   7,
+   164
+  ],
+  "priest_armor_bespoke_24": [
+   8,
+   164
+  ],
+  "priest_headgear_bespoke_24": [
+   9,
+   164
+  ],
+  "priest_shoulders_bespoke_24": [
+   0,
+   165
+  ],
+  "priest_gloves_bespoke_24": [
+   1,
+   165
+  ],
+  "priest_weapon_bespoke_24": [
+   2,
+   165
+  ],
+  "hunter_armor_bespoke_24": [
+   3,
+   165
+  ],
+  "hunter_headgear_bespoke_24": [
+   4,
+   165
+  ],
+  "hunter_shoulders_bespoke_24": [
+   5,
+   165
+  ],
+  "hunter_gloves_bespoke_24": [
+   6,
+   165
+  ],
+  "hunter_weapon_bespoke_24": [
+   7,
+   165
+  ],
+  "warrior_armor_bespoke_25": [
+   8,
+   165
+  ],
+  "warrior_headgear_bespoke_25": [
+   9,
+   165
+  ],
+  "warrior_shoulders_bespoke_25": [
+   0,
+   166
+  ],
+  "warrior_gloves_bespoke_25": [
+   1,
+   166
+  ],
+  "warrior_weapon_bespoke_25": [
+   2,
+   166
+  ],
+  "mage_armor_bespoke_25": [
+   3,
+   166
+  ],
+  "mage_headgear_bespoke_25": [
+   4,
+   166
+  ],
+  "mage_shoulders_bespoke_25": [
+   5,
+   166
+  ],
+  "mage_gloves_bespoke_25": [
+   6,
+   166
+  ],
+  "mage_weapon_bespoke_25": [
+   7,
+   166
+  ],
+  "assassin_armor_bespoke_25": [
+   8,
+   166
+  ],
+  "assassin_headgear_bespoke_25": [
+   9,
+   166
+  ],
+  "assassin_shoulders_bespoke_25": [
+   0,
+   167
+  ],
+  "assassin_gloves_bespoke_25": [
+   1,
+   167
+  ],
+  "assassin_weapon_bespoke_25": [
+   2,
+   167
+  ],
+  "priest_armor_bespoke_25": [
+   3,
+   167
+  ],
+  "priest_headgear_bespoke_25": [
+   4,
+   167
+  ],
+  "priest_shoulders_bespoke_25": [
+   5,
+   167
+  ],
+  "priest_gloves_bespoke_25": [
+   6,
+   167
+  ],
+  "priest_weapon_bespoke_25": [
+   7,
+   167
+  ],
+  "hunter_armor_bespoke_25": [
+   8,
+   167
+  ],
+  "hunter_headgear_bespoke_25": [
+   9,
+   167
+  ],
+  "hunter_shoulders_bespoke_25": [
+   0,
+   168
+  ],
+  "hunter_gloves_bespoke_25": [
+   1,
+   168
+  ],
+  "hunter_weapon_bespoke_25": [
+   2,
+   168
+  ],
+  "warrior_armor_bespoke_26": [
+   3,
+   168
+  ],
+  "warrior_headgear_bespoke_26": [
+   4,
+   168
+  ],
+  "warrior_shoulders_bespoke_26": [
+   5,
+   168
+  ],
+  "warrior_gloves_bespoke_26": [
+   6,
+   168
+  ],
+  "warrior_weapon_bespoke_26": [
+   7,
+   168
+  ],
+  "mage_armor_bespoke_26": [
+   8,
+   168
+  ],
+  "mage_headgear_bespoke_26": [
+   9,
+   168
+  ],
+  "mage_shoulders_bespoke_26": [
+   0,
+   169
+  ],
+  "mage_gloves_bespoke_26": [
+   1,
+   169
+  ],
+  "mage_weapon_bespoke_26": [
+   2,
+   169
+  ],
+  "assassin_armor_bespoke_26": [
+   3,
+   169
+  ],
+  "assassin_headgear_bespoke_26": [
+   4,
+   169
+  ],
+  "assassin_shoulders_bespoke_26": [
+   5,
+   169
+  ],
+  "assassin_gloves_bespoke_26": [
+   6,
+   169
+  ],
+  "assassin_weapon_bespoke_26": [
+   7,
+   169
+  ],
+  "priest_armor_bespoke_26": [
+   8,
+   169
+  ],
+  "priest_headgear_bespoke_26": [
+   9,
+   169
+  ],
+  "priest_shoulders_bespoke_26": [
+   0,
+   170
+  ],
+  "priest_gloves_bespoke_26": [
+   1,
+   170
+  ],
+  "priest_weapon_bespoke_26": [
+   2,
+   170
+  ],
+  "hunter_armor_bespoke_26": [
+   3,
+   170
+  ],
+  "hunter_headgear_bespoke_26": [
+   4,
+   170
+  ],
+  "hunter_shoulders_bespoke_26": [
+   5,
+   170
+  ],
+  "hunter_gloves_bespoke_26": [
+   6,
+   170
+  ],
+  "hunter_weapon_bespoke_26": [
+   7,
+   170
+  ],
+  "warrior_armor_bespoke_27": [
+   8,
+   170
+  ],
+  "warrior_headgear_bespoke_27": [
+   9,
+   170
+  ],
+  "warrior_shoulders_bespoke_27": [
+   0,
+   171
+  ],
+  "warrior_gloves_bespoke_27": [
+   1,
+   171
+  ],
+  "warrior_weapon_bespoke_27": [
+   2,
+   171
+  ],
+  "mage_armor_bespoke_27": [
+   3,
+   171
+  ],
+  "mage_headgear_bespoke_27": [
+   4,
+   171
+  ],
+  "mage_shoulders_bespoke_27": [
+   5,
+   171
+  ],
+  "mage_gloves_bespoke_27": [
+   6,
+   171
+  ],
+  "mage_weapon_bespoke_27": [
+   7,
+   171
+  ],
+  "assassin_armor_bespoke_27": [
+   8,
+   171
+  ],
+  "assassin_headgear_bespoke_27": [
+   9,
+   171
+  ],
+  "assassin_shoulders_bespoke_27": [
+   0,
+   172
+  ],
+  "assassin_gloves_bespoke_27": [
+   1,
+   172
+  ],
+  "assassin_weapon_bespoke_27": [
+   2,
+   172
+  ],
+  "priest_armor_bespoke_27": [
+   3,
+   172
+  ],
+  "priest_headgear_bespoke_27": [
+   4,
+   172
+  ],
+  "priest_shoulders_bespoke_27": [
+   5,
+   172
+  ],
+  "priest_gloves_bespoke_27": [
+   6,
+   172
+  ],
+  "priest_weapon_bespoke_27": [
+   7,
+   172
+  ],
+  "hunter_armor_bespoke_27": [
+   8,
+   172
+  ],
+  "hunter_headgear_bespoke_27": [
+   9,
+   172
+  ],
+  "hunter_shoulders_bespoke_27": [
+   0,
+   173
+  ],
+  "hunter_gloves_bespoke_27": [
+   1,
+   173
+  ],
+  "hunter_weapon_bespoke_27": [
+   2,
+   173
+  ],
+  "warrior_armor_bespoke_28": [
+   3,
+   173
+  ],
+  "warrior_headgear_bespoke_28": [
+   4,
+   173
+  ],
+  "warrior_shoulders_bespoke_28": [
+   5,
+   173
+  ],
+  "warrior_gloves_bespoke_28": [
+   6,
+   173
+  ],
+  "warrior_weapon_bespoke_28": [
+   7,
+   173
+  ],
+  "mage_armor_bespoke_28": [
+   8,
+   173
+  ],
+  "mage_headgear_bespoke_28": [
+   9,
+   173
+  ],
+  "mage_shoulders_bespoke_28": [
+   0,
+   174
+  ],
+  "mage_gloves_bespoke_28": [
+   1,
+   174
+  ],
+  "mage_weapon_bespoke_28": [
+   2,
+   174
+  ],
+  "assassin_armor_bespoke_28": [
+   3,
+   174
+  ],
+  "assassin_headgear_bespoke_28": [
+   4,
+   174
+  ],
+  "assassin_shoulders_bespoke_28": [
+   5,
+   174
+  ],
+  "assassin_gloves_bespoke_28": [
+   6,
+   174
+  ],
+  "assassin_weapon_bespoke_28": [
+   7,
+   174
+  ],
+  "priest_armor_bespoke_28": [
+   8,
+   174
+  ],
+  "priest_headgear_bespoke_28": [
+   9,
+   174
+  ],
+  "priest_shoulders_bespoke_28": [
+   0,
+   175
+  ],
+  "priest_gloves_bespoke_28": [
+   1,
+   175
+  ],
+  "priest_weapon_bespoke_28": [
+   2,
+   175
+  ],
+  "hunter_armor_bespoke_28": [
+   3,
+   175
+  ],
+  "hunter_headgear_bespoke_28": [
+   4,
+   175
+  ],
+  "hunter_shoulders_bespoke_28": [
+   5,
+   175
+  ],
+  "hunter_gloves_bespoke_28": [
+   6,
+   175
+  ],
+  "hunter_weapon_bespoke_28": [
+   7,
+   175
+  ],
+  "warrior_armor_bespoke_29": [
+   8,
+   175
+  ],
+  "warrior_headgear_bespoke_29": [
+   9,
+   175
+  ],
+  "warrior_shoulders_bespoke_29": [
+   0,
+   176
+  ],
+  "warrior_gloves_bespoke_29": [
+   1,
+   176
+  ],
+  "warrior_weapon_bespoke_29": [
+   2,
+   176
+  ],
+  "mage_armor_bespoke_29": [
+   3,
+   176
+  ],
+  "mage_headgear_bespoke_29": [
+   4,
+   176
+  ],
+  "mage_shoulders_bespoke_29": [
+   5,
+   176
+  ],
+  "mage_gloves_bespoke_29": [
+   6,
+   176
+  ],
+  "mage_weapon_bespoke_29": [
+   7,
+   176
+  ],
+  "assassin_armor_bespoke_29": [
+   8,
+   176
+  ],
+  "assassin_headgear_bespoke_29": [
+   9,
+   176
+  ],
+  "assassin_shoulders_bespoke_29": [
+   0,
+   177
+  ],
+  "assassin_gloves_bespoke_29": [
+   1,
+   177
+  ],
+  "assassin_weapon_bespoke_29": [
+   2,
+   177
+  ],
+  "priest_armor_bespoke_29": [
+   3,
+   177
+  ],
+  "priest_headgear_bespoke_29": [
+   4,
+   177
+  ],
+  "priest_shoulders_bespoke_29": [
+   5,
+   177
+  ],
+  "priest_gloves_bespoke_29": [
+   6,
+   177
+  ],
+  "priest_weapon_bespoke_29": [
+   7,
+   177
+  ],
+  "hunter_armor_bespoke_29": [
+   8,
+   177
+  ],
+  "hunter_headgear_bespoke_29": [
+   9,
+   177
+  ],
+  "hunter_shoulders_bespoke_29": [
+   0,
+   178
+  ],
+  "hunter_gloves_bespoke_29": [
+   1,
+   178
+  ],
+  "hunter_weapon_bespoke_29": [
+   2,
+   178
+  ],
+  "warrior_armor_bespoke_30": [
+   3,
+   178
+  ],
+  "warrior_headgear_bespoke_30": [
+   4,
+   178
+  ],
+  "warrior_shoulders_bespoke_30": [
+   5,
+   178
+  ],
+  "warrior_gloves_bespoke_30": [
+   6,
+   178
+  ],
+  "warrior_weapon_bespoke_30": [
+   7,
+   178
+  ],
+  "mage_armor_bespoke_30": [
+   8,
+   178
+  ],
+  "mage_headgear_bespoke_30": [
+   9,
+   178
+  ],
+  "mage_shoulders_bespoke_30": [
+   0,
+   179
+  ],
+  "mage_gloves_bespoke_30": [
+   1,
+   179
+  ],
+  "mage_weapon_bespoke_30": [
+   2,
+   179
+  ],
+  "assassin_armor_bespoke_30": [
+   3,
+   179
+  ],
+  "assassin_headgear_bespoke_30": [
+   4,
+   179
+  ],
+  "assassin_shoulders_bespoke_30": [
+   5,
+   179
+  ],
+  "assassin_gloves_bespoke_30": [
+   6,
+   179
+  ],
+  "assassin_weapon_bespoke_30": [
+   7,
+   179
+  ],
+  "priest_armor_bespoke_30": [
+   8,
+   179
+  ],
+  "priest_headgear_bespoke_30": [
+   9,
+   179
+  ],
+  "priest_shoulders_bespoke_30": [
+   0,
+   180
+  ],
+  "priest_gloves_bespoke_30": [
+   1,
+   180
+  ],
+  "priest_weapon_bespoke_30": [
+   2,
+   180
+  ],
+  "hunter_armor_bespoke_30": [
+   3,
+   180
+  ],
+  "hunter_headgear_bespoke_30": [
+   4,
+   180
+  ],
+  "hunter_shoulders_bespoke_30": [
+   5,
+   180
+  ],
+  "hunter_gloves_bespoke_30": [
+   6,
+   180
+  ],
+  "hunter_weapon_bespoke_30": [
+   7,
+   180
+  ],
+  "warrior_armor_bespoke_31": [
+   8,
+   180
+  ],
+  "warrior_headgear_bespoke_31": [
+   9,
+   180
+  ],
+  "warrior_shoulders_bespoke_31": [
+   0,
+   181
+  ],
+  "warrior_gloves_bespoke_31": [
+   1,
+   181
+  ],
+  "warrior_weapon_bespoke_31": [
+   2,
+   181
+  ],
+  "mage_armor_bespoke_31": [
+   3,
+   181
+  ],
+  "mage_headgear_bespoke_31": [
+   4,
+   181
+  ],
+  "mage_shoulders_bespoke_31": [
+   5,
+   181
+  ],
+  "mage_gloves_bespoke_31": [
+   6,
+   181
+  ],
+  "mage_weapon_bespoke_31": [
+   7,
+   181
+  ],
+  "assassin_armor_bespoke_31": [
+   8,
+   181
+  ],
+  "assassin_headgear_bespoke_31": [
+   9,
+   181
+  ],
+  "assassin_shoulders_bespoke_31": [
+   0,
+   182
+  ],
+  "assassin_gloves_bespoke_31": [
+   1,
+   182
+  ],
+  "assassin_weapon_bespoke_31": [
+   2,
+   182
+  ],
+  "priest_armor_bespoke_31": [
+   3,
+   182
+  ],
+  "priest_headgear_bespoke_31": [
+   4,
+   182
+  ],
+  "priest_shoulders_bespoke_31": [
+   5,
+   182
+  ],
+  "priest_gloves_bespoke_31": [
+   6,
+   182
+  ],
+  "priest_weapon_bespoke_31": [
+   7,
+   182
+  ],
+  "hunter_armor_bespoke_31": [
+   8,
+   182
+  ],
+  "hunter_headgear_bespoke_31": [
+   9,
+   182
+  ],
+  "hunter_shoulders_bespoke_31": [
+   0,
+   183
+  ],
+  "hunter_gloves_bespoke_31": [
+   1,
+   183
+  ],
+  "hunter_weapon_bespoke_31": [
+   2,
+   183
+  ],
+  "warrior_armor_bespoke_32": [
+   3,
+   183
+  ],
+  "warrior_headgear_bespoke_32": [
+   4,
+   183
+  ],
+  "warrior_shoulders_bespoke_32": [
+   5,
+   183
+  ],
+  "warrior_gloves_bespoke_32": [
+   6,
+   183
+  ],
+  "warrior_weapon_bespoke_32": [
+   7,
+   183
+  ],
+  "mage_armor_bespoke_32": [
+   8,
+   183
+  ],
+  "mage_headgear_bespoke_32": [
+   9,
+   183
+  ],
+  "mage_shoulders_bespoke_32": [
+   0,
+   184
+  ],
+  "mage_gloves_bespoke_32": [
+   1,
+   184
+  ],
+  "mage_weapon_bespoke_32": [
+   2,
+   184
+  ],
+  "assassin_armor_bespoke_32": [
+   3,
+   184
+  ],
+  "assassin_headgear_bespoke_32": [
+   4,
+   184
+  ],
+  "assassin_shoulders_bespoke_32": [
+   5,
+   184
+  ],
+  "assassin_gloves_bespoke_32": [
+   6,
+   184
+  ],
+  "assassin_weapon_bespoke_32": [
+   7,
+   184
+  ],
+  "priest_armor_bespoke_32": [
+   8,
+   184
+  ],
+  "priest_headgear_bespoke_32": [
+   9,
+   184
+  ],
+  "priest_shoulders_bespoke_32": [
+   0,
+   185
+  ],
+  "priest_gloves_bespoke_32": [
+   1,
+   185
+  ],
+  "priest_weapon_bespoke_32": [
+   2,
+   185
+  ],
+  "hunter_armor_bespoke_32": [
+   3,
+   185
+  ],
+  "hunter_headgear_bespoke_32": [
+   4,
+   185
+  ],
+  "hunter_shoulders_bespoke_32": [
+   5,
+   185
+  ],
+  "hunter_gloves_bespoke_32": [
+   6,
+   185
+  ],
+  "hunter_weapon_bespoke_32": [
+   7,
+   185
+  ],
+  "warrior_armor_bespoke_33": [
+   8,
+   185
+  ],
+  "warrior_headgear_bespoke_33": [
+   9,
+   185
+  ],
+  "warrior_shoulders_bespoke_33": [
+   0,
+   186
+  ],
+  "warrior_gloves_bespoke_33": [
+   1,
+   186
+  ],
+  "warrior_weapon_bespoke_33": [
+   2,
+   186
+  ],
+  "mage_armor_bespoke_33": [
+   3,
+   186
+  ],
+  "mage_headgear_bespoke_33": [
+   4,
+   186
+  ],
+  "mage_shoulders_bespoke_33": [
+   5,
+   186
+  ],
+  "mage_gloves_bespoke_33": [
+   6,
+   186
+  ],
+  "mage_weapon_bespoke_33": [
+   7,
+   186
+  ],
+  "assassin_armor_bespoke_33": [
+   8,
+   186
+  ],
+  "assassin_headgear_bespoke_33": [
+   9,
+   186
+  ],
+  "assassin_shoulders_bespoke_33": [
+   0,
+   187
+  ],
+  "assassin_gloves_bespoke_33": [
+   1,
+   187
+  ],
+  "assassin_weapon_bespoke_33": [
+   2,
+   187
+  ],
+  "priest_armor_bespoke_33": [
+   3,
+   187
+  ],
+  "priest_headgear_bespoke_33": [
+   4,
+   187
+  ],
+  "priest_shoulders_bespoke_33": [
+   5,
+   187
+  ],
+  "priest_gloves_bespoke_33": [
+   6,
+   187
+  ],
+  "priest_weapon_bespoke_33": [
+   7,
+   187
+  ],
+  "hunter_armor_bespoke_33": [
+   8,
+   187
+  ],
+  "hunter_headgear_bespoke_33": [
+   9,
+   187
+  ],
+  "hunter_shoulders_bespoke_33": [
+   0,
+   188
+  ],
+  "hunter_gloves_bespoke_33": [
+   1,
+   188
+  ],
+  "hunter_weapon_bespoke_33": [
+   2,
+   188
+  ],
+  "warrior_armor_bespoke_34": [
+   3,
+   188
+  ],
+  "warrior_headgear_bespoke_34": [
+   4,
+   188
+  ],
+  "warrior_shoulders_bespoke_34": [
+   5,
+   188
+  ],
+  "warrior_gloves_bespoke_34": [
+   6,
+   188
+  ],
+  "warrior_weapon_bespoke_34": [
+   7,
+   188
+  ],
+  "mage_armor_bespoke_34": [
+   8,
+   188
+  ],
+  "mage_headgear_bespoke_34": [
+   9,
+   188
+  ],
+  "mage_shoulders_bespoke_34": [
+   0,
+   189
+  ],
+  "mage_gloves_bespoke_34": [
+   1,
+   189
+  ],
+  "mage_weapon_bespoke_34": [
+   2,
+   189
+  ],
+  "assassin_armor_bespoke_34": [
+   3,
+   189
+  ],
+  "assassin_headgear_bespoke_34": [
+   4,
+   189
+  ],
+  "assassin_shoulders_bespoke_34": [
+   5,
+   189
+  ],
+  "assassin_gloves_bespoke_34": [
+   6,
+   189
+  ],
+  "assassin_weapon_bespoke_34": [
+   7,
+   189
+  ],
+  "priest_armor_bespoke_34": [
+   8,
+   189
+  ],
+  "priest_headgear_bespoke_34": [
+   9,
+   189
+  ],
+  "priest_shoulders_bespoke_34": [
+   0,
+   190
+  ],
+  "priest_gloves_bespoke_34": [
+   1,
+   190
+  ],
+  "priest_weapon_bespoke_34": [
+   2,
+   190
+  ],
+  "hunter_armor_bespoke_34": [
+   3,
+   190
+  ],
+  "hunter_headgear_bespoke_34": [
+   4,
+   190
+  ],
+  "hunter_shoulders_bespoke_34": [
+   5,
+   190
+  ],
+  "hunter_gloves_bespoke_34": [
+   6,
+   190
+  ],
+  "hunter_weapon_bespoke_34": [
+   7,
+   190
+  ],
+  "warrior_armor_bespoke_35": [
+   8,
+   190
+  ],
+  "warrior_headgear_bespoke_35": [
+   9,
+   190
+  ],
+  "warrior_shoulders_bespoke_35": [
+   0,
+   191
+  ],
+  "warrior_gloves_bespoke_35": [
+   1,
+   191
+  ],
+  "warrior_weapon_bespoke_35": [
+   2,
+   191
+  ],
+  "mage_armor_bespoke_35": [
+   3,
+   191
+  ],
+  "mage_headgear_bespoke_35": [
+   4,
+   191
+  ],
+  "mage_shoulders_bespoke_35": [
+   5,
+   191
+  ],
+  "mage_gloves_bespoke_35": [
+   6,
+   191
+  ],
+  "mage_weapon_bespoke_35": [
+   7,
+   191
+  ],
+  "assassin_armor_bespoke_35": [
+   8,
+   191
+  ],
+  "assassin_headgear_bespoke_35": [
+   9,
+   191
+  ],
+  "assassin_shoulders_bespoke_35": [
+   0,
+   192
+  ],
+  "assassin_gloves_bespoke_35": [
+   1,
+   192
+  ],
+  "assassin_weapon_bespoke_35": [
+   2,
+   192
+  ],
+  "priest_armor_bespoke_35": [
+   3,
+   192
+  ],
+  "priest_headgear_bespoke_35": [
+   4,
+   192
+  ],
+  "priest_shoulders_bespoke_35": [
+   5,
+   192
+  ],
+  "priest_gloves_bespoke_35": [
+   6,
+   192
+  ],
+  "priest_weapon_bespoke_35": [
+   7,
+   192
+  ],
+  "hunter_armor_bespoke_35": [
+   8,
+   192
+  ],
+  "hunter_headgear_bespoke_35": [
+   9,
+   192
+  ],
+  "hunter_shoulders_bespoke_35": [
+   0,
+   193
+  ],
+  "hunter_gloves_bespoke_35": [
+   1,
+   193
+  ],
+  "hunter_weapon_bespoke_35": [
+   2,
+   193
+  ],
+  "warrior_armor_bespoke_36": [
+   3,
+   193
+  ],
+  "warrior_headgear_bespoke_36": [
+   4,
+   193
+  ],
+  "warrior_shoulders_bespoke_36": [
+   5,
+   193
+  ],
+  "warrior_gloves_bespoke_36": [
+   6,
+   193
+  ],
+  "warrior_weapon_bespoke_36": [
+   7,
+   193
+  ],
+  "mage_armor_bespoke_36": [
+   8,
+   193
+  ],
+  "mage_headgear_bespoke_36": [
+   9,
+   193
+  ],
+  "mage_shoulders_bespoke_36": [
+   0,
+   194
+  ],
+  "mage_gloves_bespoke_36": [
+   1,
+   194
+  ],
+  "mage_weapon_bespoke_36": [
+   2,
+   194
+  ],
+  "assassin_armor_bespoke_36": [
+   3,
+   194
+  ],
+  "assassin_headgear_bespoke_36": [
+   4,
+   194
+  ],
+  "assassin_shoulders_bespoke_36": [
+   5,
+   194
+  ],
+  "assassin_gloves_bespoke_36": [
+   6,
+   194
+  ],
+  "assassin_weapon_bespoke_36": [
+   7,
+   194
+  ],
+  "priest_armor_bespoke_36": [
+   8,
+   194
+  ],
+  "priest_headgear_bespoke_36": [
+   9,
+   194
+  ],
+  "priest_shoulders_bespoke_36": [
+   0,
+   195
+  ],
+  "priest_gloves_bespoke_36": [
+   1,
+   195
+  ],
+  "priest_weapon_bespoke_36": [
+   2,
+   195
+  ],
+  "hunter_armor_bespoke_36": [
+   3,
+   195
+  ],
+  "hunter_headgear_bespoke_36": [
+   4,
+   195
+  ],
+  "hunter_shoulders_bespoke_36": [
+   5,
+   195
+  ],
+  "hunter_gloves_bespoke_36": [
+   6,
+   195
+  ],
+  "hunter_weapon_bespoke_36": [
+   7,
+   195
+  ],
+  "warrior_armor_bespoke_37": [
+   8,
+   195
+  ],
+  "warrior_headgear_bespoke_37": [
+   9,
+   195
+  ],
+  "warrior_shoulders_bespoke_37": [
+   0,
+   196
+  ],
+  "warrior_gloves_bespoke_37": [
+   1,
+   196
+  ],
+  "warrior_weapon_bespoke_37": [
+   2,
+   196
+  ],
+  "mage_armor_bespoke_37": [
+   3,
+   196
+  ],
+  "mage_headgear_bespoke_37": [
+   4,
+   196
+  ],
+  "mage_shoulders_bespoke_37": [
+   5,
+   196
+  ],
+  "mage_gloves_bespoke_37": [
+   6,
+   196
+  ],
+  "mage_weapon_bespoke_37": [
+   7,
+   196
+  ],
+  "assassin_armor_bespoke_37": [
+   8,
+   196
+  ],
+  "assassin_headgear_bespoke_37": [
+   9,
+   196
+  ],
+  "assassin_shoulders_bespoke_37": [
+   0,
+   197
+  ],
+  "assassin_gloves_bespoke_37": [
+   1,
+   197
+  ],
+  "assassin_weapon_bespoke_37": [
+   2,
+   197
+  ],
+  "priest_armor_bespoke_37": [
+   3,
+   197
+  ],
+  "priest_headgear_bespoke_37": [
+   4,
+   197
+  ],
+  "priest_shoulders_bespoke_37": [
+   5,
+   197
+  ],
+  "priest_gloves_bespoke_37": [
+   6,
+   197
+  ],
+  "priest_weapon_bespoke_37": [
+   7,
+   197
+  ],
+  "hunter_armor_bespoke_37": [
+   8,
+   197
+  ],
+  "hunter_headgear_bespoke_37": [
+   9,
+   197
+  ],
+  "hunter_shoulders_bespoke_37": [
+   0,
+   198
+  ],
+  "hunter_gloves_bespoke_37": [
+   1,
+   198
+  ],
+  "hunter_weapon_bespoke_37": [
+   2,
+   198
+  ],
+  "warrior_armor_bespoke_38": [
+   3,
+   198
+  ],
+  "warrior_headgear_bespoke_38": [
+   4,
+   198
+  ],
+  "warrior_shoulders_bespoke_38": [
+   5,
+   198
+  ],
+  "warrior_gloves_bespoke_38": [
+   6,
+   198
+  ],
+  "warrior_weapon_bespoke_38": [
+   7,
+   198
+  ],
+  "mage_armor_bespoke_38": [
+   8,
+   198
+  ],
+  "mage_headgear_bespoke_38": [
+   9,
+   198
+  ],
+  "mage_shoulders_bespoke_38": [
+   0,
+   199
+  ],
+  "mage_gloves_bespoke_38": [
+   1,
+   199
+  ],
+  "mage_weapon_bespoke_38": [
+   2,
+   199
+  ],
+  "assassin_armor_bespoke_38": [
+   3,
+   199
+  ],
+  "assassin_headgear_bespoke_38": [
+   4,
+   199
+  ],
+  "assassin_shoulders_bespoke_38": [
+   5,
+   199
+  ],
+  "assassin_gloves_bespoke_38": [
+   6,
+   199
+  ],
+  "assassin_weapon_bespoke_38": [
+   7,
+   199
+  ],
+  "priest_armor_bespoke_38": [
+   8,
+   199
+  ],
+  "priest_headgear_bespoke_38": [
+   9,
+   199
+  ],
+  "priest_shoulders_bespoke_38": [
+   0,
+   200
+  ],
+  "priest_gloves_bespoke_38": [
+   1,
+   200
+  ],
+  "priest_weapon_bespoke_38": [
+   2,
+   200
+  ],
+  "hunter_armor_bespoke_38": [
+   3,
+   200
+  ],
+  "hunter_headgear_bespoke_38": [
+   4,
+   200
+  ],
+  "hunter_shoulders_bespoke_38": [
+   5,
+   200
+  ],
+  "hunter_gloves_bespoke_38": [
+   6,
+   200
+  ],
+  "hunter_weapon_bespoke_38": [
+   7,
+   200
+  ],
+  "warrior_armor_bespoke_39": [
+   8,
+   200
+  ],
+  "warrior_headgear_bespoke_39": [
+   9,
+   200
+  ],
+  "warrior_shoulders_bespoke_39": [
+   0,
+   201
+  ],
+  "warrior_gloves_bespoke_39": [
+   1,
+   201
+  ],
+  "warrior_weapon_bespoke_39": [
+   2,
+   201
+  ],
+  "mage_armor_bespoke_39": [
+   3,
+   201
+  ],
+  "mage_headgear_bespoke_39": [
+   4,
+   201
+  ],
+  "mage_shoulders_bespoke_39": [
+   5,
+   201
+  ],
+  "mage_gloves_bespoke_39": [
+   6,
+   201
+  ],
+  "mage_weapon_bespoke_39": [
+   7,
+   201
+  ],
+  "assassin_armor_bespoke_39": [
+   8,
+   201
+  ],
+  "assassin_headgear_bespoke_39": [
+   9,
+   201
+  ],
+  "assassin_shoulders_bespoke_39": [
+   0,
+   202
+  ],
+  "assassin_gloves_bespoke_39": [
+   1,
+   202
+  ],
+  "assassin_weapon_bespoke_39": [
+   2,
+   202
+  ],
+  "priest_armor_bespoke_39": [
+   3,
+   202
+  ],
+  "priest_headgear_bespoke_39": [
+   4,
+   202
+  ],
+  "priest_shoulders_bespoke_39": [
+   5,
+   202
+  ],
+  "priest_gloves_bespoke_39": [
+   6,
+   202
+  ],
+  "priest_weapon_bespoke_39": [
+   7,
+   202
+  ],
+  "hunter_armor_bespoke_39": [
+   8,
+   202
+  ],
+  "hunter_headgear_bespoke_39": [
+   9,
+   202
+  ],
+  "hunter_shoulders_bespoke_39": [
+   0,
+   203
+  ],
+  "hunter_gloves_bespoke_39": [
+   1,
+   203
+  ],
+  "hunter_weapon_bespoke_39": [
+   2,
+   203
+  ],
+  "warrior_armor_bespoke_40": [
+   3,
+   203
+  ],
+  "warrior_headgear_bespoke_40": [
+   4,
+   203
+  ],
+  "warrior_shoulders_bespoke_40": [
+   5,
+   203
+  ],
+  "warrior_gloves_bespoke_40": [
+   6,
+   203
+  ],
+  "warrior_weapon_bespoke_40": [
+   7,
+   203
+  ],
+  "mage_armor_bespoke_40": [
+   8,
+   203
+  ],
+  "mage_headgear_bespoke_40": [
+   9,
+   203
+  ],
+  "mage_shoulders_bespoke_40": [
+   0,
+   204
+  ],
+  "mage_gloves_bespoke_40": [
+   1,
+   204
+  ],
+  "mage_weapon_bespoke_40": [
+   2,
+   204
+  ],
+  "assassin_armor_bespoke_40": [
+   3,
+   204
+  ],
+  "assassin_headgear_bespoke_40": [
+   4,
+   204
+  ],
+  "assassin_shoulders_bespoke_40": [
+   5,
+   204
+  ],
+  "assassin_gloves_bespoke_40": [
+   6,
+   204
+  ],
+  "assassin_weapon_bespoke_40": [
+   7,
+   204
+  ],
+  "priest_armor_bespoke_40": [
+   8,
+   204
+  ],
+  "priest_headgear_bespoke_40": [
+   9,
+   204
+  ],
+  "priest_shoulders_bespoke_40": [
+   0,
+   205
+  ],
+  "priest_gloves_bespoke_40": [
+   1,
+   205
+  ],
+  "priest_weapon_bespoke_40": [
+   2,
+   205
+  ],
+  "hunter_armor_bespoke_40": [
+   3,
+   205
+  ],
+  "hunter_headgear_bespoke_40": [
+   4,
+   205
+  ],
+  "hunter_shoulders_bespoke_40": [
+   5,
+   205
+  ],
+  "hunter_gloves_bespoke_40": [
+   6,
+   205
+  ],
+  "hunter_weapon_bespoke_40": [
+   7,
+   205
+  ],
+  "warrior_armor_bespoke_41": [
+   8,
+   205
+  ],
+  "warrior_headgear_bespoke_41": [
+   9,
+   205
+  ],
+  "warrior_shoulders_bespoke_41": [
+   0,
+   206
+  ],
+  "warrior_gloves_bespoke_41": [
+   1,
+   206
+  ],
+  "warrior_weapon_bespoke_41": [
+   2,
+   206
+  ],
+  "mage_armor_bespoke_41": [
+   3,
+   206
+  ],
+  "mage_headgear_bespoke_41": [
+   4,
+   206
+  ],
+  "mage_shoulders_bespoke_41": [
+   5,
+   206
+  ],
+  "mage_gloves_bespoke_41": [
+   6,
+   206
+  ],
+  "mage_weapon_bespoke_41": [
+   7,
+   206
+  ],
+  "assassin_armor_bespoke_41": [
+   8,
+   206
+  ],
+  "assassin_headgear_bespoke_41": [
+   9,
+   206
+  ],
+  "assassin_shoulders_bespoke_41": [
+   0,
+   207
+  ],
+  "assassin_gloves_bespoke_41": [
+   1,
+   207
+  ],
+  "assassin_weapon_bespoke_41": [
+   2,
+   207
+  ],
+  "priest_armor_bespoke_41": [
+   3,
+   207
+  ],
+  "priest_headgear_bespoke_41": [
+   4,
+   207
+  ],
+  "priest_shoulders_bespoke_41": [
+   5,
+   207
+  ],
+  "priest_gloves_bespoke_41": [
+   6,
+   207
+  ],
+  "priest_weapon_bespoke_41": [
+   7,
+   207
+  ],
+  "hunter_armor_bespoke_41": [
+   8,
+   207
+  ],
+  "hunter_headgear_bespoke_41": [
+   9,
+   207
+  ],
+  "hunter_shoulders_bespoke_41": [
+   0,
+   208
+  ],
+  "hunter_gloves_bespoke_41": [
+   1,
+   208
+  ],
+  "hunter_weapon_bespoke_41": [
+   2,
+   208
+  ],
+  "warrior_armor_bespoke_42": [
+   3,
+   208
+  ],
+  "warrior_headgear_bespoke_42": [
+   4,
+   208
+  ],
+  "warrior_shoulders_bespoke_42": [
+   5,
+   208
+  ],
+  "warrior_gloves_bespoke_42": [
+   6,
+   208
+  ],
+  "warrior_weapon_bespoke_42": [
+   7,
+   208
+  ],
+  "mage_armor_bespoke_42": [
+   8,
+   208
+  ],
+  "mage_headgear_bespoke_42": [
+   9,
+   208
+  ],
+  "mage_shoulders_bespoke_42": [
+   0,
+   209
+  ],
+  "mage_gloves_bespoke_42": [
+   1,
+   209
+  ],
+  "mage_weapon_bespoke_42": [
+   2,
+   209
+  ],
+  "assassin_armor_bespoke_42": [
+   3,
+   209
+  ],
+  "assassin_headgear_bespoke_42": [
+   4,
+   209
+  ],
+  "assassin_shoulders_bespoke_42": [
+   5,
+   209
+  ],
+  "assassin_gloves_bespoke_42": [
+   6,
+   209
+  ],
+  "assassin_weapon_bespoke_42": [
+   7,
+   209
+  ],
+  "priest_armor_bespoke_42": [
+   8,
+   209
+  ],
+  "priest_headgear_bespoke_42": [
+   9,
+   209
+  ],
+  "priest_shoulders_bespoke_42": [
+   0,
+   210
+  ],
+  "priest_gloves_bespoke_42": [
+   1,
+   210
+  ],
+  "priest_weapon_bespoke_42": [
+   2,
+   210
+  ],
+  "hunter_armor_bespoke_42": [
+   3,
+   210
+  ],
+  "hunter_headgear_bespoke_42": [
+   4,
+   210
+  ],
+  "hunter_shoulders_bespoke_42": [
+   5,
+   210
+  ],
+  "hunter_gloves_bespoke_42": [
+   6,
+   210
+  ],
+  "hunter_weapon_bespoke_42": [
+   7,
+   210
+  ],
+  "warrior_armor_bespoke_43": [
+   8,
+   210
+  ],
+  "warrior_headgear_bespoke_43": [
+   9,
+   210
+  ],
+  "warrior_shoulders_bespoke_43": [
+   0,
+   211
+  ],
+  "warrior_gloves_bespoke_43": [
+   1,
+   211
+  ],
+  "warrior_weapon_bespoke_43": [
+   2,
+   211
+  ],
+  "mage_armor_bespoke_43": [
+   3,
+   211
+  ],
+  "mage_headgear_bespoke_43": [
+   4,
+   211
+  ],
+  "mage_shoulders_bespoke_43": [
+   5,
+   211
+  ],
+  "mage_gloves_bespoke_43": [
+   6,
+   211
+  ],
+  "mage_weapon_bespoke_43": [
+   7,
+   211
+  ],
+  "assassin_armor_bespoke_43": [
+   8,
+   211
+  ],
+  "assassin_headgear_bespoke_43": [
+   9,
+   211
+  ],
+  "assassin_shoulders_bespoke_43": [
+   0,
+   212
+  ],
+  "assassin_gloves_bespoke_43": [
+   1,
+   212
+  ],
+  "assassin_weapon_bespoke_43": [
+   2,
+   212
+  ],
+  "priest_armor_bespoke_43": [
+   3,
+   212
+  ],
+  "priest_headgear_bespoke_43": [
+   4,
+   212
+  ],
+  "priest_shoulders_bespoke_43": [
+   5,
+   212
+  ],
+  "priest_gloves_bespoke_43": [
+   6,
+   212
+  ],
+  "priest_weapon_bespoke_43": [
+   7,
+   212
+  ],
+  "hunter_armor_bespoke_43": [
+   8,
+   212
+  ],
+  "hunter_headgear_bespoke_43": [
+   9,
+   212
+  ],
+  "hunter_shoulders_bespoke_43": [
+   0,
+   213
+  ],
+  "hunter_gloves_bespoke_43": [
+   1,
+   213
+  ],
+  "hunter_weapon_bespoke_43": [
+   2,
+   213
+  ],
+  "warrior_armor_bespoke_44": [
+   3,
+   213
+  ],
+  "warrior_headgear_bespoke_44": [
+   4,
+   213
+  ],
+  "warrior_shoulders_bespoke_44": [
+   5,
+   213
+  ],
+  "warrior_gloves_bespoke_44": [
+   6,
+   213
+  ],
+  "warrior_weapon_bespoke_44": [
+   7,
+   213
+  ],
+  "mage_armor_bespoke_44": [
+   8,
+   213
+  ],
+  "mage_headgear_bespoke_44": [
+   9,
+   213
+  ],
+  "mage_shoulders_bespoke_44": [
+   0,
+   214
+  ],
+  "mage_gloves_bespoke_44": [
+   1,
+   214
+  ],
+  "mage_weapon_bespoke_44": [
+   2,
+   214
+  ],
+  "assassin_armor_bespoke_44": [
+   3,
+   214
+  ],
+  "assassin_headgear_bespoke_44": [
+   4,
+   214
+  ],
+  "assassin_shoulders_bespoke_44": [
+   5,
+   214
+  ],
+  "assassin_gloves_bespoke_44": [
+   6,
+   214
+  ],
+  "assassin_weapon_bespoke_44": [
+   7,
+   214
+  ],
+  "priest_armor_bespoke_44": [
+   8,
+   214
+  ],
+  "priest_headgear_bespoke_44": [
+   9,
+   214
+  ],
+  "priest_shoulders_bespoke_44": [
+   0,
+   215
+  ],
+  "priest_gloves_bespoke_44": [
+   1,
+   215
+  ],
+  "priest_weapon_bespoke_44": [
+   2,
+   215
+  ],
+  "hunter_armor_bespoke_44": [
+   3,
+   215
+  ],
+  "hunter_headgear_bespoke_44": [
+   4,
+   215
+  ],
+  "hunter_shoulders_bespoke_44": [
+   5,
+   215
+  ],
+  "hunter_gloves_bespoke_44": [
+   6,
+   215
+  ],
+  "hunter_weapon_bespoke_44": [
+   7,
+   215
+  ],
+  "warrior_armor_bespoke_45": [
+   8,
+   215
+  ],
+  "warrior_headgear_bespoke_45": [
+   9,
+   215
+  ],
+  "warrior_shoulders_bespoke_45": [
+   0,
+   216
+  ],
+  "warrior_gloves_bespoke_45": [
+   1,
+   216
+  ],
+  "warrior_weapon_bespoke_45": [
+   2,
+   216
+  ],
+  "mage_armor_bespoke_45": [
+   3,
+   216
+  ],
+  "mage_headgear_bespoke_45": [
+   4,
+   216
+  ],
+  "mage_shoulders_bespoke_45": [
+   5,
+   216
+  ],
+  "mage_gloves_bespoke_45": [
+   6,
+   216
+  ],
+  "mage_weapon_bespoke_45": [
+   7,
+   216
+  ],
+  "assassin_armor_bespoke_45": [
+   8,
+   216
+  ],
+  "assassin_headgear_bespoke_45": [
+   9,
+   216
+  ],
+  "assassin_shoulders_bespoke_45": [
+   0,
+   217
+  ],
+  "assassin_gloves_bespoke_45": [
+   1,
+   217
+  ],
+  "assassin_weapon_bespoke_45": [
+   2,
+   217
+  ],
+  "priest_armor_bespoke_45": [
+   3,
+   217
+  ],
+  "priest_headgear_bespoke_45": [
+   4,
+   217
+  ],
+  "priest_shoulders_bespoke_45": [
+   5,
+   217
+  ],
+  "priest_gloves_bespoke_45": [
+   6,
+   217
+  ],
+  "priest_weapon_bespoke_45": [
+   7,
+   217
+  ],
+  "hunter_armor_bespoke_45": [
+   8,
+   217
+  ],
+  "hunter_headgear_bespoke_45": [
+   9,
+   217
+  ],
+  "hunter_shoulders_bespoke_45": [
+   0,
+   218
+  ],
+  "hunter_gloves_bespoke_45": [
+   1,
+   218
+  ],
+  "hunter_weapon_bespoke_45": [
+   2,
+   218
+  ],
+  "warrior_armor_bespoke_46": [
+   3,
+   218
+  ],
+  "warrior_headgear_bespoke_46": [
+   4,
+   218
+  ],
+  "warrior_shoulders_bespoke_46": [
+   5,
+   218
+  ],
+  "warrior_gloves_bespoke_46": [
+   6,
+   218
+  ],
+  "warrior_weapon_bespoke_46": [
+   7,
+   218
+  ],
+  "mage_armor_bespoke_46": [
+   8,
+   218
+  ],
+  "mage_headgear_bespoke_46": [
+   9,
+   218
+  ],
+  "mage_shoulders_bespoke_46": [
+   0,
+   219
+  ],
+  "mage_gloves_bespoke_46": [
+   1,
+   219
+  ],
+  "mage_weapon_bespoke_46": [
+   2,
+   219
+  ],
+  "assassin_armor_bespoke_46": [
+   3,
+   219
+  ],
+  "assassin_headgear_bespoke_46": [
+   4,
+   219
+  ],
+  "assassin_shoulders_bespoke_46": [
+   5,
+   219
+  ],
+  "assassin_gloves_bespoke_46": [
+   6,
+   219
+  ],
+  "assassin_weapon_bespoke_46": [
+   7,
+   219
+  ],
+  "priest_armor_bespoke_46": [
+   8,
+   219
+  ],
+  "priest_headgear_bespoke_46": [
+   9,
+   219
+  ],
+  "priest_shoulders_bespoke_46": [
+   0,
+   220
+  ],
+  "priest_gloves_bespoke_46": [
+   1,
+   220
+  ],
+  "priest_weapon_bespoke_46": [
+   2,
+   220
+  ],
+  "hunter_armor_bespoke_46": [
+   3,
+   220
+  ],
+  "hunter_headgear_bespoke_46": [
+   4,
+   220
+  ],
+  "hunter_shoulders_bespoke_46": [
+   5,
+   220
+  ],
+  "hunter_gloves_bespoke_46": [
+   6,
+   220
+  ],
+  "hunter_weapon_bespoke_46": [
+   7,
+   220
+  ],
+  "warrior_armor_bespoke_47": [
+   8,
+   220
+  ],
+  "warrior_headgear_bespoke_47": [
+   9,
+   220
+  ],
+  "warrior_shoulders_bespoke_47": [
+   0,
+   221
+  ],
+  "warrior_gloves_bespoke_47": [
+   1,
+   221
+  ],
+  "warrior_weapon_bespoke_47": [
+   2,
+   221
+  ],
+  "mage_armor_bespoke_47": [
+   3,
+   221
+  ],
+  "mage_headgear_bespoke_47": [
+   4,
+   221
+  ],
+  "mage_shoulders_bespoke_47": [
+   5,
+   221
+  ],
+  "mage_gloves_bespoke_47": [
+   6,
+   221
+  ],
+  "mage_weapon_bespoke_47": [
+   7,
+   221
+  ],
+  "assassin_armor_bespoke_47": [
+   8,
+   221
+  ],
+  "assassin_headgear_bespoke_47": [
+   9,
+   221
+  ],
+  "assassin_shoulders_bespoke_47": [
+   0,
+   222
+  ],
+  "assassin_gloves_bespoke_47": [
+   1,
+   222
+  ],
+  "assassin_weapon_bespoke_47": [
+   2,
+   222
+  ],
+  "priest_armor_bespoke_47": [
+   3,
+   222
+  ],
+  "priest_headgear_bespoke_47": [
+   4,
+   222
+  ],
+  "priest_shoulders_bespoke_47": [
+   5,
+   222
+  ],
+  "priest_gloves_bespoke_47": [
+   6,
+   222
+  ],
+  "priest_weapon_bespoke_47": [
+   7,
+   222
+  ],
+  "hunter_armor_bespoke_47": [
+   8,
+   222
+  ],
+  "hunter_headgear_bespoke_47": [
+   9,
+   222
+  ],
+  "hunter_shoulders_bespoke_47": [
+   0,
+   223
+  ],
+  "hunter_gloves_bespoke_47": [
+   1,
+   223
+  ],
+  "hunter_weapon_bespoke_47": [
+   2,
+   223
+  ],
+  "warrior_armor_bespoke_48": [
+   3,
+   223
+  ],
+  "warrior_headgear_bespoke_48": [
+   4,
+   223
+  ],
+  "warrior_shoulders_bespoke_48": [
+   5,
+   223
+  ],
+  "warrior_gloves_bespoke_48": [
+   6,
+   223
+  ],
+  "warrior_weapon_bespoke_48": [
+   7,
+   223
+  ],
+  "mage_armor_bespoke_48": [
+   8,
+   223
+  ],
+  "mage_headgear_bespoke_48": [
+   9,
+   223
+  ],
+  "mage_shoulders_bespoke_48": [
+   0,
+   224
+  ],
+  "mage_gloves_bespoke_48": [
+   1,
+   224
+  ],
+  "mage_weapon_bespoke_48": [
+   2,
+   224
+  ],
+  "assassin_armor_bespoke_48": [
+   3,
+   224
+  ],
+  "assassin_headgear_bespoke_48": [
+   4,
+   224
+  ],
+  "assassin_shoulders_bespoke_48": [
+   5,
+   224
+  ],
+  "assassin_gloves_bespoke_48": [
+   6,
+   224
+  ],
+  "assassin_weapon_bespoke_48": [
+   7,
+   224
+  ],
+  "priest_armor_bespoke_48": [
+   8,
+   224
+  ],
+  "priest_headgear_bespoke_48": [
+   9,
+   224
+  ],
+  "priest_shoulders_bespoke_48": [
+   0,
+   225
+  ],
+  "priest_gloves_bespoke_48": [
+   1,
+   225
+  ],
+  "priest_weapon_bespoke_48": [
+   2,
+   225
+  ],
+  "hunter_armor_bespoke_48": [
+   3,
+   225
+  ],
+  "hunter_headgear_bespoke_48": [
+   4,
+   225
+  ],
+  "hunter_shoulders_bespoke_48": [
+   5,
+   225
+  ],
+  "hunter_gloves_bespoke_48": [
+   6,
+   225
+  ],
+  "hunter_weapon_bespoke_48": [
+   7,
+   225
+  ],
+  "warrior_armor_bespoke_49": [
+   8,
+   225
+  ],
+  "warrior_headgear_bespoke_49": [
+   9,
+   225
+  ],
+  "warrior_shoulders_bespoke_49": [
+   0,
+   226
+  ],
+  "warrior_gloves_bespoke_49": [
+   1,
+   226
+  ],
+  "warrior_weapon_bespoke_49": [
+   2,
+   226
+  ],
+  "mage_armor_bespoke_49": [
+   3,
+   226
+  ],
+  "mage_headgear_bespoke_49": [
+   4,
+   226
+  ],
+  "mage_shoulders_bespoke_49": [
+   5,
+   226
+  ],
+  "mage_gloves_bespoke_49": [
+   6,
+   226
+  ],
+  "mage_weapon_bespoke_49": [
+   7,
+   226
+  ],
+  "assassin_armor_bespoke_49": [
+   8,
+   226
+  ],
+  "assassin_headgear_bespoke_49": [
+   9,
+   226
+  ],
+  "assassin_shoulders_bespoke_49": [
+   0,
+   227
+  ],
+  "assassin_gloves_bespoke_49": [
+   1,
+   227
+  ],
+  "assassin_weapon_bespoke_49": [
+   2,
+   227
+  ],
+  "priest_armor_bespoke_49": [
+   3,
+   227
+  ],
+  "priest_headgear_bespoke_49": [
+   4,
+   227
+  ],
+  "priest_shoulders_bespoke_49": [
+   5,
+   227
+  ],
+  "priest_gloves_bespoke_49": [
+   6,
+   227
+  ],
+  "priest_weapon_bespoke_49": [
+   7,
+   227
+  ],
+  "hunter_armor_bespoke_49": [
+   8,
+   227
+  ],
+  "hunter_headgear_bespoke_49": [
+   9,
+   227
+  ],
+  "hunter_shoulders_bespoke_49": [
+   0,
+   228
+  ],
+  "hunter_gloves_bespoke_49": [
+   1,
+   228
+  ],
+  "hunter_weapon_bespoke_49": [
+   2,
+   228
+  ],
+  "warrior_armor_bespoke_50": [
+   3,
+   228
+  ],
+  "warrior_headgear_bespoke_50": [
+   4,
+   228
+  ],
+  "warrior_shoulders_bespoke_50": [
+   5,
+   228
+  ],
+  "warrior_gloves_bespoke_50": [
+   6,
+   228
+  ],
+  "warrior_weapon_bespoke_50": [
+   7,
+   228
+  ],
+  "mage_armor_bespoke_50": [
+   8,
+   228
+  ],
+  "mage_headgear_bespoke_50": [
+   9,
+   228
+  ],
+  "mage_shoulders_bespoke_50": [
+   0,
+   229
+  ],
+  "mage_gloves_bespoke_50": [
+   1,
+   229
+  ],
+  "mage_weapon_bespoke_50": [
+   2,
+   229
+  ],
+  "assassin_armor_bespoke_50": [
+   3,
+   229
+  ],
+  "assassin_headgear_bespoke_50": [
+   4,
+   229
+  ],
+  "assassin_shoulders_bespoke_50": [
+   5,
+   229
+  ],
+  "assassin_gloves_bespoke_50": [
+   6,
+   229
+  ],
+  "assassin_weapon_bespoke_50": [
+   7,
+   229
+  ],
+  "priest_armor_bespoke_50": [
+   8,
+   229
+  ],
+  "priest_headgear_bespoke_50": [
+   9,
+   229
+  ],
+  "priest_shoulders_bespoke_50": [
+   0,
+   230
+  ],
+  "priest_gloves_bespoke_50": [
+   1,
+   230
+  ],
+  "priest_weapon_bespoke_50": [
+   2,
+   230
+  ],
+  "hunter_armor_bespoke_50": [
+   3,
+   230
+  ],
+  "hunter_headgear_bespoke_50": [
+   4,
+   230
+  ],
+  "hunter_shoulders_bespoke_50": [
+   5,
+   230
+  ],
+  "hunter_gloves_bespoke_50": [
+   6,
+   230
+  ],
+  "hunter_weapon_bespoke_50": [
+   7,
+   230
   ]
  },
  "sprite": "2cfcb85ef0037fbf",

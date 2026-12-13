@@ -4,16 +4,11 @@ const { playGuest } = require('./lib/guest.cjs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { chromium, STUB } = require('./lib/playwright.cjs');
-const { Client } = require('@modelcontextprotocol/sdk/client/index.js');
-const { StdioClientTransport, getDefaultEnvironment } = require('@modelcontextprotocol/sdk/client/stdio.js');
+const { TestWorld } = require('../scripts/testing/driver.cjs');
 const root = path.resolve(__dirname, '..');
-const client = new Client({ name: 'valhallasc-inventory-ui', version: '1.0.0' });
+const testWorld = new TestWorld(); testWorld.levelSpread = 0;
 let browser, page, started = false, checks = 0;
 const check = (condition, message) => { assert.ok(condition, message); checks++; };
-async function call(name, args = {}) {
-  const result = await client.callTool({ name, arguments: args });
-  assert.ok(!result.isError, `${name}: ${JSON.stringify(result.content)}`); return result.structuredContent;
-}
 async function reloadGuest(world) {
   await page.evaluate(() => Online.stop());
   let online = 1;
@@ -23,16 +18,15 @@ async function reloadGuest(world) {
     await new Promise(resolve => setTimeout(resolve, 100));
   }
   assert.equal(online, 0, 'Previous guest socket disconnected before reload');
-  await page.reload(); await page.locator('#start').click(); await playGuest(page);
+  await page.goto('about:blank'); await page.goto(world.url); await page.locator('#start').click(); await playGuest(page);
 }
 (async () => {
   // This suite checks the bag UI around one real kill, not combat difficulty: pin every enemy to its default level.
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [path.join(root, 'scripts/test-mcp.cjs')], cwd: root, stderr: 'pipe', env: { ...getDefaultEnvironment(), VALHALLA_LEVEL_SPREAD: '0' } }));
-  const world = await call('start_world'); started = true;
+  const world = await testWorld.start(); started = true;
   browser = await chromium.launch({ headless: true });
   page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const errors = []; page.on('pageerror', error => errors.push(error.message));
-  await page.addInitScript(() => { if(!localStorage.getItem('valhallasc.save.v1')) localStorage.setItem('valhallasc.save.v1', JSON.stringify({ lang: 'en', sound: false, char: null, draft: null })); });
+  await page.addInitScript(() => { try { if(!localStorage.getItem('valhallasc.save.v1')) localStorage.setItem('valhallasc.save.v1', JSON.stringify({ lang: 'en', sound: false, char: null, draft: null })); } catch (_) {} });
   await page.goto(world.url); await page.locator('#start').click(); await playGuest(page);
   await page.locator('#cls-mage').click(); await page.locator('#name').fill('InventoryUI');
   // Empty hands plus the starter Ash staff; the crystal staff is not a starter piece.
@@ -57,15 +51,21 @@ async function reloadGuest(world) {
     // without one must be a tinted recolour of a base piece that has an icon.
     const badRecolour = recoloured.filter(i => !at0[i.id] && !(i.tint && WORLD_ITEMS.some(o => o.kind === i.kind && o.class === i.class && o.variant === i.art && at0[o.id]))).map(i => i.id);
     const img = new Image(); img.src = 'assets/items.png'; await img.decode();
-    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
     const { size, at } = ITEM_ICONS, seen = new Map(), missing = [], blank = [];
+    const c = document.createElement('canvas'); c.width = size; c.height = size; const g = c.getContext('2d', { willReadFrequently: true });
     for (const i of gear) {
       const cell = at[i.id]; if (!cell) { missing.push(i.id); continue; }
-      const px = g.getImageData(cell[0] * size, cell[1] * size, size, size).data;
+      g.clearRect(0, 0, size, size);
+      g.drawImage(img, cell[0] * size, cell[1] * size, size, size, 0, 0, size, size);
+      const px = g.getImageData(0, 0, size, size).data;
       let opaque = 0; for (let k = 3; k < px.length; k += 4) opaque += px[k] > 0;
       if (opaque < 150) blank.push(i.id);
-      const key = Array.from(px).join(','); seen.set(key, (seen.get(key) || []).concat(i.id));
+      let key = '';
+      for (let k = 0; k < px.length; k += 1024) key += String.fromCharCode(...px.subarray(k, k + 1024));
+      const list = seen.get(key);
+      if (list) list.push(i.id); else seen.set(key, [i.id]);
     }
+    c.width = c.height = 0; img.src = '';
     return { gear: gear.length, recoloured: recoloured.length, badRecolour, missing, blank, twins: [...seen.values()].filter(v => v.length > 1) };
   });
   // Known art gap (lookinto.md, 2026-11-15): the Hierloom ring, necklace and cloak (Beta 1.25.0 / 1.55.0 raid gear) have no
@@ -167,6 +167,7 @@ async function reloadGuest(world) {
   check(errors.length === 0, `No browser runtime errors: ${errors.join('; ')}`);
 
   // Display-only fixtures use the real UI modules without a game connection.
+  await page.close(); page = null;
   const fixture = await browser.newPage({ viewport: { width:1440, height:900 } });
   await fixture.setContent('<div id="inventory-list"></div><div id="bag-details"></div><div id="npc-inventory"></div><button id="quest-tracker"></button><div id="quest-journal" hidden><div id="quest-list"></div><button id="quest-close"></button></div><div id="npc-dialogue" hidden><button id="npc-x"></button><button id="npc-back"></button></div><canvas id="cv" width="300" height="350"></canvas>');
   await fixture.addStyleTag({ path:path.join(root, 'client/online.css') });
@@ -232,5 +233,5 @@ async function reloadGuest(world) {
   await fixture.screenshot({ path:path.join(world.artifacts,'inventory-rare-display.png') });
   console.log(`${checks} inventory UI checks passed; screenshots: ${world.artifacts}`);
 })().catch(async error => { console.error(error); if(page) console.error(await page.evaluate(() => ({ connected:Online.connected, canAct:Field.canAct, equipmentOpen:!document.getElementById('equipment').hidden, skillsOpen:!document.getElementById('skills-panel').hidden, dead:Field.hero.dead, kills:Field.hero.kills, x:Field.hero.x, y:Field.hero.y, hp:Field.hero.hp, logs:document.getElementById('chat-log').textContent, errors:document.getElementById('network-status').textContent })).catch(() => null)); process.exitCode = 1; }).finally(async () => {
-  await browser?.close(); if(started) await call('stop_world').catch(() => {}); await client.close();
+  await browser?.close(); if(started) await testWorld.stop().catch(() => {});
 });

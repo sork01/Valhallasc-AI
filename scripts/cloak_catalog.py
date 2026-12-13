@@ -162,12 +162,13 @@ def append_icons():
     assets=ROOT/'client/assets';path=assets/'items.txt';meta=json.loads(path.read_text())
     items=json.loads((ROOT/'world/items.txt').read_text());cloaks=[i for i in items if i['kind']=='cloak']
     if not all((assets/('gear_icon_cloak_'+style+'.png')).exists() for style in STYLES):return
-    # Strip our old cells before appending; existing gear cells stay in place.
-    at={k:v for k,v in meta['at'].items() if not k.startswith(('cloak_','orange_cloak_'))}
+    # Strip our old cells (and trailing bespoke cells, re-appended below) before appending; existing gear cells stay in place.
+    at={k:v for k,v in meta['at'].items() if not k.startswith(('cloak_','orange_cloak_')) and '_bespoke_' not in k}
     size=meta['size'];cols=meta['cols'];start=max((y*cols+x for x,y in at.values()),default=-1)+1
-    rows=math.ceil((start+len(STYLES))/cols);picture=Image.new('RGBA',(cols*size,rows*size));picture.paste(Image.open(assets/'items.png'),(0,0))
+    rows=math.ceil((start+len(STYLES))/cols);picture=Image.new('RGBA',(cols*size,rows*size));picture.paste(Image.open(assets/'items.png').crop((0,0,cols*size,min(Image.open(assets/'items.png').height,rows*size))),(0,0))
     for n,style in enumerate(STYLES,start):
         cell=[n%cols,n//cols];icon=Image.open(assets/('gear_icon_cloak_'+style+'.png')).convert('RGBA')
+        picture.paste((0,0,0,0),(cell[0]*size,cell[1]*size,(cell[0]+1)*size,(cell[1]+1)*size))
         picture.paste(icon,(cell[0]*size,cell[1]*size))
         for item in cloaks:
             if item.get('art')==style:at[item['id']]=cell
@@ -175,3 +176,5 @@ def append_icons():
     (ROOT/'client/itemicons.js').write_text("'use strict';\nwindow.ITEM_ICONS = "+json.dumps(dict(size=size,cols=cols,rows=rows,at=at),separators=(',',':'))+';\n')
     import blacksmithing_catalog  # cells moved: crafted pieces follow their templates
     blacksmithing_catalog.alias_icons(json.loads((ROOT/'world/blacksmithing.txt').read_text()),ROOT)
+    import bespoke_class_gear
+    bespoke_class_gear.append_icons()

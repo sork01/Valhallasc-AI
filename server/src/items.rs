@@ -1132,7 +1132,10 @@ impl Character {
         }
         match slot {
             Some(slot) => {
-                let old = next.bags.get_mut(slot).ok_or("Unknown expansion bag slot.")?;
+                let old = next
+                    .bags
+                    .get_mut(slot)
+                    .ok_or("Unknown expansion bag slot.")?;
                 if old == id {
                     return Err("That bag is already fitted in this slot.");
                 }
@@ -1963,7 +1966,10 @@ mod tests {
         for piece in ITEMS.iter().filter(|i| {
             i.rarity == "rare"
                 && i.source.as_deref().is_some_and(|s| {
-                    !matches!(s, "orange_pool" | "enchanting" | "blacksmithing" | "alchemy")
+                    !matches!(
+                        s,
+                        "orange_pool" | "enchanting" | "blacksmithing" | "alchemy"
+                    )
                 })
         }) {
             let epic = set_piece_copy(piece, 0.0499).unwrap();
@@ -2118,10 +2124,14 @@ mod tests {
                         assert!(name == "stamina", "{} carries only stamina", i.id);
                         continue;
                     }
-                    // Crafted pieces sit between the ladder's levels and carry the bonus of the step below.
+                    // Crafted pieces and bespoke intermediate-level sets sit between the ladder's five-level steps and carry the bonus of the step below.
                     let crafted = i.source.as_deref() == Some("blacksmithing");
+                    let bespoke = i
+                        .variant
+                        .as_deref()
+                        .is_some_and(|v| v.starts_with("bespoke_"));
                     let step = match i.required_level {
-                        level if crafted && level < 99 => (level / 5 * 5).max(5),
+                        level if (crafted || bespoke) && level < 99 => (level / 5 * 5).max(5),
                         level => level,
                     };
                     let expected = match step {
@@ -2684,7 +2694,10 @@ mod tests {
             );
             // Profession materials and fishing finds carry their own rarities.
             let found = i.id.starts_with("fishing_")
-                || matches!(i.source.as_deref(), Some("enchanting" | "alchemy" | "blacksmithing"));
+                || matches!(
+                    i.source.as_deref(),
+                    Some("enchanting" | "alchemy" | "blacksmithing")
+                );
             if i.starter || i.kind == "material" && !found {
                 assert_eq!(i.rarity, "common", "{}", i.id);
             }
@@ -3252,14 +3265,28 @@ mod tests {
             }
             // Professions have their own items (rods, fish, dishes, picks, recipes, flasks), and crafted gear sits
             // between the ladder's steps.
-            if matches!(i.source.as_deref(), Some("enchanting" | "alchemy" | "blacksmithing"))
-                || matches!(i.kind.as_str(), "fish" | "rod")
+            if matches!(
+                i.source.as_deref(),
+                Some("enchanting" | "alchemy" | "blacksmithing")
+            ) || matches!(i.kind.as_str(), "fish" | "rod")
                 || i.food_bonus.is_some()
             {
                 continue;
             }
             // The orange pieces follow their own ladder (ten levels from 10 to 99; see items/orange.rs).
             if i.source.as_deref() == Some("orange_pool") {
+                continue;
+            }
+            // The 50-tier bespoke class expansion spans levels 1..=99 (checked by its own ladder test).
+            if i.variant
+                .as_deref()
+                .is_some_and(|v| v.starts_with("bespoke_"))
+            {
+                assert!(
+                    (1..=99).contains(&i.required_level) && !i.starter,
+                    "{}",
+                    i.id
+                );
                 continue;
             }
             if matches!(i.kind.as_str(), "material" | "bag" | "food" | "potion") {
@@ -3402,7 +3429,10 @@ mod tests {
             .iter()
             .find(|g| g["id"] == i.id.as_str())
             .unwrap();
-        let instance = item(spec["template"].as_str().unwrap()).unwrap().source.is_some();
+        let instance = item(spec["template"].as_str().unwrap())
+            .unwrap()
+            .source
+            .is_some();
         (if instance { 1.15 } else { 1. }) * if i.rarity == "epic" { 0.9 } else { 1. }
     }
     #[test]
@@ -3570,8 +3600,14 @@ mod tests {
         while c.bag_used() < c.bag_capacity() {
             c.add_item("headgear_upgrade", 1);
         }
-        assert!(!c.can_collect("headgear_upgrade"), "no free cell, so no third copy");
-        assert!(c.can_collect("slime_gel"), "the stack of gel already has its cell");
+        assert!(
+            !c.can_collect("headgear_upgrade"),
+            "no free cell, so no third copy"
+        );
+        assert!(
+            c.can_collect("slime_gel"),
+            "the stack of gel already has its cell"
+        );
         assert_eq!(c.bag_used(), c.bag_capacity());
     }
     #[test]
@@ -3580,10 +3616,16 @@ mod tests {
         let helm = item("headgear_upgrade").unwrap();
         c.level = helm.required_level.max(1);
         c.add_item("headgear_upgrade", 30);
-        assert!(c.bag_used() > c.bag_capacity(), "30 helms overfill 16 cells");
+        assert!(
+            c.bag_used() > c.bag_capacity(),
+            "30 helms overfill 16 cells"
+        );
         let used = c.bag_used();
         assert!(!c.can_collect("headgear_upgrade"));
-        assert!(!c.can_collect("slime_gel"), "no free cell for a new stack either");
+        assert!(
+            !c.can_collect("slime_gel"),
+            "no free cell for a new stack either"
+        );
         // Wearing one swaps nothing into the bags: allowed even though the bags are over.
         c.equip_slots(&[("headgear".into(), "headgear_upgrade".into())].into())
             .unwrap();
@@ -3606,13 +3648,26 @@ mod tests {
         c.level = item("headgear_upgrade").unwrap().required_level.max(1);
         c.add_item("headgear_upgrade", 3);
         c.materialize_gear_instances();
-        let ids: Vec<u64> = c.gear_instances.iter().filter(|g| g.item == "headgear_upgrade").map(|g| g.id).collect();
+        let ids: Vec<u64> = c
+            .gear_instances
+            .iter()
+            .filter(|g| g.item == "headgear_upgrade")
+            .map(|g| g.id)
+            .collect();
         assert_eq!(ids.len(), 3);
         c.prefer_loose_copy(ids[2]);
         c.equip_slots(&[("headgear".into(), "headgear_upgrade".into())].into())
             .unwrap();
-        let item_copies: Vec<u64> = c.gear_instances.iter().filter(|g| g.item == "headgear_upgrade").map(|g| g.id).collect();
-        assert_eq!(item_copies[0], ids[2], "the named copy is now the first, the worn one");
+        let item_copies: Vec<u64> = c
+            .gear_instances
+            .iter()
+            .filter(|g| g.item == "headgear_upgrade")
+            .map(|g| g.id)
+            .collect();
+        assert_eq!(
+            item_copies[0], ids[2],
+            "the named copy is now the first, the worn one"
+        );
         assert!(c.gear_instance_equipped(ids[2]));
         assert!(!c.gear_instance_equipped(ids[0]));
         // A worn or unknown copy is ignored.
@@ -3624,27 +3679,49 @@ mod tests {
     fn inventory_bag_can_fill_a_slot_or_swap_without_losing_items() {
         let mut c = character();
         c.add_item("adventurer_satchel", 1);
-        assert_eq!(c.equip_inventory_bag("adventurer_satchel", None), Err("Your level is too low for this bag."));
+        assert_eq!(
+            c.equip_inventory_bag("adventurer_satchel", None),
+            Err("Your level is too low for this bag.")
+        );
         assert_eq!(c.quantity("adventurer_satchel"), 1);
         c.level = 20;
         assert_eq!(c.equip_inventory_bag("adventurer_satchel", None), Ok(24));
         assert_eq!(c.quantity("adventurer_satchel"), 0);
-        c.bags.extend(["linen_satchel".into(), "trail_pack_l20".into(), "linen_satchel".into()]);
+        c.bags.extend([
+            "linen_satchel".into(),
+            "trail_pack_l20".into(),
+            "linen_satchel".into(),
+        ]);
         c.add_item("trail_pack_l20", 2);
         assert!(c.equip_inventory_bag("trail_pack_l20", None).is_err());
         assert!(c.equip_inventory_bag("trail_pack_l20", Some(4)).is_err());
         assert!(c.equip_inventory_bag("trail_pack_l20", Some(2)).is_err());
         assert_eq!(c.quantity("trail_pack_l20"), 2);
         assert_eq!(c.equip_inventory_bag("trail_pack_l20", Some(0)), Ok(48));
-        assert_eq!(c.bags, ["trail_pack_l20", "linen_satchel", "trail_pack_l20", "linen_satchel"]);
+        assert_eq!(
+            c.bags,
+            [
+                "trail_pack_l20",
+                "linen_satchel",
+                "trail_pack_l20",
+                "linen_satchel"
+            ]
+        );
         assert_eq!(c.quantity("trail_pack_l20"), 1);
         assert_eq!(c.quantity("adventurer_satchel"), 1);
 
-        for material in ITEMS.iter().filter(|i| i.kind == "material").take(c.bag_capacity() - c.bag_used()) {
+        for material in ITEMS
+            .iter()
+            .filter(|i| i.kind == "material")
+            .take(c.bag_capacity() - c.bag_used())
+        {
             c.add_item(&material.id, 1);
         }
         assert_eq!(c.bag_used(), c.bag_capacity());
-        assert_eq!(c.equip_inventory_bag("adventurer_satchel", Some(0)), Err("Make room in your inventory before replacing that bag."));
+        assert_eq!(
+            c.equip_inventory_bag("adventurer_satchel", Some(0)),
+            Err("Make room in your inventory before replacing that bag.")
+        );
         assert_eq!(c.bags[0], "trail_pack_l20");
         assert_eq!(c.quantity("adventurer_satchel"), 1);
         assert_eq!(c.quantity("trail_pack_l20"), 1);
@@ -4063,11 +4140,20 @@ mod tests {
             is_gear(i)
                 && i.source.is_none()
                 && !i.starter
+                && !i
+                    .variant
+                    .as_deref()
+                    .is_some_and(|v| v.starts_with("bespoke_"))
                 && matches!(i.rarity.as_str(), "common" | "uncommon" | "rare" | "epic")
         }) {
             count += 1;
             by_cell
-                .entry((&i.kind, i.class.map(|c| c as u8), i.required_level, &i.rarity))
+                .entry((
+                    &i.kind,
+                    i.class.map(|c| c as u8),
+                    i.required_level,
+                    &i.rarity,
+                ))
                 .or_default()
                 .push(i);
         }
@@ -4090,9 +4176,17 @@ mod tests {
                     }
                 })
                 .collect();
-            assert_eq!(tints.len(), 3, "{kind} {class:?} L{level} {rarity} tint collision");
+            assert_eq!(
+                tints.len(),
+                3,
+                "{kind} {class:?} L{level} {rarity} tint collision"
+            );
             let names: BTreeSet<&str> = trio.iter().map(|i| i.name.as_str()).collect();
-            assert_eq!(names.len(), 3, "{kind} {class:?} L{level} {rarity} name collision");
+            assert_eq!(
+                names.len(),
+                3,
+                "{kind} {class:?} L{level} {rarity} name collision"
+            );
             for v in trio {
                 assert_eq!(v.attack, base.attack, "{}", v.id);
                 assert_eq!(v.defense, base.defense, "{}", v.id);
@@ -4117,7 +4211,11 @@ mod tests {
                         .collect()
                     })
                     .collect();
-                assert_eq!(rolls.len(), 3, "{kind} {class:?} L{level} {rarity} stat roll collision");
+                assert_eq!(
+                    rolls.len(),
+                    3,
+                    "{kind} {class:?} L{level} {rarity} stat roll collision"
+                );
             }
         }
     }
@@ -4125,9 +4223,18 @@ mod tests {
     #[test]
     fn equipment_of_rarity_samples_all_three_variants_equally() {
         let mut counts = [0usize; 3];
-        let steps = 6000;
+        let mut bespoke = 0usize;
+        let steps = 9000;
         for n in 0..steps {
             let item = equipment_of_rarity("rare", 30, n as f64 / steps as f64).unwrap();
+            if item
+                .variant
+                .as_deref()
+                .is_some_and(|v| v.starts_with("bespoke_"))
+            {
+                bespoke += 1;
+                continue;
+            }
             let idx = if item.id.ends_with("_b") {
                 1
             } else if item.id.ends_with("_c") {
@@ -4137,9 +4244,57 @@ mod tests {
             };
             counts[idx] += 1;
         }
-        assert_eq!(counts.iter().sum::<usize>(), steps);
+        assert!(bespoke > 0, "bespoke pieces join the ordinary drop pool");
+        let ladder_steps = steps - bespoke;
+        assert_eq!(counts.iter().sum::<usize>(), ladder_steps);
         for c in counts {
-            assert!((c as isize - (steps / 3) as isize).abs() <= 10, "{counts:?}");
+            assert!(
+                (c as isize - (ladder_steps / 3) as isize).abs() <= 10,
+                "{counts:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn bespoke_class_expansion_adds_200_equipments_and_50_weapons_per_class_over_levels_1_to_99() {
+        use std::collections::BTreeSet;
+        let classes = [
+            Class::Warrior,
+            Class::Mage,
+            Class::Assassin,
+            Class::Priest,
+            Class::Hunter,
+        ];
+        let bespoke: Vec<&Item> = ITEMS
+            .iter()
+            .filter(|i| {
+                i.variant
+                    .as_deref()
+                    .is_some_and(|v| v.starts_with("bespoke_"))
+            })
+            .collect();
+        assert_eq!(bespoke.len(), 1250);
+        let names: BTreeSet<&str> = bespoke.iter().map(|i| i.name.as_str()).collect();
+        assert_eq!(names.len(), 1250, "every bespoke piece has a unique name");
+        for class in classes {
+            let own: Vec<&&Item> = bespoke.iter().filter(|i| i.class == Some(class)).collect();
+            let weapons: Vec<&&&Item> = own.iter().filter(|i| i.kind == "weapon").collect();
+            let non_weapons: Vec<&&&Item> = own.iter().filter(|i| i.kind != "weapon").collect();
+            assert_eq!(weapons.len(), 50, "{class:?} weapons");
+            assert_eq!(non_weapons.len(), 200, "{class:?} equipments");
+            for kind in ["armor", "headgear", "shoulders", "gloves", "weapon"] {
+                let slot_items: Vec<&&&Item> = own.iter().filter(|i| i.kind == kind).collect();
+                assert_eq!(slot_items.len(), 50, "{class:?} {kind}");
+                let levels: BTreeSet<u32> = slot_items.iter().map(|i| i.required_level).collect();
+                assert_eq!(levels.len(), 50, "{class:?} {kind} distinct levels");
+                assert_eq!(levels.first().copied(), Some(1));
+                assert_eq!(levels.last().copied(), Some(99));
+                assert!(
+                    slot_items
+                        .iter()
+                        .all(|i| i.source.is_none() && !i.starter && i.art.is_none())
+                );
+            }
         }
     }
 }

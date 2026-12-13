@@ -47,6 +47,8 @@
    "astrolabe-materials",
    "astrolabe-slime-art",
    "bank-art-ui",
+   "bespoke-class-gear",
+   "bespoke-class-gear-art",
    "bifrost-slime-art",
    "blackhour-gear-art",
    "blooming-materials",

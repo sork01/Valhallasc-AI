@@ -255,7 +255,8 @@ def finish(i, level, rarity):
 
 def main():
     existing = json.loads(ITEMS.read_text())
-    items = [i for i in existing if 'art' not in i or i.get('source') in ('orange_pool', 'chained_forge_packs', 'chained_forge', 'raid_hierlooms')]
+    items = [i for i in existing if ('art' not in i and not (i.get('variant') or '').startswith('bespoke_'))
+             or i.get('source') in ('orange_pool', 'chained_forge_packs', 'chained_forge', 'raid_hierlooms')]
     gear = {'armor', 'weapon', 'headgear', 'shoulders', 'gloves', 'pants', 'necklace', 'accessory'}
     out, bases = [], {}
     for i in items:
@@ -300,6 +301,8 @@ def main():
     multiply_ordinary_gear(out, bases)
     import cloak_catalog
     out = cloak_catalog.apply(out)
+    import bespoke_class_gear
+    out = bespoke_class_gear.apply(out)
     # Keep existing catalog order stable: migrations, item-icon cells and reviews need no reshuffle.
     order = {i['id']: n for n, i in enumerate(existing)}
     out.sort(key=lambda i: order.get(i['id'], len(order)))
@@ -756,6 +759,8 @@ def vault_only():
     items.extend(vault_pieces(items))
     import cloak_catalog
     items = cloak_catalog.apply(items)
+    import bespoke_class_gear
+    items = bespoke_class_gear.apply(items)
     order = {i['id']: n for n, i in enumerate(existing)}
     items.sort(key=lambda i: order.get(i['id'], len(order)))
     import gear_art_catalog
