@@ -2308,6 +2308,206 @@
     "weapon_bespoke_assassin_50": {
       "png": "assassin_f_bespoke_50_weapon.png",
       "depth": "assassin_f_bespoke_50_weapon_depth.png"
+    },
+    "cloak_bespoke_cloak_01": {
+      "png": "assassin_f_bespoke_cloak_01.png",
+      "depth": "assassin_f_bespoke_cloak_01_depth.png"
+    },
+    "cloak_bespoke_cloak_02": {
+      "png": "assassin_f_bespoke_cloak_02.png",
+      "depth": "assassin_f_bespoke_cloak_02_depth.png"
+    },
+    "cloak_bespoke_cloak_03": {
+      "png": "assassin_f_bespoke_cloak_03.png",
+      "depth": "assassin_f_bespoke_cloak_03_depth.png"
+    },
+    "cloak_bespoke_cloak_04": {
+      "png": "assassin_f_bespoke_cloak_04.png",
+      "depth": "assassin_f_bespoke_cloak_04_depth.png"
+    },
+    "cloak_bespoke_cloak_05": {
+      "png": "assassin_f_bespoke_cloak_05.png",
+      "depth": "assassin_f_bespoke_cloak_05_depth.png"
+    },
+    "cloak_bespoke_cloak_06": {
+      "png": "assassin_f_bespoke_cloak_06.png",
+      "depth": "assassin_f_bespoke_cloak_06_depth.png"
+    },
+    "cloak_bespoke_cloak_07": {
+      "png": "assassin_f_bespoke_cloak_07.png",
+      "depth": "assassin_f_bespoke_cloak_07_depth.png"
+    },
+    "cloak_bespoke_cloak_08": {
+      "png": "assassin_f_bespoke_cloak_08.png",
+      "depth": "assassin_f_bespoke_cloak_08_depth.png"
+    },
+    "cloak_bespoke_cloak_09": {
+      "png": "assassin_f_bespoke_cloak_09.png",
+      "depth": "assassin_f_bespoke_cloak_09_depth.png"
+    },
+    "cloak_bespoke_cloak_10": {
+      "png": "assassin_f_bespoke_cloak_10.png",
+      "depth": "assassin_f_bespoke_cloak_10_depth.png"
+    },
+    "cloak_bespoke_cloak_11": {
+      "png": "assassin_f_bespoke_cloak_11.png",
+      "depth": "assassin_f_bespoke_cloak_11_depth.png"
+    },
+    "cloak_bespoke_cloak_12": {
+      "png": "assassin_f_bespoke_cloak_12.png",
+      "depth": "assassin_f_bespoke_cloak_12_depth.png"
+    },
+    "cloak_bespoke_cloak_13": {
+      "png": "assassin_f_bespoke_cloak_13.png",
+      "depth": "assassin_f_bespoke_cloak_13_depth.png"
+    },
+    "cloak_bespoke_cloak_14": {
+      "png": "assassin_f_bespoke_cloak_14.png",
+      "depth": "assassin_f_bespoke_cloak_14_depth.png"
+    },
+    "cloak_bespoke_cloak_15": {
+      "png": "assassin_f_bespoke_cloak_15.png",
+      "depth": "assassin_f_bespoke_cloak_15_depth.png"
+    },
+    "cloak_bespoke_cloak_16": {
+      "png": "assassin_f_bespoke_cloak_16.png",
+      "depth": "assassin_f_bespoke_cloak_16_depth.png"
+    },
+    "cloak_bespoke_cloak_17": {
+      "png": "assassin_f_bespoke_cloak_17.png",
+      "depth": "assassin_f_bespoke_cloak_17_depth.png"
+    },
+    "cloak_bespoke_cloak_18": {
+      "png": "assassin_f_bespoke_cloak_18.png",
+      "depth": "assassin_f_bespoke_cloak_18_depth.png"
+    },
+    "cloak_bespoke_cloak_19": {
+      "png": "assassin_f_bespoke_cloak_19.png",
+      "depth": "assassin_f_bespoke_cloak_19_depth.png"
+    },
+    "cloak_bespoke_cloak_20": {
+      "png": "assassin_f_bespoke_cloak_20.png",
+      "depth": "assassin_f_bespoke_cloak_20_depth.png"
+    },
+    "cloak_bespoke_cloak_21": {
+      "png": "assassin_f_bespoke_cloak_21.png",
+      "depth": "assassin_f_bespoke_cloak_21_depth.png"
+    },
+    "cloak_bespoke_cloak_22": {
+      "png": "assassin_f_bespoke_cloak_22.png",
+      "depth": "assassin_f_bespoke_cloak_22_depth.png"
+    },
+    "cloak_bespoke_cloak_23": {
+      "png": "assassin_f_bespoke_cloak_23.png",
+      "depth": "assassin_f_bespoke_cloak_23_depth.png"
+    },
+    "cloak_bespoke_cloak_24": {
+      "png": "assassin_f_bespoke_cloak_24.png",
+      "depth": "assassin_f_bespoke_cloak_24_depth.png"
+    },
+    "cloak_bespoke_cloak_25": {
+      "png": "assassin_f_bespoke_cloak_25.png",
+      "depth": "assassin_f_bespoke_cloak_25_depth.png"
+    },
+    "cloak_bespoke_cloak_26": {
+      "png": "assassin_f_bespoke_cloak_26.png",
+      "depth": "assassin_f_bespoke_cloak_26_depth.png"
+    },
+    "cloak_bespoke_cloak_27": {
+      "png": "assassin_f_bespoke_cloak_27.png",
+      "depth": "assassin_f_bespoke_cloak_27_depth.png"
+    },
+    "cloak_bespoke_cloak_28": {
+      "png": "assassin_f_bespoke_cloak_28.png",
+      "depth": "assassin_f_bespoke_cloak_28_depth.png"
+    },
+    "cloak_bespoke_cloak_29": {
+      "png": "assassin_f_bespoke_cloak_29.png",
+      "depth": "assassin_f_bespoke_cloak_29_depth.png"
+    },
+    "cloak_bespoke_cloak_30": {
+      "png": "assassin_f_bespoke_cloak_30.png",
+      "depth": "assassin_f_bespoke_cloak_30_depth.png"
+    },
+    "cloak_bespoke_cloak_31": {
+      "png": "assassin_f_bespoke_cloak_31.png",
+      "depth": "assassin_f_bespoke_cloak_31_depth.png"
+    },
+    "cloak_bespoke_cloak_32": {
+      "png": "assassin_f_bespoke_cloak_32.png",
+      "depth": "assassin_f_bespoke_cloak_32_depth.png"
+    },
+    "cloak_bespoke_cloak_33": {
+      "png": "assassin_f_bespoke_cloak_33.png",
+      "depth": "assassin_f_bespoke_cloak_33_depth.png"
+    },
+    "cloak_bespoke_cloak_34": {
+      "png": "assassin_f_bespoke_cloak_34.png",
+      "depth": "assassin_f_bespoke_cloak_34_depth.png"
+    },
+    "cloak_bespoke_cloak_35": {
+      "png": "assassin_f_bespoke_cloak_35.png",
+      "depth": "assassin_f_bespoke_cloak_35_depth.png"
+    },
+    "cloak_bespoke_cloak_36": {
+      "png": "assassin_f_bespoke_cloak_36.png",
+      "depth": "assassin_f_bespoke_cloak_36_depth.png"
+    },
+    "cloak_bespoke_cloak_37": {
+      "png": "assassin_f_bespoke_cloak_37.png",
+      "depth": "assassin_f_bespoke_cloak_37_depth.png"
+    },
+    "cloak_bespoke_cloak_38": {
+      "png": "assassin_f_bespoke_cloak_38.png",
+      "depth": "assassin_f_bespoke_cloak_38_depth.png"
+    },
+    "cloak_bespoke_cloak_39": {
+      "png": "assassin_f_bespoke_cloak_39.png",
+      "depth": "assassin_f_bespoke_cloak_39_depth.png"
+    },
+    "cloak_bespoke_cloak_40": {
+      "png": "assassin_f_bespoke_cloak_40.png",
+      "depth": "assassin_f_bespoke_cloak_40_depth.png"
+    },
+    "cloak_bespoke_cloak_41": {
+      "png": "assassin_f_bespoke_cloak_41.png",
+      "depth": "assassin_f_bespoke_cloak_41_depth.png"
+    },
+    "cloak_bespoke_cloak_42": {
+      "png": "assassin_f_bespoke_cloak_42.png",
+      "depth": "assassin_f_bespoke_cloak_42_depth.png"
+    },
+    "cloak_bespoke_cloak_43": {
+      "png": "assassin_f_bespoke_cloak_43.png",
+      "depth": "assassin_f_bespoke_cloak_43_depth.png"
+    },
+    "cloak_bespoke_cloak_44": {
+      "png": "assassin_f_bespoke_cloak_44.png",
+      "depth": "assassin_f_bespoke_cloak_44_depth.png"
+    },
+    "cloak_bespoke_cloak_45": {
+      "png": "assassin_f_bespoke_cloak_45.png",
+      "depth": "assassin_f_bespoke_cloak_45_depth.png"
+    },
+    "cloak_bespoke_cloak_46": {
+      "png": "assassin_f_bespoke_cloak_46.png",
+      "depth": "assassin_f_bespoke_cloak_46_depth.png"
+    },
+    "cloak_bespoke_cloak_47": {
+      "png": "assassin_f_bespoke_cloak_47.png",
+      "depth": "assassin_f_bespoke_cloak_47_depth.png"
+    },
+    "cloak_bespoke_cloak_48": {
+      "png": "assassin_f_bespoke_cloak_48.png",
+      "depth": "assassin_f_bespoke_cloak_48_depth.png"
+    },
+    "cloak_bespoke_cloak_49": {
+      "png": "assassin_f_bespoke_cloak_49.png",
+      "depth": "assassin_f_bespoke_cloak_49_depth.png"
+    },
+    "cloak_bespoke_cloak_50": {
+      "png": "assassin_f_bespoke_cloak_50.png",
+      "depth": "assassin_f_bespoke_cloak_50_depth.png"
     }
   },
   "gender": "female",
@@ -2715,6 +2915,56 @@
     "armor_regearthunder",
     "armor_regearvault",
     "body_hat",
+    "cloak_bespoke_cloak_01",
+    "cloak_bespoke_cloak_02",
+    "cloak_bespoke_cloak_03",
+    "cloak_bespoke_cloak_04",
+    "cloak_bespoke_cloak_05",
+    "cloak_bespoke_cloak_06",
+    "cloak_bespoke_cloak_07",
+    "cloak_bespoke_cloak_08",
+    "cloak_bespoke_cloak_09",
+    "cloak_bespoke_cloak_10",
+    "cloak_bespoke_cloak_11",
+    "cloak_bespoke_cloak_12",
+    "cloak_bespoke_cloak_13",
+    "cloak_bespoke_cloak_14",
+    "cloak_bespoke_cloak_15",
+    "cloak_bespoke_cloak_16",
+    "cloak_bespoke_cloak_17",
+    "cloak_bespoke_cloak_18",
+    "cloak_bespoke_cloak_19",
+    "cloak_bespoke_cloak_20",
+    "cloak_bespoke_cloak_21",
+    "cloak_bespoke_cloak_22",
+    "cloak_bespoke_cloak_23",
+    "cloak_bespoke_cloak_24",
+    "cloak_bespoke_cloak_25",
+    "cloak_bespoke_cloak_26",
+    "cloak_bespoke_cloak_27",
+    "cloak_bespoke_cloak_28",
+    "cloak_bespoke_cloak_29",
+    "cloak_bespoke_cloak_30",
+    "cloak_bespoke_cloak_31",
+    "cloak_bespoke_cloak_32",
+    "cloak_bespoke_cloak_33",
+    "cloak_bespoke_cloak_34",
+    "cloak_bespoke_cloak_35",
+    "cloak_bespoke_cloak_36",
+    "cloak_bespoke_cloak_37",
+    "cloak_bespoke_cloak_38",
+    "cloak_bespoke_cloak_39",
+    "cloak_bespoke_cloak_40",
+    "cloak_bespoke_cloak_41",
+    "cloak_bespoke_cloak_42",
+    "cloak_bespoke_cloak_43",
+    "cloak_bespoke_cloak_44",
+    "cloak_bespoke_cloak_45",
+    "cloak_bespoke_cloak_46",
+    "cloak_bespoke_cloak_47",
+    "cloak_bespoke_cloak_48",
+    "cloak_bespoke_cloak_49",
+    "cloak_bespoke_cloak_50",
     "cloak_clasp",
     "cloak_ember",
     "cloak_hooded",
@@ -12520,7 +12770,57 @@
     "head_bespoke_assassin_50": "scripts/bespoke_class_shapes.py",
     "shoulders_bespoke_assassin_50": "scripts/bespoke_class_shapes.py",
     "gloves_bespoke_assassin_50": "scripts/bespoke_class_shapes.py",
-    "weapon_bespoke_assassin_50": "scripts/bespoke_class_shapes.py"
+    "weapon_bespoke_assassin_50": "scripts/bespoke_class_shapes.py",
+    "cloak_bespoke_cloak_01": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_02": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_03": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_04": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_05": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_06": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_07": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_08": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_09": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_10": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_11": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_12": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_13": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_14": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_15": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_16": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_17": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_18": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_19": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_20": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_21": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_22": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_23": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_24": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_25": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_26": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_27": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_28": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_29": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_30": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_31": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_32": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_33": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_34": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_35": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_36": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_37": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_38": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_39": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_40": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_41": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_42": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_43": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_44": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_45": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_46": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_47": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_48": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_49": "scripts/bespoke_cloak_shapes.py",
+    "cloak_bespoke_cloak_50": "scripts/bespoke_cloak_shapes.py"
   },
   "headFrames": {
     "idle/0/0": [

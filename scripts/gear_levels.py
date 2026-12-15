@@ -279,7 +279,7 @@ def main():
                 add(out, bases, cls, kind, level, rarity)
         for kind in SHARED_KINDS:
             add(out, bases, None, kind, level, rarity)
-    out = [i for i in out if i['kind'] != 'cloak' or i.get('source') in ('orange_pool', 'chained_forge', 'raid_hierlooms')]
+    out = [i for i in out if i['kind'] != 'cloak' or i.get('source') in ('orange_pool', 'chained_forge', 'raid_hierlooms') or (i.get('variant') or '').startswith('bespoke_')]
     out.extend(vault_pieces(out))
     out.extend(cathedral_pieces(out))
     out.extend(moonwell_pieces(out))
@@ -303,6 +303,8 @@ def main():
     out = cloak_catalog.apply(out)
     import bespoke_class_gear
     out = bespoke_class_gear.apply(out)
+    import bespoke_cloaks
+    out = bespoke_cloaks.apply(out)
     # Keep existing catalog order stable: migrations, item-icon cells and reviews need no reshuffle.
     order = {i['id']: n for n, i in enumerate(existing)}
     out.sort(key=lambda i: order.get(i['id'], len(order)))
@@ -761,6 +763,8 @@ def vault_only():
     items = cloak_catalog.apply(items)
     import bespoke_class_gear
     items = bespoke_class_gear.apply(items)
+    import bespoke_cloaks
+    items = bespoke_cloaks.apply(items)
     order = {i['id']: n for n, i in enumerate(existing)}
     items.sort(key=lambda i: order.get(i['id'], len(order)))
     import gear_art_catalog

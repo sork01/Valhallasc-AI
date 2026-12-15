@@ -311,6 +311,10 @@ pub fn normal_gear_of(class: Class, level: u32, rarity: &str) -> Vec<(&'static s
                         && !i.starter
                         && !i.id.ends_with("_b")
                         && !i.id.ends_with("_c")
+                        && !i
+                            .variant
+                            .as_deref()
+                            .is_some_and(|v| v.starts_with("bespoke_"))
                         && i.class.is_none_or(|c| c == class)
                 })
                 .collect();
@@ -1027,7 +1031,8 @@ pub(super) fn hire_mercenaries(w: &mut World, mercs: &[Class], zone: usize, star
     let owner = w.players[&1].character.id.clone();
     let level = w.players[&1].character.level;
     for &class in mercs {
-        w.place_mercenary(&owner, class, level, zone, start, raid, None).unwrap();
+        w.place_mercenary(&owner, class, level, zone, start, raid, None)
+            .unwrap();
     }
     assert_eq!(
         w.players.values().filter(|p| p.merc.is_some()).count(),

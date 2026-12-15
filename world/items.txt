@@ -163665,5 +163665,819 @@
       "strength": 108,
       "agility": 108
     }
+  },
+  {
+    "id": "cloak_bespoke_01",
+    "name": "Russetspun Swallowtail Cloak",
+    "kind": "cloak",
+    "rarity": "common",
+    "requiredLevel": 1,
+    "sell": 4,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_01",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 1
+    }
+  },
+  {
+    "id": "cloak_bespoke_02",
+    "name": "Alderleaf Bell-Cloak",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 3,
+    "sell": 32,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_02",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 1
+    }
+  },
+  {
+    "id": "cloak_bespoke_03",
+    "name": "Saltcrest Duelist Half-Cape",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 5,
+    "sell": 96,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_03",
+    "starter": false,
+    "bonusStats": {
+      "accuracy": 1
+    }
+  },
+  {
+    "id": "cloak_bespoke_04",
+    "name": "Hearthash Batwing Cloak",
+    "kind": "cloak",
+    "rarity": "common",
+    "requiredLevel": 7,
+    "sell": 8,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_04",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 1
+    }
+  },
+  {
+    "id": "cloak_bespoke_05",
+    "name": "Clovercourt Tiered Greatcloak",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 9,
+    "sell": 134,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_05",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 1
+    }
+  },
+  {
+    "id": "cloak_bespoke_06",
+    "name": "Cinderwing Pinion Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 10,
+    "sell": 288,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_06",
+    "starter": false,
+    "bonusStats": {
+      "accuracy": 3,
+      "stamina": 3
+    }
+  },
+  {
+    "id": "cloak_bespoke_07",
+    "name": "Basaltweave Pennant Cloak",
+    "kind": "cloak",
+    "rarity": "common",
+    "requiredLevel": 12,
+    "sell": 11,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_07",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 2
+    }
+  },
+  {
+    "id": "cloak_bespoke_08",
+    "name": "Scorchwall Battlement Cloak",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 14,
+    "sell": 182,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_08",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 3
+    }
+  },
+  {
+    "id": "cloak_bespoke_09",
+    "name": "Rimebreeze Pelerine Cape",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 16,
+    "sell": 84,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_09",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 4
+    }
+  },
+  {
+    "id": "cloak_bespoke_10",
+    "name": "Hoarstar Train-Mantle",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 18,
+    "sell": 221,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_10",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 5
+    }
+  },
+  {
+    "id": "cloak_bespoke_11",
+    "name": "Gloamcowl Swallowtail Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 20,
+    "sell": 480,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_11",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 7,
+      "accuracy": 7
+    }
+  },
+  {
+    "id": "cloak_bespoke_12",
+    "name": "Peatmoss Scalloped Cloak",
+    "kind": "cloak",
+    "rarity": "common",
+    "requiredLevel": 22,
+    "sell": 17,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_12",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 5
+    }
+  },
+  {
+    "id": "cloak_bespoke_13",
+    "name": "Skaldverse Duelist Half-Cape",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 24,
+    "sell": 278,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_13",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 7
+    }
+  },
+  {
+    "id": "cloak_bespoke_14",
+    "name": "Cryptshade Batwing Cloak",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 26,
+    "sell": 124,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_14",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 9
+    }
+  },
+  {
+    "id": "cloak_bespoke_15",
+    "name": "Briarhood Tiered Greatcloak",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 28,
+    "sell": 317,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_15",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 10
+    }
+  },
+  {
+    "id": "cloak_bespoke_16",
+    "name": "Prismplume Pinion Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 30,
+    "sell": 672,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_16",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 15,
+      "stamina": 15
+    }
+  },
+  {
+    "id": "cloak_bespoke_17",
+    "name": "Barkspun Pennant Cloak",
+    "kind": "cloak",
+    "rarity": "common",
+    "requiredLevel": 32,
+    "sell": 24,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_17",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 11
+    }
+  },
+  {
+    "id": "cloak_bespoke_18",
+    "name": "Cloudspan Battlement Cloak",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 34,
+    "sell": 374,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_18",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 15
+    }
+  },
+  {
+    "id": "cloak_bespoke_19",
+    "name": "Kelpdrift Pelerine Cape",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 36,
+    "sell": 164,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_19",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 17
+    }
+  },
+  {
+    "id": "cloak_bespoke_20",
+    "name": "Currentveil Train-Mantle",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 38,
+    "sell": 413,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_20",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 20
+    }
+  },
+  {
+    "id": "cloak_bespoke_21",
+    "name": "Nacrecrest Swallowtail Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 40,
+    "sell": 864,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_21",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 30,
+      "stamina": 30
+    }
+  },
+  {
+    "id": "cloak_bespoke_22",
+    "name": "Driftlinen Scalloped Cloak",
+    "kind": "cloak",
+    "rarity": "common",
+    "requiredLevel": 42,
+    "sell": 30,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_22",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 22
+    }
+  },
+  {
+    "id": "cloak_bespoke_23",
+    "name": "Trencharc Duelist Half-Cape",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 44,
+    "sell": 470,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_23",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 30
+    }
+  },
+  {
+    "id": "cloak_bespoke_24",
+    "name": "Starhollow Batwing Cloak",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 46,
+    "sell": 204,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_24",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 30
+    }
+  },
+  {
+    "id": "cloak_bespoke_25",
+    "name": "Miragepelt Tiered Greatcloak",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 48,
+    "sell": 509,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_25",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 35
+    }
+  },
+  {
+    "id": "cloak_bespoke_26",
+    "name": "Solarpinion Plume-Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 50,
+    "sell": 1056,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_26",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 40,
+      "dexterity": 40
+    }
+  },
+  {
+    "id": "cloak_bespoke_27",
+    "name": "Gearspun Pennant Cloak",
+    "kind": "cloak",
+    "rarity": "common",
+    "requiredLevel": 52,
+    "sell": 36,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_27",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 29
+    }
+  },
+  {
+    "id": "cloak_bespoke_28",
+    "name": "Chimeguard Battlement Cloak",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 54,
+    "sell": 566,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_28",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 40
+    }
+  },
+  {
+    "id": "cloak_bespoke_29",
+    "name": "Sporeglow Pelerine Cape",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 56,
+    "sell": 244,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_29",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 41
+    }
+  },
+  {
+    "id": "cloak_bespoke_30",
+    "name": "Lumenmist Train-Mantle",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 58,
+    "sell": 605,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_30",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 48
+    }
+  },
+  {
+    "id": "cloak_bespoke_31",
+    "name": "Mooncourt Swallowtail Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 60,
+    "sell": 1248,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_31",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 55,
+      "dexterity": 55
+    }
+  },
+  {
+    "id": "cloak_bespoke_32",
+    "name": "Shalegale Scalloped Cloak",
+    "kind": "cloak",
+    "rarity": "common",
+    "requiredLevel": 62,
+    "sell": 43,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_32",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 40
+    }
+  },
+  {
+    "id": "cloak_bespoke_33",
+    "name": "Surfrider Duelist Half-Cape",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 64,
+    "sell": 276,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_33",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 47
+    }
+  },
+  {
+    "id": "cloak_bespoke_34",
+    "name": "Sunsovereign Batwing Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 66,
+    "sell": 1363,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_34",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 63,
+      "stamina": 63
+    }
+  },
+  {
+    "id": "cloak_bespoke_35",
+    "name": "Goldensheaf Tiered Greatcloak",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 68,
+    "sell": 701,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_35",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 63
+    }
+  },
+  {
+    "id": "cloak_bespoke_36",
+    "name": "Carnival Pinion-Plume Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 70,
+    "sell": 1440,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_36",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 70,
+      "stamina": 70
+    }
+  },
+  {
+    "id": "cloak_bespoke_37",
+    "name": "Bannerdance Pennant Cloak",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 72,
+    "sell": 308,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_37",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 60
+    }
+  },
+  {
+    "id": "cloak_bespoke_38",
+    "name": "Boughwall Battlement Cloak",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 74,
+    "sell": 758,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_38",
+    "starter": false,
+    "bonusStats": {
+      "dexterity": 70
+    }
+  },
+  {
+    "id": "cloak_bespoke_39",
+    "name": "Viperbloom Pelerine Cape",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 76,
+    "sell": 1555,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_39",
+    "starter": false,
+    "bonusStats": {
+      "strength": 78,
+      "stamina": 78
+    }
+  },
+  {
+    "id": "cloak_bespoke_40",
+    "name": "Rootcrown Train-Mantle",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 78,
+    "sell": 332,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_40",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 66
+    }
+  },
+  {
+    "id": "cloak_bespoke_41",
+    "name": "Amberhalo Swallowtail Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 80,
+    "sell": 1632,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_41",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 85,
+      "agility": 85
+    }
+  },
+  {
+    "id": "cloak_bespoke_42",
+    "name": "Lapisdune Scalloped Cloak",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 82,
+    "sell": 348,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_42",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 72
+    }
+  },
+  {
+    "id": "cloak_bespoke_43",
+    "name": "Sirocco Duelist Half-Cape",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 84,
+    "sell": 854,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_43",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 85
+    }
+  },
+  {
+    "id": "cloak_bespoke_44",
+    "name": "Auroraspire Batwing Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 86,
+    "sell": 1747,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_44",
+    "starter": false,
+    "bonusStats": {
+      "strength": 93,
+      "agility": 93
+    }
+  },
+  {
+    "id": "cloak_bespoke_45",
+    "name": "Rimebell Tiered Greatcloak",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 88,
+    "sell": 372,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_45",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 79
+    }
+  },
+  {
+    "id": "cloak_bespoke_46",
+    "name": "Stormpinion Plume-Cloak",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 90,
+    "sell": 1824,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_46",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 100,
+      "agility": 100
+    }
+  },
+  {
+    "id": "cloak_bespoke_47",
+    "name": "Snowcrest Pennant Cloak",
+    "kind": "cloak",
+    "rarity": "uncommon",
+    "requiredLevel": 92,
+    "sell": 388,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_47",
+    "starter": false,
+    "bonusStats": {
+      "stamina": 85
+    }
+  },
+  {
+    "id": "cloak_bespoke_48",
+    "name": "Highcairn Battlement Cloak",
+    "kind": "cloak",
+    "rarity": "rare",
+    "requiredLevel": 94,
+    "sell": 950,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_48",
+    "starter": false,
+    "bonusStats": {
+      "strength": 100
+    }
+  },
+  {
+    "id": "cloak_bespoke_49",
+    "name": "Yearhalo Pelerine Cape",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 97,
+    "sell": 1958,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_49",
+    "starter": false,
+    "bonusStats": {
+      "strength": 108,
+      "stamina": 108
+    }
+  },
+  {
+    "id": "cloak_bespoke_50",
+    "name": "Allfather Sunburst Mantle",
+    "kind": "cloak",
+    "rarity": "epic",
+    "requiredLevel": 99,
+    "sell": 1997,
+    "attack": 0,
+    "defense": 0,
+    "class": null,
+    "variant": "bespoke_cloak_50",
+    "starter": false,
+    "bonusStats": {
+      "strength": 114,
+      "stamina": 114
+    }
   }
 ]

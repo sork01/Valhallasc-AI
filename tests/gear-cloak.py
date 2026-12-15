@@ -22,7 +22,7 @@ class Cloaks(unittest.TestCase):
         # generators own (Chainforged, Hierloom, Blacksmithing) are checked separately.
         self.all_cloaks=[i for i in self.items if i['kind']=='cloak']
         self.variants=[i for i in self.all_cloaks if i['id'].endswith(('_b','_c'))]
-        self.cloaks=[i for i in self.all_cloaks if not i['id'].endswith(('_b','_c')) and i.get('source') not in ('chained_forge','raid_hierlooms','blacksmithing')]
+        self.cloaks=[i for i in self.all_cloaks if not i['id'].endswith(('_b','_c')) and not (i.get('variant') or '').startswith('bespoke_') and i.get('source') not in ('chained_forge','raid_hierlooms','blacksmithing')]
         self.crafted=[i for i in self.all_cloaks if i.get('source')=='blacksmithing']
     def test_catalogue_and_stamina_budget(self):
         self.assertEqual(len(self.cloaks),100)

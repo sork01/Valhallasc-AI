@@ -325,7 +325,7 @@ def names_for(cls: str, kind: str, tier: int) -> tuple[str, str]:
 
 def is_bespoke(item: dict) -> bool:
     v = item.get('variant') or ''
-    return v.startswith('bespoke_')
+    return item.get('class') is not None and v.startswith('bespoke_')
 
 
 def build_items() -> tuple[list[dict], dict[str, str]]:
@@ -408,7 +408,7 @@ def append_icons() -> int:
     if not all(p.exists() for _, p in icon_files):
         return 0
     bespoke_ids = {it['id'] for it in bespoke_items}
-    at = {k: v for k, v in meta['at'].items() if k not in bespoke_ids}
+    at = {k: v for k, v in meta['at'].items() if k not in bespoke_ids and not k.startswith('cloak_bespoke_')}
     size = meta['size']
     cols = meta['cols']
     start = max((y * cols + x for x, y in at.values()), default=-1) + 1
@@ -432,6 +432,8 @@ def append_icons() -> int:
         + json.dumps(dict(size=size, cols=cols, rows=rows, at=at), separators=(',', ':'))
         + ';\n'
     )
+    import bespoke_cloaks
+    bespoke_cloaks.append_icons()
     return len(icon_files)
 
 

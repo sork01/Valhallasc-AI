@@ -1,7 +1,7 @@
 {
  "size": 48,
  "cols": 10,
- "rows": 231,
+ "rows": 236,
  "at": {
   "warrior_headgear_crimson": [
    0,
@@ -26174,6 +26174,206 @@
   "hunter_weapon_bespoke_50": [
    7,
    230
+  ],
+  "cloak_bespoke_01": [
+   8,
+   230
+  ],
+  "cloak_bespoke_02": [
+   9,
+   230
+  ],
+  "cloak_bespoke_03": [
+   0,
+   231
+  ],
+  "cloak_bespoke_04": [
+   1,
+   231
+  ],
+  "cloak_bespoke_05": [
+   2,
+   231
+  ],
+  "cloak_bespoke_06": [
+   3,
+   231
+  ],
+  "cloak_bespoke_07": [
+   4,
+   231
+  ],
+  "cloak_bespoke_08": [
+   5,
+   231
+  ],
+  "cloak_bespoke_09": [
+   6,
+   231
+  ],
+  "cloak_bespoke_10": [
+   7,
+   231
+  ],
+  "cloak_bespoke_11": [
+   8,
+   231
+  ],
+  "cloak_bespoke_12": [
+   9,
+   231
+  ],
+  "cloak_bespoke_13": [
+   0,
+   232
+  ],
+  "cloak_bespoke_14": [
+   1,
+   232
+  ],
+  "cloak_bespoke_15": [
+   2,
+   232
+  ],
+  "cloak_bespoke_16": [
+   3,
+   232
+  ],
+  "cloak_bespoke_17": [
+   4,
+   232
+  ],
+  "cloak_bespoke_18": [
+   5,
+   232
+  ],
+  "cloak_bespoke_19": [
+   6,
+   232
+  ],
+  "cloak_bespoke_20": [
+   7,
+   232
+  ],
+  "cloak_bespoke_21": [
+   8,
+   232
+  ],
+  "cloak_bespoke_22": [
+   9,
+   232
+  ],
+  "cloak_bespoke_23": [
+   0,
+   233
+  ],
+  "cloak_bespoke_24": [
+   1,
+   233
+  ],
+  "cloak_bespoke_25": [
+   2,
+   233
+  ],
+  "cloak_bespoke_26": [
+   3,
+   233
+  ],
+  "cloak_bespoke_27": [
+   4,
+   233
+  ],
+  "cloak_bespoke_28": [
+   5,
+   233
+  ],
+  "cloak_bespoke_29": [
+   6,
+   233
+  ],
+  "cloak_bespoke_30": [
+   7,
+   233
+  ],
+  "cloak_bespoke_31": [
+   8,
+   233
+  ],
+  "cloak_bespoke_32": [
+   9,
+   233
+  ],
+  "cloak_bespoke_33": [
+   0,
+   234
+  ],
+  "cloak_bespoke_34": [
+   1,
+   234
+  ],
+  "cloak_bespoke_35": [
+   2,
+   234
+  ],
+  "cloak_bespoke_36": [
+   3,
+   234
+  ],
+  "cloak_bespoke_37": [
+   4,
+   234
+  ],
+  "cloak_bespoke_38": [
+   5,
+   234
+  ],
+  "cloak_bespoke_39": [
+   6,
+   234
+  ],
+  "cloak_bespoke_40": [
+   7,
+   234
+  ],
+  "cloak_bespoke_41": [
+   8,
+   234
+  ],
+  "cloak_bespoke_42": [
+   9,
+   234
+  ],
+  "cloak_bespoke_43": [
+   0,
+   235
+  ],
+  "cloak_bespoke_44": [
+   1,
+   235
+  ],
+  "cloak_bespoke_45": [
+   2,
+   235
+  ],
+  "cloak_bespoke_46": [
+   3,
+   235
+  ],
+  "cloak_bespoke_47": [
+   4,
+   235
+  ],
+  "cloak_bespoke_48": [
+   5,
+   235
+  ],
+  "cloak_bespoke_49": [
+   6,
+   235
+  ],
+  "cloak_bespoke_50": [
+   7,
+   235
   ]
  },
  "sprite": "2cfcb85ef0037fbf",

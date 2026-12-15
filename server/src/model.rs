@@ -378,9 +378,15 @@ pub struct Character {
     pub fishing: FishingLog,
     #[serde(default)]
     pub enchanting: crate::enchanting::Progress,
-    #[serde(default, skip_serializing_if = "crate::blacksmithing::Progress::is_untrained")]
+    #[serde(
+        default,
+        skip_serializing_if = "crate::blacksmithing::Progress::is_untrained"
+    )]
     pub blacksmithing: crate::blacksmithing::Progress,
-    #[serde(default, skip_serializing_if = "crate::alchemy::Progress::is_untrained")]
+    #[serde(
+        default,
+        skip_serializing_if = "crate::alchemy::Progress::is_untrained"
+    )]
     pub alchemy: crate::alchemy::Progress,
     #[serde(skip)]
     pub alchemy_health: f64,
@@ -578,7 +584,10 @@ impl Character {
         }
         if self.tutorial_version == 1 {
             if self.level > TUTORIAL_VETERAN_LEVEL {
-                mark(self, &TUTORIAL_MILESTONES[TUTORIAL_V1_COUNT..TUTORIAL_V2_COUNT]);
+                mark(
+                    self,
+                    &TUTORIAL_MILESTONES[TUTORIAL_V1_COUNT..TUTORIAL_V2_COUNT],
+                );
             }
             self.tutorial_version = 2;
         }
@@ -788,6 +797,10 @@ impl Character {
                     && i.source.is_none()
                     && !i.id.ends_with("_b")
                     && !i.id.ends_with("_c")
+                    && !i
+                        .variant
+                        .as_deref()
+                        .is_some_and(|v| v.starts_with("bespoke_"))
                     && i.required_level <= level
             })
             .max_by_key(|i| i.required_level)
@@ -909,7 +922,8 @@ impl Character {
     }
     pub fn max_resource(&self) -> f64 {
         let base = if self.look.class.resource_type() == "mana" {
-            (100. + self.level.saturating_sub(1) as f64 * 10.
+            (100.
+                + self.level.saturating_sub(1) as f64 * 10.
                 + self.unscaled_effective_attributes().intellect as f64 * 5.)
                 * self.stat_scale()
         } else {
@@ -1037,7 +1051,10 @@ impl Character {
         }
         let price = self.stat_reset_price();
         if self.gold < price {
-            return Err(format!("You need {} to reset your stats.", money_text(price)));
+            return Err(format!(
+                "You need {} to reset your stats.",
+                money_text(price)
+            ));
         }
         let refunded = self.trained_points();
         self.gold -= price;
@@ -1337,7 +1354,8 @@ impl Quest {
         for o in self.objectives.iter().filter(|o| o.kind == "bring") {
             // The quest item goes first; what it lacks is made up from the ordinary material it comes from (`bring_have`).
             let mut owed = o.count;
-            let sources = std::iter::once(o.target.clone()).chain(crate::items::item(&o.target).and_then(|i| i.quest_material.clone()));
+            let sources = std::iter::once(o.target.clone())
+                .chain(crate::items::item(&o.target).and_then(|i| i.quest_material.clone()));
             for id in sources {
                 if let Some(stack) = character.inventory.iter_mut().find(|s| s.item == id) {
                     let used = stack.quantity.min(owed);
@@ -1516,10 +1534,18 @@ pub fn quest_progress(character: &mut Character, quests: &[Quest], kind: &str, t
 #[derive(Debug, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum ClientMessage {
-    Mine { id: u64 },
-    Blacksmithing { request: crate::blacksmithing::Command },
-    Alchemy { request: crate::alchemy::Command },
-    PickFlower { id: u64 },
+    Mine {
+        id: u64,
+    },
+    Blacksmithing {
+        request: crate::blacksmithing::Command,
+    },
+    Alchemy {
+        request: crate::alchemy::Command,
+    },
+    PickFlower {
+        id: u64,
+    },
     Enchanting {
         request: crate::enchanting::Command,
     },
@@ -1531,7 +1557,9 @@ pub enum ClientMessage {
         #[serde(default)]
         auto_aim: bool,
     },
-    ShopPresence { open: bool },
+    ShopPresence {
+        open: bool,
+    },
     Join {
         version: u32,
         token: Option<String>,
@@ -2033,9 +2061,10 @@ pub enum FishingSurface {
 }
 /// Object kinds drawn lower than a person's chest (under 80 px, measured by tests/tools/object-heights.cjs). They stop
 /// walking but not sight or shots. Walls and water stay out of the list whatever their height; an unlisted kind blocks.
-static LOW_OBJECTS: std::sync::LazyLock<std::collections::HashSet<String>> = std::sync::LazyLock::new(|| {
-    serde_json::from_str(include_str!("../../world/low-objects.txt")).expect("low objects")
-});
+static LOW_OBJECTS: std::sync::LazyLock<std::collections::HashSet<String>> =
+    std::sync::LazyLock::new(|| {
+        serde_json::from_str(include_str!("../../world/low-objects.txt")).expect("low objects")
+    });
 #[derive(Deserialize)]
 struct RawObstacle {
     #[serde(default)]
@@ -2847,27 +2876,61 @@ mod tests {
         let b = Point { x: 8., y: 5. };
         let one = |kind: &str, extra: &str| Map {
             objects: vec![
-                serde_json::from_str(&format!(r#"{{"kind":"{kind}","x":5,"y":5{extra}}}"#)).unwrap(),
+                serde_json::from_str(&format!(r#"{{"kind":"{kind}","x":5,"y":5{extra}}}"#))
+                    .unwrap(),
             ],
             size: 16,
             ..Map::default()
         };
-        for kind in ["rock", "bush", "hawthorn_bush", "bench", "barrels", "campfire", "deeprock"] {
+        for kind in [
+            "rock",
+            "bush",
+            "hawthorn_bush",
+            "bench",
+            "barrels",
+            "campfire",
+            "deeprock",
+        ] {
             let map = one(kind, r#","r":1.2"#);
             assert!(map.sight_clear(a, b, 0.05), "{kind} is low");
             assert!(!map.line_clear(a, b, 0.05), "{kind} still stops a walker");
         }
-        for kind in ["tree", "pine", "cairn_boulder", "ew_basalt", "water", "jungle_water", "lava", "ew_lava", "void", "a_new_kind"] {
-            assert!(!one(kind, r#","r":0.4"#).sight_clear(a, b, 0.05), "{kind} blocks sight");
+        for kind in [
+            "tree",
+            "pine",
+            "cairn_boulder",
+            "ew_basalt",
+            "water",
+            "jungle_water",
+            "lava",
+            "ew_lava",
+            "void",
+            "a_new_kind",
+        ] {
+            assert!(
+                !one(kind, r#","r":0.4"#).sight_clear(a, b, 0.05),
+                "{kind} blocks sight"
+            );
         }
-        for kind in ["wall", "rampart", "cathedralwall", "span_balustrade", "house"] {
-            assert!(!one(kind, r#","r":0,"width":1,"depth":3"#).sight_clear(a, b, 0.05), "{kind} blocks sight");
+        for kind in [
+            "wall",
+            "rampart",
+            "cathedralwall",
+            "span_balustrade",
+            "house",
+        ] {
+            assert!(
+                !one(kind, r#","r":0,"width":1,"depth":3"#).sight_clear(a, b, 0.05),
+                "{kind} blocks sight"
+            );
         }
         let water = one("water", r#","r":1"#);
         assert!(water.objects[0].surface == FishingSurface::Water && !water.objects[0].low);
         for kind in LOW_OBJECTS.iter() {
             assert!(
-                !["wall", "rampart", "hull", "water", "lava", "void"].iter().any(|part| kind.contains(part)),
+                !["wall", "rampart", "hull", "water", "lava", "void"]
+                    .iter()
+                    .any(|part| kind.contains(part)),
                 "{kind} must block sight"
             );
         }
@@ -2931,9 +2994,15 @@ mod tests {
 
     #[test]
     fn xp_level_curve_covers_each_step_and_both_bounds() {
-        let expected = [30, 30, 30, 30, 40, 50, 60, 70, 80, 90, 100, 103, 106, 109, 112, 115, 115];
+        let expected = [
+            30, 30, 30, 30, 40, 50, 60, 70, 80, 90, 100, 103, 106, 109, 112, 115, 115,
+        ];
         for (level, xp) in (10..=26).zip(expected) {
-            assert_eq!(level_adjusted_xp(100, 20, level), xp, "reward level {level}");
+            assert_eq!(
+                level_adjusted_xp(100, 20, level),
+                xp,
+                "reward level {level}"
+            );
         }
         assert_eq!(level_adjusted_xp(25, 20, 10), 8, "round half up");
         assert_eq!(level_adjusted_xp(1, 20, 10), 1, "keep positive rewards");
@@ -2958,7 +3027,10 @@ mod tests {
                     && o.depth > 1.
                     && o.r == 0.
                     && city.contains(Point { x: o.x, y: o.y })
-                    && map.in_city(Point { x: o.x - o.width / 2. - 3., y: o.y })
+                    && map.in_city(Point {
+                        x: o.x - o.width / 2. - 3.,
+                        y: o.y,
+                    })
             })
             .expect("a house in the city");
         let mut point = Point {

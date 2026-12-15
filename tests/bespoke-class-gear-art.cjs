@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const stems = { warrior: 'warrior_layered', mage: 'mage', assassin: 'assassin', priest: 'priest', hunter: 'hunter' };
 const items = JSON.parse(fs.readFileSync(path.join(root, 'world/items.txt'), 'utf8'))
-  .filter(i => i.variant && i.variant.startsWith('bespoke_'));
+  .filter(i => i.class && i.variant && i.variant.startsWith('bespoke_'));
 assert.equal(items.length, 1250, 'Expected 1,250 bespoke items in world/items.txt');
 
 function requireMemoryLimit() {

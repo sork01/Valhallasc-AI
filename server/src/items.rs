@@ -4268,9 +4268,10 @@ mod tests {
         let bespoke: Vec<&Item> = ITEMS
             .iter()
             .filter(|i| {
-                i.variant
-                    .as_deref()
-                    .is_some_and(|v| v.starts_with("bespoke_"))
+                i.class.is_some()
+                    && i.variant
+                        .as_deref()
+                        .is_some_and(|v| v.starts_with("bespoke_"))
             })
             .collect();
         assert_eq!(bespoke.len(), 1250);
@@ -4296,5 +4297,46 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn bespoke_cloak_expansion_adds_50_unique_cloaks_over_levels_1_to_99() {
+        use std::collections::BTreeSet;
+        let cloaks: Vec<&Item> = ITEMS
+            .iter()
+            .filter(|i| {
+                i.kind == "cloak"
+                    && i.variant
+                        .as_deref()
+                        .is_some_and(|v| v.starts_with("bespoke_cloak_"))
+            })
+            .collect();
+        assert_eq!(cloaks.len(), 50);
+        let names: BTreeSet<&str> = cloaks.iter().map(|i| i.name.as_str()).collect();
+        assert_eq!(names.len(), 50, "every bespoke cloak has a unique name");
+        let variants: BTreeSet<&str> = cloaks.iter().filter_map(|i| i.variant.as_deref()).collect();
+        assert_eq!(
+            variants.len(),
+            50,
+            "every bespoke cloak has a unique variant"
+        );
+        let levels: BTreeSet<u32> = cloaks.iter().map(|i| i.required_level).collect();
+        assert_eq!(levels.len(), 50, "50 distinct cloak levels");
+        assert_eq!(levels.first().copied(), Some(1));
+        assert_eq!(levels.last().copied(), Some(99));
+        let rarities: BTreeSet<&str> = cloaks.iter().map(|i| i.rarity.as_str()).collect();
+        assert_eq!(
+            rarities,
+            BTreeSet::from(["common", "uncommon", "rare", "epic"]),
+            "bespoke cloaks span all four ordinary rarities"
+        );
+        assert!(cloaks.iter().all(|i| {
+            i.class.is_none()
+                && i.source.is_none()
+                && !i.starter
+                && i.art.is_none()
+                && i.attack == 0.
+                && i.defense == 0.
+        }));
     }
 }

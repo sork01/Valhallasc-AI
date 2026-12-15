@@ -49,6 +49,8 @@
    "bank-art-ui",
    "bespoke-class-gear",
    "bespoke-class-gear-art",
+   "bespoke-cloaks",
+   "bespoke-cloaks-art",
    "bifrost-slime-art",
    "blackhour-gear-art",
    "blooming-materials",

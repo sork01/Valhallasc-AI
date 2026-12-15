@@ -113,13 +113,13 @@ def pieces(items):
 
 def apply(items):
     old={i['id']:n for n,i in enumerate(items)}
-    result=[i for i in items if i['kind']!='cloak' or i.get('source') in ('orange_pool','chained_forge','raid_hierlooms')]+pieces(items)
+    result=[i for i in items if i['kind']!='cloak' or i.get('source') in ('orange_pool','chained_forge','raid_hierlooms') or (i.get('variant') or '').startswith('bespoke_')]+pieces(items)
     result.sort(key=lambda i:old.get(i['id'],len(old)))
     return result
 
 def choices(quest,items):
     """Add a cloak as a choice without changing an existing guaranteed reward."""
-    by_id={i['id']:i for i in items};eligible=[i for i in items if i['kind']=='cloak' and i.get('source')!='orange_pool']
+    by_id={i['id']:i for i in items};eligible=[i for i in items if i['kind']=='cloak' and i.get('source')!='orange_pool' and not (i.get('variant') or '').startswith('bespoke_')]
     levels={i['requiredLevel'] for i in eligible if not i.get('source')}
     rewards=quest.get('rewardChoices',{})
     references=[by_id[id_] for ids in rewards.values() for id_ in ids if id_ in by_id and by_id[id_]['kind'] in ('armor','weapon','headgear','shoulders','gloves','pants','necklace','accessory','cloak')]
@@ -178,3 +178,5 @@ def append_icons():
     blacksmithing_catalog.alias_icons(json.loads((ROOT/'world/blacksmithing.txt').read_text()),ROOT)
     import bespoke_class_gear
     bespoke_class_gear.append_icons()
+    import bespoke_cloaks
+    bespoke_cloaks.append_icons()

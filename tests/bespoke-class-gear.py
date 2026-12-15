@@ -13,7 +13,7 @@ KINDS = ('armor', 'headgear', 'shoulders', 'gloves', 'weapon')
 STEMS = {'warrior': 'warrior_layered', 'mage': 'mage', 'assassin': 'assassin', 'priest': 'priest', 'hunter': 'hunter'}
 
 items = json.loads((ROOT / 'world/items.txt').read_text())
-bespoke = [i for i in items if (i.get('variant') or '').startswith('bespoke_')]
+bespoke = [i for i in items if i.get('class') is not None and (i.get('variant') or '').startswith('bespoke_')]
 if os.getenv('MUTATE') == 'count':
     bespoke = bespoke[:-1]
 assert len(bespoke) == 1250, f'Expected 1250 bespoke items, got {len(bespoke)}'

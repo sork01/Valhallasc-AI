@@ -92,7 +92,7 @@ function requireMemoryLimit() {
     }, trio);
 
     check(summary.ordCount === 5940, `browser loaded 5,940 ladder trio gear items (got ${summary.ordCount})`);
-    check(summary.bespokeCount === 1250, `browser loaded 1,250 bespoke unique class gear items (got ${summary.bespokeCount})`);
+    check(summary.bespokeCount === 1300, `browser loaded 1,300 bespoke unique gear items (1,250 class + 50 cloaks, got ${summary.bespokeCount})`);
     check(summary.missingSv === 0, `0 missing Swedish strings across ${summary.ordCount + summary.bespokeCount} items (got ${summary.missingSv})`);
     check(summary.missingIcon === 0, `0 missing inventory icons across ${summary.ordCount + summary.bespokeCount} items (got ${summary.missingIcon})`);
     check(summary.missingArt === 0, `0 missing art/variant keys across drawable items (got ${summary.missingArt})`);
@@ -109,7 +109,7 @@ function requireMemoryLimit() {
     await page.waitForFunction(() => Field.hero.look.warriorArmor === 'azure_l30_purple_b', null, { timeout: 10000 });
     check(true, 'equipping _b updates hero worn look to azure_l30_purple_b');
 
-    // Give and equip a bespoke L30 epic armor + weapon pair live from the server and verify look + bag icon + Swedish!
+    // Give and equip a bespoke L30 epic armor + weapon + cloak trio live from the server and verify look + bag icon + Swedish!
     const bespokePair = ['warrior_armor_bespoke_16', 'warrior_weapon_bespoke_16'];
     for (const id of bespokePair) await debug({ op: 'give_item', item: id, quantity: 1 });
     await page.waitForFunction(ids => ids.every(id => Inventory.bagQuantity(id) === 1), bespokePair, { timeout: 10000 });
@@ -120,7 +120,11 @@ function requireMemoryLimit() {
       null,
       { timeout: 10000 }
     );
-    check(true, 'equipping bespoke L30 epic armor and weapon updates hero worn look live');
+    await debug({ op: 'give_item', item: 'cloak_bespoke_16', quantity: 1 });
+    await page.waitForFunction(() => Inventory.bagQuantity('cloak_bespoke_16') === 1, null, { timeout: 10000 });
+    await page.locator('#inventory-list .inventory-item[data-item="cloak_bespoke_16"] .item-tile').dblclick();
+    await page.waitForFunction(() => Field.hero.look.cloak === 'bespoke_cloak_16', null, { timeout: 10000 });
+    check(true, 'equipping bespoke L30 epic armor, weapon and cloak updates hero worn look live');
 
     assert.equal(errors.length, 0, `Page errors: ${errors.join('; ')}`);
     await ctx.close();

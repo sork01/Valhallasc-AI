@@ -123,6 +123,10 @@ pub(super) fn gear_set(class: Class, level: u32, rarity: &str) -> Vec<(&'static 
                         && !i.starter
                         && !i.id.ends_with("_b")
                         && !i.id.ends_with("_c")
+                        && !i
+                            .variant
+                            .as_deref()
+                            .is_some_and(|v| v.starts_with("bespoke_"))
                         && i.class.is_none_or(|c| c == class)
                 })
                 .collect();
