@@ -321,10 +321,11 @@
     const def=art[o.kind], live=!!o.label&&(o.sign==='live'||['house','chapel'].includes(o.kind));
     const key=o.kind+'|'+o.width+'|'+o.depth+'|'+o.color+'|'+(live?'':o.label)+'|'+(o.v||0)+'|'+(o.big?1:0)+'|'+(def?.wallMounted&&o.z>0?1:0)+'|'+(o.style||'');let sprite=cache.get(key);
     const [bw,bh,ox,oy]=def?.box||spriteBox(o);
-    let built=false;if(!sprite){const c=document.createElement('canvas');c.width=bw*2;c.height=bh*2;const cg=c.getContext('2d');cg.scale(2,2);cg.translate(ox,oy);if(def)def.draw(cg,o,kit);else objectArt(cg,o,live);if(BUILT.test(o.kind))window.Flora?.weather(c,2,ox,oy,o);sprite=c;cache.set(key,c);built=true;}
+    let built=false;if(!sprite){const c=document.createElement('canvas');c.width=bw*2;c.height=bh*2;const cg=c.getContext('2d');cg.scale(2,2);cg.translate(ox,oy);if(def)def.draw(cg,o,kit);else objectArt(cg,o,live);if(BUILT.test(o.kind))window.Flora?.weather(c,2,ox,oy,o);sprite=c;{const p=window.Flora?.trim?.({c,x:0,y:0,w:bw,h:bh});if(p&&p.c!==c){c.height=1;sprite=p.c;sprite.cutTo=[p.x,p.y,p.w,p.h];}}cache.set(key,sprite);built=true;}      // only what is painted is kept: the margins of a great tree's box were most of its memory
+
     if(!g)return built?sprite:null;      // (only made ready: see prepare)
     sprite.stay=spriteStay;
-    g.save();g.globalAlpha=fade;g.drawImage(sprite,sx-ox,sy-oy,bw,bh);
+    g.save();g.globalAlpha=fade;const P=sprite.cutTo;if(P)g.drawImage(sprite,sx-ox+P[0],sy-oy+P[1],P[2],P[3]);else g.drawImage(sprite,sx-ox,sy-oy,bw,bh);
     if(live)signBoard(g,o,sx,sy);
     g.restore();
   }
