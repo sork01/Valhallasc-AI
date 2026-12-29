@@ -6,7 +6,7 @@
 in vec2 p; out vec2 uv; void main() { uv = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }`;
   const FS = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o;
-uniform sampler2D shore, nz, refl; uniform vec2 view, cam, tile; uniform float bog, calm, t, size, day, hasRefl;
+uniform sampler2D shore, nz, refl; uniform vec2 view, cam, tile; uniform float bog, barren, calm, t, size, day, hasRefl;
 float N(vec2 p) { return texture(nz, p).r; }
 vec2 G(vec2 p) { return texture(nz, p).gb - .5; }                       // the noise's own slope, baked beside it
 float D(vec2 p) { return texture(shore, p / size).r; }
@@ -19,6 +19,7 @@ vec4 pondWater(vec2 s, vec2 w, float d) {
   // Peat and weed below, the sky lying on top: a small water is as dark as its bed and as bright as what it mirrors.
   vec3 body = mix(vec3(.33, .33, .19), vec3(.13, .25, .20), smoothstep(.0, 1.1, d)); body = mix(body, vec3(.050, .150, .165), z);
   if (bog > .5) { body = mix(vec3(.25, .19, .08), vec3(.10, .085, .040), smoothstep(.0, .9, d)); body = mix(body, vec3(.026, .040, .032), smoothstep(.1, 2.0, d)); }      // a fen: clear, and brown as tea
+  if (barren > .5) body = mix(mix(vec3(.42, .52, .54), vec3(.13, .33, .40), smoothstep(.0, 1.0, d)), vec3(.035, .150, .215), z);      // among ice or glass: clear and blue, nothing grows in it
   vec2 n = G(w * .11 + vec2(t * .011, t * .007)) + .8 * G(w * .25 + vec2(-t * .017, t * .012));
   // The breeze: everywhere a little, in broad soft-edged paws more. The ripples are level lines, close together far up the screen.
   float paw = smoothstep(.34, .72, N(w * .016 + vec2(t * .006, -t * .004)) * .7 + N(w * .045 + vec2(-t * .005, t * .006)) * .3), breeze = mix(.22, 1., paw) * mix(.7, 1., 1. - calm);
@@ -31,7 +32,7 @@ vec4 pondWater(vec2 s, vec2 w, float d) {
   float a = mix(.30, .96, smoothstep(.0, 1.5, d));
   // What stands on the far bank hangs mirrored from the waterline, smeared downward and cut by the ripples.
   float h = 15. + 17. * N(vec2(s.x * .0105, 3.)) + 9. * N(vec2(s.x * .047, 9.)), wob = (lap.x * 26. + sin(s.y * .42 + t * 1.1 + s.x * .02) * 1.2) * smoothstep(.0, .7, d);
-  float turf = smoothstep(-.14, .10, D(world(s + vec2(wob, -h)))) * smoothstep(-.01, .10, d); vec3 bank = vec3(.085, .150, .070) * mix(.45, 1., day);
+  float turf = smoothstep(-.14, .10, D(world(s + vec2(wob, -h)))) * smoothstep(-.01, .10, d); vec3 bank = (barren > .5 ? vec3(.17, .22, .25) : vec3(.085, .150, .070)) * mix(.45, 1., day);
   col = mix(col, bank, turf * .62); a = max(a, turf * .60);
   if (hasRefl > .5) {
     vec4 r = vec4(0.); float far = smoothstep(.0, 2., d); for (int i = 0; i < 5; i++) { float q = float(i) - 2.; r += texture(refl, uv + vec2(lap.x * .010 + q * lap.y * .006, lap.y * .010 + q * mix(.0012, .0052, far))); } r *= .2;
@@ -43,6 +44,7 @@ vec4 pondWater(vec2 s, vec2 w, float d) {
   float spark = smoothstep(.655, .70, line) * paw * smoothstep(.58, .72, N(vec2(s.x * .012 + t * .020, s.y * .04))) * z; col += mix(vec3(.55, .72, .95) * .5, vec3(1., .98, .88) * .62, day) * spark;
   float rim = smoothstep(.00, .03, d) * smoothstep(.10, .05, d) * smoothstep(.46, .66, N(w * .7 + t * .008)); col = mix(col, vec3(.80, .86, .78), rim * .20); a = max(a, rim * .22);
   col *= 1. - .30 * smoothstep(.30, .02, d);
+  if (bog > .5) col *= mix(1., .80, smoothstep(.5, 2., d));      // open bog water swallows the light
   if (bog > .5) {      // duckweed: rafts of tiny leaves that crowd the bank and drift apart over the deep
     float raft = N(w * .028 + vec2(t * .0010, -t * .0007)) * .62 + N(w * .10 - vec2(t * .0012, t * .0004)) * .38, near = smoothstep(2.4, .25, d), cover = smoothstep(.62 - .15 * near, .74 - .15 * near, raft), leaf = N(w * 1.9 + n * .02), tiny = N(w * 3.7 + .4);
     float m = smoothstep(.40, .56, cover * 1.15 + (leaf - .5) * .95 - .10) * smoothstep(.02, .14, d) * step(.02, cover);
@@ -102,7 +104,7 @@ void main() {
     const who = gl.getExtension('WEBGL_debug_renderer_info'); if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(who ? who.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) software = !window.__waterAnyway;      // drawn by the processor: only good for still water
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error('water shader: ' + gl.getShaderInfoLog(s)); return s; };
     prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error('water link: ' + gl.getProgramInfoLog(prog));
-    gl.useProgram(prog); U = {}; for (const k of ['shore', 'nz', 'refl', 'view', 'cam', 'tile', 't', 'size', 'day', 'hasRefl', 'calm', 'bog']) U[k] = gl.getUniformLocation(prog, k);
+    gl.useProgram(prog); U = {}; for (const k of ['shore', 'nz', 'refl', 'view', 'cam', 'tile', 't', 'size', 'day', 'hasRefl', 'calm', 'bog', 'barren']) U[k] = gl.getUniformLocation(prog, k);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
     const T = Landscape.noiseTable, S = 256, px = new Uint8Array(S * S * 4); for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const at = (a, c) => T[((c + S) % S) * S + (a + S) % S], i = (y * S + x) * 4; px[i] = at(x, y) * 255; px[i + 1] = Math.max(0, Math.min(255, 127.5 + (at(x + 2, y) - at(x - 2, y)) * 620)); px[i + 2] = Math.max(0, Math.min(255, 127.5 + (at(x, y + 2) - at(x, y - 2)) * 620)); px[i + 3] = 255; }
     const tex = (unit, wrap) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return x; };
@@ -130,7 +132,7 @@ void main() {
   // (from, part: only that horizontal band of it, so a slow machine can spread one chunk over several frames; left, right: where in the band there is any water)
   function still(g, S, x, y, w, h, TW, TH, size, scale, from = 0, part = 1, left = 0, right = w) {
     if (!S.any || !up()) return; rest(); const top = Math.floor(h * from), end = Math.min(h, Math.ceil(h * (from + part))); y += top; h = end - top; x += left; w = Math.min(w, right) - left; if (w <= 0) return; const k = Math.min(1, scale) * (software ? .75 : 1), W = Math.ceil(w * k), H = Math.ceil(h * k); cv.width = W; cv.height = H; load(S); gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST);
-    gl.uniform2f(U.view, w, h); gl.uniform2f(U.cam, x, y); gl.uniform2f(U.tile, TW, TH); gl.uniform1f(U.t, 41.5); gl.uniform1f(U.size, size); gl.uniform1f(U.day, 1); gl.uniform1f(U.hasRefl, 0); gl.uniform1f(U.calm, 1); gl.uniform1f(U.bog, S.bog ? 1 : 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); g.save(); g.beginPath(); g.rect(left, top, w, h); g.clip(); g.drawImage(cv, left, top, W / k, H / k); g.restore();
+    gl.uniform2f(U.view, w, h); gl.uniform2f(U.cam, x, y); gl.uniform2f(U.tile, TW, TH); gl.uniform1f(U.t, 41.5); gl.uniform1f(U.size, size); gl.uniform1f(U.day, 1); gl.uniform1f(U.hasRefl, 0); gl.uniform1f(U.calm, 1); gl.uniform1f(U.bog, S.bog ? 1 : 0); gl.uniform1f(U.barren, S.barren ? 1 : 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); g.save(); g.beginPath(); g.rect(left, top, w, h); g.clip(); g.drawImage(cv, left, top, W / k, H / k); g.restore();
   }
   function draw(g, E) {                     // E: { VW, VH, cam: [x, y] of the screen's corner, TW, TH, t, px, S, size, s2w, w2s, day, mirror }
     const S = E.S; if (failed || !S?.any || E.low) return false; const wet = wetRect(S, E); if (!wet) return false;
@@ -143,7 +145,7 @@ void main() {
       for (const o of E.mirror) { const [sx, sy] = E.w2s(o.x, o.y), f = o.flat; if (sx + f.x > E.VW || sx + f.x + f.w < 0 || sy > E.VH + 40 || sy - f.y < 0) continue; has = 1; rg.save(); rg.translate(sx, sy); rg.scale(o.flip ? -1 : 1, -.82); rg.drawImage(f.c, f.x, f.y, f.w, f.h); rg.restore(); }
       if (has) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, reflTex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, rc); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); }
     }
-    gl.uniform2f(U.view, E.VW, E.VH); gl.uniform2f(U.cam, E.cam[0], E.cam[1]); gl.uniform2f(U.tile, E.TW, E.TH); gl.uniform1f(U.t, E.t % 5000); gl.uniform1f(U.size, E.size); gl.uniform1f(U.day, E.day); gl.uniform1f(U.hasRefl, has); gl.uniform1f(U.calm, 0); gl.uniform1f(U.bog, S.bog ? 1 : 0);
+    gl.uniform2f(U.view, E.VW, E.VH); gl.uniform2f(U.cam, E.cam[0], E.cam[1]); gl.uniform2f(U.tile, E.TW, E.TH); gl.uniform1f(U.t, E.t % 5000); gl.uniform1f(U.size, E.size); gl.uniform1f(U.day, E.day); gl.uniform1f(U.hasRefl, has); gl.uniform1f(U.calm, 0); gl.uniform1f(U.bog, S.bog ? 1 : 0); gl.uniform1f(U.barren, S.barren ? 1 : 0);
     gl.clearColor(0, 0, 0, 0); gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(R[0]), ry, Math.ceil(R[2]) + 1, Math.ceil(R[3]) + 1); gl.drawArrays(gl.TRIANGLES, 0, 3); g.drawImage(cv, 0, 0, E.VW, E.VH); return true;
   }
   window.Water = { draw, still, moving, get canvas() { return cv; }, get software() { if (!known) { up(); known = true; } return software && !failed; }, get ready() { return !!gl && !failed; }, get failed() { return failed; } };

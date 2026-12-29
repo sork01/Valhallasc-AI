@@ -74,10 +74,29 @@
     fen: { whole: true, bog: true, kinds: [0, 0, 6, 5, 3, 6, 6, 6, 6], planks: true },
     city: { kinds: [0], planks: true, mown: true, setts: ['#9d968c', '#aaa297', '#8f897f', '#b5ac9f', '#a2988b', '#958f88', '#a89a8a'], joint: '#6f6a60' },
     ember: { kinds: [6, 6, 6, 6, 6, 6, 6, 6], bare: true, setts: ['#6b625e', '#746a64', '#625a58', '#7f736b', '#6f6560', '#5a5352', '#786c64'], joint: '#3a3434', moss: 'rgba(214,112,52,.40)' },
+    // Kinds past 6: 7 snow, 8 ice, 9 wind-rippled sand. `frosty`: white ground, no turf at the water; `neutral`: grass that is not green; `natural`, `calm`: tones brought in from neon.
+    frost: { whole: true, camps: true, frosty: true, kinds: [7, 7, 8, 6, 6, 7, 8, 7], bank: [150, 170, 188], setts: ['#8c99a6', '#97a4b0', '#7f8c9a', '#a3afb9', '#8a96a2', '#76838f', '#9caab5'], joint: '#d7e4ee', moss: 'rgba(240,248,255,.75)' },
+    wyrd: { whole: true, camps: true, kinds: [4, 4, 5, 0, 6, 6, 3, 6], setts: ['#7a6856', '#85725e', '#6d5d4e', '#8f7c68', '#776654', '#64564a', '#897761'], joint: '#3f342a' },
+    astral: { whole: true, camps: true, natural: true, own: true, kinds: [0, 0, 4, 5, 0, 6, 3, 0, 4, 6], setts: ['#7484a0', '#8090ab', '#687893', '#8d9cb6', '#7888a3', '#5f6e89', '#8594ae'], joint: '#3b465c', moss: 'rgba(150,220,214,.40)' },
+    prismwaste: { whole: true, camps: true, bare: true, dry: true, kinds: [9, 9, 9, 6, 9, 9, 6, 6, 9, 8], bank: [176, 150, 132], setts: ['#bda996', '#c8b5a2', '#af9b8a', '#d3c1ae', '#b9a594', '#a59184', '#c4ad9e'], joint: '#77645a', moss: 'rgba(210,150,190,.35)' },
+    orrery: { whole: true, camps: true, own: true, neutral: true, dry: true, kinds: [6, 3, 6, 6, 6, 3, 6, 6, 6, 6], bank: [84, 78, 74], setts: ['#69605a', '#736a62', '#5e5651', '#7d736a', '#6a615c', '#544d4a', '#766c64'], joint: '#2b2726', moss: 'rgba(206,160,84,.35)' },
+    stormglass: { whole: true, camps: true, own: true, neutral: true, dry: true, kinds: [6, 6, 9, 9, 3, 8, 6, 6, 6, 9], bank: [92, 104, 108], setts: ['#5c6a72', '#67757c', '#525f67', '#717f86', '#5e6c74', '#4a565e', '#6b7980'], joint: '#263036', moss: 'rgba(150,210,220,.34)' },
+    ribbonwild: { whole: true, camps: true, common: true, blossoms: true, neutral: true, calm: .62, natural: true, kinds: [0, 0, 3, 0, 0, 0, 5, 9, 9, 3], setts: ['#e2c7cb', '#cfd9d6', '#e9dcbc', '#d5cbe0', '#e6d2c4', '#c9dcd0', '#eadfd2'], joint: '#a08f8a' },
+    tanglecrown: { whole: true, camps: true, common: true, blossoms: true, natural: true, calm: .82, kinds: [4, 4, 6, 0, 6, 5, 5, 3, 9, 4], setts: ['#a98d68', '#b49873', '#9b805d', '#bfa37e', '#a58964', '#8f7655', '#b3966f'], joint: '#5c4932' },
+    worldtree: { whole: true, camps: true, common: true, blossoms: true, natural: true, calm: .80, kinds: [4, 4, 6, 3, 3, 3, 6, 0, 4, 5], setts: ['#ac9168', '#b79c73', '#9f845d', '#c2a77e', '#a88d64', '#937a56', '#b69a6f'], joint: '#5f4d33' },
+    lapiserg: { whole: true, camps: true, common: true, natural: true, kinds: [9, 9, 9, 3, 5, 9, 6, 6, 9, 5], dunes: true, bank: [166, 138, 96], setts: ['#d8c39a', '#e1cda6', '#ccb68d', '#e8d6b2', '#d4bf96', '#c1ab84', '#dfcaa2'], joint: '#94794f' },
+    frostwake: { whole: true, camps: true, common: true, frosty: true, kinds: [7, 7, 8, 7, 8, 6, 7, 6, 8, 7], bank: [158, 178, 194], setts: ['#9fb2bf', '#abbdc9', '#92a6b4', '#b7c8d2', '#9db0bd', '#889ca9', '#afc1cc'], joint: '#dfeaf2', moss: 'rgba(244,250,255,.8)' },
+    cairnspine: { whole: true, camps: true, common: true, frosty: true, kinds: [6, 6, 6, 6, 7, 6, 6, 3, 6, 6], bank: [110, 104, 96], setts: ['#9a9284', '#a59d8f', '#8d8578', '#b0a89a', '#979081', '#827a6e', '#a29a8c'], joint: '#59534a' },
+    yearwheel: { whole: true, camps: true, common: true, blossoms: true, natural: true, calm: .86, kinds: [0, 0, 3, 4, 7], setts: ['#c3bca4', '#cdc6ae', '#b7b098', '#d7d0b9', '#c0b9a1', '#aba48d', '#cbc3ab'], joint: '#7d765f' },
+    emberwake: { whole: true, camps: true, bare: true, dry: true, kinds: [6, 6, 6, 6, 6, 6, 6, 6, 6, 6], bank: [70, 52, 48], setts: ['#5f5552', '#695e5a', '#554c4a', '#736762', '#625854', '#4b4342', '#6d625d'], joint: '#2a2323', moss: 'rgba(222,104,44,.40)' },
     moonspore: { kinds: [0], own: true, setts: ['#6f8683', '#7a918c', '#678079', '#88a098', '#728a84', '#5e7672', '#7f968e'], joint: '#34494a', moss: 'rgba(150,226,170,.42)' },
   };
   function land(theme, look) {      // look(class, tone, dirt): the zone's own flat colour
-    const L = LANDS[theme]; if (!L || L.tones || !look) return L; L.tones = {}; for (let k = 0; k < 9; k++) L.tones[k] = [parse(look(k, 0, 0)), parse(look(k, 1, 0))]; L.path = [parse(look(0, 0, 1)), parse(look(0, 1, 1))]; if (L.bog) for (const T of Object.values(L.tones)) for (const c of T) if (c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .80, .62); c[1] = g * .93; c[2] = lerp(c[2], g * .42, .62); }      // (a bog's green is never emerald)
+    const L = LANDS[theme]; if (!L || L.tones || !look) return L; L.tones = {}; for (let k = 0; k < 10; k++) L.tones[k] = [parse(look(k, 0, 0)), parse(look(k, 1, 0))]; L.path = [parse(look(0, 0, 1)), parse(look(0, 1, 1))]; if (L.bog) for (const T of Object.values(L.tones)) for (const c of T) if (c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .80, .62); c[1] = g * .93; c[2] = lerp(c[2], g * .42, .62); }      // (a bog's green is never emerald)
+    for (const T of [...Object.values(L.tones), L.path]) for (const c of T) {
+      if (L.natural && c[2] > c[0] * 1.25 && c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .70, .55); c[1] = g * .92; c[2] = lerp(c[2], g * .58, .60); }      // turquoise turf
+      if (L.natural && c[1] > c[0] * 1.12 && c[1] > c[2] * 1.06) { const g = c[1]; c[0] = lerp(c[0], g * .76, .66); c[1] = g * .94; c[2] = lerp(c[2], g * .44, .60); }
+      if (L.calm) { const y = c[0] * .30 + c[1] * .59 + c[2] * .11; for (let a = 0; a < 3; a++) c[a] = lerp(y, c[a], L.calm); } }
     return L;
   }
   const DRY = { any: false, ponds: false, sea: false };
@@ -93,6 +112,11 @@
     if (name === 'grass') for (let i = 0; i < 13000; i++) {
       const x = r() * N, y = r() * N, len = 3.5 + r() * 6.5, lean = (r() - .36) * 4.6, lit = r(); g.strokeStyle = lit < .5 ? `rgba(38,78,36,${.07 + r() * .11})` : lit < .86 ? `rgba(190,214,110,${.06 + r() * .10})` : `rgba(228,236,150,${.06 + r() * .10})`;
       g.lineWidth = .8 + r() * .8; wrap(x, y, 12, (X, Y) => { g.beginPath(); g.moveTo(X, Y); g.quadraticCurveTo(X + lean * .25, Y - len * .6, X + lean, Y - len); g.stroke(); });
+    } else if (name === 'blades') for (let i = 0; i < 11000; i++) {      // grass of any colour: only its light and shade
+      const x = r() * N, y = r() * N, len = 3.5 + r() * 6.5, lean = (r() - .36) * 4.6; g.strokeStyle = r() < .55 ? `rgba(24,22,40,${.06 + r() * .10})` : `rgba(255,250,236,${.06 + r() * .12})`; g.lineWidth = .8 + r() * .8;
+      wrap(x, y, 12, (X, Y) => { g.beginPath(); g.moveTo(X, Y); g.quadraticCurveTo(X + lean * .25, Y - len * .6, X + lean, Y - len); g.stroke(); });
+    } else if (name === 'snow') { for (let i = 0; i < 900; i++) { const x = r() * N, y = r() * N, w = 2 + r() * r() * 11; g.fillStyle = r() < .5 ? `rgba(112,146,186,${.03 + r() * .05})` : `rgba(255,255,255,${.06 + r() * .12})`; wrap(x, y, 14, (X, Y) => { g.beginPath(); g.ellipse(X, Y, w, w * (.24 + r() * .14), -.2 + r() * .3, 0, TAU); g.fill(); }); }
+      for (let i = 0; i < 520; i++) { const x = r() * N, y = r() * N, w = .4 + r() * .7; g.fillStyle = `rgba(255,255,255,${.35 + r() * .6})`; wrap(x, y, 3, (X, Y) => { g.beginPath(); g.arc(X, Y, w, 0, TAU); g.fill(); }); }
     } else if (name === 'dirt') { for (let i = 0; i < 2600; i++) { const x = r() * N, y = r() * N, w = 1 + r() * r() * 9; g.fillStyle = r() < .55 ? `rgba(82,54,32,${.06 + r() * .10})` : `rgba(240,212,160,${.06 + r() * .11})`; wrap(x, y, 12, (X, Y) => { g.beginPath(); g.ellipse(X, Y, w, w * (.3 + r() * .2), (r() - .5) * .5, 0, TAU); g.fill(); }); }
     } else for (let i = 0; i < 3000; i++) { const x = r() * N, y = r() * N, w = .6 + r() * 1.1; g.fillStyle = r() < .5 ? `rgba(136,104,60,${.10 + r() * .16})` : `rgba(255,246,214,${.14 + r() * .22})`; wrap(x, y, 4, (X, Y) => { g.beginPath(); g.ellipse(X, Y, w * 1.3, w * .8, 0, 0, TAU); g.fill(); }); }
     brushes.set(name, cv); return cv;
@@ -109,18 +133,19 @@
   const masksOf = (w, h) => take(pool.masks, w, h, () => { const m = [0, 1, 2].map(() => new ImageData(w, h)); return { m, all: m.map(d => d.data) }; }), keepOf = (w, h) => take(pool.keep, w, h, () => { const img = new ImageData(w, h), info = new Float32Array(w * h * 2); return { img, info, all: [img.data, info] }; });
   function* steps(g, G, E) {
     const B = bits ||= bench(), [low, lowG] = B.low, [mask, maskG] = B.mask, [layer, layerG] = B.layer;
-    const { map, MAP, CH, TW, TH, scale } = E, LAND = E.land || LANDS.meadow, KIND = LAND.kinds, ROAD = LAND.path, S = LAND.whole ? Object.assign(shore(map, MAP, E.objects, E.dock), { bog: !!LAND.bog }) : DRY, Q = window.Water?.software ? 3 : 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
+    const { map, MAP, CH, TW, TH, scale } = E, LAND = E.land || LANDS.meadow, KIND = LAND.kinds, ROAD = LAND.path, S = LAND.whole ? Object.assign(shore(map, MAP, E.objects, E.dock), { bog: !!LAND.bog, barren: !!(LAND.frosty || LAND.dry) }) : DRY, Q = window.Water?.software ? 3 : 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
     // Per-tile inputs with a margin, so the field runs on across the chunk's edge exactly as the next chunk computes it.
     const road = (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && map.dirt[y * MAP + x], joins = (x, y) => {      // a road that stops just short of the town goes on until the stones begin
       if (E.paved(x, y)) return [1, 2, 3, 4].some(d => road(x + d, y) || road(x - d, y) || road(x, y + d) || road(x, y - d));
       for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let d = 1; d < 4; d++) if (E.paved(x + a * d, y + b * d)) { if (road(x - a, y - b) || road(x - a * 2, y - b * 2)) return true; break; } return false; };
-    const M = 4, N = CH + 2 * M, col = new Float32Array(N * N * 3), dirt = new Float32Array(N * N), sand = new Float32Array(N * N), soil = new Float32Array(N * N), field = new Float32Array(N * N);
+    const HARD = KIND.some(k => k > 6), classOf = (x, y) => E.cls ? E.cls(x, y) : map.gk ? map.gk[y * MAP + x] : 0;
+    const M = 4, N = CH + 2 * M, snow = HARD ? new Float32Array(N * N) : null, ice = HARD ? new Float32Array(N * N) : null, dune = HARD ? new Float32Array(N * N) : null, col = new Float32Array(N * N * 3), dirt = new Float32Array(N * N), sand = new Float32Array(N * N), soil = new Float32Array(N * N), field = new Float32Array(N * N);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const x = clamp(G.x0 + i - M, 0, MAP - 1), y = clamp(G.y0 + j - M, 0, MAP - 1), k = y * MAP + x, q = j * N + i; let cls = map.gk ? map.gk[k] : 0, land = !map.floor || map.floor[k];
-      let from = null; if (!land) { let best = 99; const R = E.fringe ? 6 : 2; for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const X = x + dx, Y = y + dy, d = dx * dx + dy * dy; if (d < best && X >= 0 && Y >= 0 && X < MAP && Y < MAP && map.floor[Y * MAP + X]) { best = d; from = [X, Y]; cls = map.gk ? map.gk[Y * MAP + X] : 0; } } }
+      const x = clamp(G.x0 + i - M, 0, MAP - 1), y = clamp(G.y0 + j - M, 0, MAP - 1), k = y * MAP + x, q = j * N + i; let cls = classOf(x, y), land = !map.floor || map.floor[k];
+      let from = null; if (!land) { let best = 99; const R = E.fringe ? 6 : 2; for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const X = x + dx, Y = y + dy, d = dx * dx + dy * dy; if (d < best && X >= 0 && Y >= 0 && X < MAP && Y < MAP && map.floor[Y * MAP + X]) { best = d; from = [X, Y]; cls = classOf(X, Y); } } }
       const T = LAND.tones[cls] || LAND.tones[0], kind = KIND[cls] || 0, m = clamp(map.tone[k] * .55 + noise(x * .085, y * .085) * .8 - .2); let c = [0, 1, 2].map(a => lerp(T[0][a], T[1][a], m));
       const nb = land ? E.blend(x, y) : E.fringe && from ? E.blend(from[0], from[1]) : null; if (nb) { const o = parse(nb.css); c = c.map((v, a) => lerp(v, o[a], nb.w * (E.mix || .28))); }      // the neighbour's own floor comes the rest of the way (look), and the turf grows out over it
-      col[q * 3] = c[0]; col[q * 3 + 1] = c[1]; col[q * 3 + 2] = c[2]; dirt[q] = !LAND.planks && (map.dirt[k] || joins(x, y)) ? 1 : 0; sand[q] = kind === 1 ? 1 : 0; soil[q] = kind === 2 || kind === 6 ? 1 : 0; field[q] = kind === 2 ? 1 : 0;
+      col[q * 3] = c[0]; col[q * 3 + 1] = c[1]; col[q * 3 + 2] = c[2]; dirt[q] = !LAND.planks && (map.dirt[k] || joins(x, y)) ? 1 : 0; sand[q] = kind === 1 || kind === 9 ? 1 : 0; if (HARD) { snow[q] = kind === 7 ? 1 : 0; ice[q] = kind === 8 ? 1 : 0; dune[q] = kind === 9 ? 1 : 0; } soil[q] = kind === 2 || kind === 6 ? 1 : 0; field[q] = kind === 2 ? 1 : 0;
     }
     const soft = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0, k = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = clamp(i + dx, 0, N - 1), Y = clamp(j + dy, 0, N - 1), w = dx && dy ? .7 : dx || dy ? 1 : 1.5; t += dirt[Y * N + X] * w; k += w; } soft[j * N + i] = t / k; }
     const near = E.fringe ? new Float32Array(N * N) : null; if (near) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 99; for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) { const x = G.x0 + i - M + dx, y = G.y0 + j - M + dy, z = dx * dx + dy * dy; if (z < t && x >= 0 && y >= 0 && x < MAP && y < MAP && map.floor[y * MAP + x]) t = z; } near[j * N + i] = Math.max(0, 1 - Math.sqrt(t) / 5.5); }
@@ -138,22 +163,30 @@
       let r = at(col, 3, 0), gg = at(col, 3, 1), bb = at(col, 3, 2); const sa = at(sand, 1, 0);
       const patch = soft4[c0 + 2] * wa + soft4[c0 + 5] * wb + soft4[c1 + 2] * wc + soft4[c1 + 5] * wd, warm = 1 + patch * .24 * (1 - sa * .75); r *= warm * (1 + patch * .13); gg *= warm; bb *= 1 - patch * .04;
       const plough = at(field, 1, 0); if (plough > .3) { const f2 = wy * 2 + (n3 - .5) * .18, z = f2 - Math.floor(f2), ridge = Math.sin(z * TAU) * .20 * smooth(.3, .7, plough); r *= 1 + ridge; gg *= 1 + ridge; bb *= 1 + ridge * .9; }
+      let white = 0; if (HARD) {
+        const sn = at(snow, 1, 0), ic = at(ice, 1, 0), du = at(dune, 1, 0);
+        if (sn > .01) {      // drifts, lit from the upper left: their far side is blue, and the wind has combed them
+          const h = (x, y) => noise(x * .26 + 3, y * .46 + 1) * 1.5 + noise(x * .8 + 7, y * 1.3) * .34, l = clamp((h(wx + .22, wy + .22) - h(wx - .22, wy - .22)) * .62, -.17, .13) * sn, comb = Math.sin(wx * 2.1 + wy * 7.4 + n2 * 7 + n1 * 9) * .016 * smooth(.42, .7, n2) * sn; r *= 1 + l * 1.25 + comb; gg *= 1 + l + comb; bb *= 1 + l * .55 + comb * .6; white = sn; }
+        if (ic > .01) {      // clear, dark in its depth, clouded in sheets, split by old cracks
+          const cloudy = smooth(.42, .72, n1 * .6 + n2 * .4), v1 = Math.abs(noise(wx * .33 + 60, wy * .33 + 8) + (n3 - .5) * .05 - .5), v2 = Math.abs(noise(wx * .9 + 20, wy * .9 + 31) - .5), crack = Math.max(smooth(.013, .003, v1), smooth(.012, .002, v2) * .55 * smooth(.5, .62, n2)), k2 = lerp(.80, 1.10, cloudy); r = lerp(r, r * k2 * .97, ic); gg = lerp(gg, gg * k2, ic); bb = lerp(bb, bb * lerp(.88, 1.04, cloudy), ic); const w2 = (crack * .62 + smooth(.05, .0, v1) * .12) * ic; r = lerp(r, 238, w2); gg = lerp(gg, 247, w2); bb = lerp(bb, 252, w2); white = Math.max(white, ic * .55); }
+        if (du > .01) {      // ripples: gentle on the windward side, steep and shaded behind
+          const f2 = wx * 1.15 + wy * 3.1 + n2 * 4.2 + n1 * 5, z = f2 - Math.floor(f2), rip = (z < .7 ? z / .7 : (1 - z) / .3) - .5, h = (x, y) => noise(x * .10 + 5, y * .17 + 2), big = clamp((h(wx + .5, wy + .5) - h(wx - .5, wy - .5)) * (LAND.dunes ? 1.9 : .9), -.16, .12), l = (rip * .085 * smooth(.30, .62, n1 + (n2 - .5) * .4) + big) * du; r *= 1 + l; gg *= 1 + l * 1.04; bb *= 1 + l * .9; } }
       const pw = at(soft, 1, 0) + (n3 - .5) * .22, pe = smooth(.455 - sa * .16, .515 + sa * .14, pw), s = S.any ? sdAt(S, wx, wy) : 12, isPond = S.any && s < 3 && pondAt(S, wx, wy); let grass = 1 - pe, pathW = pe, sandW = sa;
       if (pw > .34) { const e = Math.min(1, (pw - .34) / .115) * .16 * (1 - pe) * (1 - sa * .8); r *= 1 - e; gg *= 1 - e; bb *= 1 - e; }                     // grass thins and darkens on the verge
       if (pe > 0) { const worn = smooth(.55, 1, pw) * .75 + (n1 - .5) * .7, q = clamp(worn), e = 1 - .22 * (1 - smooth(.45, .72, pw)); r = lerp(r, lerp(ROAD[0][0], ROAD[1][0], q) * e, pe); gg = lerp(gg, lerp(ROAD[0][1], ROAD[1][1], q) * e, pe); bb = lerp(bb, lerp(ROAD[0][2], ROAD[1][2], q) * e, pe); }
       if (s < 1.6) {
         if (isPond) {      // trodden damp bank, then the bed: silt, weed, dark
           // turf ends in a lip with its own shade under it, then bare wet mud, then the silt you still see through the shallows
-          const lip = lipAt(wx, wy) + (n3 - .5) * .10, bare = smooth(lip + .03, lip - .02, s), cutS = smooth(lip - .14, lip - .02, s) * bare, m = .86 + n2 * .30; if (s > lip && s < lip + .5) { const dry = (lip + .5 - s) * .20; r *= 1 - dry * .7; gg *= 1 - dry; bb *= 1 - dry; }
-          r = lerp(r, 112 * m, bare); gg = lerp(gg, 94 * m, bare); bb = lerp(bb, 64 * m, bare); const k2 = 1 - cutS * .46; r *= k2; gg *= k2; bb *= k2; grass *= 1 - bare; pathW *= 1 - bare; pathW = Math.max(pathW, bare * .7);
-          if (s < .06) { const d = -s, q = smooth(.05, -.02, s), z = smooth(0, 2.1, d + (n2 - .5) * .7); r = lerp(r, lerp(92, 22, z), q); gg = lerp(gg, lerp(96, 66, z), q); bb = lerp(bb, lerp(66, 80, z), q); grass = 0; pathW = 0; }
+          const lip = lipAt(wx, wy) + (n3 - .5) * .10, bare = smooth(lip + .03, lip - .02, s), cutS = smooth(lip - .14, lip - .02, s) * bare, m = .86 + n2 * .30, BK = LAND.bank || [112, 94, 64]; white *= 1 - bare; if (s > lip && s < lip + .5) { const dry = (lip + .5 - s) * .20; r *= 1 - dry * .7; gg *= 1 - dry; bb *= 1 - dry; }
+          r = lerp(r, BK[0] * m, bare); gg = lerp(gg, BK[1] * m, bare); bb = lerp(bb, BK[2] * m, bare); const k2 = 1 - cutS * .46; r *= k2; gg *= k2; bb *= k2; grass *= 1 - bare; pathW *= 1 - bare; pathW = Math.max(pathW, bare * .7);
+          if (s < .06) { const d = -s, q = smooth(.05, -.02, s), z = smooth(0, 2.1, d + (n2 - .5) * .7); const BD = LAND.bank ? [BK[0] * .82, BK[1] * .88, BK[2] * .90] : [92, 96, 66]; r = lerp(r, lerp(BD[0], 22, z), q); gg = lerp(gg, lerp(BD[1], 66, z), q); bb = lerp(bb, lerp(BD[2], 80, z), q); grass = 0; pathW = 0; }
         } else {           // beach: dry sand, wet sand, shallows over sand, blue water
           const turfEnd = 1.18 + (n1 - .5) * 1.5 + (n2 - .5) * .9 + (n3 - .5) * .7, beach = smooth(turfEnd + .16, turfEnd - .16, s), dune = Math.sin((wx * 1.9 + wy * 6.1 + n2 * 5 + n1 * 9)) * .022 * beach * smooth(.55, .95, s) * smooth(.35, .6, n1); r = lerp(r, 226 + n2 * 14, beach); gg = lerp(gg, 205 + n2 * 14, beach); bb = lerp(bb, 154 + n2 * 14, beach); r *= 1 + dune; gg *= 1 + dune; bb *= 1 + dune; grass *= 1 - beach; pathW *= 1 - beach; sandW = Math.max(sandW, beach);
           const wet = smooth(.55, .1, s + (n2 - .5) * .2); r *= 1 - wet * .22; gg *= 1 - wet * .22; bb *= 1 - wet * .16;
           if (s < .1) { const d = -s, q = smooth(.1, -.3, s), z = smooth(0, 4.5, d), y2 = smooth(3, 13, d); r = lerp(r, lerp(lerp(186, 48, z), 22, y2), q); gg = lerp(gg, lerp(lerp(192, 134, z), 60, y2), q); bb = lerp(bb, lerp(lerp(152, 158, z), 82, y2), q); sandW *= 1 - q; grass = 0; }
         }
       }
-      const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; const nr = near ? at(near, 1, 0) : 1, al = near ? smooth(.0, .17, nr - .60 + (n2 - .5) * 1.5 + (n1 - .5) * .7 + (n3 - .5) * .5 - smooth(.34, .04, nr) * 1.2) : 1; D[o + 3] = al * 255; const so = at(soil, 1, 0), gA = grass * (1 - sandW) * (1 - so); grassM.data[o + 3] = gA * al * 255; dirtM.data[o + 3] = Math.max(pathW, so * grass) * al * 255; sandM.data[o + 3] = sandW * al * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
+      const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; const nr = near ? at(near, 1, 0) : 1, al = near ? smooth(.0, .17, nr - .60 + (n2 - .5) * 1.5 + (n1 - .5) * .7 + (n3 - .5) * .5 - smooth(.34, .04, nr) * 1.2) : 1; D[o + 3] = al * 255; const so = at(soil, 1, 0), gA = grass * (1 - sandW) * (1 - so) * (1 - Math.min(1, white * 1.6)); if (LAND.frosty) sandW = Math.max(0, white * (1 - pathW * .6)); grassM.data[o + 3] = gA * al * 255; dirtM.data[o + 3] = Math.max(pathW, so * grass) * al * 255; sandM.data[o + 3] = sandW * al * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
     } }
     yield;
     if (low.width !== w || low.height !== h) { low.width = mask.width = w; low.height = mask.height = h; } lowG.putImageData(img, 0, 0);
@@ -161,7 +194,7 @@
     g.save(); g.beginPath(); { const A = P(G.x0, G.y0), B = P(x1, G.y0), C = P(x1, y1), F = P(G.x0, y1); g.moveTo(A[0], A[1] - e); g.lineTo(B[0] + e * 2, B[1]); g.lineTo(C[0], C[1] + e); g.lineTo(F[0] - e * 2, F[1]); g.closePath(); g.clip(); }
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low'; g.drawImage(low, 0, 0, w * Q, h * Q);
     const lw = Math.ceil(G.w * scale), lh = Math.ceil(G.h * scale); if (layer.width !== lw || layer.height !== lh) { layer.width = lw; layer.height = lh; }
-    for (const [name, m] of [['grass', grassM], ['dirt', dirtM], ['sand', sandM]]) {
+    for (const [name, m] of [[LAND.neutral ? 'blades' : 'grass', grassM], ['dirt', dirtM], [LAND.frosty ? 'snow' : 'sand', sandM]]) {
       let any = false; for (let i = 3; i < m.data.length; i += 64) if (m.data[i]) { any = true; break; } if (!any) continue;
       maskG.putImageData(m, 0, 0); const q = layerG, bc = brush(name); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, lw, lh);
       const ox = -(((G.ox % 512) + 512) % 512), oy = -(((G.oy % 512) + 512) % 512); q.setTransform(scale, 0, 0, scale, 0, 0); for (let yy = oy; yy < G.h; yy += 512) for (let xx = ox; xx < G.w; xx += 512) q.drawImage(bc, xx, yy, 512, 512);
@@ -214,7 +247,7 @@
     const { map, MAP, CH, TW, TH } = E, tufts = [[], [], [], []], tall = [], wrack = [], blossoms = [], stones = [], leaves = [];
     for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {
       if (!tx && ty % 3 === 2) yield;
-      const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP || map.floor && !map.floor[y * MAP + x] && !E.fringe || E.fringe && map.floor[y * MAP + x] || E.paved(x, y)) continue; const cls = F.LAND.kinds[map.gk ? map.gk[y * MAP + x] : 0] || 0, r = rngf(x * 7919 + y * 104729);
+      const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP || map.floor && !map.floor[y * MAP + x] && !E.fringe || E.fringe && map.floor[y * MAP + x] || E.paved(x, y)) continue; const cls = F.LAND.kinds[E.cls ? E.cls(x, y) : map.gk ? map.gk[y * MAP + x] : 0] || 0, r = rngf(x * 7919 + y * 104729);
       for (const q of E.litter(x, y)) for (let i = 0; i < 9; i++) { const a = r() * TAU, z = Math.sqrt(r()) * 1.9, wx = q.x + .5 + Math.cos(a) * z, wy = q.y + Math.sin(a) * z; if (Math.floor(wx) !== x || Math.floor(wy) !== y) continue; leaves.push([(wx - wy) * TW / 2 - G.ox, (wx + wy) * TH / 2 - G.oy, r() * 3, q.pal[r() * q.pal.length | 0], 2 + r() * 1.6]); }
       if (cls === 4 && F.LAND.blossoms) for (let i = 0; i < 3; i++) { const wx = x + r(), wy = y + r(); leaves.push([(wx - wy) * TW / 2 - G.ox, (wx + wy) * TH / 2 - G.oy, r() * 3, ['#7d6a3a', '#5d5230', '#94803f', '#4c6a34'][r() * 4 | 0], 1.7 + r() * 1.5]); }
       if (cls === 2) { for (let m = Math.ceil(y * 2 - .25); (m + .25) / 2 < y + 1; m++) for (let i = 0; i < 5; i++) { const wx = x + (i + r()) / 5, wy = (m + .25) / 2 + (r() - .5) * .05, px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy; if (r() < .30 + noise(wx * .12, wy * .12) * .8) tufts[0].push([px, py, 4.5 + r() * 4, [104 + r() * 24, 148 + r() * 20, 66], r()]); else if (r() < .4) stones.push([px + r() * 9, py + 5, 1 + r() * 1.8, .7]); } }      // young crop in rows along the ridges
@@ -222,12 +255,12 @@
         const wx = x + r(), wy = y + r(), px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy, k = r(), o = (clamp(py / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)), s = F.info[o * 2 + 1], pw = F.info[o * 2]; if (pw > .34) continue; const stand = noise(wx * .22 + 70, wy * .22 + 9);
         if (coast && Math.abs(s - .74 - (noise(wx * .5, wy * .5 + 40) - .5) * .5) < .07) { if (k < .75) wrack.push([px, py, r() * TAU, 2.5 + r() * 5, r()]); }
         else if (s > .95 && stand > (cls === 1 ? .655 : .50) && k < .55 && (cls === 1 || s < 2.1)) tall.push([px, py, 11 + r() * 11, [150 + k * 40, 158 + k * 36, 92], r(), 1]); } }
-      const lush = noise(x * .21 + 4, y * .21), n = F.LAND.bare || cls === 1 ? 0 : cls === 2 ? 0 : cls === 6 ? 2 : 2 + lush * lush * 12;
+      const lush = noise(x * .21 + 4, y * .21), n = F.LAND.bare || cls === 1 || cls > 6 ? 0 : cls === 2 ? 0 : cls === 6 ? 2 : 2 + lush * lush * 12;
       for (let i = 0; i < n + 9; i++) {
         const wx = x + r(), wy = y + r(), px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy, q = (clamp(py / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)), pw = F.info[q * 2], s = F.info[q * 2 + 1], k = r(), o = q * 4, c = [F.D[o], F.D[o + 1], F.D[o + 2]];
         if (F.D[o + 3] < (E.fringe ? 90 + k * 150 : 1)) continue;
         const wetEdge = s > .14 && s < .75, verge = pw > .36 && pw < .50 || wetEdge;
-        if (F.LAND.bare) { if (k < .10) stones.push([px, py, 1.6 + r() * r() * 6, r(), c]); continue; }
+        if (F.LAND.bare || cls > 6) { if (k < (cls === 8 || cls === 7 ? .012 : cls === 9 ? .03 : .10)) stones.push([px, py, 1.6 + r() * r() * 6, r(), c]); continue; }
         if (i >= n && !verge) { if (pw > .55 && k < .30 && s > .5) stones.push([px, py, 1.4 + r() * 2.6, r()]); continue; }
         if (pw > .50 || s < .30 || cls === 1) { if (cls === 1 && s > .5 && k < .05) stones.push([px, py, 1.2 + r() * 2.4, r()]); continue; }
         if (c[0] > 176 && c[2] > 112 && cls !== 1 && k < .85) continue;      // bare sand between turf and tide
@@ -236,7 +269,7 @@
         if (F.LAND.blossoms && !verge && cls !== 2 && cls !== 6) { const bloom = noise(wx * .11 + 20, wy * .11 + 7); if (bloom > .60 && r() < (bloom - .58) * 3.4) blossoms.push([px + (r() - .5) * 10, py, size, Math.floor(noise(wx * .045 + 31, wy * .045) * 9.99) % 5, r()]); }
       }
     }
-    yield; if (E.shoreline.ponds) for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {      // long grass leaning over the lip, stones in the mud under it
+    yield; if (E.shoreline.ponds && !F.LAND.frosty && !F.LAND.dry) for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {      // long grass leaning over the lip, stones in the mud under it
       const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP) continue; const s0 = sdAt(E.shoreline, x + .5, y + .5); if (Math.abs(s0) > 1.4 || !pondAt(E.shoreline, x + .5, y + .5)) continue; const r = rngf(x * 5077 + y * 90001 + 5);
       for (let i = 0; i < 44; i++) { const wx = x + r(), wy = y + r(), e = sdAt(E.shoreline, wx, wy) - lipAt(wx, wy), px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy, k = r(), q = (clamp((py - 9) / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)) * 4;
         if (e > -.03 && e < .15 && k < .34 + noise(wx * .5, wy * .5) * .7 && F.D[q + 3]) tufts[1].push([px, py + 1, 8 + r() * 8, [84 + k * 26, 124 + k * 22, 56], r()]); else if (e > -.36 && e < -.06 && k < .05) stones.push([px, py, 2.4 + r() * r() * 7, r()]); }
@@ -265,7 +298,7 @@
   // Reeds in the shallows and lily pads off them, in stands with open bank between, clear of the marked fishing spots.
   const greens = new WeakMap();
   function waterside(S, spots) {
-    let w = greens.get(S); if (w) return w; w = { reeds: [], pads: [] }; if (S.ponds) for (let j = 2; j < S.n - 2; j++) for (let i = 2; i < S.n - 2; i++) {
+    let w = greens.get(S); if (w) return w; w = { reeds: [], pads: [] }; if (S.ponds && !S.barren) for (let j = 2; j < S.n - 2; j++) for (let i = 2; i < S.n - 2; i++) {
       if (!S.pond[j * S.n + i]) continue; const d0 = S.sd[j * S.n + i]; if (d0 > .3 || d0 < -2.6) continue; const r = rngf(i * 7331 + j * 1777), x = (i + r()) / SD, y = (j + r()) / SD, d = sdAt(S, x, y); if (spots?.some(p => Math.hypot(p.x - x, p.y - y) < 3 || p.shore && Math.hypot(p.shore.x - x, p.shore.y - y) < 2.6)) continue;
       const stand = noise(x * .24 + 40, y * .24 + 3); if (d < .04 && d > -.85 + (.62 - stand) * 2 && stand > .545 && r() < .62) w.reeds.push({ x, y, v: r() * 8 | 0, flip: r() < .5 });
       else if (d < -.5 && d > -2.6) for (let e = 0; e < 2; e++) { const X = x + (r() - .5) * .5, Y = y + (r() - .5) * .5, z = noise(X * .19 + 11, Y * .19 + 60); if (z > .60 && r() < (z - .57) * 9) w.pads.push({ x: X, y: Y, r: 5.5 + r() * 7.5, a: r() * TAU, k: r(), n: r() < .11 }); } }
@@ -293,5 +326,5 @@
   }
   function repace() { if (tier && chances > 0) { chances--; tier--; } since = performance.now(); seen = slow = slower = 0; best = 99; }
 
-  window.Landscape = { steps, pace, repace, get tier() { return tier; }, set tier(v) { tier = v; }, look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, land, paints: z => !!LANDS[z?.theme]?.whole && !!z.shapeFloor, grounds: z => !!LANDS[z?.theme] && !!z.shapeFloor };
+  window.Landscape = { steps, pace, repace, get tier() { return tier; }, set tier(v) { tier = v; }, look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, land, paints: z => !!LANDS[z?.theme]?.whole && !!z.shapeFloor, grounds: z => !!LANDS[z?.theme] && !!z.shapeFloor, of: t => LANDS[t] };
 })();

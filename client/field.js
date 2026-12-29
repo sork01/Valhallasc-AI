@@ -394,6 +394,32 @@
   // Outside the outline: coast is water; past a border you can cross (a seam) the neighbouring zone's own ground carries on;
   // past a border with only gates, the neighbour's ground behind a low rim; outer land a rocky rim. Beyond the band the backdrop shows.
   const SEA_S = 46, SEA_L = 16, SEA_COLOR = `hsl(200, ${SEA_S}%, ${SEA_L}%)`;   // open water beyond the shallows of a shaped zone
+  const backdrop = () => zdef.theme === 'ember' || zdef.theme === 'city' ? '#0c0605' : zdef.theme === 'heartwood' ? '#140d07' : zdef.theme === 'deep' || zdef.theme === 'nacre' ? '#071018' : SEA_COLOR;      // what fills the screen past the last tile
+  // The country past a border, painted like ours: the neighbour's own ground in its own colours, boulders where there is no way across,
+  // and mist that takes it all into the backdrop before the last tile.
+  function* outland(g, G, cells) {
+    const by = new Map(), rim = [], far = [];
+    for (const [x, y, i, px, py, own] of cells) {
+      if (own || !map.edge?.[i] || map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)) continue; const code = map.edge[i], c = String.fromCharCode(code), d = map.edgeDist[i]; let theme = zdef.theme, open = false;
+      if (c >= 'A' && c <= 'Z') {
+        const nb = (zdef.shape?.neighbours || [])[code - 65], seam = map.seamBy?.[nb]; theme = ZONES[nb]?.theme || 'ember'; if (seam && ctxs.has(nb) || map.vregs?.some(R => R.to === nb && inPoly(R.other, x + .5, y + .5))) continue;
+        if (seam) stand_in.add(nb); open = zdef.portals.some(p => p.seam && p.to === nb);
+      } else if (c !== 'l') continue;
+      if (!Landscape.of(theme)) theme = Landscape.of(zdef.theme) ? zdef.theme : 'meadow'; if (!by.has(theme)) by.set(theme, []); by.get(theme).push([px, py]);
+      if (!open && d <= 2 && hash2(x, y, 9) < (d === 1 ? .62 : .30)) rim.push([px + (hash2(x, y, 4) - .5) * 26, py + TH / 2 + (hash2(x, y, 5) - .5) * 12, x, y, theme]);
+    }
+    if (!by.size) return;
+    for (const [theme, list] of by) {
+      const land = Landscape.land(theme, flatLook(theme)); if (!land?.tones) continue; g.save(); g.beginPath(); for (const [px, py] of list) { g.moveTo(px, py - .8); g.lineTo(px + TW / 2 + 1.6, py + TH / 2); g.lineTo(px, py + TH + .8); g.lineTo(px - TW / 2 - 1.6, py + TH / 2); g.closePath(); } g.clip();
+      yield* Landscape.steps(g, G, { map: { tone: map.tone, dirt: NO_ROADS(MAP), floor: null, gk: null, edge: null }, MAP, CH, TW, TH, scale: chunkScale, objects: [], litter: () => [], still: null, blend: () => null, land: { ...land, whole: false }, mix: 0, shade: null, paved: () => false }); g.restore();
+    }
+    rim.sort((a, b) => a[1] - b[1]); for (const [px, py, x, y, theme] of rim) { const st = Flora.stone([26, 34, 22, 42][hash2(x, y, 6) * 4 | 0], hash2(x, y, 7) * 6 | 0, theme === 'ember' || theme === 'emberwake' ? 'ash' : theme === 'moonspore' ? 'moon' : undefined); g.fillStyle = 'rgba(16,26,30,.30)'; g.beginPath(); g.ellipse(px + st.w * .16, py, st.w * .52, st.w * .20, 0, 0, 6.283); g.fill(); g.drawImage(st.c, px + st.x, py + st.y, st.w, st.h); }
+    // (the mist of the tiles around this chunk reaches into it: without them every chunk's edge showed)
+    for (let y = G.y0 - 3; y < G.y0 + CH + 3; y++) for (let x = G.x0 - 3; x < G.x0 + CH + 3; x++) { const inside = x >= 0 && y >= 0 && x < MAP && y < MAP, i = y * MAP + x, c = inside ? map.edge[i] : 0, d = c ? map.edgeDist[i] : 99; if (inside && (map.floor[i] || map.nbFloor?.[i] || c === 99) || d < 6) continue; far.push([(x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy + TH / 2, Math.min(d, 14)]); }
+    if (far.length) { g.save(); g.beginPath(); { const P = (x, y) => [(x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy], a = P(G.x0, G.y0), b = P(G.x0 + CH, G.y0), c = P(G.x0 + CH, G.y0 + CH), d = P(G.x0, G.y0 + CH); g.moveTo(a[0], a[1] - 1); g.lineTo(b[0] + 2, b[1]); g.lineTo(c[0], c[1] + 1); g.lineTo(d[0] - 2, d[1]); g.closePath(); g.clip(); } const col = backdrop(), [, H, S0, L] = /hsl\(([\d.]+), ([\d.]+)%, ([\d.]+)%\)/.exec(col) || [], tint = a => H ? `hsla(${H},${S0}%,${L}%,${a})` : col + Math.round(a * 255).toString(16).padStart(2, '0');
+      for (const [px, py, d] of far) { const a = d > 12 ? 1 : Math.min(1, ((d - 5) / 7) ** 1.6 * .62), q = g.createRadialGradient(0, 0, 4, 0, 0, TW * 1.1); q.addColorStop(0, tint(a)); q.addColorStop(d > 12 ? .62 : .35, tint(a * .8)); q.addColorStop(1, tint(0)); g.save(); g.translate(px, py); g.scale(1, .5); g.fillStyle = q; g.fillRect(-TW * 1.1, -TW * 1.1, TW * 2.2, TW * 2.2); g.restore(); } g.restore(); }
+  }
+  const noRoads = new Map(), NO_ROADS = n => { if (!noRoads.has(n)) noRoads.set(n, new Uint8Array(n * n)); return noRoads.get(n); };
   function outsideTile(g, px, py, code, x, y, tone, alt, ember, d) {
     const c = String.fromCharCode(code), h = hash2(x, y, 9), e = .7;
     const flat = col => { g.fillStyle = col; g.beginPath(); g.moveTo(px, py - e); g.lineTo(px + TW / 2 + e, py + TH / 2); g.lineTo(px, py + TH + e); g.lineTo(px - TW / 2 - e, py + TH / 2); g.closePath(); g.fill(); };
@@ -856,20 +882,21 @@
   // Painted ground (landscape.js): it owns this zone's land and its coast; border walls and a neighbour's floor keep their own tiles.
   const REACH = []; for (let b = -5; b <= 5; b++) for (let a = -5; a <= 5; a++) if (a * a + b * b < 28) REACH.push([a, b]);
   // Where a town has a stone floor: all of it, or in a village on grass (Sunward Vale, as in City.stoneTile) only the round common.
-  const stoneIn = (c, x, y) => zdef.theme === 'sunward' ? Math.hypot(x + .5 - c.plaza.x, y + .5 - c.plaza.y) < c.radius : x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1;
+  const stoneIn = (c, x, y) => Landscape.of(zdef.theme)?.common ? Math.hypot(x + .5 - c.plaza.x, y + .5 - c.plaza.y) < c.radius : x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1;
   function* landSteps(g, G, ch) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (q, px, py, e) => { q.moveTo(px, py - e); q.lineTo(px + TW / 2 + e * 2, py + TH / 2); q.lineTo(px, py + TH + e); q.lineTo(px - TW / 2 - e * 2, py + TH / 2); q.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
-    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; const yards = [hub, ...(zdef.theme === 'ember' || zdef.theme === 'moonspore' ? zdef.camps || [] : [])].filter(Boolean); ch.plain = all && !yards.some(h => cells.some(([x, y]) => x + 1 >= h.x0 && x <= h.x1 && y + 1 >= h.y0 && y <= h.y1));      // yards: the settlements that stand on laid stone
+    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; const yards = [hub, ...(zdef.theme === 'ember' || zdef.theme === 'moonspore' || Landscape.of(zdef.theme)?.camps ? zdef.camps || [] : [])].filter(Boolean); ch.plain = all && !yards.some(h => cells.some(([x, y]) => x + 1 >= h.x0 && x <= h.x1 && y + 1 >= h.y0 && y <= h.y1));      // yards: the settlements that stand on laid stone
     let E = null, fringe = null; if (cells.some(c => c[5])) {
       g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(g, c[3], c[4], .8); g.clip(); }
-      yield* Landscape.steps(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S, from, part, l, r) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale, from, part, l, r) : null, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), mix: landscaped() ? .28 : 1, shade: landscaped() ? shadeInto : null, paved: (x, y) => { if (zdef.theme === 'city') return false; const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && stoneIn(c, x, y); } }); g.restore();
+      yield* Landscape.steps(g, G, E = { map, MAP, CH, TW, TH, cls: zdef.theme === 'yearwheel' ? seasonClass : null, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S, from, part, l, r) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale, from, part, l, r) : null, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), mix: landscaped() ? .28 : 1, shade: landscaped() ? shadeInto : null, paved: (x, y) => { if (zdef.theme === 'city') return false; const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && stoneIn(c, x, y); } }); g.restore();
     }
     const before = stand_in; stand_in = new Set(); for (const [x, y, i, px, py, own] of cells) {
       if (map.nbFloor?.[i] && !ctxs.has(map.nbFloor[i] - 1)) stand_in.add(map.nbFloor[i] - 1);      // painted again once that neighbour can show its own floor
-      if (own) continue;
+      if (own) continue; const past = map.edge?.[i]; if (window.Flora && (past >= 65 && past <= 90 || past === 108)) continue;      // (painted below, by outland)
       if (map.edge?.[i] && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1))) outsideTile(g, px, py, map.edge[i], x, y, map.tone[i], ((x + y) & 1) ? 1.4 : -1.4, false, map.edgeDist[i]);
     }
+    if (window.Flora) yield* outland(g, G, cells);
     if (stand_in.size) ch.standIn = [...stand_in]; stand_in = before; yield;
     const setts = zdef.theme !== 'fen' && zdef.theme !== 'city', inTown = (x, y) => setts && yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1);
     if ((!landscaped() || Landscape.land(zdef.theme).planks) && E) { if (zdef.theme === 'city') Landscape.pave(g, G, { ...E, trees: [] }, cells.filter(c => c[5] && map.dirt[c[2]] === 1).map(c => [c[3], c[4]]), { plaza: { x: -99, y: -99 }, radius: 0 }); renderChunk(0, 0, { g, G, paved: inTown }); }      // this zone's own small things lie on the painted ground
@@ -878,7 +905,7 @@
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
     if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && REACH.some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
       fringe = document.createElement('canvas'); fringe.width = Math.ceil(G.w * chunkScale); fringe.height = Math.ceil(G.h * chunkScale); const f = fringe.getContext('2d'); f.scale(chunkScale, chunkScale);
-      f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(f, c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, land: Landscape.land(zdef.theme), paved: () => false, fringe: true });
+      f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(f, c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, cls: zdef.theme === 'yearwheel' ? seasonClass : null, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), paved: () => false, fringe: true });
       f.globalCompositeOperation = 'destination-out'; f.beginPath(); for (const c of cells) if (map.floor[c[2]]) tile(f, c[3], c[4], -1); f.fill();
       // (the joints between two floor tiles go too: left standing, they drew a net of unshaded grass across every shadow near a border)
       f.lineWidth = 3.2; f.beginPath(); for (const [x, y, i, px, py] of cells) if (map.floor[i]) { if (x + 1 < MAP && map.floor[i + 1]) { f.moveTo(px + TW / 2, py + TH / 2); f.lineTo(px, py + TH); } if (y + 1 < MAP && map.floor[i + MAP]) { f.moveTo(px - TW / 2, py + TH / 2); f.lineTo(px, py + TH); } if (x > 0 && map.floor[i - 1]) { f.moveTo(px, py); f.lineTo(px - TW / 2, py + TH / 2); } if (y > 0 && map.floor[i - MAP]) { f.moveTo(px, py); f.lineTo(px + TW / 2, py + TH / 2); } } f.stroke();
@@ -940,9 +967,24 @@
     for (let y = oy; y < VH; y += H) for (let x = ox; x < VW; x += W) if (x + W > 0 && y + H > 0) g.drawImage(cloudCv, x, y, W, H); g.restore();
   }
   const landscaped = () => !!window.Landscape?.paints(zdef), painted = () => !!window.Landscape?.grounds(zdef);      // everything painted, or at least the ground
+  // The Yearwheel has a season to each quarter instead of ground classes.
+  const seasonClass = (x, y) => yearSeason(x, y) + 1;
+  const own = (fn, road, base) => (k, tone, dirt) => dirt ? road(tone) : k ? fn(k, tone, 0) : base(tone), viaClass = theme => (k, tone, dirt) => classLook(theme, k, tone, dirt, 0);
+  const LOOKS = {
+    frost: own((k, t) => frostGround(k, t, 0), t => groundOf('frost', t, 1, 0), t => groundOf('frost', t, 0, 0)),
+    wyrd: own((k, t) => wyrdClassGround(k, t, 0), t => `hsl(${32 + t * 6}, 30%, ${38 + t * 6}%)`, t => `hsl(${26 + t * 10}, ${40 + t * 6}%, ${24 + t * 8}%)`),
+    astral: own((k, t) => astralClassGround(k, t, 0), t => `hsl(${43 + t * 9}, 33%, ${34 + t * 9}%)`, t => `hsl(${158 + t * 42}, ${32 + t * 14}%, ${27 + t * 12}%)`),
+    prismwaste: own((k, t) => prismClassGround(k, t, 0), t => `hsl(${34 + t * 8}, 38%, ${54 + t * 8}%)`, t => `hsl(${32 + t * 14}, ${27 + t * 12}%, ${43 + t * 13}%)`),
+    orrery: own((k, t) => orreryClassGround(k, t, 0), t => `hsl(${34 + t * 7}, 19%, ${43 + t * 8}%)`, t => `hsl(${232 + t * 13}, ${17 + t * 9}%, ${20 + t * 10}%)`),
+    stormglass: own((k, t) => stormClassGround(k, t, 0), t => `hsl(${182 + t * 13}, 20%, ${52 + t * 8}%)`, t => `hsl(${212 + t * 15}, ${20 + t * 10}%, ${17 + t * 9}%)`),
+    ribbonwild: own((k, t) => ribbonClassGround(k, t, 0), t => `hsl(${43 + t * 8}, 60%, ${70 + t * 5}%)`, t => `hsl(${103 + t * 12}, ${47 + t * 8}%, ${44 + t * 8}%)`),
+    yearwheel: (k, t, dirt) => dirt ? `hsl(${40 + t * 8}, 40%, ${62 + t * 8}%)` : [null, `hsl(${104 + t * 11}, ${40 + t * 7}%, ${40 + t * 10}%)`, `hsl(${72 + t * 11}, ${50 + t * 7}%, ${46 + t * 10}%)`, `hsl(${32 + t * 11}, ${50 + t * 7}%, ${42 + t * 10}%)`, `hsl(${200 + t * 8}, ${30 + t * 7}%, ${84 + t * 8}%)`][k || 1] || '#7c9a55',
+    emberwake: (k, t, dirt) => EmberwakeArt.ground(0, 0, t, 0, zdef, dirt, k),
+    ...Object.fromEntries(['worldtree', 'tanglecrown', 'lapiserg', 'cairnspine', 'frostwake'].map(t => [t, viaClass(t)])),
+  };
   // The zone's own flat colour of a ground class, for a land that takes its tones from it.
   const flatLook = theme => (k, tone, dirt) => theme === 'ember' ? (dirt ? `hsl(${22 + tone * 8}, ${20 + tone * 8}%, ${30 + tone * 8}%)` : k ? emberGround(k, tone, 0) : groundOf('ember', tone, 0, 0)) : theme === 'city' ? (dirt ? '#b9ab90' : `hsl(${92 + tone * 14}, ${40 + tone * 4}%, ${35 + tone * 9}%)`) : theme === 'fen' ? (dirt || !k ? groundOf('fen', tone, dirt, 0) : fenGround(k, tone, 0))
-    : dirt ? `hsl(${151 + tone * 9}, 18%, ${35 + tone * 9}%)` : `hsl(${177 + tone * 20}, ${25 + tone * 12}%, ${19 + tone * 10}%)`;
+    : LOOKS[theme] ? LOOKS[theme](k, tone, dirt) : dirt ? `hsl(${151 + tone * 9}, 18%, ${35 + tone * 9}%)` : `hsl(${177 + tone * 20}, ${25 + tone * 12}%, ${19 + tone * 10}%)`;
   // The shade of the plants and stones that stand in or near a chunk, into its one shade layer.
   function* shadeInto(q, G) {
     let n = 0; const set = spriteSet(); q.fillStyle = '#000';
@@ -4986,7 +5028,7 @@
     g.globalAlpha = 1;
   }
   function drawSky(g, t) {
-    if (zdef.shapeFloor) { g.fillStyle = zdef.theme === 'ember' || zdef.theme === 'city' ? '#0c0605' : zdef.theme === 'heartwood' ? '#140d07' : zdef.theme === 'deep' || zdef.theme === 'nacre' ? '#071018' : SEA_COLOR; g.fillRect(0, 0, VW, VH); return; }   // beyond the drawn shallows (and the grid) lies open sea
+    if (zdef.shapeFloor) { g.fillStyle = backdrop(); g.fillRect(0, 0, VW, VH); return; }   // beyond the drawn shallows (and the grid) lies open sea
     if (zdef.theme === 'arena') { g.fillStyle = '#191723'; g.fillRect(0, 0, VW, VH); return; }
     if (zdef.theme === 'emberwake') { EmberwakeArt.background(g,VW,VH,t); return; }
     if (zdef.theme === 'chained_forge') { const [cx,cy]=camS(); ChainedForgeArt.background(g,VW,VH,t,zdef,cx,cy,TW,TH); return; }
@@ -5312,7 +5354,7 @@
       City.animateObject(g, o, sx, sy, t);
     }
     if (zdef.dock) window.MeadowDock?.draw(g, zdef, w2s, t, landscaped() ? (x, y) => Landscape.sdAt(Landscape.shore(map, MAP, objects, zdef.dock), x, y) < -.2 : null);      // Greenmeadow's landing pier and its ship (meadowdock.js)
-    if (zone === 0 && !landscaped() || zdef.theme === 'fen' && !landscaped() || zdef.theme === 'wyrd' || zdef.theme === 'sunward' && !landscaped() || zdef.theme === 'frost' || !landscaped() && window.FISHING_WATERS?.[zone]?.ponds) drawWater(g, t);
+    if (zone === 0 && !landscaped() || zdef.theme === 'fen' && !landscaped() || !landscaped() && zdef.theme === 'wyrd' || zdef.theme === 'sunward' && !landscaped() || !landscaped() && zdef.theme === 'frost' || !landscaped() && window.FISHING_WATERS?.[zone]?.ponds) drawWater(g, t);
     if (map.ghostWater?.length && !(L => L && L.def !== zdef)(landView())) drawWater(g, t, true);      // (a landscaped neighbour's ponds are painted in its ground)
     window.Enchanting?.drawFields(g, enchantFields, w2s, TW, TH, VW, VH);
     drawFishing(g, true);      // rich markers must be above the painted water, below people

@@ -9,8 +9,9 @@
     const inner=a.halfWidth||4.5,outer=inner+1.2,X=(outer+1.4)*44+8,up=330+outer*22,down=outer*22+50,k=1.5,c=document.createElement('canvas'),M=Wilds.mat;c.width=Math.ceil(X*2*k);c.height=Math.ceil((up+down)*k);const g=c.getContext('2d');g.setTransform(k,0,0,k,X*k,up*k);
     const P=(u,v,h=0)=>City.kit.iso(a.vertical?v:u,a.vertical?u:v,h),point=(q,out,v)=>P(Math.cos(q)*(out?outer:inner),v,108+Math.sin(q)*(out?192:148));
     if(!a.towers)for(const side of [-1,1]){const [x,y]=P(side*(inner+.6),0);g.save();g.translate(x,y);City.kit.block(g,a.vertical?1.8:1.2,a.vertical?1.2:1.8,108,'#d9d1ba','#cbc2a8','#9d9680',0,15,30);g.restore();}
-    const N=22;for(const surface of ['inner','roof','front'])for(let i=0;i<N;i++){const p=Math.PI*i/N,q=Math.PI*(i+1)/N;
-      if(surface==='front'){M.dressed(g,M.face(point(p,true,.9),point(q,true,.9),point(q,false,.9),point(p,false,.9)),'#cdc4aa');continue;}
+    const N=21;      // odd, so that a keystone closes the crown
+    for(const surface of ['inner','roof','front'])for(let i=0;i<N;i++){const p=Math.PI*i/N,q=Math.PI*(i+1)/N;
+      if(surface==='front'){M.dressed(g,M.face(point(p,true,.9),point(q,true,.9),point(q,false,.9),point(p,false,.9)),i===10?'#e9e2cd':'#ddd5bd');continue;}
       const out=surface==='roof',cut=(i%2?[-.9,-.2,.9]:[-.9,.3,.9]);for(let j=0;j<2;j++)M.dressed(g,M.face(point(p,out,cut[j]),point(q,out,cut[j]),point(q,out,cut[j+1]),point(p,out,cut[j+1])),out?'#dad3bc':'#8d8571');}
     const s={c,x:-X,y:-up,w:c.width/k,h:c.height/k};laid.set(key,s);return s;
   }
