@@ -88,7 +88,7 @@ void main() {
   if (d < -1.2) discard;
   o = sh.g > .5 ? pondWater(s, w, d) : seaWater(s, w, d);
 }`;
-  let cv = null, gl = null, prog = null, U = null, failed = false, nzTex, shoreTex, reflTex, software = false, shoreOf = null, rc = null, rg = null;
+  let cv = null, gl = null, prog = null, U = null, failed = false, nzTex, shoreTex, reflTex, software = false, known = false, restTimer = 0, shoreOf = null, rc = null, rg = null;
   function init() {
     cv = document.createElement('canvas'); gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
     if (!gl) return false;
@@ -101,7 +101,7 @@ void main() {
     const tex = (unit, wrap) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); return x; };
     shoreTex = tex(0, gl.CLAMP_TO_EDGE); nzTex = tex(1, gl.REPEAT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, S, S, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); reflTex = tex(2, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     gl.uniform1i(U.shore, 0); gl.uniform1i(U.nz, 1); gl.uniform1i(U.refl, 2); gl.disable(gl.BLEND);
-    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; cv = null; shoreOf = null; });
+    const mine = cv; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (cv !== mine) return; gl = null; cv = null; shoreOf = null; });
     return true;
   }
   function load(S) {
@@ -117,10 +117,12 @@ void main() {
   function up() { if (failed) return false; try { if (!gl && !init()) failed = true; } catch (e) { console.warn(e.message); failed = true; } return !failed; }
   // Does the water move here? False on machines without a graphics chip, and once Landscape.pace has given up on it.
   const moving = (low, tier) => !low && tier < 2 && up() && !software;
+  // Without a graphics chip the water engine itself costs about 80 MB: it goes when no new water has been painted for a while.
+  function rest() { clearTimeout(restTimer); if (software) restTimer = setTimeout(() => { gl?.getExtension('WEBGL_lose_context')?.loseContext(); if (cv) cv.width = cv.height = 1; gl = null; cv = null; shoreOf = null; }, 6000); }
   // One still frame over a ground chunk, for screens where the water does not move. x, y: the chunk's corner in world pixels.
   // (from, part: only that horizontal band of it, so a slow machine can spread one chunk over several frames; left, right: where in the band there is any water)
   function still(g, S, x, y, w, h, TW, TH, size, scale, from = 0, part = 1, left = 0, right = w) {
-    if (!S.any || !up()) return; const top = Math.floor(h * from), end = Math.min(h, Math.ceil(h * (from + part))); y += top; h = end - top; x += left; w = Math.min(w, right) - left; if (w <= 0) return; const k = Math.min(1, scale) * (software ? .75 : 1), W = Math.ceil(w * k), H = Math.ceil(h * k); cv.width = W; cv.height = H; load(S); gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST);
+    if (!S.any || !up()) return; rest(); const top = Math.floor(h * from), end = Math.min(h, Math.ceil(h * (from + part))); y += top; h = end - top; x += left; w = Math.min(w, right) - left; if (w <= 0) return; const k = Math.min(1, scale) * (software ? .75 : 1), W = Math.ceil(w * k), H = Math.ceil(h * k); cv.width = W; cv.height = H; load(S); gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST);
     gl.uniform2f(U.view, w, h); gl.uniform2f(U.cam, x, y); gl.uniform2f(U.tile, TW, TH); gl.uniform1f(U.t, 41.5); gl.uniform1f(U.size, size); gl.uniform1f(U.day, 1); gl.uniform1f(U.hasRefl, 0); gl.uniform1f(U.calm, 1); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); g.save(); g.beginPath(); g.rect(left, top, w, h); g.clip(); g.drawImage(cv, left, top, W / k, H / k); g.restore();
   }
   function draw(g, E) {                     // E: { VW, VH, cam: [x, y] of the screen's corner, TW, TH, t, px, S, size, s2w, w2s, day, mirror }
@@ -137,5 +139,5 @@ void main() {
     gl.uniform2f(U.view, E.VW, E.VH); gl.uniform2f(U.cam, E.cam[0], E.cam[1]); gl.uniform2f(U.tile, E.TW, E.TH); gl.uniform1f(U.t, E.t % 5000); gl.uniform1f(U.size, E.size); gl.uniform1f(U.day, E.day); gl.uniform1f(U.hasRefl, has); gl.uniform1f(U.calm, 0);
     gl.clearColor(0, 0, 0, 0); gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(R[0]), ry, Math.ceil(R[2]) + 1, Math.ceil(R[3]) + 1); gl.drawArrays(gl.TRIANGLES, 0, 3); g.drawImage(cv, 0, 0, E.VW, E.VH); return true;
   }
-  window.Water = { draw, still, moving, get canvas() { return cv; }, get software() { return up() && software; }, get ready() { return !!gl && !failed; }, get failed() { return failed; } };
+  window.Water = { draw, still, moving, get canvas() { return cv; }, get software() { if (!known) { up(); known = true; } return software && !failed; }, get ready() { return !!gl && !failed; }, get failed() { return failed; } };
 })();

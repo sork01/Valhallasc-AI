@@ -98,7 +98,8 @@ const errors = [];
   check(end.drops >= 6, `Contexts were dropped along the way (${end.drops})`);
   if (visited.length >= 8) check(!end.zones.includes(8) && !end.zones.includes(13), 'The Deep and Astralhollow are unloaded');
   // --- scenery sprites: what the last three stays drew, never the whole tour ---
-  check(sprites[sprites.length - 1] < sprites[0] * 2.2 && peak < sprites[0] * 2.6, `The scenery sprite cache stays bounded over the tour (start ${sprites[0]} MB, peak ${peak} MB, end ${sprites[sprites.length - 1]} MB)`);
+  // (55 MB: what Greenmeadow began with when its stones and flowers were still sprites of this cache; they are drawn by flora.js now, so the start is lower)
+  const base = Math.max(55, sprites[0]); check(sprites[sprites.length - 1] < base * 2.2 && peak < base * 2.6, `The scenery sprite cache stays bounded over the tour (start ${sprites[0]} MB, peak ${peak} MB, end ${sprites[sprites.length - 1]} MB)`);
   // --- decoded music: the scores of zones left behind are released (a held loop is ~30 MB) ---
   const lastTune = tunes[tunes.length - 1];
   check(lastTune.all >= 5, `Music was decoded for the zones on the tour (${lastTune.all} decodes)`);

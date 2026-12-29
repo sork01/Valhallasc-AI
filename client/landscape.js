@@ -101,10 +101,13 @@
   const css = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`, shade = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
   // Paints one chunk. With E.fringe the clip is the land's own cells grown by two, faded out by an uneven mask: laid over the neighbour's ground.
   function chunk(g, G, E) { const it = steps(g, G, E); while (!it.next().done); }
-  const benches = [];                         // scratch canvases: one set per chunk in the making
-  const bench = () => { const c = r => { const v = document.createElement('canvas'); return [v, v.getContext('2d', r ? { willReadFrequently: true } : undefined)]; }; return { low: c(1), mask: c(1), layer: c(0) }; };
+  // Scratch canvases: one set for all chunks (a chunk never leaves anything on them across a yield). The number buffers go by chunk, and back to a small pool.
+  let bits = null; const pool = { masks: [], keep: [] };
+  const bench = () => { const c = r => { const v = document.createElement('canvas'); return [v, v.getContext('2d', r ? { willReadFrequently: true } : undefined)]; }; return { low: c(1), mask: c(1), layer: c(0), shade: c(0) }; };
+  const take = (list, w, h, make) => { let k = list.findIndex(b => b.w === w && b.h === h); if (k < 0) { list.length = 0; return Object.assign(make(), { w, h }); } const b = list.splice(k, 1)[0]; for (const a of b.all) a.fill(0); return b; }, give = (list, b) => { if (list.length < 3) list.push(b); };
+  const masksOf = (w, h) => take(pool.masks, w, h, () => { const m = [0, 1, 2].map(() => new ImageData(w, h)); return { m, all: m.map(d => d.data) }; }), keepOf = (w, h) => take(pool.keep, w, h, () => { const img = new ImageData(w, h), info = new Float32Array(w * h * 2); return { img, info, all: [img.data, info] }; });
   function* steps(g, G, E) {
-    const B = benches.pop() || bench(), [low, lowG] = B.low, [mask, maskG] = B.mask, [layer, layerG] = B.layer;
+    const B = bits ||= bench(), [low, lowG] = B.low, [mask, maskG] = B.mask, [layer, layerG] = B.layer;
     const { map, MAP, CH, TW, TH, scale } = E, LAND = E.land || LANDS.meadow, KIND = LAND.kinds, ROAD = LAND.path, S = LAND.whole ? shore(map, MAP, E.objects, E.dock) : DRY, Q = window.Water?.software ? 3 : 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
     // Per-tile inputs with a margin, so the field runs on across the chunk's edge exactly as the next chunk computes it.
     const road = (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && map.dirt[y * MAP + x], joins = (x, y) => {      // a road that stops just short of the town goes on until the stones begin
@@ -119,12 +122,9 @@
       col[q * 3] = c[0]; col[q * 3 + 1] = c[1]; col[q * 3 + 2] = c[2]; dirt[q] = !LAND.planks && (map.dirt[k] || joins(x, y)) ? 1 : 0; sand[q] = kind === 1 ? 1 : 0; soil[q] = kind === 2 || kind === 6 ? 1 : 0; field[q] = kind === 2 ? 1 : 0;
     }
     const soft = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0, k = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = clamp(i + dx, 0, N - 1), Y = clamp(j + dy, 0, N - 1), w = dx && dy ? .7 : dx || dy ? 1 : 1.5; t += dirt[Y * N + X] * w; k += w; } soft[j * N + i] = t / k; }
-    if (low.width !== w || low.height !== h) { low.width = mask.width = w; low.height = mask.height = h; }
     const near = E.fringe ? new Float32Array(N * N) : null; if (near) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 99; for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) { const x = G.x0 + i - M + dx, y = G.y0 + j - M + dy, z = dx * dx + dy * dy; if (z < t && x >= 0 && y >= 0 && x < MAP && y < MAP && map.floor[y * MAP + x]) t = z; } near[j * N + i] = Math.max(0, 1 - Math.sqrt(t) / 5.5); }
-    // The working buffers belong to the bench and are used again: about 2 MB for every chunk, thrown away, made slow machines run out of memory.
-    if (B.w !== w || B.h !== h) { B.w = w; B.h = h; B.data = [0, 1, 2, 3, 4].map(() => new ImageData(w, h)); B.info = new Float32Array(w * h * 2); } else { for (const d of B.data) d.data.fill(0); B.info.fill(0); }
-    const [img, grassM, dirtM, sandM, spareM] = B.data, D = img.data;
-    const info = B.info;                       // path weight and shore distance, read again when tufts are planted
+    // About 2 MB of numbers for every chunk, thrown away, made slow machines run out of memory: they are used again.
+    const keep = keepOf(w, h), masks = masksOf(w, h), { img, info } = keep, [grassM, dirtM, sandM] = masks.m, D = img.data;      // info: path weight and shore distance, read again when tufts are planted
     // The slow noises change little from pixel to pixel: every fourth sample is computed, the ones between are mixed.
     const K = 4, cw = (w / K | 0) + 2, chh = (h / K | 0) + 2, soft4 = new Float32Array(cw * chh * 3); for (let j = 0; j < chh; j++) for (let i = 0; i < cw; i++) { const X = (i * K + .5) * Q + G.ox, Y = (j * K + .5) * Q + G.oy, wx = X / TW + Y / TH, wy = Y / TH - X / TW, u = wx - G.x0, v = wy - G.y0; if (u < -2 || v < -2 || u > CH + 2 || v > CH + 2) continue; const o = (j * cw + i) * 3; soft4[o] = noise(wx * .17, wy * .17); soft4[o + 1] = noise(wx * .46 + 9, wy * .46 + 4); soft4[o + 2] = (noise(wx * .045 + 1, wy * .045) - .5) * 1.5 + (noise(wx * .19 + 5, wy * .19 + 2) - .5) * .8; }
     yield;
@@ -155,7 +155,7 @@
       const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; const nr = near ? at(near, 1, 0) : 1, al = near ? smooth(.0, .17, nr - .60 + (n2 - .5) * 1.5 + (n1 - .5) * .7 + (n3 - .5) * .5 - smooth(.34, .04, nr) * 1.2) : 1; D[o + 3] = al * 255; const so = at(soil, 1, 0), gA = grass * (1 - sandW) * (1 - so); grassM.data[o + 3] = gA * al * 255; dirtM.data[o + 3] = Math.max(pathW, so * grass) * al * 255; sandM.data[o + 3] = sandW * al * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
     } }
     yield;
-    lowG.putImageData(img, 0, 0); yield;
+    if (low.width !== w || low.height !== h) { low.width = mask.width = w; low.height = mask.height = h; } lowG.putImageData(img, 0, 0);
     const P = (x, y) => [(x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy], x1 = Math.min(MAP, G.x0 + CH), y1 = Math.min(MAP, G.y0 + CH), e = 1.2;
     g.save(); g.beginPath(); { const A = P(G.x0, G.y0), B = P(x1, G.y0), C = P(x1, y1), F = P(G.x0, y1); g.moveTo(A[0], A[1] - e); g.lineTo(B[0] + e * 2, B[1]); g.lineTo(C[0], C[1] + e); g.lineTo(F[0] - e * 2, F[1]); g.closePath(); g.clip(); }
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low'; g.drawImage(low, 0, 0, w * Q, h * Q);
@@ -166,20 +166,20 @@
       const ox = -(((G.ox % 512) + 512) % 512), oy = -(((G.oy % 512) + 512) % 512); q.setTransform(scale, 0, 0, scale, 0, 0); for (let yy = oy; yy < G.h; yy += 512) for (let xx = ox; xx < G.w; xx += 512) q.drawImage(bc, xx, yy, 512, 512);
       q.globalCompositeOperation = 'destination-in'; q.imageSmoothingEnabled = true; q.drawImage(mask, 0, 0, w * Q, h * Q); g.drawImage(layer, 0, 0, lw / scale, lh / scale); yield;
     }
-    if (E.still && !E.fringe && S.any) { for (let b = 0; b < 6; b++) { let l = w, r = -1; for (let y = Math.max(0, Math.floor(h * b / 6) - 2); y < Math.min(h, Math.ceil(h * (b + 1) / 6) + 2); y += 2) for (let x = 0; x < w; x += 3) { const i = y * w + x; if (info[i * 2 + 1] < 1.1 && D[i * 4 + 3]) { if (x < l) l = x; if (x > r) r = x; } } if (r >= 0) { yield; E.still(g, S, b / 6, 1 / 6, Math.max(0, l - 4) * Q, Math.min(w, r + 5) * Q); } } }
+    give(pool.masks, masks); if (E.still && !E.fringe && S.any) { for (let b = 0; b < 6; b++) { let l = w, r = -1; for (let y = Math.max(0, Math.floor(h * b / 6) - 2); y < Math.min(h, Math.ceil(h * (b + 1) / 6) + 2); y += 2) for (let x = 0; x < w; x += 3) { const i = y * w + x; if (info[i * 2 + 1] < 1.1 && D[i * 4 + 3]) { if (x < l) l = x; if (x > r) r = x; } } if (r >= 0) { yield; E.still(g, S, b / 6, 1 / 6, Math.max(0, l - 4) * Q, Math.min(w, r + 5) * Q); } } }
     g.restore();
     yield 'base'; E.shoreline = S; yield* plant(g, G, E, { D, info, w, h, Q, LAND });
     // The shade of everything that stands here, once: crowns that overlap do not darken the ground twice, and water keeps most of its light.
     if (E.shade && !E.fringe) {
-      yield; const k = .5, sw = Math.ceil(G.w * k), sh = Math.ceil(G.h * k); if (layer.width !== sw || layer.height !== sh) { layer.width = sw; layer.height = sh; }
-      const q = layerG; q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, sw, sh); q.setTransform(k, 0, 0, k, 0, 0); const n = yield* E.shade(q, G);
+      yield; const k = .5, sw = Math.ceil(G.w * k), sh = Math.ceil(G.h * k); if (B.shade[0].width !== sw || B.shade[0].height !== sh) { B.shade[0].width = sw; B.shade[0].height = sh; }
+      const q = B.shade[1]; q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, sw, sh); q.setTransform(k, 0, 0, k, 0, 0); let n = 0; for (const it = E.shade(q, G); ;) { const z = it.next(); if (z.done) { n = z.value; break; } }
       if (n) {
-        if (E.still && S.any) { const m = spareM; let any = false; for (let i = 0; i < w * h; i++) if (info[i * 2 + 1] < 0 && D[i * 4 + 3]) { m.data[i * 4 + 3] = 210; any = true; } if (any) { maskG.putImageData(m, 0, 0); q.globalCompositeOperation = 'destination-out'; q.drawImage(mask, 0, 0, w * Q, h * Q); } }
+        if (E.still && S.any) { const mk = masksOf(w, h), m = mk.m[0]; if (mask.width !== w || mask.height !== h) { mask.width = low.width = w; mask.height = low.height = h; } let any = false; for (let i = 0; i < w * h; i++) if (info[i * 2 + 1] < 0 && D[i * 4 + 3]) { m.data[i * 4 + 3] = 210; any = true; } if (any) { maskG.putImageData(m, 0, 0); q.globalCompositeOperation = 'destination-out'; q.drawImage(mask, 0, 0, w * Q, h * Q); } give(pool.masks, mk); }
         q.globalCompositeOperation = 'source-in'; q.fillStyle = '#12242c'; q.fillRect(0, 0, G.w, G.h);
-        g.save(); g.beginPath(); { const A = P(G.x0, G.y0), B2 = P(x1, G.y0), C = P(x1, y1), F = P(G.x0, y1); g.moveTo(A[0], A[1] - e); g.lineTo(B2[0] + e * 2, B2[1]); g.lineTo(C[0], C[1] + e); g.lineTo(F[0] - e * 2, F[1]); g.closePath(); g.clip(); } g.globalAlpha = .32; g.imageSmoothingEnabled = true; g.drawImage(layer, 0, 0, sw / k, sh / k); g.restore();
+        g.save(); g.beginPath(); { const A = P(G.x0, G.y0), B2 = P(x1, G.y0), C = P(x1, y1), F = P(G.x0, y1); g.moveTo(A[0], A[1] - e); g.lineTo(B2[0] + e * 2, B2[1]); g.lineTo(C[0], C[1] + e); g.lineTo(F[0] - e * 2, F[1]); g.closePath(); g.clip(); } g.globalAlpha = .32; g.imageSmoothingEnabled = true; g.drawImage(B.shade[0], 0, 0, sw / k, sh / k); g.restore();
       }
     }
-    benches.push(B);
+    give(pool.keep, keep);
   }
   // The town's paving: setts in a running bond, laid in rings round the plaza, worn, with moss in the joints. Every stone comes from its
   // own number, so the two chunks a stone lies across draw the same half of it.
