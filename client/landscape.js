@@ -225,11 +225,18 @@
   }
 
   // How much of the living part this machine can carry: 0 all, 1 coarser water, 2 painted water and no clouds, 3 trees stand still too.
-  // Judged from the time between frames over two seconds; it only ever steps down, and starts over in a new zone.
-  let tier = 0, last = 0, slow = 0, seen = 0, best = 99, limit = 26;
-  function pace(now) { const d = now - last; last = now; if (d <= 0 || d > 400) return tier; seen++; best = Math.min(best, d); if (d > limit) slow++; if (seen >= 120) { if (slow > 78 && tier < 3) tier++; limit = best > 30 && best < 36 ? 40 : 26; seen = slow = 0; best = 99; } return tier;      // (a screen or a browser that gives 30 even frames a second is not slow)
+  // Judged from the time between frames, two seconds at a time. It only steps down; a new zone gives one step back, twice at most, so a slow
+  // machine does not have to find its level again at every border.
+  let tier = 0, last = 0, slow = 0, slower = 0, seen = 0, best = 99, since = 0, chances = 2;
+  function pace(now) {
+    const d = now - last; last = now; if (d <= 0 || d > 1000) { since = now; seen = slow = slower = 0; best = 99; return tier; }      // (just started, or back from another tab)
+    seen++; best = Math.min(best, d); if (d > 26) slow++; if (d > 40) slower++;
+    if (now - since < 2000 || seen < 12) return tier;
+    const even30 = best > 30 && best < 36, late = even30 ? slower : slow;      // a screen or a browser that gives 30 even frames a second is not slow
+    if (late > seen * .65 && tier < 3) tier++;
+    since = now; seen = slow = slower = 0; best = 99; return tier;
   }
-  function repace() { tier = 0; seen = slow = 0; }
+  function repace() { if (tier && chances > 0) { chances--; tier--; } since = performance.now(); seen = slow = slower = 0; best = 99; }
 
   window.Landscape = { steps, pace, repace, get tier() { return tier; }, set tier(v) { tier = v; }, look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, paints: z => z?.theme === 'meadow' && !!z.shapeFloor };
 })();
