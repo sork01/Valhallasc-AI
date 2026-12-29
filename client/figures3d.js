@@ -7,7 +7,7 @@
   const VS = `#version 300 es
   layout(location=0) in vec4 P; layout(location=1) in vec4 N; layout(location=2) in vec4 C; layout(location=3) in uvec4 J;
   uniform mat4 V, S; uniform mat4 B[${BONES}]; uniform vec4 squash; out vec3 vn, vp, vo; out vec4 vc, vs; flat out uint mat;
-  void main(){ vec3 p=P.xyz*4.; float w=float(J.z)/255.; mat4 m=B[J.x]*w+B[J.y]*(1.-w); vec4 q=m*vec4(p,1.); mat3 q3=mat3(m); vec3 n=normalize(q3*(N.xyz/vec3(dot(q3[0],q3[0]),dot(q3[1],q3[1]),dot(q3[2],q3[2])))); vo=p; vc=C; mat=J.w; vs=S*q; vn=mat3(V)*n; vp=(V*q).xyz; gl_Position=V*q; }`;
+  void main(){ vec3 p=P.xyz*4.; float w=float(J.z)/255.; mat4 m=B[J.x]*w+B[J.y]*(1.-w); vec4 q=m*vec4(p,1.); mat3 q3=mat3(m); vec3 n=normalize(q3*(N.xyz/vec3(dot(q3[0],q3[0]),dot(q3[1],q3[1]),dot(q3[2],q3[2])))); vo=p; vc=C; mat=J.w; vs=S*q; vn=mat3(V)*n*vec3(1.,1.,-2.); vp=(V*q).xyz; gl_Position=V*q; }`;
   const LIB = `  precision highp float; precision highp sampler2DShadow; in vec3 vn, vp, vo; in vec4 vc, vs; flat in uint mat; uniform sampler2DShadow SH; uniform vec3 L, UP; uniform vec4 flash, glow; uniform float night, T; uniform vec3 bounce; out vec4 o;
   float h(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
   float ns(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -23,15 +23,15 @@
     if(m==3u||m==8u) n=normalize(n+(vec3(ns(vo*70.),ns(vo*70.+9.),ns(vo*70.+21.))-.5)*.26*fine(70.));
     if(m==4u){ float s=mix(.5,ns(vec3(vo.x*150.,vo.y*14.,vo.z*150.)),fine(120.))*.7+ns(vec3(vo.x*46.,vo.y*6.,vo.z*46.))*.3; a*=.84+s*.32; n=normalize(n+vec3(s-.5,0.,s-.5)*.14); }
     if(m==2u) n=normalize(n+(vec3(ns(vo*38.),ns(vo*38.+9.),ns(vo*38.+21.))-.5)*.13*fine(38.));
-    float nl=dot(n,L), nv=max(dot(n,v),0.), d=smoothstep(-.10,1.05,nl)*mix(.12,1.,sh*smoothstep(-.05,.18,nl)), up=dot(n,UP)*.5+.5; vec3 sun=vec3(1.,.93,.80)*3.45, amb=mix(vec3(.24,.20,.15)+bounce*.55,vec3(.56,.64,.76),up)*1.48; vec3 H=normalize(L+v); float nh=max(dot(n,H),0.), fr=pow(1.-nv,4.); vec3 c;
-    if(m==2u){ vec3 r=reflect(-v,n); float sp=pow(nh,46.); c=a*(sky(r)*1.25*mix(.55,1.,ao)+sun*d*.42+amb*ao*.35)+sun*sp*sh*.55*mix(a,vec3(1),.5)+fr*sky(r)*.25; }
-    else if(m==1u){ float wrap=smoothstep(-.45,1.,nl); vec3 sss=vec3(1.,.42,.28)*max(0.,wrap-d*.9)*.42; d=mix(d,smoothstep(-.35,.9,nl)*mix(.42,1.,sh),.65); c=a*1.42*(sun*(d*.95+sss*mix(.55,1.,sh))+amb*1.62*mix(.62,1.,ao))+sun*pow(nh,24.)*.05*sh; }
-    else if(m==4u){ c=a*(sun*d+amb*ao); float k=pow(max(0.,1.-abs(nh-.93)*9.),2.); c+=sun*k*sh*(a*1.3+.025)*.7; }
-    else if(m==5u){ float g=pow(nh,34.), wide=pow(nh,7.); vec3 r=sky(reflect(-v,n)); c=a*(sun*d*.80+amb*ao*.70)+sun*(g*.75+wide*.07)*sh+r*(a*.22+.03)*mix(.35,1.,ao)+(a*.9+.05)*vec3(.55,.72,.95)*fr*1.1*ao; }
+    float nl=dot(n,L), nv=max(dot(n,v),0.), d=smoothstep(-.10,1.05,nl)*mix(.12,1.,sh*smoothstep(-.05,.18,nl)), up=dot(n,UP)*.5+.5; vec3 sun=vec3(1.,.93,.80)*3.45, amb=mix(vec3(.24,.20,.15)+bounce*.55,vec3(.56,.64,.76),up)*1.12; vec3 H=normalize(L+v); float nh=max(dot(n,H),0.), fr=pow(1.-nv,4.); vec3 c;
+    if(m==2u){ vec3 r=reflect(-v,n), e=sky(r); e=e*e*1.9; float sp=pow(nh,42.), wide=pow(nh,9.); c=a*(e*2.1*mix(.45,1.,ao)+sun*d*.62+amb*ao*.16)+sun*(sp*1.25+wide*.10)*sh*mix(a,vec3(1),.5)+fr*e*.5; }      // a mirror of light sky over dark ground
+    else if(m==1u){ float wrap=smoothstep(-.45,1.,nl); vec3 sss=vec3(1.,.42,.28)*max(0.,wrap-d*.9)*.42; d=mix(d,smoothstep(-.35,.9,nl)*mix(.42,1.,sh),.65); c=a*1.06*(sun*(d*.95+sss*mix(.55,1.,sh))+amb*1.62*mix(.62,1.,ao))+sun*pow(nh,24.)*.05*sh; }
+    else if(m==4u){ c=a*.78*(sun*d+amb*ao); float k=pow(max(0.,1.-abs(nh-.93)*9.),2.); c+=sun*k*sh*(a*1.3+.025)*.7; }
+    else if(m==5u){ float g=pow(nh,34.), wide=pow(nh,7.); vec3 r=sky(reflect(-v,n)); r=r*r*2.1; c=a*(sun*d*.66+amb*ao*.40)+sun*(g*1.15+wide*.16)*sh*mix(vec3(1.),a*1.6+.1,.45)+r*(a*.95+.06)*mix(.35,1.,ao)+(a*.9+.05)*vec3(.55,.72,.95)*fr*1.1*ao; }
     else if(m==6u){ float thin=pow(1.-nv,1.7), y=smoothstep(.0,.6,vo.y); vec3 glowc=a*(a.g>max(a.r,a.b)*1.2?vec3(1.02,1.10,.66):vec3(1.10,1.06,1.02)); c=a*(sun*mix(.20,.72,smoothstep(-.25,1.,nl))*mix(.6,1.,sh)+amb*.62); c+=glowc*sun*pow(max(0.,dot(n,normalize(-L*vec3(1.,.55,-.2)+vec3(0,0,.55)))),2.4)*.34; float core=1.-smoothstep(.0,.20,length((vo-vec3(.05,.24,.0))*vec3(1.,1.15,1.))-.10); c*=1.-.20*core*nv; c+=glowc*thin*.22; c*=mix(.52,1.,ao); float win=smoothstep(.930,.948,nh)*(1.-smoothstep(.0,.05,abs(fract(vo.y*1.+vo.x*.35+.12)-.5)<.012?1.:0.)*.0); c=mix(c,vec3(1.35,1.45,1.25),win*.72*sh); c*=.47; c+=vec3(.8,.95,.85)*fr*.12+vec3(1.,1.,.92)*(pow(nh,70.)*1.9+pow(nh,9.)*.07)*sh; float ly=dot(c,vec3(.3,.59,.11)); c=max(vec3(0),mix(vec3(ly),c,1.38))*.86; }
     else if(m==7u){ c=a*(sun*max(d,.55)*.78+amb*1.25)+sun*pow(nh,90.)*.6; if(vc.r>.985&&vc.g>.985) c=vec3(1.); }
     else c=a*(sun*d+amb*ao)*1.14+sun*pow(nh,m==3u?18.:30.)*(m==3u?.10:.05)*sh;
-    c+=vec3(.72,.82,.92)*pow(1.-nv,3.)*max(0.,dot(n,normalize(vec3(-.6,.7,.1))))*(m==0u?.07:m==7u?0.:m==4u?.16:.30)*ao; c*=1.-smoothstep(.30,.02,nv)*.34*(m==6u?.2:m==7u?0.:1.); c*=1.34;
+    c+=vec3(.72,.82,.92)*pow(1.-nv,3.)*max(0.,dot(n,normalize(vec3(-.6,.7,.1))))*(m==0u?.07:m==7u?0.:m==4u?.16:.30)*ao; c*=1.-smoothstep(.30,.02,nv)*.34*(m==6u?.2:m==7u?0.:1.); c*=.56;
     if((mat&16u)!=0u&&glow.a>0.){ float w=ns(vo*22.+vec3(0.,-T*1.6,T*.5)); c=c*.75+glow.rgb*glow.a*(.22+pow(1.-nv,2.)*1.5+smoothstep(.52,.78,w)*1.3); }
     c=mix(c,c*vec3(.34,.42,.68),night); c=c*(1.+c*.10)/(1.+c*.62); c=pow(c,vec3(1./2.2)); float y=dot(c,vec3(.3,.59,.11)); c=mix(vec3(y),c,1.24); c=mix(c,flash.rgb,flash.a); o=vec4(c,1.); }`;
   const FLAT = `#version 300 es
@@ -43,7 +43,7 @@
   const HEAD = `#version 300 es
   layout(location=0) in vec3 P; layout(location=1) in vec4 N; layout(location=2) in vec4 C; layout(location=3) in uint J; layout(location=4) in vec3 P2; layout(location=5) in vec4 N2; uniform mat4 V, R; uniform float mixed, grow;`;
   const MS = HEAD + `
-  uniform mat4 S; out vec3 vn, vp, vo; out vec4 vc, vs; flat out uint mat; void main(){ vec4 q=R*vec4(mix(P,P2,mixed)*16.,1.); vo=P*16.; vc=C; mat=J; vs=S*q; vn=mat3(V)*(mat3(R)*mix(N.xyz,N2.xyz,mixed)); vp=(V*q).xyz; gl_Position=V*q; }`;
+  uniform mat4 S; out vec3 vn, vp, vo; out vec4 vc, vs; flat out uint mat; void main(){ vec4 q=R*vec4(mix(P,P2,mixed)*16.,1.); vo=P*16.; vc=C; mat=J; vs=S*q; vn=mat3(V)*(mat3(R)*mix(N.xyz,N2.xyz,mixed))*vec3(1.,1.,-2.); vp=(V*q).xyz; gl_Position=V*q; }`;
   const MF = HEAD + ` void main(){ gl_Position=V*(R*vec4(mix(P,P2,mixed)*16.,1.)); ${GROW('mat3(R)*mix(N.xyz,N2.xyz,mixed)')} }`;
   // ---- matrices, column by column -------------------------------------------------------------------------------------------------------------
   const M = { id: () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], mul: (a, b) => { const o = Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; }, move: (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1], size: (x, y, z) => [x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1],
@@ -113,8 +113,8 @@
     const { px = 128, reach = 1.55, base = .30 } = o, S = Math.ceil(min(1100, px * reach * 2)), job = at => render(o, S, at, cast, show);
     if (o.who && live && !direct) { const r = ask({ ...o, px }, S, job); if (r !== undefined) return r; } const at = room(S); if (!at) return null; job(at); at.free(); return { c: cv, x: at.x, y: W - at.y - S, S, foot: S * (1 - base / 2), k: 1 };
   }
-  function render({ yaw = 0, px = 128, flash = [1, 1, 1, 0], night = 0, bounce = [.10, .13, .05], reach = 1.55, base = .30, lift = 0, t = 0, glow = [0, 0, 0, 0], shadow = .40, mid = .9, flip = false, line = 1.05 }, S, at, cast, show) {
-    const g = gl; const root = M.mul(M.move(0, lift, 0), flip ? M.mul([-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], M.rot(0, yaw, 0)) : M.rot(0, yaw, 0)), k = 1 / reach, view = M.mul([k, 0, 0, 0, 0, k, 0, 0, 0, 0, -k * .5, 0, 0, base - 1, 0, 1], cam);      // feet `base` above the bottom edge of the square (in half heights)
+  function render({ yaw = 0, px = 128, flash = [1, 1, 1, 0], night = 0, bounce = [.10, .13, .05], reach = 1.55, base = .30, lift = 0, t = 0, glow = [0, 0, 0, 0], shadow = .40, mid = .9, flip = false, line = 1.05, tip = null }, S, at, cast, show) {
+    const g = gl; let root = M.mul(M.move(0, lift, 0), flip ? M.mul([-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], M.rot(0, yaw, 0)) : M.rot(0, yaw, 0)); if (tip) root = M.mul(root, tip); const k = 1 / reach, view = M.mul([k, 0, 0, 0, 0, k, 0, 0, 0, 0, -k * .5, 0, 0, base - 1, 0, 1], cam);      // feet `base` above the bottom edge of the square (in half heights)
     const f = sunW, r0 = [f[2], 0, -f[0]], rl = hypot(...r0), r = r0.map(v => v / rl), u = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]], q = 1 / max(1.75, reach * 1.13), SV = [r[0] * q, u[0] * q, -f[0] * q * .5, 0, r[1] * q, u[1] * q, -f[1] * q * .5, 0, r[2] * q, u[2] * q, -f[2] * q * .5, 0, 0, -mid * q * u[1], mid * .5 * q * f[1], 1];      // the sun's own view of the figure
     g.enable(g.DEPTH_TEST); g.disable(g.BLEND); g.disable(g.CULL_FACE); g.bindFramebuffer(g.FRAMEBUFFER, shFb); g.viewport(0, 0, SM, SM); g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false); cast(SV, null, root); g.colorMask(true, true, true, true);
     const B = buffer(S); g.bindFramebuffer(g.FRAMEBUFFER, B.a); g.viewport(0, 0, S, S); g.enable(g.SCISSOR_TEST); g.scissor(0, 0, S, S); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.depthFunc(g.LESS);

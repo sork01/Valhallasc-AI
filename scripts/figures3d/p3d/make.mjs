@@ -1,0 +1,9 @@
+// node make.mjs warrior,slime,... : sculpt and write out/<name>.bin, one part per core
+import fs from 'node:fs'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url'; import { part, join } from './sdf.mjs';
+const H = await import('./human.mjs'), C = fs.existsSync(new URL('./creatures.mjs', import.meta.url)) ? await import('./creatures.mjs') : {};
+const list = { warrior: () => [H.warrior(), H.bones], skipper: () => [H.skipper(), H.bones], ...Object.fromEntries(Object.entries(C.SLIMES).map(([k, c]) => [k, () => [C.slime(c, k === 'slime_king'), C.slimeBones]])), beetle: () => [C.beetle(), C.beetleBones] };
+if (!isMainThread) { const made = {}; parentPort.on('message', ([n, i]) => { made[n] ||= list[n](); const t = Date.now(), r = part({ ...made[n][0][i], res: made[n][0][i].res * Math.min(+process.env.COARSE || 1, /cape|skirt|coat|sword|blade|shield|collar/.test(made[n][0][i].name) ? 1.5 : 9) }, made[n][1]); r.ms = Date.now() - t; parentPort.postMessage([n, i, r]); }); }
+else {
+  fs.mkdirSync('out', { recursive: true }); const only = process.argv[3]?.split(','), jobs = [], res = {}; for (const n of process.argv[2].split(',')) { const p = list[n]()[0]; res[n] = Array(p.length); p.forEach((q, i) => jobs.push([n, i])); } let left = jobs.length; const t0 = Date.now(); const slow = [];
+  for (let k = 0; k < 7; k++) { const w = new Worker(fileURLToPath(import.meta.url)), next = () => { const j = jobs.shift(); j ? w.postMessage(j) : w.terminate(); }; w.on('error', e => { console.error(e); process.exit(1); }); w.on('message', ([n, i, r]) => { res[n][i] = r; slow.push([r.ms, r.name, r.pos.length / 3]); if (!--left) { for (const m in res) fs.writeFileSync(`out/${m}.bin`, join(m, res[m])); console.log(slow.sort((a, b) => b[0] - a[0]).slice(0, 6).map(s => s.join(' ')).join(' | '), (Date.now() - t0) + ' ms'); } next(); }); next(); }
+}
