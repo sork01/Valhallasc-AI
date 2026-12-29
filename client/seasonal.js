@@ -92,18 +92,7 @@
       const m=dress[s]?.();if(m){m.drawNpc?.(g,n,t,top,talk);return;}
       if(s!=='halloween')return;
       const head=window.NpcArt?.head?.(n,t,talk);
-      if(head){ // Bat bow at the collar and the witch hat sunk onto the real head, from the same socket Christmas uses.
-        const k=head.width/17,f=window.Christmas.fit(head),K=k*f.k,y=head.collar+4*k,hy=f.hy;
-        g.save();g.lineJoin='round';g.translate(head.x,0);g.fillStyle='#3a244a';g.strokeStyle='#1f1b32';g.lineWidth=2;
-        for(const side of [-1,1]){g.beginPath();g.moveTo(0,y);g.lineTo(side*16*k,y-8*k);g.lineTo(side*12*k,y+7*k);g.closePath();g.fill();g.stroke();}
-        ellipse(g,0,y,5*k,5*k,'#f1a23c');
-        if(hosts.has(n.id)){
-          ellipse(g,0,hy,27*K,6*k,'#30223f');
-          g.fillStyle='#654578';g.beginPath();g.moveTo(-17*K,hy);g.lineTo(-6*K,hy-33*k);g.lineTo(20*K,hy);g.closePath();g.fill();g.stroke();
-          line(g,[[-13*K,hy-7*k],[14*K,hy-7*k]],'#eea547',5*k);
-        }
-        g.restore();return;
-      }
+      if(head){window.Festive.witch(g,head,hosts.has(n.id));return;}      // the bat bow at the collar, and the witch hat sunk onto the real head from the same socket Christmas uses
       const scale=n.look?.scale||1,pose=window.NpcArt?.frame(n,t),bob=pose?.clip==='walk'?Math.abs(Math.sin(pose.step*Math.PI/4))*1.4:0;
       g.save();g.lineJoin='round';const y=-top*.58;
       g.fillStyle='#3a244a';g.strokeStyle='#1f1b32';g.lineWidth=2;
@@ -117,6 +106,6 @@
       g.restore();
     },
     glow(g,zone,w2s){const own=zone===island&&island>0;if(!this.active&&!own)return;g.save();g.globalCompositeOperation='screen';
-      for(const o of this.decor(zone)){if(!(own?ISLAND_GLOW:GLOW).has(o.kind))continue;const [x,y]=w2s(o.x,o.y,o.kind==='festivalLantern'?88:20);g.globalAlpha=.13;ellipse(g,x,y,46,24,'#ffbf6c');}g.restore();}
+      for(const o of this.decor(zone)){if(!(own?ISLAND_GLOW:GLOW).has(o.kind))continue;const [x,y]=w2s(o.x,o.y,o.kind==='festivalLantern'?88:20);g.globalAlpha=.30;g.drawImage(Craft.puff([255,191,108]),x-64,y-36,128,72);}g.restore();}
   };
 })();

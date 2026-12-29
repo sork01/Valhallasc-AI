@@ -31,7 +31,7 @@
    loading=fetch('assets/valentines.txt').then(r=>r.json()).then(async meta=>{const img=new Image();img.src='assets/valentines_briarheart.png';await img.decode();source={meta,img:{briarheart:img}};}).catch(()=>{}).finally(()=>{loading=null;});return loading;
   },
   objects(zone){return state&&zone===2?[{kind:'roseheartShrine',x:state.summonX,y:state.summonY,r:0,color:'#e55755'}]:[];},
-  drawFloor(g,zone,w2s){if(!state||zone!==2)return;const[x,y]=w2s(state.x,state.y);g.save();g.strokeStyle=state.active?'#ee7770':'#9ad6b9';g.fillStyle='#b1e9e329';g.lineWidth=4;g.beginPath();g.ellipse(x,y,state.radius*62.225,state.radius*31.112,0,0,Math.PI*2);g.fill();g.stroke();g.restore();},
+  drawFloor(g,zone,w2s){if(!state||zone!==2)return;const[x,y]=w2s(state.x,state.y);window.Festive.floor(g,'valentine',x,y,state.radius*62.225,state.radius*31.112,state.active?'#ee7770':'#9ad6b9',state.active);},
   drawLabel(g,zone,w2s){if(!state||zone!==2)return;const[x,y]=w2s(state.x,state.y,130);g.save();g.font='20px "Jua",sans-serif';g.textAlign='center';g.strokeStyle='#193a3d';g.lineWidth=5;g.fillStyle='#fff0b2';
    const lines=[state.active?`The Briarheart · Level ${state.level}`:'Five fighters · highest party level',claims.valentine_hunt===day?'Daily quest claimed · resets at Stockholm midnight':'Claim the daily quest: guaranteed Roseheart Unicorn'];
    for(const[i,t]of lines.entries()){const text=window.Locale?.translate(t)||t;g.strokeText(text,x,y+i*25);g.fillText(text,x,y+i*25);}g.restore();

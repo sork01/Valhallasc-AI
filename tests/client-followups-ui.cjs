@@ -45,7 +45,8 @@ let browser,checks=0;const check=(v,label)=>{assert.ok(v,label);checks++;console
    const g=document.getElementById('fieldcv').getContext('2d'),stroke=g.stroke,draw=g.drawImage,events=[];
    g.stroke=function(...args){if(this.strokeStyle==='#ffe066')events.push('ring');return stroke.apply(this,args);};
    g.drawImage=function(image,...args){if(image===Field[bank].img[kind])events.push('enemy');return draw.call(this,image,...args);};
-   try{Field._debug.drawFrame(performance.now()/1000);}finally{g.stroke=stroke;g.drawImage=draw;Field.hero.target=null;}
+   const paint=Figures.draw;Figures.draw=function(g,image,...args){if(image===Field[bank].img[kind])events.push('enemy');return paint.call(this,g,image,...args);};      // (figures.js paints the sheet's frame and draws that)
+   try{Field._debug.drawFrame(performance.now()/1000);}finally{Figures.draw=paint;g.stroke=stroke;g.drawImage=draw;Field.hero.target=null;}
    return events;
   },[kind,bank,x,y]);
   check(trace.includes('ring')&&trace.includes('enemy')&&trace.indexOf('ring')<trace.indexOf('enemy'),kind+' selection ring paints below its sprite');

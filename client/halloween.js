@@ -20,11 +20,7 @@
    loading=fetch('assets/halloween.txt').then(r=>r.json()).then(async meta=>{const img=new Image();img.src='assets/halloween_hollow_rider.png';await img.decode();source={meta,img:{hollow_rider:img}};}).catch(()=>{}).finally(()=>{loading=null;});return loading;
   },
   objects(zone){return state&&zone===3?[lantern]:[];},
-  drawFloor(g,zone,w2s){if(!state||zone!==3)return;const[x,y]=w2s(state.x,state.y);g.save();g.fillStyle='#24172a55';g.strokeStyle=state.active?'#f5b15f':'#a97baf';g.lineWidth=4;
-   g.beginPath();g.ellipse(x,y,state.radius*62.225,state.radius*31.112,0,0,Math.PI*2);g.fill();g.stroke();g.lineWidth=2;
-   for(let i=0;i<12;i++){const a=i*Math.PI/6,[px,py]=w2s(state.x+Math.cos(a)*8.3,state.y+Math.sin(a)*8.3);g.fillStyle=i%2?'#eba04c':'#9872af';g.fillRect(px-4,py-3,8,6);}
-   g.restore();
-  },
+  drawFloor(g,zone,w2s){if(!state||zone!==3)return;const[x,y]=w2s(state.x,state.y);window.Festive.floor(g,'halloween',x,y,state.radius*62.225,state.radius*31.112,state.active?'#f5b15f':'#a97baf',state.active);},
   drawLabel(g,zone,w2s){if(!state||zone!==3)return;const[x,y]=w2s(105,32,160);g.save();g.font='20px "Jua",sans-serif';g.textAlign='center';g.strokeStyle='#221a32';g.lineWidth=5;g.fillStyle='#ffe0a3';
    const lines=[state.active?`The Hollow Rider · Level ${state.level}`:'Five fighters · average party level',rolls.halloween_hunt===day?'Daily mount roll used · resets at Stockholm midnight':'Daily Nightmare Steed chance: 1% per hero'];
    lines.forEach((t,i)=>{const text=window.Locale?.translate(t)||t;g.strokeText(text,x,y+i*25);g.fillText(text,x,y+i*25);});g.restore();

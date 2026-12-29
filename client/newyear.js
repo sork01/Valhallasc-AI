@@ -77,7 +77,7 @@
    ellipse(g,-12*k,hy+2*k,3*k,3*k,'#edc36e');ellipse(g,13*k,hy+2*k,3*k,3*k,'#edc36e');star(g,1*k,hy-39*k,6*k);g.restore();
   },
   objects(zone){return state&&zone===state.zone?[{kind:'newyearLaunchpad',x:state.summonX,y:state.summonY,r:0}]:[];},
-  drawFloor(g,zone,w2s){if(!state||zone!==state.zone)return;const[x,y]=w2s(state.x,state.y);g.save();g.strokeStyle=state.active?'#f3a5a6':'#c4b3e8';g.fillStyle='#bea5df20';g.lineWidth=3;g.beginPath();g.ellipse(x,y,state.radius*62.225,state.radius*31.112,0,0,Math.PI*2);g.fill();g.stroke();g.restore();},
+  drawFloor(g,zone,w2s){if(!state||zone!==state.zone)return;const[x,y]=w2s(state.x,state.y);window.Festive.floor(g,'newyear',x,y,state.radius*62.225,state.radius*31.112,state.active?'#f3a5a6':'#c4b3e8',state.active);},
   drawLabel(g,zone,w2s){if(!state||zone!==state.zone)return;const[x,y]=w2s(state.summonX,state.summonY,210);g.save();g.font='20px "Jua",sans-serif';g.textAlign='center';g.strokeStyle='#27243d';g.lineWidth=5;g.fillStyle='#fff0ba';
    const lines=[state.active?`The Starfire Rocketeer · Level ${state.level}`:'Five fighters · highest party level',rolls.newyear_hunt===day?'Daily mount roll used · resets at Stockholm midnight':'Daily Starflight Rocket chance: 5% per hero'];
    for(const[i,t]of lines.entries()){const text=window.Locale?.translate(t)||t;g.strokeText(text,x,y+i*25);g.fillText(text,x,y+i*25);}g.restore();

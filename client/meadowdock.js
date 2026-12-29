@@ -1,142 +1,175 @@
 // Greenmeadow's landing dock (zone shapes pilot; scripts/greenmeadow_dock.py): a timber pier from the Saltgrass Strand out over
 // the shallows and the ship that brought new heroes, moored along its west side. Both are drawn in world space in the ground
 // pass, under every actor: the ship lies west of the pier (behind it on screen) and the pier is flat, so nothing on the
-// pier ever stands behind either of them.
+// pier ever stands behind either of them. What does not move is painted once: the pier, the hull behind the mast, the hull before it.
 (() => {
-  const OL = '#1c1428';
-  const poly = (g, pts, fill, stroke, lw = 2) => {
-    g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath();
-    if (fill) { g.fillStyle = fill; g.fill(); }
-    if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); }
-  };
-  const line = (g, pts, color, lw) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.strokeStyle = color; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
-  const DECK = 7;            // the pier's planks stand this many pixels above the water
+  const TAU = Math.PI * 2, DECK = 7, lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+  const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), mix = (a, b, t) => { const p = rgb(a), q = rgb(b); return '#' + p.map((v, i) => Math.round(lerp(v, q[i], t)).toString(16).padStart(2, '0')).join(''); };
+  const trace = (g, P) => { g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); }, fill = (g, P, c) => { trace(g, P); g.closePath(); g.fillStyle = c; g.fill(); };
+  const line = (g, P, c, w) => { trace(g, P); g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke(); };
+  const oval = (g, x, y, rx, ry, c) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fillStyle = c; g.fill(); };
+  const across = (g, x0, x1, stops) => { const G = g.createLinearGradient(x0, 0, x1, 0); for (const [o, c] of stops) G.addColorStop(o, c); return G; }, down = (g, y0, y1, stops) => { const G = g.createLinearGradient(0, y0, 0, y1); for (const [o, c] of stops) G.addColorStop(o, c); return G; };
+  const iso = (x, y, z = 0) => [(x - y) * 44, (x + y) * 22 - z];
 
-  function post(g, w2s, x, y, top, r = 5) {
-    const [bx, by] = w2s(x, y, -9), [tx, ty] = w2s(x, y, top);
-    g.fillStyle = 'rgba(12,30,36,.35)'; g.beginPath(); g.ellipse(bx, by + 2, r + 4, (r + 4) / 2, 0, 0, Math.PI * 2); g.fill();
-    poly(g, [[bx - r, by], [tx - r, ty], [tx + r, ty], [bx + r, by]], '#5b3f26', OL, 2);
-    g.fillStyle = '#3a2a1c'; g.fillRect(bx - r + 1, by - 7, r * 2 - 2, 6);                          // wet, weedy foot
-    g.fillStyle = '#4f7a52'; g.fillRect(bx - r + 1, by - 9, r * 2 - 2, 2);
-    g.fillStyle = '#8a6844'; g.beginPath(); g.ellipse(tx, ty, r, r / 2, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.5; g.stroke();
-    g.fillStyle = 'rgba(255,230,180,.25)'; g.fillRect(tx - r + 2, ty + 2, 2, by - ty - 10);
+  // A picture painted once at twice the size; `lay` puts it at a world point through the caller's own camera, whatever its zoom.
+  const sheets = new Map();
+  function sheet(key, [x, y, w, h], paint) {
+    let s = sheets.get(key); if (s) return s; const k = window.Water?.software ? 1.25 : 2, c = document.createElement('canvas'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k);
+    const g = c.getContext('2d'); g.scale(k, k); g.translate(-x, -y); paint(g); s = { c, x, y, w, h }; sheets.set(key, s); return s;
+  }
+  const lay = (g, s, w2s, X, Y, z = 0) => { const [a, b] = w2s(X, Y, z), q = (w2s(X + 1, Y, z)[0] - a) / 44; g.drawImage(s.c, a + s.x * q, b + s.y * q, s.w * q, s.h * q); };
+
+  // A cord: dark underneath, pale on top, with the turns of its strands.
+  function cord(g, P, w = 2.2, c = '#cbb283') { line(g, P, 'rgba(38,26,16,.75)', w + 1.3); line(g, P, c, w); g.save(); g.setLineDash([1.4, 2.4]); line(g, P.map(([x, y]) => [x + .3, y + .2]), 'rgba(92,64,34,.75)', w * .62); g.restore(); }
+  const slack = (a, b, drop, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [lerp(a[0], b[0], t), lerp(a[1], b[1], t) + Math.sin(t * Math.PI) * drop]; });
+
+  // A round pile standing in the sea: sawn top, cracks, a wet foot with weed and barnacles.
+  function pile(g, x, y, top, r, rnd, wrap) {
+    const ty = y - top, fy = y + 9; oval(g, x + 3, fy + 2, r + 7, (r + 5) * .5, 'rgba(6,24,34,.34)');
+    g.beginPath(); g.moveTo(x - r * .93, ty); g.lineTo(x - r * 1.05, fy); g.ellipse(x, fy, r * 1.05, r * .5, 0, Math.PI, 0, true); g.lineTo(x + r * .93, ty); g.closePath(); g.fillStyle = across(g, x - r, x + r, [[0, '#6f573d'], [.24, '#a58862'], [.55, '#7a5e41'], [1, '#33241a']]); g.fill(); g.save(); g.clip();
+    for (let i = 0; i < 9; i++) { const u = x + (rnd() * 2 - 1) * r * .9; line(g, [[u, ty + rnd() * 6], [u + (rnd() - .5) * 1.5, ty + 8 + rnd() * top]], rnd() < .6 ? 'rgba(34,20,12,.38)' : 'rgba(232,204,160,.22)', .7); }
+    g.fillStyle = down(g, fy - 15, fy + 3, [[0, 'rgba(24,24,18,0)'], [.35, 'rgba(24,30,22,.62)'], [1, 'rgba(12,26,26,.86)']]); g.fillRect(x - r * 1.2, fy - 15, r * 2.4, 20);
+    for (let i = 0; i < 12; i++) oval(g, x + (rnd() * 2 - 1) * r, fy - 9 + rnd() * 7, 1.6 + rnd() * 1.4, 1 + rnd(), ['#5c8048', '#41653c', '#7b9a55'][rnd() * 3 | 0]); for (let i = 0; i < 4; i++) oval(g, x + (rnd() * 2 - 1) * r * .8, fy - 3 + rnd() * 4, .9, .8, '#d8d4c2'); g.restore();
+    if (wrap) for (let i = 0; i < 4; i++) { const q = ty + 5 + i * 2.6, P = []; for (let a = 0; a <= 8; a++) { const t = Math.PI * a / 8; P.push([x - Math.cos(t) * (r + .6), q + Math.sin(t) * r * .42]); } cord(g, P, 1.9); }
+    oval(g, x, ty, r, r * .52, '#4a3522'); oval(g, x - .3, ty - .4, r * .9, r * .45, '#c2a274'); g.strokeStyle = 'rgba(112,78,44,.7)'; g.lineWidth = .7; for (const k of [.62, .34]) { g.beginPath(); g.ellipse(x - .2, ty - .3, r * k, r * k * .5, 0, 0, TAU); g.stroke(); } line(g, [[x - r * .7, ty - .6], [x + r * .2, ty + .3]], 'rgba(70,44,24,.7)', .7);
   }
 
+  // ---- the pier: weathered planks across, a stringer under their ends, piles down into the sea ----
+  function paintPier(g, d) {
+    const W = d.x1 - d.x0, L = d.y1 - d.y0, rnd = rng(77), zAt = y => y < 1.6 ? 2 + y / 1.6 * (DECK - 2) : DECK, P = (x, y, z = zAt(Math.max(0, y))) => iso(x, y, z);
+    for (const [o, a] of [[.55, .10], [.35, .13], [.15, .17]]) fill(g, [iso(-o + .3, 3.2, -9), iso(W + o + .25, 3.2, -9), iso(W + o + .25, L + o, -9), iso(-o + .3, L + o, -9)], `rgba(4,22,34,${a})`);
+    for (let y = 4.5; y < L; y += 2.2) { const p = iso(.2, y); pile(g, p[0], p[1], DECK + 3, 5.4, rnd); }
+    // the dark under the planks, then the stringers: one along the near side, one across the end
+    fill(g, [P(W, 1.6, 0), P(W, L, DECK), P(W, L, -6), P(W, 3.2, -6)], 'rgba(16,12,14,.72)'); fill(g, [P(0, L, DECK), P(W, L, DECK), P(W, L, -6), P(0, L, -6)], 'rgba(20,15,15,.72)');
+    const stringer = (a, b, h, c) => { const A = [a, b, [b[0], b[1] + h], [a[0], a[1] + h]]; fill(g, A, c); g.save(); trace(g, A); g.closePath(); g.clip(); for (let i = 0; i < 34; i++) { const t = rnd(), l = .04 + rnd() * .12, q = rnd() * h; line(g, [[lerp(a[0], b[0], t), lerp(a[1], b[1], t) + q], [lerp(a[0], b[0], t + l), lerp(a[1], b[1], t + l) + q]], rnd() < .65 ? 'rgba(24,14,8,.42)' : 'rgba(224,190,140,.18)', .8); } g.restore(); line(g, [[a[0], a[1] + h], [b[0], b[1] + h]], 'rgba(10,8,10,.8)', 1.2); };
+    { const a = P(W - .12, 1.4), b = P(W - .12, L - .1), c = P(.05, L - .12), e = P(W - .1, L - .12); stringer([a[0], a[1] + 4], [b[0], b[1] + 4], 7, '#4c3826'); stringer([c[0], c[1] + 4], [e[0], e[1] + 4], 7, '#6a5036'); }
+    for (let y = 0, i = 0; y < L - .01; y += .5, i++) {
+      const a = Math.min(y + .5, L), jut = (rnd() - .5) * .13, jut2 = (rnd() - .5) * .11, x0 = -.02 + jut, x1 = W + .03 + jut2, fresh = i === 9 || i === 22, tone = rnd(), col = fresh ? '#c39c63' : mix(mix('#8d7657', '#a48a66', tone), rnd() < .3 ? '#7d766c' : '#96764d', .35), Q = [P(x0, y + .022), P(x1, y + .022), P(x1, a - .022), P(x0, a - .022)], F = (u, v) => [lerp(lerp(Q[0][0], Q[1][0], u), lerp(Q[3][0], Q[2][0], u), v), lerp(lerp(Q[0][1], Q[1][1], u), lerp(Q[3][1], Q[2][1], u), v)];
+      const drop = q => [q[0], q[1] + 4.6]; fill(g, [Q[1], Q[2], drop(Q[2]), drop(Q[1])], mix(col, '#2a1a12', .52)); for (const v of [.3, .6]) { const p = F(1, v); line(g, [[p[0], p[1] + 1], [p[0], p[1] + 4]], 'rgba(24,14,8,.4)', .7); }      // its sawn end
+      if (a >= L - .01) fill(g, [Q[3], Q[2], drop(Q[2]), drop(Q[3])], mix(col, '#2a1a12', .32));
+      fill(g, [P(x0, y), P(x1, y), P(x1, a), P(x0, a)], '#2a1c14'); fill(g, Q, col); g.save(); trace(g, Q); g.closePath(); g.clip();
+      for (let k = 0; k < 8; k++) { const v = (k + rnd()) / 8, w = (rnd() - .5) * .16, u0 = rnd() * .5, u1 = u0 + .3 + rnd() * .5, S = []; for (let j = 0; j <= 6; j++) { const u = lerp(u0, u1, j / 6); S.push(F(u, v + Math.sin(u * 7 + k) * .035 + w * u)); } line(g, S, rnd() < .62 ? 'rgba(48,30,18,.30)' : 'rgba(246,226,186,.24)', .7 + rnd() * .5); }
+      if (rnd() < .45) { const p = F(.15 + rnd() * .7, .3 + rnd() * .4); g.strokeStyle = 'rgba(58,34,18,.5)'; g.lineWidth = .8; for (const q of [3.4, 2.1]) { g.beginPath(); g.ellipse(p[0], p[1], q, q * .46, .46, 0, TAU); g.stroke(); } oval(g, p[0], p[1], 1.2, .7, 'rgba(48,26,14,.7)'); }
+      const m = F(.5, .5), G = g.createRadialGradient(m[0], m[1], 4, m[0], m[1], 74); G.addColorStop(0, 'rgba(255,240,206,.15)'); G.addColorStop(1, 'rgba(30,18,12,.17)'); g.fillStyle = G; g.fillRect(m[0] - 90, m[1] - 60, 180, 120);      // trodden pale down the middle
+      if (y > L - 5) { g.fillStyle = `rgba(36,34,30,${.05 + (y - L + 5) * .025})`; g.fillRect(m[0] - 90, m[1] - 60, 180, 120); } g.restore();
+      line(g, [F(0, .03), F(1, .03)], 'rgba(255,240,206,.34)', .9); line(g, [F(0, .97), F(1, .97)], 'rgba(40,24,14,.42)', 1);
+      for (const u of [.075, .925]) for (const v of [.3, .7]) { const p = F(u, v); oval(g, p[0] + .3, p[1] + 1.2, 1.5, 1.7, 'rgba(92,46,22,.26)'); oval(g, p[0], p[1], 1.15, .8, '#2c2422'); oval(g, p[0] - .3, p[1] - .25, .5, .35, '#a39a94'); }
+    }
+    for (let y = 4.5; y < L; y += 2.2) { const p = iso(W - .02, y); pile(g, p[0], p[1], DECK + 4, 5.6, rnd, rnd() < .4); } for (const [x, y] of [[W - .02, L - .08], [.18, L - .06]]) { const p = iso(x, y); pile(g, p[0], p[1], DECK + 6, 6, rnd, true); }
+    for (const by of d.bollards) { const p = iso(.35, by - d.y0, DECK), r = 5; oval(g, p[0] + 5, p[1] + 2, 11, 5, 'rgba(26,16,12,.36)'); g.beginPath(); g.moveTo(p[0] - r, p[1]); g.quadraticCurveTo(p[0] - r + 1.6, p[1] - 8, p[0] - r, p[1] - 15); g.lineTo(p[0] + r, p[1] - 15); g.quadraticCurveTo(p[0] + r - 1.6, p[1] - 8, p[0] + r, p[1]); g.ellipse(p[0], p[1], r, r * .5, 0, 0, Math.PI); g.fillStyle = across(g, p[0] - r, p[0] + r, [[0, '#7d6246'], [.28, '#b4956a'], [.6, '#80623f'], [1, '#392718']]); g.fill(); for (let i = 0; i < 4; i++) { const q = p[1] - 5 - i * 2.2, S = []; for (let a = 0; a <= 8; a++) { const t = Math.PI * a / 8; S.push([p[0] - Math.cos(t) * (r - .4), q + Math.sin(t) * 2.4]); } cord(g, S, 1.8); } oval(g, p[0], p[1] - 15, r + 1, 3.2, '#4a3522'); oval(g, p[0], p[1] - 15.6, r + .4, 2.8, '#c2a274'); }
+    { const p = P(W - .62, 3.3); oval(g, p[0] + 4, p[1] + 3, 17, 7.6, 'rgba(26,16,12,.3)'); for (let k = 0; k < 5; k++) { const r = 13.5 - k * .5, S = []; for (let a = 0; a <= 28; a++) { const t = a / 28 * TAU; S.push([p[0] + Math.cos(t) * r, p[1] - k * 2.1 + Math.sin(t) * r * .47]); } cord(g, S, 2.4, k % 2 ? '#c8ad7a' : '#d8c08e'); } const S = []; for (let i = 0; i <= 10; i++) S.push([p[0] + 12 + i * 2.1, p[1] + 1 + Math.sin(i * .7) * 2.4 + i * .5]); cord(g, S, 2.4, '#d8c08e'); }      // a coil of rope by the root
+    { const p = P(.72, 6.2), r2 = rng(5); oval(g, p[0] + 3, p[1] + 2, 25, 10, 'rgba(26,16,12,.28)'); for (let i = 0; i < 46; i++) { const a = r2() * TAU, q = Math.sqrt(r2()) * 20, x = p[0] + Math.cos(a) * q, y = p[1] - 2 + Math.sin(a) * q * .42 - (1 - q / 20) * 6; g.beginPath(); g.moveTo(x - 5, y + r2() * 3); g.quadraticCurveTo(x, y - 5 - r2() * 3, x + 6, y + r2() * 3); g.strokeStyle = ['#6f7a60', '#8d9574', '#4d583f', '#a7ab87'][r2() * 4 | 0]; g.lineWidth = 1; g.stroke(); } for (let i = 0; i < 6; i++) { const a = i * 1.1 + .4, x = p[0] + Math.cos(a) * 19, y = p[1] - 1 + Math.sin(a) * 8; oval(g, x + .6, y + 1, 3.3, 2.5, 'rgba(30,18,12,.4)'); oval(g, x, y, 3.1, 2.5, '#b86a3c'); oval(g, x - .9, y - .8, 1.2, .8, '#eaae7c'); } }      // a net left to dry, with its floats
+  }
   function pier(g, d, w2s, t, wet) {
-    const x0 = d.x0, x1 = d.x1, y0 = d.y0, y1 = d.y1, P = (x, y, z = DECK) => w2s(x, y, z);
-    const zAt = y => y < y0 + 1.6 ? 2 + (y - y0) / 1.6 * (DECK - 2) : DECK;                          // a short ramp up from the sand
-    // shadow on the water and the far-side piles (behind the planks)
-    poly(g, [P(x0 - .3, y0 + 3, -2), P(x1 + .5, y0 + 3, -2), P(x1 + .5, y1 + .5, -2), P(x0 - .3, y1 + .5, -2)], 'rgba(10,26,32,.32)');
-    for (let y = y0 + 4.5; y < y1; y += 2.2) post(g, w2s, x0 + .2, y, DECK + 3, 4);
-    // the near side beam (+x) and the end beam (+y) hang down to the water
-    poly(g, [P(x1, y0, zAt(y0)), P(x1, y1, DECK), P(x1, y1, -7), P(x1, y0 + 3.2, -7), P(x1, y0 + 1.6, 0)], '#4a3320', OL);
-    poly(g, [P(x0, y1, DECK), P(x1, y1, DECK), P(x1, y1, -7), P(x0, y1, -7)], '#3f2b1b', OL);
-    // the deck: boards laid across the pier
-    poly(g, [P(x0, y0, zAt(y0)), P(x1, y0, zAt(y0)), P(x1, y0 + 1.6), P(x1, y1), P(x0, y1), P(x0, y0 + 1.6)], '#93704a', OL);
-    for (let y = y0, i = 0; y < y1 - .01; y += .5, i++) {
-      const tone = [0, 6, -4, 3, -7, 2][i % 6], a = Math.min(y + .5, y1);
-      poly(g, [P(x0 + .05, y, zAt(y)), P(x1 - .05, y, zAt(y)), P(x1 - .05, a, zAt(a)), P(x0 + .05, a, zAt(a))], `hsl(33, ${38 + tone}%, ${43 + tone}%)`);
-      line(g, [P(x0 + .05, a, zAt(a)), P(x1 - .05, a, zAt(a))], 'rgba(40,24,10,.55)', 1.2);
-      if (i % 3 === 1) for (const nx of [x0 + .25, x1 - .25]) { const [px, py] = P(nx, y + .25, zAt(y + .25)); g.fillStyle = '#3b2c22'; g.fillRect(px - 1, py - 1, 2, 2); }
-    }
-    line(g, [P(x0 + .12, y0 + 1.6), P(x0 + .12, y1)], 'rgba(255,230,180,.25)', 2);                      // worn tread along the edges
-    line(g, [P(x1 - .12, y0 + 1.6), P(x1 - .12, y1)], 'rgba(40,24,10,.35)', 2);
-    // near-side piles stand in front of the beam; bollards on the ship's side
-    for (let y = y0 + 4.5; y < y1; y += 2.2) post(g, w2s, x1 - .15, y, DECK + 3, 4);
-    post(g, w2s, x1 - .15, y1 - .1, DECK + 3, 4);
-    post(g, w2s, x0 + .2, y1 - .1, DECK + 3, 4);
-    for (const by of d.bollards) {
-      const [bx, bz] = P(x0 + .35, by, DECK);
-      poly(g, [[bx - 5, bz], [bx - 4, bz - 13], [bx + 4, bz - 13], [bx + 5, bz]], '#4b4540', OL, 1.5);
-      g.fillStyle = '#6d655c'; g.beginPath(); g.ellipse(bx, bz - 13, 6, 3, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.5; g.stroke();
-    }
-    // a coil of rope and a net-mending stool by the root
-    const [cx, cy] = P(x1 - .6, y0 + 3.3);
-    for (let k = 0; k < 3; k++) { g.strokeStyle = k % 2 ? '#c9b07a' : '#a88c58'; g.lineWidth = 2.4; g.beginPath(); g.ellipse(cx, cy - k * 2, 9 - k, 4.5 - k / 2, 0, 0, Math.PI * 2); g.stroke(); }
-    // the sea laps at the piles
-    g.strokeStyle = 'rgba(225,246,250,.55)'; g.lineWidth = 1.4;
-    for (let y = y0 + 4.5; y < y1; y += 2.2) for (const x of [x1 - .15]) {                 // (the deck hides the far row)
-      if (wet && !wet(x + .5, y)) continue;
-      const [px, py] = w2s(x, y, -9), s = (Math.sin(t * 1.7 + y * 1.3 + x) + 1) / 2;
-      g.beginPath(); g.ellipse(px, py + 1, 7 + s * 3, 3 + s * 1.5, 0, 0, Math.PI * 2); g.stroke();
-    }
+    d.bollards ||= [d.ship.y0 + 1.6, d.ship.y1 - 1.4]; const W = d.x1 - d.x0, L = d.y1 - d.y0; lay(g, sheet('pier' + W + 'x' + L, [-L * 44 - 40, -30, (W + L) * 44 + 80, (W + L) * 22 + 70], g => paintPier(g, d)), w2s, d.x0, d.y0);
+    for (let y = d.y0 + 4.5; y < d.y1; y += 2.2) { if (wet && !wet(d.x1 + .35, y)) continue; const [px, py] = w2s(d.x1 - .02, y, -9), s = (t * .32 + y * .37) % 1; for (const q of [s, (s + .5) % 1]) { g.strokeStyle = `rgba(226,246,250,${.42 * (1 - q) * Math.min(1, q * 5)})`; g.lineWidth = 1.3; g.beginPath(); g.ellipse(px, py + 1, 6 + q * 9, 3 + q * 4.4, 0, -.3, Math.PI * 1.15); g.stroke(); } }      // rings run out from the piles
   }
 
+  // ---- the Grey Gull: lapped oak strakes, a dragon at the bow, painted shields along the rail ----
+  function lines(s) {
+    const L = s.y1 - s.y0, B = s.beam / 2, half = u => B * Math.pow(Math.max(0, 1 - (2 * u - 1) ** 2), .55), H = u => 30 + 26 * (2 * u - 1) ** 4, P = (u, v, z) => iso(v, u * L, z);
+    return { L, B, half, H, P, S: (u, f) => { const k = .5 + (u - .5) * (1 - .085 * f ** 1.6); return P(k, half(u) * (1 - .24 * f ** 1.3), H(u) * (1 - f) - 1.5 * f); } };
+  }
+  const N = 40, US = Array.from({ length: N + 1 }, (_, i) => i / N);
+  function crate(g, p, w, d, h, c, rnd) {      // a small box of boards standing on the deck
+    const at = (x, y, z) => { const q = iso(x, y, z); return [p[0] + q[0], p[1] + q[1]]; }, face = (F, col) => { fill(g, F, col); const E = (u, v) => [lerp(lerp(F[0][0], F[1][0], u), lerp(F[3][0], F[2][0], u), v), lerp(lerp(F[0][1], F[1][1], u), lerp(F[3][1], F[2][1], u), v)]; for (const v of [.34, .67]) line(g, [E(0, v), E(1, v)], 'rgba(34,20,12,.55)', .9); for (let i = 0; i < 5; i++) { const v = rnd(), u = rnd() * .5; line(g, [E(u, v), E(u + .3, v)], 'rgba(40,24,14,.25)', .6); } for (const u of [.09, .91]) { line(g, [E(u, .03), E(u, .97)], mix(col, '#2a1a12', .25), 3); line(g, [E(u - .03, .03), E(u - .03, .97)], 'rgba(255,232,190,.25)', .7); } line(g, [...F, F[0]], 'rgba(30,18,12,.6)', 1); };
+    const q = at(0, 0, 0); oval(g, q[0] + 5, q[1] + 2, (w + d) * 26, (w + d) * 11, 'rgba(24,14,10,.34)'); face([at(-w / 2, -d / 2, h), at(w / 2, -d / 2, h), at(w / 2, d / 2, h), at(-w / 2, d / 2, h)], mix(c, '#ffe9c2', .24)); face([at(-w / 2, d / 2, h), at(w / 2, d / 2, h), at(w / 2, d / 2, 0), at(-w / 2, d / 2, 0)], c); face([at(w / 2, d / 2, h), at(w / 2, -d / 2, h), at(w / 2, -d / 2, 0), at(w / 2, d / 2, 0)], mix(c, '#24161a', .36));
+  }
+  function barrel(g, p, r, h) {
+    oval(g, p[0] + 4, p[1] + 1, r * 1.3, r * .6, 'rgba(24,14,10,.36)'); const e = (y, k) => { g.beginPath(); g.ellipse(p[0], y, r * k, r * k * .48, 0, 0, TAU); }; g.beginPath(); g.moveTo(p[0] - r * .86, p[1] - h); g.quadraticCurveTo(p[0] - r * 1.2, p[1] - h / 2, p[0] - r * .86, p[1]); g.ellipse(p[0], p[1], r * .86, r * .42, 0, Math.PI, 0, true); g.quadraticCurveTo(p[0] + r * 1.2, p[1] - h / 2, p[0] + r * .86, p[1] - h); g.closePath(); g.fillStyle = across(g, p[0] - r, p[0] + r, [[0, '#6d4c2e'], [.28, '#b0854f'], [.6, '#815a35'], [1, '#38241a']]); g.fill();
+    g.save(); g.clip(); for (const k of [-.62, -.3, .02, .34, .66]) line(g, [[p[0] + r * k * .86, p[1] - h], [p[0] + r * k * 1.05, p[1] - h / 2], [p[0] + r * k * .86, p[1] + 3]], 'rgba(38,22,14,.5)', .8); for (const v of [.16, .36, .72, .92]) { g.beginPath(); g.ellipse(p[0], p[1] - h + h * v, r * 1.04, r * .46, 0, 0, Math.PI); g.strokeStyle = '#3a3638'; g.lineWidth = 2.3; g.stroke(); g.beginPath(); g.ellipse(p[0], p[1] - h + h * v - .6, r * 1.04, r * .46, 0, Math.PI * .55, Math.PI * .85); g.strokeStyle = '#a9a4a2'; g.lineWidth = 1; g.stroke(); } g.restore();
+    e(p[1] - h, .88); g.fillStyle = '#4a3322'; g.fill(); e(p[1] - h + .5, .76); g.fillStyle = '#a67e4c'; g.fill(); for (const k of [-.36, 0, .36]) line(g, [[p[0] + r * k - 1, p[1] - h - r * .3 + Math.abs(k) * 2], [p[0] + r * k + 1, p[1] - h + r * .38 - Math.abs(k) * 2]], 'rgba(60,36,20,.55)', .7);
+  }
+  function hullBehind(g, s) {
+    const { half, H, P } = lines(s), rnd = rng(31), rim = k => US.map(u => P(u, half(u) * k, H(u))), low = k => US.map(u => P(u, half(u) * k, H(u) - 16));
+    for (const [o, a] of [[.95, .09], [.65, .12], [.35, .16]]) fill(g, [...US.map(u => P(u, half(u) + o, -2)), ...US.slice().reverse().map(u => P(u, -half(u) - o * .4, -2))], `rgba(4,20,32,${a})`);
+    const far = [...rim(-1), ...low(-.86).reverse()], a = far[0], b = far[N]; fill(g, far, across(g, b[0], a[0], [[0, '#8a6644'], [.5, '#75543a'], [1, '#54392a']])); g.save(); trace(g, far); g.closePath(); g.clip();
+    for (const f of [.33, .66]) { const Q = US.map(u => P(u, -half(u) * (1 - .14 * f), H(u) - 16 * f)); line(g, Q, 'rgba(30,18,12,.6)', 1.3); line(g, Q.map(([x, y]) => [x, y + 1.2]), 'rgba(244,214,166,.16)', .8); } for (let u = .05; u < .97; u += .052) { const p = P(u, -half(u), H(u) + 1), q = P(u, -half(u) * .84, H(u) - 17); line(g, [p, q], '#3b281c', 5); line(g, [[p[0] - .6, p[1]], [q[0] - .6, q[1]]], '#9b7650', 3); line(g, [[p[0] - 1.5, p[1]], [q[0] - 1.5, q[1]]], 'rgba(250,222,176,.4)', .8); } g.restore();
+    // the deck: boards from stem to stern, dark where the far rail keeps the light off
+    const deck = [...low(-.86), ...low(.9).reverse()]; fill(g, deck, '#8d6d48'); g.save(); trace(g, deck); g.closePath(); g.clip(); const M = 11;
+    for (let k = 0; k < M; k++) { const v0 = lerp(-.86, .9, k / M), v1 = lerp(-.86, .9, (k + 1) / M), R = v => US.map(u => P(u, half(u) * v, H(u) - 16)); fill(g, [...R(v0), ...R(v1).reverse()], mix('#7f6142', '#a98658', rnd())); for (let i = 0; i < 15; i++) { const v = lerp(v0, v1, rnd()), u = rnd() * .9, l = .03 + rnd() * .08; line(g, [P(u, half(u) * v, H(u) - 16), P(u + l, half(u + l) * v, H(u + l) - 16)], rnd() < .65 ? 'rgba(44,26,16,.34)' : 'rgba(255,232,190,.20)', .7); } line(g, R(v0), 'rgba(34,20,12,.7)', 1.2); for (let j = 0; j < 3; j++) { const u = .1 + ((k * .37 + j * .31) % .8); line(g, [P(u, half(u) * v0, H(u) - 16), P(u, half(u) * v1, H(u) - 16)], 'rgba(34,20,12,.65)', 1); } }
+    fill(g, [...low(-.9), ...low(-.42).reverse()], 'rgba(28,16,20,.20)'); fill(g, [...low(-.9), ...low(-.64).reverse()], 'rgba(28,16,20,.20)'); g.restore();
+    for (const [v, u0, u1] of [[-.52, .16, .44], [-.40, .52, .9]]) { const Q = [P(u0, half(u0) * v, H(u0) - 14), P(u1, half(u1) * v, H(u1) - 14)]; line(g, Q.map(([x, y]) => [x + 3, y + 3]), 'rgba(24,14,10,.3)', 3); line(g, Q, '#4c3524', 3.8); line(g, Q, '#b08e60', 2.4); line(g, Q.map(([x, y]) => [x, y - .7]), 'rgba(255,236,196,.6)', .7); }      // oars laid down inboard
+    for (let u = .14; u < .88; u += .085) {      // the rowers' benches
+      if (Math.abs(u - .47) < .045) continue; const z = H(u) - 7, w = .030, A = P(u, -half(u) * .85, z), C = P(u, half(u) * .87, z), D = P(u + w, half(u + w) * .87, z), E = P(u + w, -half(u + w) * .85, z), sh = q => [q[0] + 5, q[1] + 9]; fill(g, [sh(A), sh(C), sh(D), sh(E)], 'rgba(24,14,10,.28)'); fill(g, [E, D, [D[0], D[1] + 3.4], [E[0], E[1] + 3.4]], '#5a3f29'); const c = mix('#a5804f', '#bb9764', rnd()); fill(g, [A, C, D, E], c);
+      for (let i = 0; i < 4; i++) { const f = (i + .5) / 4, t0 = rnd() * .4; line(g, [[lerp(lerp(A[0], E[0], f), lerp(C[0], D[0], f), t0), lerp(lerp(A[1], E[1], f), lerp(C[1], D[1], f), t0)], [lerp(lerp(A[0], E[0], f), lerp(C[0], D[0], f), t0 + .5), lerp(lerp(A[1], E[1], f), lerp(C[1], D[1], f), t0 + .5)]], 'rgba(62,38,20,.35)', .7); } line(g, [A, C], 'rgba(255,238,200,.55)', 1); line(g, [E, D], 'rgba(48,28,16,.55)', 1);
+    }
+    const on = (u, v) => P(u, v, H(u) - 16); barrel(g, on(.27, -.5), 8, 20); barrel(g, on(.315, .22), 8, 20); crate(g, on(.655, -.62), .56, .62, 17, '#a07c50', rnd); crate(g, on(.70, .42), .5, .5, 14, '#8f6c44', rnd); crate(g, [on(.655, -.62)[0] + 1, on(.655, -.62)[1] - 17], .40, .42, 12, '#b08b58', rnd);
+    for (const [u, v, r] of [[.735, -.5, 9], [.755, -.1, 8]]) { const p = on(u, v); oval(g, p[0] + 3, p[1] + 1, r * 1.3, r * .5, 'rgba(24,14,10,.34)'); g.beginPath(); g.moveTo(p[0] - r, p[1]); g.quadraticCurveTo(p[0] - r * 1.15, p[1] - r * 1.1, p[0] - r * .25, p[1] - r * 1.35); g.quadraticCurveTo(p[0], p[1] - r * 1.75, p[0] + r * .3, p[1] - r * 1.35); g.quadraticCurveTo(p[0] + r * 1.15, p[1] - r, p[0] + r, p[1]); g.quadraticCurveTo(p[0], p[1] + r * .5, p[0] - r, p[1]); const G = g.createRadialGradient(p[0] - r * .4, p[1] - r, 1, p[0], p[1] - r * .5, r * 1.5); G.addColorStop(0, '#e6d4a8'); G.addColorStop(.6, '#b99d6c'); G.addColorStop(1, '#735838'); g.fillStyle = G; g.fill(); line(g, [[p[0] - r * .28, p[1] - r * 1.34], [p[0] + r * .3, p[1] - r * 1.34]], '#6d5030', 1.8); }
+    { const p = on(.47, 0); oval(g, p[0] + 5, p[1] + 2, 15, 6.4, 'rgba(24,14,10,.36)'); crate(g, p, .46, .6, 7, '#6f5236', rnd); }      // the block the mast stands in
+    { const Q = rim(-1); line(g, Q, '#3b281c', 6); line(g, Q, '#8e6b46', 4.2); line(g, Q.map(([x, y]) => [x, y - 1.3]), '#d2ab74', 1.3); }
+    // the stem and its dragon at the bow; it stands behind the near side
+    const B0 = P(0, 0, H(0)), out = [.894, -.447], at = (o, z) => [B0[0] + out[0] * o, B0[1] + out[1] * o - z], neck = [at(-3, -16), at(1, -4), at(5, 12), at(8, 28), at(7, 44), at(3, 57), at(4, 68)];
+    limb(g, neck, 7.6, 4.9); for (let i = 0; i < 12; i++) { const f = i / 12 * (neck.length - 1.4) + .5, k = f | 0, p = [lerp(neck[k][0], neck[k + 1][0], f - k), lerp(neck[k][1], neck[k + 1][1], f - k)]; g.beginPath(); g.arc(p[0] + 1, p[1], 3.6, .5, 2.5); g.strokeStyle = 'rgba(46,26,16,.6)'; g.lineWidth = 1; g.stroke(); const m = 6.4 - i * .16; fill(g, [[p[0] - m + 1.2, p[1] + 3], [p[0] - m - 4.6, p[1] - 3.4], [p[0] - m + 1.6, p[1] - 2.6]], i % 2 ? '#9a3a2c' : '#b98f45'); }
+    const h = neck[neck.length - 1], K = (x, y) => [h[0] + x, h[1] + y];      // the head: looking out over the sea
+    const jaw = [K(1, 3), K(10, 5), K(18, 3), K(22, 4.6), K(18, 8.4), K(8, 9.6), K(-1, 9)], skull = [K(-7, 7), K(-8, -2), K(-3, -8), K(4, -9.4), K(11, -7), K(17, -6.6), K(23, -8), K(25.4, -4.6), K(22, -1), K(15, .4), K(8, 1.4), K(3, 5)];
+    fill(g, jaw.map(([x, y]) => [x, y + .8]), '#2c1a12'); fill(g, jaw, '#7d5a38'); fill(g, [K(4, 3), K(19, .4), K(17, 3.4), K(6, 6)], '#5d1f1c'); g.beginPath(); g.moveTo(...K(5, 4)); g.quadraticCurveTo(...K(17, 1), ...K(26, 5.4)); g.strokeStyle = '#c4483a'; g.lineWidth = 1.8; g.stroke();
+    fill(g, skull.map(([x, y]) => [x + .6, y + 1.2]), '#2c1a12'); fill(g, skull, down(g, h[1] - 10, h[1] + 7, [[0, '#c69c66'], [.5, '#94683f'], [1, '#5a3b27']])); for (const x of [11, 14.4, 18]) { fill(g, [K(x, .2), K(x + 2.2, 0), K(x + 1, 3.4)], '#f2ead2'); fill(g, [K(x + 1.6, 4), K(x + 3.4, 3.8), K(x + 2.4, 1.2)], '#e4dabd'); }
+    line(g, [K(4, -5.6), K(10, -4.4)], '#4a2c1a', 2); oval(g, ...K(7, -3.2), 2, 1.7, '#f0c65a'); oval(g, ...K(7.5, -3), .8, 1.1, '#2a1410'); oval(g, ...K(22, -5.6), .9, .7, '#3a2014'); for (const [x, y, X, Y] of [[-2, -8, -10, -17], [2, -9, -3, -20]]) { g.beginPath(); g.moveTo(...K(x - 2, y + 2)); g.quadraticCurveTo(...K(X + 3, Y + 6), ...K(X, Y)); g.quadraticCurveTo(...K(X + 6, Y + 5), ...K(x + 2.4, y)); g.closePath(); g.fillStyle = '#d9b566'; g.fill(); g.strokeStyle = 'rgba(66,40,20,.7)'; g.lineWidth = .8; g.stroke(); } g.beginPath(); g.moveTo(...K(-4, 4)); g.quadraticCurveTo(...K(1, -3), ...K(0, -7)); g.strokeStyle = 'rgba(52,30,18,.7)'; g.lineWidth = 1.1; g.stroke();
+  }
+  // A carved timber along a bent line, thinner towards its end.
+  function limb(g, P0, r0, r1) {
+    const P = []; for (let i = 0; i < P0.length - 1; i++) { const a = P0[Math.max(0, i - 1)], b = P0[i], c = P0[i + 1], d = P0[Math.min(P0.length - 1, i + 2)]; for (let k = 0; k < 6; k++) { const t = k / 6, q = t * t, w = q * t; P.push([0, 1].map(j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * q + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * w))); } } P.push(P0[P0.length - 1]);
+    const n = P.length - 1, nor = i => { const a = P[Math.max(0, i - 1)], b = P[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; }, off = k => P.map((p, i) => { const q = nor(i), r = lerp(r0, r1, i / n) * k; return [p[0] + q[0] * r, p[1] + q[1] * r]; });
+    fill(g, [...off(1.16), ...off(-1.16).reverse()], '#2c1a12'); const tones = ['#4c3322', '#6b4a30', '#86603c', '#a27a4c', '#bb935e', '#a98152']; tones.forEach((c, i) => fill(g, [...off(lerp(-1, 1, i / 6)), ...off(lerp(-1, 1, (i + 1.15) / 6)).reverse()], c)); return P;
+  }
+  function hullBefore(g, s) {
+    const { half, H, P, S } = lines(s), rnd = rng(58), M = 7, row = f => US.map(u => S(u, f)), whole = [...row(0), ...row(1).reverse()], a = S(1, 0), b = S(0, 0);
+    { const Q = row(1), G = down(g, Q[N / 2][1] - 60, Q[N / 2][1] + 90, [[0, 'rgba(70,46,30,.50)'], [1, 'rgba(70,46,30,.10)']]); for (const [h, k] of [[34, .35], [22, .4], [11, .5]]) { g.globalAlpha = k; fill(g, [...Q, ...Q.slice().reverse().map(([x, y], i) => [x + Math.sin(i * 1.9) * 2.6, y + h * Math.sin(Math.PI * clamp(i / N, .04, .96)) + Math.sin(i * 2.7) * 1.6])], G); } g.globalAlpha = 1; }      // the hull again, broken up in the water
+    const post = () => { const E = P(1, 0, H(1)), out = [-.894, .447], at = (o, z) => [E[0] + out[0] * o, E[1] + out[1] * o - z], C = []; for (let i = 0; i <= 14; i++) { const t = i / 14 * 4.9, r = 12.5 - i * .66; C.push([at(-3, 48)[0] - Math.cos(t) * r * .95 + 3, at(-3, 48)[1] - Math.sin(t) * r]); } limb(g, [S(1, 1.06), S(1, .72), S(1, .36), at(1, -1), at(6, 14), at(10, 30), at(11, 40), ...C.filter((_, i) => i % 2 === 0)], 7.4, 2.6); oval(g, C[14][0], C[14][1], 3, 3, '#d9b566'); oval(g, C[14][0] - .8, C[14][1] - .9, 1, 1, '#fff0c4'); };
+    fill(g, whole, '#6f4c31'); g.save(); trace(g, whole); g.closePath(); g.clip();
+    for (let k = M - 1; k >= 0; k--) {      // clinker: every strake laps over the one below it
+      const f0 = k / M, f1 = (k + 1) / M, Q = [...row(f0), ...row(f1 + .02).reverse()], c = mix('#7c5637', '#956c45', rnd()); fill(g, Q, across(g, a[0], b[0], [[0, mix(c, '#f2cf98', .26)], [.35, mix(c, '#e9c188', .08)], [.7, mix(c, '#1c1016', .22)], [1, mix(c, '#140c14', .52)]]));
+      for (let i = 0; i < 40; i++) { const f = lerp(f0, f1, .15 + rnd() * .8), u = rnd() * .95, l = .02 + rnd() * .07; line(g, [S(u, f), S(u + l / 2, f + (rnd() - .5) * .008), S(Math.min(1, u + l), f)], rnd() < .62 ? 'rgba(34,18,10,.36)' : 'rgba(255,226,174,.18)', .7); }
+      for (let j = 0; j < 3; j++) { const u = .14 + ((k * .29 + j * .33) % .74); line(g, [S(u, f0 + .01), S(u, f1)], 'rgba(24,12,8,.6)', 1); }
+      line(g, row(f1 + .012).map(([x, y]) => [x, y + 1.4]), 'rgba(16,8,8,.55)', 2.6); line(g, row(f1), 'rgba(30,16,10,.85)', 1.2); line(g, row(f0 + .022), 'rgba(255,226,178,.30)', 1.1); for (let u = .035; u < .98; u += .027) { const p = S(u, f1 - .035); oval(g, p[0], p[1], .95, .95, '#2b2020'); oval(g, p[0] - .3, p[1] - .3, .4, .4, '#b9aa9c'); }
+    }
+    fill(g, [...row(.60), ...row(1).reverse()], 'rgba(18,18,20,.20)'); fill(g, [...row(.78), ...row(1).reverse()], 'rgba(12,22,24,.34)'); for (let i = 0; i < 110; i++) { const p = S(rnd(), .88 + rnd() * .12); oval(g, p[0], p[1], 1 + rnd() * 2, .8 + rnd(), ['#4d6d40', '#6c8a4c', '#36552f'][rnd() * 3 | 0]); } g.restore(); line(g, row(1), 'rgba(8,18,24,.7)', 2);
+    limb(g, [S(0, 1.06), S(0, .72), S(0, .36), S(0, -.12)], 4.4, 5.4); post();      // stem and sternpost, the strakes let into them
+    { const Q = row(0); line(g, Q.map(([x, y]) => [x, y + 2.4]), 'rgba(20,10,8,.6)', 5); line(g, Q, '#3b281c', 7); line(g, Q, '#9a744b', 5); line(g, Q.map(([x, y]) => [x - .3, y - 1.5]), '#e0ba82', 1.5); }
+    const D = [['#b33c30', '#e8dcc0'], ['#d8ab44', '#6d2a26'], ['#34608f', '#e8dcc0'], ['#e6dabb', '#b33c30'], ['#4c6b45', '#d8ab44']]; let i = 0;
+    for (let u = .2; u <= .805; u += .0755, i++) {      // shields hung along the rail, no two crews' alike
+      const p = P(u, half(u) + .06, H(u) - 6), [c, e] = D[i % 5], r = 10.4; g.save(); g.translate(p[0], p[1]); g.transform(.93, -.44, 0, 1, 0, 0); g.beginPath(); g.arc(1.6, 3.4, r, 0, TAU); g.fillStyle = 'rgba(18,8,8,.5)'; g.fill(); g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = '#34241c'; g.fill(); g.save(); g.beginPath(); g.arc(0, 0, r - 1.3, 0, TAU); g.clip(); g.fillStyle = c; g.fillRect(-r, -r, r * 2, r * 2); g.fillStyle = e; const w = i % 3; for (let k = 0; k < (w === 1 ? 4 : 3); k++) { const n = w === 1 ? 4 : 3, a0 = k / n * TAU + i, a1 = a0 + TAU / n / 2; g.beginPath(); g.moveTo(0, 0); if (w === 2) { g.quadraticCurveTo(Math.cos(a0 + .8) * r * .7, Math.sin(a0 + .8) * r * .7, Math.cos(a0) * r, Math.sin(a0) * r); g.arc(0, 0, r, a0, a1); g.quadraticCurveTo(Math.cos(a1 + .8) * r * .7, Math.sin(a1 + .8) * r * .7, 0, 0); } else g.arc(0, 0, r, a0, a1); g.fill(); }
+      for (const x of [-6, -2, 2.2, 6]) line(g, [[x, -r], [x, r]], 'rgba(30,16,12,.30)', .8); for (let k = 0; k < 7; k++) { const x = (rnd() * 2 - 1) * r, y = (rnd() * 2 - 1) * r; line(g, [[x, y], [x + (rnd() - .5) * 3, y + 2 + rnd() * 3]], 'rgba(70,46,30,.4)', .8); } const G = g.createRadialGradient(-4, -5, 1, 0, 0, r * 1.2); G.addColorStop(0, 'rgba(255,246,220,.36)'); G.addColorStop(.5, 'rgba(255,240,210,0)'); G.addColorStop(1, 'rgba(20,8,12,.46)'); g.fillStyle = G; g.fillRect(-r, -r, r * 2, r * 2); g.restore();
+      g.beginPath(); g.arc(0, 0, r - .7, Math.PI * .9, Math.PI * 1.7); g.strokeStyle = 'rgba(214,176,124,.65)'; g.lineWidth = .9; g.stroke(); g.beginPath(); g.arc(.4, .8, 3.7, 0, TAU); g.fillStyle = 'rgba(16,8,8,.6)'; g.fill(); const Q = g.createRadialGradient(-1.2, -1.4, .3, 0, 0, 3.6); Q.addColorStop(0, '#ffffff'); Q.addColorStop(.35, '#b9bfc4'); Q.addColorStop(1, '#4c5259'); g.beginPath(); g.arc(0, 0, 3.4, 0, TAU); g.fillStyle = Q; g.fill(); g.restore();
+    }
+    { const p = P(.875, half(.875) + .10, H(.875) + 15), q = P(.925, half(.925) + .34, -12), m = [lerp(p[0], q[0], .56), lerp(p[1], q[1], .56)], n = [.90, .44], bl = (k, w) => [lerp(m[0], q[0], k) + n[0] * w, lerp(m[1], q[1], k) + n[1] * w]; const B = [bl(0, -2), bl(.22, -5.4), bl(.8, -6), bl(1, -2.4), bl(1, 3), bl(.8, 6), bl(.22, 5.4), bl(0, 2)]; fill(g, B.map(([x, y]) => [x + .8, y + 1.2]), '#2c1a12'); fill(g, B, across(g, m[0] - 8, m[0] + 8, [[0, '#a9835a'], [1, '#664730']])); line(g, [bl(.1, 0), bl(.9, 0)], 'rgba(44,24,14,.5)', 1); fill(g, [bl(.62, -5.9), bl(.62, 5.8), bl(1, 3), bl(1, -2.4)], 'rgba(20,60,74,.5)'); line(g, [p, m], '#2c1a12', 6.4); line(g, [p, m], '#8a6541', 4.6); line(g, [p, m].map(([x, y]) => [x - 1, y]), '#cda06a', 1.3); const o = P(.885, half(.885) + .1, H(.885) + 1); for (const k of [-2, 1, 4]) cord(g, [[o[0] - 5, o[1] + k - 1], [o[0] + 6, o[1] + k + 3]], 1.8); }      // the steering oar, lashed to the quarter
+  }
+  // The sail: a sheet of wool that the wind fills and lets go again, lit by how it leans.
+  function sail(g, Q, um, sw, top, foot, t) {
+    const X = 24, Y = 9, gust = .78 + .16 * Math.sin(t * .62) + .06 * Math.sin(t * 1.7 + 1), V = [], T = [];
+    for (let j = 0; j <= Y; j++) for (let i = 0; i <= X; i++) { const a = i / X, c = j / Y, round = Math.sin(Math.PI * a) ** .8, b = round * Math.sin(Math.PI * (.10 + c * .74)) * gust + Math.sin(t * 1.9 + a * 9 + c * 5) * .022 * c, pull = (1 - c * .07 * (1 - round)); V.push(Q(um - b * .082, (a * 2 - 1) * sw * pull, lerp(top, foot, c) - Math.sin(Math.PI * a) * c * -9 * (1 - gust * .5))); T.push(b); }
+    const at = (i, j) => V[j * (X + 1) + i], bAt = (i, j) => T[clamp(j, 0, Y) * (X + 1) + clamp(i, 0, X)], quill = (i, j, c) => { const P = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)]; trace(g, P); g.closePath(); g.fillStyle = c; g.fill(); g.strokeStyle = c; g.lineWidth = .8; g.stroke(); };
+    for (let j = 0; j < Y; j++) for (let i = 0; i < X; i++) { const red = !((i >> 2) % 2), lean = (bAt(i + 1, j) - bAt(i, j)) * 2.1 + (bAt(i, j + 1) - bAt(i, j)) * .9, seam = i % 4 === 0 || i % 4 === 3 ? -.018 : 0, k = clamp(1 + lean * .42 + seam - (j === 0 ? .05 : 0) + (j / Y - .5) * .05, .76, 1.13), c = red ? [184, 56, 47] : [236, 224, 198]; quill(i, j, `rgb(${Math.min(255, c[0] * k) | 0},${Math.min(255, c[1] * (k * 1.04 - .04)) | 0},${Math.min(255, c[2] * (k * 1.08 - .08)) | 0})`); }
+    const col = i => Array.from({ length: Y + 1 }, (_, j) => at(i, j)), rowOf = j => Array.from({ length: X + 1 }, (_, i) => at(i, j)); for (let i = 4; i < X; i += 4) { line(g, col(i), 'rgba(64,26,20,.42)', 1.1); g.save(); g.setLineDash([2, 3]); line(g, col(i).map(([x, y]) => [x + 1.6, y]), 'rgba(250,236,206,.35)', .7); g.restore(); }
+    for (const j of [2, 4]) { line(g, rowOf(j), 'rgba(66,34,26,.24)', 1); for (let i = 2; i < X; i += 2) { const p = at(i, j), w = Math.sin(t * 2.3 + i) * 1.5; line(g, [p, [p[0] + w * .5, p[1] + 5], [p[0] + w, p[1] + 9]], 'rgba(70,48,30,.75)', 1.1); oval(g, p[0], p[1], 1, 1, '#5b3f2a'); } }
+    { const p = at(17, 6), q = at(19, 6), r = at(19, 7), s = at(17, 7); fill(g, [p, q, r, s], 'rgba(214,196,158,.55)'); g.save(); g.setLineDash([2, 2]); line(g, [p, q, r, s, p], 'rgba(70,44,30,.7)', .9); g.restore(); }      // it has been mended
+    cord(g, [...col(0), ...rowOf(Y).slice(1), ...col(X).reverse().slice(1)], 1.9, '#d6c190'); return [at(0, Y), at(X, Y), rowOf(0)];
+  }
   function ship(g, d, w2s, t) {
-    const s = d.ship, L = s.y1 - s.y0, B = s.beam / 2, bob = Math.sin(t * .9) * 1.6;
-    const half = u => B * Math.pow(Math.max(0, 1 - (2 * u - 1) ** 2), .55);
-    const H = u => 30 + 26 * (2 * u - 1) ** 4;                                        // the sheer rises to both stems
-    const P = (u, v, z) => w2s(s.x + v, s.y0 + u * L, z + bob);
-    const N = 28, us = Array.from({ length: N + 1 }, (_, i) => i / N);
-    // shadow and the darker water round the hull
-    g.fillStyle = 'rgba(8,24,34,.38)';
-    poly(g, [...us.map(u => P(u, half(u) + .6, -1)), ...us.slice().reverse().map(u => P(u, -half(u) - .3, -1))], 'rgba(8,24,34,.34)');
-    // the far side's inner planking, the deck, cargo
-    poly(g, [...us.map(u => P(u, -half(u), H(u))), ...us.slice().reverse().map(u => P(u, -half(u) * .86, H(u) - 16))], '#5e3f26', OL);
-    poly(g, [...us.map(u => P(u, -half(u) * .86, H(u) - 16)), ...us.slice().reverse().map(u => P(u, half(u) * .86, H(u) - 16))], '#7c5a38');
-    for (let u = .12; u < .9; u += .055) line(g, [P(u, -half(u) * .84, H(u) - 16), P(u, half(u) * .84, H(u) - 16)], 'rgba(40,24,10,.45)', 1.2);
-    for (let u = .14; u < .88; u += .085) {                                              // rowing benches
-      const z = H(u) - 9; poly(g, [P(u, -half(u) * .8, z), P(u, half(u) * .8, z), P(u + .018, half(u) * .8, z), P(u + .018, -half(u) * .8, z)], '#a07a4c', OL, 1);
-    }
-    const crate = (u, v, sz, c) => { const z = H(u) - 16, [x, y] = P(u, v, z); poly(g, [[x - sz, y], [x - sz, y - sz * 1.3], [x + sz, y - sz * 1.3], [x + sz, y]], c, OL, 1.5); line(g, [[x - sz, y - sz * .65], [x + sz, y - sz * .65]], 'rgba(40,24,10,.5)', 1); };
-    crate(.66, -.2, 9, '#9c7646'); crate(.7, .55, 7, '#8a6a3e');
-    const barrel = (u, v) => { const z = H(u) - 16, [x, y] = P(u, v, z); g.fillStyle = '#7a5532'; g.fillRect(x - 6, y - 15, 12, 15); g.strokeStyle = OL; g.lineWidth = 1.5; g.strokeRect(x - 6, y - 15, 12, 15); g.fillStyle = '#3d3a38'; g.fillRect(x - 6, y - 12, 12, 2); g.fillRect(x - 6, y - 5, 12, 2); };
-    barrel(.3, .3); barrel(.34, -.4);
-    // the mast and its sail (across the ship), behind the near hull
-    const um = .47, [mx, my] = P(um, 0, H(um) - 16), [tx, ty] = P(um, 0, H(um) + 235);
-    const top = P(um, 0, H(um) + 228);
-    line(g, [top, P(0, 0, H(0) + 52)], 'rgba(40,28,18,.8)', 1.4);                        // forestay and backstay
-    line(g, [top, P(1, 0, H(1) + 44)], 'rgba(40,28,18,.8)', 1.4);
-    for (const v of [-1, 1]) for (const du of [-.05, .05]) line(g, [top, P(um + du, v * half(um + du), H(um + du))], 'rgba(40,28,18,.7)', 1.1);
-    poly(g, [[mx - 4, my], [tx - 3, ty], [tx + 3, ty], [mx + 4, my]], '#6b4a2c', OL, 2);
-    const yardZ = H(um) + 205, footZ = H(um) + 70, sw = B * 1.35, sway = Math.sin(t * .7) * 3;
-    const sail = (a, b) => { const k = 8, pts = []; for (let i = 0; i <= k; i++) { const v = -sw + (2 * sw) * (a + (b - a) * i / k); pts.push(P(um, v, yardZ)); } for (let i = k; i >= 0; i--) { const f = a + (b - a) * i / k, v = -sw + 2 * sw * f, belly = Math.sin(f * Math.PI) * 9; const [x, y] = P(um + .012, v, footZ); pts.push([x + belly * .4 + sway, y + belly]); } return pts; };
-    for (let i = 0; i < 6; i++) poly(g, sail(i / 6, (i + 1) / 6), i % 2 ? '#efe2c4' : '#b8382f');
-    poly(g, sail(0, 1), null, OL, 2.2);
-    line(g, [P(um, -sw - .3, yardZ), P(um, sw + .3, yardZ)], '#4e3520', 5);
-    line(g, [P(um, -sw - .3, yardZ), P(um, sw + .3, yardZ)], '#7a5734', 2.5);
-    // the near hull side: lapped strakes from the waterline to the rail
-    const side = [...us.map(u => P(u, half(u), H(u))), ...us.slice().reverse().map(u => P(u, half(u) * .78, 0))];
-    poly(g, side, '#6b4426', OL, 2.4);
-    for (let k = 1; k <= 4; k++) {
-      const f = k / 5; line(g, us.map(u => P(u, half(u) * (1 - .22 * f), H(u) * (1 - f))), k % 2 ? 'rgba(30,18,10,.55)' : 'rgba(255,214,160,.18)', 1.6);
-    }
-    line(g, us.map(u => P(u, half(u), H(u))), '#a77b4c', 3);                            // the gunwale
-    for (let u = .2; u <= .8; u += .075) {                                              // shields on the rail
-      const [x, y] = P(u, half(u) + .05, H(u) - 4), c = ['#c4473b', '#e8c45a', '#3f6fa8', '#ece4d0'][Math.round(u / .075) % 4];
-      g.fillStyle = c; g.beginPath(); g.ellipse(x, y, 9, 8, 0, 0, Math.PI * 2); g.fill(); g.strokeStyle = OL; g.lineWidth = 1.6; g.stroke();
-      g.fillStyle = '#8a8f96'; g.beginPath(); g.arc(x, y, 2.6, 0, Math.PI * 2); g.fill();
-    }
-    // stems: a dragon at the bow (towards the beach), a curl at the stern
-    const stem = (u, dir, h) => { const pts = []; for (let i = 0; i <= 10; i++) { const f = i / 10; pts.push(P(u + dir * .03 * Math.sin(f * 1.4), 0, H(u) + f * h)); } return pts; };
-    const bow = stem(0, -1, 58), stern = stem(1, 1, 50);
-    line(g, bow, OL, 9); line(g, bow, '#7a5230', 5.5);
-    line(g, stern, OL, 9); line(g, stern, '#7a5230', 5.5);
-    const [hx, hy] = bow[bow.length - 1];
-    poly(g, [[hx - 3, hy + 2], [hx + 10, hy - 6], [hx + 18, hy - 2], [hx + 9, hy + 4], [hx + 2, hy + 8]], '#7a5230', OL, 2);   // the dragon's head
-    g.fillStyle = '#e8c45a'; g.fillRect(hx + 8, hy - 3, 2.5, 2.5);
-    const [ex, ey] = stern[stern.length - 1];
-    g.beginPath(); g.arc(ex - 6, ey + 1, 6, -Math.PI * .1, Math.PI * 1.3); g.strokeStyle = OL; g.lineWidth = 8; g.stroke(); g.strokeStyle = '#7a5230'; g.lineWidth = 4.5; g.stroke();
-    // the steering oar on the starboard quarter
-    line(g, [P(.86, half(.86) + .1, H(.86) + 8), P(.95, half(.95) + .5, -6)], '#5b3f26', 4);
-    // waterline ripples along the near side
-    g.strokeStyle = 'rgba(230,248,252,.6)'; g.lineWidth = 1.5;
-    for (let u = .08; u < .95; u += .11) { const [x, y] = P(u, half(u) * .8 + .25, -bob), o = Math.sin(t * 2 + u * 20) * 3; g.beginPath(); g.moveTo(x - 8 + o, y + 1); g.quadraticCurveTo(x + o, y - 2, x + 8 + o, y + 1); g.stroke(); }
+    const s = d.ship, { L, B, half, H } = lines(s), bob = Math.sin(t * .9) * 1.6, key = s.beam + 'x' + L.toFixed(2), box = [-L * 44 - 60, -150, (L + s.beam) * 44 + 130, (L + s.beam) * 22 + 200], P = (u, v, z) => w2s(s.x + v, s.y0 + u * L, z + bob);
+    const q = (w2s(s.x + 1, s.y0, 0)[0] - w2s(s.x, s.y0, 0)[0]) / 44; lay(g, sheet('back' + key, box, g => hullBehind(g, s)), w2s, s.x, s.y0, bob);
+    // mast, yard and sail move with the swell, so they are drawn as they are now, at the camera's own size
+    const o = P(.47, 0, 0), Q = (u, v, z) => { const p = P(u, v, z); return [(p[0] - o[0]) / q, (p[1] - o[1]) / q]; }; g.save(); g.translate(o[0], o[1]); g.scale(q, q);
+    const um = .47, h = H(um), m = Q(um, 0, h - 9), top = Q(um, 0, h + 236), ty = h + 205, fy = h + 66, sw = B * 1.35, stay = (a, b, k = 1.3) => { line(g, slack(a, b, 4), 'rgba(34,24,18,.85)', k); line(g, slack(a, b, 4).map(([x, y]) => [x - .4, y - .4]), 'rgba(190,164,120,.55)', k * .45); };
+    stay([top[0], top[1] + 8], Q(0, 0, H(0) + 30)); for (const du of [-.07, -.02, .04]) stay([top[0], top[1] + 14], Q(um + du, -half(um + du), H(um + du)), 1.1);
+    fill(g, [[m[0] - 5.4, m[1]], [top[0] - 2.8, top[1]], [top[0] + 2.8, top[1]], [m[0] + 5.4, m[1]]], '#2c1a12'); fill(g, [[m[0] - 4.6, m[1]], [top[0] - 2.2, top[1]], [top[0] + 2.2, top[1]], [m[0] + 4.6, m[1]]], across(g, m[0] - 5, m[0] + 5, [[0, '#8b6743'], [.3, '#c79f6b'], [.62, '#8a6440'], [1, '#432c1e']])); for (const z of [30, 74, 118, 206]) { const y = m[1] - z; line(g, [[m[0] - 4.8, y - 1], [m[0], y + 1], [m[0] + 4.8, y - 1]], '#3a3436', 3); line(g, [[m[0] - 4, y - 1.6], [m[0] - 1, y - .6]], '#b7b0ae', 1); }
+    const [A, C, head] = sail(g, Q, um, sw, ty, fy, t); { const a = Q(um, -sw - .28, ty + 2), b = Q(um, sw + .28, ty + 2), n = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; for (const [c, w, e] of [['#2c1a12', 8, 5], ['#7b5838', 6, 3.4], ['#b78e5c', 3, 1.6]]) { line(g, [a, n], c, e); line(g, [n, b], c, e); line(g, [[lerp(a[0], n[0], .4), lerp(a[1], n[1], .4)], [lerp(b[0], n[0], .4), lerp(b[1], n[1], .4)]], c, w); } head.forEach((p, i) => { if (i % 2 === 0) line(g, [[p[0] - 1.4, p[1] - 5], [p[0] + 1.2, p[1] + 1.6]], '#dcc89a', 1.7); }); for (const k of [-5, -1, 3]) cord(g, [[n[0] - 6 + k * .4, n[1] + k - 2], [n[0] + 6 + k * .4, n[1] + k + 3]], 2); }
+    stay([top[0], top[1] + 8], Q(1, 0, H(1) + 26)); for (const du of [-.07, -.02, .04]) stay([top[0], top[1] + 14], Q(um + du, half(um + du), H(um + du)), 1.2); cord(g, slack(A, Q(.62, -half(.62), H(.62)), 7), 1.6); cord(g, slack(C, Q(.62, half(.62), H(.62)), 7), 1.6);
+    { const W = []; for (let i = 0; i <= 9; i++) W.push([top[0] + 2 + i * 5.2, top[1] + 4 - i * 1.7 + Math.sin(t * 5 - i * .75) * i * .52]); const lo = W.map(([x, y], i) => [x - i * .25, y + 11 * (1 - i / 9.4)]); fill(g, [...W, ...lo.reverse()], '#b33c30'); line(g, W, 'rgba(255,226,190,.5)', .8); g.save(); g.globalAlpha = .28; for (let i = 1; i < 9; i++) if (Math.cos(t * 5 - i * .75) > 0) fill(g, [W[i], W[Math.min(9, i + 1)], [W[Math.min(9, i + 1)][0], W[Math.min(9, i + 1)][1] + 9 * (1 - i / 9)], [W[i][0], W[i][1] + 10 * (1 - i / 9)]], '#3c0f12'); g.restore(); oval(g, top[0], top[1] - 2, 3.6, 3.6, '#6b4a22'); oval(g, top[0] - .3, top[1] - 2.4, 2.9, 2.9, '#e2b95a'); oval(g, top[0] - 1.2, top[1] - 3.4, 1, 1, '#fff4cc'); }      // a wind-streamer under a gilt ball
+    g.restore();
+    lay(g, sheet('front' + key, box, g => hullBefore(g, s)), w2s, s.x, s.y0, bob);
+    g.save(); g.lineCap = 'round'; for (let u = .06, i = 0; u < .97; u += .058, i++) { const [x, y] = P(u, half(u) * .76 + .06, -bob - 1), a = .5 + .5 * Math.sin(t * 1.35 + i * 2.1), k = Math.sin(t * .8 + i) * 3 * q; g.strokeStyle = `rgba(232,249,252,${.16 + a * .42})`; g.lineWidth = (1 + a * .7) * q; g.beginPath(); g.moveTo(x - 10 * q + k, y + 5.6 * q); g.quadraticCurveTo(x + k, y - (1 + a) * q + 1, x + 10 * q + k, y - 4 * q); g.stroke(); } g.restore();      // the sea along her side
   }
 
-  function moor(g, d, w2s) {
-    const s = d.ship, L = s.y1 - s.y0, B = s.beam / 2, bob = 0;
-    const half = u => B * Math.pow(Math.max(0, 1 - (2 * u - 1) ** 2), .55);
-    const H = u => 30 + 26 * (2 * u - 1) ** 4;
-    const P = (u, v, z) => w2s(s.x + v, s.y0 + u * L, z + bob);
-    // the gangplank to the pier, and mooring lines to the bollards
-    const pu = (s.plank - s.y0) / L, a = P(pu, half(pu) - .1, H(pu) - 2), b = w2s(d.x0 + .4, s.plank, DECK), a2 = P(pu + .07, half(pu + .07) - .1, H(pu + .07) - 2), b2 = w2s(d.x0 + .4, s.plank + .8, DECK);
-    poly(g, [a, b, b2, a2], '#a8814f', OL, 2);
-    for (let k = 1; k < 5; k++) { const f = k / 5; line(g, [[a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], [a2[0] + (b2[0] - a2[0]) * f, a2[1] + (b2[1] - a2[1]) * f]], 'rgba(40,24,10,.55)', 1.4); }
-    for (const [u, by] of [[.08, d.bollards[0]], [.94, d.bollards[1]]]) {
-      const [rx, ry] = P(u, half(u), H(u)), [qx, qy] = w2s(d.x0 + .35, by, DECK + 11);
-      g.beginPath(); g.moveTo(rx, ry); g.quadraticCurveTo((rx + qx) / 2, Math.max(ry, qy) + 16, qx, qy); g.strokeStyle = '#c9b07a'; g.lineWidth = 2; g.stroke();
-    }
+  function moor(g, d, w2s) {      // the gangplank to the pier, and her lines round the bollards
+    d.bollards ||= [d.ship.y0 + 1.6, d.ship.y1 - 1.4]; const s = d.ship, { L, half, H } = lines(s), P = (u, v, z) => w2s(s.x + v, s.y0 + u * L, z), q = (w2s(s.x + 1, s.y0, 0)[0] - w2s(s.x, s.y0, 0)[0]) / 44, u0 = (s.plank - s.y0) / L, u1 = u0 + .8 / L;
+    const a = P(u0, half(u0) - .1, H(u0) + 2), b = w2s(d.x0 + .42, s.plank, DECK + 1), c = w2s(d.x0 + .42, s.plank + .8, DECK + 1), e = P(u1, half(u1) - .1, H(u1) + 2), F = (u, v) => [lerp(lerp(a[0], b[0], u), lerp(e[0], c[0], u), v), lerp(lerp(a[1], b[1], u), lerp(e[1], c[1], u), v)];
+    g.save(); fill(g, [[b[0] - 24 * q, b[1] - 2 * q], [b[0] + 4 * q, b[1] + 3 * q], [c[0] + 4 * q, c[1] + 5 * q], [c[0] - 26 * q, c[1] + 2 * q]], 'rgba(20,12,10,.26)'); fill(g, [e, c, [c[0], c[1] + 4 * q], [e[0], e[1] + 4 * q]], '#4c3524');
+    for (const [v0, v1, col] of [[0, .32, '#b08a59'], [.34, .66, '#a27c4e'], [.68, 1, '#b8935f']]) { fill(g, [F(0, v0), F(1, v0), F(1, v1), F(0, v1)], col); for (let i = 0; i < 4; i++) { const v = lerp(v0, v1, (i + .6) / 4.4), k = (i * .37 + v0) % .5; line(g, [F(k, v), F(k + .42, v)], i % 2 ? 'rgba(54,32,18,.35)' : 'rgba(255,236,196,.28)', .8 * q); } line(g, [F(0, v1), F(1, v1)], 'rgba(36,20,12,.75)', 1.2 * q); } line(g, [F(0, 0), F(1, 0)], 'rgba(255,238,200,.6)', 1.1 * q);
+    for (let k = 1; k < 7; k++) { const f = k / 7; line(g, [F(f, .04), F(f, .96)].map(([x, y]) => [x + q, y + 1.6 * q]), 'rgba(28,16,10,.45)', 3 * q); line(g, [F(f, .04), F(f, .96)], '#7d5b3a', 2.6 * q); line(g, [F(f, .06), F(f, .94)].map(([x, y]) => [x - .5 * q, y - .8 * q]), '#d8b27c', .9 * q); } g.restore();
+    for (const [u, by] of [[.08, d.bollards[0]], [.94, d.bollards[1]]]) cord(g, slack(P(u, half(u), H(u)), w2s(d.x0 + .35, by, DECK + 10), 15 * q), 2.4 * q);
   }
 
   window.MeadowDock = {
@@ -144,10 +177,8 @@
     ship, pier, moor,
     draw(g, zdef, w2s, t, wet) {
       const d = zdef.dock; if (!d) return;
-      const s = d.ship;
-      d.bollards = d.bollards || [s.y0 + 1.6, s.y1 - 1.4];
       const [cx, cy] = w2s((d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2), W = g.canvas.width, Hh = g.canvas.height;
-      if (cx < -900 || cx > W + 900 || cy < -700 || cy > Hh + 700) return;
+      if (cx < -900 || cx > W + 900 || cy < -700 || cy > Hh + 700) { sheets.clear(); return; }
       ship(g, d, w2s, t);
       pier(g, d, w2s, t, wet);
       moor(g, d, w2s);

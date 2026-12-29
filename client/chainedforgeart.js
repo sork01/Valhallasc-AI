@@ -12,26 +12,24 @@
     const h=hall(z,x,y),edge=!floor(z,x-1,y)||!floor(z,x+1,y)||!floor(z,x,y-1)||!floor(z,x,y+1);
     return edge?'#87716b':h?`hsl(${h.id==='throne'?343:260},${h.id==='rhythm'?16:9}%,${25+tone*9+(x+y)%2}%)`:`hsl(275,8%,${30+tone*8+alt*.4}%)`;
   }
-  function detail(g,px,py,x,y,tw,th,z){
-    const at=(u,v)=>[px+(u-v)*tw/2,py+th/2+(u+v)*th/2];
-    line(g,[at(-.49,-.49),at(.49,-.49),at(.49,.49)],'#211d27',1.5);
+  function detail(g,px,py,x,y,tw,th,z){      // (the slabs themselves are painted by floors.js) inlays of the rhythm court, and the kerb over the melt
+    const at=(u,v)=>[px+(u-v)*tw/2,py+th/2+(u+v)*th/2],path=p=>{g.beginPath();p.forEach(([X,Y],i)=>i?g.lineTo(X,Y):g.moveTo(X,Y));g.closePath();},fill=(p,c)=>{path(p);g.fillStyle=c;g.fill();},R=k=>Math.abs(Math.sin(x*127.1+y*311.7+k*74.7)*43758.5453)%1;
     const h=hall(z,x,y);
-    if(!h){
-      line(g,[at(-.42,-.32),at(.42,-.32)],'#776872',2);
-      if((x+y)%3===0)line(g,[at(-.32,-.29),at(-.32,.38)],'#4c4650',3);
-    }else if(h.id==='rhythm'&&x%4===0&&y%4===0){
-      poly(g,[at(-.45,-.45),at(.45,-.45),at(.45,.45),at(-.45,.45)],'#44384d',C.pink,1);
-    }else if((x*17+y*7)%19===0){
-      line(g,[at(-.3,-.25),at(.04,.06),at(-.04,.3)],'#c76443',1.5);
+    if(h?.id==='rhythm'&&x%4===0&&y%4===0){      // a pane of rose glass let into the stone, framed in steel, lit from under
+      const ring=q=>[at(-q,-q),at(q,-q),at(q,q),at(-q,q)];fill(ring(.47),'#17121c');fill(ring(.43),'#77717f');fill(ring(.39),'#3b3542');const [cx,cy]=at(0,0),G=g.createRadialGradient(cx,cy,2,cx,cy,tw*.42);G.addColorStop(0,'#ffd3ee');G.addColorStop(.32,'#d877b4');G.addColorStop(1,'#5a2c55');fill(ring(.35),G);
+      g.save();path(ring(.35));g.clip();g.strokeStyle='rgba(36,16,36,.62)';g.lineWidth=1.6;g.beginPath();for(const [a,c] of [[[-.35,0],[.35,0]],[[0,-.35],[0,.35]]]){g.moveTo(...at(...a));g.lineTo(...at(...c));}g.stroke();fill([at(-.35,-.35),at(.02,-.35),at(-.35,.20)],'rgba(255,240,252,.26)');g.restore();line(g,[at(-.43,.43),at(-.43,-.43),at(.43,-.43)],'rgba(232,226,240,.5)',1);
     }
-    const edges=[[-1,0,[[-.5,.5],[-.5,-.5]]],[0,-1,[[-.5,-.5],[.5,-.5]]],[1,0,[[.5,-.5],[.5,.5]]],[0,1,[[.5,.5],[-.5,.5]]]];
-    for(const [dx,dy,points] of edges)if(!floor(z,x+dx,y+dy)){
-      const p=points.map(([u,v])=>at(u,v));
-      poly(g,[p[0],p[1],[p[1][0],p[1][1]+24],[p[0][0],p[0][1]+24]],'#231b24',C.ink,1);
-      line(g,p,'#e19464',3);
-      if((x+y)%3===0)line(g,p.map(([u,v])=>[u,v+6]),C.hot,2);
+    for(const [dx,dy,A,B] of [[-1,0,[-.5,.5],[-.5,-.5]],[0,-1,[-.5,-.5],[.5,-.5]],[1,0,[.5,-.5],[.5,.5]],[0,1,[.5,.5],[-.5,.5]]])if(!floor(z,x+dx,y+dy)){
+      const near=dx+dy>0,nx=dx*.17,ny=dy*.17,a=at(...A),b=at(...B),c=at(B[0]-nx,B[1]-ny),d=at(A[0]-nx,A[1]-ny),T=near?26:0;
+      if(near){      // its outer face: two courses of black stone, scorched and lit from the melt below
+        const lit=dy>0,G=g.createLinearGradient(0,Math.min(a[1],b[1]),0,Math.max(a[1],b[1])+T);G.addColorStop(0,lit?'#5d535f':'#433b48');G.addColorStop(.62,lit?'#46343a':'#342830');G.addColorStop(1,'#a4481f');fill([a,b,[b[0],b[1]+T],[a[0],a[1]+T]],G);
+        const F=(u,z)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u+z];g.strokeStyle='rgba(12,8,14,.62)';g.lineWidth=1.4;g.beginPath();g.moveTo(...F(0,13));g.lineTo(...F(1,13));for(const [u,z0,z1] of [[.5+(R(1)-.5)*.2,0,13],[.02,13,T],[.70+(R(2)-.5)*.2,13,T]]){g.moveTo(...F(u,z0));g.lineTo(...F(u,z1));}g.stroke();
+        g.strokeStyle='rgba(255,206,160,.13)';g.beginPath();g.moveTo(...F(0,14.4));g.lineTo(...F(1,14.4));g.stroke();
+      }
+      const tone=k=>{const q=Math.round(92+R(k)*26);return `rgb(${q+6},${q-3},${q})`;},M=.44+R(3)*.12,m=[a[0]+(b[0]-a[0])*M,a[1]+(b[1]-a[1])*M],n=[d[0]+(c[0]-d[0])*M,d[1]+(c[1]-d[1])*M];fill([a,m,n,d],tone(4));fill([m,b,c,n],tone(5));      // two kerb stones a tile
+      line(g,[d,c],'rgba(14,9,16,.72)',2);line(g,[m,n],'rgba(14,9,16,.6)',1.4);line(g,[a,b],near?'rgba(255,176,112,.85)':'rgba(20,12,18,.8)',near?1.6:2);if(!near)line(g,[[d[0],d[1]-1.4],[c[0],c[1]-1.4]],'rgba(236,222,226,.26)',1);
+      if((x*3+y*5)%4===0){const [sx,sy]=[(m[0]+n[0]+b[0]+c[0])/4,(m[1]+n[1]+b[1]+c[1])/4];oval(g,sx,sy+.8,3.6,2.3,'#1c161f',null);oval(g,sx,sy,3,1.9,'#a79ca6',null);oval(g,sx-.7,sy-.6,1.2,.7,'#efe6ec',null);}      // a bolt
     }
-    if((x+y)%7===0){oval(g,px-12,py+th/2,2,1.5,C.edge,null);oval(g,px+12,py+th/2,2,1.5,C.edge,null);}
   }
   City.art.cf_lantern={box:[110,180,55,150],draw(g,o){
     beam(g,[[0,4],[0,-87]],10);poly(g,[[-16,-86],[0,-112],[16,-86],[9,-61],[-9,-61]],C.iron,C.ink,3);
@@ -122,28 +120,27 @@
     oval(g,0,-54,62,22,C.hot,C.pale,4);
   }};
   City.art.cf_gateway={box:[420,390,210,320],draw(g){for(let s of [-1,1])beam(g,[[s*104,10],[s*104,-202],[s*45,-263]],25);beam(g,[[-44,-262],[44,-262]],22);}};
-  const moltenChunks=new WeakMap(),LAVA_CHUNK=8,LAVA_RES=12;
-  function moltenChunk(z,cx,cy){
-    let cache=moltenChunks.get(z);if(!cache){cache=new Map();moltenChunks.set(z,cache);}
-    const key=cx+','+cy;
-    if(cache.has(key)){const c=cache.get(key);cache.delete(key);cache.set(key,c);return c;}
-    const x0=cx*LAVA_CHUNK,y0=cy*LAVA_CHUNK,c=document.createElement('canvas');
-    c.width=c.height=LAVA_CHUNK*LAVA_RES+2;
+  // The melt round the courts. A square is painted coarsely the moment it is needed and again, finely, in the spare time of the next frames.
+  const moltenChunks=new WeakMap(),LAVA_CHUNK=8,ROUGH=7,FINE=26;let due=[],timer=0;
+  function rows(z,cx,cy,RES){
+    const x0=cx*LAVA_CHUNK,y0=cy*LAVA_CHUNK,c=document.createElement('canvas');c.width=c.height=LAVA_CHUNK*RES+2;
     const g=c.getContext('2d'),pixels=g.createImageData(c.width,c.height),banks=[];
     // Match the river's cooled shoreline against the actual floor, including bridges.
     for(let y=y0-2;y<=y0+LAVA_CHUNK+1;y++)for(let x=x0-2;x<=x0+LAVA_CHUNK+1;x++)
       if(floor(z,x,y)&&(!floor(z,x-1,y)||!floor(z,x+1,y)||!floor(z,x,y-1)||!floor(z,x,y+1)))banks.push([x,y]);
-    for(let py=0;py<c.height;py++)for(let px=0;px<c.width;px++){
-      const x=x0+(px-.5)/LAVA_RES,y=y0+(py-.5)/LAVA_RES;
-      let edge=Infinity;
-      for(const [bx,by]of banks){
-        const dx=Math.max(bx-x,0,x-bx-1),dy=Math.max(by-y,0,y-by-1);
-        if(dx<1.5&&dy<1.5)edge=Math.min(edge,Math.hypot(dx,dy));
-      }
-      pixels.data.set(EmberwakeArt.moltenColor(x,y,edge),(py*c.width+px)*4);
-    }
-    g.putImageData(pixels,0,0);cache.set(key,c);
-    if(cache.size>96)cache.delete(cache.keys().next().value);
+    let py=0;return {c,RES,run(until){for(;py<c.height;py++){if(until&&performance.now()>until)return false;for(let px=0;px<c.width;px++){
+      const x=x0+(px-.5)/RES,y=y0+(py-.5)/RES;let edge=Infinity;
+      for(const [bx,by]of banks){const dx=Math.max(bx-x,0,x-bx-1),dy=Math.max(by-y,0,y-by-1);if(dx<1.5&&dy<1.5)edge=Math.min(edge,Math.hypot(dx,dy));}
+      const q=EmberwakeArt.calderaColor(x,y,edge),n=(py*c.width+px)*4;pixels.data[n]=q[0];pixels.data[n+1]=q[1];pixels.data[n+2]=q[2];pixels.data[n+3]=255;
+    }}g.putImageData(pixels,0,0);return true;}};
+  }
+  function refine(){timer=0;const until=performance.now()+6;while(due.length&&performance.now()<until){const [cache,key,job]=due[0];if(!cache.has(key)){due.shift();continue;}if(!job.run(until))break;const was=cache.get(key);cache.set(key,job);was.c.width=was.c.height=1;due.shift();}if(due.length)timer=setTimeout(refine,16);}
+  function moltenChunk(z,cx,cy){
+    let cache=moltenChunks.get(z);if(!cache){cache=new Map();moltenChunks.set(z,cache);}
+    const key=cx+','+cy;
+    if(cache.has(key)){const c=cache.get(key);cache.delete(key);cache.set(key,c);return c;}
+    const c=rows(z,cx,cy,ROUGH);c.run();cache.set(key,c);due.push([cache,key,rows(z,cx,cy,FINE)]);if(!timer)timer=setTimeout(refine,30);
+    if(cache.size>72){const k=cache.keys().next().value;cache.get(k).c.width=1;cache.delete(k);}
     return c;
   }
   function background(g,w,h,t,z,cx,cy,tw=88,th=44){
@@ -157,8 +154,8 @@
     for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
       const left=(x-y-1)*LAVA_CHUNK*tw/2+w/2-cx,top=(x+y)*LAVA_CHUNK*th/2+h/2-cy;
       if(left>w||left+LAVA_CHUNK*tw<0||top>h||top+LAVA_CHUNK*th<0)continue;
-      const pad=1/LAVA_RES;
-      g.drawImage(moltenChunk(z,x,y),x*LAVA_CHUNK-pad,y*LAVA_CHUNK-pad,LAVA_CHUNK+2*pad,LAVA_CHUNK+2*pad);
+      const m=moltenChunk(z,x,y),pad=1/m.RES;
+      g.drawImage(m.c,x*LAVA_CHUNK-pad,y*LAVA_CHUNK-pad,LAVA_CHUNK+2*pad,LAVA_CHUNK+2*pad);
     }
     g.restore();
   }

@@ -39,10 +39,16 @@
     const G = g.createRadialGradient(-3, -115, 1, 0, -112, 9); G.addColorStop(0, '#f4eedb'); G.addColorStop(1, '#948e79'); ellipse(g, 0, -112, 8, 8, G, '#5f5b4c'); for (const dx of [-25, 25]) for (const k of [0, 3]) line(g, [[dx + k, -66], [dx * 1.28 + k, -36], [dx * 1.5 + k, -12]], '#e2f7f6a0', 1.6);
   } };
   // ---- the city wall ---------------------------------------------------------------------------------------------------
+  // The shade a long wall throws on the ground in front of it: a strip exactly as long as the wall, so that neighbouring pieces join without a seam and nothing is cut off by the picture's edge.
+  const footShade = (g, w, d, horizontal, reach) => {
+    const P = horizontal ? [[-w / 2, d / 2], [w / 2, d / 2], [w / 2, d / 2 + reach], [-w / 2, d / 2 + reach]] : [[w / 2, -d / 2], [w / 2, d / 2], [w / 2 + reach, d / 2], [w / 2 + reach, -d / 2]], q = P.map(p => iso(...p)), sx = q[1][0] - q[0][0], sy = q[1][1] - q[0][1], L = Math.hypot(sx, sy), nx = -sy / L, ny = sx / L, m = (q[3][0] - q[0][0]) * nx + (q[3][1] - q[0][1]) * ny;
+    const G = g.createLinearGradient(q[0][0], q[0][1], q[0][0] + nx * m, q[0][1] + ny * m); G.addColorStop(0, 'rgba(18,26,20,.50)'); G.addColorStop(.18, 'rgba(18,26,20,.32)'); G.addColorStop(.6, 'rgba(18,26,20,.13)'); G.addColorStop(1, 'rgba(18,26,20,0)'); g.fillStyle = G; g.beginPath(); for (const p of q) g.lineTo(p[0], p[1]); g.closePath(); g.fill();
+  };
   City.art.rampart = {
+    box: [480, 560, 240, 420],
     draw(g, o) {
       const w = o.width, d = o.depth, H = 108, horizontal = w >= d, L = horizontal ? w : d;
-      g.fillStyle = 'rgba(30,40,20,.22)'; g.beginPath(); g.ellipse(10, 14, (w + d) * 27, (w + d) * 13, 0, 0, 6.283); g.fill();
+      footShade(g, w, d, horizontal, horizontal ? 1.15 : 1.5);
       const laid = block(g, w, d, H, '#d9d1ba', '#cbc2a8', '#9d9680');
       // courses of ashlar on both visible faces
       if (!laid) for (let z = 18; z < H; z += 18) {
@@ -66,10 +72,10 @@
     },
   };
   City.art.tower = {
-    box: [360, 520, 180, 450],
+    box: [420, 540, 210, 450],
     draw(g, o) {
       const s = o.width, H = 176, roof = o.color && o.color !== '' ? o.color : '#4a7a9a';
-      g.fillStyle = 'rgba(30,40,20,.24)'; g.beginPath(); g.ellipse(12, 16, 130, 52, 0, 0, 6.283); g.fill();
+      footShade(g, s, s, true, 1.0); footShade(g, s, s, false, 1.3);
       const M = block(g, s, s, H, '#e6dfc9', '#cbc2a8', '#97927d', 0, 17, 34) && Wilds.mat;
       if (!M) for (let z = 20; z < H; z += 20) {
         line(g, [iso(-s / 2, s / 2, z), iso(s / 2, s / 2, z)], 'rgba(90,84,66,.4)', 1.4);

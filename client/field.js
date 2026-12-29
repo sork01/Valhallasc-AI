@@ -138,6 +138,11 @@
       for (const i of front) { const x = i % MAP, y = (i / MAP) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP) continue; const k = ny * MAP + nx; if (!map.floor[k] && !map.edgeDist[k]) { map.edgeDist[k] = d; map.edgeCoast[k] = d === 1 ? +(map.edge[k] === 99) : map.edgeCoast[i]; next.push(k); } } }
       front = next;
     }
+    if (zdef.theme === 'city' && painted()) {      // The town's map says nothing about some stretches outside its wall, and they gaped black between two neighbours: they take the land that lies nearest.
+      let at = []; const given = map.edge.slice(), green = c => ZONES[(zdef.shape?.neighbours || [])[c - 65]]?.theme === 'meadow'; for (const turf of [true, false]) { for (let i = 0; i < MAP * MAP; i++) if (map.edge[i] && !map.floor[i] && (!turf || green(map.edge[i]))) at.push(i);      // (grass first: burnt ground and snow end somewhere, grass goes on)
+      while (at.length) { const next = []; for (const i of at) { const x = i % MAP, y = (i / MAP) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = ny * MAP + nx; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP || map.floor[k] || map.edge[k] || !map.edgeDist[k]) continue; map.edge[k] = map.edge[i]; next.push(k); } } at = next; } }
+      map.scree = new Set(); for (let i = 0; i < MAP * MAP; i++) if (map.edge[i] && !given[i]) for (const k of [i + 1, i - 1, i + MAP, i - MAP]) if (given[k] && given[k] !== map.edge[i]) map.scree.add(i);      // where two lands meet out there, loose rock lies along the line
+    }
     // Land near a border: how far the ground has to go to meet the neighbour's, and which neighbour (letter code).
     map.blendD = new Uint8Array(MAP * MAP); map.blendNb = new Uint8Array(MAP * MAP); map.blendW = new Float32Array(MAP * MAP);
     front = [];
@@ -194,7 +199,7 @@
         // The neighbour can lie past this zone's own grid (the meadow is south of the Crags' 208 tiles): no grid limit, only the rule that it must not lie on our own land.
         if (gx >= 0 && gy >= 0 && gx < MAP && gy < MAP && map.floor[(gy | 0) * MAP + (gx | 0)]) continue;
         let best = 1e9, cross = 0; for (let k = 0; k < pts.length - 1; k++) { const d = segDist(gx, gy, pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1]); if (d < best) { best = d; cross = (pts[k + 1][0] - pts[k][0]) * (gy - pts[k][1]) - (pts[k + 1][1] - pts[k][1]) * (gx - pts[k][0]); } }
-        if (cross * seam.side > 0 || WALL_KINDS.has(o.kind) && best < 3) map.ghosts.push({ ...o, x: gx, y: gy, ghostSet: set || {} });   // a wall piece can stand on the line itself
+        if (cross * seam.side > 0 || WALL_KINDS.has(o.kind) && best < 3) map.ghosts.push({ ...o, x: gx, y: gy, ghostSet: set || {}, land: nz.theme, hx: o.x, hy: o.y });   // a wall piece can stand on the line itself
       }
     }
   }
@@ -203,7 +208,10 @@
     // The other side of a vault (Skaldholm's wall), drawn as one world: everything the other zone owns on its side of the wall line, in
     // this zone's frame (its coordinates = ours + shift), so a crossing changes nothing on screen. The ground is drawn in draw() (clipped
     // to the region), the scenery here as ghosts. The city's own wall stands in `strip` and is replaced by the shaped zone's ramparts.
-    map.vlights = [];
+    vaultScenery();
+  }
+  function vaultScenery() {
+    map.vlights = []; map.ghosts = map.ghosts.filter(o => !o.behind);
     for (const R of map.vregs) {
       const T = ZONES[R.to]; if (!T) continue;
       map.ghosts.push(...vaultGhosts(R, [T.objects]));
@@ -230,9 +238,10 @@
       // this zone has none of its own (past the ends of its run); and the shaped zone's ramparts are drawn in the city only beyond the city's square.
       const wall = WALL_KINDS.has(o.kind);
       if (wall && T.theme === 'city' ? !(distToLine(R, gx, gy) <= 5 && !ownWallNear(gx, gy)) && !(inRegion(R, gx, gy) && distToLine(R, gx, gy) > 5) : wall && R.hide ? !inPoly(R.other, gx, gy) || inSquare(gx, gy) : !inRegion(R, gx, gy)) continue;
-      out.push({ ...o, x: gx, y: gy, ghostSet: set });
+      out.push({ ...o, x: gx, y: gy, ghostSet: set, behind: true, land: T.theme, hx: o.x, hy: o.y });
     }
-    return out;
+    const onWall = o => { const x = Math.floor(o.x), y = Math.floor(o.y); if (x < 0 || y < 0 || x >= MAP || y >= MAP || WALL_KINDS.has(o.kind)) return false; const d = map.edgeDist?.[y * MAP + x]; return !!map.floor?.[y * MAP + x] || d > 0 && d < 4; };
+    return map.country ? out.filter(o => !map.country.lost(o) && !onWall(o)) : out;
   }
   function vaultSeason(R) {
     const src = [window.Seasonal?.decor(R.to), window.Halloween?.objects(R.to), window.Christmas?.objects(R.to), window.Easter?.objects(R.to), window.Solstice?.objects(R.to), window.Valentines?.objects(R.to)];
@@ -244,10 +253,10 @@
   // A region never reaches into the city's own walls: the neighbours' borders lean across the city's square, but inside Skaldholm the city is the city.
   const inSquare = (x, y) => zdef.shapeFloor ? x >= 0 && y >= 0 && x < MAP && y < MAP && !!map.floor[(y | 0) * MAP + (x | 0)] : !!zdef.city && x >= zdef.city.x0 - 1.5 && x <= zdef.city.x1 + 1.5 && y >= zdef.city.y0 - 1.5 && y <= zdef.city.y1 + 1.5;   // (the city's own wall stands 1 tile outside its square)
   const pastWall = (R, x, y) => (x - R.arch.x) * R.walk[0] + (y - R.arch.y) * R.walk[1] >= 1.5;      // beyond the straight wall this vault stands in
-  const inRegion = (R, x, y) => inPoly(R.other, x, y) && (!R.hide || (!inSquare(x, y) && pastWall(R, x, y)));
+  const inRegion = (R, x, y) => R.hide && map.country?.of.has(R) ? map.country.owner(x, y) === R : inPoly(R.other, x, y) && (!R.hide || (!inSquare(x, y) && pastWall(R, x, y)));
   // Our own scenery where the other zone owns the ground (Skaldholm outside its wall), and the city's own wall beside the line, is not drawn.
   function ownHidden(o) {
-    for (const R of map.vregs) if (R.hide && inRegion(R, o.x, o.y)) return true;
+    for (const R of map.vregs) if (R.hide && inPoly(R.other, o.x, o.y) && !inSquare(o.x, o.y) && pastWall(R, o.x, o.y)) return true;
     return false;
   }
   // Point in a polygon given as a flat [x, y, ...] array (with its bounding box cached on the array).
@@ -402,10 +411,11 @@
     for (const [x, y, i, px, py, own] of cells) {
       if (own || !map.edge?.[i] || map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)) continue; const code = map.edge[i], c = String.fromCharCode(code), d = map.edgeDist[i]; let theme = zdef.theme, open = false;
       if (c >= 'A' && c <= 'Z') {
-        const nb = (zdef.shape?.neighbours || [])[code - 65], seam = map.seamBy?.[nb]; theme = ZONES[nb]?.theme || 'ember'; if (seam && ctxs.has(nb) || map.vregs?.some(R => R.to === nb && inPoly(R.other, x + .5, y + .5))) continue;
-        if (seam) stand_in.add(nb); open = zdef.portals.some(p => p.seam && p.to === nb);
+        const nb = (zdef.shape?.neighbours || [])[code - 65], seam = map.seamBy?.[nb]; theme = ZONES[nb]?.theme || 'ember'; if (seam && ctxs.has(nb)) continue; if (map.vregs?.some(R => inPoly(R.other, x + .5, y + .5))) open = true;      // (behind a vault the neighbour's ground comes on top, where it has any: this lies under it, without a rim of stones)
+        if (seam) stand_in.add(nb); open ||= zdef.portals.some(p => p.seam && p.to === nb);
       } else if (c !== 'l') continue;
       if (!Landscape.of(theme)) theme = Landscape.of(zdef.theme) ? zdef.theme : 'meadow'; if (!by.has(theme)) by.set(theme, []); by.get(theme).push([px, py]);
+      if (map.scree?.has(i)) for (let q = 0; q < 3; q++) rim.push([px + (hash2(x, y, 14 + q) - .5) * 60, py + TH / 2 + (hash2(x, y, 24 + q) - .5) * 30, x + q * 31, y, theme]);
       if (!open && d <= 2 && hash2(x, y, 9) < (d === 1 ? .62 : .30)) rim.push([px + (hash2(x, y, 4) - .5) * 26, py + TH / 2 + (hash2(x, y, 5) - .5) * 12, x, y, theme]);
     }
     if (!by.size) return;
@@ -497,15 +507,41 @@
       const G = chunkGeom(bx, by), dx = G.ox - (shx - shy) * TW / 2 - cx + VW / 2 + sxo, dy = G.oy - (shx + shy) * TH / 2 - cy + VH / 2 + syo;
       if (dx > VW || dy > VH || dx + G.w < 0 || dy + G.h < 0) continue;
       if (wanted && !wanted(bx, by)) continue;      // a clipped region: never render a chunk nothing of it will show
-      const ch = neighbourChunk(c, bx, by); if (ch) { drawGroundChunk(g, ch.c, dx, dy, G); if (ch.fringe) late.push([ch.fringe, dx, dy, G]); c.usedAt = performance.now(); }
+      const ch = neighbourChunk(c, bx, by); if (ch) { drawGroundChunk(g, ch.c, dx, dy, G); if (ch.fringe) late.push([ch.fringe, dx, dy]); c.usedAt = performance.now(); }
     }
-    for (const f of late) drawGroundChunk(g, ...f);
+    for (const f of late) drawFringe(g, ...f);
   }
+  // Out there the drawn land stops somewhere: where it would stop at a ruled edge it goes into the mist instead (the edges that already fade by themselves are left alone).
+  function mistEdges(g) {
+    const L = map.country?.mist; if (!L?.length) return;
+    const col = backdrop(); let puff = mistPuffs.get(col); if (!puff) { puff = document.createElement('canvas'); puff.width = 128; puff.height = 64; const q = puff.getContext('2d'); q.scale(1, .5); const G = q.createRadialGradient(64, 64, 2, 64, 64, 64), at = a => /^#/.test(col) ? col + Math.round(a * 255).toString(16).padStart(2, '0') : col.replace('hsl(', 'hsla(').replace(')', `, ${a})`); for (const [t, a] of [[0, .92], [.35, .74], [.7, .22], [1, 0]]) G.addColorStop(t, at(a)); q.fillStyle = G; q.fillRect(0, 0, 128, 128); mistPuffs.set(col, puff); }
+    for (const [x, y, a] of L) { const [sx, sy] = w2s(x, y); if (sx < -150 || sy < -75 || sx > VW + 150 || sy > VH + 75) continue; g.globalAlpha = a; g.drawImage(puff, sx - 150, sy - 75, 300, 150); } g.globalAlpha = 1;
+  }
+  const mistPuffs = new Map();
+  // Behind the walls several lands lie side by side, and their drawn borders overlap: each cell shows the one whose land is really nearest (0 our own ground, 1.. a neighbour). Rows of equal extent are joined into one piece.
+  function countryOf(R) {
+    const all = map.vregs.filter(r => r.hide && ctxs.get(r.to)?.map.edgeDist), key = all.map(r => r.to).join(); if (map.country?.key === key) return map.country.of.get(R); if (!all.length) return null;
+    let bx0 = 1e9, bx1 = -1e9, by0 = 1e9, by1 = -1e9; for (const r of all) for (let i = 0; i < r.other.length; i += 2) { bx0 = Math.min(bx0, r.other[i]); bx1 = Math.max(bx1, r.other[i]); by0 = Math.min(by0, r.other[i + 1]); by1 = Math.max(by1, r.other[i + 1]); } bx0 = Math.floor(bx0); by0 = Math.floor(by0); bx1 = Math.ceil(bx1); by1 = Math.ceil(by1);
+    const far = all.map(r => { const m = ctxs.get(r.to).map, N = Math.round(Math.sqrt(m.floor.length)), [sx, sy] = r.shift; return (x, y) => { const X = Math.floor(x + sx), Y = Math.floor(y + sy); if (X < 0 || Y < 0 || X >= N || Y >= N) return 99; const i = Y * N + X; return m.floor[i] ? 0 : !m.edge[i] ? 99 : m.edge[i] === 99 ? .5 : m.edgeDist[i] || 99; }; });
+    const of = new Map(all.map(r => [r, []])), open = all.map(() => new Map()), PAD = 6, W = bx1 - bx0 + PAD * 2, H = by1 - by0 + PAD * 2, near = new Uint8Array(W * H).fill(99), whose = new Int8Array(W * H).fill(-1);      // near: how far the shown ground of each cell is from its land
+    for (let y = by0; y < by1; y++) { const seen = all.map(() => new Set()); let from = bx0, who = -1; for (let x = bx0; x <= bx1; x++) {
+      let w = -1; if (x < bx1) { const k = y * MAP + x, inside = x >= 0 && y >= 0 && x < MAP && y < MAP; let best = inside ? map.floor[k] ? -1 : map.edge[k] ? map.edgeDist[k] || 98 : 98 : 98; for (let q = 0; q < all.length; q++) { const d = far[q](x + .5, y + .5) - (inPoly(all[q].other, x + .5, y + .5) ? .4 : 0); if (d < best) { best = d; w = q; } } near[(y - by0 + PAD) * W + x - bx0 + PAD] = Math.max(0, best); whose[(y - by0 + PAD) * W + x - bx0 + PAD] = w; }
+      if (w !== who || x === bx1) { if (who >= 0) { const k = from + ',' + x, p = open[who].get(k); seen[who].add(k); if (p) p[3] = y + 1; else { const q = [from, y, x, y + 1]; open[who].set(k, q); of.get(all[who]).push(q); } } from = x; who = w; }
+    } open.forEach((o, q) => { for (const k of [...o.keys()]) if (!seen[q].has(k)) o.delete(k); }); }
+    // The mist: from every cell with nothing on it that touches lit ground, five tiles in.
+    const depth = new Uint8Array(W * H), mist = []; let edge = []; for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (near[i] >= 9 && [i - 1, i + 1, i - W, i + W].some(k => near[k] < 7)) { depth[i] = 1; edge.push(i); } }
+    for (let d = 1; d <= 6 && edge.length; d++) { const next = []; for (const i of edge) { const x = i % W + bx0 - PAD, y = (i / W | 0) + by0 - PAD; if ((x + y * 2) % 3 !== 1 || d === 1) mist.push([x + .5 + (hash2(x, y, 3) - .5) * .9, y + .5 + (hash2(x, y, 8) - .5) * .9, d < 3 ? .9 : ((7 - d) / 5) ** 1.6 * .8]); for (const k of [i - 1, i + 1, i - W, i + W]) if (!depth[k] && near[k] < 9) { const X = k % W + bx0 - PAD, Y = (k / W | 0) + by0 - PAD; if (X >= 0 && Y >= 0 && X < MAP && Y < MAP && map.floor[Y * MAP + X]) continue; depth[k] = d + 1; next.push(k); } } edge = next; }
+    const lost = o => { const x = Math.floor(o.x) - bx0 + PAD, y = Math.floor(o.y) - by0 + PAD; if (x < 0 || y < 0 || x >= W || y >= H) return false; const i = y * W + x; return near[i] >= 9 || depth[i] > 0 && depth[i] < 4; }; const owner = (x, y) => { const X = Math.floor(x) - bx0 + PAD, Y = Math.floor(y) - by0 + PAD; return X < 0 || Y < 0 || X >= W || Y >= H ? null : all[whose[Y * W + X]] || null; };
+    map.country = { key, of, mist, lost, owner }; vaultScenery(); for (const r of all) r.seasonKey = null;      // (the trees and lamps out there follow the same map)
+    return of.get(R);
+  }
+  // A neighbour's creature seen where neither zone has any ground: it would hang in the dark.
+  const adrift = (x, y) => { if (!painted() || !map.floor) return false; const X = Math.floor(x), Y = Math.floor(y), i = Y * MAP + X; if (map.country) return map.country.lost({ x, y }); if ((map.vregs || []).some(R => inRegion(R, x, y))) return false; return X < 0 || Y < 0 || X >= MAP || Y >= MAP || !map.floor[i] && !map.nbFloor?.[i] && (!map.edge[i] || map.edge[i] !== 99 && map.edgeDist[i] >= 9); };
   // A chunk drawn before a seam neighbour's context existed holds a generic stand-in for the ground beyond the line. Seen as a neighbour from across the line, such a chunk
   // would paint the stand-in over the real ground, so the ground would change when you cross: a chunk is stale once any zone it stood in for has its context.
   const staleChunk = ch => ch.partial && unfinished(ch) || ch.standIn && ch.standIn.some(nb => ctxs.has(nb)) || ch.baked !== undefined && ch.baked !== stillWater();      // (or its water moves now and did not then, or the other way round)
   function setZone(z) {
-    window.Landscape?.repace(); window.Flora?.sweep(); dropJobs();
+    window.Landscape?.repace(); window.Flora?.sweep(); window.Wilds?.sweep(); dropJobs(); calmSince = strolled = 0;
     miniFade = null;
     { const left = ctxs.get(zone); if (left) left.usedAt = performance.now(); }     // the zone you leave is still on screen: keep its ground
     const leftZone = zone;
@@ -866,6 +902,7 @@
     // the padding cannot turn a 1:1 blit into a rescale on every scrolling frame.
     g.drawImage(c, 0, 0, G.w * chunkScale, G.h * chunkScale, dx, dy, G.w, G.h);
   }
+  const drawFringe = (g, c, dx, dy) => { const [x, y, w, h] = c.lies; g.drawImage(c, dx + x, dy + y, w, h); };
   let stand_in = new Set();
   // The colour a seam neighbour lends a tile near the shared border, with its weight (null away from borders).
   function borderBlend(x, y) {
@@ -879,6 +916,9 @@
   const REACH = []; for (let b = -5; b <= 5; b++) for (let a = -5; a <= 5; a++) if (a * a + b * b < 28) REACH.push([a, b]);
   // Where a town has a stone floor: all of it, or in a village on grass (Sunward Vale, as in City.stoneTile) only the round common.
   const stoneIn = (c, x, y) => Landscape.of(zdef.theme)?.common ? Math.hypot(x + .5 - c.plaza.x, y + .5 - c.plaza.y) < c.radius : x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1;
+  // Which land creeps over the other where two meet: turf over moss, moss over snow, snow over bare ground.
+  const GROWS = { meadow: 9, sunward: 9, city: 9, ribbonwild: 8, astral: 8, tanglecrown: 7, veyrroot: 7, wyrd: 7, fen: 6, moonspore: 6, worldtree: 7, heartwood: 6, frost: 4, frostwake: 4, cairnspine: 3, prismwaste: 2, stormglass: 1 };
+  const outgrows = (a, b) => { const can = z => !!window.Landscape?.paints(ZONES[z]); if (can(a) !== can(b)) return can(a); const A = GROWS[ZONES[a]?.theme] || 0, B = GROWS[ZONES[b]?.theme] || 0; return A !== B ? A > B : a < b; };
   function* landSteps(g, G, ch) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (q, px, py, e) => { q.moveTo(px, py - e); q.lineTo(px + TW / 2 + e * 2, py + TH / 2); q.lineTo(px, py + TH + e); q.lineTo(px - TW / 2 - e * 2, py + TH / 2); q.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
@@ -900,13 +940,17 @@
     if (landscaped() && zdef.theme === 'emberwake') { EmberwakeArt.shine(g, G, CH, TW, TH, zdef); EmberwakeArt.molten(g, G, CH, TW, TH, zdef); }
     if (!landscaped()) return;
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
-    if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && REACH.some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
+    // Only one of two neighbours does this, the same one from either side: when both did, they changed places along the line.
+    const over = i => map.nbFloor[i] && outgrows(zone, map.nbFloor[i] - 1);
+    if (map.nbFloor && cells.some(([x, y, i]) => over(i) && ctxs.has(map.nbFloor[i] - 1) && REACH.some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
       fringe = document.createElement('canvas'); fringe.width = Math.ceil(G.w * chunkScale); fringe.height = Math.ceil(G.h * chunkScale); const f = fringe.getContext('2d'); f.scale(chunkScale, chunkScale);
-      f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(f, c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, cls: zdef.theme === 'yearwheel' ? seasonClass : null, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), paved: () => false, fringe: true });
-      f.globalCompositeOperation = 'destination-out'; f.beginPath(); for (const c of cells) if (map.floor[c[2]]) tile(f, c[3], c[4], -1); f.fill();
+      f.beginPath(); for (const c of cells) if (over(c[2]) || map.floor[c[2]]) tile(f, c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, cls: zdef.theme === 'yearwheel' ? seasonClass : null, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), paved: () => false, fringe: true });
+      f.globalCompositeOperation = 'destination-out'; f.globalAlpha = 1; f.fillStyle = f.strokeStyle = '#000'; f.beginPath();      // (a faint fill left from the last brush only half erased the tiles, and the joints stood out as a grid)
+      for (const c of cells) if (map.floor[c[2]]) tile(f, c[3], c[4], -1); f.fill();
       // (the joints between two floor tiles go too: left standing, they drew a net of unshaded grass across every shadow near a border)
       f.lineWidth = 3.2; f.beginPath(); for (const [x, y, i, px, py] of cells) if (map.floor[i]) { if (x + 1 < MAP && map.floor[i + 1]) { f.moveTo(px + TW / 2, py + TH / 2); f.lineTo(px, py + TH); } if (y + 1 < MAP && map.floor[i + MAP]) { f.moveTo(px - TW / 2, py + TH / 2); f.lineTo(px, py + TH); } if (x > 0 && map.floor[i - 1]) { f.moveTo(px, py); f.lineTo(px - TW / 2, py + TH / 2); } if (y > 0 && map.floor[i - MAP]) { f.moveTo(px, py); f.lineTo(px + TW / 2, py + TH / 2); } } f.stroke();
     }
+    if (fringe) { const p = Flora.trim({ c: fringe, x: 0, y: 0, w: fringe.width / chunkScale, h: fringe.height / chunkScale }); if (p.w * p.h < 1) fringe = null; else { fringe = p.c; fringe.lies = [p.x, p.y, p.w, p.h]; } }      // a border crosses a corner of the tile: only that corner is kept
     ch.fringe = fringe;
   }
   // The landscaped zone on this screen: the hero's own, or a neighbour across a border; `shift` turns this zone's places into that one's.
@@ -917,16 +961,17 @@
   }
   // Which grown plant (flora.js) stands for a scenery object, or null when the kind has its own art.
   const PLANT = { oak_tree: 'oak', birch_tree: 'birch', willow_tree: 'willow', apple_tree: 'apple', hawthorn_bush: 'hawthorn' };
-  function plantOf(o, set) { if (!window.Flora) return null; const p = PLANT[o.kind] || window.Scenery && scened() && (Scenery.PLANTS[o.kind] || zdef.theme === 'wyrd' && o.kind === 'tree' && 'wyrdoak'); if (p) return p; if (set === fenSprites) { if (o.kind === 'thicket') return 'bramble'; if (o.kind !== 'tree') return null; const k = kindOf(o); return k < .50 ? 'mirewillow' : k < .84 ? 'cypress' : null; } if (set !== sprites && !o.park) return null; return o.kind === 'tree' ? (o.v % 4 === 2 ? 'maple' : 'linden') : o.kind === 'bush' ? 'hazel' : null; }
+  const landOf = o => o.land || zdef.theme;      // the land a thing stands in: seen across a border it looks as it does at home
+  function plantOf(o, set) { if (!window.Flora) return null; const p = PLANT[o.kind] || window.Scenery && scened() && (Scenery.PLANTS[o.kind] || landOf(o) === 'wyrd' && o.kind === 'tree' && 'wyrdoak'); if (p) return p; if (set === fenSprites) { if (o.kind === 'thicket') return 'bramble'; if (o.kind !== 'tree') return null; const k = kindOf(o); return k < .50 ? 'mirewillow' : k < .84 ? 'cypress' : null; } if (set !== sprites && !o.park) return null; return o.kind === 'tree' ? (o.v % 4 === 2 ? 'maple' : 'linden') : o.kind === 'bush' ? 'hazel' : null; }
   // Flowers and stones with their own drawing in flora.js: [kind, size].
-  const kindOf = o => hash2(o.x * 2 | 0, o.y * 2 | 0, 61), WILD = { mooncaps: 'mooncaps', gloomstalk: 'gloomstalk', moonstone: 'moonrock', sporefern: 'sporefern', glowmoss: 'glowmoss', ew_basalt: 'columns', ew_vent: 'vent' }, SCREE = [30, 22, 38, 26, 18, 32];
+  const homeX = o => o.hx ?? o.x, homeY = o => o.hy ?? o.y, kindOf = o => hash2(homeX(o) * 2 | 0, homeY(o) * 2 | 0, 61), WILD = { mooncaps: 'mooncaps', gloomstalk: 'gloomstalk', moonstone: 'moonrock', sporefern: 'sporefern', glowmoss: 'glowmoss', ew_basalt: 'columns', ew_vent: 'vent' }, SCREE = [30, 22, 38, 26, 18, 32];
   function wildOf(o, set) {      // what the painters of wilds.js draw: ['wild', 0, kind], or a sprig or stone in the colours of its land
-    if (WILD[o.kind]) return ['wild', 0, WILD[o.kind]]; const k = o.kind, far = window.Scenery && (Scenery.THEMED[zdef.theme]?.[k] || Scenery.MAP[k]); if (far) return far[0] === 'stone' ? ['stone', far[1][kindOf(o) * far[1].length | 0], far[2]] : far;
+    if (WILD[o.kind]) return ['wild', 0, WILD[o.kind]]; const k = o.kind, far = window.Scenery && (Scenery.THEMED[landOf(o)]?.[k] || Scenery.MAP[k]); if (far) return far[0] === 'stone' ? ['stone', far[1][kindOf(o) * far[1].length | 0], far[2]] : far;
     if (set === emberSprites) return k === 'tree' ? ['wild', 0, 'charred'] : k === 'bush' ? ['wild', 0, 'scorch'] : k === 'spire' ? ['wild', 0, 'obsidian'] : k === 'rock' ? ['stone', SCREE[kindOf(o) * 6 | 0], 'ash'] : null;
     if (set === fenSprites) { if (k === 'tree') return kindOf(o) >= .84 ? ['wild', 0, 'snag'] : null; if (k === 'spire') return ['wild', 0, 'ruin']; if (k === 'rock') return ['stone', SCREE[kindOf(o) * 6 | 0]]; if (k === 'bush') { const q = kindOf(o); return q < .56 ? ['reeds'] : q < .82 ? ['wild', 0, 'sedge'] : ['wild', 0, 'marshfern']; } }
     return null;
   }
-  function growthOf(o, set) { if (!window.Flora) return null; if (window.Wilds && scened()) { const w = wildOf(o, set) || (o.kind === 'bones' && zdef.theme === 'ember' ? ['wild', 0, 'bones'] : null); if (w) return w; } if (o.kind === 'wildflowers') return ['flowers']; if (o.kind === 'rock' && set === sprites) return ['stone', 22 + Math.floor(hash2(o.x | 0, o.y | 0, 41) ** 1.6 * 4) * 5 - 4]; if (o.kind === 'cairn_boulder' && (zdef.theme === 'meadow' || set === sprites)) return ['stone', o.r > 1 ? 62 : 46]; if (o.kind === 'cairn_pebble' && zdef.theme === 'ember') return ['stone', 11 + Math.floor(hash2(o.x * 2 | 0, o.y * 2 | 0, 43) * 3) * 5]; return null; }
+  function growthOf(o, set) { if (!window.Flora) return null; if (window.Wilds && scened()) { const w = wildOf(o, set) || (o.kind === 'bones' && landOf(o) === 'ember' ? ['wild', 0, 'bones'] : null); if (w) return w; } if (o.kind === 'wildflowers') return ['flowers']; if (o.kind === 'rock' && set === sprites) return ['stone', 22 + Math.floor(hash2(homeX(o) | 0, homeY(o) | 0, 41) ** 1.6 * 4) * 5 - 4]; if (o.kind === 'cairn_boulder' && (landOf(o) === 'meadow' || set === sprites)) return ['stone', o.r > 1 ? 62 : 46]; if (o.kind === 'cairn_pebble' && landOf(o) === 'ember') return ['stone', 11 + Math.floor(hash2(homeX(o) * 2 | 0, homeY(o) * 2 | 0, 43) * 3) * 5]; return null; }
   // Each plant gets the shape its own kind has least of nearby, once per zone and on the zone's own objects, so it looks the same from both sides of a border.
   const kinned = new WeakSet();
   function kin(def) {
@@ -1014,10 +1059,10 @@
   function landChunk(cx, cy) { const k = zone + '|' + (cy * 100 + cx); let job = making.get(k); making.delete(k); if (!job || job.ch.baked !== stillWater()) job = landJob(cx, cy); let r; while (!(r = job.it.next()).done) if (r.value === 'base' && early && job.ch.plain) { job.at = [cx, cy]; job.ch.partial = true; making.set(k, job); return job.ch; }      // shown with its colours, texture and water; the tufts and the shade follow within a few frames
     job.ch.partial = false; return job.ch; }
   const unfinished = ch => { if (!ch.partial) return false; for (const j of making.values()) if (j.ch === ch) return false; return true; };      // begun, shown, and then dropped by a jump to another place
-  let aheadAt = [0, 0], aheadGo = [0, 0], aheadThen = 0;
+  let aheadAt = [0, 0], aheadGo = [0, 0], aheadThen = 0, calmSince = 0, strolled = 0;      // (calmSince: nothing new comes into view until the hero moves, so the first moments in a new place are left free)
   function paintAhead() {
-    const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; const spare = () => window.Flora?.work(performance.now() + Math.max(3, dt * .08), window.Landscape?.tier > 0); if (!painted()) { dropJobs(); spare(); return; }
-    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) > 3) { for (const [k, j] of making) if (!j.ch.partial) { freeChunk(j.ch); making.delete(k); } if (!making.size) return; aheadGo = [0, 0]; } const go = Math.hypot(...aheadGo) > .5;
+    const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; calmSince ||= now; const spare = () => (now - calmSince > 20000 || strolled > 1) && window.Flora?.work(performance.now() + Math.max(3, dt * .08), window.Landscape?.tier > 0); if (!painted()) { dropJobs(); spare(); return; }
+    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) <= 3) strolled += Math.hypot(vx, vy); else { for (const [k, j] of making) if (!j.ch.partial) { freeChunk(j.ch); making.delete(k); } if (!making.size) return; aheadGo = [0, 0]; } const go = Math.hypot(...aheadGo) > .5;
     const f = Math.min(1, dt / 400), sp = 1000 / Math.max(8, dt); aheadGo = [aheadGo[0] + (vx * sp - aheadGo[0]) * f, aheadGo[1] + (vy * sp - aheadGo[1]) * f];
     let until = now + Math.max(4, dt * (go ? .16 : .12)), hurry = false; const M = window.Water?.software ? 30 : go ? 60 : 200, qx = (aheadGo[0] - aheadGo[1]) * TW / 2, qy = (aheadGo[0] + aheadGo[1]) * TH / 2, px = qx * 3, py = qy * 3, [cx, cy] = camS(), l = cx - VW / 2 - M + Math.min(0, px), r = cx + VW / 2 + M + Math.max(0, px), t = cy - VH / 2 - M + Math.min(0, py), b = cy + VH / 2 + M + Math.max(0, py);
     // Ground less than about a second away gets a bigger share of each frame: many slightly longer frames are better than one long stop.
@@ -2056,7 +2101,7 @@
     const carry = seamShift ? { slimes: slimes.slice(), players: [...remotePlayers.values()], gs: [...ghostSlimes.values()], gp: [...ghostPlayers.values()] } : null;
     // The minimap markers that only the hero's own zone has (quest guidance, far enemy dots, travel sparks) fade out with the zone left and in with the zone entered.
     const fadeOut = seamShift ? { zone, shift: seamShift.slice(), quests: (window.Quests?.mapMarkers(zone) || []).map(q => ({ ...q })), far: farDots.slice(), sparks: (ZONES[zone]?.npcs || []).filter(n => n.travelStop).map(n => ({ x: n.x, y: n.y })) } : null;
-    if (moved) { setZone(own.zone || 0); arrival = { frames: 0, shown: false, done: 0, from: performance.now() }; }
+    if (moved) { setZone(own.zone || 0); arrival = { frames: 0, shown: false, done: 0, spent: 0, from: performance.now() }; for (const n of zdef.npcs || []) if (Math.hypot(n.x - own.x, n.y - own.y) < 22) window.NpcArt?.readyFor?.([n]); }      // the faces of the place are fetched while its ground is painted
     if (fadeOut) miniFade = { ...fadeOut, start: performance.now() };
     if (seamShift) {
       const [cxs, cys] = seamShift, mv = a => { a.x += cxs; a.y += cys; if (Number.isFinite(a.nx)) { a.nx += cxs; a.ny += cys; } return a; };
@@ -4274,7 +4319,7 @@
   // One frame of the chest atlas with its feet on (sx, sy).
   function drawChestFrame(g, row, n, sx, sy) {
     const [w, h] = chestSrc.meta.frame, [ax, ay] = chestSrc.meta.anchor, k = CHEST_SCALE;
-    g.save(); Figures.draw(g, chestSrc.img, n * w, row * h, w, h, Math.round(sx - ax * k), Math.round(sy - ay * k), Math.round(w * k), Math.round(h * k)); g.restore();
+    g.save(); Figures.draw(g, chestSrc.img, n * w, row * h, w, h, Math.round(sx - ax * k), Math.round(sy - ay * k), Math.round(w * k), Math.round(h * k)); const dark = window.DayNight?.nightMix || 0; if (dark > .05) { g.globalCompositeOperation = 'lighter'; g.globalAlpha *= .20 * dark; Figures.draw(g, chestSrc.img, n * w, row * h, w, h, Math.round(sx - ax * k), Math.round(sy - ay * k), Math.round(w * k), Math.round(h * k)); } g.restore();      // its gold still catches what light there is at night
   }
   const BANK_KINDS=['bank_alderhaven','bank_skaldholm','bank_nacrehold','bank_astralhollow','bank_asterion'];
   function loadBankSprites() {
@@ -5265,8 +5310,8 @@
   // it in slices behind the zone's backdrop, which then fades, so that the game never stands still.
   let arrival = null;
   function settle() {
-    const now = performance.now(), slow = !!window.Water?.software, until = now + (slow ? 220 : arrival.frames ? 34 : 110), late = () => performance.now() > until, press = c => { if (slow) c?.getContext('2d').getImageData(0, 0, 1, 1); };      // (press: without a graphics chip the painting is put off until it is looked at, and would come all at once)
-    arrival.frames++; if (now - arrival.from > 5000) { arrival.done = now; return true; }
+    const now = performance.now(), slow = !!window.Water?.software, until = now + (slow ? 220 : arrival.frames ? 34 : 110), late = () => { const n = performance.now(); if (n <= until) return false; arrival.spent += n - now; return true; }, press = c => { if (slow) c?.getContext('2d').getImageData(0, 0, 1, 1); };      // (press: without a graphics chip the painting is put off until it is looked at, and would come all at once)
+    arrival.frames++; if (arrival.spent > 5000 || now - arrival.from > 9000) { arrival.done = now; return true; }
     if (painted()) for (const [cx, cy] of visibleChunks()) {
       const at = cy * 100 + cx, k = zone + '|' + at; if (chunks.has(at)) continue; const G = chunkGeom(cx, cy), [sx, sy] = camS(); if (G.ox > sx + VW / 2 || G.oy > sy + VH / 2 || G.ox + G.w < sx - VW / 2 || G.oy + G.h < sy - VH / 2) continue; let job = making.get(k); if (!job) making.set(k, job = { ...landJob(cx, cy), at: [cx, cy] });
       for (let q; !(q = job.it.next()).done;) { if (slow && q.value === 'base' && job.ch.plain) { job.ch.partial = true; break; } if (late()) return false; }
@@ -5313,22 +5358,26 @@
       drawGroundChunk(g, getChunk(chx, chy).c, dx, dy, G);
     }
     for (const p of zdef.portals) if (p.seam) { const nc = ctxs.get(p.to); if (nc) drawNeighbourGround(g, nc, p.seam.shift, cx, cy, sxo, syo); }
-    if (landscaped()) for (const [chx, chy] of groundChunks) { const ch = chunks.get(chy * 100 + chx); if (ch?.fringe) drawGroundChunk(g, ch.fringe, ch.G.ox - cx + VW / 2 + sxo, ch.G.oy - cy + VH / 2 + syo, ch.G); }
+    if (landscaped()) for (const [chx, chy] of groundChunks) { const ch = chunks.get(chy * 100 + chx); if (ch?.fringe) drawFringe(g, ch.fringe, ch.G.ox - cx + VW / 2 + sxo, ch.G.oy - cy + VH / 2 + syo); }
     for (const R of map.vregs || []) {      // what the other zone owns beyond the wall line: its ground, clipped to that region (never over our own land)
       const nc = ctxs.get(R.to); if (!nc) continue;
       g.save();
-      if (R.hide && R.arch) {      // only beyond the straight wall this vault stands in, never over the city
+      const lands = R.hide && R.arch && zdef.shapeFloor && painted() ? countryOf(R) : null;
+      if (R.hide && R.arch && !lands) {      // only beyond the straight wall this vault stands in, never over the city
         const [wx, wy] = R.walk, ax = R.arch.x - wx * 1.2, ay = R.arch.y - wy * 1.2, far = 2000; g.beginPath();      // (the zone's land ends at the wall line, 1.2 tiles this side of the arch)
        
         [[-wy * far, wx * far], [wy * far, -wx * far], [wy * far + wx * far, -wx * far + wy * far], [-wy * far + wx * far, wx * far + wy * far]].forEach(([dx, dy], i) => { const [sx, sy] = w2s(ax + dx, ay + dy); i ? g.lineTo(sx, sy) : g.moveTo(sx, sy); }); g.closePath(); g.clip();
       }
-      g.beginPath(); for (let i = 0; i < R.other.length; i += 2) { const [sx, sy] = w2s(R.other[i], R.other[i + 1]); i ? g.lineTo(sx, sy) : g.moveTo(sx, sy); } g.closePath(); g.clip();
+      if (!lands) { g.beginPath(); for (let i = 0; i < R.other.length; i += 2) { const [sx, sy] = w2s(R.other[i], R.other[i + 1]); i ? g.lineTo(sx, sy) : g.moveTo(sx, sy); } g.closePath(); g.clip(); }
       if (R.hide && !zdef.shapeFloor) { g.fillStyle = ZONES[R.to].theme === 'ember' ? '#0c0605' : SEA_COLOR; g.fillRect(0, 0, VW, VH); }   // our own ground there is not theirs: open water where they have none
+      if (lands) { { g.beginPath(); for (const [x0, y0, x1, y1] of lands) { const a = w2s(x0, y0 - .02), b = w2s(x1, y0 - .02), c = w2s(x1, y1 + .02), d = w2s(x0, y1 + .02); if (Math.max(b[0], c[0]) < 0 || Math.min(a[0], d[0]) > VW || c[1] < 0 || a[1] > VH) continue; g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); } g.clip(); } }
       drawNeighbourGround(g, nc, R.shift, cx, cy, sxo, syo, (bx, by) => {
         const x0 = bx * CH - R.shift[0], y0 = by * CH - R.shift[1];
-        return [[0, 0], [CH, 0], [0, CH], [CH, CH], [CH / 2, CH / 2]].some(([a, b]) => inPoly(R.other, x0 + a, y0 + b) && (!R.hide || !R.arch || (x0 + a - R.arch.x) * R.walk[0] + (y0 + b - R.arch.y) * R.walk[1] >= -CH));
+        if (lands) return lands.some(([a, b, c, d]) => a < x0 + CH && c > x0 && b < y0 + CH && d > y0);
+        return [[0, 0], [CH, 0], [0, CH], [CH, CH], [CH / 2, CH / 2]].some(([a, b]) => (inPoly(R.other, x0 + a, y0 + b)) && (!R.hide || !R.arch || (x0 + a - R.arch.x) * R.walk[0] + (y0 + b - R.arch.y) * R.walk[1] >= -CH));
       }); g.restore();
     }
+    if (painted()) mistEdges(g);      // the mist last, over every land out there
     // A neighbour's ground canvases are released a few seconds after the last one was drawn (walked away from that border): they are the
     // biggest thing the client holds, and they come back chunk by chunk as they reach the screen.
     { const now = performance.now(); for (const [k, cc] of ctxs) if (k !== zone && cc.chunks.size && now - (cc.usedAt || 0) > 4000) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); } }
@@ -5396,7 +5445,7 @@
     for (const cross of window.RaidKey?.crosses || []) { const [sx,sy]=w2s(cross.x,cross.y); if(onScreen(sx,sy,160)) list.push({d:cross.x+cross.y,cross,sx,sy}); }
     const escorted = id => { for (const r of remotePlayers.values()) if (r.escort && r.escort.npc === id && r.escort.owner === Online.id) return true; return false; };   // a stranded person walks with their rescuer
     for (const n of City.npcs) { if ((n.escort && escorted(n.id)) || (n.art === 'spirit_guide' && !hero.dead)) continue; const [sx,sy]=w2s(n.x,n.y); if(onScreen(sx,sy,150)) list.push({d:n.x+n.y,npc:n,sx,sy}); }
-    for (const s of ghostSlimes.size ? [...slimes, ...ghostSlimes.values()] : slimes) if (!s.dead || (enemySource(s) && s.dieT < DIE_SHOW)) { const [sx, sy] = w2s(s.x, s.y); if (onScreen(sx, sy, enemyCullMargin(s))) { const sk = enemyShadowK(s); shadow(g, s.x, s.y, 28 * sk * s.d.scale * (1 - s.hop * .12), 11 * sk * s.d.scale, s.dead ? .3 * clamp(1 - (s.dieT - .5) / .6, 0, 1) : .3); list.push({ d: s.x + s.y, s, sx, sy }); } }
+    for (const s of ghostSlimes.size ? [...slimes, ...[...ghostSlimes.values()].filter(q => !adrift(q.x, q.y))] : slimes) if (!s.dead || (enemySource(s) && s.dieT < DIE_SHOW)) { const [sx, sy] = w2s(s.x, s.y); if (onScreen(sx, sy, enemyCullMargin(s))) { const sk = enemyShadowK(s); shadow(g, s.x, s.y, 28 * sk * s.d.scale * (1 - s.hop * .12), 11 * sk * s.d.scale, s.dead ? .3 * clamp(1 - (s.dieT - .5) / .6, 0, 1) : .3); list.push({ d: s.x + s.y, s, sx, sy }); } }
     for (const chest of chests) if (chest.expiresAt > tAll) { const [sx, sy] = w2s(chest.x, chest.y); if (onScreen(sx, sy, Math.round(70 * CHEST_SCALE))) { shadow(g,chest.x,chest.y,27 * CHEST_SCALE,9 * CHEST_SCALE,.35); list.push({d:chest.x+chest.y,chest,sx,sy}); } }
     for (const sign of signs) { const [sx, sy] = w2s(sign.x, sign.y); if (onScreen(sx, sy, 90)) { shadow(g, sign.x, sign.y, 22, 8, .3); list.push({ d: sign.x + sign.y, sign, sx, sy }); } }
     for (const d of drops) { const [sx, sy] = w2s(d.x, d.y); if (onScreen(sx, sy, 165)) list.push({ d: d.x + d.y, drop: d, sx, sy }); }
@@ -5939,7 +5988,8 @@
     miniQueue.push(z); if (!miniTimer) miniTimer = setTimeout(miniPump, 60);
   }
   function miniPump() {
-    miniTimer = 0; const z = miniQueue.shift();
+    miniTimer = 0; if (arrival && !arrival.done) { miniTimer = setTimeout(miniPump, 250); return; }      // what the hero stands in comes first
+    const z = miniQueue.shift();
     if (z !== undefined && !miniCache.has(z) && worldZone(z) && worldZone(zone)) { miniCache.set(z, miniRenderOf(miniCtx(z))); trimMini(); }
     if (miniQueue.length) miniTimer = setTimeout(miniPump, 250);   // a build is a hitch of its own: leave real frames between two of them
   }

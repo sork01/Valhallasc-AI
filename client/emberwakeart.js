@@ -85,8 +85,37 @@
   }
   // One ground chunk at a time, straight from the collision circles: a whole-zone texture was 4320 x 2800 px once the Crags' rivers spread over the map.
   const MOLTEN_RES=12,FLOW_RES=26,HALO=1.5;      // the Crags' rivers are finer, and light the ground beside them (`shine`, a layer of its own under the melt)
+  // ---- the broad lava of the caldera and of the forge: slabs of cooled crust adrift on melt, sampled in world coordinates ----
+  const LAT=(()=>{const T=new Float32Array(65536);for(let i=0;i<65536;i++)T[i]=hash(i&255,(i>>8)+911);return T;})(),cell=(x,y)=>LAT[(y&255)<<8|x&255];
+  function vn(x,y){const ix=Math.floor(x),iy=Math.floor(y);let u=x-ix,v=y-iy;u=u*u*(3-2*u);v=v*v*(3-2*v);const a=cell(ix,iy),b=cell(ix+1,iy),c=cell(ix,iy+1),d=cell(ix+1,iy+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+  const sat=t=>t<0?0:t>1?1:t,step=t=>{t=sat(t);return t*t*(3-2*t);},MELT=[[118,16,10],[190,38,12],[236,86,16],[255,146,38],[255,206,96],[255,238,170]];
+  function calderaColor(x,y,edge=Infinity){
+    const drift=vn(x*.31,y*.47),warp=vn(x*.74+19,y*.49+31),chip=(vn(x*4.6,y*4.6)-.5)*.10+(vn(x*12,y*12)-.5)*.045;
+    const u=(x+warp*2.6+vn(x*1.1,y*1.3)*.7)/1.8,v=(y+drift*2.5+vn(x*1.4+9,y*.9)*.7)/1.4,ix=Math.floor(u),iy=Math.floor(v);
+    let first=1e9,second=1e9,seed=0,du=0,dv=0;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const gx=ix+dx,gy=iy+dy,h=cell(gx,gy),a=u-gx-.16-h*.68,b=v-gy-.16-cell(gx+83,gy+29)*.68,d=a*a+b*b;if(d<first){second=first;first=d;seed=h;du=a;dv=b;}else if(d<second)second=d;}
+    const gap=Math.sqrt(second)-Math.sqrt(first)+chip,crust=seed>.24?step((gap-.09-warp*.07)*13):0;
+    let r=0,g=0,b=0;
+    if(crust<1){      // the melt: hottest along the middle of a crack and where it wells up, dulled by a skin that tears as it is pulled along
+      const swirl=vn(x*1.5+warp*4,y*1.5-drift*4),pull=vn(x*3.4+swirl*3.4,y*1.3-swirl*2.2),skin=step((vn(x*1.9+swirl*2.6+50,y*1.9+drift*3)-.52)*6),fine=vn(x*9+swirl*5,y*9);
+      let q=.40+(swirl-.5)*.55+(pull-.5)*.42+(fine-.5)*.12+Math.exp(-Math.max(0,gap)*13)*.30-skin*(seed>.24?.10:.30)*(1-Math.exp(-Math.abs(pull-.5)*22)*.0)+Math.exp(-Math.abs(pull-.5)*34)*.16;
+      q=sat(q)*4.999;const a=MELT[q|0],c=MELT[(q|0)+1],f=q-(q|0);r=mix(a[0],c[0],f);g=mix(a[1],c[1],f);b=mix(a[2],c[2],f);
+    }
+    if(crust>0){      // a slab: domed, so its far side catches the light, wrinkled like rope, red-hot round its rim and along a few cracks
+      const over=Math.max(0,gap-.09-warp*.07),turn=seed*9,rope=Math.sin((x*Math.cos(turn)+y*Math.sin(turn))*8.5+vn(x*1.7,y*1.7)*9),high=(X,Y)=>vn(X*2.6+7,Y*2.6)*.8+vn(X*7,Y*7)*.34,lit=(high(x,y)-high(x-.10,y-.07))*1.5;
+      const tone=sat(.40+lit-(du*.42+dv*.30)*.62+rope*.055*step(over*5)+(vn(x*17,y*17)-.5)*.26+(seed-.6)*.22),edgeLit=Math.exp(-over*26)*step(.5-(du+dv)*1.6),rim=Math.exp(-over*10),split=step(1-Math.abs(vn(x*.9+turn,y*.9+3)-.5)*34)*step((vn(x*.5+3,y*.5+60)-.50)*7)*sat(1-over*.8);
+      const R=18+tone*66+edgeLit*30+rim*104+split*170,G=15+tone*55+edgeLit*16+rim*21+split*52,B=20+tone*56+edgeLit*12+rim*3+split*6;
+      r=mix(r,R,crust);g=mix(g,G,crust);b=mix(b,B,crust);
+    }
+    if(edge<2){      // the shore: melt that has set against the rock, a hot line still showing under its lip
+      const chill=.34+vn(x*1.8,y*1.8)*.42+vn(x*6,y*6)*.14,bank=step((chill-edge)*7),lip=Math.exp(-Math.abs(edge-chill-.05)*20)*(1-crust*.6),grit=vn(x*11,y*11),slope=(vn(x*3.2,y*3.2)-vn(x*3.2-.3,y*3.2-.22))*1.4;
+      r=mix(r+lip*70,34+grit*30+slope*40+Math.exp(-Math.max(0,chill-edge)*9)*52,bank);g=mix(g+lip*34,28+grit*25+slope*33+Math.exp(-Math.max(0,chill-edge)*9)*12,bank);b=mix(b+lip*4,31+grit*25+slope*32,bank);
+    }
+    return [r,g,b,edge===Infinity?255:Math.round(255*smooth(Math.max(0,Math.min(1,edge*2.4))))];
+  }
+  const broad=z=>z.theme==='emberwake'||z.theme==='chained_forge';
   function moltenPatch(z,X0,Y0,N,shine=false,fine=false){
-    const flow=z.theme==='ember',RES=shine?6:fine?FLOW_RES:MOLTEN_RES,far=shine?HALO:0;
+    const flow=z.theme==='ember',deep=(flow||broad(z))&&!fine&&!shine,wide=broad(z),RES=shine?6:fine?FLOW_RES:MOLTEN_RES,far=shine?HALO:0;
     let pieces=moltenCache.get(z);if(!pieces){pieces=lavaPieces(z);moltenCache.set(z,pieces);}
     const near=pieces.filter(o=>o.x+o.r+far>X0&&o.x-o.r-far<X0+N&&o.y+o.r+far>Y0&&o.y-o.r-far<Y0+N);if(!near.length)return null;
     const c=document.createElement('canvas');c.width=c.height=N*RES;
@@ -101,11 +130,12 @@
       for(const o of nearby)edge=Math.max(edge,o.r-Math.hypot(x-o.x,y-o.y));
       if(edge<=0){if(edge>-far){const q=1+edge/far;const n=(py*c.width+px)*4;pixels.data[n]=255;pixels.data[n+1]=92;pixels.data[n+2]=26;pixels.data[n+3]=q*q*96;}continue;}
       if(shine){const n=(py*c.width+px)*4;pixels.data[n]=255;pixels.data[n+1]=92;pixels.data[n+2]=26;pixels.data[n+3]=96;continue;}
-      pixels.data.set(moltenColor(x,y,edge,flow),(py*c.width+px)*4);
+      if(deep&&edge>.6){const n=(py*c.width+px)*4;pixels.data[n]=226;pixels.data[n+1]=62;pixels.data[n+2]=16;pixels.data[n+3]=255;continue;}      // the finer texture covers it whole
+      pixels.data.set(wide?calderaColor(x,y,edge):moltenColor(x,y,edge,flow),(py*c.width+px)*4);
     }
     ctx.putImageData(pixels,0,0);return c;
   }
-  function shine(g,G,CH,TW,TH,z){if(z.theme==='ember')molten(g,G,CH,TW,TH,z,true);}
+  function shine(g,G,CH,TW,TH,z){if(z.theme==='ember'||z.theme==='emberwake')molten(g,G,CH,TW,TH,z,true);}
   function molten(g,G,CH,TW,TH,z,shine=false){
     const X0=Math.floor(G.x0)-1,Y0=Math.floor(G.y0)-1,N=CH+3,patch=moltenPatch(z,X0,Y0,N,shine);if(!patch)return;
     const point=(x,y)=>[(x-y)*TW/2-G.ox,(x+y)*TH/2-G.oy];
@@ -114,7 +144,7 @@
     g.transform(TW/2,TH/2,-TW/2,TH/2,-G.ox,-G.oy);g.imageSmoothingEnabled=true;
     g.drawImage(patch,X0,Y0,N,N);
     // The Crags' finer texture only recolours what the shared footprint has already covered.
-    if(z.theme==='ember'&&!shine){const fine=moltenPatch(z,X0,Y0,N,false,true);g.globalCompositeOperation='source-atop';g.drawImage(fine,X0,Y0,N,N);fine.width=0;}
+    if((z.theme==='ember'||broad(z))&&!shine){const fine=moltenPatch(z,X0,Y0,N,false,true);g.globalCompositeOperation='source-atop';g.drawImage(fine,X0,Y0,N,N);fine.width=0;}
     g.restore();
   }
   // Sparse motion above the cached terrain. Cache world anchors, never animated
@@ -138,7 +168,7 @@
         if(bank)continue;
       }else if(!cache.pieces.some(o=>o.r-Math.hypot(x-o.x,y-o.y)>(z.theme==='ember'?.7:1)))continue;
       // Glints belong in the hot fissures, not on the dark crust plates.
-      if(moltenColor(x,y,Infinity,z.theme==='ember')[0]<200)continue;
+      if((broad(z)?calderaColor(x,y):moltenColor(x,y,Infinity,z.theme==='ember'))[0]<200)continue;
       points.push({x,y,seed});
     }
     cache.chunks.set(key,points);
@@ -162,7 +192,7 @@
           sx=(p.x-p.y+drift)*tw/2+ox,sy=(p.x+p.y+drift)*th/2+oy;
         if(sx< -20||sx>w+20||sy< -12||sy>h+12)continue;
         if(!saved){g.save();g.lineCap='round';saved=true;}
-        if(z.theme==='ember'){      // slow breaths of heat welling up; at night they light the river
+        if(z.theme==='ember'||broad(z)){      // slow breaths of heat welling up; at night they light the river
           const q=heat(),a=.5+.5*Math.sin(t*(.5+p.seed*.5)+phase),w=70+p.seed*44;g.globalCompositeOperation='lighter';g.globalAlpha=.10+.20*a;g.drawImage(q,sx-w/2,sy-w/4,w,w/2);g.globalCompositeOperation='source-over';window.Wilds?.ember(q,sx,sy,w*1.7,.20+.14*a);
         }
         g.globalAlpha=.09+.05*Math.sin(t*.37+phase);g.strokeStyle='#efa565';g.lineWidth=1.3;
@@ -341,5 +371,5 @@
     for(let s of [-1,1])chain(g,s*60,-115,5);
     g.font='15px "Jua",sans-serif';g.textAlign='center';g.strokeStyle=C.ink;g.lineWidth=4;g.fillStyle=C.pale;const name=window.Locale?.translate(p.name)||p.name;g.strokeText(name,0,-192);g.fillText(name,0,-192);g.restore();
   }
-  window.EmberwakeArt={ground,detail,background,portal,molten,shine,moltenColor,moltenMotion};
+  window.EmberwakeArt={ground,detail,background,portal,molten,shine,moltenColor,calderaColor,moltenMotion};
 })();

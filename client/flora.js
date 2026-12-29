@@ -173,7 +173,7 @@
   const stones = new Map();
   function stone(size, v, ash = false) {      // ash: the dark, dry stone of a burnt land
     const own = ash?.pal ? ash : null, moon = ash === 'moon', key = size + '|' + v + (own ? own.id : moon ? 'm' : ash ? 'a' : ''); if (moon || own) ash = false;      // or { id, pal }: a stone in its own land's colours
-    let p = stones.get(key); if (p) return p; const rnd = rngf(6151 * (v + 1) + size * 97), W = size, w = W * 2.9, h = W * 2.6, [c, g] = canvas(w, h), warm = v % 3 === 1; g.translate(w / 2, h - W * .62);
+    let p = stones.get(key); if (p) { p.stay = stay; return p; } const rnd = rngf(6151 * (v + 1) + size * 97), W = size, w = W * 2.9, h = W * 2.6, [c, g] = canvas(w, h), warm = v % 3 === 1; g.translate(w / 2, h - W * .62);
     const P = own ? own.pal : moon ? ['#25363c', '#465d63', '#6d878a', '#9bb3b0', '#cbdcd3'] : ash ? (warm ? ['#33282a', '#584540', '#806657', '#a5866f', '#c4a68c'] : ['#2c282c', '#4c454a', '#706669', '#92868a', '#b3a6a3']) : warm ? ['#4d463f', '#6f665a', '#958a78', '#b9ad97', '#d9cfb9'] : ['#434a50', '#646d72', '#879093', '#acb3b1', '#d2d6cf'], n = 9, rim = [], H = W * (.95 + rnd() * .45), wide = 1 + rnd() * .22, skew = (rnd() - .5) * .3;
     for (let i = 0; i < n; i++) { const a = Math.PI + i / (n - 1) * Math.PI, q = .88 + rnd() * .24; rim.push([Math.cos(a) * W * wide * q + Math.sin(a) * -skew * W, Math.sin(a) * H * q]); }
     rim[0][1] = -W * .1; rim[n - 1][1] = -W * .06; const base = [[W * wide * .80, W * .20], [W * .28, W * .40], [-W * .32, W * .38], [-W * wide * .84, W * .16]], all = rim.concat(base), ridge = [[-W * .42 + rnd() * W * .2, -H * .50], [W * .02 + rnd() * W * .2, -H * (.60 + rnd() * .1)], [W * .50, -H * .36]], low = [[-W * .30, W * .02], [W * .22, W * .06]];
@@ -183,7 +183,7 @@
     for (let i = 0; i < W * 7; i++) { const x = (rnd() - .5) * W * 2.4, y = -H + rnd() * (H + W * .4), q = .5 + rnd() * W * .055; g.fillStyle = rnd() < .5 ? 'rgba(30,34,38,.16)' : 'rgba(255,252,236,.16)'; g.beginPath(); g.ellipse(x, y, q * 1.5, q, rnd() * 3, 0, TAU); g.fill(); }
     g.strokeStyle = 'rgba(30,32,36,.42)'; g.lineWidth = 1; for (let i = 0; i < 2; i++) { let x = (rnd() - .6) * W, y = -H * (.3 + rnd() * .5); g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 3; k++) { x += (rnd() - .3) * W * .3; y += rnd() * W * .26; g.lineTo(x, y); } g.stroke(); }
     const sh = g.createLinearGradient(0, -W * .15, 0, W * .4); sh.addColorStop(0, 'rgba(24,34,28,0)'); sh.addColorStop(1, 'rgba(24,34,28,.5)'); g.fillStyle = sh; g.fillRect(-W * 2, -W * .15, W * 4, W); g.restore();
-    p = { c, x: -w / 2, y: -(h - W * .62), w, h, W, H }; stones.set(key, p);
+    p = { c, x: -w / 2, y: -(h - W * .62), w, h, W, H, stay }; stones.set(key, p);
     const [c2, g2] = canvas(w, h); g2.drawImage(c, 0, 0, w, h); g2.translate(w / 2, h - W * .62); if (v % 4 < 2) { g2.globalCompositeOperation = 'source-atop'; const m0 = (rnd() - .5) * .5; for (let i = 0; i < W * (v % 4 ? .9 : 1.9); i++) { const a = rnd(), x = W * (m0 - .60 + a * .9), y = -H * (.58 + rnd() * .36) + Math.abs(a - .45) * H * .35; g2.fillStyle = ['#5d7a3c', '#7b9a49', '#9ab85c'][rnd() * 3 | 0]; g2.beginPath(); g2.ellipse(x, y, 1.2 + rnd() * W * .055, 1 + rnd() * W * .03, 0, 0, TAU); g2.fill(); } g2.globalCompositeOperation = 'source-over'; }      // moss only where it is green around
     for (let i = 0; i < 4 + W / 12; i++) { const x = (rnd() - .5) * W * 1.9; blades(g2, x, W * .42 - Math.abs(x) * .16, 6 + rnd() * 4 | 0, 4.5, 6 + W * .10 + rnd() * 4, rnd); } p.turf = c2; return p;
   }
@@ -245,7 +245,8 @@
   function weather(c, k, ox, oy, o) {
     const g = c.getContext('2d'), W = c.width, H = c.height, n = Math.abs(Math.round((o.x || 0) * 13 + (o.y || 0) * 29 + (o.width || 0) * 71)) % 384; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-atop';
     g.globalAlpha = .72; const t = grain(), S = 384 * k * .8; for (let y = -n; y < H; y += S) for (let x = -(n * 7 % 384); x < W; x += S) g.drawImage(t, x, y, S, S); g.globalAlpha = 1;
-    let q = g.createLinearGradient(W * .22, 0, W * .80, H * .62); q.addColorStop(0, 'rgba(255,238,196,.15)'); q.addColorStop(.45, 'rgba(255,238,196,0)'); q.addColorStop(1, 'rgba(38,46,78,.17)'); g.fillStyle = q; g.fillRect(0, 0, W, H);
+    const long = o.kind === 'rampart' || o.kind === 'wall';      // (a length of wall is one of many in a row: light across each would show every joint)
+    let q = long ? g.createLinearGradient(0, H * .1, 0, H * .9) : g.createLinearGradient(W * .22, 0, W * .80, H * .62); q.addColorStop(0, 'rgba(255,238,196,.15)'); q.addColorStop(.45, 'rgba(255,238,196,0)'); q.addColorStop(1, 'rgba(38,46,78,.17)'); g.fillStyle = q; g.fillRect(0, 0, W, H);
     // The shade gathers where a wall meets the ground: along the two front edges when the size is known.
     if (o.width && o.depth) for (const s of [-1, 1]) { const len = (s < 0 ? o.width : o.depth) * 44, X = (ox + (o.width - o.depth) * 22 * 1) * k, bx = (ox + (o.width / 2 - o.depth / 2) * 44) * k, by = (oy + (o.width / 2 + o.depth / 2) * 22) * k; g.save(); g.beginPath(); if (s < 0) g.rect(0, 0, bx, H); else g.rect(bx, 0, W - bx, H); g.clip(); g.transform(1, -s * .5, 0, 1, bx, by); q = g.createLinearGradient(0, -46 * k, 0, 4 * k); q.addColorStop(0, 'rgba(44,44,40,0)'); q.addColorStop(.7, 'rgba(44,44,36,.15)'); q.addColorStop(1, 'rgba(36,40,28,.42)'); g.fillStyle = q; g.fillRect(-W, -46 * k, W * 2, 120 * k); g.restore(); }
     g.restore();
@@ -285,6 +286,6 @@
     if (size !== 1) g.restore();
   }
   function sweep() { stay++;            // called on a zone change: plants no zone has drawn for three changes go
-    for (const [k, p] of cache) if (p.stay < stay - 2) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; cache.delete(k); } }
+    for (const [k, p] of cache) if (p.stay < stay - 2) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; cache.delete(k); } for (const [k, p] of stones) if (p.stay < stay - 2) stones.delete(k); }
   window.Flora = { trim, work, weather, sprig, isBush: s => !!SPECIES[s]?.bush, warm, drawSprig, stone, drawStone, SPECIES, VARIANTS, plant, shade, flat, draw, wind, sweep, SUNX, SUNY, rngf, canvas, leafAt, get info() { let px = 0; for (const p of cache.values()) for (const q of p.parts) px += q.c.width * q.c.height; return { plants: cache.size, mb: Math.round(px * 4 / 1048576) }; } };
 })();

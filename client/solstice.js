@@ -29,7 +29,7 @@
   get source(){return source;},
   load(){if(source)return Promise.resolve();if(loading)return loading;loading=fetch('assets/solstice.txt').then(r=>r.json()).then(async meta=>{const img=new Image();img.src='assets/solstice_birchcrown.png';await img.decode();source={meta,img:{birchcrown:img}};}).catch(()=>{}).finally(()=>{loading=null;});return loading;},
   objects(zone){return state&&zone===2?[{kind:'sunwovenPole',x:state.summonX,y:state.summonY,r:0,color:'#e4cf67'}]:[];},
-  drawFloor(g,zone,w2s){if(!state||zone!==2)return;const[x,y]=w2s(state.x,state.y);g.save();g.strokeStyle=state.active?'#f4ce68':'#aacb68';g.fillStyle='#c6e6a329';g.lineWidth=4;g.beginPath();g.ellipse(x,y,state.radius*62.225,state.radius*31.112,0,0,TAU);g.fill();g.stroke();g.restore();},
+  drawFloor(g,zone,w2s){if(!state||zone!==2)return;const[x,y]=w2s(state.x,state.y);window.Festive.floor(g,'solstice',x,y,state.radius*62.225,state.radius*31.112,state.active?'#f4ce68':'#aacb68',state.active);},
   drawLabel(g,zone,w2s){if(!state||zone!==2)return;const[x,y]=w2s(state.x,state.y,130);g.save();g.font='20px "Jua",sans-serif';g.textAlign='center';g.strokeStyle='#263d38';g.lineWidth=5;g.fillStyle='#fff0cf';const lines=[state.active?`The Birchcrown Guardian · Level ${state.level}`:'Five fighters · highest party level',rolls.solstice_hunt===day?'Daily mount roll used · resets at Stockholm midnight':'Daily Sunwoven Stag chance: 5% per hero'];for(const[i,t]of lines.entries()){const text=window.Locale?.translate(t)||t;g.strokeText(text,x,y+i*25);g.fillText(text,x,y+i*25);}g.restore();},
   head(n,t,talk=false){return window.Christmas.head(n,t,talk);},
   headTop(n,t=0){const h=this.head(n,t);return -h.y+7*h.width/17;},

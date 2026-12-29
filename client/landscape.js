@@ -186,7 +186,7 @@
           if (s < .1) { const d = -s, q = smooth(.1, -.3, s), z = smooth(0, 4.5, d), y2 = smooth(3, 13, d); r = lerp(r, lerp(lerp(186, 48, z), 22, y2), q); gg = lerp(gg, lerp(lerp(192, 134, z), 60, y2), q); bb = lerp(bb, lerp(lerp(152, 158, z), 82, y2), q); sandW *= 1 - q; grass = 0; }
         }
       }
-      const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; const nr = near ? at(near, 1, 0) : 1, al = near ? smooth(.0, .17, nr - .60 + (n2 - .5) * 1.5 + (n1 - .5) * .7 + (n3 - .5) * .5 - smooth(.34, .04, nr) * 1.2) : 1; D[o + 3] = al * 255; const so = at(soil, 1, 0), gA = grass * (1 - sandW) * (1 - so) * (1 - Math.min(1, white * 1.6)); if (LAND.frosty) sandW = Math.max(0, white * (1 - pathW * .6)); grassM.data[o + 3] = gA * al * 255; dirtM.data[o + 3] = Math.max(pathW, so * grass) * al * 255; sandM.data[o + 3] = sandW * al * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
+      const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; const nr = near ? at(near, 1, 0) : 1, al = near ? smooth(.0, .17, nr - .60 + (n2 - .5) * 1.5 + (n1 - .5) * .7 + (n3 - .5) * .5 - smooth(.34, .04, nr) * 1.2 + smooth(.74, .90, nr) * 1.8) : 1; D[o + 3] = al * 255; const so = at(soil, 1, 0), gA = grass * (1 - sandW) * (1 - so) * (1 - Math.min(1, white * 1.6)); if (LAND.frosty) sandW = Math.max(0, white * (1 - pathW * .6)); grassM.data[o + 3] = gA * al * 255; dirtM.data[o + 3] = Math.max(pathW, so * grass) * al * 255; sandM.data[o + 3] = sandW * al * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
     } }
     yield;
     if (low.width !== w || low.height !== h) { low.width = mask.width = w; low.height = mask.height = h; } lowG.putImageData(img, 0, 0);
