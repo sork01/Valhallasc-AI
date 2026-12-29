@@ -6,63 +6,87 @@
 in vec2 p; out vec2 uv; void main() { uv = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }`;
   const FS = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o;
-uniform sampler2D shore, nz, refl; uniform vec2 view, cam, tile; uniform float calm, t, size, day, glow, hasRefl;
+uniform sampler2D shore, nz, refl; uniform vec2 view, cam, tile; uniform float calm, t, size, day, hasRefl;
 float N(vec2 p) { return texture(nz, p).r; }
 vec2 G(vec2 p) { return texture(nz, p).gb - .5; }                       // the noise's own slope, baked beside it
-void main() {
-  vec2 s = uv * view + cam, w = vec2(s.x / tile.x + s.y / tile.y, s.y / tile.y - s.x / tile.x);
-  vec2 sh = texture(shore, w / size).rg; float d = -sh.r, pond = smoothstep(.35, .65, sh.g);
-  if (d < -1.2) discard;
-  vec4 c = vec4(0.);
-  // Slopes of three wave trains that cross each other at different speeds; never the same picture twice.
-  vec2 q = w * .11, n = G(q * 1.0 + vec2(t * .011, t * .007)) + .8 * G(q * 2.3 + vec2(-t * .017, t * .012)) + .55 * G(q * 5.1 + vec2(t * .031, -t * .024));
-  float h = N(q * 1.4 + n * .05 + vec2(t * .009, -t * .006));
-  if (pond > .5) {
-    float edge = smoothstep(-.03, .05, d); if (edge <= 0.) discard;
-    float z = smoothstep(.2, 2.7, d);
-    vec3 body = mix(vec3(.30, .35, .23), vec3(.11, .30, .33), smoothstep(.0, 1.3, d)); body = mix(body, vec3(.040, .200, .285), z);
-    // A pond is a mirror first: the sky's own soft light, brighter away from the viewer, with slow cloud shapes; the ripples only bend it.
-    vec2 lap = n * smoothstep(.35, .75, N(w * .05 + vec2(t * .010, -t * .007)));                 // cat's-paws: patches of breeze, still water between
-    vec2 k = vec2(s.x * .00030, s.y * .00075) + lap * .012 + vec2(t * .0016, t * .0004);
-    float cloud = smoothstep(.46, .74, N(k) * .72 + N(k * 2.3 + .3) * .28), up = mix(1. - uv.y, .5, calm);
-    vec3 sky = mix(mix(vec3(.20, .43, .60), vec3(.36, .60, .72), up), vec3(.86, .91, .90), cloud * .80);
-    float fres = mix(.10, .46, z) * mix(.80, 1.15, up) * mix(.6, 1., day); vec3 col = mix(body, sky * mix(.40, 1., day), fres);
-    float a = mix(.34, .95, smoothstep(.0, 1.6, d));
-    if (hasRefl > .5) { vec4 r = texture(refl, uv + lap * vec2(.007, .016) * smoothstep(0., .8, d) + vec2(sin(s.y * .22 + t * 1.3) * .0009, 0.)); float ra = r.a * .74 * smoothstep(.0, .30, d); col = mix(col, r.rgb / max(r.a, .001) * .50 + vec3(.0, .04, .055), ra); a = max(a, ra); }
-    // Ripples: fine level lines that come and go with the breeze.
-    vec2 e1 = vec2(s.x * .0030 + t * .0032, s.y * .0230 - t * .0040) + n * .012, e2 = vec2(s.x * .0043 - t * .0027, s.y * .0310 + t * .0030);
-    float breeze = smoothstep(.44, .66, N(w * .042 + vec2(t * .012, -t * .006))), line = N(e1) * .5 + N(e2) * .5, rip = smoothstep(.565, .635, line) * breeze * smoothstep(.3, 1.3, d), dip = smoothstep(.44, .36, line) * breeze * smoothstep(.3, 1.3, d);
-    col += mix(vec3(.10, .15, .21), vec3(.13, .17, .165), day) * rip; col *= 1. - dip * .16;
-    float spark = smoothstep(.66, .70, line) * breeze * smoothstep(.56, .70, N(vec2(s.x * .012 + t * .020, s.y * .04))) * z; col += mix(vec3(.55, .72, .95) * .55, vec3(1., .98, .88) * .8, day) * spark;
-    float rim = smoothstep(.00, .04, d) * smoothstep(.13, .06, d) * smoothstep(.42, .62, N(q * 6. + t * .008)); col = mix(col, vec3(.84, .90, .80), rim * .22); a = max(a, rim * .25);
-    col *= 1. - .34 * smoothstep(.34, .02, d);
-    c = vec4(col * a, a) * edge;
-  } else {
-    float slow = N(w * .035 + 7.) * 9., beat = t * .52 + slow, reach = .16 + .26 * sin(beat) + .07 * sin(beat * 2.3 + 1.);      // how far the swash has run up the sand
-    float lace = N(w * .55 + n * .10 + vec2(0., t * .010)), fine = N(w * 1.5 - n * .06 - t * .014), e = d + reach + (lace - .5) * .34;
-    // Sand the last wave left wet: dark, with a sheen where it thins.
-    float wet = smoothstep(-.62, -.22, d + (lace - .5) * .3) * (1. - smoothstep(.0, .05, e)); c = vec4(vec3(.20, .15, .09) * .34, .34) * wet;
-    if (e > 0.) {
-      float z = smoothstep(.1, 3.4, d), far = smoothstep(3., 11., d);
-      vec3 body = mix(vec3(.50, .76, .66), vec3(.13, .52, .60), smoothstep(.0, 1.7, d)); body = mix(body, vec3(.055, .33, .48), z); body = mix(body, vec3(.035, .205, .33), far);
-      // Long swell runs obliquely to the shore, broken by noise into short crests.
-      float sp = dot(w, vec2(.80, .62)) * 2.1 + t * .85 + (N(w * .13 + 2.) - .5) * 7. + (fine - .5) * .9, sw = sin(sp), crest = smoothstep(.80, 1., sw) * smoothstep(.48, .64, N(w * vec2(.10, .17) + vec2(t * .008, 3.)));
-      vec3 col = body * (1. + sw * .055 * smoothstep(.5, 3., d)) + n.y * .11 * vec3(.55, .85, .9); col += vec3(.13, .22, .22) * crest * .62 * mix(.45, 1., day);
-      float caus = pow(1. - abs(N(w * .62 + n * .12 + t * .008) - N(w * .66 - n * .10 - t * .010)) * 2.4, 9.); col += vec3(.20, .22, .14) * max(0., caus) * smoothstep(1.9, .3, d) * day * .55;
-      float a = mix(.30, .97, smoothstep(.0, 2.2, d));
-      // Breakers: fronts that steepen and close in on the beach, crisp ahead and dissolving into lace behind.
-      float ph = d * .62 + t * .20 + slow * .13 + (N(w * .12) - .5) * .85, f = fract(ph), id = floor(ph), strength = .45 + .55 * fract(sin(id * 12.98) * 43758.5);
-      float zone = smoothstep(3.6, 1.6, d) * smoothstep(.0, .35, d), front = smoothstep(.0, .035, f) * smoothstep(.10 + .10 * zone, .045, f), trail = smoothstep(.02, .10, f) * smoothstep(.62, .10, f) * smoothstep(.50, .66, lace * .55 + fine * .45);
-      float foam = zone * strength * max(front * smoothstep(.34, .50, fine * .4 + lace * .6), trail * .75);
-      // The swash: a white lobed edge and torn lace that thins out behind it.
-      float lip = smoothstep(.0, .02, e) * smoothstep(.11, .04, e), sheet = smoothstep(.75, .05, e) * smoothstep(.47, .60, lace * .5 + fine * .5); foam = max(foam, max(lip * .95, sheet * .70));
-      float cap = smoothstep(.72, .80, N(w * .21 + vec2(t * .010, -t * .006))) * crest * smoothstep(3., 6., d); foam = max(foam, cap * .42);
-      col = mix(col, vec3(.95, .975, .95) * mix(.55, 1., day), foam); a = max(a, foam);
-      float spark = smoothstep(.42, .54, n.x + n.y * .8) * smoothstep(.52, .72, h) * smoothstep(.8, 2., d); col += mix(vec3(.55, .72, .95) * .5, vec3(1., .97, .86) * .6, day) * spark;
-      float edge = smoothstep(.0, .03, e); vec4 water = vec4(col * a, a) * edge; c = water + c * (1. - water.a);
-    }
+float D(vec2 p) { return texture(shore, p / size).r; }
+vec2 world(vec2 s) { return vec2(s.x / tile.x + s.y / tile.y, s.y / tile.y - s.x / tile.x); }
+float web(vec2 p, vec2 q) { return pow(max(0., 1. - abs(N(p) - N(q)) * 3.), 3.); }      // thin bright cells: torn foam, light on the sea bed
+
+vec4 pondWater(vec2 s, vec2 w, float d) {
+  float edge = smoothstep(-.03, .05, d); if (edge <= 0.) return vec4(0.);
+  float z = smoothstep(.15, 2.6, d);
+  // Peat and weed below, the sky lying on top: a small water is as dark as its bed and as bright as what it mirrors.
+  vec3 body = mix(vec3(.33, .33, .19), vec3(.13, .25, .20), smoothstep(.0, 1.1, d)); body = mix(body, vec3(.050, .150, .165), z);
+  vec2 n = G(w * .11 + vec2(t * .011, t * .007)) + .8 * G(w * .25 + vec2(-t * .017, t * .012));
+  // The breeze: everywhere a little, in broad soft-edged paws more. The ripples are level lines, close together far up the screen.
+  float paw = smoothstep(.34, .72, N(w * .016 + vec2(t * .006, -t * .004)) * .7 + N(w * .045 + vec2(-t * .005, t * .006)) * .3), breeze = mix(.22, 1., paw) * mix(.7, 1., 1. - calm);
+  vec2 lap = n * breeze;
+  vec2 k = vec2(s.x * .00022, s.y * .00052) + lap * .010 + vec2(t * .0013, t * .0004);
+  float cloud = smoothstep(.40, .78, N(k) * .75 + N(k * 2.1 + .3) * .25), up = mix(1. - uv.y, .5, calm);
+  vec3 sky = mix(mix(vec3(.24, .46, .56), vec3(.42, .63, .70), up), vec3(.84, .89, .86), cloud * .62);
+  float fres = mix(.10, .46, z) * mix(.84, 1.12, up) * mix(.6, 1., day); vec3 col = mix(body, sky * mix(.40, 1., day), fres);
+  float a = mix(.30, .96, smoothstep(.0, 1.5, d));
+  // What stands on the far bank hangs mirrored from the waterline, smeared downward and cut by the ripples.
+  float h = 15. + 17. * N(vec2(s.x * .0105, 3.)) + 9. * N(vec2(s.x * .047, 9.)), wob = (lap.x * 26. + sin(s.y * .42 + t * 1.1 + s.x * .02) * 1.2) * smoothstep(.0, .7, d);
+  float turf = smoothstep(-.14, .10, D(world(s + vec2(wob, -h)))) * smoothstep(-.01, .10, d); vec3 bank = vec3(.085, .150, .070) * mix(.45, 1., day);
+  col = mix(col, bank, turf * .62); a = max(a, turf * .60);
+  if (hasRefl > .5) {
+    vec4 r = vec4(0.); float far = smoothstep(.0, 2., d); for (int i = 0; i < 5; i++) { float q = float(i) - 2.; r += texture(refl, uv + vec2(lap.x * .010 + q * lap.y * .006, lap.y * .010 + q * mix(.0012, .0052, far))); } r *= .2;
+    float cut = 1. - .45 * smoothstep(.50, .66, N(vec2(s.x * .0032 + t * .003, s.y * .034 - t * .004))) * breeze, ra = r.a * .80 * smoothstep(.0, .12, d) * mix(1., .55, far) * cut; col = mix(col, r.rgb / max(r.a, .001) * .46 + vec3(.0, .025, .035), ra); a = max(a, ra);
   }
-  o = c;
+  vec2 e1 = vec2(s.x * .0030 + t * .0032, s.y * .0230 - t * .0040) + n * .012, e2 = vec2(s.x * .0047 - t * .0027, s.y * .0330 + t * .0030);
+  float line = N(e1) * .5 + N(e2) * .5, off = smoothstep(.15, 1.0, d), rip = smoothstep(.52, .66, line) * breeze * off, dip = smoothstep(.48, .36, line) * breeze * off;
+  col += sky * mix(.35, 1., day) * rip * .20; col *= 1. - dip * .20;
+  float spark = smoothstep(.655, .70, line) * paw * smoothstep(.58, .72, N(vec2(s.x * .012 + t * .020, s.y * .04))) * z; col += mix(vec3(.55, .72, .95) * .5, vec3(1., .98, .88) * .62, day) * spark;
+  float rim = smoothstep(.00, .03, d) * smoothstep(.10, .05, d) * smoothstep(.46, .66, N(w * .7 + t * .008)); col = mix(col, vec3(.80, .86, .78), rim * .20); a = max(a, rim * .22);
+  col *= 1. - .30 * smoothstep(.30, .02, d);
+  return vec4(col * a, a) * edge;
+}
+
+vec4 seaWater(vec2 s, vec2 w, float d) {
+  // The point of the shore this water is heading for. Whatever belongs to one wave is looked up there, so it keeps its shape on the way in.
+  vec2 g = vec2(D(w + vec2(1.7, 0.)) - D(w - vec2(1.7, 0.)), D(w + vec2(0., 1.7)) - D(w - vec2(0., 1.7))) / 3.4; g /= max(.55, length(g)); vec2 foot = w + g * clamp(d, -1., 5.);
+  float along = N(foot * .011) * 3.2, beat = t * .150, fine = N(w * 1.5), lace = web(w * .150 + vec2(t * .0020, 0.), w * .163 + vec2(.3, t * .0024)), lace2 = web(w * .40 + .4, w * .43 - vec2(0., t * .003));
+  // Swash: the wave that has just arrived runs up in long lobes, quickly, and drains back slowly.
+  float ph0 = beat + along, cyc = fract(ph0), id0 = floor(ph0), run = cyc < .24 ? 1. - pow(1. - cyc / .24, 2.4) : pow(1. - (cyc - .24) / .76, 1.35);
+  float hi = .20 + .78 * smoothstep(.28, .72, N(foot * .034 + id0 * vec2(.37, .61))), was = .20 + .78 * smoothstep(.28, .72, N(foot * .034 + (id0 - 1.) * vec2(.37, .61)));
+  float reach = -.08 + hi * run, e = d + reach + (fine - .5) * .035;
+  // Sand the waves have left wet: dark, and glossy enough near the water to hold the sky.
+  float left = max(cyc > .24 ? smoothstep(.0, .12, d - .08 + hi) * (1. - .50 * (cyc - .24) / .76) : 0., smoothstep(.0, .12, d - .08 + was) * .50 * (1. - cyc)), gloss = smoothstep(.42, .0, -e) * left;
+  vec3 sand = mix(vec3(.30, .215, .125), vec3(.66, .76, .80) * mix(.35, 1., day), gloss * (.34 + .22 * N(w * .22 + 4.))); float sa = left * .50; vec4 c = vec4(sand * sa, sa);
+  if (e <= 0.) return c;
+  vec2 q = w * .11, n = G(q + vec2(t * .011, t * .007)) + .8 * G(q * 2.3 + vec2(-t * .017, t * .012)) + .5 * G(q * 5.1 + vec2(t * .031, -t * .024));
+  float broad = N(w * .0075 + vec2(t * .0008, -t * .0005)) - .5, z = smoothstep(.1, 3.2, d), far = smoothstep(3., 11., d + broad * 5.);
+  vec3 body = mix(vec3(.50, .75, .66), vec3(.12, .52, .58), smoothstep(.0, 1.6, d)); body = mix(body, vec3(.050, .335, .465), z); body = mix(body, vec3(.030, .200, .325), far); body *= 1. + broad * .55 * z;
+  // Swell: long ridges that turn toward the coast as they near it, light on the side that faces the sky, higher in sets.
+  float bend = t * .62 + (N(w * .010 + 2.) - .5) * 7. + (N(w * .045) - .5) * 1.8, open = smoothstep(7., 12., d), sw = mix(sin(d * 1.25 + bend), sin(dot(w, vec2(.48, 1.10)) + bend), open), set = smoothstep(.30, .70, N(w * .0095 + vec2(t * .002, 5.))) * smoothstep(1.6, 4.5, d);
+  vec3 col = body * (1. + sw * .21 * mix(.35, 1., set)) + n.y * .085 * vec3(.55, .85, .9) * mix(.5, 1., day);
+  col += vec3(.10, .20, .21) * pow(max(0., sw), 6.) * set * .55 * mix(.45, 1., day);
+  float caus = web(w * .62 + n * .12 + t * .008, w * .66 - n * .10 - t * .010); col += vec3(.20, .22, .14) * caus * smoothstep(1.7, .3, d) * day * .22;
+  float a = mix(.26, .97, smoothstep(.0, 2.0, d));
+  // Breakers. q runs from -.25 just ahead of a front to .75 behind it; id names the wave. Ahead lies its dark face, on the front the lit
+  // lip, and foam only behind, where the wave has spilled, left lying on the water to thin into lace.
+  float ph = d * .40 + ph0, id = floor(ph + .25), f = ph - id + (N(foot * .040 + id * vec2(.23, .47)) - .5) * .30 + (N(foot * .20 + id * .31) - .5) * .06;
+  float spill = smoothstep(.30, .60, N(foot * .024 + id * vec2(.41, .17))), begin = 1.1 + 1.9 * spill, broke = smoothstep(begin + .25, begin - .55, d), high = smoothstep(4.6, 2.2, d) * smoothstep(-.05, .45, d) * (.45 + .55 * spill);
+  float face = smoothstep(-.17, -.015, f) * smoothstep(.012, -.012, f) * high; col = mix(col, vec3(.045, .37, .43) * mix(.4, 1., day), face * .62); a = max(a, face * .80);
+  float lip = smoothstep(-.012, .004, f) * smoothstep(.050, .010, f) * high; col += vec3(.20, .34, .30) * lip * .75 * mix(.4, 1., day);
+  float wide = mix(.035, .20, broke * spill) * (.6 + .8 * N(foot * .11 + id * .13)), roll = smoothstep(-.010, .008, f) * smoothstep(wide, wide * .25, f + (fine - .5) * .09) * broke * (.60 + .40 * spill);
+  float age = clamp(f / .62, 0., 1.), trail = f > .0 ? broke * pow(1. - age, 1.15) * (.40 + .60 * spill) : 0., foam = max(roll * (.80 + .20 * fine), smoothstep(1. - trail * .98, 1.28 - trail * .72, lace * .72 + lace2 * .34 + (fine - .5) * .2) * .86);
+  foam *= smoothstep(-.02, .16, d + reach);
+  // The swash carries the same foam up the sand: one bright smooth lip, a torn sheet behind it.
+  float fresh = 1. - smoothstep(.30, 1., cyc), thick = .030 + .075 * N(foot * .13 + id0 * .19), front = smoothstep(.0, .018, e) * smoothstep(thick * 1.7, thick * .7, e) * mix(.35, 1., fresh);
+  float sheet = smoothstep(.95, .05, e) * mix(.20, .92, fresh) * smoothstep(1.4, .5, d); foam = max(foam, max(front * .96, smoothstep(1. - sheet, 1.26 - sheet * .70, lace * .62 + lace2 * .46 + (fine - .5) * .18) * .84));
+  float cap = smoothstep(.80, .97, sw) * smoothstep(.62, .74, N(w * vec2(.070, .055) + vec2(t * .003, -t * .002))) * set * smoothstep(4., 6.5, d) * smoothstep(.35, .70, lace + fine * .5); foam = max(foam, cap * .42);
+  col = mix(col, vec3(.955, .975, .955) * mix(.55, 1., day), foam); a = max(a, foam);
+  float spark = smoothstep(.44, .56, n.x + n.y * .8) * smoothstep(.50, .74, N(w * .05 + vec2(t * .008, 0.))) * smoothstep(.9, 2.4, d) * (1. - foam); col += mix(vec3(.55, .72, .95) * .5, vec3(1., .97, .86) * .55, day) * spark;
+  float edge = smoothstep(.0, .025, e); vec4 water = vec4(col * a, a) * edge; return water + c * (1. - water.a);
+}
+
+void main() {
+  vec2 s = uv * view + cam, w = world(s), sh = texture(shore, w / size).rg; float d = -sh.r;
+  if (d < -1.2) discard;
+  o = sh.g > .5 ? pondWater(s, w, d) : seaWater(s, w, d);
 }`;
   let cv = null, gl = null, prog = null, U = null, failed = false, nzTex, shoreTex, reflTex, software = false, shoreOf = null, rc = null, rg = null;
   function init() {
@@ -107,7 +131,7 @@ void main() {
     if (E.mirror?.length) {
       const m = .4, W = Math.ceil(E.VW * m), H = Math.ceil(E.VH * m); if (!rc) { rc = document.createElement('canvas'); rg = rc.getContext('2d'); } if (rc.width !== W || rc.height !== H) { rc.width = W; rc.height = H; }
       rg.setTransform(m, 0, 0, m, 0, 0); rg.clearRect(0, 0, E.VW, E.VH);
-      for (const o of E.mirror) { const [sx, sy] = E.w2s(o.x, o.y), f = o.flat; if (sx + f.x > E.VW || sx + f.x + f.w < 0 || sy > E.VH + 40 || sy - f.y < 0) continue; has = 1; rg.save(); rg.translate(sx, sy); rg.scale(1, -.82); rg.drawImage(f.c, f.x, f.y, f.w, f.h); rg.restore(); }
+      for (const o of E.mirror) { const [sx, sy] = E.w2s(o.x, o.y), f = o.flat; if (sx + f.x > E.VW || sx + f.x + f.w < 0 || sy > E.VH + 40 || sy - f.y < 0) continue; has = 1; rg.save(); rg.translate(sx, sy); rg.scale(o.flip ? -1 : 1, -.82); rg.drawImage(f.c, f.x, f.y, f.w, f.h); rg.restore(); }
       if (has) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, reflTex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, rc); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); }
     }
     gl.uniform2f(U.view, E.VW, E.VH); gl.uniform2f(U.cam, E.cam[0], E.cam[1]); gl.uniform2f(U.tile, E.TW, E.TH); gl.uniform1f(U.t, E.t % 5000); gl.uniform1f(U.size, E.size); gl.uniform1f(U.day, E.day); gl.uniform1f(U.hasRefl, has); gl.uniform1f(U.calm, 0);

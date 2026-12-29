@@ -851,11 +851,12 @@
   }
   const stillWater = () => !window.Water?.moving(!!window.Prefs?.lowGraphics || reducedMotion(), Landscape.tier);
   // Painted ground (landscape.js): it owns this zone's land and its coast; border walls and a neighbour's floor keep their own tiles.
+  const REACH = []; for (let b = -5; b <= 5; b++) for (let a = -5; a <= 5; a++) if (a * a + b * b < 28) REACH.push([a, b]);
   function* landSteps(g, G, ch) {
-    const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (px, py, e) => { g.moveTo(px, py - e); g.lineTo(px + TW / 2 + e * 2, py + TH / 2); g.lineTo(px, py + TH + e); g.lineTo(px - TW / 2 - e * 2, py + TH / 2); g.closePath(); };
+    const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (q, px, py, e) => { q.moveTo(px, py - e); q.lineTo(px + TW / 2 + e * 2, py + TH / 2); q.lineTo(px, py + TH + e); q.lineTo(px - TW / 2 - e * 2, py + TH / 2); q.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
     let E = null, fringe = null; if (cells.some(c => c[5])) {
-      g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(c[3], c[4], .8); g.clip(); }
+      g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(g, c[3], c[4], .8); g.clip(); }
       yield* Landscape.steps(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S, from, part) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale, from, part) : null, blend: borderBlend, paved: (x, y) => { const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1; } }); g.restore();
     }
     const before = stand_in; stand_in = new Set(); for (const [x, y, i, px, py, own] of cells) {
@@ -864,12 +865,12 @@
       if (map.edge?.[i] && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1))) outsideTile(g, px, py, map.edge[i], x, y, map.tone[i], ((x + y) & 1) ? 1.4 : -1.4, false, map.edgeDist[i]);
     }
     if (stand_in.size) ch.standIn = [...stand_in]; stand_in = before; yield;
-    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city, town = hub ? cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && c[0] + .5 >= hub.x0 && c[0] + .5 <= hub.x1 && c[1] + .5 >= hub.y0 && c[1] + .5 <= hub.y1) : []; if (town.length) Landscape.pave(g, G, E, town.map(c => [c[3], c[4]]), hub);
+    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city, town = hub ? cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && c[0] + .5 >= hub.x0 && c[0] + .5 <= hub.x1 && c[1] + .5 >= hub.y0 && c[1] + .5 <= hub.y1) : []; if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => o.x > hub.x0 && o.x < hub.x1 && o.y > hub.y0 && o.y < hub.y1 && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub);
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
-    if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
+    if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && REACH.some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
       fringe = document.createElement('canvas'); fringe.width = Math.ceil(G.w * chunkScale); fringe.height = Math.ceil(G.h * chunkScale); const f = fringe.getContext('2d'); f.scale(chunkScale, chunkScale);
-      f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: () => false, fringe: true });
-      f.globalCompositeOperation = 'destination-out'; f.beginPath(); for (const c of cells) if (map.floor[c[2]]) tile(c[3], c[4], 0); f.fill();
+      f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(f, c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: () => false, fringe: true });
+      f.globalCompositeOperation = 'destination-out'; f.beginPath(); for (const c of cells) if (map.floor[c[2]]) tile(f, c[3], c[4], 0); f.fill();
     }
     ch.fringe = fringe;
   }
@@ -890,12 +891,13 @@
   function mirrorOf(S) {
     let m = mirrors.get(S); if (m) return m; m = [];
     if (S.ponds) for (const o of objects) { const p = plantOf(o, spriteSet()); if (!p || !Landscape.pondAt(S, o.x, o.y)) continue; const d = Landscape.sdAt(S, o.x, o.y); if (d < 4) m.push({ x: o.x, y: o.y, get flat() { return Flora.flat(Flora.plant(p, plantV(o))); } }); }
+    if (S.ponds) for (const r of Landscape.waterside(S, zdef.fishingSpots).reeds) m.push({ x: r.x, y: r.y, flip: r.flip, get flat() { return Flora.sprig('reeds', r.v); } });
     mirrors.set(S, m); return m;
   }
   // Fallen leaves lie under the trees that turn early: the ground painter asks per tile.
   const litters = new WeakMap();
   function litterAt(x, y) {
-    let litterMap = litters.get(objects); if (!litterMap) { litters.set(objects, litterMap = new Map()); for (const o of objects) if (plantOf(o, spriteSet()) === 'maple') for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const k = (Math.floor(o.y) + j) * MAP + Math.floor(o.x) + i; if (!litterMap.has(k)) litterMap.set(k, []); litterMap.get(k).push({ x: o.x, y: o.y, pal: ['#c4662c', '#dd8536', '#a24a25', '#8a4a2a', '#e0a04a'] }); } }
+    let litterMap = litters.get(objects); if (!litterMap) { litters.set(objects, litterMap = new Map()); for (const o of objects) if (plantOf(o, spriteSet()) === 'maple') for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const k = (Math.floor(o.y) + j) * MAP + Math.floor(o.x) + i; if (!litterMap.has(k)) litterMap.set(k, []); litterMap.get(k).push({ x: o.x, y: o.y, pal: ['#6b4634', '#7d5540', '#5a3a30'] }); } }
     return litterMap.get(y * MAP + x) || [];
   }
   let warmed = null;
@@ -905,7 +907,7 @@
   function drawCloudShade(g, t) {
     if (!landscaped() || window.Prefs?.lowGraphics || Landscape.tier > 1) return; const day = 1 - (window.DayNight?.nightMix || 0); if (day < .1) return;
     if (!cloudCv) { const S = 256; cloudCv = document.createElement('canvas'); cloudCv.width = cloudCv.height = S; const q = cloudCv.getContext('2d'), d = q.createImageData(S, S), T = Landscape.noiseTable; for (let i = 0; i < S * S; i++) { const X = i % S, Y = i / S | 0, wa = T[((Y + 70) % S) * S + (X + 40) % S] - .5, wb = T[((Y + 150) % S) * S + (X + 90) % S] - .5, v = Math.max(0, Math.min(1, (T[(((Y + wb * 90 | 0) + S) % S) * S + ((X + wa * 90 | 0) + S) % S] * .7 + T[((Y * 2) % S) * S + (X * 2) % S] * .3 - .49) / .20)); d.data[i * 4] = 14; d.data[i * 4 + 1] = 34; d.data[i * 4 + 2] = 58; d.data[i * 4 + 3] = v * v * (3 - 2 * v) * 255; } q.putImageData(d, 0, 0); }
-    const [cx, cy] = camS(), W = 5200, H = 2600, u = reducedMotion() ? 0 : t, ox = -(((cx - u * 26) % W) + W) % W, oy = -(((cy - u * 12) % H) + H) % H; g.save(); g.globalAlpha = .20 * day; g.imageSmoothingEnabled = true;
+    const [cx, cy] = camS(), W = 8200, H = 4100, u = reducedMotion() ? 0 : t, ox = -(((cx - u * 26) % W) + W) % W, oy = -(((cy - u * 12) % H) + H) % H; g.save(); g.globalAlpha = .17 * day; g.imageSmoothingEnabled = true;
     for (let y = oy; y < VH; y += H) for (let x = ox; x < VW; x += W) if (x + W > 0 && y + H > 0) g.drawImage(cloudCv, x, y, W, H); g.restore();
   }
   const landscaped = () => !!window.Landscape?.paints(zdef);
@@ -5342,7 +5344,7 @@
         const o = it.o;
         if (it.grown) {
           const [kind, size] = it.grown, calm = reducedMotion() || !!window.Prefs?.lowGraphics; if (kind === 'stone') Flora.drawStone(g, size, plantV(o) + (o.v || 0) % 2 * 4, it.sx, it.sy + 3, !(map.gk && [1, 2, 6].includes(map.gk[(o.y | 0) * MAP + (o.x | 0)])));
-          else Flora.drawSprig(g, kind, kind === 'reeds' ? o.v : Math.floor(hash2(o.x * 5 | 0, o.y * 3 | 0, 7) * 12), o, it.sx, it.sy, t, calm, o.flip); continue;
+          else Flora.drawSprig(g, kind, kind === 'reeds' ? o.v : Math.floor(hash2(o.x * 5 | 0, o.y * 3 | 0, 7) * 12), o, it.sx, it.sy, t, calm, o.flip ?? hash2(o.x * 2 | 0, o.y * 7 | 0, 5) < .5); continue;
         }
         if (it.plant) {
           const f = Flora.plant(it.plant, plantV(o)), z = plantSize(o), b = f.box, tall = !f.S.bush, over = tall && it.d > hd && hsx > it.sx + b[0] * z && hsx < it.sx + b[2] * z && hsy > it.sy + b[1] * z && hsy - 110 < it.sy + b[3] * z - 20;
