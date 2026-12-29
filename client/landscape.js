@@ -49,6 +49,8 @@
       for (const o of discs) { const R = o.r + 6, x0 = clamp(Math.floor((o.x - R) * SD), 0, n - 1), x1 = clamp(Math.ceil((o.x + R) * SD), 0, n - 1), y0 = clamp(Math.floor((o.y - R) * SD), 0, n - 1), y1 = clamp(Math.ceil((o.y + R) * SD), 0, n - 1);
         for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * n + x, d = Math.hypot((x + .5) / SD - o.x, (y + .5) / SD - o.y) - o.r * 1.02, q = P[i], h = Math.max(0, K - Math.abs(q - d)) / K; P[i] = Math.min(q, d) - h * h * K * .22; } }
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = y * n + x; if (P[i] > 20) continue; const d = P[i] + (noise(x / SD * .3, y / SD * .3 + 5) - .5) * .7; if (d < sd[i]) { sd[i] = d; } if (P[i] < 5) pond[i] = 1; }
+      // Melted discs know the bank but not the depth: inside, depth is the true distance to the bank.
+      const dry = new Uint8Array(n * n); for (let i = 0; i < dry.length; i++) dry[i] = pond[i] && sd[i] < 0 ? 0 : 1; const far = edt(dry, n); for (let i = 0; i < dry.length; i++) if (!dry[i]) { const D = Math.sqrt(far[i]) / SD; sd[i] = -(D < .5 ? Math.min(D, -sd[i]) : D < 1.2 ? lerp(Math.min(D, -sd[i]), D, (D - .5) / .7) : D); }
     }
     s = { n, sd, pond, sea, ponds: discs.length > 0, any: sea || discs.length > 0, objects }; shores.set(map, s); return s;
   }
@@ -139,6 +141,7 @@
       const ox = -(((G.ox % 512) + 512) % 512), oy = -(((G.oy % 512) + 512) % 512); q.setTransform(scale, 0, 0, scale, 0, 0); for (let yy = oy; yy < G.h; yy += 512) for (let xx = ox; xx < G.w; xx += 512) q.drawImage(bc, xx, yy, 512, 512);
       q.globalCompositeOperation = 'destination-in'; q.imageSmoothingEnabled = true; q.drawImage(mask, 0, 0, w * Q, h * Q); g.drawImage(layer, 0, 0, lw / scale, lh / scale);
     }
+    if (E.still && !E.fringe && S.any) { let wet = false; for (let i = 1; i < info.length && !wet; i += 14) wet = info[i] < 1 && img.data[(i - 1) * 2 + 3] > 0; if (wet) E.still(g, S); }
     g.restore(); if (E.fringe) return;
     E.shoreline = S; plant(g, G, E, { D, info, w, h, Q });
   }
@@ -192,7 +195,7 @@
       g.fillStyle = css(shade(c, .70)); g.beginPath(); for (const q of B) if (q[3] < .55) blade(g, q[0], py + 1, q[1], q[2]); g.fill();
       g.fillStyle = css([Math.min(255, c[0] * 1.16 + 6), Math.min(255, c[1] * 1.13 + 6), c[2] * 1.02]); g.beginPath(); for (const q of B) if (q[3] >= .55) blade(g, q[0], py + 1, q[1] * .92, q[2]); g.fill();
     }
-    for (const [px, py, a, col, z] of leaves) { g.fillStyle = 'rgba(24,36,20,.28)'; g.beginPath(); g.ellipse(px + .8, py + .9, z, z * .5, a, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); Flora.leafAt(g, px, py, z * 2.1, a); g.fill(); }
+    for (const [px, py, a, col, z] of leaves) { if (F.info[(clamp(py / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)) * 2 + 1] < .32) continue; g.fillStyle = 'rgba(24,36,20,.28)'; g.beginPath(); g.ellipse(px + .8, py + .9, z, z * .5, a, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); Flora.leafAt(g, px, py, z * 2.1, a); g.fill(); }
     for (const [px, py, h, kind, k] of blossoms) { const [a, b] = FLOWERS[kind], y = py - h * .8; g.strokeStyle = 'rgba(58,96,42,.9)'; g.lineWidth = 1; g.beginPath(); g.moveTo(px, py); g.lineTo(px + 1, y); g.stroke(); g.fillStyle = 'rgba(40,60,30,.35)'; g.beginPath(); g.ellipse(px + 1.6, y + 1.3, 2.7, 1.9, 0, 0, TAU); g.fill(); g.fillStyle = a; g.beginPath(); for (let p = 0; p < 5; p++) { const t = p / 5 * TAU + k; g.moveTo(px + 1 + Math.cos(t) * 1.7 + 1.2, y + Math.sin(t) * 1.2); g.arc(px + 1 + Math.cos(t) * 1.7, y + Math.sin(t) * 1.2, 1.2, 0, TAU); } g.fill(); g.fillStyle = b; g.beginPath(); g.arc(px + 1, y, .95, 0, TAU); g.fill(); }
   }
   function blade(g, x, y, h, lean) { g.moveTo(x - .8, y); g.quadraticCurveTo(x - .3 + lean * .2, y - h * .6, x + lean, y - h); g.quadraticCurveTo(x + .9 + lean * .2, y - h * .5, x + .9, y); }
@@ -213,5 +216,11 @@
       if (p.n) { for (const [n, r, col, up] of [[8, 5.4, '#d98fb4', 1.5], [8, 4.6, '#f6d3e2', 2.6], [5, 2.8, '#fff4f6', 4]]) { g.fillStyle = col; g.beginPath(); for (let i = 0; i < n; i++) { const b = i / n * TAU + up; const X = sx2 + Math.cos(b) * r * .6, Y = sy - up + Math.sin(b) * r * .34; g.moveTo(X + 2.4, Y); g.ellipse(X, Y, 2.4, 1.3, b * .5, 0, TAU); } g.fill(); } g.fillStyle = '#f0c14c'; g.beginPath(); g.ellipse(sx2, sy - 4.4, 1.5, 1, 0, 0, TAU); g.fill(); } }
   }
 
-  window.Landscape = { look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, paints: z => z?.theme === 'meadow' && !!z.shapeFloor };
+  // How much of the living part this machine can carry: 0 all, 1 coarser water, 2 painted water and no clouds, 3 trees stand still too.
+  // Judged from the time between frames over two seconds; it only ever steps down, and starts over in a new zone.
+  let tier = 0, last = 0, slow = 0, seen = 0;
+  function pace(now, allowed = 26) { const d = now - last; last = now; if (d <= 0 || d > 400) return tier; seen++; if (d > allowed) slow++; if (seen >= 120) { if (slow > 78 && tier < 3) tier++; seen = slow = 0; } return tier; }
+  function repace() { tier = 0; seen = slow = 0; }
+
+  window.Landscape = { pace, repace, get tier() { return tier; }, set tier(v) { tier = v; }, look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, paints: z => z?.theme === 'meadow' && !!z.shapeFloor };
 })();

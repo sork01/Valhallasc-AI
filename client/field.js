@@ -477,8 +477,9 @@
   }
   // A chunk drawn before a seam neighbour's context existed holds a generic stand-in for the ground beyond the line. Seen as a neighbour from across the line, such a chunk
   // would paint the stand-in over the real ground, so the ground would change when you cross: a chunk is stale once any zone it stood in for has its context.
-  const staleChunk = ch => ch.standIn && ch.standIn.some(nb => ctxs.has(nb));
+  const staleChunk = ch => ch.standIn && ch.standIn.some(nb => ctxs.has(nb)) || ch.baked !== undefined && ch.baked !== stillWater();      // (or its water moves now and did not then, or the other way round)
   function setZone(z) {
+    window.Landscape?.repace();
     miniFade = null;
     { const left = ctxs.get(zone); if (left) left.usedAt = performance.now(); }     // the zone you leave is still on screen: keep its ground
     const leftZone = zone;
@@ -847,20 +848,21 @@
     if (seam) { const ns = groundSample(nz, x + Math.round(seam.shift[0]), y + Math.round(seam.shift[1])); nt = ns.tone; nd = ns.dirt; nk = ns.k; }
     return { w: Math.min(1, map.blendW[i]), css: (seam && classLook(nz.theme, nk, nt, nd, 0)) || groundOf(nz?.theme || 'ember', nt, nd, 0, seam ? (y + Math.round(seam.shift[1])) / (nz?.size || MAP) : y / MAP) };
   }
+  const stillWater = () => !window.Water?.moving(!!window.Prefs?.lowGraphics || reducedMotion(), Landscape.tier);
   // Painted ground (landscape.js): it owns this zone's land and its coast; border walls and a neighbour's floor keep their own tiles.
   function paintLand(g, G) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (px, py, e) => { g.moveTo(px, py - e); g.lineTo(px + TW / 2 + e * 2, py + TH / 2); g.lineTo(px, py + TH + e); g.lineTo(px - TW / 2 - e * 2, py + TH / 2); g.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
     let E = null, fringe = null; if (cells.some(c => c[5])) {
       g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(c[3], c[4], .8); g.clip(); }
-      Landscape.chunk(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: (x, y) => City.inside(x + .5, y + .5) }); g.restore();
+      Landscape.chunk(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale) : null, blend: borderBlend, paved: (x, y) => { const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1; } }); g.restore();
     }
     for (const [x, y, i, px, py, own] of cells) {
       if (map.nbFloor?.[i] && !ctxs.has(map.nbFloor[i] - 1)) stand_in.add(map.nbFloor[i] - 1);      // painted again once that neighbour can show its own floor
       if (own) continue;
       if (map.edge?.[i] && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1))) outsideTile(g, px, py, map.edge[i], x, y, map.tone[i], ((x + y) & 1) ? 1.4 : -1.4, false, map.edgeDist[i]);
     }
-    const town = cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && City.inside(c[0] + .5, c[1] + .5)); if (town.length) Landscape.pave(g, G, E, town.map(c => [c[3], c[4]]), (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city);
+    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city, town = hub ? cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && c[0] + .5 >= hub.x0 && c[0] + .5 <= hub.x1 && c[1] + .5 >= hub.y0 && c[1] + .5 <= hub.y1) : []; if (town.length) Landscape.pave(g, G, E, town.map(c => [c[3], c[4]]), hub);
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
     if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
       fringe = document.createElement('canvas'); fringe.width = Math.ceil(G.w * chunkScale); fringe.height = Math.ceil(G.h * chunkScale); const f = fringe.getContext('2d'); f.scale(chunkScale, chunkScale);
@@ -899,16 +901,16 @@
   // Shadows of clouds that cross the land with the wind: one soft texture, twice, at different speeds.
   let cloudCv = null;
   function drawCloudShade(g, t) {
-    if (!landscaped() || window.Prefs?.lowGraphics) return; const day = 1 - (window.DayNight?.nightMix || 0); if (day < .1) return;
+    if (!landscaped() || window.Prefs?.lowGraphics || Landscape.tier > 1) return; const day = 1 - (window.DayNight?.nightMix || 0); if (day < .1) return;
     if (!cloudCv) { const S = 256; cloudCv = document.createElement('canvas'); cloudCv.width = cloudCv.height = S; const q = cloudCv.getContext('2d'), d = q.createImageData(S, S), T = Landscape.noiseTable; for (let i = 0; i < S * S; i++) { const X = i % S, Y = i / S | 0, wa = T[((Y + 70) % S) * S + (X + 40) % S] - .5, wb = T[((Y + 150) % S) * S + (X + 90) % S] - .5, v = Math.max(0, Math.min(1, (T[(((Y + wb * 90 | 0) + S) % S) * S + ((X + wa * 90 | 0) + S) % S] * .7 + T[((Y * 2) % S) * S + (X * 2) % S] * .3 - .49) / .20)); d.data[i * 4] = 14; d.data[i * 4 + 1] = 34; d.data[i * 4 + 2] = 58; d.data[i * 4 + 3] = v * v * (3 - 2 * v) * 255; } q.putImageData(d, 0, 0); }
     const [cx, cy] = camS(), W = 5200, H = 2600, u = reducedMotion() ? 0 : t, ox = -(((cx - u * 26) % W) + W) % W, oy = -(((cy - u * 12) % H) + H) % H; g.save(); g.globalAlpha = .20 * day; g.imageSmoothingEnabled = true;
     for (let y = oy; y < VH; y += H) for (let x = ox; x < VW; x += W) if (x + W > 0 && y + H > 0) g.drawImage(cloudCv, x, y, W, H); g.restore();
   }
   const landscaped = () => !!window.Landscape?.paints(zdef);
   function drawLivingWater(g, t) {
-    waterDrawn = false; const L = landView(); if (!L) return; if (landscaped()) warmPlants();
+    waterDrawn = false; const L = landView(); if (!L) return; if (landscaped()) warmPlants(); const low = !!window.Prefs?.lowGraphics, tier = low ? 3 : Landscape.pace(performance.now());
     const S = Landscape.shore(L.map, L.MAP, L.objects, L.def.dock), [cx, cy] = camS(), [ax, ay] = L.shift, n = window.DayNight?.nightMix || 0, there = (x, y) => w2s(x - ax, y - ay);
-    waterDrawn = !!window.Water?.draw(g, { VW, VH, cam: [cx - VW / 2 - Math.round(shakeX) + (ax - ay) * TW / 2, cy - VH / 2 - Math.round(shakeY) + (ax + ay) * TH / 2], TW, TH, t: reducedMotion() ? 40 : t, px: dpr * zoom, S, size: L.MAP, s2w: (x, y) => { const p = s2w(x, y); return [p[0] + ax, p[1] + ay]; }, w2s: there, day: 1 - n * .85, low: !!window.Prefs?.lowGraphics, mirror: landscaped() ? mirrorOf(S) : null });
+    waterDrawn = !!window.Water?.draw(g, { VW, VH, cam: [cx - VW / 2 - Math.round(shakeX) + (ax - ay) * TW / 2, cy - VH / 2 - Math.round(shakeY) + (ax + ay) * TH / 2], TW, TH, t, px: dpr * zoom, S, size: L.MAP, s2w: (x, y) => { const p = s2w(x, y); return [p[0] + ax, p[1] + ay]; }, w2s: there, day: 1 - n * .85, low: stillWater(), tier, mirror: landscaped() ? mirrorOf(S) : null });
     if (S.ponds) Landscape.drawPads(g, S, L.def.fishingSpots, there, VW, VH, t, reducedMotion());
   }
   // Every plant's shadow goes into one layer first: where two crowns' shadows meet, the ground does not get twice as dark.
@@ -925,7 +927,7 @@
   function renderChunk(cx, cy) {
     const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale);
     stand_in = new Set();
-    if (window.Landscape?.paints(zdef)) { const fringe = paintLand(g, G); return { c, G, fringe, standIn: stand_in.size ? [...stand_in] : null }; }
+    if (window.Landscape?.paints(zdef)) { const fringe = paintLand(g, G); return { c, G, fringe, baked: stillWater(), standIn: stand_in.size ? [...stand_in] : null }; }
     const ember = zdef.theme === 'ember', frost = zdef.theme === 'frost', fen = zdef.theme === 'fen', city = zdef.theme === 'city' || zdef.theme === 'asterion', asterion = zdef.theme === 'asterion', vault = zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'vault' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme), wyrd = zdef.theme === 'wyrd', sky = zdef.theme === 'sky', astral = zdef.theme === 'astral', prism = zdef.theme === 'prismwaste', orrery = zdef.theme === 'orrery', moonspore = zdef.theme === 'moonspore', stormglass = zdef.theme === 'stormglass', sunward = zdef.theme === 'sunward', ribbonwild = zdef.theme === 'ribbonwild', tanglecrown = zdef.theme === 'tanglecrown', worldtree = zdef.theme === 'worldtree', heartwood = zdef.theme === 'heartwood', lapis = zdef.theme === 'lapiserg', frostwake = zdef.theme === 'frostwake', cairn = zdef.theme === 'cairnspine', yearwheel = zdef.theme === 'yearwheel', moonwell = zdef.theme === 'moonwell', deep = zdef.theme === 'deep' || zdef.theme === 'nacre';
     const arenas = vault ? (zdef.slimes || []).filter(m => BOSS_KINDS.includes(m.kind)) : [];
     for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {
@@ -5321,7 +5323,7 @@
         }
         if (it.plant) {
           const f = Flora.plant(it.plant, plantV(o)), z = plantSize(o), b = f.box, tall = !f.S.bush, over = tall && it.d > hd && hsx > it.sx + b[0] * z && hsx < it.sx + b[2] * z && hsy > it.sy + b[1] * z && hsy - 110 < it.sy + b[3] * z - 20;
-          Flora.draw(g, it.plant, plantV(o), o, it.sx, it.sy, t, { size: z, fade: over ? .45 : 1, still: reducedMotion() || !!window.Prefs?.lowGraphics }); continue;
+          Flora.draw(g, it.plant, plantV(o), o, it.sx, it.sy, t, { size: z, fade: over ? .45 : 1, still: reducedMotion() || !!window.Prefs?.lowGraphics || window.Landscape?.tier > 2 }); continue;
         }
         const oset = o.ghostSet || set;
         if (!oset[o.kind]) {
