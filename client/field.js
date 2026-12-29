@@ -921,11 +921,11 @@
   }
   // Which grown plant (flora.js) stands for a scenery object, or null when the kind has its own art.
   const PLANT = { oak_tree: 'oak', birch_tree: 'birch', willow_tree: 'willow', apple_tree: 'apple', hawthorn_bush: 'hawthorn' };
-  function plantOf(o, set) { if (!window.Flora) return null; const p = PLANT[o.kind]; if (p) return p; if (set === fenSprites) { if (o.kind === 'thicket') return 'bramble'; if (o.kind !== 'tree') return null; const k = kindOf(o); return k < .50 ? 'mirewillow' : k < .84 ? 'cypress' : null; } if (set !== sprites && !o.park) return null; return o.kind === 'tree' ? (o.v % 4 === 2 ? 'maple' : 'linden') : o.kind === 'bush' ? 'hazel' : null; }
+  function plantOf(o, set) { if (!window.Flora) return null; const p = PLANT[o.kind] || window.Scenery && painted() && (Scenery.PLANTS[o.kind] || zdef.theme === 'wyrd' && o.kind === 'tree' && 'wyrdoak'); if (p) return p; if (set === fenSprites) { if (o.kind === 'thicket') return 'bramble'; if (o.kind !== 'tree') return null; const k = kindOf(o); return k < .50 ? 'mirewillow' : k < .84 ? 'cypress' : null; } if (set !== sprites && !o.park) return null; return o.kind === 'tree' ? (o.v % 4 === 2 ? 'maple' : 'linden') : o.kind === 'bush' ? 'hazel' : null; }
   // Flowers and stones with their own drawing in flora.js: [kind, size].
   const kindOf = o => hash2(o.x * 2 | 0, o.y * 2 | 0, 61), WILD = { mooncaps: 'mooncaps', gloomstalk: 'gloomstalk', moonstone: 'moonrock', sporefern: 'sporefern', glowmoss: 'glowmoss', ew_basalt: 'columns', ew_vent: 'vent' }, SCREE = [30, 22, 38, 26, 18, 32];
   function wildOf(o, set) {      // what the painters of wilds.js draw: ['wild', 0, kind], or a sprig or stone in the colours of its land
-    if (WILD[o.kind]) return ['wild', 0, WILD[o.kind]]; const k = o.kind;
+    if (WILD[o.kind]) return ['wild', 0, WILD[o.kind]]; const k = o.kind, far = window.Scenery && (Scenery.THEMED[zdef.theme]?.[k] || Scenery.MAP[k]); if (far) return far[0] === 'stone' ? ['stone', far[1][kindOf(o) * far[1].length | 0], far[2]] : far;
     if (set === emberSprites) return k === 'tree' ? ['wild', 0, 'charred'] : k === 'bush' ? ['wild', 0, 'scorch'] : k === 'spire' ? ['wild', 0, 'obsidian'] : k === 'rock' ? ['stone', SCREE[kindOf(o) * 6 | 0], 'ash'] : null;
     if (set === fenSprites) { if (k === 'tree') return kindOf(o) >= .84 ? ['wild', 0, 'snag'] : null; if (k === 'spire') return ['wild', 0, 'ruin']; if (k === 'rock') return ['stone', SCREE[kindOf(o) * 6 | 0]]; if (k === 'bush') { const q = kindOf(o); return q < .56 ? ['reeds'] : q < .82 ? ['wild', 0, 'sedge'] : ['wild', 0, 'marshfern']; } }
     return null;
@@ -937,7 +937,7 @@
     if (!window.Flora || !def.objects || kinned.has(def.objects)) return; kinned.add(def.objects); const N = Flora.VARIANTS, cells = new Map();
     for (const o of def.objects) {
       if (def.theme === 'city' && (o.kind === 'tree' || o.kind === 'bush')) o.park = true;
-      if (!PLANT[o.kind] && !WILD[o.kind] && !['tree', 'bush', 'spire', 'thicket', 'bones'].includes(o.kind)) continue; const p = PLANT[o.kind] || (o.kind === 'tree' && o.v % 4 === 2 ? 'maple' : o.kind), cx = Math.floor(o.x / 11), cy = Math.floor(o.y / 11), score = Array.from({ length: N }, (_, i) => hash2(o.x * 3 | 0, o.y * 3 | 0, 17 + i) * .10);
+      if (!PLANT[o.kind] && !WILD[o.kind] && !window.Scenery?.MAP[o.kind] && !window.Scenery?.PLANTS[o.kind] && !['pine', 'crag', 'tree', 'bush', 'spire', 'thicket', 'bones'].includes(o.kind)) continue; const p = PLANT[o.kind] || (o.kind === 'tree' && o.v % 4 === 2 ? 'maple' : o.kind), cx = Math.floor(o.x / 11), cy = Math.floor(o.y / 11), score = Array.from({ length: N }, (_, i) => hash2(o.x * 3 | 0, o.y * 3 | 0, 17 + i) * .10);
       for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) for (const q of cells.get(p + (cy + j) * 1000 + '.' + (cx + i)) || []) score[q.pv] += 1 / (1 + (q.x - o.x) ** 2 + (q.y - o.y) ** 2) * 10;
       o.pv = score.indexOf(Math.min(...score)); o.pz = .86 + hash2(o.x | 0, o.y | 0, 29) * .32; const k = p + cy * 1000 + '.' + cx; if (!cells.has(k)) cells.set(k, []); cells.get(k).push(o);
     }
@@ -5468,7 +5468,7 @@
         if (it.grown) {
           const [kind, size] = it.grown, calm = reducedMotion() || !!window.Prefs?.lowGraphics;
           if (kind === 'wild') { const p = Wilds.get(it.grown[2], plantV(o)), z = plantSize(o), over = p.tall && it.d > hd && hsx > it.sx + (p.x + p.w * .22) * z && hsx < it.sx + (p.x + p.w * .78) * z && hsy > it.sy + (p.y + 10) * z && hsy - 110 < it.sy - 20; Wilds.draw(g, it.grown[2], plantV(o), o, it.sx, it.sy, t, { size: z, fade: over ? .45 : 1, still: calm || window.Landscape?.tier > 2 }); if (o.kind === 'ew_vent') City.animateObject(g, o, it.sx, it.sy, t); continue; }
-          if (kind === 'stone') Flora.drawStone(g, size, plantV(o) + (o.v || 0) % 2 * 4, it.sx, it.sy + 3, o.kind !== 'cairn_pebble' && it.grown[2] !== 'ash' && !(map.gk && [1, 2, 6].includes(map.gk[(o.y | 0) * MAP + (o.x | 0)])), o.kind === 'cairn_pebble' || it.grown[2] === 'ash');
+          if (kind === 'stone') Flora.drawStone(g, size, plantV(o) + (o.v || 0) % 2 * 4, it.sx, it.sy + 3, o.kind !== 'cairn_pebble' && (!it.grown[2] || it.grown[2].id === 'v') && !(map.gk && [1, 2, 6].includes(map.gk[(o.y | 0) * MAP + (o.x | 0)])), it.grown[2]?.pal ? it.grown[2] : o.kind === 'cairn_pebble' || it.grown[2] === 'ash');
           else Flora.drawSprig(g, kind, kind === 'reeds' ? o.v : Math.floor(hash2(o.x * 5 | 0, o.y * 3 | 0, 7) * 12), o, it.sx, it.sy, t, calm, o.flip ?? hash2(o.x * 2 | 0, o.y * 7 | 0, 5) < .5); continue;
         }
         if (it.plant) {
