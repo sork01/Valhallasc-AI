@@ -54,10 +54,26 @@
     beam(g,[[-28,0],[-28,-256],[28,-256],[28,0]],19);oval(g,0,-179,26,45,C.hot,C.ink,4);
   }};
   City.art.cf_anvil={box:[400,300,200,240],draw(g){
+    if(window.Wilds){      // forged iron: a bright worn face, a horn, a waist in shadow, scale and rust below
+      const W=Wilds,iron=(P,a,b,x0,x1)=>{const q=g.createLinearGradient(x0,0,x1,0);q.addColorStop(0,a);q.addColorStop(.45,b);q.addColorStop(1,'#1f242c');poly(g,P,q,C.ink,3);W.mat.weather(g,P,{moss:0,grain:1.2,streak:1});};
+      W.pool(g,6,6,128,30,'20,12,16',.55);iron([[-104,8],[-88,-8],[-44,-14],[44,-14],[88,-8],[104,8],[96,18],[-96,18]],'#5b6470','#444d59',-100,100);iron([[-46,-72],[46,-72],[30,-44],[34,-22],[52,-10],[-52,-10],[-34,-22],[-30,-44]],'#59626e','#3c444f',-50,50);
+      iron([[-96,-112],[88,-112],[88,-84],[52,-68],[-56,-68],[-96,-88]],'#707b88','#4d5662',-96,90);const h=g.createLinearGradient(0,-116,0,-78);h.addColorStop(0,'#a9b6c2');h.addColorStop(.4,'#66717d');h.addColorStop(1,'#262c35');g.beginPath();g.moveTo(86,-113);g.quadraticCurveTo(124,-114,152,-104);g.quadraticCurveTo(128,-86,86,-82);g.closePath();g.fillStyle=h;g.fill();g.strokeStyle=C.ink;g.lineWidth=3;g.stroke();
+      const T=[[-96,-112],[-74,-126],[98,-126],[88,-112]];poly(g,T,'#aebac5',C.ink,3);W.mat.weather(g,T,{moss:0,grain:1.6,streak:0});line(g,[[-90,-113],[86,-113]],'#e6eef4',2);poly(g,[[-78,-116],[-70,-122],[-58,-122],[-66,-116]],'#20262e',null);for(const [x,y,l]of [[-30,-120,24],[10,-117,30],[48,-121,18]])line(g,[[x,y],[x+l,y-1.5]],'rgba(40,48,58,.5)',1.1);
+      for(let i=0;i<26;i++){const x=Math.sin(i*7.3)*90,y=-86+(i*37%96);if(Math.abs(x)>40&&y>-66&&y<-12)continue;g.fillStyle=i%2?'rgba(150,78,42,.34)':'rgba(96,48,30,.36)';g.beginPath();g.ellipse(x,y,2+i%4*1.6,1.4+i%3,0,0,TAU);g.fill();}return;
+    }
     poly(g,[[-91,-116],[85,-116],[136,-91],[69,-68],[43,-65],[31,-14],[67,4],[-68,4],[-31,-14],[-44,-71],[-91,-82]],C.iron,C.ink,5);
     line(g,[[-88,-109],[77,-109],[121,-92]],C.cyan,4);beam(g,[[-100,9],[99,9]],20);
   }};
   City.art.cf_furnace={box:[440,480,220,400],draw(g){
+    if(window.Wilds){      // a hearth of black stone: battered walls, an arched mouth full of coals behind bars, two flues
+      const W=Wilds,M=W.mat;g.save();W.pool(g,0,8,190,60,'255,110,40',.30);
+      for(const s of [-1,1])M.ashlar(g,M.face([s*58-13,-346],[s*58+13,-346],[s*58+15,-262],[s*58-15,-262]),s<0?'#5d5763':'#3f3a45',11,15);for(const s of [-1,1]){poly(g,[[s*58-17,-352],[s*58+17,-352],[s*58+15,-340],[s*58-15,-340]],'#6d6671',C.ink,2);W.pool(g,s*58,-354,26,12,'255,130,60',.5);}
+      poly(g,[[-108,15],[-108,-213],[-62,-280],[62,-280],[108,-213],[108,15]],'#2a262f',C.ink,5);M.ashlar(g,M.face([-106,-212],[106,-212],[106,14],[-106,14]),'#4b4652',19,38);M.ashlar(g,M.face([-62,-278],[62,-278],[106,-213],[-106,-213]),'#6a6470',16,32);
+      const mouth=q=>{g.beginPath();g.moveTo(-62*q,-30);g.lineTo(-62*q,-150);g.quadraticCurveTo(-60*q,-206*q-4,0,-208*q);g.quadraticCurveTo(60*q,-206*q-4,62*q,-150);g.lineTo(62*q,-30);g.closePath();};
+      mouth(1.17);g.fillStyle='#1b1820';g.fill();for(let i=0;i<13;i++){const a=Math.PI*(1+i/12),x=Math.cos(a)*67,y=-150+Math.sin(a)*60;g.save();g.translate(x,y);g.rotate(a+Math.PI/2);g.fillStyle=W.mix('#7d7580',i%2?'#2a2630':'#b0a6a8',.22);g.fillRect(-8,-8,16,15);g.strokeStyle='#17141b';g.lineWidth=1.5;g.strokeRect(-8,-8,16,15);g.restore();}
+      mouth(1);const q=g.createLinearGradient(0,-206,0,-30);q.addColorStop(0,'#5c1710');q.addColorStop(.45,'#c4401c');q.addColorStop(.8,'#ff8c36');q.addColorStop(1,'#ffd27a');g.fillStyle=q;g.fill();g.save();mouth(1);g.clip();const rnd=Flora.rngf(9);for(let i=0;i<70;i++){const x=(rnd()-.5)*120,y=-32-rnd()*rnd()*60,r=5+rnd()*8;g.fillStyle=['#2a1512','#7a2414','#e0581e','#ffb04e'][rnd()*4|0];g.beginPath();g.ellipse(x,y,r,r*.7,rnd()*3,0,TAU);g.fill();}W.pool(g,0,-60,90,60,'255,190,90',.45);g.restore();
+      for(let x=-48;x<=48;x+=24){line(g,[[x,-196+Math.abs(x)*.5],[x,-30]],'#120e12',8);line(g,[[x-1.5,-194+Math.abs(x)*.5],[x-1.5,-32]],'#6a4a44',2);}line(g,[[-62,-112],[62,-112]],'#120e12',7);line(g,[[-62,-114],[62,-114]],'#6a4a44',1.6);poly(g,[[-74,-32],[74,-32],[82,-16],[-82,-16]],'#6f6872',C.ink,2.5);g.restore();return;
+    }
     poly(g,[[-104,15],[-108,-213],[-62,-278],[62,-278],[108,-213],[104,15]],C.basalt,C.ink,5);
     poly(g,[[-63,-31],[-65,-178],[-41,-211],[41,-211],[65,-178],[63,-31]],C.hot,C.lava,8);
     for(let x=-48;x<=48;x+=24)beam(g,[[x,-198],[x,-35]],8);

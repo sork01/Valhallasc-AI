@@ -20,6 +20,7 @@
   // A mountain of the painted atlas: three sizes (`v`), its foot the collision circle. Ochre rock, a dark lee side, snow on top.
   const PEAK=[4.6,5.2,6.1];
   City.art.crag_peak={box:[820,840,410,630],occludes:true,draw(g,o){
+    if(window.Wilds)return Wilds.peak(g,Math.min(o.v||0,2));
     const size=PEAK[Math.min(o.v||0,2)],W=size*62.2,D=size*31.1,H=size*96,ax=((o.v||0)-1)*10,top=[ax,-H];
     const edge=[];for(let i=0;i<=10;i++){const a=Math.PI*i/10;edge.push([Math.cos(a)*W,Math.sin(a)*D]);}
     const left=[-W,0],right=[W,0],foot=[W*.16,D];
@@ -47,11 +48,16 @@
     if(openFlow){
       // Crags' narrow rivers need open molten centres. The caldera's broad
       // crust plates and metre-wide cooled banks made these look walkable.
-      const seam=Math.exp(-Math.abs(noise(x*1.1+warp,y*.75+drift)-.5)*30);
-      const crust=smooth(Math.max(0,Math.min(1,(noise(x*1.7-40,y*1.9+12)-.79)*7)));
-      const bank=smooth(Math.max(0,Math.min(1,(.08+noise(x*2,y*2)*.09-edge)*5)));
-      const r=mix(224+drift*20+seam*11,105,crust),g=mix(28+drift*22+seam*100,29,crust),b=mix(12+drift*8+seam*5,25,crust);
-      return [mix(r,37,bank),mix(g,25,bank),mix(b,29,bank),Math.round(255*smooth(Math.max(0,Math.min(1,edge*2.4))))];
+      // Hottest where it runs deepest, skinned over towards the sides; rafts of crust ride on it, each lit from below round its rim.
+      const chill=.10+noise(x*2.3,y*2.3)*.13+noise(x*7,y*7)*.05,depth=smooth(Math.max(0,Math.min(1,(edge-chill)/1.5))),q=1.25,u=(x+warp*1.1+noise(x*2.6,y*2.6)*.35)*q,v=(y+drift*1.1+noise(x*2.6+9,y*2.6-4)*.35)*q,ix=Math.floor(u),iy=Math.floor(v);
+      let first=1e9,second=1e9,seed=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const gx=ix+dx,gy=iy+dy,h=hash(gx+7,gy-3),d=(u-gx-.12-h*.76)**2+(v-gy-.12-hash(gx+83,gy-29)*.76)**2;if(d<first){second=first;first=d;seed=h;}else if(d<second)second=d;}
+      const gap=Math.sqrt(second)-Math.sqrt(first),plate=smooth(Math.max(0,Math.min(1,(gap-.06-warp*.08)*9))),raft=seed>.925?smooth(Math.max(0,Math.min(1,(gap-.10-warp*.10)*13))):0,swirl=noise(x*2.1+drift*5,y*2.1-warp*5),fine=noise(x*6.5+swirl*3,y*6.5),vein=Math.exp(-Math.abs(noise(x*1.5+warp*2,y*1.5+drift*2)-.5)*26);
+      let heat=.30+depth*.16+(swirl-.5)*.40+(fine-.5)*.14+vein*.30+Math.exp(-gap*12)*.16-plate*(.10+seed*.26);heat=Math.max(0,Math.min(1,heat));
+      const ramp=[[186,26,14],[212,44,14],[240,78,18],[255,130,34],[255,216,112]],k=heat*3.999,a=ramp[k|0],b2=ramp[(k|0)+1],f=k-(k|0);let R=mix(a[0],b2[0],f),G=mix(a[1],b2[1],f),B=mix(a[2],b2[2],f);
+      if(raft>0){const rim=Math.exp(-(gap-.10)*13),grain=noise(x*13,y*13),lift=noise(x*4,y*4);R=mix(R,44+grain*26+lift*14+rim*150,raft);G=mix(G,28+grain*18+lift*10+rim*40,raft);B=mix(B,30+grain*16+lift*10+rim*4,raft);}
+      // the chilled levee: black and rough, with the melt showing in a line under its lip
+      const lip=Math.exp(-Math.abs(edge-chill-.03)*26),bank=smooth(Math.max(0,Math.min(1,(chill-edge)*16))),grit=noise(x*15,y*15);R=mix(R+lip*50,40+grit*30,bank);G=mix(G+lip*44,28+grit*20,bank);B=mix(B+lip*10,28+grit*18,bank);
+      return [Math.min(255,R),Math.min(255,G),Math.min(255,B),Math.round(255*smooth(Math.max(0,Math.min(1,edge*2.4))))];      // the same footprint as every other lava: its banks are the obstacles
     }
     const u=(x+warp*2.6+noise(x*1.1,y*1.3)*.7)/1.8,v=(y+drift*2.5+noise(x*1.4+9,y*.9)*.7)/1.4;
     const ix=Math.floor(u),iy=Math.floor(v);
@@ -78,32 +84,38 @@
       Math.round(255*smooth(Math.max(0,Math.min(1,edge*2.4))))];
   }
   // One ground chunk at a time, straight from the collision circles: a whole-zone texture was 4320 x 2800 px once the Crags' rivers spread over the map.
-  const MOLTEN_RES=12;
-  function moltenPatch(z,X0,Y0,N){
+  const MOLTEN_RES=12,FLOW_RES=26,HALO=1.5;      // the Crags' rivers are finer, and light the ground beside them (`shine`, a layer of its own under the melt)
+  function moltenPatch(z,X0,Y0,N,shine=false,fine=false){
+    const flow=z.theme==='ember',RES=shine?6:fine?FLOW_RES:MOLTEN_RES,far=shine?HALO:0;
     let pieces=moltenCache.get(z);if(!pieces){pieces=lavaPieces(z);moltenCache.set(z,pieces);}
-    const near=pieces.filter(o=>o.x+o.r>X0&&o.x-o.r<X0+N&&o.y+o.r>Y0&&o.y-o.r<Y0+N);if(!near.length)return null;
-    const c=document.createElement('canvas');c.width=c.height=N*MOLTEN_RES;
+    const near=pieces.filter(o=>o.x+o.r+far>X0&&o.x-o.r-far<X0+N&&o.y+o.r+far>Y0&&o.y-o.r-far<Y0+N);if(!near.length)return null;
+    const c=document.createElement('canvas');c.width=c.height=N*RES;
     const ctx=c.getContext('2d'),pixels=ctx.createImageData(c.width,c.height);
     // Raster columns sample the actual collision footprint. The wide causeway
     // remains clear; the cooled broken banks belong to the impassable channel.
-    const columns=Array.from({length:c.width},(_,px)=>near.filter(o=>Math.abs(X0+(px+.5)/MOLTEN_RES-o.x)<=o.r));
+    const columns=Array.from({length:c.width},(_,px)=>near.filter(o=>Math.abs(X0+(px+.5)/RES-o.x)<=o.r+far));
     for(let py=0;py<c.height;py++)for(let px=0;px<c.width;px++){
       const nearby=columns[px];if(!nearby.length)continue;
-      const x=X0+(px+.5)/MOLTEN_RES,y=Y0+(py+.5)/MOLTEN_RES;
+      const x=X0+(px+.5)/RES,y=Y0+(py+.5)/RES;
       let edge=-Infinity;
       for(const o of nearby)edge=Math.max(edge,o.r-Math.hypot(x-o.x,y-o.y));
-      if(edge<=0)continue;
-      pixels.data.set(moltenColor(x,y,edge,z.theme==='ember'),(py*c.width+px)*4);
+      if(edge<=0){if(edge>-far){const q=1+edge/far;const n=(py*c.width+px)*4;pixels.data[n]=255;pixels.data[n+1]=92;pixels.data[n+2]=26;pixels.data[n+3]=q*q*96;}continue;}
+      if(shine){const n=(py*c.width+px)*4;pixels.data[n]=255;pixels.data[n+1]=92;pixels.data[n+2]=26;pixels.data[n+3]=96;continue;}
+      pixels.data.set(moltenColor(x,y,edge,flow),(py*c.width+px)*4);
     }
     ctx.putImageData(pixels,0,0);return c;
   }
-  function molten(g,G,CH,TW,TH,z){
-    const X0=Math.floor(G.x0)-1,Y0=Math.floor(G.y0)-1,N=CH+3,patch=moltenPatch(z,X0,Y0,N);if(!patch)return;
+  function shine(g,G,CH,TW,TH,z){if(z.theme==='ember')molten(g,G,CH,TW,TH,z,true);}
+  function molten(g,G,CH,TW,TH,z,shine=false){
+    const X0=Math.floor(G.x0)-1,Y0=Math.floor(G.y0)-1,N=CH+3,patch=moltenPatch(z,X0,Y0,N,shine);if(!patch)return;
     const point=(x,y)=>[(x-y)*TW/2-G.ox,(x+y)*TH/2-G.oy];
     const corners=[point(G.x0-.06,G.y0-.06),point(G.x0+CH+.06,G.y0-.06),point(G.x0+CH+.06,G.y0+CH+.06),point(G.x0-.06,G.y0+CH+.06)];
     g.save();g.beginPath();corners.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();
     g.transform(TW/2,TH/2,-TW/2,TH/2,-G.ox,-G.oy);g.imageSmoothingEnabled=true;
-    g.drawImage(patch,X0,Y0,N,N);g.restore();
+    g.drawImage(patch,X0,Y0,N,N);
+    // The Crags' finer texture only recolours what the shared footprint has already covered.
+    if(z.theme==='ember'&&!shine){const fine=moltenPatch(z,X0,Y0,N,false,true);g.globalCompositeOperation='source-atop';g.drawImage(fine,X0,Y0,N,N);fine.width=0;}
+    g.restore();
   }
   // Sparse motion above the cached terrain. Cache world anchors, never animated
   // textures; both zones use the same clock, fissures and collision footprint.
@@ -133,6 +145,7 @@
     if(cache.chunks.size>192)cache.chunks.delete(cache.chunks.keys().next().value);
     return points;
   }
+  let hot=null;function heat(){if(hot)return hot;hot=document.createElement('canvas');hot.width=128;hot.height=64;const q=hot.getContext('2d');q.scale(1,.5);const G=q.createRadialGradient(64,64,2,64,64,64);G.addColorStop(0,'rgba(255,176,70,.95)');G.addColorStop(.45,'rgba(255,104,28,.42)');G.addColorStop(1,'rgba(255,70,16,0)');q.fillStyle=G;q.fillRect(0,0,128,128);return hot;}
   function moltenMotion(g,w,h,t,z,cx,cy,tw=88,th=44,calm=false){
     if(calm)return;
     const ox=w/2-cx,oy=h/2-cy;
@@ -149,6 +162,9 @@
           sx=(p.x-p.y+drift)*tw/2+ox,sy=(p.x+p.y+drift)*th/2+oy;
         if(sx< -20||sx>w+20||sy< -12||sy>h+12)continue;
         if(!saved){g.save();g.lineCap='round';saved=true;}
+        if(z.theme==='ember'){      // slow breaths of heat welling up; at night they light the river
+          const q=heat(),a=.5+.5*Math.sin(t*(.5+p.seed*.5)+phase),w=70+p.seed*44;g.globalCompositeOperation='lighter';g.globalAlpha=.10+.20*a;g.drawImage(q,sx-w/2,sy-w/4,w,w/2);g.globalCompositeOperation='source-over';window.Wilds?.ember(q,sx,sy,w*1.7,.20+.14*a);
+        }
         g.globalAlpha=.09+.05*Math.sin(t*.37+phase);g.strokeStyle='#efa565';g.lineWidth=1.3;
         g.beginPath();g.moveTo(sx-11,sy+1);g.quadraticCurveTo(sx-2,sy-3,sx+12,sy-1);g.stroke();
         if(p.seed<.68)continue;
@@ -325,5 +341,5 @@
     for(let s of [-1,1])chain(g,s*60,-115,5);
     g.font='15px "Jua",sans-serif';g.textAlign='center';g.strokeStyle=C.ink;g.lineWidth=4;g.fillStyle=C.pale;const name=window.Locale?.translate(p.name)||p.name;g.strokeText(name,0,-192);g.fillText(name,0,-192);g.restore();
   }
-  window.EmberwakeArt={ground,detail,background,portal,molten,moltenColor,moltenMotion};
+  window.EmberwakeArt={ground,detail,background,portal,molten,shine,moltenColor,moltenMotion};
 })();

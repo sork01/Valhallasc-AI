@@ -25,6 +25,12 @@
     maple:    { pal: ['#2c1c22', '#43282b', '#5d3735', '#794b40', '#94634d', '#ad7f60', '#c5a17c'], bark: ['#33271f', '#503d30', '#6f5745', '#917660'], h: 58, r: 70, lobes: 15, squash: 1.0, leaf: 5.8, trunk: 14, gap: .26, wild: .9,
       forms: [{}, { h: 66, r: 64, squash: 1.10, lobes: 13 }, { h: 52, r: 78, squash: .84, lobes: 14 }, { h: 60, r: 62, squash: .98, lobes: 11 }, { h: 72, r: 74, squash: .96, lobes: 15, trunk: 16 }, { h: 54, r: 66, squash: .90, lobes: 11 }] },
     hawthorn: { pal: ['#20392a', '#2d4e30', '#3e6536', '#527c3d', '#6b9146', '#87a653', '#a6bd69'], bark: ['#33271e', '#4f3d2f', '#6b5442', '#87705a'], h: 10, r: 38, lobes: 9, squash: .72, leaf: 4.4, trunk: 6, gap: .05, bush: true, blossom: ['#d9cfb9', '#f4efe0', '#ffffff'] },
+    // the drowned country's own: a dark weeping willow, a swamp cypress on a buttressed foot with lichen in its boughs, and a bramble brake
+    mirewillow: { pal: ['#17291f', '#233d28', '#345431', '#4a6d3a', '#648646', '#829f56', '#a3b96c'], bark: ['#241d17', '#3f342a', '#5e5040', '#807058'], h: 84, r: 90, lobes: 15, squash: .74, leaf: 5, trunk: 23, gap: .16, weep: true, wild: .85, flare: 2.2,
+      forms: [{}, { h: 104, r: 78, squash: .94, lobes: 15, trunk: 21 }, { h: 68, r: 102, squash: .60, lobes: 17, trunk: 27 }, { h: 92, r: 70, squash: .86, lobes: 12, trunk: 18 }, { h: 96, r: 96, squash: .68, lobes: 13, trunk: 25, wild: 1.1 }, { h: 74, r: 82, squash: .90, lobes: 12, wild: 1.15 }] },
+    cypress:  { pal: ['#1b2c22', '#2a432c', '#3e5d36', '#577641', '#748f4f', '#94a962', '#b4c17c'], bark: ['#2b241e', '#4b3f35', '#6d5e50', '#948471'], h: 150, r: 64, lobes: 13, squash: .62, leaf: 4.2, trunk: 22, gap: .34, wild: 1.15, airy: .74, flare: 3.0, beard: true,
+      forms: [{}, { h: 172, r: 58, squash: .74, lobes: 13 }, { h: 132, r: 74, squash: .50, lobes: 12, trunk: 25 }, { h: 160, r: 52, squash: .90, lobes: 11, trunk: 19 }, { h: 144, r: 70, squash: .56, lobes: 11, wild: 1.3 }, { h: 118, r: 60, squash: .66, lobes: 10, trunk: 20 }] },
+    bramble:  { pal: ['#1a261d', '#273728', '#384c32', '#4d643c', '#677d49', '#87965a', '#a7ac72'], bark: ['#2a1c1c', '#4a3030', '#6b4844', '#8d6a5c'], h: 10, r: 62, lobes: 13, squash: .62, leaf: 5.4, trunk: 5, gap: .10, wild: 1.1, bush: true, canes: true, fruit: ['#2a1a33', '#4a2c56', '#a98bc0'] },
     hazel:    { pal: ['#213e2a', '#2f5530', '#417036', '#58893e', '#749f49', '#94b558', '#b7cc70'], bark: ['#3a2c20', '#584331', '#775d45', '#96795c'], h: 9, r: 38, lobes: 9, squash: .74, leaf: 5, trunk: 5, gap: .06, bush: true },
   };
 
@@ -49,7 +55,7 @@
   const mixHex = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 
   function drawTrunk(g, S, K, rnd) {
-    const w = S.trunk, H = S.h, lean = K.lean, B = S.bark, flare = S.white ? 1.35 : 1.75;
+    const w = S.trunk, H = S.h, lean = K.lean, B = S.bark, flare = S.flare || (S.white ? 1.35 : 1.75);
     const side = (s, k) => { const t = k / 12, y = -t * H * 1.02, bend = lean * t * t + Math.sin(t * 5 + H) * w * .10; const ww = w * (S.white ? .20 + .80 * (1 - t) : .74 + .26 * (1 - t)) * (1 + (flare - 1) * Math.pow(1 - t, 7)) * .5 * (1 + (rnd() - .5) * .10); return [bend + s * ww, y]; };
     const L = [], R = []; for (let k = 0; k <= 12; k++) { L.push(side(-1, k)); R.push(side(1, k)); }
     for (const l of K.limbs) limb(g, l, B, l.z < 0 ? 0 : 1);
@@ -113,11 +119,17 @@
       for (const f of part) by[Math.max(0, Math.min(P.length - 1, Math.floor(f.v * P.length)))].push(f);
       by.forEach((list, i) => { if (!list.length) return; g.fillStyle = P[i]; g.beginPath(); for (const f of list) leafAt(g, f.x, f.y, f.s, f.a); g.fill(); });
     }
-    if (S.weep) strands(g, S, l, rnd);
+    if (S.weep) strands(g, S, l, rnd); if (S.beard) beard(g, l, rnd); if (S.canes) canes(g, l, rnd);
     const dots = S.fruit || S.blossom; if (dots) {
       const lit = leaves.filter(f => f.d > .5 && f.v > .22), n = S.fruit ? Math.round(l.r / 7) : Math.round(l.r / 2.4);
       for (let i = 0; i < n && lit.length; i++) { const f = lit[Math.floor(rnd() * lit.length)], r = S.fruit ? 3.1 : 1.5 + rnd() * .7; if (S.fruit) { g.fillStyle = P[0]; g.beginPath(); g.arc(f.x + .7, f.y + 1.2, r + .7, 0, TAU); g.fill(); } g.fillStyle = f.v > .42 ? dots[1] : dots[0]; g.beginPath(); g.arc(f.x, f.y, r, 0, TAU); g.fill(); g.fillStyle = dots[2]; g.beginPath(); g.arc(f.x - r * .35, f.y - r * .4, r * .38, 0, TAU); g.fill(); }
     }
+  }
+  function beard(g, l, rnd) {      // grey lichen hanging in tatters from the underside of a bough
+    for (let k = 0; k < 3; k++) { const x0 = l.x + (rnd() - .5) * l.r * 1.5, y0 = l.y + l.ry * (.25 + rnd() * .45), n = 7 + rnd() * 8 | 0, len = 20 + rnd() * 38; for (let i = 0; i < n; i++) { const x = x0 + (rnd() - .5) * 13, q = len * (.35 + rnd() * .75) * (1 - Math.abs(x - x0) / 14); g.strokeStyle = ['#5d6a52', '#7b8867', '#98a37f', '#b3bb97'][rnd() * 4 | 0]; g.lineWidth = .8 + rnd() * .8; g.beginPath(); g.moveTo(x, y0); g.bezierCurveTo(x + (rnd() - .5) * 5, y0 + q * .3, x + (rnd() - .5) * 6, y0 + q * .7, x + (rnd() - .5) * 4, y0 + q); g.stroke(); } }
+  }
+  function canes(g, l, rnd) {      // long thorny shoots arching out of the brake
+    for (let k = 0; k < 3; k++) { const s = rnd() < .5 ? -1 : 1, x = l.x + (rnd() - .5) * l.r, y = l.y + l.ry * .3, X = x + s * (18 + rnd() * 26), Y = y - 4 + rnd() * 20, mx = (x + X) / 2 + s * 4, my = y - 24 - rnd() * 22; for (const [c, w] of [['#2a1718', 2.4], [rnd() < .5 ? '#7d4a44' : '#6a5a3c', 1.3]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(mx, my, X, Y); g.stroke(); } g.strokeStyle = '#b79a80'; g.lineWidth = .8; g.beginPath(); for (let i = 1; i < 9; i++) { const t = i / 9, u = 1 - t, px = u * u * x + 2 * u * t * mx + t * t * X, py = u * u * y + 2 * u * t * my + t * t * Y; g.moveTo(px, py); g.lineTo(px + (i % 2 ? 2 : -1), py + (i % 2 ? 1.5 : -3)); } g.stroke(); }
   }
   function strands(g, S, l, rnd) {      // a willow's hanging shoots: curtains of thin whips with leaves along them, ending in uneven tongues over the grass
     const n = Math.round(l.r * .80), ph = rnd() * TAU, foot = -16 - l.z * .10 + (l.z < 0 ? -22 : 0);
@@ -160,8 +172,8 @@
   // ---------- stones: a lump cut into planes, lit from the same side, sunk into the turf ----------
   const stones = new Map();
   function stone(size, v, ash = false) {      // ash: the dark, dry stone of a burnt land
-    const key = size + '|' + v + (ash ? 'a' : ''); let p = stones.get(key); if (p) return p; const rnd = rngf(6151 * (v + 1) + size * 97), W = size, w = W * 2.9, h = W * 2.6, [c, g] = canvas(w, h), warm = v % 3 === 1; g.translate(w / 2, h - W * .62);
-    const P = ash ? (warm ? ['#33282a', '#584540', '#806657', '#a5866f', '#c4a68c'] : ['#2c282c', '#4c454a', '#706669', '#92868a', '#b3a6a3']) : warm ? ['#4d463f', '#6f665a', '#958a78', '#b9ad97', '#d9cfb9'] : ['#434a50', '#646d72', '#879093', '#acb3b1', '#d2d6cf'], n = 9, rim = [], H = W * (.95 + rnd() * .45), wide = 1 + rnd() * .22, skew = (rnd() - .5) * .3;
+    const moon = ash === 'moon', key = size + '|' + v + (moon ? 'm' : ash ? 'a' : ''); if (moon) ash = false; let p = stones.get(key); if (p) return p; const rnd = rngf(6151 * (v + 1) + size * 97), W = size, w = W * 2.9, h = W * 2.6, [c, g] = canvas(w, h), warm = v % 3 === 1; g.translate(w / 2, h - W * .62);
+    const P = moon ? ['#25363c', '#465d63', '#6d878a', '#9bb3b0', '#cbdcd3'] : ash ? (warm ? ['#33282a', '#584540', '#806657', '#a5866f', '#c4a68c'] : ['#2c282c', '#4c454a', '#706669', '#92868a', '#b3a6a3']) : warm ? ['#4d463f', '#6f665a', '#958a78', '#b9ad97', '#d9cfb9'] : ['#434a50', '#646d72', '#879093', '#acb3b1', '#d2d6cf'], n = 9, rim = [], H = W * (.95 + rnd() * .45), wide = 1 + rnd() * .22, skew = (rnd() - .5) * .3;
     for (let i = 0; i < n; i++) { const a = Math.PI + i / (n - 1) * Math.PI, q = .88 + rnd() * .24; rim.push([Math.cos(a) * W * wide * q + Math.sin(a) * -skew * W, Math.sin(a) * H * q]); }
     rim[0][1] = -W * .1; rim[n - 1][1] = -W * .06; const base = [[W * wide * .80, W * .20], [W * .28, W * .40], [-W * .32, W * .38], [-W * wide * .84, W * .16]], all = rim.concat(base), ridge = [[-W * .42 + rnd() * W * .2, -H * .50], [W * .02 + rnd() * W * .2, -H * (.60 + rnd() * .1)], [W * .50, -H * .36]], low = [[-W * .30, W * .02], [W * .22, W * .06]];
     const poly = (pts, col) => { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fillStyle = col; g.fill(); };

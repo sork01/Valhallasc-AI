@@ -872,7 +872,7 @@
     }
     if (stand_in.size) ch.standIn = [...stand_in]; stand_in = before; yield;
     const setts = zdef.theme !== 'fen' && zdef.theme !== 'city', inTown = (x, y) => !!hub && setts && x + .5 >= hub.x0 && x + .5 <= hub.x1 && y + .5 >= hub.y0 && y + .5 <= hub.y1;
-    if (!landscaped() && E) renderChunk(0, 0, { g, G, paved: inTown });      // this zone's own small things lie on the painted ground
+    if ((!landscaped() || Landscape.land(zdef.theme).planks) && E) { if (zdef.theme === 'city') Landscape.pave(g, G, { ...E, trees: [] }, cells.filter(c => c[5] && map.dirt[c[2]] === 1).map(c => [c[3], c[4]]), { plaza: { x: -99, y: -99 }, radius: 0 }); renderChunk(0, 0, { g, G, paved: inTown }); }      // this zone's own small things lie on the painted ground
     const town = hub && setts ? cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && stoneIn(hub, c[0], c[1])) : []; if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => stoneIn(hub, o.x - .5, o.y - .5) && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub);
     if (!landscaped()) return;
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
@@ -893,15 +893,23 @@
   }
   // Which grown plant (flora.js) stands for a scenery object, or null when the kind has its own art.
   const PLANT = { oak_tree: 'oak', birch_tree: 'birch', willow_tree: 'willow', apple_tree: 'apple', hawthorn_bush: 'hawthorn' };
-  function plantOf(o, set) { if (!window.Flora) return null; const p = PLANT[o.kind]; if (p) return p; if (set !== sprites) return null; return o.kind === 'tree' ? (o.v % 4 === 2 ? 'maple' : 'linden') : o.kind === 'bush' ? 'hazel' : null; }
+  function plantOf(o, set) { if (!window.Flora) return null; const p = PLANT[o.kind]; if (p) return p; if (set === fenSprites) { if (o.kind === 'thicket') return 'bramble'; if (o.kind !== 'tree') return null; const k = kindOf(o); return k < .50 ? 'mirewillow' : k < .84 ? 'cypress' : null; } if (set !== sprites && !o.park) return null; return o.kind === 'tree' ? (o.v % 4 === 2 ? 'maple' : 'linden') : o.kind === 'bush' ? 'hazel' : null; }
   // Flowers and stones with their own drawing in flora.js: [kind, size].
-  function growthOf(o, set) { if (!window.Flora) return null; if (o.kind === 'wildflowers') return ['flowers']; if (o.kind === 'rock' && set === sprites) return ['stone', 22 + Math.floor(hash2(o.x | 0, o.y | 0, 41) ** 1.6 * 4) * 5 - 4]; if (o.kind === 'cairn_boulder' && (zdef.theme === 'meadow' || set === sprites)) return ['stone', o.r > 1 ? 62 : 46]; if (o.kind === 'cairn_pebble' && zdef.theme === 'ember') return ['stone', 11 + Math.floor(hash2(o.x * 2 | 0, o.y * 2 | 0, 43) * 3) * 5]; return null; }
+  const kindOf = o => hash2(o.x * 2 | 0, o.y * 2 | 0, 61), WILD = { mooncaps: 'mooncaps', gloomstalk: 'gloomstalk', moonstone: 'moonrock', sporefern: 'sporefern', glowmoss: 'glowmoss', ew_basalt: 'columns', ew_vent: 'vent' }, SCREE = [30, 22, 38, 26, 18, 32];
+  function wildOf(o, set) {      // what the painters of wilds.js draw: ['wild', 0, kind], or a sprig or stone in the colours of its land
+    if (WILD[o.kind]) return ['wild', 0, WILD[o.kind]]; const k = o.kind;
+    if (set === emberSprites) return k === 'tree' ? ['wild', 0, 'charred'] : k === 'bush' ? ['wild', 0, 'scorch'] : k === 'spire' ? ['wild', 0, 'obsidian'] : k === 'rock' ? ['stone', SCREE[kindOf(o) * 6 | 0], 'ash'] : null;
+    if (set === fenSprites) { if (k === 'tree') return kindOf(o) >= .84 ? ['wild', 0, 'snag'] : null; if (k === 'spire') return ['wild', 0, 'ruin']; if (k === 'rock') return ['stone', SCREE[kindOf(o) * 6 | 0]]; if (k === 'bush') { const q = kindOf(o); return q < .56 ? ['reeds'] : q < .82 ? ['wild', 0, 'sedge'] : ['wild', 0, 'marshfern']; } }
+    return null;
+  }
+  function growthOf(o, set) { if (!window.Flora) return null; if (window.Wilds && painted()) { const w = wildOf(o, set) || (o.kind === 'bones' && zdef.theme === 'ember' ? ['wild', 0, 'bones'] : null); if (w) return w; } if (o.kind === 'wildflowers') return ['flowers']; if (o.kind === 'rock' && set === sprites) return ['stone', 22 + Math.floor(hash2(o.x | 0, o.y | 0, 41) ** 1.6 * 4) * 5 - 4]; if (o.kind === 'cairn_boulder' && (zdef.theme === 'meadow' || set === sprites)) return ['stone', o.r > 1 ? 62 : 46]; if (o.kind === 'cairn_pebble' && zdef.theme === 'ember') return ['stone', 11 + Math.floor(hash2(o.x * 2 | 0, o.y * 2 | 0, 43) * 3) * 5]; return null; }
   // Each plant gets the shape its own kind has least of nearby, once per zone and on the zone's own objects, so it looks the same from both sides of a border.
   const kinned = new WeakSet();
   function kin(def) {
     if (!window.Flora || !def.objects || kinned.has(def.objects)) return; kinned.add(def.objects); const N = Flora.VARIANTS, cells = new Map();
     for (const o of def.objects) {
-      if (!PLANT[o.kind] && o.kind !== 'tree' && o.kind !== 'bush') continue; const p = PLANT[o.kind] || (o.kind === 'tree' && o.v % 4 === 2 ? 'maple' : o.kind), cx = Math.floor(o.x / 11), cy = Math.floor(o.y / 11), score = Array.from({ length: N }, (_, i) => hash2(o.x * 3 | 0, o.y * 3 | 0, 17 + i) * .10);
+      if (def.theme === 'city' && (o.kind === 'tree' || o.kind === 'bush')) o.park = true;
+      if (!PLANT[o.kind] && !WILD[o.kind] && !['tree', 'bush', 'spire', 'thicket', 'bones'].includes(o.kind)) continue; const p = PLANT[o.kind] || (o.kind === 'tree' && o.v % 4 === 2 ? 'maple' : o.kind), cx = Math.floor(o.x / 11), cy = Math.floor(o.y / 11), score = Array.from({ length: N }, (_, i) => hash2(o.x * 3 | 0, o.y * 3 | 0, 17 + i) * .10);
       for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) for (const q of cells.get(p + (cy + j) * 1000 + '.' + (cx + i)) || []) score[q.pv] += 1 / (1 + (q.x - o.x) ** 2 + (q.y - o.y) ** 2) * 10;
       o.pv = score.indexOf(Math.min(...score)); o.pz = .86 + hash2(o.x | 0, o.y | 0, 29) * .32; const k = p + cy * 1000 + '.' + cx; if (!cells.has(k)) cells.set(k, []); cells.get(k).push(o);
     }
@@ -940,7 +948,7 @@
     let n = 0; const set = spriteSet(); q.fillStyle = '#000';
     for (const o of objects) { const sx = (o.x - o.y) * TW / 2 - G.ox, sy = (o.x + o.y) * TH / 2 - G.oy; if (sx < -190 || sy < -130 || sx > G.w + 150 || sy > G.h + 110) continue; const p = plantOf(o, set);
       if (p) { const s = Flora.shade(p, plantV(o)), z = plantSize(o); q.drawImage(s.c, sx + s.x * z, sy + s.y * z, s.w * z, s.h * z); if (++n % 6 === 0) yield; }
-      else { const r = growthOf(o, set)?.[1]; if (r) { q.beginPath(); q.ellipse(sx + r * .42, sy + r * .20, r * 1.18, r * .46, .10, 0, 6.283); q.fill(); n++; } } }
+      else { const w = growthOf(o, set), r = w?.[1]; if (w?.[2] && w[0] === 'wild') { const s = Wilds.get(w[2], plantV(o)).shade, z = plantSize(o); q.drawImage(s.c, sx + s.x * z, sy + s.y * z, s.w * z, s.h * z); if (++n % 6 === 0) yield; } else if (r) { q.beginPath(); q.ellipse(sx + r * .42, sy + r * .20, r * 1.18, r * .46, .10, 0, 6.283); q.fill(); n++; } } }
     return n;
   }
   function drawLivingWater(g, t) {
@@ -955,7 +963,7 @@
     if (!plants.length && !stones.length) return; const k = .5, w = Math.ceil(VW * k), h = Math.ceil(VH * k); if (!shadeCv) { shadeCv = document.createElement('canvas'); shadeG = shadeCv.getContext('2d'); }
     if (shadeCv.width !== w || shadeCv.height !== h) { shadeCv.width = w; shadeCv.height = h; } shadeG.setTransform(k, 0, 0, k, 0, 0); shadeG.clearRect(0, 0, VW, VH);
     for (const it of plants) { const q = Flora.shade(it.plant, plantV(it.o)), z = plantSize(it.o); shadeG.drawImage(q.c, it.sx + q.x * z, it.sy + q.y * z, q.w * z, q.h * z); }
-    shadeG.fillStyle = '#000'; for (const [sx, sy, r] of stones) { shadeG.beginPath(); shadeG.ellipse(sx + r * .42, sy + r * .20, r * 1.18, r * .46, .10, 0, 6.283); shadeG.fill(); }
+    shadeG.fillStyle = '#000'; for (const [sx, sy, r, , w] of stones) { if (w) { const s = Wilds.get(w.grown[2], plantV(w.o)).shade, z = plantSize(w.o); shadeG.drawImage(s.c, sx + s.x * z, sy + s.y * z, s.w * z, s.h * z); continue; } shadeG.beginPath(); shadeG.ellipse(sx + r * .42, sy + r * .20, r * 1.18, r * .46, .10, 0, 6.283); shadeG.fill(); }
     if (waterDrawn) { shadeG.save(); shadeG.globalCompositeOperation = 'destination-out'; shadeG.globalAlpha = .82; shadeG.drawImage(Water.canvas, 0, 0, VW, VH); shadeG.restore(); }      // water shows its bed's shade, it does not wear it
     g.save(); g.globalAlpha = .34 - .16 * (window.DayNight?.nightMix || 0); g.drawImage(tintShade(), 0, 0, VW, VH); g.restore();
   }
@@ -1002,7 +1010,7 @@
       if (onto && (!map.floor[i] || !dirt && zdef.theme === 'city' || onto.paved(x, y))) continue;
       if (zdef.shapeFloor && !map.floor[i] && zdef.theme !== 'deep' && zdef.theme !== 'nacre') { if (map.edge[i]) outsideTile(g, px, py, map.edge[i], x, y, tone, ((x + y) & 1) ? 1.4 : -1.4, zdef.theme === 'ember', map.edgeDist[i]); continue; }
       const alt = city || onto ? 0 : ((x + y) & 1) ? 1.4 : -1.4, e = .7;
-      if (!onto || planks && dirt) {
+      if (!onto || planks && dirt && !(city && dirt === 1)) {
       const ribbonHue = [344,44,177,272][Math.floor(((Math.atan2(y-67,x-72)+Math.PI*2+Math.PI/4)%(Math.PI*2))/(Math.PI/2))];
       g.fillStyle = zdef.theme === 'gm_island' ? GMIsland.ground(x,y,tone,dirt,alt) : zdef.theme === 'emberwake' ? EmberwakeArt.ground(x,y,tone,alt,zdef,dirt,map.gk?.[i]) : zdef.theme === 'chained_forge' ? ChainedForgeArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'blackhour' ? BlackhourArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'longship' ? LongshipArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'arena' ? (x < 3 || y < 3 || x > 28 || y > 28 ? '#423746' : x === 16 || y === 16 ? '#ae8456' : (x + y) % 2 ? '#6e6877' : '#777180') : zdef.theme === 'skybridge' ? SkybridgeArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'nornroot' ? NornrootArt.ground(x,y,tone,alt,zdef) : moonwell ? MoonwellArt.ground(x,y,tone,dirt,alt,zdef) : zdef.theme === 'eye_below' ? EyeBelowArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'elder_hollow' ? ElderHollowArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'thousandfold' ? PavilionArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'rain_crown' ? RainCrownArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'seed_vault' ? SeedVaultArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'sunken_astrolabe' ? SunkenArt.ground(x,y,tone,alt,zdef) : zdef.theme === 'thunderheart_gate' ? ThunderArt.ground(x,y,tone,alt,zdef) : SeasonDungeonArt.isTheme(zdef.theme) ? SeasonDungeonArt.ground(zdef.theme,x,y,tone,alt,zdef) : CathedralArt.isTheme(zdef.theme) ? CathedralArt.ground(zdef.theme,x,y,tone,alt,zdef) : zdef.theme === 'vault' ? VaultArt.ground(x,y,tone,alt,zdef.rooms,arenas) : vault ? `hsl(${226 + tone * 10}, ${9 + tone * 5}%, ${19 + tone * 7 + alt * .7}%)` : asterion ? (dirt === 1 ? `hsl(${201 + tone * 14}, 21%, ${51 + tone * 7 + alt}%)` : dirt === 2 ? `hsl(${44 + tone * 9}, 38%, ${73 + tone * 9 + alt}%)` : `hsl(${222 + tone * 17}, ${19 + tone * 10}%, ${28 + tone * 9 + alt}%)`) : city ? (dirt === 1 ? `hsl(${32 + tone * 6}, ${9 + tone * 5}%, ${46 + tone * 7 + alt * .5}%)` : dirt === 2 ? `hsl(${42 + tone * 6}, ${24 + tone * 6}%, ${(x + y) & 1 ? 79 : 75}%)` : dirt === 3 ? `hsl(${14 + tone * 6}, ${34 + tone * 6}%, ${50 + tone * 6 + alt * .5}%)` : `hsl(${96 + tone * 14}, ${46 + tone * 10}%, ${38 + tone * 8 + alt * .8 + (((x + y) >> 1) & 1) * 1.6}%)`)
         : sky ? skyGround(x, y, tone, dirt, alt)
@@ -1091,7 +1099,7 @@
         if(((x*19+y*7)%11)===0){g.fillStyle='rgba(244,226,174,.45)';g.beginPath();g.arc(px,py+TH/2,2.5,0,6.283);g.fill();}
       } else if (city) {
         const at = (u, v) => [px + (u - v) * TW / 2, py + (u + v) * TH / 2];
-        if (dirt === 1) {                                                              // cobbles: a 3x3 of rounded stones
+        if (dirt === 1 && onto) {} else if (dirt === 1) {                              // cobbles: a 3x3 of rounded stones
           for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {
             const [qx, qy] = at((a + .5 + (r() - .5) * .2) / 3, (b + .5 + (r() - .5) * .2) / 3), l = 52 + r() * 14 + tone * 5;
             g.fillStyle = `hsl(${30 + r() * 12}, ${8 + r() * 6}%, ${l}%)`; g.beginPath(); g.ellipse(qx, qy, TW / 6.6, TH / 6.6, 0, 0, 6.283); g.fill();
@@ -1132,6 +1140,13 @@
       } else if (orrery) {
         for (let k = 0; k < (dirt ? 3 : 5); k++) { const [qx,qy]=inTile();g.fillStyle=k%3?'rgba(180,174,190,.28)':'rgba(224,177,105,.4)';g.beginPath();g.ellipse(qx,qy,2+r()*5,1+r()*2,0,0,6.283);g.fill(); }
         if (r()<.08) { const [qx,qy]=inTile();g.strokeStyle='rgba(243,204,144,.55)';g.lineWidth=1.2;g.beginPath();g.arc(qx,qy,4,0,Math.PI*1.6);g.stroke(); }
+      } else if (onto && moonspore) {      // spores that have settled: here and there a sprinkling of lights, with a few buttons of fungus among them
+        if (!dirt && r() < .11) { const [qx, qy] = inTile(), n = 4 + r() * 9 | 0; for (let k = 0; k < n; k++) { const a = r() * 6.283, d = r() * r() * 26, X = qx + Math.cos(a) * d, Y = qy + Math.sin(a) * d * .5, s = .6 + r() * .9; g.fillStyle = 'rgba(160,255,200,.16)'; g.beginPath(); g.ellipse(X, Y, s * 3.4, s * 2.2, 0, 0, 6.283); g.fill(); g.fillStyle = r() < .5 ? '#d8ffd6' : '#a9ecc4'; g.beginPath(); g.arc(X, Y, s, 0, 6.283); g.fill(); }
+          if (r() < .4) for (let k = 0; k < 3; k++) { const X = qx + (r() - .5) * 22, Y = qy + (r() - .5) * 9, h = 3 + r() * 5, w = 2.4 + r() * 2.4; g.strokeStyle = '#a9c0b4'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(X, Y); g.lineTo(X, Y - h); g.stroke(); g.fillStyle = '#27504c'; g.beginPath(); g.ellipse(X, Y - h + .7, w + .6, w * .72, 0, Math.PI, 0); g.fill(); g.fillStyle = '#a6dcc0'; g.beginPath(); g.ellipse(X, Y - h, w, w * .72, 0, Math.PI, 0); g.fill(); } }
+      } else if (onto && fen && !dirt) {      // standing water in the hollows, brown caps in the grass
+        if (r() < .020) { const [qx, qy] = inTile(), w = 11 + r() * 11; for (const [m, c] of [[1.35, 'rgba(38,32,18,.30)'], [1.12, 'rgba(34,30,18,.55)'], [1, '#1d241d']]) { g.fillStyle = c; g.beginPath(); for (let k = 0; k <= 14; k++) { const a = k / 14 * 6.283, q = w * m * (.84 + .16 * Math.sin(a * 3 + x) + .08 * Math.sin(a * 5 + y)); g.lineTo(qx + Math.cos(a) * q, qy + Math.sin(a) * q * .40); } g.closePath(); g.fill(); } g.strokeStyle = 'rgba(160,184,170,.40)'; g.lineWidth = 1; g.beginPath(); g.moveTo(qx - w * .5, qy - w * .10); g.lineTo(qx + w * .12, qy - w * .10); g.moveTo(qx - w * .1, qy + w * .06); g.lineTo(qx + w * .4, qy + w * .06); g.stroke(); }
+        else if (r() < .035) { const [qx, qy] = inTile(), n = 3 + r() * 4 | 0; for (let k = 0; k < n; k++) { const X = qx + (r() - .5) * 20, Y = qy + (r() - .5) * 8, h = 3 + r() * 5, w = 2.2 + r() * 2.2; g.strokeStyle = '#d5cba8'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X, Y); g.lineTo(X, Y - h); g.stroke(); g.fillStyle = '#3c2a1a'; g.beginPath(); g.ellipse(X, Y - h + .8, w + .6, w * .72, 0, Math.PI, 0); g.fill(); g.fillStyle = ['#b98a56', '#a06f42', '#cfa572'][r() * 3 | 0]; g.beginPath(); g.ellipse(X, Y - h, w, w * .72, 0, Math.PI, 0); g.fill(); } }
+      } else if (onto && ember) {      // (its stones and grit are part of the painted ground)
       } else if (moonspore) {
         for (let k = 0; k < (dirt ? 2 : 4); k++) { const [qx,qy]=inTile();g.fillStyle=k%3?'rgba(142,194,162,.24)':'rgba(208,250,166,.46)';g.beginPath();g.ellipse(qx,qy,2+r()*3,1+r()*2,0,0,6.283);g.fill(); }
         if (r()<.1) { const [qx,qy]=inTile();g.fillStyle='#c4f4af';g.beginPath();g.arc(qx,qy,1.5,0,6.283);g.fill(); }
@@ -1263,6 +1278,7 @@
       if (sky || moonwell) { if (isVoid(x + 1, y)) face(1); if (isVoid(x, y + 1)) face(-1); }
       else if (!zdef.shapeFloor) { if (!vault && x === MAP - 1) face(1); if (!vault && y === MAP - 1) face(-1); }
     }
+    if(zdef.theme==='ember') EmberwakeArt.shine(g,G,CH,TW,TH,zdef);
     if(zdef.theme==='emberwake'||zdef.theme==='ember') EmberwakeArt.molten(g,G,CH,TW,TH,zdef);
     return { c, G, standIn: stand_in.size ? [...stand_in] : null };
   }
@@ -5296,7 +5312,7 @@
       City.animateObject(g, o, sx, sy, t);
     }
     if (zdef.dock) window.MeadowDock?.draw(g, zdef, w2s, t, landscaped() ? (x, y) => Landscape.sdAt(Landscape.shore(map, MAP, objects, zdef.dock), x, y) < -.2 : null);      // Greenmeadow's landing pier and its ship (meadowdock.js)
-    if (zone === 0 && !landscaped() || zdef.theme === 'fen' || zdef.theme === 'wyrd' || zdef.theme === 'sunward' && !landscaped() || zdef.theme === 'frost' || !landscaped() && window.FISHING_WATERS?.[zone]?.ponds) drawWater(g, t);
+    if (zone === 0 && !landscaped() || zdef.theme === 'fen' && !landscaped() || zdef.theme === 'wyrd' || zdef.theme === 'sunward' && !landscaped() || zdef.theme === 'frost' || !landscaped() && window.FISHING_WATERS?.[zone]?.ponds) drawWater(g, t);
     if (map.ghostWater?.length && !(L => L && L.def !== zdef)(landView())) drawWater(g, t, true);      // (a landscaped neighbour's ponds are painted in its ground)
     window.Enchanting?.drawFields(g, enchantFields, w2s, TW, TH, VW, VH);
     drawFishing(g, true);      // rich markers must be above the painted water, below people
@@ -5327,12 +5343,12 @@
       if (City.art[o.kind]?.ground) continue;
       if (ownHidden(o)) continue;
       const [sx, sy] = w2s(o.x, o.y,o.z||0);
-      if (onScreen(sx, sy, Math.max(200, City.art[o.kind]?.box?.[3] || 0, (City.signHeight?.(o)||0)+25))) { const plant = plantOf(o, set), grown = plant ? null : growthOf(o, set); if (grown) { list.push({ d: o.x + o.y, o, sx, sy, grown }); if (grown[1]) stones.push([sx, sy, grown[1]]); continue; } list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy, plant }); if (plant) plants.push(list[list.length - 1]); else if (o.kind === 'tree' || o.kind === 'pine') shadow(g, o.x, o.y, 46, 17, .22); else if (o.kind === 'bush') shadow(g, o.x, o.y, 30, 10, .22); else if (set[o.kind] || (zdef.theme === 'wyrd' && ['rock', 'spire', 'crag', 'elderash', 'ribcage', 'gallows'].includes(o.kind))) shadow(g, o.x, o.y, 26, 9, .25); }
+      if (onScreen(sx, sy, Math.max(200, City.art[o.kind]?.box?.[3] || 0, (City.signHeight?.(o)||0)+25))) { const plant = plantOf(o, set), grown = plant ? null : growthOf(o, set); if (grown) { const it = { d: o.x + o.y, o, sx, sy, grown }; list.push(it); if (grown[0] === 'wild') stones.push([sx, sy, 0, 0, it]); else if (grown[1]) stones.push([sx, sy, grown[1]]); continue; } list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy, plant }); if (plant) plants.push(list[list.length - 1]); else if (o.kind === 'tree' || o.kind === 'pine') shadow(g, o.x, o.y, 46, 17, .22); else if (o.kind === 'bush') shadow(g, o.x, o.y, 30, 10, .22); else if (set[o.kind] || (zdef.theme === 'wyrd' && ['rock', 'spire', 'crag', 'elderash', 'ribcage', 'gallows'].includes(o.kind))) shadow(g, o.x, o.y, 26, 9, .25); }
     }
     ghostShadowKinds = new Set();
     for (const o of map.ghosts || []) {
       const [sx, sy] = w2s(o.x, o.y); if (!onScreen(sx, sy, Math.max(220, City.art[o.kind]?.box?.[3] || 0))) continue;
-      const plant = plantOf(o, o.ghostSet), grown = plant ? null : growthOf(o, o.ghostSet); if (grown) { list.push({ d: o.x + o.y, o, sx, sy, grown }); if (grown[1]) stones.push([sx, sy, grown[1], 1]); continue; } list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy, plant }); if (plant) { plants.push(list[list.length - 1]); continue; }
+      const plant = plantOf(o, o.ghostSet), grown = plant ? null : growthOf(o, o.ghostSet); if (grown) { const it = { d: o.x + o.y, o, sx, sy, grown }; list.push(it); if (grown[0] === 'wild') stones.push([sx, sy, 0, 1, it]); else if (grown[1]) stones.push([sx, sy, grown[1], 1]); continue; } list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy, plant }); if (plant) { plants.push(list[list.length - 1]); continue; }
       const big = o.kind === 'tree' || o.kind === 'pine', small = o.kind === 'bush', generic = Object.keys(o.ghostSet).length > 0;   // the same shadows as the zone's own scenery: art-drawn kinds (empty ghostSet) paint their own, or none (flowers)
       if (big || small || generic) { ghostShadowKinds.add(o.kind); if (big) shadow(g, o.x, o.y, 46, 17, .22); else if (small) shadow(g, o.x, o.y, 30, 10, .22); else shadow(g, o.x, o.y, 26, 9, .25); }
     }
@@ -5384,7 +5400,9 @@
       if (it.o) {
         const o = it.o;
         if (it.grown) {
-          const [kind, size] = it.grown, calm = reducedMotion() || !!window.Prefs?.lowGraphics; if (kind === 'stone') Flora.drawStone(g, size, plantV(o) + (o.v || 0) % 2 * 4, it.sx, it.sy + 3, o.kind !== 'cairn_pebble' && !(map.gk && [1, 2, 6].includes(map.gk[(o.y | 0) * MAP + (o.x | 0)])), o.kind === 'cairn_pebble');
+          const [kind, size] = it.grown, calm = reducedMotion() || !!window.Prefs?.lowGraphics;
+          if (kind === 'wild') { const p = Wilds.get(it.grown[2], plantV(o)), z = plantSize(o), over = p.tall && it.d > hd && hsx > it.sx + (p.x + p.w * .22) * z && hsx < it.sx + (p.x + p.w * .78) * z && hsy > it.sy + (p.y + 10) * z && hsy - 110 < it.sy - 20; Wilds.draw(g, it.grown[2], plantV(o), o, it.sx, it.sy, t, { size: z, fade: over ? .45 : 1, still: calm || window.Landscape?.tier > 2 }); if (o.kind === 'ew_vent') City.animateObject(g, o, it.sx, it.sy, t); continue; }
+          if (kind === 'stone') Flora.drawStone(g, size, plantV(o) + (o.v || 0) % 2 * 4, it.sx, it.sy + 3, o.kind !== 'cairn_pebble' && it.grown[2] !== 'ash' && !(map.gk && [1, 2, 6].includes(map.gk[(o.y | 0) * MAP + (o.x | 0)])), o.kind === 'cairn_pebble' || it.grown[2] === 'ash');
           else Flora.drawSprig(g, kind, kind === 'reeds' ? o.v : Math.floor(hash2(o.x * 5 | 0, o.y * 3 | 0, 7) * 12), o, it.sx, it.sy, t, calm, o.flip ?? hash2(o.x * 2 | 0, o.y * 7 | 0, 5) < .5); continue;
         }
         if (it.plant) {
@@ -5462,6 +5480,7 @@
     // Light is applied after the world and before UI plates, attacks, loot labels and other combat feedback.
     const nightFocus = { hero: [hsx, hsy], target: hero.target && !hero.target.dead ? w2s(hero.target.x, hero.target.y) : null };
     window.DayNight?.draw(g, VW, VH, map.vlights?.length ? nightLights.filter(o => !ownHidden(o)).concat(map.vlights) : nightLights, w2s, nightFocus);
+    window.Wilds?.night(g);
     if (marker) { const [sx, sy] = w2s(marker.x, marker.y), p = (marker.t * 2) % 1; g.strokeStyle = `rgba(255,236,150,${1 - p * .6})`; g.lineWidth = 3; g.beginPath(); g.ellipse(sx, sy, 10 + p * 12, 5 + p * 6, 0, 0, 6.283); g.stroke(); }
     for (const p of plates) {
       if (p.npc) { City.drawNpcPlate(g, p.npc, p.sx, p.sy, p.near); continue; }

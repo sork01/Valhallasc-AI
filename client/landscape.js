@@ -71,13 +71,14 @@
   const LANDS = {
     meadow: { whole: true, kinds: [0, 1, 2, 3, 4, 5, 6], tones: TONES, path: PATH, blossoms: true },
     sunward: { common: true, setts: ['#cdbf9f', '#d8cbae', '#c3b594', '#ddd1b5', '#c9ba9a', '#b8aa8b'], joint: '#8f805f', whole: true, kinds: [0, 0, 5, 3, 4, 5, 6, 3, 1, 6], path: [[164, 138, 98], [202, 176, 130]], blossoms: true, tones: { 0: [[90, 134, 54], [142, 176, 72]], 1: [[90, 134, 54], [142, 176, 72]], 2: [[72, 124, 60], [114, 164, 80]], 3: [[170, 156, 70], [206, 192, 98]], 4: [[58, 94, 52], [92, 128, 62]], 5: [[112, 148, 60], [160, 192, 82]], 6: [[132, 152, 138], [168, 182, 164]], 7: [[134, 122, 116], [168, 154, 146]], 8: [[196, 176, 122], [224, 206, 152]], 9: [[120, 94, 64], [154, 124, 86]] } },
-    fen: { kinds: [0, 0, 6, 5, 3, 6, 6, 6, 6], planks: true },
-    city: { kinds: [0], planks: true, mown: true },
+    fen: { whole: true, bog: true, kinds: [0, 0, 6, 5, 3, 6, 6, 6, 6], planks: true },
+    city: { kinds: [0], planks: true, mown: true, setts: ['#9d968c', '#aaa297', '#8f897f', '#b5ac9f', '#a2988b', '#958f88', '#a89a8a'], joint: '#6f6a60' },
     ember: { kinds: [6, 6, 6, 6, 6, 6, 6, 6], bare: true, setts: ['#6b625e', '#746a64', '#625a58', '#7f736b', '#6f6560', '#5a5352', '#786c64'], joint: '#3a3434', moss: 'rgba(214,112,52,.40)' },
     moonspore: { kinds: [0], own: true, setts: ['#6f8683', '#7a918c', '#678079', '#88a098', '#728a84', '#5e7672', '#7f968e'], joint: '#34494a', moss: 'rgba(150,226,170,.42)' },
   };
   function land(theme, look) {      // look(class, tone, dirt): the zone's own flat colour
-    const L = LANDS[theme]; if (!L || L.tones || !look) return L; L.tones = {}; for (let k = 0; k < 9; k++) L.tones[k] = [parse(look(k, 0, 0)), parse(look(k, 1, 0))]; L.path = [parse(look(0, 0, 1)), parse(look(0, 1, 1))]; return L;
+    const L = LANDS[theme]; if (!L || L.tones || !look) return L; L.tones = {}; for (let k = 0; k < 9; k++) L.tones[k] = [parse(look(k, 0, 0)), parse(look(k, 1, 0))]; L.path = [parse(look(0, 0, 1)), parse(look(0, 1, 1))]; if (L.bog) for (const T of Object.values(L.tones)) for (const c of T) if (c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .80, .62); c[1] = g * .93; c[2] = lerp(c[2], g * .42, .62); }      // (a bog's green is never emerald)
+    return L;
   }
   const DRY = { any: false, ponds: false, sea: false };
 
@@ -108,7 +109,7 @@
   const masksOf = (w, h) => take(pool.masks, w, h, () => { const m = [0, 1, 2].map(() => new ImageData(w, h)); return { m, all: m.map(d => d.data) }; }), keepOf = (w, h) => take(pool.keep, w, h, () => { const img = new ImageData(w, h), info = new Float32Array(w * h * 2); return { img, info, all: [img.data, info] }; });
   function* steps(g, G, E) {
     const B = bits ||= bench(), [low, lowG] = B.low, [mask, maskG] = B.mask, [layer, layerG] = B.layer;
-    const { map, MAP, CH, TW, TH, scale } = E, LAND = E.land || LANDS.meadow, KIND = LAND.kinds, ROAD = LAND.path, S = LAND.whole ? shore(map, MAP, E.objects, E.dock) : DRY, Q = window.Water?.software ? 3 : 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
+    const { map, MAP, CH, TW, TH, scale } = E, LAND = E.land || LANDS.meadow, KIND = LAND.kinds, ROAD = LAND.path, S = LAND.whole ? Object.assign(shore(map, MAP, E.objects, E.dock), { bog: !!LAND.bog }) : DRY, Q = window.Water?.software ? 3 : 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
     // Per-tile inputs with a margin, so the field runs on across the chunk's edge exactly as the next chunk computes it.
     const road = (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && map.dirt[y * MAP + x], joins = (x, y) => {      // a road that stops just short of the town goes on until the stones begin
       if (E.paved(x, y)) return [1, 2, 3, 4].some(d => road(x + d, y) || road(x - d, y) || road(x, y + d) || road(x, y - d));

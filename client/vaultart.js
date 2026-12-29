@@ -246,6 +246,14 @@
   // ---- the stairways, drawn by field.js's drawPortal --------------------------------------------------------------------------------------
   // Stairs down (in Skaldholm, beside the Meeting Stone): a stone-rimmed stairwell whose steps run north, away from you, down into
   // a dark tunnel mouth with a blue glow. You step on from the south. It is centred on the portal; the posts around it are collision only.
+  // Coursed stone for the stairwell, painted once a shape and kept: these blocks are drawn every frame.
+  const kept = new Map();
+  function laid(g, w, d, h, top, left, right, z = 0) {
+    if (!window.Wilds?.mat || !City.kit.block) return prism(g, w, d, h, top, left, right, z);
+    const key = [w, d, h, top].join('|'); let s = kept.get(key);
+    if (!s) { const X = (w + d) * 22 + 3, Y = (w + d) * 11 + h + 3, k = 1.5, c = document.createElement('canvas'); c.width = Math.ceil(X * 2 * k); c.height = Math.ceil((Y + (w + d) * 11 + 3) * k); const q = c.getContext('2d'); q.setTransform(k, 0, 0, k, X * k, Y * k); City.kit.block(q, w, d, h, top, left, right, 0, Math.max(6, Math.min(12, h)), 24); s = { c, x: -X, y: -Y, w: c.width / k, h: c.height / k }; kept.set(key, s); }
+    g.drawImage(s.c, s.x, s.y - z, s.w, s.h);
+  }
   function stairsDown(g, sx, sy, t, title = 'Stairs to the Undervault') {
     g.save(); g.translate(sx, sy);
     const P = (x, y, z = 0) => iso(x, y, z), X0 = -1.7, X1 = 1.7, Y0 = -2.0, Y1 = 1.2;
@@ -271,18 +279,19 @@
       const tread = lerpColor([30, 34, 48], [176, 172, 184], shade), riser = lerpColor([10, 12, 18], [84, 82, 98], shade);
       face([P(X0, y1, z), P(X1, y1, z), P(X1, y1, z - 6), P(X0, y1, z - 6)], rgb(riser));
       face([P(X0, y0, z), P(X1, y0, z), P(X1, y1, z), P(X0, y1, z)], rgb(tread), 'rgba(8,8,14,.5)');
+      if (window.Wilds) { line(g, [P(X0, y1, z), P(X1, y1, z)], `rgba(236,232,240,${.5 * shade})`, 1.6); for (let j = 1; j < 4; j++) { const x = X0 + (X1 - X0) * (j + (k % 2 ? .3 : -.2)) / 4; line(g, [P(x, y0, z), P(x, y1, z), P(x, y1, z - 6)], 'rgba(8,8,14,.38)', 1); } }
     }
     g.restore();
     // Dressed stone border and lit inset treads make the opening read as a descent.
     for (let k=0;k<7;k++) { const y=Y0+(Y1-Y0)*k/7; const a=P(-1.92,y,18),b=P(-1.92,y+.28,18);line(g,[a,b],'#e8dfc9',2); }
     // parapets: north (behind), west and east, and short stubs either side of the way in
-    const parapet = (cx, cy, w, d, h = 17) => { g.save(); g.translate(...P(cx, cy)); prism(g, w, d, h, '#bdb5a4', '#948c7a', '#726a5a'); g.restore(); };
+    const parapet = (cx, cy, w, d, h = 17) => { g.save(); g.translate(...P(cx, cy)); laid(g, w, d, h, '#bdb5a4', '#948c7a', '#726a5a'); g.restore(); };
     parapet(0, -2.3, 4.9, .6); parapet(-1.98, -.4, .5, 3.4); parapet(1.98, -.4, .5, 3.4);
     // the lantern pillars either side of the way in
     for (const side of [-1, 1]) {
       g.save(); g.translate(...P(side * 1.95, 1.55));
-      prism(g, .55, .55, 62, '#bdb5a4', '#948c7a', '#726a5a');
-      prism(g, .7, .7, 8, '#c9c1b0', '#9c9482', '#7a7262', 62);
+      laid(g, .55, .55, 62, '#bdb5a4', '#948c7a', '#726a5a');
+      laid(g, .7, .7, 8, '#c9c1b0', '#9c9482', '#7a7262', 62);
       g.fillStyle = '#ffd890'; g.strokeStyle = '#3a3226'; g.lineWidth = 2; g.beginPath(); g.moveTo(-8, -78); g.lineTo(8, -78); g.lineTo(6, -96); g.lineTo(-6, -96); g.closePath(); g.fill(); g.stroke();
       g.restore();
       glow(g, '#ffb860', 16, () => { const q = P(side * 1.95, 1.55, 87); g.fillStyle = 'rgba(255,200,120,.4)'; g.beginPath(); g.arc(q[0], q[1], 9, 0, 6.283); g.fill(); });
