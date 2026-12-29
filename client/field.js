@@ -460,7 +460,7 @@
   // arrays, cloned objects and ground canvases are megabytes, and a long session or a Spark flight passes many zones). Anything else
   // is dropped in setZone and built again by ctxFor on return.
   const CTX_RECENT = 2; let ctxNear = new Set(), ctxRecent = [], ctxBuilds = 0, ctxDrops = 0;
-  function dropCtx(k, cc) { for (const { c } of cc.chunks.values()) { c.width = 0; c.height = 0; } cc.chunks.clear(); cc.empty.clear(); ctxs.delete(k); ctxDrops++; }
+  function dropCtx(k, cc) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); cc.empty.clear(); ctxs.delete(k); ctxDrops++; }
   const snapCtx = () => ({ z: zone, def: zdef, MAP, map, objects, nightLights, SHIFT, SPAWN, chunks });
   function adoptCtx(c) { zone = c.z; zdef = c.def; MAP = c.MAP; map = c.map; objects = c.objects; nightLights = c.nightLights; SHIFT = c.SHIFT; SPAWN = c.SPAWN; chunks = c.chunks; }
   function ctxFor(z) {
@@ -505,7 +505,7 @@
   // would paint the stand-in over the real ground, so the ground would change when you cross: a chunk is stale once any zone it stood in for has its context.
   const staleChunk = ch => ch.partial && unfinished(ch) || ch.standIn && ch.standIn.some(nb => ctxs.has(nb)) || ch.baked !== undefined && ch.baked !== stillWater();      // (or its water moves now and did not then, or the other way round)
   function setZone(z) {
-    window.Landscape?.repace(); window.Flora?.sweep(); making.clear();
+    window.Landscape?.repace(); window.Flora?.sweep(); dropJobs();
     miniFade = null;
     { const left = ctxs.get(zone); if (left) left.usedAt = performance.now(); }     // the zone you leave is still on screen: keep its ground
     const leftZone = zone;
@@ -528,7 +528,7 @@
     const held = new Set([...keepZones, ...ctxRecent]);
     for (const [k, cc] of [...ctxs]) {
       if (!held.has(k)) dropCtx(k, cc);
-      else if (!keepZones.has(k)) { for (const { c } of cc.chunks.values()) { c.width = 1; c.height = 1; } cc.chunks.clear(); cc.empty.clear(); }
+      else if (!keepZones.has(k)) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); cc.empty.clear(); }
     }
     if (leftZone !== zone) City.sweepSprites?.();     // scenery sprites of zones left two stays ago
     window.DayNight?.setZone(zdef);
@@ -841,27 +841,23 @@
     g.lineTo(peaks[n][0] + 3, peaks[n][1] + 8); g.closePath(); g.fill();
     return { c, ax, ay, w: 190, h: 170 };
   }
+  // The simple drawn trees and stones are only a fallback now: each is made the first time something asks for it, and then gets the grain and light of the ground.
   function buildSprites() {
-    for (let v = 0; v < 4; v++) {
-      sprites.tree[v] = makeTree(v); sprites.bush[v] = makeBush(v); sprites.rock[v] = makeRock(v);
-      emberSprites.tree[v] = makeCharTree(v); emberSprites.bush[v] = makeEmberBush(v); emberSprites.rock[v] = makeBasalt(v); emberSprites.spire[v] = makeSpire(v);
-      frostSprites.tree[v] = makeFrostPine(v); frostSprites.bush[v] = makeFrostBush(v); frostSprites.rock[v] = makeSnowRock(v); frostSprites.spire[v] = makeIceSpire(v); frostSprites.ice[v] = makeIceBlock(v);
-      fenSprites.tree[v] = makeWillow(v); fenSprites.bush[v] = makeReeds(v); fenSprites.rock[v] = makeFenRock(v); fenSprites.spire[v] = makeColumn(v); fenSprites.thicket[v] = makeThicket(v);
-    }
-    wearSprites();
+    const lazy = (S, kind, make) => { for (let v = 0; v < 4; v++) Object.defineProperty(S[kind], v, { configurable: true, enumerable: true, get() { const s = make(v); if (s?.c && window.Flora && (S === emberSprites || S === fenSprites)) Flora.weather(s.c, SPR, s.ax, s.ay, { x: v * 3 + 4 }); Object.defineProperty(S[kind], v, { value: s, writable: true, configurable: true, enumerable: true }); return s; } }); };
+    for (const [S, L] of [[sprites, { tree: makeTree, bush: makeBush, rock: makeRock }], [emberSprites, { tree: makeCharTree, bush: makeEmberBush, rock: makeBasalt, spire: makeSpire }], [frostSprites, { tree: makeFrostPine, bush: makeFrostBush, rock: makeSnowRock, spire: makeIceSpire, ice: makeIceBlock }],
+      [fenSprites, { tree: makeWillow, bush: makeReeds, rock: makeFenRock, spire: makeColumn, thicket: makeThicket }]]) for (const [k, f] of Object.entries(L)) lazy(S, k, f);
   }
-  // The flat-coloured scenery of the lands whose ground is painted gets the same grain and light as their ground.
-  function wearSprites() { if (!window.Flora) return; for (const S of [emberSprites, fenSprites]) for (const list of Object.values(S)) list.forEach((s, v) => { if (s?.c) Flora.weather(s.c, SPR, s.ax, s.ay, { x: v * 3 + list.length }); }); }
   const WYRD_NONE = {};                                   // the Wyrdwood's scenery is drawn by client/wyrdart.js through City.art
   const spriteSet = () => zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'wyrd' || zdef.theme === 'sky' || zdef.theme === 'deep' || zdef.theme === 'nacre' || zdef.theme === 'astral' || zdef.theme === 'prismwaste' || zdef.theme === 'orrery' || zdef.theme === 'moonspore' || zdef.theme === 'stormglass' || zdef.theme === 'sunward' || zdef.theme === 'ribbonwild' || zdef.theme === 'tanglecrown' || zdef.theme === 'worldtree' || zdef.theme === 'heartwood' || zdef.theme === 'lapiserg' || zdef.theme === 'frostwake' || zdef.theme === 'cairnspine' || zdef.theme === 'yearwheel' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme) ? WYRD_NONE : zdef.theme === 'ember' ? emberSprites : zdef.theme === 'frost' ? frostSprites : zdef.theme === 'fen' ? fenSprites : sprites;
 
   // ---------- ground chunks ----------
+  // Pixels are given back at once: left for the collector, a few seconds of walking or one jump can hold a hundred megabytes too long.
+  const freeChunk = ch => { ch.c.width = ch.c.height = 1; if (ch.fringe) ch.fringe.width = ch.fringe.height = 1; }, dropJobs = () => { for (const j of making.values()) if (!j.ch.partial) freeChunk(j.ch); making.clear(); };
   let chunks = new Map(); const making = new Map(); let chunkScale = 1, chunkCacheLimit = 32;
   function clearGroundChunks() {
-    for (const { c } of chunks.values()) { c.width = 1; c.height = 1; }
-    making.clear();
+    dropJobs(); for (const ch of chunks.values()) freeChunk(ch);
     chunks.clear();
-    for (const cc of ctxs.values()) { for (const { c } of cc.chunks.values()) { c.width = 1; c.height = 1; } cc.chunks.clear(); }
+    for (const cc of ctxs.values()) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); }
   }
   const CLIFF = 120, PADX = 10, PADTOP = 40;
   function chunkGeom(cx, cy) { const x0 = cx * CH, y0 = cy * CH; return { x0, y0, ox: (x0 - (y0 + CH)) * TW / 2 - TW / 2 - PADX, oy: (x0 + y0) * TH / 2 - PADTOP, w: CH * TW + TW + PADX * 2, h: CH * TH + TH + PADTOP + CLIFF }; }
@@ -1020,10 +1016,10 @@
   const unfinished = ch => { if (!ch.partial) return false; for (const j of making.values()) if (j.ch === ch) return false; return true; };      // begun, shown, and then dropped by a jump to another place
   let aheadAt = [0, 0], aheadGo = [0, 0], aheadThen = 0;
   function paintAhead() {
-    const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; const spare = () => window.Flora?.work(performance.now() + Math.max(3, dt * .08), window.Landscape?.tier > 0); if (!painted()) { making.clear(); spare(); return; }
-    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) > 3) { for (const [k, j] of making) if (!j.ch.partial) making.delete(k); if (!making.size) return; aheadGo = [0, 0]; } const go = Math.hypot(...aheadGo) > .5;
+    const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; const spare = () => window.Flora?.work(performance.now() + Math.max(3, dt * .08), window.Landscape?.tier > 0); if (!painted()) { dropJobs(); spare(); return; }
+    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) > 3) { for (const [k, j] of making) if (!j.ch.partial) { freeChunk(j.ch); making.delete(k); } if (!making.size) return; aheadGo = [0, 0]; } const go = Math.hypot(...aheadGo) > .5;
     const f = Math.min(1, dt / 400), sp = 1000 / Math.max(8, dt); aheadGo = [aheadGo[0] + (vx * sp - aheadGo[0]) * f, aheadGo[1] + (vy * sp - aheadGo[1]) * f];
-    let until = now + Math.max(4, dt * (go ? .16 : .12)), hurry = false; const M = go ? 60 : 200, qx = (aheadGo[0] - aheadGo[1]) * TW / 2, qy = (aheadGo[0] + aheadGo[1]) * TH / 2, px = qx * 3, py = qy * 3, [cx, cy] = camS(), l = cx - VW / 2 - M + Math.min(0, px), r = cx + VW / 2 + M + Math.max(0, px), t = cy - VH / 2 - M + Math.min(0, py), b = cy + VH / 2 + M + Math.max(0, py);
+    let until = now + Math.max(4, dt * (go ? .16 : .12)), hurry = false; const M = window.Water?.software ? 30 : go ? 60 : 200, qx = (aheadGo[0] - aheadGo[1]) * TW / 2, qy = (aheadGo[0] + aheadGo[1]) * TH / 2, px = qx * 3, py = qy * 3, [cx, cy] = camS(), l = cx - VW / 2 - M + Math.min(0, px), r = cx + VW / 2 + M + Math.max(0, px), t = cy - VH / 2 - M + Math.min(0, py), b = cy + VH / 2 + M + Math.max(0, py);
     // Ground less than about a second away gets a bigger share of each frame: many slightly longer frames are better than one long stop.
     const soon = G => G.ox < cx + VW / 2 + 40 + Math.max(0, qx * 1.2) && G.oy < cy + VH / 2 + 40 + Math.max(0, qy * 1.2) && G.ox + G.w > cx - VW / 2 - 40 + Math.min(0, qx * 1.2) && G.oy + G.h > cy - VH / 2 - 40 + Math.min(0, qy * 1.2);
     while (performance.now() < until) {
@@ -1031,7 +1027,7 @@
         const hx = Math.floor(hero.x / CH), hy = Math.floor(hero.y / CH), last = Math.ceil(MAP / CH) - 1; let best = null, bd = 1e9;
         for (let y = Math.max(0, hy - 6); y <= Math.min(last, hy + 6); y++) for (let x = Math.max(0, hx - 6); x <= Math.min(last, hx + 6); x++) { if (chunks.has(y * 100 + x)) continue; const G = chunkGeom(x, y); if (G.ox > r || G.oy > b || G.ox + G.w < l || G.oy + G.h < t) continue; const d = Math.hypot((x + .5) * CH - hero.x - aheadGo[0], (y + .5) * CH - hero.y - aheadGo[1]); if (d < bd) { bd = d; best = [x, y]; } }
         if (!best) { spare(); return; }
-        if (chunks.size >= chunkCacheLimit) { const k = chunks.keys().next().value, old = chunks.get(k), O = old.G; if (O.ox < r && O.oy < b && O.ox + O.w > l && O.oy + O.h > t) return; old.c.width = old.c.height = 1; chunks.delete(k); }
+        if (chunks.size >= chunkCacheLimit) { const k = chunks.keys().next().value, old = chunks.get(k), O = old.G; if (O.ox < r && O.oy < b && O.ox + O.w > l && O.oy + O.h > t) return; freeChunk(old); chunks.delete(k); }
         making.set(zone + '|' + (best[1] * 100 + best[0]), { ...landJob(...best), at: best });
       }
       const [k, job] = [...making].find(e => e[1].ch.partial) || making.entries().next().value; if (!hurry && (job.ch.partial || go && soon(job.ch.G))) { hurry = true; until = now + Math.max(8, dt * .34); } if (job.ch.baked !== stillWater()) { making.delete(k); continue; } if (job.it.next().done) { making.delete(k); const at = job.at[1] * 100 + job.at[0]; if (!job.ch.partial || chunks.get(at) === job.ch) chunks.set(at, job.ch); job.ch.partial = false; }
@@ -1337,12 +1333,12 @@
   }
   function getChunk(cx, cy) {
     const k = cy * 100 + cx; let ch = chunks.get(k);
-    if (ch && staleChunk(ch)) { ch.c.width = 1; ch.c.height = 1; chunks.delete(k); ch = null; }
+    if (ch && staleChunk(ch)) { freeChunk(ch); chunks.delete(k); ch = null; }
     if (!ch) {
       early = window.Landscape?.tier > 0 || !!window.Water?.software; try { ch = renderChunk(cx, cy); } finally { early = false; }
       if (chunks.size >= chunkCacheLimit) {
         const oldest = chunks.keys().next().value, old = chunks.get(oldest);
-        old.c.width = 1; old.c.height = 1; chunks.delete(oldest);
+        freeChunk(old); chunks.delete(oldest);
       }
     }
     else chunks.delete(k);
@@ -2576,7 +2572,8 @@
     skAura: 60, skMageWard: 72, skAssassinBuff: 56, skHunterBuff: 83 };
   const meleeHeight = e => MELEE_HEIGHT[e.kind];
   const fxOrigin = e => actorById(e.actor) || e;
-  function drawMeleeFx(g, e, back) {
+  function drawMeleeFx(g, e, back) { Craft.soft(g, () => meleeFx(g, e, back), true); }
+  function meleeFx(g, e, back) {
     if (e.t < 0) return;
     // The old fixed hero atlas contains its own painted rune slash. Modular
     // weapons and remote actors need the separate cue; heroSpr is not global eligibility.
@@ -3340,7 +3337,8 @@
     g.globalAlpha = (1 - p) * .25; g.fillStyle = '#e8d0a0'; g.beginPath(); g.ellipse(sx, sy, R * 62.225, R * 31.112, 0, 0, 6.283); g.fill(); g.restore();
   }
   // A glowing ring at the feet of anyone with an active buff, flickering when it is about to end.
-  function drawBuffRings(g, who, t) {
+  function drawBuffRings(g, who, t) { if (who.buffs?.length && !who.dead) Craft.soft(g, () => buffRings(g, who, t), true); }
+  function buffRings(g, who, t) {
     if (!who.buffs?.length || who.dead) return;
     const [sx, sy] = w2s(who.x, who.y);
     who.buffs.forEach((b, i) => {
@@ -4777,8 +4775,7 @@
       const fill = g.createRadialGradient(0, 0, 4, 0, 0, rx); fill.addColorStop(0, `rgba(${col},${c.state === 'ringing' ? .3 : c.state === 'waiting' && inside ? .24 : .1})`); fill.addColorStop(1, `rgba(${col},.02)`);
       g.fillStyle = fill; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 6.283); g.fill();
       const live = c.state === 'waiting' || c.state === 'ringing' || c.state === 'done';
-      g.lineWidth = live ? 5 : 3; g.strokeStyle = `rgba(${col},${(live ? .72 : .45) + .22 * Math.sin(t * 2.2)})`; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 6.283); g.stroke();
-      g.lineWidth = live ? 2.4 : 1.6; g.strokeStyle = `rgba(${col},${live ? .7 : .5})`; g.beginPath(); g.ellipse(0, 0, rx * .78, ry * .78, 0, 0, 6.283); g.stroke();
+      const tint = '#' + col.split(',').map(v => (+v).toString(16).padStart(2, '0')).join(''); Craft.ring(g, 0, 0, rx, ry, tint, (live ? .95 : .6) + .2 * Math.sin(t * 2.2), true); if (live) Craft.ring(g, 0, 0, rx * .78, ry * .78, tint, .8);
       if (c.state === 'ringing') {
         const f = clamp((c.left || 0) / (c.burn || 1), 0, 1);
         g.lineWidth = 6; g.lineCap = 'round'; g.strokeStyle = `rgba(${col},.95)`; g.shadowColor = `rgb(${col})`; g.shadowBlur = 12; g.beginPath(); g.ellipse(0, 0, rx * 1.05, ry * 1.05, 0, -Math.PI / 2, -Math.PI / 2 + 6.283 * f); g.stroke(); g.shadowBlur = 0;
@@ -5150,9 +5147,7 @@
   // A gate: two stone posts, a lintel and a swirling plane between them. The server owns the actual move.
   function drawPortal(g, p, sx, sy, t) {
     if (p.vault) return;   // a vault is the city's own arch seen from this side: a doorway you walk through, never a portal marker
-    if (!['stairs_down','stairs_up'].includes(p.look)) { g.save(); g.strokeStyle = '#d9f6be'; g.lineWidth = 2.5;
-    g.globalAlpha = reducedMotion() ? .7 : .55 + .18*Math.sin(t*2);
-    g.beginPath(); g.ellipse(sx, sy, 62.2*Math.max(p.r,2.8), 31.1*Math.max(p.r,2.8), 0, 0, Math.PI*2); g.stroke(); g.restore(); }
+    if (!['stairs_down','stairs_up'].includes(p.look)) Craft.ring(g, sx, sy, 62.2 * Math.max(p.r, 2.8), 31.1 * Math.max(p.r, 2.8), '#d9f6be', reducedMotion() ? .8 : .72 + .18 * Math.sin(t * 2), true);
     if (p.walk) { ExitPaths.gate(g,p,zdef,ZONES[p.to],w2s,t,reducedMotion()); return; }
     const made = { skybridge: () => SkybridgeArt, emberwake: () => EmberwakeArt, chained_forge: () => ChainedForgeArt, blackhour: () => BlackhourArt, longship: () => LongshipArt, nornroot: () => NornrootArt, eye_below: () => EyeBelowArt, elder_hollow: () => ElderHollowArt, thousandfold: () => PavilionArt, rain_crown: () => RainCrownArt, seed_vault: () => SeedVaultArt, sunken_astrolabe: () => SunkenArt, thunderheart_gate: () => ThunderArt }[p.look] || (SeasonDungeonArt.isTheme(p.look) ? () => SeasonDungeonArt : p.look === 'cathedral' ? () => CathedralArt : null);
     if (window.Gates && Gates.small(g, p.look === 'cathedral' ? (ZONES[p.to] || zdef).theme : p.look, p.name || ZONES[p.to]?.name || '', sx, sy, t)) return;      // cut stone, in that dungeon's own colours (gates.js)
@@ -5178,7 +5173,8 @@
     legendary: { color: '#ff9a2e', core: '#fff0c8', tier: 4 },
     hierloom: { color: '#ffd24a', core: '#fff9d4', tier: 5 },
   };
-  function drawLootPillar(g, drop, item, sx, sy, t) {
+  function drawLootPillar(g, ...a) { Craft.soft(g, () => lootPillar(g, ...a), true); }
+  function lootPillar(g, drop, item, sx, sy, t) {
     const rarity = drop.gear?.rarity || item?.rarity, style = LOOT_PILLARS[rarity];
     if (!drop.item || !style) return;
     const { color, core, tier } = style, height = 54 + tier * 18, width = 10 + tier * 3;
@@ -5310,7 +5306,7 @@
     // Keep the entire viewport's working set. A taller tablet viewport needs
     // more than 31 chunks; evicting visible chunks recreated canvases every frame.
     const groundChunks = visibleChunks();
-    chunkCacheLimit = Math.max(32, groundChunks.length) + (painted() ? 12 : 0);
+    chunkCacheLimit = Math.max(32, groundChunks.length); if (painted()) chunkCacheLimit = Math.min(chunkCacheLimit, groundChunks.length + (window.Water?.software ? 4 : 8));
     for (const [chx, chy] of groundChunks) {
       const G = chunkGeom(chx, chy), dx = G.ox - cx + VW / 2 + sxo, dy = G.oy - cy + VH / 2 + syo;
       if (dx > VW || dy > VH || dx + G.w < 0 || dy + G.h < 0) continue;      // the world box of the screen is much bigger than the screen itself
@@ -5335,7 +5331,7 @@
     }
     // A neighbour's ground canvases are released a few seconds after the last one was drawn (walked away from that border): they are the
     // biggest thing the client holds, and they come back chunk by chunk as they reach the screen.
-    { const now = performance.now(); for (const [k, cc] of ctxs) if (k !== zone && cc.chunks.size && now - (cc.usedAt || 0) > 4000) { for (const { c } of cc.chunks.values()) { c.width = 1; c.height = 1; } cc.chunks.clear(); } }
+    { const now = performance.now(); for (const [k, cc] of ctxs) if (k !== zone && cc.chunks.size && now - (cc.usedAt || 0) > 4000) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); } }
     g.imageSmoothingEnabled = true;
     drawLivingWater(g, t);
     if (zdef.theme === 'emberwake' || zdef.theme === 'chained_forge' || zdef.theme === 'ember') {
@@ -5369,14 +5365,13 @@
     for (const who of [hero, ...remotePlayers.values(), ...guards.values()]) drawBuffRings(g, who, t);
     for (const e of effects) if (e.kind === 'splat') { const [sx, sy] = w2s(e.x, e.y), a = clamp(1 - (e.t - 3) / 3, 0, 1) * .5; g.fillStyle = e.col; g.globalAlpha = a; g.beginPath(); g.ellipse(sx, sy, 26 * e.s, 12 * e.s, 0, 0, 6.283); g.fill(); g.globalAlpha = 1; }
     for (const e of effects) {
-      if (e.kind === 'slam') drawGroundSlam(g, e);
-      else if (groundSkillFx(e)) drawSkillFx(g, e, 'floor');
+      if (e.kind === 'slam') Craft.soft(g, () => drawGroundSlam(g, e), true);
+      else if (groundSkillFx(e)) Craft.soft(g, () => drawSkillFx(g, e, 'floor'), true);
     }
     // Selection belongs to the floor, below every body and foreground object.
     if (hero.target && !hero.target.dead) {
       const target = hero.target, [sx, sy] = w2s(target.x, target.y);
-      g.strokeStyle = '#ffe066'; g.lineWidth = 2.5; g.beginPath();
-      g.ellipse(sx, sy + 2, 32 * target.d.scale, 13 * target.d.scale, 0, 0, 6.283); g.stroke();
+      Craft.ring(g, sx, sy + 2, 32 * target.d.scale, 13 * target.d.scale, '#ffe066', 1); Craft.ring(g, sx, sy + 2, 32 * target.d.scale, 13 * target.d.scale, '#ffe066', .6);
     }
     // build the depth-sorted list of everything standing on the ground
     const list = [], onScreen = (sx, sy, m) => sx > -m && sx < VW + m && sy > -m * 1.6 && sy < VH + m * 1.6;
@@ -5550,7 +5545,7 @@
         const nameText = (remote.gauntlet ? remote.look.name + ' · Opponent' : remote.escort ? remote.look.name + ' · Escort' : remote.guard ? `${remote.look.name} · Lv ${remote.level ?? ''}` : (window.Achievements?.displayName(remote) || remote.look.name) + (remote.pvpFlag ? ' · PvP' : '')) + (remote.dead && remote.ghost ? ' · Ghost' : '');
         g.strokeText(nameText, 0, -128); g.fillText(nameText, 0, -128);
         if (remote.reborn?.tier) { const label = window.Rebirth.title(remote.reborn.tier); g.font = '13px "Jua", sans-serif'; g.fillStyle = window.Rebirth.color(remote.reborn.tier); g.lineWidth = 3; g.strokeText(label, 0, -144); g.fillText(label, 0, -144); }
-        if (hero.pvpTargetId === remote.id) { g.strokeStyle = '#ffe066'; g.lineWidth = 2.5; g.beginPath(); g.ellipse(0, 2, 30, 12, 0, 0, 6.283); g.stroke(); }
+        if (hero.pvpTargetId === remote.id) for (const k of [1, .6]) Craft.ring(g, 0, 2, 30, 12, '#ffe066', k);
         g.fillStyle = '#16263dcc'; g.fillRect(-25, -116, 50, 5); g.fillStyle = remote.escort ? '#ffcf5a' : remote.guard ? '#7cd4ff' : '#8ee7a5'; g.fillRect(-25, -116, 50 * remote.hp / remote.maxHp, 5);
         g.restore(); continue;
       }
@@ -5614,13 +5609,13 @@
       g.strokeStyle='#ffc477';g.lineWidth=2;g.beginPath();
       for(let n=0;n<5;n++){const x=sx-36+n*18;g.moveTo(x,sy+7);g.lineTo(x+5,sy-7);}
       g.stroke();g.restore();
-    } else if (e.kind === 'ring') {
-      if (e.t < 0) continue;
+    } else if (e.kind === 'ring') Craft.soft(g, () => {
+      if (e.t < 0) return;
       const p = e.still ? .25 : e.t / (e.life ?? .9), [sx, sy] = w2s(e.x, e.y), m = e.grow || 1;
-      if (e.col) { g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - p; g.strokeStyle = e.col; } else g.strokeStyle = `rgba(255,224,102,${1 - p})`;
-      g.lineWidth = 6 * (1 - p) + 1; g.beginPath(); g.ellipse(sx, sy, 30 + p * 120 * m, 14 + p * 56 * m, 0, 0, 6.283); g.stroke(); if (e.col) g.restore();
-    }
-    for (const e of effects) if (e.kind === 'luPillar' || e.kind === 'luRays' || e.kind === 'rbPillar') drawLevelFx(g, e); else if (e.kind.startsWith('sk') && meleeHeight(e) == null) drawSkillFx(g, e);
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - p; g.strokeStyle = e.col || '#ffe066'; g.lineWidth = 6 * (1 - p) + 1; g.beginPath(); g.ellipse(sx, sy, 30 + p * 120 * m, 14 + p * 56 * m, 0, 0, 6.283); g.stroke(); g.restore();
+    }, true);
+    for (const e of effects) if (e.kind === 'luPillar' || e.kind === 'luRays' || e.kind === 'rbPillar') Craft.soft(g, () => drawLevelFx(g, e), true); else if (e.kind.startsWith('sk') && meleeHeight(e) == null) Craft.soft(g, () => drawSkillFx(g, e), true);
+    Craft.soft(g, () => {
     for (const b of bolts) {
       const [sx, sy] = w2s(b.x, b.y, 42), [tx, ty] = w2s(b.x - b.fx * .45, b.y - b.fy * .45, 42), [ux, uy] = projDir(b.fx, b.fy);
       const w = b.size || 9;
@@ -5677,6 +5672,7 @@
       }
       g.restore();
     }
+    }, true);
     for (const p of parts) { const [sx, sy] = w2s(p.x, p.y, p.z); g.globalAlpha = 1 - p.t / p.life; g.fillStyle = p.col; g.beginPath(); g.arc(sx, sy, p.size, 0, 6.283); g.fill(); } g.globalAlpha = 1;
     { const reduced = reducedMotion();                                   // numbers: pop, eased climb with a sideways arc, hold, late fade (DamageNumbers.pose)
       g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';

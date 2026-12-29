@@ -273,8 +273,20 @@
     g.strokeText(tr('Rich fishing spot'), x, y - 45); g.fillStyle = '#fff1a5'; g.fillText(tr('Rich fishing spot'), x, y - 45); g.font = '12px sans-serif'; g.strokeText(requirement(own?.zone || 0, true), x, y - 28); g.fillText(requirement(own?.zone || 0, true), x, y - 28); g.restore();
   }
 
+  // A ripple: a lit crest on the far side and a darker trough behind it, both fading out at the ends.
   function ring(g, x, y, r, colour, alpha = 1) {
-    g.save(); g.globalAlpha *= alpha; g.strokeStyle = colour; g.lineWidth = 1.6; g.beginPath(); g.ellipse(x, y, r, r * .42, 0, 0, Math.PI * 2); g.stroke(); g.restore();
+    g.save(); g.lineCap = 'round'; const q = g.globalAlpha * alpha;
+    for (const [from, to, dy, w, a, col] of [[3.35, 6.07, 0, 1.7, .95, colour], [3.7, 5.7, -.6, 2.8, .30, colour], [.25, 2.9, 0, 1.2, .55, colour], [3.4, 6.0, 1.7, 2.2, .16, '#0b2430'], [.3, 2.85, -1.6, 2.2, .20, '#0b2430']]) {
+      const n = 7, m = (from + to) / 2; g.strokeStyle = col; g.lineWidth = w;
+      for (let i = 0; i < n; i++) { const u = from + (to - from) * i / n, v = from + (to - from) * (i + 1.02) / n; g.globalAlpha = q * a * Math.pow(Math.cos(((u + v) / 2 - m) / (to - from) * 2.9), 2); g.beginPath(); g.ellipse(x, y + dy, r, r * .46, 0, u, v); g.stroke(); }
+    }
+    g.restore();
+  }
+  // Fish seen from above through the water, circling a rich spot.
+  function shoal(g, x, y, time, still, seed) {
+    const puff = window.Craft?.puff([14, 40, 52]); if (!puff) return;
+    for (let i = 0; i < 4; i++) { const w = still ? i * 1.7 : time / (2300 + i * 420) * (i % 2 ? -1 : 1) + i * 1.9 + seed, R = 24 + i * 9, px = x + Math.cos(w) * R, py = y + Math.sin(w) * R * .46, dir = Math.atan2(Math.cos(w) * .46, -Math.sin(w)) + (i % 2 ? Math.PI : 0), wag = still ? 0 : Math.sin(time / 130 + i * 2) * .35, L = 15 + i % 3 * 3;
+      g.save(); g.translate(px, py); g.rotate(dir); g.globalAlpha *= .62; g.drawImage(puff, -L * .8, -4.6, L * 1.7, 9.2); g.translate(-L * .55, 0); g.rotate(wag); g.drawImage(puff, -L * .72, -3.1, L * .9, 6.2); g.restore(); }
   }
   // Ground ripples run below people; rods, bobbers and the reel arc run after the scene's depth-sorted actors.
   function drawFishing(g, project, width, height, ground = false, reduced = calm()) {
@@ -283,6 +295,7 @@
       for (const spot of spots) {
         const [x, y] = project(spot.x, spot.y), phase = reduced ? .5 : (time / 1400 + spot.x) % 1;
         spotLabel(g, x, y);
+        if (!lavaWater(own?.zone)) shoal(g, x, y, time, reduced, spot.x);
         ring(g, x, y, 32 + phase * 50, lavaWater(own?.zone) ? '#ffa652' : '#b9efff', .85 - phase * .5);
         if (!reduced) ring(g, x, y, 24 + ((phase + .5) % 1) * 50, '#e1f7ff', .45);
       }

@@ -127,7 +127,8 @@
     g.save();
     g.globalCompositeOperation = 'screen';
     g.globalAlpha = opacity * (still ? .88 : .88 + .12 * Math.sin(t * Math.PI * 2));
-    g.drawImage(glow, x + left, y + top);
+    g.imageSmoothingEnabled = true; const still0 = g.globalAlpha; g.drawImage(glow, x + left, y + top);      // the light itself, then the haze it throws around the blade
+    for (const [k, a] of [[1.12, .34], [1.28, .16]]) { const w = glow.width * k, h = glow.height * k, pad = 5 * k; g.globalAlpha = still0 * a; g.drawImage(glow, x + left - (w - glow.width) / 2 - pad, y + top - (h - glow.height) / 2 - pad, w + pad * 2, h + pad * 2); }
     if (!still) {
       const reach = attacking ? 1.4 : 1;
       for (let i = 0; i < 7; i++) {
@@ -139,7 +140,7 @@
         const py = y + sy - age * theme.rise * reach + (theme.gravity || 0) * age * age;
         g.globalAlpha = opacity * Math.min(1, age * 10) * (1 - age);
         g.fillStyle = g.strokeStyle = theme.light;
-        theme.particle(g, px, py, direction, .85 + i % 3 * .19, age, i);
+        const spark = () => theme.particle(g, px, py, direction, .85 + i % 3 * .19, age, i); if (window.Craft) { const q = g.globalAlpha; g.globalAlpha = q * .5; g.drawImage(Craft.puff(theme.rgb), px - 7, py - 7, 14, 14); g.globalAlpha = q; Craft.soft(g, spark, true); } else spark();
       }
     }
     g.restore();
