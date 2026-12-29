@@ -4026,7 +4026,7 @@
       g.imageSmoothingEnabled = false;
       Figures.draw(g, img, x, src.meta.clips.idle.row * fh + y, w, h, (96 - dw) / 2, (96 - dh) / 2, dw, dh);
     }
-    return !(window.Figures3D?.on && window.Beasts3D?.coming(ART_FROM.get(target.kind) || target.kind));
+    return !window.Figures3D?.coming(target.kind, ART_FROM.get(target.kind) || target.kind);
   }
   // Test mode (window.__valhallaTestSprites): one small coloured block per enemy kind instead of the atlas PNGs. The clip
   // table is the real one's shape (same names, frame counts and rates), so every animation state still finds its frame.

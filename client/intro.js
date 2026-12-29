@@ -14,7 +14,7 @@
   const TW = 88, TH = 44;                          // the game's tile size in px (field.js)
   const DUR = 62, ARRIVE = 54.5;
   const SHIP = D.ship, LEN = SHIP.y1 - SHIP.y0, MID = (SHIP.y0 + SHIP.y1) / 2;
-  const SKIPPER = (window.WORLD_MAP.npcs || []).find(n => n.id === 'dock_skipper');
+  let helmsman = null; const SKIPPER = (window.WORLD_MAP.npcs || []).find(n => n.id === 'dock_skipper');
   D.bollards ||= [SHIP.y0 + 1.6, SHIP.y1 - 1.4];
   const deckZ = u => 30 + 26 * (2 * u - 1) ** 4 - 16;   // the ship's deck height above the waterline at fraction u of its length (meadowdock.js)
   // The hero stands well forward: clear of the sail's near end on screen (the hero is painted over the scene, so the sail cannot cover them).
@@ -129,7 +129,7 @@
       if (off.dy < 1.2) window.MeadowDock.moor(g, d2, P);
       // Skipper Halvard at the steering oar, all the way.
       if (SKIPPER) {
-        const [sx, sy] = P(ship.x + .2, ship.y0 + SKIPPER_U * LEN, deckZ(SKIPPER_U) + 3 + bob(t)), npc = { ...SKIPPER, x: -999, y: -999, key: false, offers: [], buys: null, moving: false, fx: 0, fy: 1 };
+        const [sx, sy] = P(ship.x + .2, ship.y0 + SKIPPER_U * LEN, deckZ(SKIPPER_U) + 3 + bob(t)), npc = helmsman ||= { ...SKIPPER, x: -999, y: -999, key: false, offers: [], buys: null, moving: false, fx: 0, fy: 1 };      // one and the same person from picture to picture
         window.NpcArt?.readyFor?.([npc]);
         g.save(); g.translate(sx, sy); g.scale(f.k, f.k); try { window.City?.drawNpc(g, npc, 0, 0, t, false, false); } catch { /* art still loading */ } g.restore();
       }

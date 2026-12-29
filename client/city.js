@@ -722,6 +722,7 @@
     const sky=g.createLinearGradient(0,0,0,N);sky.addColorStop(0,'#3a4d63');sky.addColorStop(1,'#1c2530');g.fillStyle=sky;g.fillRect(0,0,N,N);
     const ready=plain||!!window.NpcArt?.readyFor?.([npc]);
     if(!plain){window.NpcArt?.readyFor?.([npc]);try{g.translate(N/2,0);g.scale(2.3*k,2.3*k);drawNpc(g,npc,0,headTop(npc)+7,0,false,true);}catch{/* art still loading */}}
+    else if(npc.art==='mailbox'&&window.Mail?.draw){g.translate(N/2,N*.93);g.scale(1.1*k,1.1*k);Mail.draw(g);}
     g.restore();c.dataset.npc=npc.id;return ready;
   }
   setInterval(()=>{if(current&&!$('npc-dialogue').hidden)portrait(current);},700);   // late-loading art

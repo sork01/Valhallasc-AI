@@ -78,8 +78,10 @@
   // Figures are painted over when shown (figures.js); a page without that file shows the plain picture.
   const paint = (g, ...a) => window.Figures ? window.Figures.draw(g, ...a) : g.drawImage(...a);
   // The person as a 3D figure (folk3d.js), when that is the chosen style and the pieces are in; people recoloured per town keep their own colours.
+  const ownOf = a => a.m.designs?.[a.art]?.general ? { skin: a.who?.identity?.skin, hair: a.who?.identity?.hair, cloth: a.who?.color } : null;
+  const modelled = (n, a) => !window.Figures3D?.on || !window.Folk3D || Folk3D.person(a.art, ownOf(a)) !== null;      // false while the model is on its way
   function model(g, n, t, talk, portrait) {
-    const a = window.Figures3D?.on && window.Folk3D && art(n); if (!a) return false; const own = a.m.designs?.[a.art]?.general ? { skin: a.who?.identity?.skin, hair: a.who?.identity?.hair, cloth: a.who?.color } : null;
+    const a = window.Figures3D?.on && window.Folk3D && art(n); if (!a) return false; const own = ownOf(a);
     return Folk3D.npc(g, n, t, talk, portrait, a.art, own);
   }
   function draw(g, n, t, talk = false, portrait = false) {
@@ -216,7 +218,7 @@
     return { x, y, width: socket.width * scale, collar, top: topX, hair: socket.hair * scale, brow, mirrored: !!pose.mirrored };
   }
   window.NpcArt = { ready, draw, frame, head, top(n) { const a = art(n); return a && a.m.tops?.[a.art] ? (a.m.tops[a.art] * a.m.scale + 3 + (swimmer(n) ? LIFT : 0)) * (n.look?.scale || 1) : null; },
-    readyFor(npcs) { return !!meta && npcs.every(n => { const a = art(n); return !a || !!source(a.key); }); },
+    readyFor(npcs) { return !!meta && npcs.map(n => { const a = art(n); return !a || !!source(a.key) && modelled(n, a); }).every(Boolean); },      // (asks for all of them at once)
     styleOf(n) { const a = art(n); return a ? (a.isNew ? 'player' : 'saved') : null; },
     get manifest() { return meta; }, get fresh() { return fresh; }, get cacheSize() { return tinted.size; }, get cacheLimit() { return cacheLimit(); } };
 })();
