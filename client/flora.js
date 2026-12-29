@@ -158,9 +158,9 @@
 
   // ---------- stones: a lump cut into planes, lit from the same side, sunk into the turf ----------
   const stones = new Map();
-  function stone(size, v) {
-    const key = size + '|' + v; let p = stones.get(key); if (p) return p; const rnd = rngf(6151 * (v + 1) + size * 97), W = size, w = W * 2.9, h = W * 2.6, [c, g] = canvas(w, h), warm = v % 3 === 1; g.translate(w / 2, h - W * .62);
-    const P = warm ? ['#4d463f', '#6f665a', '#958a78', '#b9ad97', '#d9cfb9'] : ['#434a50', '#646d72', '#879093', '#acb3b1', '#d2d6cf'], n = 9, rim = [], H = W * (.95 + rnd() * .45), wide = 1 + rnd() * .22, skew = (rnd() - .5) * .3;
+  function stone(size, v, ash = false) {      // ash: the dark, dry stone of a burnt land
+    const key = size + '|' + v + (ash ? 'a' : ''); let p = stones.get(key); if (p) return p; const rnd = rngf(6151 * (v + 1) + size * 97), W = size, w = W * 2.9, h = W * 2.6, [c, g] = canvas(w, h), warm = v % 3 === 1; g.translate(w / 2, h - W * .62);
+    const P = ash ? (warm ? ['#33282a', '#584540', '#806657', '#a5866f', '#c4a68c'] : ['#2c282c', '#4c454a', '#706669', '#92868a', '#b3a6a3']) : warm ? ['#4d463f', '#6f665a', '#958a78', '#b9ad97', '#d9cfb9'] : ['#434a50', '#646d72', '#879093', '#acb3b1', '#d2d6cf'], n = 9, rim = [], H = W * (.95 + rnd() * .45), wide = 1 + rnd() * .22, skew = (rnd() - .5) * .3;
     for (let i = 0; i < n; i++) { const a = Math.PI + i / (n - 1) * Math.PI, q = .88 + rnd() * .24; rim.push([Math.cos(a) * W * wide * q + Math.sin(a) * -skew * W, Math.sin(a) * H * q]); }
     rim[0][1] = -W * .1; rim[n - 1][1] = -W * .06; const base = [[W * wide * .80, W * .20], [W * .28, W * .40], [-W * .32, W * .38], [-W * wide * .84, W * .16]], all = rim.concat(base), ridge = [[-W * .42 + rnd() * W * .2, -H * .50], [W * .02 + rnd() * W * .2, -H * (.60 + rnd() * .1)], [W * .50, -H * .36]], low = [[-W * .30, W * .02], [W * .22, W * .06]];
     const poly = (pts, col) => { g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fillStyle = col; g.fill(); };
@@ -173,7 +173,7 @@
     const [c2, g2] = canvas(w, h); g2.drawImage(c, 0, 0, w, h); g2.translate(w / 2, h - W * .62); if (v % 4 < 2) { g2.globalCompositeOperation = 'source-atop'; const m0 = (rnd() - .5) * .5; for (let i = 0; i < W * (v % 4 ? .9 : 1.9); i++) { const a = rnd(), x = W * (m0 - .60 + a * .9), y = -H * (.58 + rnd() * .36) + Math.abs(a - .45) * H * .35; g2.fillStyle = ['#5d7a3c', '#7b9a49', '#9ab85c'][rnd() * 3 | 0]; g2.beginPath(); g2.ellipse(x, y, 1.2 + rnd() * W * .055, 1 + rnd() * W * .03, 0, 0, TAU); g2.fill(); } g2.globalCompositeOperation = 'source-over'; }      // moss only where it is green around
     for (let i = 0; i < 4 + W / 12; i++) { const x = (rnd() - .5) * W * 1.9; blades(g2, x, W * .42 - Math.abs(x) * .16, 6 + rnd() * 4 | 0, 4.5, 6 + W * .10 + rnd() * 4, rnd); } p.turf = c2; return p;
   }
-  function drawStone(g, size, v, sx, sy, turf) { const p = stone(size, v); g.drawImage(turf ? p.turf : p.c, sx + p.x, sy + p.y, p.w, p.h); }
+  function drawStone(g, size, v, sx, sy, turf, ash) { const p = stone(size, v, ash); g.drawImage(turf ? p.turf : p.c, sx + p.x, sy + p.y, p.w, p.h); }
 
   // Cuts the empty margin off a finished part: every pixel of it would be blended each frame for nothing.
   function trim(p) {

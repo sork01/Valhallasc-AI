@@ -822,7 +822,10 @@
       frostSprites.tree[v] = makeFrostPine(v); frostSprites.bush[v] = makeFrostBush(v); frostSprites.rock[v] = makeSnowRock(v); frostSprites.spire[v] = makeIceSpire(v); frostSprites.ice[v] = makeIceBlock(v);
       fenSprites.tree[v] = makeWillow(v); fenSprites.bush[v] = makeReeds(v); fenSprites.rock[v] = makeFenRock(v); fenSprites.spire[v] = makeColumn(v); fenSprites.thicket[v] = makeThicket(v);
     }
+    wearSprites();
   }
+  // The flat-coloured scenery of the lands whose ground is painted gets the same grain and light as their ground.
+  function wearSprites() { if (!window.Flora) return; for (const S of [emberSprites, fenSprites]) for (const list of Object.values(S)) list.forEach((s, v) => { if (s?.c) Flora.weather(s.c, SPR, s.ax, s.ay, { x: v * 3 + list.length }); }); }
   const WYRD_NONE = {};                                   // the Wyrdwood's scenery is drawn by client/wyrdart.js through City.art
   const spriteSet = () => zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'wyrd' || zdef.theme === 'sky' || zdef.theme === 'deep' || zdef.theme === 'nacre' || zdef.theme === 'astral' || zdef.theme === 'prismwaste' || zdef.theme === 'orrery' || zdef.theme === 'moonspore' || zdef.theme === 'stormglass' || zdef.theme === 'sunward' || zdef.theme === 'ribbonwild' || zdef.theme === 'tanglecrown' || zdef.theme === 'worldtree' || zdef.theme === 'heartwood' || zdef.theme === 'lapiserg' || zdef.theme === 'frostwake' || zdef.theme === 'cairnspine' || zdef.theme === 'yearwheel' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme) ? WYRD_NONE : zdef.theme === 'ember' ? emberSprites : zdef.theme === 'frost' ? frostSprites : zdef.theme === 'fen' ? fenSprites : sprites;
 
@@ -867,7 +870,7 @@
     }
     if (stand_in.size) ch.standIn = [...stand_in]; stand_in = before; yield;
     const setts = zdef.theme !== 'fen' && zdef.theme !== 'city', inTown = (x, y) => !!hub && setts && x + .5 >= hub.x0 && x + .5 <= hub.x1 && y + .5 >= hub.y0 && y + .5 <= hub.y1;
-    if (!landscaped()) renderChunk(0, 0, { g, G, paved: inTown });      // this zone's own small things lie on the painted ground
+    if (!landscaped() && E) renderChunk(0, 0, { g, G, paved: inTown });      // this zone's own small things lie on the painted ground
     const town = hub && setts ? cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && c[0] + .5 >= hub.x0 && c[0] + .5 <= hub.x1 && c[1] + .5 >= hub.y0 && c[1] + .5 <= hub.y1) : []; if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => o.x > hub.x0 && o.x < hub.x1 && o.y > hub.y0 && o.y < hub.y1 && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub);
     if (!landscaped()) return;
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
@@ -875,6 +878,8 @@
       fringe = document.createElement('canvas'); fringe.width = Math.ceil(G.w * chunkScale); fringe.height = Math.ceil(G.h * chunkScale); const f = fringe.getContext('2d'); f.scale(chunkScale, chunkScale);
       f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(f, c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, land: Landscape.land(zdef.theme), paved: () => false, fringe: true });
       f.globalCompositeOperation = 'destination-out'; f.beginPath(); for (const c of cells) if (map.floor[c[2]]) tile(f, c[3], c[4], -1); f.fill();
+      // (the joints between two floor tiles go too: left standing, they drew a net of unshaded grass across every shadow near a border)
+      f.lineWidth = 3.2; f.beginPath(); for (const [x, y, i, px, py] of cells) if (map.floor[i]) { if (x + 1 < MAP && map.floor[i + 1]) { f.moveTo(px + TW / 2, py + TH / 2); f.lineTo(px, py + TH); } if (y + 1 < MAP && map.floor[i + MAP]) { f.moveTo(px - TW / 2, py + TH / 2); f.lineTo(px, py + TH); } if (x > 0 && map.floor[i - 1]) { f.moveTo(px, py); f.lineTo(px - TW / 2, py + TH / 2); } if (y > 0 && map.floor[i - MAP]) { f.moveTo(px, py); f.lineTo(px + TW / 2, py + TH / 2); } } f.stroke();
     }
     ch.fringe = fringe;
   }
@@ -888,7 +893,7 @@
   const PLANT = { oak_tree: 'oak', birch_tree: 'birch', willow_tree: 'willow', apple_tree: 'apple', hawthorn_bush: 'hawthorn' };
   function plantOf(o, set) { if (!window.Flora) return null; const p = PLANT[o.kind]; if (p) return p; if (set !== sprites) return null; return o.kind === 'tree' ? (o.v % 4 === 2 ? 'maple' : 'linden') : o.kind === 'bush' ? 'hazel' : null; }
   // Flowers and stones with their own drawing in flora.js: [kind, size].
-  function growthOf(o, set) { if (!window.Flora) return null; if (o.kind === 'wildflowers') return ['flowers']; if (o.kind === 'rock' && set === sprites) return ['stone', 22 + Math.floor(hash2(o.x | 0, o.y | 0, 41) ** 1.6 * 4) * 5 - 4]; if (o.kind === 'cairn_boulder' && zdef.theme === 'meadow') return ['stone', o.r > 1 ? 62 : 46]; return null; }
+  function growthOf(o, set) { if (!window.Flora) return null; if (o.kind === 'wildflowers') return ['flowers']; if (o.kind === 'rock' && set === sprites) return ['stone', 22 + Math.floor(hash2(o.x | 0, o.y | 0, 41) ** 1.6 * 4) * 5 - 4]; if (o.kind === 'cairn_boulder' && (zdef.theme === 'meadow' || set === sprites)) return ['stone', o.r > 1 ? 62 : 46]; if (o.kind === 'cairn_pebble' && zdef.theme === 'ember') return ['stone', 11 + Math.floor(hash2(o.x * 2 | 0, o.y * 2 | 0, 43) * 3) * 5]; return null; }
   // Each plant gets the shape its own kind has least of nearby, once per zone and on the zone's own objects, so it looks the same from both sides of a border.
   const kinned = new WeakSet();
   function kin(def) {
@@ -960,10 +965,10 @@
   function landChunk(cx, cy) { const k = zone + '|' + (cy * 100 + cx); let job = making.get(k); making.delete(k); if (!job || job.ch.baked !== stillWater()) job = landJob(cx, cy); let r; while (!(r = job.it.next()).done) if (r.value === 'base' && early && job.ch.plain) { job.at = [cx, cy]; job.ch.partial = true; making.set(k, job); return job.ch; }      // shown with its colours, texture and water; the tufts and the shade follow within a few frames
     job.ch.partial = false; return job.ch; }
   const unfinished = ch => { if (!ch.partial) return false; for (const j of making.values()) if (j.ch === ch) return false; return true; };      // begun, shown, and then dropped by a jump to another place
-  let aheadAt = [0, 0], aheadGo = [0, 0], aheadThen = 0;
+  let walked = 0, aheadAt = [0, 0], aheadGo = [0, 0], aheadThen = 0;
   function paintAhead() {
     const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; const spare = () => window.Flora?.work(performance.now() + Math.max(3, dt * .08), window.Landscape?.tier > 0); if (!painted()) { making.clear(); spare(); return; }
-    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) > 3) { making.clear(); return; } const go = Math.hypot(...aheadGo) > .5;
+    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; walked = Math.hypot(vx, vy) > 3 ? 0 : walked + dt; if (!walked) { making.clear(); return; } const go = Math.hypot(...aheadGo) > .5;
     const f = Math.min(1, dt / 400), sp = 1000 / Math.max(8, dt); aheadGo = [aheadGo[0] + (vx * sp - aheadGo[0]) * f, aheadGo[1] + (vy * sp - aheadGo[1]) * f];
     let until = now + Math.max(4, dt * (go ? .16 : .12)), hurry = false; const M = go ? 60 : 200, qx = (aheadGo[0] - aheadGo[1]) * TW / 2, qy = (aheadGo[0] + aheadGo[1]) * TH / 2, px = qx * 3, py = qy * 3, [cx, cy] = camS(), l = cx - VW / 2 - M + Math.min(0, px), r = cx + VW / 2 + M + Math.max(0, px), t = cy - VH / 2 - M + Math.min(0, py), b = cy + VH / 2 + M + Math.max(0, py);
     // Ground less than about a second away gets a bigger share of each frame: many slightly longer frames are better than one long stop.
@@ -1263,7 +1268,7 @@
     const k = cy * 100 + cx; let ch = chunks.get(k);
     if (ch && staleChunk(ch)) { ch.c.width = 1; ch.c.height = 1; chunks.delete(k); ch = null; }
     if (!ch) {
-      early = window.Landscape?.tier > 0 && chunks.size > 6; try { ch = renderChunk(cx, cy); } finally { early = false; }
+      early = window.Landscape?.tier > 0 && chunks.size > 6 && walked > 700; try { ch = renderChunk(cx, cy); } finally { early = false; }
       if (chunks.size >= chunkCacheLimit) {
         const oldest = chunks.keys().next().value, old = chunks.get(oldest);
         old.c.width = 1; old.c.height = 1; chunks.delete(oldest);
@@ -5377,7 +5382,7 @@
       if (it.o) {
         const o = it.o;
         if (it.grown) {
-          const [kind, size] = it.grown, calm = reducedMotion() || !!window.Prefs?.lowGraphics; if (kind === 'stone') Flora.drawStone(g, size, plantV(o) + (o.v || 0) % 2 * 4, it.sx, it.sy + 3, !(map.gk && [1, 2, 6].includes(map.gk[(o.y | 0) * MAP + (o.x | 0)])));
+          const [kind, size] = it.grown, calm = reducedMotion() || !!window.Prefs?.lowGraphics; if (kind === 'stone') Flora.drawStone(g, size, plantV(o) + (o.v || 0) % 2 * 4, it.sx, it.sy + 3, o.kind !== 'cairn_pebble' && !(map.gk && [1, 2, 6].includes(map.gk[(o.y | 0) * MAP + (o.x | 0)])), o.kind === 'cairn_pebble');
           else Flora.drawSprig(g, kind, kind === 'reeds' ? o.v : Math.floor(hash2(o.x * 5 | 0, o.y * 3 | 0, 7) * 12), o, it.sx, it.sy, t, calm, o.flip ?? hash2(o.x * 2 | 0, o.y * 7 | 0, 5) < .5); continue;
         }
         if (it.plant) {

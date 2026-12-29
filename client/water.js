@@ -68,15 +68,15 @@ vec4 seaWater(vec2 s, vec2 w, float d) {
   // Breakers. q runs from -.25 just ahead of a front to .75 behind it; id names the wave. Ahead lies its dark face, on the front the lit
   // lip, and foam only behind, where the wave has spilled, left lying on the water to thin into lace.
   float ph = d * .40 + ph0, id = floor(ph + .25), f = ph - id + (N(foot * .040 + id * vec2(.23, .47)) - .5) * .30 + (N(foot * .20 + id * .31) - .5) * .06;
-  float spill = smoothstep(.30, .60, N(foot * .024 + id * vec2(.41, .17))), begin = 1.1 + 1.9 * spill, broke = smoothstep(begin + .25, begin - .55, d), high = smoothstep(4.6, 2.2, d) * smoothstep(-.05, .45, d) * (.45 + .55 * spill);
+  float spill = smoothstep(.24, .54, N(foot * .024 + id * vec2(.41, .17))), begin = 1.3 + 2.3 * spill, broke = smoothstep(begin + .25, begin - .55, d), high = smoothstep(4.6, 2.2, d) * smoothstep(-.05, .45, d) * (.45 + .55 * spill);
   float face = smoothstep(-.17, -.015, f) * smoothstep(.012, -.012, f) * high; col = mix(col, vec3(.045, .37, .43) * mix(.4, 1., day), face * .62); a = max(a, face * .80);
   float lip = smoothstep(-.012, .004, f) * smoothstep(.050, .010, f) * high; col += vec3(.20, .34, .30) * lip * .75 * mix(.4, 1., day);
-  float wide = mix(.035, .20, broke * spill) * (.6 + .8 * N(foot * .11 + id * .13)), roll = smoothstep(-.010, .008, f) * smoothstep(wide, wide * .25, f + (fine - .5) * .09) * broke * (.60 + .40 * spill);
-  float age = clamp(f / .62, 0., 1.), trail = f > .0 ? broke * pow(1. - age, 1.15) * (.40 + .60 * spill) : 0., foam = max(roll * (.80 + .20 * fine), smoothstep(1. - trail * .98, 1.28 - trail * .72, lace * .72 + lace2 * .34 + (fine - .5) * .2) * .86);
+  float wide = mix(.045, .30, broke * spill) * (.55 + .9 * N(foot * .11 + id * .13)), roll = smoothstep(-.010, .008, f) * smoothstep(wide, wide * .25, f + (fine - .5) * .13 + (lace - .35) * .07) * broke * (.66 + .34 * spill);
+  float age = clamp(f / .62, 0., 1.), trail = f > .0 ? broke * pow(1. - age, .92) * (.48 + .52 * spill) : 0., foam = max(roll * (.80 + .20 * fine), smoothstep(1. - trail * .98, 1.28 - trail * .72, lace * .72 + lace2 * .34 + (fine - .5) * .2) * .86);
   foam *= smoothstep(-.02, .16, d + reach);
   // The swash carries the same foam up the sand: one bright smooth lip, a torn sheet behind it.
-  float fresh = smoothstep(.0, .10, cyc) * (1. - smoothstep(.30, 1., cyc)), thick = .030 + .075 * N(foot * .13), front = smoothstep(.0, .018, e) * smoothstep(thick * 1.7, thick * .7, e) * mix(.35, 1., fresh);
-  float sheet = smoothstep(.95, .05, e) * mix(.20, .92, fresh) * smoothstep(1.4, .5, d); foam = max(foam, max(front * .96, smoothstep(1. - sheet, 1.26 - sheet * .70, lace * .62 + lace2 * .46 + (fine - .5) * .18) * .84));
+  float fresh = smoothstep(.0, .10, cyc) * (1. - smoothstep(.42, 1., cyc)), thick = .036 + .10 * N(foot * .13), front = smoothstep(.0, .018, e) * smoothstep(thick * 1.7, thick * .7, e) * mix(.35, 1., fresh);
+  float sheet = smoothstep(.95, .05, e) * mix(.26, .97, fresh) * smoothstep(1.7, .6, d); foam = max(foam, max(front * .96, smoothstep(1. - sheet, 1.26 - sheet * .70, lace * .62 + lace2 * .46 + (fine - .5) * .18) * .84));
   float cap = smoothstep(.80, .97, sw) * smoothstep(.62, .74, N(w * vec2(.070, .055) + vec2(t * .003, -t * .002))) * set * smoothstep(4., 6.5, d) * smoothstep(.35, .70, lace + fine * .5); foam = max(foam, cap * .42);
   col = mix(col, vec3(.955, .975, .955) * mix(.55, 1., day), foam); a = max(a, foam);
   float spark = smoothstep(.44, .56, n.x + n.y * .8) * smoothstep(.50, .74, N(w * .05 + vec2(t * .008, 0.))) * smoothstep(.9, 2.4, d) * (1. - foam); col += mix(vec3(.55, .72, .95) * .5, vec3(1., .97, .86) * .55, day) * spark;
