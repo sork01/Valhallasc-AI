@@ -53,7 +53,7 @@ vec4 seaWater(vec2 s, vec2 w, float d) {
   float hi = .20 + .78 * smoothstep(.28, .72, N(foot * .034 + id0 * vec2(.37, .61))), was = .20 + .78 * smoothstep(.28, .72, N(foot * .034 + (id0 - 1.) * vec2(.37, .61)));
   float reach = -.08 + hi * run, e = d + reach + (fine - .5) * .035;
   // Sand the waves have left wet: dark, and glossy enough near the water to hold the sky.
-  float left = max(cyc > .24 ? smoothstep(.0, .12, d - .08 + hi) * (1. - .50 * (cyc - .24) / .76) : 0., smoothstep(.0, .12, d - .08 + was) * .50 * (1. - cyc)), gloss = smoothstep(.42, .0, -e) * left;
+  float left = max(smoothstep(.0, .12, d - .08 + hi * (cyc > .24 ? 1. : run)) * smoothstep(.0, .24, cyc) * (1. - .50 * max(0., cyc - .24) / .76), smoothstep(.0, .12, d - .08 + was) * .50 * (1. - cyc)), gloss = smoothstep(.42, .0, -e) * left;
   vec3 sand = mix(vec3(.30, .215, .125), vec3(.66, .76, .80) * mix(.35, 1., day), gloss * (.34 + .22 * N(w * .22 + 4.))); float sa = left * .50; vec4 c = vec4(sand * sa, sa);
   if (e <= 0.) return c;
   vec2 q = w * .11, n = G(q + vec2(t * .011, t * .007)) + .8 * G(q * 2.3 + vec2(-t * .017, t * .012)) + .5 * G(q * 5.1 + vec2(t * .031, -t * .024));
@@ -75,7 +75,7 @@ vec4 seaWater(vec2 s, vec2 w, float d) {
   float age = clamp(f / .62, 0., 1.), trail = f > .0 ? broke * pow(1. - age, 1.15) * (.40 + .60 * spill) : 0., foam = max(roll * (.80 + .20 * fine), smoothstep(1. - trail * .98, 1.28 - trail * .72, lace * .72 + lace2 * .34 + (fine - .5) * .2) * .86);
   foam *= smoothstep(-.02, .16, d + reach);
   // The swash carries the same foam up the sand: one bright smooth lip, a torn sheet behind it.
-  float fresh = 1. - smoothstep(.30, 1., cyc), thick = .030 + .075 * N(foot * .13 + id0 * .19), front = smoothstep(.0, .018, e) * smoothstep(thick * 1.7, thick * .7, e) * mix(.35, 1., fresh);
+  float fresh = smoothstep(.0, .10, cyc) * (1. - smoothstep(.30, 1., cyc)), thick = .030 + .075 * N(foot * .13), front = smoothstep(.0, .018, e) * smoothstep(thick * 1.7, thick * .7, e) * mix(.35, 1., fresh);
   float sheet = smoothstep(.95, .05, e) * mix(.20, .92, fresh) * smoothstep(1.4, .5, d); foam = max(foam, max(front * .96, smoothstep(1. - sheet, 1.26 - sheet * .70, lace * .62 + lace2 * .46 + (fine - .5) * .18) * .84));
   float cap = smoothstep(.80, .97, sw) * smoothstep(.62, .74, N(w * vec2(.070, .055) + vec2(t * .003, -t * .002))) * set * smoothstep(4., 6.5, d) * smoothstep(.35, .70, lace + fine * .5); foam = max(foam, cap * .42);
   col = mix(col, vec3(.955, .975, .955) * mix(.55, 1., day), foam); a = max(a, foam);
