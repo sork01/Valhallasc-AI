@@ -1111,6 +1111,7 @@
       if (dance) { g.translate(dance.x, dance.y); g.rotate(dance.lean); g.scale(1, dance.stretch); }
       const mark = !h.dead && dungeonMark(this.equipment);
       if (mark) dungeonAura(g, mark, t, dir);
+      if (window.Folk3D?.draw(this, g, h, t, scale, dance)) { g.restore(); return; }      // the same person as a 3D figure (Settings > Video > Character style)
       if (h.mounted && !h.dead && window.MountArt?.ready(h.mount)) {   // seated on the saddle: the rider's idle frame laid into the mount's frame
         const art = window.MountArt, moving = !!h.moving, mclip = art.clipFor(h.mount, moving), M = art.meta(h.mount), MC = M.clips[mclip];
         const mi = moving ? Math.floor(h.walk) % MC.n : Math.floor(t * MC.fps) % MC.n, ri = moving && this.equipment.cloak !== 'none' ? Math.floor(h.walk) % C.idle.n : moving ? 0 : Math.floor(t * C.idle.fps) % C.idle.n;
@@ -1135,6 +1136,7 @@
       g.restore();
     }
     portrait() {
+      const model = window.Folk3D?.bust(this, 128); this.modelled = !!model; if (model) return model.toDataURL();
       const c = document.createElement('canvas'); c.width = c.height = 128;
       const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
       const frame = this.frame();

@@ -1235,9 +1235,13 @@
     rarePickupTimer = setTimeout(() => { rarePickupBox.hidden = true; rarePickupBox.classList.remove('show'); }, rarity === 'legendary' ? 4800 : 3200);
   }
   // The hero's face in the HUD, painted again when a drawn race body arrives after the first picture.
+  let portraitOf = null;
   function paintPortrait(sprite) {
+    portraitOf = sprite;
     const p = $('hud-portrait'), draw = () => { p.style.backgroundImage = `url(${sprite.portrait()})`; }, arriving = sprite.arriving;
     draw();
+    // A 3D head can still be on its way: painted over the drawn one as soon as it is in.
+    for (const ms of [250, 700, 1500, 3000, 6000]) setTimeout(() => { if (window.Folk3D && window.Prefs?.models3d && !sprite.modelled && portraitOf === sprite) draw(); }, ms);
     arriving?.then(() => { if (sprite.arriving === arriving) draw(); });
   }
   function enterGame() {
@@ -1596,6 +1600,9 @@
     get trackOre() { return save.trackOre !== false; },
     get trackFlowers() { return save.trackFlowers !== false; },
     get lowGraphics() { return save.lowGraphics === true; },
+    // Characters and monsters as 3D models, or the classic sprites (which every figure without a model still uses). Until the player
+    // chooses, a machine with a graphics chip gets the models and one that would draw them on its processor gets the sprites.
+    get models3d() { return typeof save.models3d === 'boolean' ? save.models3d : !!window.Figures3D?.quick; },
     get showFps() { return save.showFps === true; },
     get dpsMeter() { return save.dpsMeter !== false; },
     get touchGraphicsSuggested() { return save.touchGraphicsSuggested === true; },
@@ -1631,6 +1638,7 @@
       if ('trackOre' in patch) save.trackOre = !!patch.trackOre;
       if ('trackFlowers' in patch) save.trackFlowers = !!patch.trackFlowers;
       if ('lowGraphics' in patch) save.lowGraphics = !!patch.lowGraphics;
+      if ('models3d' in patch) { save.models3d = !!patch.models3d; if (portraitOf) setTimeout(() => paintPortrait(portraitOf)); }
       if ('showFps' in patch) save.showFps = !!patch.showFps;
       if ('dpsMeter' in patch) save.dpsMeter = !!patch.dpsMeter;
       if ('touchGraphicsSuggested' in patch) save.touchGraphicsSuggested = !!patch.touchGraphicsSuggested;

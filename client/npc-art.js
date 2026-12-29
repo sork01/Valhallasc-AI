@@ -77,7 +77,13 @@
   }
   // Figures are painted over when shown (figures.js); a page without that file shows the plain picture.
   const paint = (g, ...a) => window.Figures ? window.Figures.draw(g, ...a) : g.drawImage(...a);
+  // The person as a 3D figure (folk3d.js), when that is the chosen style and the pieces are in; people recoloured per town keep their own colours.
+  function model(g, n, t, talk, portrait) {
+    const a = window.Figures3D?.on && window.Folk3D && art(n); if (!a) return false; const own = a.m.designs?.[a.art]?.general ? { skin: a.who?.identity?.skin, hair: a.who?.identity?.hair, cloth: a.who?.color } : null;
+    return Folk3D.npc(g, n, t, talk, portrait, a.art, own);
+  }
   function draw(g, n, t, talk = false, portrait = false) {
+    if (model(g, n, t, talk, portrait)) return true;
     const pose = frame(n, t, talk); if (!pose) return false;
     const img = source(pose.key); if (!img) return false;
     const sheet = atlas(n, pose, img), [w, h] = pose.m.frame, [ax, ay] = pose.m.anchor, scale = pose.m.scale, sw = swimPose(n, t, pose, portrait);
@@ -193,6 +199,7 @@
     browOffsets.set(pose.key, off); return off;
   }
   function head(n, t, talk = false) {
+    const solid = window.Folk3D?.head?.(n); if (solid) return solid;      // drawn as a 3D figure: the socket comes from the skeleton
     const pose = frame(n, t, talk); if (!pose) return null;
     const img = source(pose.key); if (!img) return null;
     const key = `${pose.key}|${pose.row}|${pose.step}`;

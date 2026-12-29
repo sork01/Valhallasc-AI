@@ -3996,11 +3996,12 @@
     if (target.player) {
       const g=canvas.getContext('2d'), remote=remotePlayers.get(target.id); g.clearRect(0,0,96,96);
       if (remote?.sprite) {
-        const sprite = remote.sprite, frame = sprite.frame('idle', 0, 0); // direction 0 faces the camera
+        const sprite = remote.sprite, model = window.Folk3D?.bust(sprite, 96); if (model) { g.drawImage(model, 0, 0); return true; }
+        const frame = sprite.frame('idle', 0, 0); // direction 0 faces the camera
         g.imageSmoothingEnabled = false;
         const head = frame._head;      // a Gnome's head sits much lower than the class portrait window
         Figures.draw(g, frame, ...(head ? [Math.round(head[0]) - 24, Math.round(head[1]) - 27, 48, 48] : sprite.meta.portrait || [56, 18, 48, 48]), 0, 0, 96, 96);
-        return true;
+        return !window.Figures3D?.on;      // with models on, ask again until the model is in
       }
       g.fillStyle='#352c49'; g.fillRect(0,0,96,96); g.fillStyle='#f8e0a4'; g.font='bold 50px sans-serif'; g.textAlign='center'; g.fillText(target.name.slice(0,1).toUpperCase(),48,65); return false;
     }
@@ -4011,6 +4012,7 @@
       const k = Math.min(canvas.width / 90, canvas.height / 140); g.scale(k, k);
       GMIsland.dummy(g, { hurtT: 0 }, 0); g.restore(); return true;
     }
+    if (window.Figures3D?.face(g, target.kind, s.d, ART_FROM.get(target.kind) || target.kind, canvas.width)) return true;
     if (!img) {
       g.fillStyle = s.d?.col?.[1] || '#be8a88';
       g.beginPath(); g.arc(48, 50, 28, 0, Math.PI * 2); g.fill();
@@ -4024,7 +4026,7 @@
       g.imageSmoothingEnabled = false;
       Figures.draw(g, img, x, src.meta.clips.idle.row * fh + y, w, h, (96 - dw) / 2, (96 - dh) / 2, dw, dh);
     }
-    return true;
+    return !(window.Figures3D?.on && window.Beasts3D?.coming(ART_FROM.get(target.kind) || target.kind));
   }
   // Test mode (window.__valhallaTestSprites): one small coloured block per enemy kind instead of the atlas PNGs. The clip
   // table is the real one's shape (same names, frame counts and rates), so every animation state still finds its frame.
@@ -5328,10 +5330,63 @@
     if (!arrival?.done) return; const a = arrival.shown ? 1 - (performance.now() - arrival.done) / 280 : 0; if (a <= 0) { arrival = null; return; }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
   }
+  // The world from any camera, for the opening (intro.js): sea, shore, trees and houses, without the people. A point (x, y, z) lands where the scene's
+  // own camera puts it: f = { x, y, z: height in px, k: zoom }, (fx, fy) a last nudge in screen px. Ground that is not painted yet is made one chunk a
+  // frame, the nearest first; until then the sea lies there.
+  let vistaAt = 0, vistaKeep = 0, seaTile = null;
+  function vistaChunks(W, H, left, topY, S) {      // the pieces of ground in a view: painted ones, and those still to be made (the nearest first)
+    const back = (sx, sy) => { const rx = sx + left, ry = sy + topY; return [rx / TW + ry / TH, ry / TH - rx / TW]; }, cs = [back(0, 0), back(W, 0), back(0, H), back(W, H)], lo = q => Math.max(0, Math.floor(Math.min(...cs.map(c => c[q])) / CH) - 1), hi = q => Math.min(MAP / CH - 1, Math.ceil(Math.max(...cs.map(c => c[q])) / CH) + 1), have = [], want = [];
+    for (let by = lo(1); by <= hi(1); by++) for (let bx = lo(0); bx <= hi(0); bx++) {
+      const G = chunkGeom(bx, by), dx = G.ox - left, dy = G.oy - topY; if (dx > W || dy > H || dx + G.w < 0 || dy + G.h < 0) continue;
+      if (S.any && [[0, 0], [CH, 0], [0, CH], [CH, CH], [CH / 2, CH / 2]].every(([a, b]) => Landscape.sdAt(S, bx * CH + a, by * CH + b) < -7)) continue;      // open sea
+      const ch = chunks.get(by * 100 + bx); if (ch && !staleChunk(ch)) have.push([ch, dx, dy, G]); else want.push([Math.hypot(dx + G.w / 2 - W / 2, dy + G.h / 2 - H / 2), bx, by]);
+    }
+    return [have, want.sort((a, b) => a[0] - b[0])];
+  }
+  // A few milliseconds of painting on the ground a view needs, now or soon.
+  let vistaLater = [];
+  function vistaWork(want, ms) {
+    if (arrival) return; const until = performance.now() + ms;
+    for (const [, x, y] of want) {
+      const at = y * 100 + x, k = zone + '|' + at, old = chunks.get(at); if (old && !staleChunk(old)) continue; let job = making.get(k); if (!job || job.ch.baked !== stillWater()) making.set(k, job = { ...landJob(x, y), at: [x, y] });
+      for (let r; ;) { r = job.it.next(); if (r.done) { making.delete(k); job.ch.partial = false; if (old && old !== job.ch) freeChunk(old); chunkCacheLimit = Math.max(chunkCacheLimit, chunks.size + 1); chunks.set(at, job.ch); break; } if (performance.now() >= until) return; }
+      if (performance.now() >= until) return;
+    }
+  }
+  // Where the camera will be: its ground is made while there is time.
+  function vistaSoon(w, h, views) { if (!painted()) return; const S = Landscape.shore(map, MAP, objects, zdef.dock), seen = new Set(); vistaLater = []; for (const f of views) { const W = w / f.k, H = h / f.k; for (const q of vistaChunks(W, H, (f.x - f.y) * TW / 2 - W / 2, (f.x + f.y) * TH / 2 - f.z - H / 2, S)[1]) { const at = q[2] * 100 + q[1]; if (!seen.has(at)) { seen.add(at); vistaLater.push(q); } } } }
+  function vista(g, w, h, f, fx, fy, t, day = 1) {
+    if (!painted()) return false; const k = f.k, W = w / k, H = h / k, ox = (f.x - f.y) * TW / 2, oy = (f.x + f.y) * TH / 2 - f.z, left = ox - W / 2 - fx / k, topY = oy - H / 2 - fy / k, S = Landscape.shore(map, MAP, objects, zdef.dock);
+    const at = (x, y) => [(x - y) * TW / 2 - left, (x + y) * TH / 2 - topY], back = (sx, sy) => { const rx = sx + left, ry = sy + topY; return [rx / TW + ry / TH, ry / TH - rx / TW]; };
+    g.save(); g.scale(k, k); g.fillStyle = SEA_COLOR; g.fillRect(0, 0, W, H); const moving = !stillWater() && Water.moving(!!window.Prefs?.lowGraphics || reducedMotion(), 0);
+    if (!moving && S.any) {      // where the sea does not move: one painted piece of it, mirrored so that it goes on without a seam
+      if (!seaTile) { const [tw, th] = [704, 352]; seaTile = document.createElement('canvas'); seaTile.width = tw * 2; seaTile.height = th * 2; const q = seaTile.getContext('2d'), one = document.createElement('canvas'); one.width = tw; one.height = th; const o = one.getContext('2d'); o.fillStyle = SEA_COLOR; o.fillRect(0, 0, tw, th); const [ax, ay] = [(200 - 420) * TW / 2, (200 + 420) * TH / 2]; Water.still(o, S, ax, ay, tw, th, TW, TH, MAP, 1); for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { q.save(); q.translate(tw, th); q.scale(sx, sy); q.drawImage(one, 0, 0); q.restore(); } }
+      const [tw, th] = [seaTile.width, seaTile.height]; for (let y = -(((topY % th) + th) % th); y < H; y += th) for (let x = -(((left % tw) + tw) % tw); x < W; x += tw) g.drawImage(seaTile, x, y);
+    }
+    const [have, want] = vistaChunks(W, H, left, topY, S); for (const [ch, dx, dy, G] of have) { drawGroundChunk(g, ch.c, dx, dy, G); if (ch.fringe) drawFringe(g, ch.fringe, dx, dy); }
+    vistaKeep = Math.max(vistaKeep * .99, have.length + want.length + 24); vistaAt = performance.now(); vistaWork(want.length ? want : vistaLater, want.length ? 9 : 4);
+    if (moving) Water.draw(g, { VW: W, VH: H, cam: [left, topY], TW, TH, t, px: dpr * zoom * k, S, size: MAP, s2w: back, w2s: at, day, low: false, tier: 0, mirror: null });
+    return { at, W, H, left, topY };
+  }
+  // The shore's trees and houses, back to front; `V` is what vista returned (its transform is still set on g: vistaEnd takes it off).
+  function vistaThings(g, V, t) {
+    const set = spriteSet(), list = [], calm = reducedMotion() || !!window.Prefs?.lowGraphics;
+    for (const o of objects) { if (o.kind === 'ew_lava' || o.kind === 'lava' || o.kind === 'water' || o.kind === 'post' || o.kind === 'void' || City.art[o.kind]?.ground) continue; const [sx, sy] = V.at(o.x, o.y), m = Math.max(200, City.art[o.kind]?.box?.[3] || 0); if (sx < -m || sx > V.W + m || sy < -40 || sy > V.H + m * 1.6) continue; const plant = plantOf(o, set); list.push([o.x + o.y, o, sx, sy - (o.z || 0), plant, plant ? null : growthOf(o, set)]); }
+    list.sort((a, b) => a[0] - b[0]);
+    for (const [, o, sx, sy, plant, grown] of list) {
+      if (plant) Flora.draw(g, plant, plantV(o), o, sx, sy, t, { size: plantSize(o), fade: 1, still: calm, whole: true });
+      else if (grown?.[0] === 'wild') Wilds.draw(g, grown[2], plantV(o), o, sx, sy, t, { size: plantSize(o), fade: 1, still: calm });
+      else if (grown?.[0] === 'stone') Flora.drawStone(g, grown[1], plantV(o) + (o.v || 0) % 2 * 4, sx, sy + 3, true);
+      else if (grown) Flora.drawSprig(g, grown[0], grown[0] === 'reeds' ? o.v : Math.floor(hash2(o.x * 5 | 0, o.y * 3 | 0, 7) * 12), o, sx, sy, t, calm, o.flip ?? hash2(o.x * 2 | 0, o.y * 7 | 0, 5) < .5);
+      else if (!set[o.kind]) { City.drawObject(g, o, sx, sy, 1); City.animateObject(g, o, sx, sy, t); }
+    }
+  }
   function draw(t) {
     Figures.tick();
+    window.Figures3D?.frame?.();
     if (arrival && !arrival.done && !settle()) { arrival.shown = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); return; }
     const k = dpr * zoom;
+    if (window.Cutscene?.covers) { ctx.setTransform(k, 0, 0, k, 0, 0); const [x, y] = w2s(hero.x, hero.y); window.Cutscene.draw(ctx, VW, VH, t, paintHeroBody, x, y, hero, reducedMotion()); return; }      // a scene hides the whole world: nothing under it is worth drawing
     const ghostMode = !!(hero.dead && hero.ghost);
     let g = ctx;
     if (ghostMode) {
@@ -5351,7 +5406,7 @@
     // Keep the entire viewport's working set. A taller tablet viewport needs
     // more than 31 chunks; evicting visible chunks recreated canvases every frame.
     const groundChunks = visibleChunks();
-    chunkCacheLimit = Math.max(32, groundChunks.length); if (painted()) chunkCacheLimit = Math.min(chunkCacheLimit, groundChunks.length + (window.Water?.software ? 4 : 8));
+    chunkCacheLimit = Math.max(32, groundChunks.length); if (painted()) chunkCacheLimit = Math.min(chunkCacheLimit, groundChunks.length + (window.Water?.software ? 4 : 8)); if (performance.now() - vistaAt < 1500) chunkCacheLimit = Math.max(chunkCacheLimit, groundChunks.length + vistaKeep);
     for (const [chx, chy] of groundChunks) {
       const G = chunkGeom(chx, chy), dx = G.ox - cx + VW / 2 + sxo, dy = G.oy - cy + VH / 2 + syo;
       if (dx > VW || dy > VH || dx + G.w < 0 || dy + G.h < 0) continue;      // the world box of the screen is much bigger than the screen itself
@@ -5518,7 +5573,7 @@
       } else if (it.chest) { drawChest(g,it.chest,it.sx,it.sy);
       } else if (it.sign) { drawSign(g,it.sign,it.sx,it.sy,Math.hypot(hero.x-it.sign.x,hero.y-it.sign.y)<2.8);
       } else if (it.s) {
-        const s = it.s, src = enemySource(s); g.save(); g.translate(it.sx, it.sy); if (s.kind === 'gmi_dummy') GMIsland.dummy(g, s, t); else if (src) drawSlimeSprite(g, s, t); else drawSlime(g, s, t); g.restore();
+        const s = it.s, src = enemySource(s); g.save(); g.translate(it.sx, it.sy); if (s.kind === 'gmi_dummy') GMIsland.dummy(g, s, t); else if (window.Figures3D?.foe(g, s, t, ART_FROM.get(s.kind) || s.kind)) {} else if (src) drawSlimeSprite(g, s, t); else drawSlime(g, s, t); g.restore();
         if (!s.dead && (s.hp < s.maxHp || hero.target === s || Math.hypot(hero.x - s.x, hero.y - s.y) < 7)) {
           const barY = s.kind === 'gmi_dummy' ? -145 : src ? -(s.d.top ?? (s.kind === 'big' ? 36 : s.kind === 'beetle' ? 40 : 28)) * SLIME_K * s.d.scale : -62 * s.d.scale - s.hop * 16;
           plates.push({ s, sx: it.sx, sy: it.sy, barY });
@@ -5562,7 +5617,7 @@
         else { g.fillStyle = '#c5d2e8'; g.strokeStyle = '#101826'; g.lineWidth = 2; g.beginPath(); g.ellipse(0, -6, 16, 8, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
         g.restore();
         if (body.id === Online.id) plates.push({ body, sx: it.sx, sy: it.sy });
-      } else if (it.hero) { g.save(); g.translate(it.sx, it.sy); paintHeroBody(g, t); g.restore(); }
+      } else if (it.hero) { if (!window.Cutscene?.alone) { g.save(); g.translate(it.sx, it.sy); paintHeroBody(g, t); g.restore(); } }
     }
     drawCloudShade(g, t);
     // Light is applied after the world and before UI plates, attacks, loot labels and other combat feedback.
@@ -6399,7 +6454,8 @@
       }
       return null;
     }, get arriving() { return !!arrival; }, get zoneTheme() { return zdef.theme; }, get yearCentre() { return zdef.yearCentre || null; }, place: id => (zdef.places || []).find(p => p.id === id) || null,
-    _debug: { get floaters() { return floaters; }, get chests() { return chests; }, get chestSprites() { return chestSrc; }, get drops() { return drops; }, get pendingChest() { return pendingChest; }, get cityRoute() { return cityRoute; }, expirePendingNpc() { if (pendingNpc) pendingNpc.until = -1; return !!pendingNpc; }, get effects() { return effects; }, get bolts() { return bolts; }, get ebolts() { return ebolts; }, get cleared() { return instanceCleared; }, event: networkEvent, get objects() { return objects; }, get zones() { return ZONES; }, w2s, s2w, routeTo, pickPortal, visitPortal, drawLootPillar, drawFrame: draw, drawPlayerStun, drawMageWardShell, enemyFrame: s => slimeFrame(s, tAll), enemyHitbox, drawSlimeSprite, enemyCullMargin, enemyShadowK, enemySource },
+    vista, vistaThings, vistaSoon,
+    _debug: { get floaters() { return floaters; }, get chests() { return chests; }, get chestSprites() { return chestSrc; }, get drops() { return drops; }, get pendingChest() { return pendingChest; }, get cityRoute() { return cityRoute; }, expirePendingNpc() { if (pendingNpc) pendingNpc.until = -1; return !!pendingNpc; }, get effects() { return effects; }, get bolts() { return bolts; }, get ebolts() { return ebolts; }, get cleared() { return instanceCleared; }, event: networkEvent, get objects() { return objects; }, get zones() { return ZONES; }, w2s, s2w, routeTo, pickPortal, visitPortal, drawLootPillar, drawFrame(t) { arrival = null; draw(t); }, drawPlayerStun, drawMageWardShell, enemyFrame: s => slimeFrame(s, tAll), enemyHitbox, drawSlimeSprite, enemyCullMargin, enemyShadowK, enemySource },
   };
   window.Field = Field;
 })();
