@@ -197,8 +197,8 @@
   }
   const coming = (kind, art) => { const F = FOES[kind]; return on && (F ? !want(F[0]) && !lost.has(F[0]) : !!window.Beasts3D?.coming(art)); };      // is its model still on the way?
   function likeness(g, kind, d, art, S) {      // the target portrait: the whole creature, fitted to a square; false until its model is in
-    if (!on) return false; const F = FOES[kind], b = F ? null : window.Beasts3D?.extent(art), k = d?.scale || 1, w = F ? 64 * F[1] * k * (F[2] ? 1.15 : 1.5) : b && b[0] * k, h = F ? 64 * F[1] * k * (kind === 'big' ? 1.2 : F[2] ? 1 : 1.1) : b && b[1] * k; if (!w) { window.Beasts3D?.want(art); return false; }
-    const z = min(S * .94 / w, S * .92 / h); g.save(); g.translate(S / 2, S / 2 + h * z * .46); g.scale(z, z); const ok = alone(() => foe(g, { kind, d: d || {}, dir: -1, x: -99, y: -99, hop: 0, hopV: 0, landT: 0, hurtT: 0, recT: 0, state: 'idle', hp: 1, maxHp: 1 }, .4, art)); g.restore(); return ok;
+    if (!on) return false; const F = FOES[kind], b = F ? null : window.Beasts3D?.extent(art), k = d?.scale || 1, w = F ? 64 * F[1] * k * (F[2] ? 1.15 : 1.5) : b && b[0] * k * 1.24, h = F ? 64 * F[1] * k * (kind === 'big' ? 1.2 : F[2] ? 1 : 1.1) : b && b[1] * k; if (!w) { window.Beasts3D?.want(art); return false; }
+    const z = min(S * .80 / w, S * .86 / h); g.save(); g.translate(S / 2, S / 2 + h * z * .47); g.scale(z, z); const ok = alone(() => foe(g, { kind, d: d || {}, dir: -1, x: -99, y: -99, hop: 0, hopV: 0, landT: 0, hurtT: 0, recT: 0, state: 'idle', hp: 1, maxHp: 1 }, .4, art)); g.restore(); return ok;
   }
   // The choice lives in Settings > Video (Prefs.models3d). figures3d.js loads before game.js, so it reads it once the page is up.
   const follow = () => { const want = !!window.Prefs?.models3d; if (want !== on) set(want); };
