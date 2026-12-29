@@ -479,7 +479,7 @@
   // would paint the stand-in over the real ground, so the ground would change when you cross: a chunk is stale once any zone it stood in for has its context.
   const staleChunk = ch => ch.standIn && ch.standIn.some(nb => ctxs.has(nb)) || ch.baked !== undefined && ch.baked !== stillWater();      // (or its water moves now and did not then, or the other way round)
   function setZone(z) {
-    window.Landscape?.repace();
+    window.Landscape?.repace(); window.Flora?.sweep(); making.clear();
     miniFade = null;
     { const left = ctxs.get(zone); if (left) left.usedAt = performance.now(); }     // the zone you leave is still on screen: keep its ground
     const leftZone = zone;
@@ -827,9 +827,10 @@
   const spriteSet = () => zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'wyrd' || zdef.theme === 'sky' || zdef.theme === 'deep' || zdef.theme === 'nacre' || zdef.theme === 'astral' || zdef.theme === 'prismwaste' || zdef.theme === 'orrery' || zdef.theme === 'moonspore' || zdef.theme === 'stormglass' || zdef.theme === 'sunward' || zdef.theme === 'ribbonwild' || zdef.theme === 'tanglecrown' || zdef.theme === 'worldtree' || zdef.theme === 'heartwood' || zdef.theme === 'lapiserg' || zdef.theme === 'frostwake' || zdef.theme === 'cairnspine' || zdef.theme === 'yearwheel' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme) ? WYRD_NONE : zdef.theme === 'ember' ? emberSprites : zdef.theme === 'frost' ? frostSprites : zdef.theme === 'fen' ? fenSprites : sprites;
 
   // ---------- ground chunks ----------
-  let chunks = new Map(); let chunkScale = 1, chunkCacheLimit = 32;
+  let chunks = new Map(); const making = new Map(); let chunkScale = 1, chunkCacheLimit = 32;
   function clearGroundChunks() {
     for (const { c } of chunks.values()) { c.width = 1; c.height = 1; }
+    making.clear();
     chunks.clear();
     for (const cc of ctxs.values()) { for (const { c } of cc.chunks.values()) { c.width = 1; c.height = 1; } cc.chunks.clear(); }
   }
@@ -850,26 +851,27 @@
   }
   const stillWater = () => !window.Water?.moving(!!window.Prefs?.lowGraphics || reducedMotion(), Landscape.tier);
   // Painted ground (landscape.js): it owns this zone's land and its coast; border walls and a neighbour's floor keep their own tiles.
-  function paintLand(g, G) {
+  function* landSteps(g, G, ch) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (px, py, e) => { g.moveTo(px, py - e); g.lineTo(px + TW / 2 + e * 2, py + TH / 2); g.lineTo(px, py + TH + e); g.lineTo(px - TW / 2 - e * 2, py + TH / 2); g.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
     let E = null, fringe = null; if (cells.some(c => c[5])) {
       g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(c[3], c[4], .8); g.clip(); }
-      Landscape.chunk(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale) : null, blend: borderBlend, paved: (x, y) => { const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1; } }); g.restore();
+      yield* Landscape.steps(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S, from, part) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale, from, part) : null, blend: borderBlend, paved: (x, y) => { const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1; } }); g.restore();
     }
-    for (const [x, y, i, px, py, own] of cells) {
+    const before = stand_in; stand_in = new Set(); for (const [x, y, i, px, py, own] of cells) {
       if (map.nbFloor?.[i] && !ctxs.has(map.nbFloor[i] - 1)) stand_in.add(map.nbFloor[i] - 1);      // painted again once that neighbour can show its own floor
       if (own) continue;
       if (map.edge?.[i] && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1))) outsideTile(g, px, py, map.edge[i], x, y, map.tone[i], ((x + y) & 1) ? 1.4 : -1.4, false, map.edgeDist[i]);
     }
+    if (stand_in.size) ch.standIn = [...stand_in]; stand_in = before; yield;
     const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city, town = hub ? cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && c[0] + .5 >= hub.x0 && c[0] + .5 <= hub.x1 && c[1] + .5 >= hub.y0 && c[1] + .5 <= hub.y1) : []; if (town.length) Landscape.pave(g, G, E, town.map(c => [c[3], c[4]]), hub);
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
     if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
       fringe = document.createElement('canvas'); fringe.width = Math.ceil(G.w * chunkScale); fringe.height = Math.ceil(G.h * chunkScale); const f = fringe.getContext('2d'); f.scale(chunkScale, chunkScale);
-      f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(c[3], c[4], .8); f.clip(); Landscape.chunk(f, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: () => false, fringe: true });
+      f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: () => false, fringe: true });
       f.globalCompositeOperation = 'destination-out'; f.beginPath(); for (const c of cells) if (map.floor[c[2]]) tile(c[3], c[4], 0); f.fill();
     }
-    return fringe;
+    ch.fringe = fringe;
   }
   // The landscaped zone on this screen: the hero's own, or a neighbour across a border; `shift` turns this zone's places into that one's.
   function landView() {
@@ -924,10 +926,31 @@
     g.save(); g.globalAlpha = .34 - .16 * (window.DayNight?.nightMix || 0); g.drawImage(tintShade(), 0, 0, VW, VH); g.restore();
   }
   function tintShade() { shadeG.save(); shadeG.globalCompositeOperation = 'source-in'; shadeG.fillStyle = '#12242c'; shadeG.fillRect(0, 0, VW, VH); shadeG.restore(); return shadeCv; }
+  // Painted ground takes a while, so it is made in steps: a chunk about to come into view gets a few milliseconds a frame, and one that is
+  // needed now is finished at once from wherever it had got to.
+  function landJob(cx, cy) { const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale), ch = { c, G, fringe: null, baked: stillWater(), standIn: null }; return { ch, it: landSteps(g, G, ch) }; }
+  function landChunk(cx, cy) { const k = zone + '|' + (cy * 100 + cx); let job = making.get(k); making.delete(k); if (!job || job.ch.baked !== stillWater()) job = landJob(cx, cy); while (!job.it.next().done); return job.ch; }
+  let aheadAt = [0, 0], aheadGo = [0, 0], aheadThen = 0;
+  function paintAhead() {
+    const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; if (!landscaped()) { making.clear(); return; }
+    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) > 3) { making.clear(); return; }
+    const f = Math.min(1, dt / 400), sp = 1000 / Math.max(8, dt); aheadGo = [aheadGo[0] + (vx * sp - aheadGo[0]) * f, aheadGo[1] + (vy * sp - aheadGo[1]) * f];
+    const until = now + Math.max(4, dt * .12), px = (aheadGo[0] - aheadGo[1]) * TW / 2 * 2.2, py = (aheadGo[0] + aheadGo[1]) * TH / 2 * 2.2, [cx, cy] = camS(), l = cx - VW / 2 - 60 + Math.min(0, px), r = cx + VW / 2 + 60 + Math.max(0, px), t = cy - VH / 2 - 60 + Math.min(0, py), b = cy + VH / 2 + 60 + Math.max(0, py);
+    while (performance.now() < until) {
+      if (!making.size) {
+        const hx = Math.floor(hero.x / CH), hy = Math.floor(hero.y / CH), last = Math.ceil(MAP / CH) - 1; let best = null, bd = 1e9;
+        for (let y = Math.max(0, hy - 6); y <= Math.min(last, hy + 6); y++) for (let x = Math.max(0, hx - 6); x <= Math.min(last, hx + 6); x++) { if (chunks.has(y * 100 + x)) continue; const G = chunkGeom(x, y); if (G.ox > r || G.oy > b || G.ox + G.w < l || G.oy + G.h < t) continue; const d = Math.hypot((x + .5) * CH - hero.x - aheadGo[0], (y + .5) * CH - hero.y - aheadGo[1]); if (d < bd) { bd = d; best = [x, y]; } }
+        if (!best) return;
+        if (chunks.size >= chunkCacheLimit) { const k = chunks.keys().next().value, old = chunks.get(k), O = old.G; if (O.ox < r && O.oy < b && O.ox + O.w > l && O.oy + O.h > t) return; old.c.width = old.c.height = 1; chunks.delete(k); }
+        making.set(zone + '|' + (best[1] * 100 + best[0]), { ...landJob(...best), at: best });
+      }
+      const [k, job] = making.entries().next().value; if (job.ch.baked !== stillWater()) { making.delete(k); continue; } if (job.it.next().done) { making.delete(k); chunks.set(job.at[1] * 100 + job.at[0], job.ch); }
+    }
+  }
   function renderChunk(cx, cy) {
+    if (window.Landscape?.paints(zdef)) return landChunk(cx, cy);
     const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale);
     stand_in = new Set();
-    if (window.Landscape?.paints(zdef)) { const fringe = paintLand(g, G); return { c, G, fringe, baked: stillWater(), standIn: stand_in.size ? [...stand_in] : null }; }
     const ember = zdef.theme === 'ember', frost = zdef.theme === 'frost', fen = zdef.theme === 'fen', city = zdef.theme === 'city' || zdef.theme === 'asterion', asterion = zdef.theme === 'asterion', vault = zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'vault' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme), wyrd = zdef.theme === 'wyrd', sky = zdef.theme === 'sky', astral = zdef.theme === 'astral', prism = zdef.theme === 'prismwaste', orrery = zdef.theme === 'orrery', moonspore = zdef.theme === 'moonspore', stormglass = zdef.theme === 'stormglass', sunward = zdef.theme === 'sunward', ribbonwild = zdef.theme === 'ribbonwild', tanglecrown = zdef.theme === 'tanglecrown', worldtree = zdef.theme === 'worldtree', heartwood = zdef.theme === 'heartwood', lapis = zdef.theme === 'lapiserg', frostwake = zdef.theme === 'frostwake', cairn = zdef.theme === 'cairnspine', yearwheel = zdef.theme === 'yearwheel', moonwell = zdef.theme === 'moonwell', deep = zdef.theme === 'deep' || zdef.theme === 'nacre';
     const arenas = vault ? (zdef.slimes || []).filter(m => BOSS_KINDS.includes(m.kind)) : [];
     for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {
@@ -5184,7 +5207,7 @@
     // Keep the entire viewport's working set. A taller tablet viewport needs
     // more than 31 chunks; evicting visible chunks recreated canvases every frame.
     const groundChunks = visibleChunks();
-    chunkCacheLimit = Math.max(32, groundChunks.length);
+    chunkCacheLimit = Math.max(32, groundChunks.length) + (landscaped() ? 6 : 0);
     for (const [chx, chy] of groundChunks) {
       const G = chunkGeom(chx, chy), dx = G.ox - cx + VW / 2 + sxo, dy = G.oy - cy + VH / 2 + syo;
       if (dx > VW || dy > VH || dx + G.w < 0 || dy + G.h < 0) continue;      // the world box of the screen is much bigger than the screen itself
@@ -6022,7 +6045,7 @@
     window.DayNight?.tick(dt);
     window.Weather?.tick(dt, hero.x, hero.y, !!hero.inside);
     if (!document.hidden && (!window.Prefs?.lowGraphics || now - lastPaint >= 1000 / 30 - .5)) {
-      lastPaint = now; draw(now / 1000); countFrame(now);
+      lastPaint = now; draw(now / 1000); paintAhead(); countFrame(now);
     }
   }
   const cancelHeldInput = () => {

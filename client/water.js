@@ -94,9 +94,10 @@ void main() {
   // Does the water move here? False on machines without a graphics chip, and once Landscape.pace has given up on it.
   const moving = (low, tier) => !low && tier < 2 && up() && !software;
   // One still frame over a ground chunk, for screens where the water does not move. x, y: the chunk's corner in world pixels.
-  function still(g, S, x, y, w, h, TW, TH, size, scale) {
-    if (!S.any || !up()) return; const W = Math.ceil(w * Math.min(1, scale)), H = Math.ceil(h * Math.min(1, scale)); cv.width = W; cv.height = H; load(S); gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST);
-    gl.uniform2f(U.view, w, h); gl.uniform2f(U.cam, x, y); gl.uniform2f(U.tile, TW, TH); gl.uniform1f(U.t, 41.5); gl.uniform1f(U.size, size); gl.uniform1f(U.day, 1); gl.uniform1f(U.hasRefl, 0); gl.uniform1f(U.calm, 1); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); g.drawImage(cv, 0, 0, w, h);
+  // (from, part: only that horizontal band of it, so a slow machine can spread one chunk over several frames)
+  function still(g, S, x, y, w, h, TW, TH, size, scale, from = 0, part = 1) {
+    if (!S.any || !up()) return; const top = Math.floor(h * from), end = Math.min(h, Math.ceil(h * (from + part))); y += top; h = end - top; const W = Math.ceil(w * Math.min(1, scale)), H = Math.ceil(h * Math.min(1, scale)); cv.width = W; cv.height = H; load(S); gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST);
+    gl.uniform2f(U.view, w, h); gl.uniform2f(U.cam, x, y); gl.uniform2f(U.tile, TW, TH); gl.uniform1f(U.t, 41.5); gl.uniform1f(U.size, size); gl.uniform1f(U.day, 1); gl.uniform1f(U.hasRefl, 0); gl.uniform1f(U.calm, 1); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); g.save(); g.beginPath(); g.rect(0, top, w, h); g.clip(); g.drawImage(cv, 0, top, W / Math.min(1, scale), H / Math.min(1, scale)); g.restore();
   }
   function draw(g, E) {                     // E: { VW, VH, cam: [x, y] of the screen's corner, TW, TH, t, px, S, size, s2w, w2s, day, mirror }
     const S = E.S; if (failed || !S?.any || E.low) return false; const wet = wetRect(S, E); if (!wet) return false;

@@ -84,10 +84,13 @@
   }
 
   // ---------- one chunk ----------
-  let low = null, lowG = null, mask = null, maskG = null, layer = null, layerG = null;
   const css = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`, shade = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
   // Paints one chunk. With E.fringe the clip is the land's own cells grown by two, faded out by an uneven mask: laid over the neighbour's ground.
-  function chunk(g, G, E) {
+  function chunk(g, G, E) { const it = steps(g, G, E); while (!it.next().done); }
+  const benches = [];                         // scratch canvases: one set per chunk in the making
+  const bench = () => { const c = r => { const v = document.createElement('canvas'); return [v, v.getContext('2d', r ? { willReadFrequently: true } : undefined)]; }; return { low: c(1), mask: c(1), layer: c(0) }; };
+  function* steps(g, G, E) {
+    const B = benches.pop() || bench(), [low, lowG] = B.low, [mask, maskG] = B.mask, [layer, layerG] = B.layer;
     const { map, MAP, CH, TW, TH, scale } = E, S = shore(map, MAP, E.objects, E.dock), Q = 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
     // Per-tile inputs with a margin, so the field runs on across the chunk's edge exactly as the next chunk computes it.
     const M = 4, N = CH + 2 * M, col = new Float32Array(N * N * 3), dirt = new Float32Array(N * N), sand = new Float32Array(N * N), soil = new Float32Array(N * N), field = new Float32Array(N * N);
@@ -99,19 +102,21 @@
       col[q * 3] = c[0]; col[q * 3 + 1] = c[1]; col[q * 3 + 2] = c[2]; dirt[q] = map.dirt[k] ? 1 : 0; sand[q] = cls === 1 ? 1 : 0; soil[q] = cls === 2 || cls === 6 ? 1 : 0; field[q] = cls === 2 ? 1 : 0;
     }
     const soft = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0, k = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = clamp(i + dx, 0, N - 1), Y = clamp(j + dy, 0, N - 1), w = dx && dy ? .7 : dx || dy ? 1 : 1.5; t += dirt[Y * N + X] * w; k += w; } soft[j * N + i] = t / k; }
-    if (!low) { [low, lowG] = [document.createElement('canvas'), null]; lowG = low.getContext('2d', { willReadFrequently: true }); mask = document.createElement('canvas'); maskG = mask.getContext('2d', { willReadFrequently: true }); layer = document.createElement('canvas'); layerG = layer.getContext('2d'); }
     if (low.width !== w || low.height !== h) { low.width = mask.width = w; low.height = mask.height = h; }
     const near = E.fringe ? new Float32Array(N * N) : null; if (near) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0, k = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const x = G.x0 + i - M + dx, y = G.y0 + j - M + dy, z = 1 / (1 + dx * dx + dy * dy); if (x >= 0 && y >= 0 && x < MAP && y < MAP) { t += map.floor[y * MAP + x] * z; k += z; } } near[j * N + i] = k ? t / k : 0; }
     const img = lowG.createImageData(w, h), D = img.data, grassM = maskG.createImageData(w, h), dirtM = maskG.createImageData(w, h), sandM = maskG.createImageData(w, h);
     const info = new Float32Array(w * h * 2);                       // path weight and shore distance, read again when tufts are planted
-    for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
+    // The slow noises change little from pixel to pixel: every fourth sample is computed, the ones between are mixed.
+    const K = 4, cw = (w / K | 0) + 2, chh = (h / K | 0) + 2, soft4 = new Float32Array(cw * chh * 3); for (let j = 0; j < chh; j++) for (let i = 0; i < cw; i++) { const X = (i * K + .5) * Q + G.ox, Y = (j * K + .5) * Q + G.oy, wx = X / TW + Y / TH, wy = Y / TH - X / TW, u = wx - G.x0, v = wy - G.y0; if (u < -2 || v < -2 || u > CH + 2 || v > CH + 2) continue; const o = (j * cw + i) * 3; soft4[o] = noise(wx * .17, wy * .17); soft4[o + 1] = noise(wx * .46 + 9, wy * .46 + 4); soft4[o + 2] = (noise(wx * .045 + 1, wy * .045) - .5) * 1.5 + (noise(wx * .19 + 5, wy * .19 + 2) - .5) * .8; }
+    yield;
+    for (let py = 0; py < h; py++) { if (py % 24 === 23) yield; const cj = py / K | 0, fj = py / K - cj; for (let px = 0; px < w; px++) {
       const X = (px + .5) * Q + G.ox, Y = (py + .5) * Q + G.oy, wx = X / TW + Y / TH, wy = Y / TH - X / TW, u = wx - G.x0, v = wy - G.y0;
       if (u < -.6 || v < -.6 || u > CH + .6 || v > CH + .6) continue;
-      const n1 = noise(wx * .17, wy * .17), n2 = noise(wx * .46 + 9, wy * .46 + 4), n3 = noise(wx * 1.3 + 2, wy * 1.3);
+      const ci = px / K | 0, fi = px / K - ci, c0 = (cj * cw + ci) * 3, c1 = c0 + cw * 3, wa = (1 - fi) * (1 - fj), wb = fi * (1 - fj), wc = (1 - fi) * fj, wd = fi * fj, n1 = soft4[c0] * wa + soft4[c0 + 3] * wb + soft4[c1] * wc + soft4[c1 + 3] * wd, n2 = soft4[c0 + 1] * wa + soft4[c0 + 4] * wb + soft4[c1 + 1] * wc + soft4[c1 + 4] * wd, n3 = noise(wx * 1.3 + 2, wy * 1.3);
       const a = u + (n1 - .5) * 1.1 + (n3 - .5) * .24 - .5 + M, b = v + (n2 - .5) * 1.0 - (n3 - .5) * .24 - .5 + M, i = clamp(a | 0, 0, N - 2), j = clamp(b | 0, 0, N - 2), f = clamp(a - i), t = clamp(b - j), k = j * N + i, w00 = (1 - f) * (1 - t), w10 = f * (1 - t), w01 = (1 - f) * t, w11 = f * t;
       const at = (A, m, o) => A[k * m + o] * w00 + A[(k + 1) * m + o] * w10 + A[(k + N) * m + o] * w01 + A[(k + N + 1) * m + o] * w11;
       let r = at(col, 3, 0), gg = at(col, 3, 1), bb = at(col, 3, 2); const sa = at(sand, 1, 0);
-      const patch = (noise(wx * .045 + 1, wy * .045) - .5) * 1.5 + (noise(wx * .19 + 5, wy * .19 + 2) - .5) * .8, warm = 1 + patch * .24; r *= warm * (1 + patch * .13); gg *= warm; bb *= 1 - patch * .04;
+      const patch = soft4[c0 + 2] * wa + soft4[c0 + 5] * wb + soft4[c1 + 2] * wc + soft4[c1 + 5] * wd, warm = 1 + patch * .24; r *= warm * (1 + patch * .13); gg *= warm; bb *= 1 - patch * .04;
       const plough = at(field, 1, 0); if (plough > .3) { const f2 = wy * 2 + (n3 - .5) * .18, z = f2 - Math.floor(f2), ridge = Math.sin(z * TAU) * .20 * smooth(.3, .7, plough); r *= 1 + ridge; gg *= 1 + ridge; bb *= 1 + ridge * .9; }
       const pw = at(soft, 1, 0) + (n3 - .5) * .22, pe = smooth(.455, .515, pw), s = S.any ? sdAt(S, wx, wy) : 12, isPond = S.any && s < 3 && pondAt(S, wx, wy); let grass = 1 - pe, pathW = pe, sandW = sa;
       if (pe > 0) { const worn = smooth(.55, 1, pw) * .75 + (n1 - .5) * .7, q = clamp(worn), e = 1 - .22 * (1 - smooth(.45, .72, pw)); r = lerp(r, lerp(PATH[0][0], PATH[1][0], q) * e, pe); gg = lerp(gg, lerp(PATH[0][1], PATH[1][1], q) * e, pe); bb = lerp(bb, lerp(PATH[0][2], PATH[1][2], q) * e, pe); }
@@ -129,21 +134,22 @@
         }
       }
       const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; const al = near ? smooth(.10, .40, at(near, 1, 0) + (n3 - .5) * .5) : 1; D[o + 3] = al * 255; const so = at(soil, 1, 0), gA = grass * (1 - sandW) * (1 - so); grassM.data[o + 3] = gA * al * 255; dirtM.data[o + 3] = Math.max(pathW, so * grass) * al * 255; sandM.data[o + 3] = sandW * al * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
-    }
-    lowG.putImageData(img, 0, 0);
+    } }
+    yield;
+    lowG.putImageData(img, 0, 0); yield;
     const P = (x, y) => [(x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy], x1 = Math.min(MAP, G.x0 + CH), y1 = Math.min(MAP, G.y0 + CH), e = 1.2;
     g.save(); g.beginPath(); { const A = P(G.x0, G.y0), B = P(x1, G.y0), C = P(x1, y1), F = P(G.x0, y1); g.moveTo(A[0], A[1] - e); g.lineTo(B[0] + e * 2, B[1]); g.lineTo(C[0], C[1] + e); g.lineTo(F[0] - e * 2, F[1]); g.closePath(); g.clip(); }
-    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(low, 0, 0, w * Q, h * Q);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low'; g.drawImage(low, 0, 0, w * Q, h * Q);
     const lw = Math.ceil(G.w * scale), lh = Math.ceil(G.h * scale); if (layer.width !== lw || layer.height !== lh) { layer.width = lw; layer.height = lh; }
     for (const [name, m] of [['grass', grassM], ['dirt', dirtM], ['sand', sandM]]) {
       let any = false; for (let i = 3; i < m.data.length; i += 64) if (m.data[i]) { any = true; break; } if (!any) continue;
       maskG.putImageData(m, 0, 0); const q = layerG, bc = brush(name); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, lw, lh);
       const ox = -(((G.ox % 512) + 512) % 512), oy = -(((G.oy % 512) + 512) % 512); q.setTransform(scale, 0, 0, scale, 0, 0); for (let yy = oy; yy < G.h; yy += 512) for (let xx = ox; xx < G.w; xx += 512) q.drawImage(bc, xx, yy, 512, 512);
-      q.globalCompositeOperation = 'destination-in'; q.imageSmoothingEnabled = true; q.drawImage(mask, 0, 0, w * Q, h * Q); g.drawImage(layer, 0, 0, lw / scale, lh / scale);
+      q.globalCompositeOperation = 'destination-in'; q.imageSmoothingEnabled = true; q.drawImage(mask, 0, 0, w * Q, h * Q); g.drawImage(layer, 0, 0, lw / scale, lh / scale); yield;
     }
-    if (E.still && !E.fringe && S.any) { let wet = false; for (let i = 1; i < info.length && !wet; i += 14) wet = info[i] < 1 && img.data[(i - 1) * 2 + 3] > 0; if (wet) E.still(g, S); }
-    g.restore(); if (E.fringe) return;
-    E.shoreline = S; plant(g, G, E, { D, info, w, h, Q });
+    if (E.still && !E.fringe && S.any) { let wet = false; for (let i = 1; i < info.length && !wet; i += 14) wet = info[i] < 1 && img.data[(i - 1) * 2 + 3] > 0; if (wet) for (let i = 0; i < 6; i++) { yield; E.still(g, S, i / 6, 1 / 6); } }
+    g.restore(); if (E.fringe) { benches.push(B); return; }
+    yield; E.shoreline = S; yield* plant(g, G, E, { D, info, w, h, Q }); benches.push(B);
   }
   // The town's paving: setts in a running bond, laid in rings round the plaza, worn, with moss in the joints. Every stone comes from its
   // own number, so the two chunks a stone lies across draw the same half of it.
@@ -166,9 +172,10 @@
   }
   // Tufts, stones and flower drifts: placed by noise, coloured from the ground they stand in.
   const FLOWERS = [['#ffffff', '#f2c94a'], ['#f6d24b', '#e09a24'], ['#8fa8e8', '#5c74c4'], ['#e79ac0', '#b75a8a'], ['#f3efe0', '#c9b98a']];
-  function plant(g, G, E, F) {
+  function* plant(g, G, E, F) {
     const { map, MAP, CH, TW, TH } = E, tufts = [[], [], [], []], blossoms = [], stones = [], leaves = [];
     for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {
+      if (!tx && ty % 3 === 2) yield;
       const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP || map.floor && !map.floor[y * MAP + x] || E.paved(x, y)) continue; const cls = map.gk ? map.gk[y * MAP + x] : 0, r = rngf(x * 7919 + y * 104729);
       for (const q of E.litter(x, y)) for (let i = 0; i < 9; i++) { const a = r() * TAU, z = Math.sqrt(r()) * 1.9, wx = q.x + .5 + Math.cos(a) * z, wy = q.y + Math.sin(a) * z; if (Math.floor(wx) !== x || Math.floor(wy) !== y) continue; leaves.push([(wx - wy) * TW / 2 - G.ox, (wx + wy) * TH / 2 - G.oy, r() * 3, q.pal[r() * q.pal.length | 0], 2 + r() * 1.6]); }
       if (cls === 4) for (let i = 0; i < 3; i++) { const wx = x + r(), wy = y + r(); leaves.push([(wx - wy) * TW / 2 - G.ox, (wx + wy) * TH / 2 - G.oy, r() * 3, ['#7d6a3a', '#5d5230', '#94803f', '#4c6a34'][r() * 4 | 0], 1.7 + r() * 1.5]); }
@@ -183,19 +190,20 @@
         if (!verge && cls !== 2 && cls !== 6) { const bloom = noise(wx * .11 + 20, wy * .11 + 7); if (bloom > .60 && r() < (bloom - .58) * 3.4) blossoms.push([px + (r() - .5) * 10, py, size, Math.floor(noise(wx * .045 + 31, wy * .045) * 9.99) % 5, r()]); }
       }
     }
-    if (E.shoreline.ponds) for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {      // long grass leaning over the lip, stones in the mud under it
+    yield; if (E.shoreline.ponds) for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {      // long grass leaning over the lip, stones in the mud under it
       const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP) continue; const s0 = sdAt(E.shoreline, x + .5, y + .5); if (Math.abs(s0) > 1.4 || !pondAt(E.shoreline, x + .5, y + .5)) continue; const r = rngf(x * 5077 + y * 90001 + 5);
       for (let i = 0; i < 44; i++) { const wx = x + r(), wy = y + r(), e = sdAt(E.shoreline, wx, wy) - lipAt(wx, wy), px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy, k = r(), q = (clamp((py - 9) / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)) * 4;
         if (e > -.03 && e < .15 && k < .34 + noise(wx * .5, wy * .5) * .7 && F.D[q + 3]) tufts[1].push([px, py + 1, 8 + r() * 8, [84 + k * 26, 124 + k * 22, 56], r()]); else if (e > -.36 && e < -.06 && k < .05) stones.push([px, py, 2.4 + r() * r() * 7, r()]); }
     }
-    tufts[0].sort((a, b) => a[1] - b[1]); tufts[1].sort((a, b) => a[1] - b[1]);
+    yield; tufts[0].sort((a, b) => a[1] - b[1]); tufts[1].sort((a, b) => a[1] - b[1]);
     for (const [px, py, w, k] of stones) { g.fillStyle = 'rgba(58,40,26,.32)'; g.beginPath(); g.ellipse(px + 1, py + w * .35, w * 1.15, w * .55, 0, 0, TAU); g.fill(); g.fillStyle = k < .5 ? '#a99c86' : '#8f836f'; g.beginPath(); g.ellipse(px, py, w, w * .62, k * 3, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,248,226,.5)'; g.beginPath(); g.ellipse(px - w * .25, py - w * .22, w * .5, w * .22, 0, 0, TAU); g.fill(); }
-    for (const [px, py, h, c, k] of tufts[0].concat(tufts[1])) {
+    let count = 0; for (const [px, py, h, c, k] of tufts[0].concat(tufts[1])) {
+      if (++count % 90 === 0) yield;
       const r = rngf(px * 91 + py * 57 | 0), n = 3 + (k * 4 | 0), fan = h * (.22 + r() * .25), B = []; for (let i = 0; i < n; i++) { const a = (i + r()) / n * 2 - 1; B.push([px + a * 2.1, h * (1.05 - Math.abs(a) * .45) * (.7 + r() * .5), a * fan + (r() - .3) * 2.2, r()]); }
       g.fillStyle = css(shade(c, .70)); g.beginPath(); for (const q of B) if (q[3] < .55) blade(g, q[0], py + 1, q[1], q[2]); g.fill();
       g.fillStyle = css([Math.min(255, c[0] * 1.16 + 6), Math.min(255, c[1] * 1.13 + 6), c[2] * 1.02]); g.beginPath(); for (const q of B) if (q[3] >= .55) blade(g, q[0], py + 1, q[1] * .92, q[2]); g.fill();
     }
-    for (const [px, py, a, col, z] of leaves) { if (F.info[(clamp(py / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)) * 2 + 1] < .32) continue; g.fillStyle = 'rgba(24,36,20,.28)'; g.beginPath(); g.ellipse(px + .8, py + .9, z, z * .5, a, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); Flora.leafAt(g, px, py, z * 2.1, a); g.fill(); }
+    yield; for (const [px, py, a, col, z] of leaves) { if (F.info[(clamp(py / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)) * 2 + 1] < .32) continue; g.fillStyle = 'rgba(24,36,20,.28)'; g.beginPath(); g.ellipse(px + .8, py + .9, z, z * .5, a, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); Flora.leafAt(g, px, py, z * 2.1, a); g.fill(); }
     for (const [px, py, h, kind, k] of blossoms) { const [a, b] = FLOWERS[kind], y = py - h * .8; g.strokeStyle = 'rgba(58,96,42,.9)'; g.lineWidth = 1; g.beginPath(); g.moveTo(px, py); g.lineTo(px + 1, y); g.stroke(); g.fillStyle = 'rgba(40,60,30,.35)'; g.beginPath(); g.ellipse(px + 1.6, y + 1.3, 2.7, 1.9, 0, 0, TAU); g.fill(); g.fillStyle = a; g.beginPath(); for (let p = 0; p < 5; p++) { const t = p / 5 * TAU + k; g.moveTo(px + 1 + Math.cos(t) * 1.7 + 1.2, y + Math.sin(t) * 1.2); g.arc(px + 1 + Math.cos(t) * 1.7, y + Math.sin(t) * 1.2, 1.2, 0, TAU); } g.fill(); g.fillStyle = b; g.beginPath(); g.arc(px + 1, y, .95, 0, TAU); g.fill(); }
   }
   function blade(g, x, y, h, lean) { g.moveTo(x - .8, y); g.quadraticCurveTo(x - .3 + lean * .2, y - h * .6, x + lean, y - h); g.quadraticCurveTo(x + .9 + lean * .2, y - h * .5, x + .9, y); }
@@ -218,9 +226,10 @@
 
   // How much of the living part this machine can carry: 0 all, 1 coarser water, 2 painted water and no clouds, 3 trees stand still too.
   // Judged from the time between frames over two seconds; it only ever steps down, and starts over in a new zone.
-  let tier = 0, last = 0, slow = 0, seen = 0;
-  function pace(now, allowed = 26) { const d = now - last; last = now; if (d <= 0 || d > 400) return tier; seen++; if (d > allowed) slow++; if (seen >= 120) { if (slow > 78 && tier < 3) tier++; seen = slow = 0; } return tier; }
+  let tier = 0, last = 0, slow = 0, seen = 0, best = 99, limit = 26;
+  function pace(now) { const d = now - last; last = now; if (d <= 0 || d > 400) return tier; seen++; best = Math.min(best, d); if (d > limit) slow++; if (seen >= 120) { if (slow > 78 && tier < 3) tier++; limit = best > 30 && best < 36 ? 40 : 26; seen = slow = 0; best = 99; } return tier;      // (a screen or a browser that gives 30 even frames a second is not slow)
+  }
   function repace() { tier = 0; seen = slow = 0; }
 
-  window.Landscape = { pace, repace, get tier() { return tier; }, set tier(v) { tier = v; }, look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, paints: z => z?.theme === 'meadow' && !!z.shapeFloor };
+  window.Landscape = { steps, pace, repace, get tier() { return tier; }, set tier(v) { tier = v; }, look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, paints: z => z?.theme === 'meadow' && !!z.shapeFloor };
 })();

@@ -11,7 +11,7 @@
 
   // Palettes run from the deepest shade to the sunlit tip; the hue turns from blue-green to yellow on the way.
   const SPECIES = {
-    oak:      { pal: ['#1f3a2b', '#2b4d2f', '#3a6234', '#4d7a39', '#659140', '#83a84b', '#a8c25e'], bark: ['#3b2c22', '#5b4433', '#7d6147', '#a18361'], h: 74, r: 104, lobes: 17, squash: .78, leaf: 6.2, trunk: 23, gap: .16 },
+    oak:      { pal: ['#1f3a2b', '#2b4d2f', '#3a6234', '#4d7a39', '#659140', '#83a84b', '#a8c25e'], bark: ['#3b2c22', '#5b4433', '#7d6147', '#a18361'], h: 70, r: 108, lobes: 18, squash: .70, leaf: 6.2, trunk: 24, gap: .20, wild: 1 },
     birch:    { pal: ['#2c4a2e', '#3c6234', '#527d3b', '#6c9743', '#8bb04f', '#abc662', '#cbdb80'], bark: ['#6d6a62', '#a9a596', '#dcd7c6', '#f4f0e2'], h: 180, r: 50, lobes: 21, squash: 1.66, leaf: 4.3, trunk: 11, gap: .42, airy: .62, white: true },
     willow:   { pal: ['#2b4530', '#3d5d35', '#54783c', '#6e9246', '#8caa55', '#aac069', '#c8d587'], bark: ['#372c22', '#574636', '#7a644c', '#9b8465'], h: 78, r: 92, lobes: 15, squash: .76, leaf: 5, trunk: 21, gap: .16, weep: true },
     apple:    { pal: ['#24402c', '#315532', '#426d38', '#58853f', '#719a48', '#90b056', '#b2c96d'], bark: ['#38291f', '#573f2f', '#785a42', '#98775a'], h: 48, r: 66, lobes: 13, squash: .80, leaf: 5.4, trunk: 13, gap: .16, fruit: ['#b8322c', '#d5503a', '#f08a5c'] },
@@ -28,9 +28,9 @@
     const cy = S.bush ? -big * .62 : S.white ? -S.h * .74 : -S.h - big * .52, cx = lean * 1.35, notch = rnd() * TAU, bias = (rnd() - .5) * .26;
     for (let i = 0; i < n; i++) {
       const v = 1 - 1.72 * ((i + .5) / n), q = Math.sqrt(1 - Math.min(1, v * v)), a = i * 2.39996 + rnd() * .7 + notch, z = Math.sin(a) * q; if (z < -.72) continue;
-      const side = Math.cos(a) * q, taper = S.white ? (v > 0 ? 1 - v * .52 : 1 + v * .30) : 1, dent = .86 + .22 * Math.sin(a * 2 + notch) + (rnd() - .5) * .16;
-      const r = S.r * (S.white ? .27 + rnd() * .17 : .34 + rnd() * .15) * (v > .7 ? .92 : 1);
-      lobes.push({ x: cx + (side * .70 + bias * v) * S.r * taper * dent, y: cy - v * big * .68 * (.92 + rnd() * .16), z: z * S.r * .62, r, ry: r * (S.white ? 1.02 : .82) });
+      const wild = S.wild || .35, side = Math.cos(a) * q, taper = S.white ? (v > 0 ? 1 - v * .52 : 1 + v * .30) : 1, dent = .88 + (.16 + .14 * wild) * Math.sin(a * 2 + notch) + (rnd() - .5) * (.12 + .26 * wild);
+      const r = S.r * (S.white ? .27 + rnd() * .17 : .34 - .07 * wild + rnd() * (.13 + .15 * wild)) * (v > .7 ? .92 : 1);
+      lobes.push({ x: cx + (side * .70 + bias * v) * S.r * taper * dent, y: cy - v * big * .68 * (.92 - .14 * wild + rnd() * (.14 + .34 * wild)), z: z * S.r * .62, r, ry: r * (S.white ? 1.02 : .82) });
     }
     if (!S.white) lobes.push({ x: cx, y: cy + big * .04, z: -S.r * .2, r: S.r * .52, ry: S.r * .46 * S.squash });      // the shaded heart of the crown
     lobes.sort((p, q) => p.z - q.z || q.y - p.y);
@@ -221,6 +221,7 @@
     }
     if (size !== 1) g.restore();
   }
-  function sweep() { stay++; for (const [k, p] of cache) if (p.stay < stay - 2) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; p.shade.c.width = 1; cache.delete(k); } }
+  function sweep() { stay++;            // called on a zone change: plants no zone has drawn for three changes go
+    for (const [k, p] of cache) if (p.stay < stay - 2) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; p.shade.c.width = 1; cache.delete(k); } }
   window.Flora = { warm, drawSprig, stone, drawStone, SPECIES, VARIANTS, plant, flat, draw, wind, sweep, SUNX, SUNY, rngf, canvas, leafAt, get info() { let px = 0; for (const p of cache.values()) for (const q of p.parts) px += q.c.width * q.c.height; return { plants: cache.size, mb: Math.round(px * 4 / 1048576) }; } };
 })();
