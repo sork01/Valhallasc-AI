@@ -185,6 +185,6 @@
     event.stopPropagation();
   });
   window.Mail = { open, onPacket, onUnread, close, reset() { close(false); onUnread(0, 0); },
-    draw(g) { if (icon.complete && icon.naturalWidth) { g.imageSmoothingEnabled=false; g.drawImage(icon,-48,-104,96,112); } },
+    draw(g) { if (icon.complete && icon.naturalWidth) { const w=icon.naturalWidth,h=icon.naturalHeight; g.save(); if(window.Figures)Figures.draw(g,icon,0,0,w,h,-48,-104,96,112); else g.drawImage(icon,-48,-104,96,112); g.restore(); } },
     get visible() { return visible(); } };
 })();

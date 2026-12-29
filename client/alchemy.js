@@ -240,7 +240,7 @@
     const {size} = art;
     g.save();
     g.imageSmoothingEnabled = false;
-    g.drawImage(image, col * size, row * size, size, size, x - 23, y - 43, 46, 46);
+    if (window.Figures) Figures.draw(g, image, col * size, row * size, size, size, x - 23, y - 43, 46, 46); else g.drawImage(image, col * size, row * size, size, size, x - 23, y - 43, 46, 46);
     if (active?.id === patch.id) {
       const fraction = Math.min(1, (performance.now() - active.start) / active.duration);
       g.fillStyle = '#261d1e';

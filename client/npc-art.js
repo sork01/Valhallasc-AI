@@ -75,6 +75,8 @@
     return { lift: LIFT + bob, phase, moving, still, geo, angle: moving && !portrait ? (pose.mirrored ? -LEAN : LEAN) : 0,
       amp: still || portrait ? 0 : geo.amp[moving ? 0 : 1] };
   }
+  // Figures are painted over when shown (figures.js); a page without that file shows the plain picture.
+  const paint = (g, ...a) => window.Figures ? window.Figures.draw(g, ...a) : g.drawImage(...a);
   function draw(g, n, t, talk = false, portrait = false) {
     const pose = frame(n, t, talk); if (!pose) return false;
     const img = source(pose.key); if (!img) return false;
@@ -86,8 +88,12 @@
     }
     if (pose.mirrored) g.scale(-1, 1);
     const sx = pose.step * w, sy = pose.row * h, dx = -ax * scale, dy = -ay * scale;
-    if (!sw || !sw.amp) g.drawImage(sheet, sx, sy, w, h, dx, dy, w * scale, h * scale);
-    else {
+    if (!sw || !sw.amp) paint(g, sheet, sx, sy, w, h, dx, dy, w * scale, h * scale);
+    else if (window.Figures?.get(sheet, sx, sy, w, h, scale * 1.4)?.c) {      // painted: the same wave, on the finished picture
+      const p = Figures.get(sheet, sx, sy, w, h, scale * 1.4), K = p.c.height / p.h, X = dx + p.x * scale, Wd = p.w * scale; g.imageSmoothingEnabled = true;
+      const cut = Math.max(0, Math.min(p.h, sw.geo.tailTop - p.y)); if (cut) g.drawImage(p.c, 0, 0, p.c.width, cut * K, X, dy + p.y * scale, Wd, cut * scale);
+      for (let r = cut; r < p.h; r += .5) { const n = Math.min(.5, p.h - r), row = r + p.y, off = sw.amp * ((row - sw.geo.tailTop) / (h - sw.geo.tailTop)) * Math.sin(t * 7 - row * .3 + sw.phase) * scale; g.drawImage(p.c, 0, r * K, p.c.width, n * K, X + off, dy + row * scale, Wd, n * scale + .35); }
+    } else {
       // The body is one piece; the tail is cut into thin strips, each pushed sideways by a travelling sine wave.
       g.drawImage(sheet, sx, sy, w, sw.geo.tailTop, dx, dy, w * scale, sw.geo.tailTop * scale);
       for (let r = sw.geo.tailTop; r < h; r += sw.geo.strip) {

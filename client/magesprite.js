@@ -6,6 +6,8 @@
   const SKIN = ['#ffceb0', '#f0c8a6', '#bd825d', '#875640'];
   const ARMOR = { none: { name: 'Simple cloth', defense: 0 }, apprentice: { name: 'Apprentice robes', defense: 2 }, runic: { name: 'Runic vestments', defense: 5 } };
   const WEAPON = { none: { name: 'Empty hands', attack: 0 }, ash: { name: 'Ash staff', attack: 4 }, crystal: { name: 'Crystal staff', attack: 9 } };
+  // Figures are painted over when shown (figures.js); a page without that file shows the plain picture.
+  const paint = (g, ...a) => window.Figures ? window.Figures.draw(g, ...a) : g.drawImage(...a);
   const sources = new Map();
   const forgeReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   // ---- Loading ------------------------------------------------------------------------------------------------
@@ -1116,17 +1118,17 @@
         let seat = this.cache.get(key);
         if (!seat) { const rider = this.frame('idle', dir, ri, true); seat = art.compose(rider, h.mount, mclip, dir, mi, h.mountTint || 0, rider._scale); if (this.cache.size >= 96) this.cache.delete(this.cache.keys().next().value); this.cache.set(key, seat); }
         g.fillStyle = 'rgba(9, 11, 15, .28)'; g.beginPath(); g.ellipse(0, 1, M.shadow[0], M.shadow[1], 0, 0, 6.283); g.fill();
-        g.drawImage(seat, -ax, -ay - art.SHIFT);
+        paint(g, seat, 0, 0, seat.width, seat.height, -ax, -ay - art.SHIFT, seat.width, seat.height);
         if (seat._enchant) enchantArt.draw(g, seat._enchant, -ax, -ay - art.SHIFT, t, false);
       } else {
         const frame = this.frame(clip, dir, i);
         g.scale(...frame._scale);
-        g.drawImage(frame, -ax, -ay);
+        paint(g, frame, 0, 0, frame.width, frame.height, -ax, -ay, frame.width, frame.height);
         if (frame._forge) {
           g.save(); g.globalCompositeOperation = 'screen';
           const still = h.dead || forgeReduced?.matches;
           g.globalAlpha *= still ? .22 : .22 + .14 * Math.sin(t * Math.PI * 5);
-          g.drawImage(frame._forge, -ax, -ay); g.restore();
+          paint(g, frame._forge, 0, 0, frame._forge.width, frame._forge.height, -ax, -ay, frame._forge.width, frame._forge.height); g.restore();
         }
         if (frame._enchant && !h.dead && !h.isCorpse) enchantArt.draw(g, frame._enchant, -ax, -ay, t, clip === 'attack');
       }
@@ -1139,7 +1141,7 @@
       const head = frame._head || (this.traits && this.equipment.head === 'none' && this.meta.headFrames?.['idle/0/0']);
       const crop = head ? [Math.round(head[0]) - 31, Math.round(head[1]) - RACE_APPEARANCE[this.look.race].portraitAbove, 62, 62]
         : this.meta.portrait || [56, 18, 48, 48];
-      g.drawImage(frame, ...crop, 0, 0, 128, 128); return c.toDataURL();
+      paint(g, frame, ...crop, 0, 0, 128, 128); return c.toDataURL();
     }
     static dancePose(h, look = h.look) {
       if (!Number.isFinite(h.danceT) || h.dead || h.isCorpse || h.hurtT > 0 || h.atkT > 0 || h.moving || h.mounted) return null;

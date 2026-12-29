@@ -3956,7 +3956,7 @@
         const sprite = remote.sprite, frame = sprite.frame('idle', 0, 0); // direction 0 faces the camera
         g.imageSmoothingEnabled = false;
         const head = frame._head;      // a Gnome's head sits much lower than the class portrait window
-        g.drawImage(frame, ...(head ? [Math.round(head[0]) - 24, Math.round(head[1]) - 27, 48, 48] : sprite.meta.portrait || [56, 18, 48, 48]), 0, 0, 96, 96);
+        Figures.draw(g, frame, ...(head ? [Math.round(head[0]) - 24, Math.round(head[1]) - 27, 48, 48] : sprite.meta.portrait || [56, 18, 48, 48]), 0, 0, 96, 96);
         return true;
       }
       g.fillStyle='#352c49'; g.fillRect(0,0,96,96); g.fillStyle='#f8e0a4'; g.font='bold 50px sans-serif'; g.textAlign='center'; g.fillText(target.name.slice(0,1).toUpperCase(),48,65); return false;
@@ -3979,7 +3979,7 @@
     if (w > 0 && h > 0) {
       const scale = Math.min(78 / w, 78 / h), dw = w * scale, dh = h * scale;
       g.imageSmoothingEnabled = false;
-      g.drawImage(img, x, src.meta.clips.idle.row * fh + y, w, h, (96 - dw) / 2, (96 - dh) / 2, dw, dh);
+      Figures.draw(g, img, x, src.meta.clips.idle.row * fh + y, w, h, (96 - dw) / 2, (96 - dh) / 2, dw, dh);
     }
     return true;
   }
@@ -4276,7 +4276,7 @@
   // One frame of the chest atlas with its feet on (sx, sy).
   function drawChestFrame(g, row, n, sx, sy) {
     const [w, h] = chestSrc.meta.frame, [ax, ay] = chestSrc.meta.anchor, k = CHEST_SCALE;
-    g.save(); g.imageSmoothingEnabled = false; g.drawImage(chestSrc.img, n * w, row * h, w, h, Math.round(sx - ax * k), Math.round(sy - ay * k), Math.round(w * k), Math.round(h * k)); g.restore();
+    g.save(); Figures.draw(g, chestSrc.img, n * w, row * h, w, h, Math.round(sx - ax * k), Math.round(sy - ay * k), Math.round(w * k), Math.round(h * k)); g.restore();
   }
   const BANK_KINDS=['bank_alderhaven','bank_skaldholm','bank_nacrehold','bank_astralhollow','bank_asterion'];
   function loadBankSprites() {
@@ -4363,7 +4363,7 @@
     g.imageSmoothingEnabled = false; g.scale(s.dir < 0 ? -K : K, K);
     const sheet = s.kind === 'ember_firelord' ? window.RaidKey.tint(src.img[s.kind], zdef.crosses?.[0]?.color || '#ed9152') : src.img[s.kind];
     if (s.kind.startsWith('es_foe_')) { g.globalAlpha *= .7; g.filter = 'hue-rotate(155deg) saturate(.6)'; }
-    g.drawImage(sheet, n * fw, c.row * fh, fw, fh, -ax, -ay, fw, fh);
+    Figures.draw(g, sheet, n * fw, c.row * fh, fw, fh, -ax, -ay, fw, fh);
     g.restore();
   }
 
@@ -4403,7 +4403,7 @@
     if (h.dead && h.ghost) g.globalAlpha *= .45;
     if ((h.dead && !h.ghost) || h.isCorpse) { const k = h.isCorpse ? 1 : clamp(h.deadT * 2.2, 0, 1); g.rotate(k * 1.35 * (right ? 1 : -1)); g.translate(0, k * 6); }
     g.scale(flip ? -K : K, K); g.translate(0, bob / K);
-    g.drawImage(heroSpr.sheet, f.x, f.y, f.w, f.h, -f.ax, -f.ay, f.w, f.h);
+    Figures.draw(g, heroSpr.sheet, f.x, f.y, f.w, f.h, -f.ax, -f.ay, f.w, f.h);
     g.restore();
   }
 
@@ -4446,7 +4446,7 @@
     g.save();
     if (h.dead && h.ghost) g.globalAlpha *= .45;
     g.imageSmoothingEnabled = false; g.scale(WAR_K, WAR_K);
-    g.drawImage(warSpr.sheet, i * fw, (c.row0 + dir) * fh, fw, fh, -ax, -ay, fw, fh);
+    Figures.draw(g, warSpr.sheet, i * fw, (c.row0 + dir) * fh, fw, fh, -ax, -ay, fw, fh);
     g.restore();
   }
 
@@ -5321,6 +5321,7 @@
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
   }
   function draw(t) {
+    Figures.tick();
     if (arrival && !arrival.done && !settle()) { arrival.shown = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); return; }
     const k = dpr * zoom;
     const ghostMode = !!(hero.dead && hero.ghost);
