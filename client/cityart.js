@@ -180,9 +180,9 @@
     g.restore();
   };
   City.art.meetingstone = {
-    box: [460, 620, 230, 470],
+    box: [600, 640, 300, 470],
     draw(g) {
-      ring(g, 3.9, 0, 'rgba(20,30,50,.25)');
+      { g.save(); g.translate(8, 6); g.scale(1, .5); const q = g.createRadialGradient(0, 0, 150, 0, 0, 282); q.addColorStop(0, 'rgba(16,14,30,.46)'); q.addColorStop(.6, 'rgba(16,14,30,.30)'); q.addColorStop(1, 'rgba(16,14,30,0)'); g.fillStyle = q; g.fillRect(-290, -290, 580, 580); g.restore(); }
       drum(g, 3.5, 0, 10, '#9aa0b0', ['#9ea4b4', '#868c9e', '#5a6073'], '#3e4455');
       drum(g, 3.0, 10, 20, '#aab0c0', ['#a9afbf', '#8f95a8', '#626880'], '#3e4455');
       ring(g, 2.5, 20, '#8b92a6', '#3e4455', 2);
