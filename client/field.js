@@ -477,7 +477,7 @@
   }
   // A chunk drawn before a seam neighbour's context existed holds a generic stand-in for the ground beyond the line. Seen as a neighbour from across the line, such a chunk
   // would paint the stand-in over the real ground, so the ground would change when you cross: a chunk is stale once any zone it stood in for has its context.
-  const staleChunk = ch => ch.standIn && ch.standIn.some(nb => ctxs.has(nb)) || ch.baked !== undefined && ch.baked !== stillWater();      // (or its water moves now and did not then, or the other way round)
+  const staleChunk = ch => ch.partial && unfinished(ch) || ch.standIn && ch.standIn.some(nb => ctxs.has(nb)) || ch.baked !== undefined && ch.baked !== stillWater();      // (or its water moves now and did not then, or the other way round)
   function setZone(z) {
     window.Landscape?.repace(); window.Flora?.sweep(); making.clear();
     miniFade = null;
@@ -855,6 +855,7 @@
   function* landSteps(g, G, ch) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (q, px, py, e) => { q.moveTo(px, py - e); q.lineTo(px + TW / 2 + e * 2, py + TH / 2); q.lineTo(px, py + TH + e); q.lineTo(px - TW / 2 - e * 2, py + TH / 2); q.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
+    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; ch.plain = all && !(hub && cells.some(([x, y]) => x + 1 >= hub.x0 && x <= hub.x1 && y + 1 >= hub.y0 && y <= hub.y1));
     let E = null, fringe = null; if (cells.some(c => c[5])) {
       g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(g, c[3], c[4], .8); g.clip(); }
       yield* Landscape.steps(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S, from, part) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale, from, part) : null, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), mix: landscaped() ? .28 : 1, shade: landscaped() ? shadeInto : null, paved: (x, y) => { if (zdef.theme === 'city') return false; const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1; } }); g.restore();
@@ -865,7 +866,7 @@
       if (map.edge?.[i] && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1))) outsideTile(g, px, py, map.edge[i], x, y, map.tone[i], ((x + y) & 1) ? 1.4 : -1.4, false, map.edgeDist[i]);
     }
     if (stand_in.size) ch.standIn = [...stand_in]; stand_in = before; yield;
-    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city, setts = zdef.theme !== 'fen' && zdef.theme !== 'city', inTown = (x, y) => !!hub && setts && x + .5 >= hub.x0 && x + .5 <= hub.x1 && y + .5 >= hub.y0 && y + .5 <= hub.y1;
+    const setts = zdef.theme !== 'fen' && zdef.theme !== 'city', inTown = (x, y) => !!hub && setts && x + .5 >= hub.x0 && x + .5 <= hub.x1 && y + .5 >= hub.y0 && y + .5 <= hub.y1;
     if (!landscaped()) renderChunk(0, 0, { g, G, paved: inTown });      // this zone's own small things lie on the painted ground
     const town = hub && setts ? cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && c[0] + .5 >= hub.x0 && c[0] + .5 <= hub.x1 && c[1] + .5 >= hub.y0 && c[1] + .5 <= hub.y1) : []; if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => o.x > hub.x0 && o.x < hub.x1 && o.y > hub.y0 && o.y < hub.y1 && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub);
     if (!landscaped()) return;
@@ -955,23 +956,29 @@
   // Painted ground takes a while, so it is made in steps: a chunk about to come into view gets a few milliseconds a frame, and one that is
   // needed now is finished at once from wherever it had got to.
   function landJob(cx, cy) { const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale), ch = { c, G, fringe: null, baked: stillWater(), standIn: null }; return { ch, it: landSteps(g, G, ch) }; }
-  function landChunk(cx, cy) { const k = zone + '|' + (cy * 100 + cx); let job = making.get(k); making.delete(k); if (!job || job.ch.baked !== stillWater()) job = landJob(cx, cy); while (!job.it.next().done); return job.ch; }
+  let early = false;      // a slow machine may show a chunk before its last details are in
+  function landChunk(cx, cy) { const k = zone + '|' + (cy * 100 + cx); let job = making.get(k); making.delete(k); if (!job || job.ch.baked !== stillWater()) job = landJob(cx, cy); let r; while (!(r = job.it.next()).done) if (r.value === 'base' && early && job.ch.plain) { job.at = [cx, cy]; job.ch.partial = true; making.set(k, job); return job.ch; }      // shown with its colours, texture and water; the tufts and the shade follow within a few frames
+    job.ch.partial = false; return job.ch; }
+  const unfinished = ch => { if (!ch.partial) return false; for (const j of making.values()) if (j.ch === ch) return false; return true; };      // begun, shown, and then dropped by a jump to another place
   let aheadAt = [0, 0], aheadGo = [0, 0], aheadThen = 0;
   function paintAhead() {
-    const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; if (!painted()) { making.clear(); return; }
-    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) > 3) { making.clear(); return; }
+    const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; const spare = () => window.Flora?.work(performance.now() + Math.max(3, dt * .08), window.Landscape?.tier > 0); if (!painted()) { making.clear(); spare(); return; }
+    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) > 3) { making.clear(); return; } const go = Math.hypot(...aheadGo) > .5;
     const f = Math.min(1, dt / 400), sp = 1000 / Math.max(8, dt); aheadGo = [aheadGo[0] + (vx * sp - aheadGo[0]) * f, aheadGo[1] + (vy * sp - aheadGo[1]) * f];
-    const until = now + Math.max(4, dt * .12), px = (aheadGo[0] - aheadGo[1]) * TW / 2 * 2.2, py = (aheadGo[0] + aheadGo[1]) * TH / 2 * 2.2, [cx, cy] = camS(), l = cx - VW / 2 - 60 + Math.min(0, px), r = cx + VW / 2 + 60 + Math.max(0, px), t = cy - VH / 2 - 60 + Math.min(0, py), b = cy + VH / 2 + 60 + Math.max(0, py);
+    let until = now + Math.max(4, dt * (go ? .16 : .12)), hurry = false; const M = go ? 60 : 200, qx = (aheadGo[0] - aheadGo[1]) * TW / 2, qy = (aheadGo[0] + aheadGo[1]) * TH / 2, px = qx * 3, py = qy * 3, [cx, cy] = camS(), l = cx - VW / 2 - M + Math.min(0, px), r = cx + VW / 2 + M + Math.max(0, px), t = cy - VH / 2 - M + Math.min(0, py), b = cy + VH / 2 + M + Math.max(0, py);
+    // Ground less than about a second away gets a bigger share of each frame: many slightly longer frames are better than one long stop.
+    const soon = G => G.ox < cx + VW / 2 + 40 + Math.max(0, qx * 1.2) && G.oy < cy + VH / 2 + 40 + Math.max(0, qy * 1.2) && G.ox + G.w > cx - VW / 2 - 40 + Math.min(0, qx * 1.2) && G.oy + G.h > cy - VH / 2 - 40 + Math.min(0, qy * 1.2);
     while (performance.now() < until) {
       if (!making.size) {
         const hx = Math.floor(hero.x / CH), hy = Math.floor(hero.y / CH), last = Math.ceil(MAP / CH) - 1; let best = null, bd = 1e9;
         for (let y = Math.max(0, hy - 6); y <= Math.min(last, hy + 6); y++) for (let x = Math.max(0, hx - 6); x <= Math.min(last, hx + 6); x++) { if (chunks.has(y * 100 + x)) continue; const G = chunkGeom(x, y); if (G.ox > r || G.oy > b || G.ox + G.w < l || G.oy + G.h < t) continue; const d = Math.hypot((x + .5) * CH - hero.x - aheadGo[0], (y + .5) * CH - hero.y - aheadGo[1]); if (d < bd) { bd = d; best = [x, y]; } }
-        if (!best) return;
+        if (!best) { spare(); return; }
         if (chunks.size >= chunkCacheLimit) { const k = chunks.keys().next().value, old = chunks.get(k), O = old.G; if (O.ox < r && O.oy < b && O.ox + O.w > l && O.oy + O.h > t) return; old.c.width = old.c.height = 1; chunks.delete(k); }
         making.set(zone + '|' + (best[1] * 100 + best[0]), { ...landJob(...best), at: best });
       }
-      const [k, job] = making.entries().next().value; if (job.ch.baked !== stillWater()) { making.delete(k); continue; } if (job.it.next().done) { making.delete(k); chunks.set(job.at[1] * 100 + job.at[0], job.ch); }
+      const [k, job] = [...making].find(e => e[1].ch.partial) || making.entries().next().value; if (!hurry && go && soon(job.ch.G)) { hurry = true; until = now + Math.max(8, dt * .34); } if (job.ch.baked !== stillWater()) { making.delete(k); continue; } if (job.it.next().done) { making.delete(k); const at = job.at[1] * 100 + job.at[0]; if (!job.ch.partial || chunks.get(at) === job.ch) chunks.set(at, job.ch); job.ch.partial = false; }
     }
+    if (!hurry) spare();
   }
   function renderChunk(cx, cy, onto) {      // onto { g, G }: the ground is there already (landscape.js), only its details are drawn
     if (!onto && painted()) return landChunk(cx, cy);
@@ -1256,7 +1263,7 @@
     const k = cy * 100 + cx; let ch = chunks.get(k);
     if (ch && staleChunk(ch)) { ch.c.width = 1; ch.c.height = 1; chunks.delete(k); ch = null; }
     if (!ch) {
-      ch = renderChunk(cx, cy);
+      early = window.Landscape?.tier > 0 && chunks.size > 6; try { ch = renderChunk(cx, cy); } finally { early = false; }
       if (chunks.size >= chunkCacheLimit) {
         const oldest = chunks.keys().next().value, old = chunks.get(oldest);
         old.c.width = 1; old.c.height = 1; chunks.delete(oldest);
@@ -5236,7 +5243,7 @@
     // Keep the entire viewport's working set. A taller tablet viewport needs
     // more than 31 chunks; evicting visible chunks recreated canvases every frame.
     const groundChunks = visibleChunks();
-    chunkCacheLimit = Math.max(32, groundChunks.length) + (painted() ? 6 : 0);
+    chunkCacheLimit = Math.max(32, groundChunks.length) + (painted() ? 12 : 0);
     for (const [chx, chy] of groundChunks) {
       const G = chunkGeom(chx, chy), dx = G.ox - cx + VW / 2 + sxo, dy = G.oy - cy + VH / 2 + syo;
       if (dx > VW || dy > VH || dx + G.w < 0 || dy + G.h < 0) continue;      // the world box of the screen is much bigger than the screen itself

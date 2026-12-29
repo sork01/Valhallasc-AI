@@ -66,7 +66,12 @@
     }
     return false;
   }
+  let rodItems = null, rodCount = 0; const rods = new Map();      // asked for by every label on every frame: kept until the item list changes
   function requiredRod(zone, rich = false) {
+    const list = window.WORLD_ITEMS, k = zone + '|' + rich; if (list !== rodItems || (list?.length || 0) !== rodCount) { rods.clear(); rodItems = list; rodCount = list?.length || 0; }
+    if (!rods.has(k)) rods.set(k, findRod(zone, rich)); return rods.get(k);
+  }
+  function findRod(zone, rich) {
     return (window.WORLD_ITEMS || []).filter(i => i.kind === 'rod' && (i.fishing?.zones?.includes(zone) || rich && i.fishing?.richZones?.includes(zone))).sort((a,b) => b.fishing.tier - a.fishing.tier)[0];
   }
   function requirement(zone, rich = false) {

@@ -185,10 +185,10 @@
   const seedOf = (species, v) => 9176 * (v + 1) + species.length * 517 + species.charCodeAt(1), formOf = (species, v) => { const b = SPECIES[species]; return b.forms ? { ...b, ...b.forms[v % b.forms.length] } : b; };
   const shades = new Map();
   function shade(species, v) { const k = species + (v %= VARIANTS); let s = shades.get(k); if (!s) { const S = formOf(species, v); s = shadeOf(S, skeleton(S, rngf(seedOf(species, v))), rngf(977 + v)); shades.set(k, s); } return s; }
-  function build(species, v) {
+  function* build(species, v) {      // in steps, so that a slow machine can spread one tree over several frames
     const S = formOf(species, v), rnd = rngf(seedOf(species, v)), K = skeleton(S, rnd), parts = [], drop = S.weep ? 96 : 0, pad = 14;
     const reach = K.lobes.reduce((b, l) => [Math.min(b[0], l.x - l.r * 1.35 - pad), Math.min(b[1], l.y - l.ry * 1.4 - pad), Math.max(b[2], l.x + l.r * 1.35 + pad), Math.max(b[3], l.y + l.ry * 1.35 + pad + drop)], [-S.trunk * 2, -S.h, S.trunk * 2, 10]);
-    { const x = Math.floor(reach[0]), y = Math.floor(-S.h * 1.05 - S.r * 1.2), w = Math.ceil(reach[2]) - x, h = 14 - y, [c, g] = canvas(w, h); g.translate(-x, -y); if (S.bush) for (const l of K.limbs) limb(g, l, S.bark, 0); else drawTrunk(g, S, K, rnd); if (!S.bush) footGrass(g, S.trunk * 1.25, rnd); parts.push({ c, x, y, w, h, sway: 0, px: 0, py: 0, ph: 0 }); }
+    { const x = Math.floor(reach[0]), y = Math.floor(-S.h * 1.05 - S.r * 1.2), w = Math.ceil(reach[2]) - x, h = 14 - y, [c, g] = canvas(w, h); g.translate(-x, -y); if (S.bush) for (const l of K.limbs) limb(g, l, S.bark, 0); else drawTrunk(g, S, K, rnd); if (!S.bush) footGrass(g, S.trunk * 1.25, rnd); parts.push({ c, x, y, w, h, sway: 0, px: 0, py: 0, ph: 0 }); } yield;
     const groups = S.bush ? 2 : S.white ? 5 : 4, order = S.white ? K.lobes.slice().sort((p, q) => p.y - q.y) : K.lobes, all = [];
     for (let i = 0; i < groups; i++) { const set = order.slice(Math.floor(order.length * i / groups), Math.floor(order.length * (i + 1) / groups)); if (set.length) all.push(set.sort((p, q) => p.z - q.z)); }
     if (S.white) all.sort((p, q) => p.reduce((t, l) => t + l.z, 0) / p.length - q.reduce((t, l) => t + l.z, 0) / q.length);
@@ -196,10 +196,11 @@
     for (const set of all) {
       if (!put && (!S.white || set.reduce((t, l) => t + l.z, 0) / set.length > -2)) { parts.push(stem); put = true; }
       let x = 1e9, y = 1e9, X = -1e9, Y = -1e9; for (const l of set) { x = Math.min(x, l.x - l.r * 1.4 - 6); y = Math.min(y, l.y - l.ry * 1.45 - 6); X = Math.max(X, l.x + l.r * 1.4 + 6); Y = Math.max(Y, Math.min(S.bush ? 14 : 6, l.y + l.ry * 1.45 + 6 + (S.weep ? 124 : 0))); } x = Math.floor(x); y = Math.floor(y); const w = Math.ceil(X - x), h = Math.ceil(Y - y), [c, g] = canvas(w, h); g.translate(-x, -y); for (const l of set) paintLobe(g, S, K, l, rnd);
-      const my = set.reduce((t, l) => t + l.y, 0) / set.length; parts.push({ c, x, y, w, h, sway: Math.min(1.25, -my / 170), px: 0, py: my, ph: rnd() * TAU });
+      const my = set.reduce((t, l) => t + l.y, 0) / set.length; parts.push({ c, x, y, w, h, sway: Math.min(1.25, -my / 170), px: 0, py: my, ph: rnd() * TAU }); yield;
     }
     if (!put) parts.push(stem);
-    return { S, K, parts: parts.map(trim), box: reach, stay: 0, flat: null };
+    const cut = []; for (const q of parts) { cut.push(trim(q)); yield; }
+    return { S, K, parts: cut, box: reach, stay: 0, flat: null };
   }
   // The shadow on the ground: every lobe a leafy ellipse at the place its height throws it, joined to the root by the trunk's own.
   function shadeOf(S, K, rnd) {
@@ -235,9 +236,17 @@
 
   // ---------- cache and drawing ----------
   const VARIANTS = 6, cache = new Map(); let stay = 0;
-  function plant(species, v) { const k = species + (v % VARIANTS); let p = cache.get(k); if (!p) { p = build(species, v % VARIANTS); cache.set(k, p); } p.stay = stay; return p; }
+  const jobs = new Map();      // trees begun but not finished
+  function finish(k, species, v, until) {      // works on one tree until the given time (none: to the end)
+    let it = jobs.get(k); if (!it) jobs.set(k, it = build(species, v)); let r; while (!(r = it.next()).done) if (until && performance.now() > until) return null; jobs.delete(k); r.value.stay = stay; cache.set(k, r.value); return r.value;
+  }
+  function plant(species, v) { v %= VARIANTS; const k = species + v, p = cache.get(k) || finish(k, species, v); p.stay = stay; return p; }
   let queue = [];
-  function warm(list) { queue = list.filter(([s, v]) => !cache.has(s + v)); const idle = window.requestIdleCallback || (f => setTimeout(f, 60)); const step = () => { const q = queue.shift(); if (!q) return; plant(q[0], q[1]); idle(step); }; if (queue.length) idle(step); }
+  function warm(list) { queue = list.filter(([s, v]) => !cache.has(s + v)); }
+  function work(until, whole) {      // called once a frame with the time that is left for it; true while there is more to do
+    while (queue.length) { const [s, v] = queue[0], k = s + v; if (!cache.has(k) && !finish(k, s, v, until)) return true; shade(s, v); if (whole) flat(cache.get(k)); queue.shift(); if (performance.now() > until) return queue.length > 0; }
+    return false;
+  }
   function flat(p) { if (p.flat) return p.flat; const [x, y, X, Y] = p.box, w = X - x, top = Math.min(y, ...p.parts.map(q => q.y)), h = Y - top, [c, g] = canvas(w, h); g.translate(-x, -top); for (const q of p.parts) g.drawImage(q.c, q.x, q.y, q.w, q.h); return p.flat = trim({ c, x, y: top, w, h }); }
   const wind = (x, y, t) => {          // a gust front crosses the land from the north-west; between gusts the air only breathes
     const s = x * .115 + y * .075 - t * .62, gust = Math.max(0, Math.sin(s) * .6 + Math.sin(s * .43 + 1.7) * .5 + Math.sin(y * .05 - t * .13) * .3);
@@ -260,5 +269,5 @@
   }
   function sweep() { stay++;            // called on a zone change: plants no zone has drawn for three changes go
     for (const [k, p] of cache) if (p.stay < stay - 2) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; cache.delete(k); } }
-  window.Flora = { weather, sprig, isBush: s => !!SPECIES[s]?.bush, warm, drawSprig, stone, drawStone, SPECIES, VARIANTS, plant, shade, flat, draw, wind, sweep, SUNX, SUNY, rngf, canvas, leafAt, get info() { let px = 0; for (const p of cache.values()) for (const q of p.parts) px += q.c.width * q.c.height; return { plants: cache.size, mb: Math.round(px * 4 / 1048576) }; } };
+  window.Flora = { work, weather, sprig, isBush: s => !!SPECIES[s]?.bush, warm, drawSprig, stone, drawStone, SPECIES, VARIANTS, plant, shade, flat, draw, wind, sweep, SUNX, SUNY, rngf, canvas, leafAt, get info() { let px = 0; for (const p of cache.values()) for (const q of p.parts) px += q.c.width * q.c.height; return { plants: cache.size, mb: Math.round(px * 4 / 1048576) }; } };
 })();

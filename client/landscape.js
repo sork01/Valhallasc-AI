@@ -166,7 +166,7 @@
     }
     if (E.still && !E.fringe && S.any) { let wet = false; for (let i = 1; i < info.length && !wet; i += 14) wet = info[i] < 1 && img.data[(i - 1) * 2 + 3] > 0; if (wet) for (let i = 0; i < 6; i++) { yield; E.still(g, S, i / 6, 1 / 6); } }
     g.restore();
-    yield; E.shoreline = S; yield* plant(g, G, E, { D, info, w, h, Q, LAND });
+    yield 'base'; E.shoreline = S; yield* plant(g, G, E, { D, info, w, h, Q, LAND });
     // The shade of everything that stands here, once: crowns that overlap do not darken the ground twice, and water keeps most of its light.
     if (E.shade && !E.fringe) {
       yield; const k = .5, sw = Math.ceil(G.w * k), sh = Math.ceil(G.h * k); if (layer.width !== sw || layer.height !== sh) { layer.width = sw; layer.height = sh; }
