@@ -49,6 +49,11 @@ const check = (condition, message) => { assert.ok(condition, message); checks++;
     const tag = 'return { c, G, standIn: stand_in.size ? [...stand_in] : null };';
     assert.ok(field.includes(tag));
     field = field.replace(tag, 'c.__ground={zone,scale:chunkScale,w:G.w,h:G.h};'+tag);
+    // Painted ground (landscape.js) is made in steps on a path of its own; its tiles and their border fringe answer to the same checks.
+    for (const [made, canvas] of [['return { ch, it: landSteps(g, G, ch) };', 'c'], ['ch.fringe = fringe;', 'if(fringe)fringe']]) {
+      assert.equal(field.split(made).length, 2);
+      field = field.replace(made, `${canvas}.__ground={zone,scale:chunkScale,w:G.w,h:G.h};`+made);
+    }
     field = field.replace('  window.Field = Field;', `
       window.__groundPixelTest=(g,c,scale,G)=>{const keep=chunkScale;chunkScale=scale;
         try{drawGroundChunk(g,c,8/scale,8/scale,G);}finally{chunkScale=keep;}};
