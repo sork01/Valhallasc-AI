@@ -75,6 +75,18 @@ window.EmptySeat = (() => {
     const n = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); if (t <= 0) return a;
     const x = n(a), y = n(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * Math.min(1, t)).toString(16).padStart(2, '0')).join('');
   }
+  // The outline of one ring stone, from its own place, so it never changes.
+  const roughs = new WeakMap();
+  function rough(st) {
+    let m = roughs.get(st); if (m) return m; let n = Math.imul((st.x * 97 | 0) + 11, 48271) ^ Math.imul((st.y * 89 | 0) + 7, 69621); const r = () => { n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const hw = st.w / 2, hd = st.w / 4, tw = hw * st.taper, h = st.h * (.94 + r() * .22), k = st.skew + (r() - .5) * 5, L = [[-hw * 1.04, -1], [-hw * (.90 + r() * .12), -h * .34], [-(hw + tw) / 2 * (.90 + r() * .16) + k * .5, -h * .68], [-tw * (.80 + r() * .2) + k, -h * (.90 + r() * .06)]], peak = [k + tw * (r() * .7 - .5), -h * (1.02 + r() * .08)];
+    const R = [[tw * (.70 + r() * .3) + k, -h * (.84 + r() * .10)], [(hw + tw) / 2 * (.92 + r() * .16) + k * .5, -h * .56], [hw * (.94 + r() * .12), -h * .24], [hw * 1.02, 0]], foot = [[hw * .56, hd * .84], [-hw * .06, hd * 1.02], [-hw * .64, hd * .78]];
+    const ridge = [[k + tw * .22, -h * (.80 + r() * .06)], [k * .5 + hw * (.10 + r() * .16), -h * .44], [hw * (.10 + r() * .14), hd * .98]], cy = -h * (.3 + r() * .35), crack = [[-hw * .55, cy]]; for (let i = 0; i < 3; i++) crack.push([crack[i][0] + hw * (.16 + r() * .24), crack[i][1] + (r() - .35) * h * .16]);
+    m = { all: [...L, peak, ...R, ...foot], left: [...L, ...ridge, foot[2]], head: [L[3], peak, R[0], ridge[0]], chip: [R[1], [ridge[1][0] + hw * .2, ridge[1][1] + h * .05], [hw * .55, -h * .30]], crack, spots: [], grass: [] };
+    for (let i = 0; i < 20; i++) { const u = r(), y = -h * .92 * u + hd * .3, w = (hw + (tw - hw) * u) * .82; m.spots.push([(r() * 2 - 1) * w + k * u, y, .6 + r() * r() * 2.6, r()]); }
+    for (let i = 0; i < 13; i++) { const x = (r() * 2 - 1) * hw * 1.05; m.grass.push([x, hd * Math.sqrt(Math.max(0, 1 - (x / hw / 1.1) ** 2)) + 2, 4 + r() * 6, (r() - .4) * 5, r()]); }
+    roughs.set(st, m); return m;
+  }
   return {
     sync(own, zone) {
       hero = own; area = zone ? WORLD_MAP.zones[zone-1] : WORLD_MAP;
@@ -140,13 +152,13 @@ window.EmptySeat = (() => {
         g.beginPath(); g.ellipse((cx - cy) * 7, (cx + cy) * 5, w * .55, w * .22, 0, 0, Math.PI * 2); g.fill();
         g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
       }
-      // A tapering standing stone: a shaded body, a rounded base and an elliptical top face.
-      const sk = st.skew, tw = hw * st.taper, grad = g.createLinearGradient(-hw, 0, hw, 0);
-      grad.addColorStop(0, left); grad.addColorStop(.55, mix(left, right, .5)); grad.addColorStop(1, right);
-      g.fillStyle = grad; g.beginPath(); g.moveTo(-hw, 0); g.lineTo(-tw + sk, -h); g.lineTo(tw + sk, -h); g.lineTo(hw, 0); g.ellipse(0, 0, hw, hd, 0, 0, Math.PI); g.closePath(); g.fill();
-      g.fillStyle = top; g.beginPath(); g.ellipse(sk, -h, tw, tw / 2, 0, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = 'rgba(24,20,32,.5)'; g.lineWidth = 1; g.stroke();
-      g.beginPath(); g.moveTo(sk - tw * .3, -h * .55); g.lineTo(sk - tw * .05, -h * .3); g.stroke();      // a crack, so it reads as rock
+      // A rough standing stone: two broken faces that meet in an uneven ridge, a chipped head, weather and lichen, sunk into the grass.
+      const m = rough(st), path = pts => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); };
+      g.lineJoin = 'round'; path(m.all); g.strokeStyle = mix('#33323c', '#6a4418', .6 * lit); g.lineWidth = 2; g.stroke(); g.fillStyle = right; g.fill(); path(m.left); g.fillStyle = left; g.fill(); path(m.head); g.fillStyle = top; g.fill();
+      path(m.chip); g.fillStyle = mix(left, right, .55); g.fill();
+      for (const [x, y, r, k] of m.spots) { g.fillStyle = k < .45 ? 'rgba(30,28,40,.20)' : k < .80 ? 'rgba(255,250,236,.20)' : 'rgba(150,164,96,.55)'; g.beginPath(); g.ellipse(x, y, r * 1.3, r, 0, 0, Math.PI * 2); g.fill(); }
+      g.strokeStyle = 'rgba(24,20,32,.48)'; g.lineWidth = 1; g.beginPath(); m.crack.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+      if (window.Field?.zoneTheme === 'meadow' || !window.Field?.zone) for (const [x, y, h2, l, k] of m.grass) { g.fillStyle = k < .4 ? '#3f6a32' : k < .75 ? '#5d8a3c' : '#7ca448'; g.beginPath(); g.moveTo(x - 1.1, y); g.quadraticCurveTo(x + l * .3, y - h2 * .6, x + l, y - h2); g.quadraticCurveTo(x + l * .4 + 1, y - h2 * .5, x + 1.1, y); g.fill(); }
       g.restore();
     },
     drawVision(g, project, vw, vh) {

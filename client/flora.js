@@ -11,14 +11,18 @@
 
   // Palettes run from the deepest shade to the sunlit tip; the hue turns from blue-green to yellow on the way.
   const SPECIES = {
-    oak:      { pal: ['#1f3a2b', '#2b4d2f', '#3a6234', '#4d7a39', '#659140', '#83a84b', '#a8c25e'], bark: ['#3b2c22', '#5b4433', '#7d6147', '#a18361'], h: 70, r: 108, lobes: 18, squash: .70, leaf: 6.2, trunk: 24, gap: .20, wild: 1,
-      forms: [{}, { h: 80, r: 98, squash: .82 }, { h: 80, r: 116, squash: .58, lobes: 20, trunk: 28 }, { h: 74, r: 90, squash: .78, lobes: 15, trunk: 21 }] },
-    birch:    { pal: ['#2c4a2e', '#3c6234', '#527d3b', '#6c9743', '#8bb04f', '#abc662', '#cbdb80'], bark: ['#6d6a62', '#a9a596', '#dcd7c6', '#f4f0e2'], h: 180, r: 50, lobes: 21, squash: 1.66, leaf: 4.3, trunk: 11, gap: .42, airy: .62, white: true },
+    oak:      { pal: ['#1f3a2b', '#2b4d2f', '#3a6234', '#4d7a39', '#659140', '#83a84b', '#a8c25e'], bark: ['#3b2c22', '#5b4433', '#7d6147', '#a18361'], h: 70, r: 108, lobes: 18, squash: .70, leaf: 6.2, trunk: 24, gap: .28, wild: 1.1,
+      forms: [{}, { h: 80, r: 98, squash: .82 }, { h: 80, r: 116, squash: .58, lobes: 20, trunk: 28 }, { h: 74, r: 90, squash: .78, lobes: 15, trunk: 21 }, { h: 66, r: 112, squash: .62, lobes: 15, wild: 1.25 }, { h: 90, r: 102, squash: .74, lobes: 16, trunk: 27, wild: 1.15 }] },
+    birch:    { pal: ['#2c4a2e', '#3c6234', '#527d3b', '#6c9743', '#8bb04f', '#abc662', '#cbdb80'], bark: ['#6d6a62', '#a9a596', '#dcd7c6', '#f4f0e2'], h: 180, r: 50, lobes: 21, squash: 1.66, leaf: 4.3, trunk: 11, gap: .46, wild: .5, airy: .62, white: true,
+      forms: [{}, { h: 158, r: 44, lobes: 17 }, { h: 198, r: 47, lobes: 22 }, { h: 172, r: 58, lobes: 18, squash: 1.44 }, { h: 144, r: 52, lobes: 17, squash: 1.40 }, { h: 188, r: 53, lobes: 17, airy: .56 }] },
     willow:   { pal: ['#2b4530', '#3d5d35', '#54783c', '#6e9246', '#8caa55', '#aac069', '#c8d587'], bark: ['#372c22', '#574636', '#7a644c', '#9b8465'], h: 78, r: 92, lobes: 15, squash: .76, leaf: 5, trunk: 21, gap: .16, weep: true, wild: .75,
-      forms: [{}, { h: 98, r: 80, squash: .98, lobes: 16, trunk: 19 }, { h: 64, r: 104, squash: .60, lobes: 17, trunk: 25 }, { h: 86, r: 72, squash: .86, lobes: 12, trunk: 16 }] },
-    apple:    { pal: ['#24402c', '#315532', '#426d38', '#58853f', '#719a48', '#90b056', '#b2c96d'], bark: ['#38291f', '#573f2f', '#785a42', '#98775a'], h: 48, r: 66, lobes: 13, squash: .80, leaf: 5.4, trunk: 13, gap: .16, fruit: ['#b8322c', '#d5503a', '#f08a5c'] },
-    linden:   { pal: ['#1d3b2c', '#285032', '#356838', '#46803e', '#5e9746', '#7dae51', '#a2c766'], bark: ['#352a22', '#524034', '#73594a', '#957a65'], h: 56, r: 68, lobes: 15, squash: 1.10, leaf: 5.6, trunk: 14, gap: .14 },
-    maple:    { pal: ['#2c1c22', '#43282b', '#5d3735', '#794b40', '#94634d', '#ad7f60', '#c5a17c'], bark: ['#33271f', '#503d30', '#6f5745', '#917660'], h: 58, r: 70, lobes: 15, squash: 1.0, leaf: 5.8, trunk: 14, gap: .16 },
+      forms: [{}, { h: 98, r: 80, squash: .98, lobes: 16, trunk: 19 }, { h: 64, r: 104, squash: .60, lobes: 17, trunk: 25 }, { h: 86, r: 72, squash: .86, lobes: 12, trunk: 16 }, { h: 90, r: 98, squash: .68, lobes: 13, trunk: 23, wild: 1.05 }, { h: 70, r: 84, squash: .90, lobes: 12, wild: 1.1 }] },
+    apple:    { pal: ['#24402c', '#315532', '#426d38', '#58853f', '#719a48', '#90b056', '#b2c96d'], bark: ['#38291f', '#573f2f', '#785a42', '#98775a'], h: 48, r: 66, lobes: 13, squash: .80, leaf: 5.4, trunk: 13, gap: .26, wild: .95, fruit: ['#b8322c', '#d5503a', '#f08a5c'],
+      forms: [{}, { h: 40, r: 75, squash: .64, lobes: 12 }, { h: 56, r: 57, squash: .98, lobes: 11, trunk: 11 }, { h: 45, r: 63, squash: .72, lobes: 9, trunk: 15 }, { h: 53, r: 71, squash: .70, lobes: 13 }, { h: 37, r: 58, squash: .88, lobes: 9 }] },
+    linden:   { pal: ['#1d3b2c', '#285032', '#356838', '#46803e', '#5e9746', '#7dae51', '#a2c766'], bark: ['#352a22', '#524034', '#73594a', '#957a65'], h: 56, r: 68, lobes: 15, squash: 1.10, leaf: 5.6, trunk: 14, gap: .25, wild: .85,
+      forms: [{}, { h: 64, r: 60, squash: 1.28, lobes: 14 }, { h: 50, r: 76, squash: .92, lobes: 14 }, { h: 58, r: 64, squash: 1.04, lobes: 11, trunk: 12 }, { h: 70, r: 70, squash: 1.06, lobes: 15, trunk: 16 }, { h: 52, r: 62, squash: .98, lobes: 12 }] },
+    maple:    { pal: ['#2c1c22', '#43282b', '#5d3735', '#794b40', '#94634d', '#ad7f60', '#c5a17c'], bark: ['#33271f', '#503d30', '#6f5745', '#917660'], h: 58, r: 70, lobes: 15, squash: 1.0, leaf: 5.8, trunk: 14, gap: .26, wild: .9,
+      forms: [{}, { h: 66, r: 64, squash: 1.10, lobes: 13 }, { h: 52, r: 78, squash: .84, lobes: 14 }, { h: 60, r: 62, squash: .98, lobes: 11 }, { h: 72, r: 74, squash: .96, lobes: 15, trunk: 16 }, { h: 54, r: 66, squash: .90, lobes: 11 }] },
     hawthorn: { pal: ['#20392a', '#2d4e30', '#3e6536', '#527c3d', '#6b9146', '#87a653', '#a6bd69'], bark: ['#33271e', '#4f3d2f', '#6b5442', '#87705a'], h: 10, r: 38, lobes: 9, squash: .72, leaf: 4.4, trunk: 6, gap: .05, bush: true, blossom: ['#d9cfb9', '#f4efe0', '#ffffff'] },
     hazel:    { pal: ['#213e2a', '#2f5530', '#417036', '#58893e', '#749f49', '#94b558', '#b7cc70'], bark: ['#3a2c20', '#584331', '#775d45', '#96795c'], h: 9, r: 38, lobes: 9, squash: .74, leaf: 5, trunk: 5, gap: .06, bush: true },
   };
@@ -171,8 +175,18 @@
   }
   function drawStone(g, size, v, sx, sy, turf) { const p = stone(size, v); g.drawImage(turf ? p.turf : p.c, sx + p.x, sy + p.y, p.w, p.h); }
 
+  // Cuts the empty margin off a finished part: every pixel of it would be blended each frame for nothing.
+  function trim(p) {
+    const W = p.c.width, H = p.c.height, D = new Uint32Array(p.c.getContext('2d').getImageData(0, 0, W, H).data.buffer); let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y = 0; y < H; y++) { const r = y * W; let a = 0; while (a < W && !(D[r + a] >>> 24)) a++; if (a === W) continue; let b = W - 1; while (!(D[r + b] >>> 24)) b--; if (y < y0) y0 = y; y1 = y; if (a < x0) x0 = a; if (b > x1) x1 = b; }
+    if (x1 < 0) return p; x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(W - 1, x1 + 1); y1 = Math.min(H - 1, y1 + 1); const w = x1 - x0 + 1, h = y1 - y0 + 1; if (w * h > W * H * .94) return p;
+    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(p.c, -x0, -y0); const kx = p.w / W, ky = p.h / H; p.c.width = 1; return { ...p, c, x: p.x + x0 * kx, y: p.y + y0 * ky, w: w * kx, h: h * ky };
+  }
+  const seedOf = (species, v) => 9176 * (v + 1) + species.length * 517 + species.charCodeAt(1), formOf = (species, v) => { const b = SPECIES[species]; return b.forms ? { ...b, ...b.forms[v % b.forms.length] } : b; };
+  const shades = new Map();
+  function shade(species, v) { const k = species + (v %= VARIANTS); let s = shades.get(k); if (!s) { const S = formOf(species, v); s = shadeOf(S, skeleton(S, rngf(seedOf(species, v))), rngf(977 + v)); shades.set(k, s); } return s; }
   function build(species, v) {
-    const base = SPECIES[species], S = base.forms ? { ...base, ...base.forms[v] } : base, rnd = rngf(9176 * (v + 1) + species.length * 517 + species.charCodeAt(1)), K = skeleton(S, rnd), parts = [], drop = S.weep ? 96 : 0, pad = 14;
+    const S = formOf(species, v), rnd = rngf(seedOf(species, v)), K = skeleton(S, rnd), parts = [], drop = S.weep ? 96 : 0, pad = 14;
     const reach = K.lobes.reduce((b, l) => [Math.min(b[0], l.x - l.r * 1.35 - pad), Math.min(b[1], l.y - l.ry * 1.4 - pad), Math.max(b[2], l.x + l.r * 1.35 + pad), Math.max(b[3], l.y + l.ry * 1.35 + pad + drop)], [-S.trunk * 2, -S.h, S.trunk * 2, 10]);
     { const x = Math.floor(reach[0]), y = Math.floor(-S.h * 1.05 - S.r * 1.2), w = Math.ceil(reach[2]) - x, h = 14 - y, [c, g] = canvas(w, h); g.translate(-x, -y); if (S.bush) for (const l of K.limbs) limb(g, l, S.bark, 0); else drawTrunk(g, S, K, rnd); if (!S.bush) footGrass(g, S.trunk * 1.25, rnd); parts.push({ c, x, y, w, h, sway: 0, px: 0, py: 0, ph: 0 }); }
     const groups = S.bush ? 2 : S.white ? 5 : 4, order = S.white ? K.lobes.slice().sort((p, q) => p.y - q.y) : K.lobes, all = [];
@@ -185,7 +199,7 @@
       const my = set.reduce((t, l) => t + l.y, 0) / set.length; parts.push({ c, x, y, w, h, sway: Math.min(1.25, -my / 170), px: 0, py: my, ph: rnd() * TAU });
     }
     if (!put) parts.push(stem);
-    return { S, K, parts, box: reach, stay: 0, flat: null, shade: shadeOf(S, K, rnd) };
+    return { S, K, parts: parts.map(trim), box: reach, stay: 0, flat: null };
   }
   // The shadow on the ground: every lobe a leafy ellipse at the place its height throws it, joined to the root by the trunk's own.
   function shadeOf(S, K, rnd) {
@@ -200,20 +214,41 @@
     return { c, x: B[0], y: B[1], w, h };
   }
 
+  // ---------- wear for flat-coloured things ----------
+  // Painted over a finished picture, inside its own outline only: grain, blotches of weather, light from the upper left, grime toward the ground.
+  let grainCv = null;
+  function grain() {
+    if (grainCv) return grainCv; const N = 384, r = rngf(4242), [c, g] = canvas(N, N, 1), dab = (x, y, f) => { for (const dx of [0, x > N - 40 ? -N : N]) for (const dy of [0, y > N - 40 ? -N : N]) f(x + dx, y + dy); };
+    for (let i = 0; i < 60; i++) { const w = 26 + r() * 60, x = r() * N, y = r() * N, dark = r() < .55; dab(x, y, (X, Y) => { const q = g.createRadialGradient(X, Y, 0, X, Y, w); q.addColorStop(0, dark ? 'rgba(58,48,44,.10)' : 'rgba(255,244,214,.11)'); q.addColorStop(1, 'rgba(120,110,100,0)'); g.fillStyle = q; g.fillRect(X - w, Y - w, w * 2, w * 2); }); }
+    for (let i = 0; i < 5200; i++) { const x = r() * N, y = r() * N, w = .5 + r() * r() * 2.2; g.fillStyle = r() < .56 ? `rgba(50,40,38,${.05 + r() * .11})` : `rgba(255,248,228,${.06 + r() * .12})`; g.beginPath(); g.ellipse(x, y, w, w * .7, 0, 0, TAU); g.fill(); }
+    for (let i = 0; i < 260; i++) { const x = r() * N, y = r() * N, l = 5 + r() * 22; g.strokeStyle = `rgba(56,46,42,${.04 + r() * .09})`; g.lineWidth = .7 + r() * 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - .5) * 2, y + l); g.stroke(); }      // runs where rain comes down
+    return grainCv = c;
+  }
+  function weather(c, k, ox, oy, o) {
+    const g = c.getContext('2d'), W = c.width, H = c.height, n = Math.abs(Math.round((o.x || 0) * 13 + (o.y || 0) * 29 + (o.width || 0) * 71)) % 384; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-atop';
+    g.globalAlpha = .72; const t = grain(), S = 384 * k * .8; for (let y = -n; y < H; y += S) for (let x = -(n * 7 % 384); x < W; x += S) g.drawImage(t, x, y, S, S); g.globalAlpha = 1;
+    let q = g.createLinearGradient(W * .22, 0, W * .80, H * .62); q.addColorStop(0, 'rgba(255,238,196,.15)'); q.addColorStop(.45, 'rgba(255,238,196,0)'); q.addColorStop(1, 'rgba(38,46,78,.17)'); g.fillStyle = q; g.fillRect(0, 0, W, H);
+    // The shade gathers where a wall meets the ground: along the two front edges when the size is known.
+    if (o.width && o.depth) for (const s of [-1, 1]) { const len = (s < 0 ? o.width : o.depth) * 44, X = (ox + (o.width - o.depth) * 22 * 1) * k, bx = (ox + (o.width / 2 - o.depth / 2) * 44) * k, by = (oy + (o.width / 2 + o.depth / 2) * 22) * k; g.save(); g.beginPath(); if (s < 0) g.rect(0, 0, bx, H); else g.rect(bx, 0, W - bx, H); g.clip(); g.transform(1, -s * .5, 0, 1, bx, by); q = g.createLinearGradient(0, -46 * k, 0, 4 * k); q.addColorStop(0, 'rgba(44,44,40,0)'); q.addColorStop(.7, 'rgba(44,44,36,.15)'); q.addColorStop(1, 'rgba(36,40,28,.42)'); g.fillStyle = q; g.fillRect(-W, -46 * k, W * 2, 120 * k); g.restore(); }
+    g.restore();
+  }
+
   // ---------- cache and drawing ----------
-  const VARIANTS = 4, cache = new Map(); let stay = 0;
+  const VARIANTS = 6, cache = new Map(); let stay = 0;
   function plant(species, v) { const k = species + (v % VARIANTS); let p = cache.get(k); if (!p) { p = build(species, v % VARIANTS); cache.set(k, p); } p.stay = stay; return p; }
   let queue = [];
   function warm(list) { queue = list.filter(([s, v]) => !cache.has(s + v)); const idle = window.requestIdleCallback || (f => setTimeout(f, 60)); const step = () => { const q = queue.shift(); if (!q) return; plant(q[0], q[1]); idle(step); }; if (queue.length) idle(step); }
-  function flat(p) { if (p.flat) return p.flat; const [x, y, X, Y] = p.box, w = X - x, top = Math.min(y, ...p.parts.map(q => q.y)), h = Y - top, [c, g] = canvas(w, h); g.translate(-x, -top); for (const q of p.parts) g.drawImage(q.c, q.x, q.y, q.w, q.h); return p.flat = { c, x, y: top, w, h }; }
+  function flat(p) { if (p.flat) return p.flat; const [x, y, X, Y] = p.box, w = X - x, top = Math.min(y, ...p.parts.map(q => q.y)), h = Y - top, [c, g] = canvas(w, h); g.translate(-x, -top); for (const q of p.parts) g.drawImage(q.c, q.x, q.y, q.w, q.h); return p.flat = trim({ c, x, y: top, w, h }); }
   const wind = (x, y, t) => {          // a gust front crosses the land from the north-west; between gusts the air only breathes
     const s = x * .115 + y * .075 - t * .62, gust = Math.max(0, Math.sin(s) * .6 + Math.sin(s * .43 + 1.7) * .5 + Math.sin(y * .05 - t * .13) * .3);
     return .22 + gust * gust * 1.05;
   };
-  function draw(g, species, v, o, sx, sy, t, { fade = 1, still = false, size = 1 } = {}) {
+  function draw(g, species, v, o, sx, sy, t, { fade = 1, still = false, size = 1, whole = false } = {}) {
     const p = plant(species, v); if (size !== 1) { g.save(); g.translate(sx, sy); g.scale(size, size); sx = sy = 0; }
     if (still || fade < 1) { const f = flat(p), a = g.globalAlpha; g.globalAlpha = a * fade; g.drawImage(f.c, sx + f.x, sy + f.y, f.w, f.h); g.globalAlpha = a; }
-    else {
+    else if (whole) {      // a slow machine: the tree bends as one picture instead of in groups
+      const f = flat(p), W = wind(o.x, o.y, t), ph = o.x * 1.7 + o.y * 2.3; g.save(); g.transform(1, 0, -W * (2.4 + 1.6 * Math.sin(t * 1.25 + ph)) / Math.max(90, -f.y), 1, sx, sy); g.drawImage(f.c, f.x, f.y, f.w, f.h); g.restore();
+    } else {
       const W = wind(o.x, o.y, t), ph = o.x * 1.7 + o.y * 2.3;
       for (const q of p.parts) {
         if (!q.sway) { g.drawImage(q.c, sx + q.x, sy + q.y, q.w, q.h); continue; }
@@ -224,6 +259,6 @@
     if (size !== 1) g.restore();
   }
   function sweep() { stay++;            // called on a zone change: plants no zone has drawn for three changes go
-    for (const [k, p] of cache) if (p.stay < stay - 2) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; p.shade.c.width = 1; cache.delete(k); } }
-  window.Flora = { sprig, isBush: s => !!SPECIES[s]?.bush, warm, drawSprig, stone, drawStone, SPECIES, VARIANTS, plant, flat, draw, wind, sweep, SUNX, SUNY, rngf, canvas, leafAt, get info() { let px = 0; for (const p of cache.values()) for (const q of p.parts) px += q.c.width * q.c.height; return { plants: cache.size, mb: Math.round(px * 4 / 1048576) }; } };
+    for (const [k, p] of cache) if (p.stay < stay - 2) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; cache.delete(k); } }
+  window.Flora = { weather, sprig, isBush: s => !!SPECIES[s]?.bush, warm, drawSprig, stone, drawStone, SPECIES, VARIANTS, plant, shade, flat, draw, wind, sweep, SUNX, SUNY, rngf, canvas, leafAt, get info() { let px = 0; for (const p of cache.values()) for (const q of p.parts) px += q.c.width * q.c.height; return { plants: cache.size, mb: Math.round(px * 4 / 1048576) }; } };
 })();

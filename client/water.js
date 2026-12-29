@@ -137,5 +137,5 @@ void main() {
     gl.uniform2f(U.view, E.VW, E.VH); gl.uniform2f(U.cam, E.cam[0], E.cam[1]); gl.uniform2f(U.tile, E.TW, E.TH); gl.uniform1f(U.t, E.t % 5000); gl.uniform1f(U.size, E.size); gl.uniform1f(U.day, E.day); gl.uniform1f(U.hasRefl, has); gl.uniform1f(U.calm, 0);
     gl.clearColor(0, 0, 0, 0); gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(R[0]), ry, Math.ceil(R[2]) + 1, Math.ceil(R[3]) + 1); gl.drawArrays(gl.TRIANGLES, 0, 3); g.drawImage(cv, 0, 0, E.VW, E.VH); return true;
   }
-  window.Water = { draw, still, moving, get canvas() { return cv; }, get ready() { return !!gl && !failed; }, get failed() { return failed; } };
+  window.Water = { draw, still, moving, get canvas() { return cv; }, get software() { return up() && software; }, get ready() { return !!gl && !failed; }, get failed() { return failed; } };
 })();

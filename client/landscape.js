@@ -66,9 +66,23 @@
     0: [[86, 128, 56], [136, 170, 72]], 1: [[214, 190, 138], [236, 217, 168]], 2: [[112, 80, 54], [146, 108, 72]], 3: [[142, 146, 78], [182, 180, 102]],
     4: [[66, 96, 54], [98, 126, 64]], 5: [[98, 142, 60], [150, 184, 80]], 6: [[128, 118, 100], [160, 150, 128]] };
   const PATH = [[150, 112, 74], [190, 152, 104]];
+  // What a zone's own classes are to the painter: 0 grass, 1 sand, 2 tilled rows, 3 dry downs, 4 forest floor, 5 lush, 6 bare ground. A land without
+  // tones of its own takes them from the colours the zone always had. `whole`: water, coast and plants are painted here too; `bare`: nothing grows.
+  const LANDS = {
+    meadow: { whole: true, kinds: [0, 1, 2, 3, 4, 5, 6], tones: TONES, path: PATH, blossoms: true },
+    sunward: { whole: true, kinds: [0, 0, 5, 3, 4, 5, 6, 3, 1, 6], path: [[164, 138, 98], [202, 176, 130]], blossoms: true, tones: { 0: [[90, 134, 54], [142, 176, 72]], 1: [[90, 134, 54], [142, 176, 72]], 2: [[72, 124, 60], [114, 164, 80]], 3: [[170, 156, 70], [206, 192, 98]], 4: [[58, 94, 52], [92, 128, 62]], 5: [[112, 148, 60], [160, 192, 82]], 6: [[132, 152, 138], [168, 182, 164]], 7: [[134, 122, 116], [168, 154, 146]], 8: [[196, 176, 122], [224, 206, 152]], 9: [[120, 94, 64], [154, 124, 86]] } },
+    fen: { kinds: [0, 0, 6, 5, 3, 6, 6, 6, 6], planks: true },
+    city: { kinds: [0], planks: true, mown: true },
+    ember: { kinds: [6, 6, 6, 6, 6, 6, 6, 6], bare: true, setts: ['#6b625e', '#746a64', '#625a58', '#7f736b', '#6f6560', '#5a5352', '#786c64'], joint: '#3a3434', moss: 'rgba(214,112,52,.40)' },
+    moonspore: { kinds: [0], own: true, setts: ['#6f8683', '#7a918c', '#678079', '#88a098', '#728a84', '#5e7672', '#7f968e'], joint: '#34494a', moss: 'rgba(150,226,170,.42)' },
+  };
+  function land(theme, look) {      // look(class, tone, dirt): the zone's own flat colour
+    const L = LANDS[theme]; if (!L || L.tones) return L; L.tones = {}; for (let k = 0; k < 9; k++) L.tones[k] = [parse(look(k, 0, 0)), parse(look(k, 1, 0))]; L.path = [parse(look(0, 0, 1)), parse(look(0, 1, 1))]; return L;
+  }
+  const DRY = { any: false, ponds: false, sea: false };
 
   // The flat colour of this ground for a neighbour's border tiles, so the two floors mix toward the same green.
-  function look(k, tone, dirt, alt) { const T = dirt ? PATH : TONES[k] || TONES[0], m = clamp(tone * .7 + .15), l = 1 + alt * .010; return css([0, 1, 2].map(a => lerp(T[0][a], T[1][a], m) * l)); }
+  function look(k, tone, dirt, alt, L = LANDS.meadow) { const T = dirt ? L.path : L.tones[k] || L.tones[0], m = clamp(tone * .7 + .15), l = 1 + alt * .010; return css([0, 1, 2].map(a => lerp(T[0][a], T[1][a], m) * l)); }
 
   // ---------- brushes ----------
   const brushes = new Map();
@@ -91,7 +105,7 @@
   const bench = () => { const c = r => { const v = document.createElement('canvas'); return [v, v.getContext('2d', r ? { willReadFrequently: true } : undefined)]; }; return { low: c(1), mask: c(1), layer: c(0) }; };
   function* steps(g, G, E) {
     const B = benches.pop() || bench(), [low, lowG] = B.low, [mask, maskG] = B.mask, [layer, layerG] = B.layer;
-    const { map, MAP, CH, TW, TH, scale } = E, S = shore(map, MAP, E.objects, E.dock), Q = 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
+    const { map, MAP, CH, TW, TH, scale } = E, LAND = E.land || LANDS.meadow, KIND = LAND.kinds, ROAD = LAND.path, S = LAND.whole ? shore(map, MAP, E.objects, E.dock) : DRY, Q = 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
     // Per-tile inputs with a margin, so the field runs on across the chunk's edge exactly as the next chunk computes it.
     const road = (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && map.dirt[y * MAP + x], joins = (x, y) => {      // a road that stops just short of the town goes on until the stones begin
       if (E.paved(x, y)) return [1, 2, 3, 4].some(d => road(x + d, y) || road(x - d, y) || road(x, y + d) || road(x, y - d));
@@ -100,9 +114,9 @@
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
       const x = clamp(G.x0 + i - M, 0, MAP - 1), y = clamp(G.y0 + j - M, 0, MAP - 1), k = y * MAP + x, q = j * N + i; let cls = map.gk ? map.gk[k] : 0, land = !map.floor || map.floor[k];
       let from = null; if (!land) { let best = 99; const R = E.fringe ? 6 : 2; for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const X = x + dx, Y = y + dy, d = dx * dx + dy * dy; if (d < best && X >= 0 && Y >= 0 && X < MAP && Y < MAP && map.floor[Y * MAP + X]) { best = d; from = [X, Y]; cls = map.gk ? map.gk[Y * MAP + X] : 0; } } }
-      const T = TONES[cls] || TONES[0], m = clamp(map.tone[k] * .55 + noise(x * .085, y * .085) * .8 - .2); let c = [0, 1, 2].map(a => lerp(T[0][a], T[1][a], m));
-      const nb = land ? E.blend(x, y) : E.fringe && from ? E.blend(from[0], from[1]) : null; if (nb) { const o = parse(nb.css); c = c.map((v, a) => lerp(v, o[a], nb.w * .28)); }      // the neighbour's own floor comes the rest of the way (look), and the turf grows out over it
-      col[q * 3] = c[0]; col[q * 3 + 1] = c[1]; col[q * 3 + 2] = c[2]; dirt[q] = map.dirt[k] || joins(x, y) ? 1 : 0; sand[q] = cls === 1 ? 1 : 0; soil[q] = cls === 2 || cls === 6 ? 1 : 0; field[q] = cls === 2 ? 1 : 0;
+      const T = LAND.tones[cls] || LAND.tones[0], kind = KIND[cls] || 0, m = clamp(map.tone[k] * .55 + noise(x * .085, y * .085) * .8 - .2); let c = [0, 1, 2].map(a => lerp(T[0][a], T[1][a], m));
+      const nb = land ? E.blend(x, y) : E.fringe && from ? E.blend(from[0], from[1]) : null; if (nb) { const o = parse(nb.css); c = c.map((v, a) => lerp(v, o[a], nb.w * (E.mix || .28))); }      // the neighbour's own floor comes the rest of the way (look), and the turf grows out over it
+      col[q * 3] = c[0]; col[q * 3 + 1] = c[1]; col[q * 3 + 2] = c[2]; dirt[q] = !LAND.planks && (map.dirt[k] || joins(x, y)) ? 1 : 0; sand[q] = kind === 1 ? 1 : 0; soil[q] = kind === 2 || kind === 6 ? 1 : 0; field[q] = kind === 2 ? 1 : 0;
     }
     const soft = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0, k = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = clamp(i + dx, 0, N - 1), Y = clamp(j + dy, 0, N - 1), w = dx && dy ? .7 : dx || dy ? 1 : 1.5; t += dirt[Y * N + X] * w; k += w; } soft[j * N + i] = t / k; }
     if (low.width !== w || low.height !== h) { low.width = mask.width = w; low.height = mask.height = h; }
@@ -123,7 +137,7 @@
       const plough = at(field, 1, 0); if (plough > .3) { const f2 = wy * 2 + (n3 - .5) * .18, z = f2 - Math.floor(f2), ridge = Math.sin(z * TAU) * .20 * smooth(.3, .7, plough); r *= 1 + ridge; gg *= 1 + ridge; bb *= 1 + ridge * .9; }
       const pw = at(soft, 1, 0) + (n3 - .5) * .22, pe = smooth(.455 - sa * .16, .515 + sa * .14, pw), s = S.any ? sdAt(S, wx, wy) : 12, isPond = S.any && s < 3 && pondAt(S, wx, wy); let grass = 1 - pe, pathW = pe, sandW = sa;
       if (pw > .34) { const e = Math.min(1, (pw - .34) / .115) * .16 * (1 - pe) * (1 - sa * .8); r *= 1 - e; gg *= 1 - e; bb *= 1 - e; }                     // grass thins and darkens on the verge
-      if (pe > 0) { const worn = smooth(.55, 1, pw) * .75 + (n1 - .5) * .7, q = clamp(worn), e = 1 - .22 * (1 - smooth(.45, .72, pw)); r = lerp(r, lerp(PATH[0][0], PATH[1][0], q) * e, pe); gg = lerp(gg, lerp(PATH[0][1], PATH[1][1], q) * e, pe); bb = lerp(bb, lerp(PATH[0][2], PATH[1][2], q) * e, pe); }
+      if (pe > 0) { const worn = smooth(.55, 1, pw) * .75 + (n1 - .5) * .7, q = clamp(worn), e = 1 - .22 * (1 - smooth(.45, .72, pw)); r = lerp(r, lerp(ROAD[0][0], ROAD[1][0], q) * e, pe); gg = lerp(gg, lerp(ROAD[0][1], ROAD[1][1], q) * e, pe); bb = lerp(bb, lerp(ROAD[0][2], ROAD[1][2], q) * e, pe); }
       if (s < 1.6) {
         if (isPond) {      // trodden damp bank, then the bed: silt, weed, dark
           // turf ends in a lip with its own shade under it, then bare wet mud, then the silt you still see through the shallows
@@ -152,24 +166,38 @@
     }
     if (E.still && !E.fringe && S.any) { let wet = false; for (let i = 1; i < info.length && !wet; i += 14) wet = info[i] < 1 && img.data[(i - 1) * 2 + 3] > 0; if (wet) for (let i = 0; i < 6; i++) { yield; E.still(g, S, i / 6, 1 / 6); } }
     g.restore();
-    yield; E.shoreline = S; yield* plant(g, G, E, { D, info, w, h, Q }); benches.push(B);
+    yield; E.shoreline = S; yield* plant(g, G, E, { D, info, w, h, Q, LAND });
+    // The shade of everything that stands here, once: crowns that overlap do not darken the ground twice, and water keeps most of its light.
+    if (E.shade && !E.fringe) {
+      yield; const k = .5, sw = Math.ceil(G.w * k), sh = Math.ceil(G.h * k); if (layer.width !== sw || layer.height !== sh) { layer.width = sw; layer.height = sh; }
+      const q = layerG; q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, sw, sh); q.setTransform(k, 0, 0, k, 0, 0); const n = yield* E.shade(q, G);
+      if (n) {
+        if (E.still && S.any) { const m = maskG.createImageData(w, h); let any = false; for (let i = 0; i < w * h; i++) if (info[i * 2 + 1] < 0 && D[i * 4 + 3]) { m.data[i * 4 + 3] = 210; any = true; } if (any) { maskG.putImageData(m, 0, 0); q.globalCompositeOperation = 'destination-out'; q.drawImage(mask, 0, 0, w * Q, h * Q); } }
+        q.globalCompositeOperation = 'source-in'; q.fillStyle = '#12242c'; q.fillRect(0, 0, G.w, G.h);
+        g.save(); g.beginPath(); { const A = P(G.x0, G.y0), B2 = P(x1, G.y0), C = P(x1, y1), F = P(G.x0, y1); g.moveTo(A[0], A[1] - e); g.lineTo(B2[0] + e * 2, B2[1]); g.lineTo(C[0], C[1] + e); g.lineTo(F[0] - e * 2, F[1]); g.closePath(); g.clip(); } g.globalAlpha = .32; g.imageSmoothingEnabled = true; g.drawImage(layer, 0, 0, sw / k, sh / k); g.restore();
+      }
+    }
+    benches.push(B);
   }
   // The town's paving: setts in a running bond, laid in rings round the plaza, worn, with moss in the joints. Every stone comes from its
   // own number, so the two chunks a stone lies across draw the same half of it.
-  const SETTS = ['#b3aa94', '#bdb39b', '#aba28e', '#c6bca4', '#b8ac92', '#a59e8c', '#c1b497'];
+  const STONES = ['#b3aa94', '#bdb39b', '#aba28e', '#c6bca4', '#b8ac92', '#a59e8c', '#c1b497'];
   function pave(g, G, E, cells, city) {
-    if (!cells.length) return; const { TW, TH } = E, P = (x, y) => [(x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy], cx = city.plaza.x, cy = city.plaza.y, R = city.radius;
-    g.save(); g.beginPath(); for (const [px, py] of cells) { g.moveTo(px, py - .8); g.lineTo(px + TW / 2 + 1.6, py + TH / 2); g.lineTo(px, py + TH + .8); g.lineTo(px - TW / 2 - 1.6, py + TH / 2); g.closePath(); } g.clip(); g.fillStyle = '#8b856d'; g.fillRect(0, 0, G.w, G.h);
+    if (!cells.length) return; const LS = E.land || {}, SETTS = LS.setts || STONES, { TW, TH } = E, P = (x, y) => [(x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy], cx = city.plaza.x, cy = city.plaza.y, R = city.radius;
+    g.save(); g.beginPath(); for (const [px, py] of cells) { g.moveTo(px, py - .8); g.lineTo(px + TW / 2 + 1.6, py + TH / 2); g.lineTo(px, py + TH + .8); g.lineTo(px - TW / 2 - 1.6, py + TH / 2); g.closePath(); } g.clip(); g.fillStyle = LS.joint || '#8b856d'; g.fillRect(0, 0, G.w, G.h);
     const by = new Map(), lit = [], moss = [], x0 = G.x0 - 1, y0 = G.y0 - 1, x1 = G.x0 + E.CH + 1, y1 = G.y0 + E.CH + 1;
     const stone = (pts, seed) => { const r = rngf(seed), k = r(), q = pts.map(p => P(p[0], p[1])); if (q.every(p => p[0] < -8 || p[0] > G.w + 8) || q.every(p => p[1] < -8 || p[1] > G.h + 8)) return; const n = noise(pts[0][0] * .13, pts[0][1] * .13), c = SETTS[clamp((k * .6 + n * .5) * SETTS.length | 0, 0, SETTS.length - 1)]; if (!by.has(c)) by.set(c, []); by.get(c).push(q); if (k > .25) lit.push(q); if (r() < .05 + n * .10) moss.push([q[2][0], q[2][1], 1.5 + r() * 2.6]); };
-    const S = .36, inset = .014, j = r => (r() - .5) * .034;
-    for (let row = Math.floor(y0 / S); row <= Math.ceil(y1 / S); row++) { const off = (row & 1) * .27; for (let i = Math.floor(x0 / .54) - 1; i <= Math.ceil(x1 / .54); i++) { const a = i * .54 + off, b = row * S, mx = a + .27, my = b + S / 2; if (Math.hypot(mx - cx, my - cy) < R + .1) continue; const r = rngf(i * 8191 + row * 131071); stone([[a + inset + j(r), b + inset + j(r)], [a + .54 - inset + j(r), b + inset + j(r)], [a + .54 - inset + j(r), b + S - inset + j(r)], [a + inset + j(r), b + S - inset + j(r)]], i * 7907 + row * 104711); } }
+    // Setts of one width in name only: every joint is shifted by its own amount, rows wander, some stones are split in two and some are long.
+    const S = .36, inset = .012, j = r => (r() - .5) * .05, joint = (i, row) => rngf(i * 5233 + row * 40009)(), sag = (x, row) => (noise(x * .34 + row * .11, row * .37 + 5) - .5) * .17;
+    for (let row = Math.floor(y0 / S); row <= Math.ceil(y1 / S); row++) { const off = (row & 1) * .27 + (joint(9, row) - .5) * .16, at = i => i * .54 + off + (joint(i, row) - .5) * .25; for (let i = Math.floor(x0 / .54) - 1; i <= Math.ceil(x1 / .54); i++) {
+      if (joint(i, row + 7777) < .10) continue; const long = joint(i + 1, row + 7777) < .10, a = at(i), z = at(long ? i + 2 : i + 1), b = row * S; if (Math.hypot((a + z) / 2 - cx, b + S / 2 - cy) < R + .1) continue;
+      const cut = !long && joint(i, row + 3333) < .13 ? a + (z - a) * (.4 + joint(i, row + 4444) * .2) : 0; for (const [u, v, n] of cut ? [[a, cut, 1], [cut, z, 2]] : [[a, z, 0]]) { const r = rngf(i * 8191 + row * 131071 + n); stone([[u + inset + j(r) * .5, b + sag(u, row) + inset + j(r)], [v - inset + j(r) * .5, b + sag(v, row) + inset + j(r)], [v - inset + j(r) * .5, b + S + sag(v, row + 1) - inset + j(r)], [u + inset + j(r) * .5, b + S + sag(u, row + 1) - inset + j(r)]], i * 7907 + row * 104711 + n); } } }
     if (cx + R > x0 && cx - R < x1 && cy + R > y0 && cy - R < y1) for (let k = 1; k * .38 < R + .3; k++) { const ra = k * .38, n = Math.max(8, Math.round(TAU * (ra + .19) / .50)), t = k * .37; for (let i = 0; i < n; i++) { const r = rngf(k * 6007 + i * 97), a = (i + t) / n * TAU, b = (i + 1 + t) / n * TAU, e = inset / (ra + .1), at = (rad, ang) => [cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad]; stone([at(ra + inset + j(r), a + e), at(ra + inset + j(r), b - e), at(ra + .38 - inset + j(r), b - e), at(ra + .38 - inset + j(r), a + e)], k * 9001 + i * 31); } }
-    const quad = (q, d) => { const mx = (q[0][0] + q[2][0]) / 2, my = (q[0][1] + q[2][1]) / 2, m = q.map((p, i) => { const n = q[(i + 1) % 4]; return [(p[0] + n[0]) / 2, (p[1] + n[1]) / 2]; }); g.moveTo(m[3][0], m[3][1] + d); for (let i = 0; i < 4; i++) { const c = q[i], t = .07; g.quadraticCurveTo(c[0] + (mx - c[0]) * t, c[1] + (my - c[1]) * t + d, m[i][0], m[i][1] + d); } };
+    const quad = (q, d) => { for (let i = 0; i < 4; i++) { const p = q[(i + 3) % 4], c = q[i], n = q[(i + 1) % 4], t = .20 + ((c[0] * 7.3 + c[1] * 3.1) % 1 + 1) % 1 * .16, x = c[0] + (p[0] - c[0]) * t, y = c[1] + (p[1] - c[1]) * t + d; if (i) g.lineTo(x, y); else g.moveTo(x, y); g.quadraticCurveTo(c[0], c[1] + d, c[0] + (n[0] - c[0]) * t, c[1] + (n[1] - c[1]) * t + d); } g.closePath(); };
     g.fillStyle = 'rgba(74,68,52,.42)'; g.beginPath(); for (const l of by.values()) for (const q of l) quad(q, 1.5); g.fill();
     for (const [c, l] of by) { g.fillStyle = c; g.beginPath(); for (const q of l) quad(q, 0); g.fill(); }
     g.strokeStyle = 'rgba(255,248,224,.30)'; g.lineWidth = 1; g.beginPath(); for (const q of lit) { const top = q.slice().sort((a, b) => a[1] - b[1])[0], left = q.slice().sort((a, b) => a[0] - b[0])[0]; g.moveTo(left[0] + 3, left[1] - .6); g.lineTo(top[0] - 2, top[1] + 1.8); } g.stroke();
-    g.fillStyle = 'rgba(98,122,62,.62)'; g.beginPath(); for (const [x, y, r] of moss) { g.moveTo(x + r, y); g.ellipse(x, y, r, r * .55, 0, 0, TAU); } g.fill();
+    g.fillStyle = LS.moss || 'rgba(98,122,62,.62)'; g.beginPath(); for (const [x, y, r] of moss) { g.moveTo(x + r, y); g.ellipse(x, y, r, r * .55, 0, 0, TAU); } g.fill();
     for (const o of E.trees || []) { const [X, Y] = P(o.x, o.y), R2 = o.r; if (X < -90 || Y < -60 || X > G.w + 90 || Y > G.h + 60) continue; const r = rngf(o.x * 731 + o.y * 97 | 0), n = Math.round(R2 / 2.7);      // a round bed of earth inside a ring of kerb stones
       g.fillStyle = 'rgba(48,44,34,.45)'; g.beginPath(); g.ellipse(X + 2, Y + 3, R2 + 7, R2 * .5 + 5, 0, 0, TAU); g.fill(); g.fillStyle = '#57432f'; g.beginPath(); g.ellipse(X, Y, R2, R2 * .5, 0, 0, TAU); g.fill();
       for (let i = 0; i < 70; i++) { const a = r() * TAU, q = Math.sqrt(r()) * .9; g.fillStyle = ['rgba(120,92,62,.5)', 'rgba(52,38,26,.5)', 'rgba(96,126,58,.75)'][r() * 3 | 0]; g.beginPath(); g.ellipse(X + Math.cos(a) * q * R2, Y + Math.sin(a) * q * R2 * .5, 1.4 + r() * 2.6, 1 + r() * 1.2, 0, 0, TAU); g.fill(); }
@@ -183,25 +211,26 @@
     const { map, MAP, CH, TW, TH } = E, tufts = [[], [], [], []], tall = [], wrack = [], blossoms = [], stones = [], leaves = [];
     for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {
       if (!tx && ty % 3 === 2) yield;
-      const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP || map.floor && !map.floor[y * MAP + x] && !E.fringe || E.fringe && map.floor[y * MAP + x] || E.paved(x, y)) continue; const cls = map.gk ? map.gk[y * MAP + x] : 0, r = rngf(x * 7919 + y * 104729);
+      const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP || map.floor && !map.floor[y * MAP + x] && !E.fringe || E.fringe && map.floor[y * MAP + x] || E.paved(x, y)) continue; const cls = F.LAND.kinds[map.gk ? map.gk[y * MAP + x] : 0] || 0, r = rngf(x * 7919 + y * 104729);
       for (const q of E.litter(x, y)) for (let i = 0; i < 9; i++) { const a = r() * TAU, z = Math.sqrt(r()) * 1.9, wx = q.x + .5 + Math.cos(a) * z, wy = q.y + Math.sin(a) * z; if (Math.floor(wx) !== x || Math.floor(wy) !== y) continue; leaves.push([(wx - wy) * TW / 2 - G.ox, (wx + wy) * TH / 2 - G.oy, r() * 3, q.pal[r() * q.pal.length | 0], 2 + r() * 1.6]); }
-      if (cls === 4) for (let i = 0; i < 3; i++) { const wx = x + r(), wy = y + r(); leaves.push([(wx - wy) * TW / 2 - G.ox, (wx + wy) * TH / 2 - G.oy, r() * 3, ['#7d6a3a', '#5d5230', '#94803f', '#4c6a34'][r() * 4 | 0], 1.7 + r() * 1.5]); }
+      if (cls === 4 && F.LAND.blossoms) for (let i = 0; i < 3; i++) { const wx = x + r(), wy = y + r(); leaves.push([(wx - wy) * TW / 2 - G.ox, (wx + wy) * TH / 2 - G.oy, r() * 3, ['#7d6a3a', '#5d5230', '#94803f', '#4c6a34'][r() * 4 | 0], 1.7 + r() * 1.5]); }
       if (cls === 2) { for (let m = Math.ceil(y * 2 - .25); (m + .25) / 2 < y + 1; m++) for (let i = 0; i < 5; i++) { const wx = x + (i + r()) / 5, wy = (m + .25) / 2 + (r() - .5) * .05, px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy; if (r() < .30 + noise(wx * .12, wy * .12) * .8) tufts[0].push([px, py, 4.5 + r() * 4, [104 + r() * 24, 148 + r() * 20, 66], r()]); else if (r() < .4) stones.push([px + r() * 9, py + 5, 1 + r() * 1.8, .7]); } }      // young crop in rows along the ridges
       { const sea = E.shoreline.any ? sdAt(E.shoreline, x + .5, y + .5) : 12, coast = sea > -.2 && sea < 3 && !pondAt(E.shoreline, x + .5, y + .5); if (coast || cls === 1) for (let i = 0; i < 16; i++) {
         const wx = x + r(), wy = y + r(), px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy, k = r(), o = (clamp(py / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)), s = F.info[o * 2 + 1], pw = F.info[o * 2]; if (pw > .34) continue; const stand = noise(wx * .22 + 70, wy * .22 + 9);
         if (coast && Math.abs(s - .74 - (noise(wx * .5, wy * .5 + 40) - .5) * .5) < .07) { if (k < .75) wrack.push([px, py, r() * TAU, 2.5 + r() * 5, r()]); }
         else if (s > .95 && stand > (cls === 1 ? .655 : .50) && k < .55 && (cls === 1 || s < 2.1)) tall.push([px, py, 11 + r() * 11, [150 + k * 40, 158 + k * 36, 92], r(), 1]); } }
-      const lush = noise(x * .21 + 4, y * .21), n = cls === 1 ? 0 : cls === 2 ? 0 : cls === 6 ? 2 : 2 + lush * lush * 12;
+      const lush = noise(x * .21 + 4, y * .21), n = F.LAND.bare || cls === 1 ? 0 : cls === 2 ? 0 : cls === 6 ? 2 : 2 + lush * lush * 12;
       for (let i = 0; i < n + 9; i++) {
         const wx = x + r(), wy = y + r(), px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy, q = (clamp(py / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)), pw = F.info[q * 2], s = F.info[q * 2 + 1], k = r(), o = q * 4, c = [F.D[o], F.D[o + 1], F.D[o + 2]];
         if (F.D[o + 3] < (E.fringe ? 90 + k * 150 : 1)) continue;
         const wetEdge = s > .14 && s < .75, verge = pw > .36 && pw < .50 || wetEdge;
+        if (F.LAND.bare) { if (k < .10) stones.push([px, py, 1.6 + r() * r() * 6, r(), c]); continue; }
         if (i >= n && !verge) { if (pw > .55 && k < .30 && s > .5) stones.push([px, py, 1.4 + r() * 2.6, r()]); continue; }
         if (pw > .50 || s < .30 || cls === 1) { if (cls === 1 && s > .5 && k < .05) stones.push([px, py, 1.2 + r() * 2.4, r()]); continue; }
         if (c[0] > 176 && c[2] > 112 && cls !== 1 && k < .85) continue;      // bare sand between turf and tide
         const size = (verge ? 8 : 4 + lush * 6) * (.7 + r() * .6); tufts[k < .55 ? 0 : 1].push([px, py, size, c, r()]);
-        if (!verge && pw < .30 && cls !== 2 && cls !== 6 && s > .6) { const stand = noise(wx * .15 + 60, wy * .15 + 13); if (stand > .575 && k < (stand - .56) * 5) { tall.push([px, py, 10 + r() * 9 + (stand - .57) * 40, c, r(), 0]); continue; } }
-        if (!verge && cls !== 2 && cls !== 6) { const bloom = noise(wx * .11 + 20, wy * .11 + 7); if (bloom > .60 && r() < (bloom - .58) * 3.4) blossoms.push([px + (r() - .5) * 10, py, size, Math.floor(noise(wx * .045 + 31, wy * .045) * 9.99) % 5, r()]); }
+        if (!verge && pw < .30 && cls !== 2 && cls !== 6 && s > .6) { const stand = noise(wx * .15 + 60, wy * .15 + 13); if (!F.LAND.mown && stand > (F.LAND.own ? .64 : .575) && k < (stand - .56) * 5) { tall.push([px, py, 10 + r() * 9 + (stand - .57) * 40, c, r(), 0]); continue; } }
+        if (F.LAND.blossoms && !verge && cls !== 2 && cls !== 6) { const bloom = noise(wx * .11 + 20, wy * .11 + 7); if (bloom > .60 && r() < (bloom - .58) * 3.4) blossoms.push([px + (r() - .5) * 10, py, size, Math.floor(noise(wx * .045 + 31, wy * .045) * 9.99) % 5, r()]); }
       }
     }
     yield; if (E.shoreline.ponds) for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {      // long grass leaning over the lip, stones in the mud under it
@@ -210,7 +239,7 @@
         if (e > -.03 && e < .15 && k < .34 + noise(wx * .5, wy * .5) * .7 && F.D[q + 3]) tufts[1].push([px, py + 1, 8 + r() * 8, [84 + k * 26, 124 + k * 22, 56], r()]); else if (e > -.36 && e < -.06 && k < .05) stones.push([px, py, 2.4 + r() * r() * 7, r()]); }
     }
     yield; tufts[0].sort((a, b) => a[1] - b[1]); tufts[1].sort((a, b) => a[1] - b[1]);
-    for (const [px, py, w, k] of stones) { g.fillStyle = 'rgba(58,40,26,.32)'; g.beginPath(); g.ellipse(px + 1, py + w * .35, w * 1.15, w * .55, 0, 0, TAU); g.fill(); g.fillStyle = k < .5 ? '#a99c86' : '#8f836f'; g.beginPath(); g.ellipse(px, py, w, w * .62, k * 3, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,248,226,.5)'; g.beginPath(); g.ellipse(px - w * .25, py - w * .22, w * .5, w * .22, 0, 0, TAU); g.fill(); }
+    for (const [px, py, w, k, own] of stones) { g.fillStyle = own ? 'rgba(10,8,12,.34)' : 'rgba(58,40,26,.32)'; g.beginPath(); g.ellipse(px + 1, py + w * .35, w * 1.15, w * .55, 0, 0, TAU); g.fill(); g.fillStyle = own ? css(shade(own, k < .5 ? 1.34 : .78)) : k < .5 ? '#a99c86' : '#8f836f'; g.beginPath(); g.ellipse(px, py, w, w * .62, k * 3, 0, TAU); g.fill(); g.fillStyle = own ? 'rgba(255,236,214,.20)' : 'rgba(255,248,226,.5)'; g.beginPath(); g.ellipse(px - w * .25, py - w * .22, w * .5, w * .22, 0, 0, TAU); g.fill(); }
     let count = 0; for (const [px, py, h, c, k] of tufts[0].concat(tufts[1])) {
       if (++count % 90 === 0) yield;
       const r = rngf(px * 91 + py * 57 | 0), n = 3 + (k * 4 | 0), fan = h * (.22 + r() * .25), B = []; for (let i = 0; i < n; i++) { const a = (i + r()) / n * 2 - 1; B.push([px + a * 2.1, h * (1.05 - Math.abs(a) * .45) * (.7 + r() * .5), a * fan + (r() - .3) * 2.2, r()]); }
@@ -222,8 +251,8 @@
     yield; tall.sort((a, b) => a[1] - b[1]); for (const [px, py, h, c, k, marram] of tall) {
       if (++count % 40 === 0) yield; const r = rngf(px * 77 + py * 131 | 0), n = 9 + (k * 7 | 0), B = []; for (let i = 0; i < n; i++) { const a = (i + r()) / n * 2 - 1; B.push([px + a * 4.2, h * (1.1 - Math.abs(a) * .5) * (.62 + r() * .5), a * h * (.42 + r() * .25) + (r() - .25) * 3, r()]); }
       g.fillStyle = 'rgba(30,50,26,.22)'; g.beginPath(); g.ellipse(px + 3, py + 1, h * .52, h * .19, 0, 0, TAU); g.fill();
-      for (const [lo, hi, m] of [[0, .4, [.62, .68, .72]], [.4, .75, [.98, .99, .92]], [.75, 1.01, marram ? [1.18, 1.16, 1.12] : [1.42, 1.20, 1.06]]]) { g.fillStyle = css(c.map((v, i) => Math.min(255, v * m[i]))); g.beginPath(); for (const q of B) if (q[3] >= lo && q[3] < hi) blade(g, q[0], py + 1, q[1], q[2]); g.fill(); }
-      if (!marram && k > .45) for (let i = 0; i < 3; i++) { const x = px + (r() - .5) * 6, y = py - h * (1.15 + r() * .35), l = (r() - .3) * 7; g.strokeStyle = 'rgba(176,164,98,.9)'; g.lineWidth = .9; g.beginPath(); g.moveTo(x, py); g.quadraticCurveTo(x, y + h * .4, x + l, y); g.stroke(); g.fillStyle = r() < .5 ? '#cdb878' : '#b39a5e'; g.beginPath(); g.ellipse(x + l, y, 1.2, 3.1, l * .05, 0, TAU); g.fill(); }
+      for (const [lo, hi, m] of [[0, .4, [.62, .68, .72]], [.4, .75, [.98, .99, .92]], [.75, 1.01, marram ? [1.18, 1.16, 1.12] : F.LAND.own ? [1.22, 1.28, 1.18] : [1.42, 1.20, 1.06]]]) { g.fillStyle = css(c.map((v, i) => Math.min(255, v * m[i]))); g.beginPath(); for (const q of B) if (q[3] >= lo && q[3] < hi) blade(g, q[0], py + 1, q[1], q[2]); g.fill(); }
+      if (!marram && k > .45) for (let i = 0; i < 3; i++) { const x = px + (r() - .5) * 6, y = py - h * (1.15 + r() * .35), l = (r() - .3) * 7; g.strokeStyle = F.LAND.own ? css(shade(c, 1.5)) : 'rgba(176,164,98,.9)'; g.lineWidth = .9; g.beginPath(); g.moveTo(x, py); g.quadraticCurveTo(x, y + h * .4, x + l, y); g.stroke(); g.fillStyle = F.LAND.own ? (r() < .3 ? '#bdf0b4' : css(shade(c, 1.9))) : r() < .5 ? '#cdb878' : '#b39a5e'; g.beginPath(); g.ellipse(x + l, y, 1.2, 3.1, l * .05, 0, TAU); g.fill(); }
     }
     yield; for (const [px, py, a, col, z] of leaves) { if (F.info[(clamp(py / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)) * 2 + 1] < .32) continue; g.fillStyle = 'rgba(24,36,20,.28)'; g.beginPath(); g.ellipse(px + .8, py + .9, z, z * .5, a, 0, TAU); g.fill(); g.fillStyle = col; g.beginPath(); Flora.leafAt(g, px, py, z * 2.1, a); g.fill(); }
     for (const [px, py, h, kind, k] of blossoms) { const [a, b] = FLOWERS[kind], y = py - h * .8; g.strokeStyle = 'rgba(58,96,42,.9)'; g.lineWidth = 1; g.beginPath(); g.moveTo(px, py); g.lineTo(px + 1, y); g.stroke(); g.fillStyle = 'rgba(40,60,30,.35)'; g.beginPath(); g.ellipse(px + 1.6, y + 1.3, 2.7, 1.9, 0, 0, TAU); g.fill(); g.fillStyle = a; g.beginPath(); for (let p = 0; p < 5; p++) { const t = p / 5 * TAU + k; g.moveTo(px + 1 + Math.cos(t) * 1.7 + 1.2, y + Math.sin(t) * 1.2); g.arc(px + 1 + Math.cos(t) * 1.7, y + Math.sin(t) * 1.2, 1.2, 0, TAU); } g.fill(); g.fillStyle = b; g.beginPath(); g.arc(px + 1, y, .95, 0, TAU); g.fill(); }
@@ -251,6 +280,7 @@
   // machine does not have to find its level again at every border.
   let tier = 0, last = 0, slow = 0, slower = 0, seen = 0, best = 99, since = 0, chances = 2;
   function pace(now) {
+    if (tier < 2 && window.Water?.software) tier = 2;      // no graphics chip: do not make the player wait while it finds out
     const d = now - last; last = now; if (d <= 0 || d > 1000) { since = now; seen = slow = slower = 0; best = 99; return tier; }      // (just started, or back from another tab)
     seen++; best = Math.min(best, d); if (d > 26) slow++; if (d > 40) slower++;
     if (now - since < 2000 || seen < 12) return tier;
@@ -260,5 +290,5 @@
   }
   function repace() { if (tier && chances > 0) { chances--; tier--; } since = performance.now(); seen = slow = slower = 0; best = 99; }
 
-  window.Landscape = { steps, pace, repace, get tier() { return tier; }, set tier(v) { tier = v; }, look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, paints: z => z?.theme === 'meadow' && !!z.shapeFloor };
+  window.Landscape = { steps, pace, repace, get tier() { return tier; }, set tier(v) { tier = v; }, look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, land, paints: z => !!LANDS[z?.theme]?.whole && !!z.shapeFloor, grounds: z => !!LANDS[z?.theme] && !!z.shapeFloor };
 })();
