@@ -837,9 +837,76 @@
     g.drawImage(c, 0, 0, G.w * chunkScale, G.h * chunkScale, dx, dy, G.w, G.h);
   }
   let stand_in = new Set();
+  // The colour a seam neighbour lends a tile near the shared border, with its weight (null away from borders).
+  function borderBlend(x, y) {
+    const i = y * MAP + x; if (!map.blendD || !map.blendD[i] || map.blendW[i] <= .01) return null;
+    const nb = (zdef.shape?.neighbours || [])[map.blendNb[i] - 65], seam = map.seamBy?.[nb], nz = ZONES[nb]; let nt = map.tone[i], nd = map.dirt[i], nk = 0;
+    if (seam) { const ns = groundSample(nz, x + Math.round(seam.shift[0]), y + Math.round(seam.shift[1])); nt = ns.tone; nd = ns.dirt; nk = ns.k; }
+    return { w: Math.min(1, map.blendW[i]), css: (seam && classLook(nz.theme, nk, nt, nd, 0)) || groundOf(nz?.theme || 'ember', nt, nd, 0, seam ? (y + Math.round(seam.shift[1])) / (nz?.size || MAP) : y / MAP) };
+  }
+  // Painted ground (landscape.js): it owns this zone's land and its coast; border walls and a neighbour's floor keep their own tiles.
+  function paintLand(g, G) {
+    const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (px, py, e) => { g.moveTo(px, py - e); g.lineTo(px + TW / 2 + e * 2, py + TH / 2); g.lineTo(px, py + TH + e); g.lineTo(px - TW / 2 - e * 2, py + TH / 2); g.closePath(); };
+    const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
+    if (cells.some(c => c[5])) {
+      g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(c[3], c[4], .8); g.clip(); }
+      Landscape.chunk(g, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: (x, y) => City.inside(x + .5, y + .5) }); g.restore();
+    }
+    for (const [x, y, i, px, py, own] of cells) {
+      if (own) { if (!map.floor || map.floor[i]) City.stoneTile(g, px, py, x, y); continue; }
+      if (map.edge?.[i] && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1))) outsideTile(g, px, py, map.edge[i], x, y, map.tone[i], ((x + y) & 1) ? 1.4 : -1.4, false, map.edgeDist[i]);
+    }
+  }
+  // Which grown plant (flora.js) stands for a scenery object, or null when the kind has its own art.
+  const PLANT = { oak_tree: 'oak', birch_tree: 'birch', willow_tree: 'willow', apple_tree: 'apple', hawthorn_bush: 'hawthorn' };
+  function plantOf(o, set) { if (!window.Flora) return null; const p = PLANT[o.kind]; if (p) return p; if (set !== sprites) return null; return o.kind === 'tree' ? (o.v % 4 === 2 ? 'maple' : 'linden') : o.kind === 'bush' ? 'hazel' : null; }
+  // Flowers and stones with their own drawing in flora.js: [kind, size].
+  function growthOf(o, set) { if (!window.Flora) return null; if (o.kind === 'wildflowers') return ['flowers']; if (o.kind === 'rock' && set === sprites) return ['stone', 22 + Math.floor(hash2(o.x | 0, o.y | 0, 41) ** 1.6 * 4) * 5 - 4]; if (o.kind === 'cairn_boulder' && zdef.theme === 'meadow') return ['stone', o.r > 1 ? 62 : 46]; return null; }
+  const plantV = o => Math.floor(hash2(o.x * 3.1 | 0, o.y * 2.7 | 0, 17) * 4), plantSize = o => .90 + hash2(o.x | 0, o.y | 0, 29) * .24;
+  // Trees and bushes that stand near a pond, for its reflection.
+  const mirrors = new WeakMap();
+  function mirrorOf(S) {
+    let m = mirrors.get(S); if (m) return m; m = [];
+    if (S.ponds) for (const o of objects) { const p = plantOf(o, spriteSet()); if (!p || !Landscape.pondAt(S, o.x, o.y)) continue; const d = Landscape.sdAt(S, o.x, o.y); if (d < 4) m.push({ x: o.x, y: o.y, get flat() { return Flora.flat(Flora.plant(p, plantV(o))); } }); }
+    mirrors.set(S, m); return m;
+  }
+  // Fallen leaves lie under the trees that turn early: the ground painter asks per tile.
+  let litterOf = null, litterMap = null;
+  function litterAt(x, y) {
+    if (litterOf !== objects) { litterOf = objects; litterMap = new Map(); for (const o of objects) if (plantOf(o, spriteSet()) === 'maple') for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const k = (Math.floor(o.y) + j) * MAP + Math.floor(o.x) + i; if (!litterMap.has(k)) litterMap.set(k, []); litterMap.get(k).push({ x: o.x, y: o.y, pal: ['#c4662c', '#dd8536', '#a24a25', '#8a4a2a', '#e0a04a'] }); } }
+    return litterMap.get(y * MAP + x) || [];
+  }
+  let warmed = null;
+  function warmPlants() { if (warmed === objects || !window.Flora) return; warmed = objects; const seen = new Map(), set = spriteSet(); for (const o of objects) { const p = plantOf(o, set); if (p) { const v = plantV(o), k = p + v, d = Math.hypot(o.x - hero.x, o.y - hero.y); if (!seen.has(k) || seen.get(k)[2] > d) seen.set(k, [p, v, d]); } } Flora.warm([...seen.values()].sort((a, b) => a[2] - b[2])); }
+  // Shadows of clouds that cross the land with the wind: one soft texture, twice, at different speeds.
+  let cloudCv = null;
+  function drawCloudShade(g, t) {
+    if (!landscaped() || window.Prefs?.lowGraphics) return; const day = 1 - (window.DayNight?.nightMix || 0); if (day < .1) return;
+    if (!cloudCv) { const S = 256; cloudCv = document.createElement('canvas'); cloudCv.width = cloudCv.height = S; const q = cloudCv.getContext('2d'), d = q.createImageData(S, S), T = Landscape.noiseTable; for (let i = 0; i < S * S; i++) { const v = Math.max(0, Math.min(1, (T[i] - .50) / .16)); d.data[i * 4] = 14; d.data[i * 4 + 1] = 34; d.data[i * 4 + 2] = 58; d.data[i * 4 + 3] = v * v * (3 - 2 * v) * 255; } q.putImageData(d, 0, 0); }
+    const [cx, cy] = camS(), W = 5200, H = 2600, u = reducedMotion() ? 0 : t, ox = -(((cx - u * 26) % W) + W) % W, oy = -(((cy - u * 12) % H) + H) % H; g.save(); g.globalAlpha = .20 * day; g.imageSmoothingEnabled = true;
+    for (let y = oy; y < VH; y += H) for (let x = ox; x < VW; x += W) if (x + W > 0 && y + H > 0) g.drawImage(cloudCv, x, y, W, H); g.restore();
+  }
+  const landscaped = () => !!window.Landscape?.paints(zdef);
+  function drawLivingWater(g, t) {
+    if (!landscaped()) return; warmPlants(); const S = Landscape.shore(map, MAP, objects, zdef.dock), [cx, cy] = camS(), n = window.DayNight?.nightMix || 0;
+    waterDrawn = !!window.Water?.draw(g, { VW, VH, cam: [cx - VW / 2 - Math.round(shakeX), cy - VH / 2 - Math.round(shakeY)], TW, TH, t: reducedMotion() ? 40 : t, px: dpr * zoom, S, size: MAP, s2w, w2s, day: 1 - n * .85, low: !!window.Prefs?.lowGraphics, mirror: mirrorOf(S) });
+    if (S.ponds) Landscape.drawPads(g, S, zdef.fishingSpots, w2s, VW, VH, t, reducedMotion());
+  }
+  // Every plant's shadow goes into one layer first: where two crowns' shadows meet, the ground does not get twice as dark.
+  let shadeCv = null, shadeG = null, waterDrawn = false;
+  function drawPlantShadows(g, plants, stones) {
+    if (!plants.length && !stones.length) return; const k = .5, w = Math.ceil(VW * k), h = Math.ceil(VH * k); if (!shadeCv) { shadeCv = document.createElement('canvas'); shadeG = shadeCv.getContext('2d'); }
+    if (shadeCv.width !== w || shadeCv.height !== h) { shadeCv.width = w; shadeCv.height = h; } shadeG.setTransform(k, 0, 0, k, 0, 0); shadeG.clearRect(0, 0, VW, VH);
+    for (const it of plants) { const q = Flora.plant(it.plant, plantV(it.o)).shade, z = plantSize(it.o); shadeG.drawImage(q.c, it.sx + q.x * z, it.sy + q.y * z, q.w * z, q.h * z); }
+    shadeG.fillStyle = '#000'; for (const [sx, sy, r] of stones) { shadeG.beginPath(); shadeG.ellipse(sx + r * .42, sy + r * .20, r * 1.18, r * .46, .10, 0, 6.283); shadeG.fill(); }
+    if (waterDrawn) { shadeG.save(); shadeG.globalCompositeOperation = 'destination-out'; shadeG.globalAlpha = .82; shadeG.drawImage(Water.canvas, 0, 0, VW, VH); shadeG.restore(); }      // water shows its bed's shade, it does not wear it
+    g.save(); g.globalAlpha = .34 - .16 * (window.DayNight?.nightMix || 0); g.drawImage(tintShade(), 0, 0, VW, VH); g.restore();
+  }
+  function tintShade() { shadeG.save(); shadeG.globalCompositeOperation = 'source-in'; shadeG.fillStyle = '#12242c'; shadeG.fillRect(0, 0, VW, VH); shadeG.restore(); return shadeCv; }
   function renderChunk(cx, cy) {
     const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale);
     stand_in = new Set();
+    if (window.Landscape?.paints(zdef)) { paintLand(g, G); return { c, G, standIn: stand_in.size ? [...stand_in] : null }; }
     const ember = zdef.theme === 'ember', frost = zdef.theme === 'frost', fen = zdef.theme === 'fen', city = zdef.theme === 'city' || zdef.theme === 'asterion', asterion = zdef.theme === 'asterion', vault = zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'vault' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme), wyrd = zdef.theme === 'wyrd', sky = zdef.theme === 'sky', astral = zdef.theme === 'astral', prism = zdef.theme === 'prismwaste', orrery = zdef.theme === 'orrery', moonspore = zdef.theme === 'moonspore', stormglass = zdef.theme === 'stormglass', sunward = zdef.theme === 'sunward', ribbonwild = zdef.theme === 'ribbonwild', tanglecrown = zdef.theme === 'tanglecrown', worldtree = zdef.theme === 'worldtree', heartwood = zdef.theme === 'heartwood', lapis = zdef.theme === 'lapiserg', frostwake = zdef.theme === 'frostwake', cairn = zdef.theme === 'cairnspine', yearwheel = zdef.theme === 'yearwheel', moonwell = zdef.theme === 'moonwell', deep = zdef.theme === 'deep' || zdef.theme === 'nacre';
     const arenas = vault ? (zdef.slimes || []).filter(m => BOSS_KINDS.includes(m.kind)) : [];
     for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {
@@ -5122,6 +5189,7 @@
     // biggest thing the client holds, and they come back chunk by chunk as they reach the screen.
     { const now = performance.now(); for (const [k, cc] of ctxs) if (k !== zone && cc.chunks.size && now - (cc.usedAt || 0) > 4000) { for (const { c } of cc.chunks.values()) { c.width = 1; c.height = 1; } cc.chunks.clear(); } }
     g.imageSmoothingEnabled = true;
+    drawLivingWater(g, t);
     if (zdef.theme === 'emberwake' || zdef.theme === 'chained_forge' || zdef.theme === 'ember') {
       EmberwakeArt.moltenMotion(g,VW,VH,t,zdef,cx-sxo,cy-syo,TW,TH,reducedMotion());
     }
@@ -5139,8 +5207,8 @@
       City.drawObject(g, o, sx, sy);
       City.animateObject(g, o, sx, sy, t);
     }
-    if (zdef.dock) window.MeadowDock?.draw(g, zdef, w2s, t);      // Greenmeadow's landing pier and its ship (meadowdock.js)
-    if (zone === 0 || zdef.theme === 'fen' || zdef.theme === 'wyrd' || zdef.theme === 'sunward' || zdef.theme === 'frost' || window.FISHING_WATERS?.[zone]?.ponds) drawWater(g, t);
+    if (zdef.dock) window.MeadowDock?.draw(g, zdef, w2s, t, landscaped() ? (x, y) => Landscape.sdAt(Landscape.shore(map, MAP, objects, zdef.dock), x, y) < -.2 : null);      // Greenmeadow's landing pier and its ship (meadowdock.js)
+    if (zone === 0 && !landscaped() || zdef.theme === 'fen' || zdef.theme === 'wyrd' || zdef.theme === 'sunward' || zdef.theme === 'frost' || window.FISHING_WATERS?.[zone]?.ponds) drawWater(g, t);
     if (map.ghostWater?.length) drawWater(g, t, true);
     window.Enchanting?.drawFields(g, enchantFields, w2s, TW, TH, VW, VH);
     drawFishing(g, true);      // rich markers must be above the painted water, below people
@@ -5164,21 +5232,23 @@
     }
     // build the depth-sorted list of everything standing on the ground
     const list = [], onScreen = (sx, sy, m) => sx > -m && sx < VW + m && sy > -m * 1.6 && sy < VH + m * 1.6;
-    const set = spriteSet();
+    const set = spriteSet(), plants = [], stones = [];
+    if (landscaped()) { const S = Landscape.shore(map, MAP, objects, zdef.dock); if (S.ponds) for (const r of Landscape.waterside(S, zdef.fishingSpots).reeds) { const [sx, sy] = w2s(r.x, r.y); if (onScreen(sx, sy, 60)) list.push({ d: r.x + r.y, o: r, sx, sy, grown: ['reeds'] }); } }
     for (const source of [objects,window.Seasonal?.decor(zone)||[],window.Halloween?.objects(zone)||[],window.Christmas?.objects(zone)||[],window.Easter?.objects(zone)||[],window.Solstice?.objects(zone)||[],window.Valentines?.objects(zone)||[]]) for (const o of source) {
       if (o.kind === 'ew_lava' || o.kind === 'lava' || o.kind === 'water' || o.kind === 'post' || o.kind === 'void') continue;
       if (City.art[o.kind]?.ground) continue;
       if (ownHidden(o)) continue;
       const [sx, sy] = w2s(o.x, o.y,o.z||0);
-      if (onScreen(sx, sy, Math.max(200, City.art[o.kind]?.box?.[3] || 0, (City.signHeight?.(o)||0)+25))) { list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy }); if (o.kind === 'tree' || o.kind === 'pine') shadow(g, o.x, o.y, 46, 17, .22); else if (o.kind === 'bush') shadow(g, o.x, o.y, 30, 10, .22); else if (set[o.kind] || (zdef.theme === 'wyrd' && ['rock', 'spire', 'crag', 'elderash', 'ribcage', 'gallows'].includes(o.kind))) shadow(g, o.x, o.y, 26, 9, .25); }
+      if (onScreen(sx, sy, Math.max(200, City.art[o.kind]?.box?.[3] || 0, (City.signHeight?.(o)||0)+25))) { const plant = plantOf(o, set), grown = plant ? null : growthOf(o, set); if (grown) { list.push({ d: o.x + o.y, o, sx, sy, grown }); if (grown[1]) stones.push([sx, sy, grown[1]]); continue; } list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy, plant }); if (plant) plants.push(list[list.length - 1]); else if (o.kind === 'tree' || o.kind === 'pine') shadow(g, o.x, o.y, 46, 17, .22); else if (o.kind === 'bush') shadow(g, o.x, o.y, 30, 10, .22); else if (set[o.kind] || (zdef.theme === 'wyrd' && ['rock', 'spire', 'crag', 'elderash', 'ribcage', 'gallows'].includes(o.kind))) shadow(g, o.x, o.y, 26, 9, .25); }
     }
     ghostShadowKinds = new Set();
     for (const o of map.ghosts || []) {
       const [sx, sy] = w2s(o.x, o.y); if (!onScreen(sx, sy, Math.max(220, City.art[o.kind]?.box?.[3] || 0))) continue;
-      list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy });
+      const plant = plantOf(o, o.ghostSet), grown = plant ? null : growthOf(o, o.ghostSet); if (grown) { list.push({ d: o.x + o.y, o, sx, sy, grown }); if (grown[1]) stones.push([sx, sy, grown[1]]); continue; } list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy, plant }); if (plant) { plants.push(list[list.length - 1]); continue; }
       const big = o.kind === 'tree' || o.kind === 'pine', small = o.kind === 'bush', generic = Object.keys(o.ghostSet).length > 0;   // the same shadows as the zone's own scenery: art-drawn kinds (empty ghostSet) paint their own, or none (flowers)
       if (big || small || generic) { ghostShadowKinds.add(o.kind); if (big) shadow(g, o.x, o.y, 46, 17, .22); else if (small) shadow(g, o.x, o.y, 30, 10, .22); else shadow(g, o.x, o.y, 26, 9, .25); }
     }
+    drawPlantShadows(g, plants, stones);
     for (const portal of zdef.portals) { if (portal.gmOnly && !hero?.gm || portal.seam || portal.vault || portal.after_clear && !instanceCleared) continue; const [sx, sy] = w2s(portal.x, portal.y); if (onScreen(sx, sy, 220)) list.push({ d: portal.x + portal.y + (portal.look ? .3 : 0), portal, sx, sy }); }
     for (const cross of window.RaidKey?.crosses || []) { const [sx,sy]=w2s(cross.x,cross.y); if(onScreen(sx,sy,160)) list.push({d:cross.x+cross.y,cross,sx,sy}); }
     const escorted = id => { for (const r of remotePlayers.values()) if (r.escort && r.escort.npc === id && r.escort.owner === Online.id) return true; return false; };   // a stranded person walks with their rescuer
@@ -5225,6 +5295,14 @@
       if (it.patch) { Alchemy.drawPatch(g, it.patch, it.sx, it.sy); continue; }
       if (it.o) {
         const o = it.o;
+        if (it.grown) {
+          const [kind, size] = it.grown, calm = reducedMotion() || !!window.Prefs?.lowGraphics; if (kind === 'stone') Flora.drawStone(g, size, plantV(o) + (o.v || 0) % 2 * 4, it.sx, it.sy + 3, !(map.gk && [1, 2, 6].includes(map.gk[(o.y | 0) * MAP + (o.x | 0)])));
+          else Flora.drawSprig(g, kind, kind === 'reeds' ? o.v : Math.floor(hash2(o.x * 5 | 0, o.y * 3 | 0, 7) * 12), o, it.sx, it.sy, t, calm, o.flip); continue;
+        }
+        if (it.plant) {
+          const f = Flora.plant(it.plant, plantV(o)), z = plantSize(o), b = f.box, tall = !f.S.bush, over = tall && it.d > hd && hsx > it.sx + b[0] * z && hsx < it.sx + b[2] * z && hsy > it.sy + b[1] * z && hsy - 110 < it.sy + b[3] * z - 20;
+          Flora.draw(g, it.plant, plantV(o), o, it.sx, it.sy, t, { size: z, fade: over ? .45 : 1, still: reducedMotion() || !!window.Prefs?.lowGraphics }); continue;
+        }
         const oset = o.ghostSet || set;
         if (!oset[o.kind]) {
           const cover=['house','chapel','gate','tent','tower','rampart','meetingstone','grandfountain','vaultwall','pillar','cathedralwall','cathedralcolumn','tree','pine','elderash','ribcage','gallows','skypine','prism','column','spirelight','pylon','hallgate','wardstone','windcairn','nacrehouse','nacrecathedral','nacrepalace','nacrearchive','nacreinn','nacrefountain','reefwall','tidebell','sunkencolumn','shiprib','coral','vent','clockwall','blackspire','hourpillar','stillpoint','epoch_crown'].includes(o.kind) && it.d>hd && Math.abs(it.sx-hsx)<150 && hsy>it.sy-300 && hsy<it.sy+65;
@@ -5292,6 +5370,7 @@
         if (body.id === Online.id) plates.push({ body, sx: it.sx, sy: it.sy });
       } else if (it.hero) { g.save(); g.translate(it.sx, it.sy); paintHeroBody(g, t); g.restore(); }
     }
+    drawCloudShade(g, t);
     // Light is applied after the world and before UI plates, attacks, loot labels and other combat feedback.
     const nightFocus = { hero: [hsx, hsy], target: hero.target && !hero.target.dead ? w2s(hero.target.x, hero.target.y) : null };
     window.DayNight?.draw(g, VW, VH, map.vlights?.length ? nightLights.filter(o => !ownHidden(o)).concat(map.vlights) : nightLights, w2s, nightFocus);

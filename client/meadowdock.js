@@ -22,7 +22,7 @@
     g.fillStyle = 'rgba(255,230,180,.25)'; g.fillRect(tx - r + 2, ty + 2, 2, by - ty - 10);
   }
 
-  function pier(g, d, w2s, t) {
+  function pier(g, d, w2s, t, wet) {
     const x0 = d.x0, x1 = d.x1, y0 = d.y0, y1 = d.y1, P = (x, y, z = DECK) => w2s(x, y, z);
     const zAt = y => y < y0 + 1.6 ? 2 + (y - y0) / 1.6 * (DECK - 2) : DECK;                          // a short ramp up from the sand
     // shadow on the water and the far-side piles (behind the planks)
@@ -55,7 +55,8 @@
     for (let k = 0; k < 3; k++) { g.strokeStyle = k % 2 ? '#c9b07a' : '#a88c58'; g.lineWidth = 2.4; g.beginPath(); g.ellipse(cx, cy - k * 2, 9 - k, 4.5 - k / 2, 0, 0, Math.PI * 2); g.stroke(); }
     // the sea laps at the piles
     g.strokeStyle = 'rgba(225,246,250,.55)'; g.lineWidth = 1.4;
-    for (let y = y0 + 4.5; y < y1; y += 2.2) for (const x of [x0 + .2, x1 - .15]) {
+    for (let y = y0 + 4.5; y < y1; y += 2.2) for (const x of [x1 - .15]) {                 // (the deck hides the far row)
+      if (wet && !wet(x + .5, y)) continue;
       const [px, py] = w2s(x, y, -9), s = (Math.sin(t * 1.7 + y * 1.3 + x) + 1) / 2;
       g.beginPath(); g.ellipse(px, py + 1, 7 + s * 3, 3 + s * 1.5, 0, 0, Math.PI * 2); g.stroke();
     }
@@ -141,14 +142,14 @@
   window.MeadowDock = {
     // The pieces, for the opening cutscene (client/intro.js), which sails the ship in on its own camera.
     ship, pier, moor,
-    draw(g, zdef, w2s, t) {
+    draw(g, zdef, w2s, t, wet) {
       const d = zdef.dock; if (!d) return;
       const s = d.ship;
       d.bollards = d.bollards || [s.y0 + 1.6, s.y1 - 1.4];
       const [cx, cy] = w2s((d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2), W = g.canvas.width, Hh = g.canvas.height;
       if (cx < -900 || cx > W + 900 || cy < -700 || cy > Hh + 700) return;
       ship(g, d, w2s, t);
-      pier(g, d, w2s, t);
+      pier(g, d, w2s, t, wet);
       moor(g, d, w2s);
     },
   };
