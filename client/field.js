@@ -870,7 +870,7 @@
     if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && REACH.some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
       fringe = document.createElement('canvas'); fringe.width = Math.ceil(G.w * chunkScale); fringe.height = Math.ceil(G.h * chunkScale); const f = fringe.getContext('2d'); f.scale(chunkScale, chunkScale);
       f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(f, c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: () => false, fringe: true });
-      f.globalCompositeOperation = 'destination-out'; f.beginPath(); for (const c of cells) if (map.floor[c[2]]) tile(f, c[3], c[4], 0); f.fill();
+      f.globalCompositeOperation = 'destination-out'; f.beginPath(); for (const c of cells) if (map.floor[c[2]]) tile(f, c[3], c[4], -1); f.fill();
     }
     ch.fringe = fringe;
   }
