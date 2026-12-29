@@ -55,6 +55,8 @@
   const sdAt = (s, x, y) => { x = clamp(x * SD - .5, 0, s.n - 1.001); y = clamp(y * SD - .5, 0, s.n - 1.001); const i = x | 0, j = y | 0, f = x - i, h = y - j, k = j * s.n + i; return (s.sd[k] * (1 - f) + s.sd[k + 1] * f) * (1 - h) + (s.sd[k + s.n] * (1 - f) + s.sd[k + s.n + 1] * f) * h; };
   const pondAt = (s, x, y) => s.pond[clamp(y * SD | 0, 0, s.n - 1) * s.n + clamp(x * SD | 0, 0, s.n - 1)];
 
+  const lipAt = (x, y) => .16 + (noise(x * .33 + 8, y * .33) - .35) * .62;      // how far a pond's turf stands back from its water
+
   // ---------- colours ----------
   const hsl = (h, s, l) => { s /= 100; l /= 100; const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return [f(0), f(8), f(4)]; };
   const parse = css => { const m = /hsl\(\s*([\d.e-]+)[ ,]+([\d.]+)%[ ,]+([\d.]+)%/.exec(css); if (m) return hsl(+m[1], +m[2], +m[3]); const h = /^#(..)(..)(..)/.exec(css); return h ? [1, 2, 3].map(i => parseInt(h[i], 16)) : [110, 150, 70]; };
@@ -62,6 +64,9 @@
     0: [[86, 128, 56], [136, 170, 72]], 1: [[214, 190, 138], [236, 217, 168]], 2: [[112, 80, 54], [146, 108, 72]], 3: [[142, 146, 78], [182, 180, 102]],
     4: [[66, 96, 54], [98, 126, 64]], 5: [[98, 142, 60], [150, 184, 80]], 6: [[128, 118, 100], [160, 150, 128]] };
   const PATH = [[150, 112, 74], [190, 152, 104]];
+
+  // The flat colour of this ground for a neighbour's border tiles, so the two floors mix toward the same green.
+  function look(k, tone, dirt, alt) { const T = dirt ? PATH : TONES[k] || TONES[0], m = clamp(tone * .7 + .15), l = 1 + alt * .010; return css([0, 1, 2].map(a => lerp(T[0][a], T[1][a], m) * l)); }
 
   // ---------- brushes ----------
   const brushes = new Map();
@@ -79,6 +84,7 @@
   // ---------- one chunk ----------
   let low = null, lowG = null, mask = null, maskG = null, layer = null, layerG = null;
   const css = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`, shade = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+  // Paints one chunk. With E.fringe the clip is the land's own cells grown by two, faded out by an uneven mask: laid over the neighbour's ground.
   function chunk(g, G, E) {
     const { map, MAP, CH, TW, TH, scale } = E, S = shore(map, MAP, E.objects, E.dock), Q = 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
     // Per-tile inputs with a margin, so the field runs on across the chunk's edge exactly as the next chunk computes it.
@@ -93,6 +99,7 @@
     const soft = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0, k = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = clamp(i + dx, 0, N - 1), Y = clamp(j + dy, 0, N - 1), w = dx && dy ? .7 : dx || dy ? 1 : 1.5; t += dirt[Y * N + X] * w; k += w; } soft[j * N + i] = t / k; }
     if (!low) { [low, lowG] = [document.createElement('canvas'), null]; lowG = low.getContext('2d', { willReadFrequently: true }); mask = document.createElement('canvas'); maskG = mask.getContext('2d', { willReadFrequently: true }); layer = document.createElement('canvas'); layerG = layer.getContext('2d'); }
     if (low.width !== w || low.height !== h) { low.width = mask.width = w; low.height = mask.height = h; }
+    const near = E.fringe ? new Float32Array(N * N) : null; if (near) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0, k = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const x = G.x0 + i - M + dx, y = G.y0 + j - M + dy, z = 1 / (1 + dx * dx + dy * dy); if (x >= 0 && y >= 0 && x < MAP && y < MAP) { t += map.floor[y * MAP + x] * z; k += z; } } near[j * N + i] = k ? t / k : 0; }
     const img = lowG.createImageData(w, h), D = img.data, grassM = maskG.createImageData(w, h), dirtM = maskG.createImageData(w, h), sandM = maskG.createImageData(w, h);
     const info = new Float32Array(w * h * 2);                       // path weight and shore distance, read again when tufts are planted
     for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
@@ -110,7 +117,7 @@
       if (s < 1.6) {
         if (isPond) {      // trodden damp bank, then the bed: silt, weed, dark
           // turf ends in a lip with its own shade under it, then bare wet mud, then the silt you still see through the shallows
-          const lip = .16 + (noise(wx * .33 + 8, wy * .33) - .35) * .62 + (n3 - .5) * .10, bare = smooth(lip + .03, lip - .02, s), cutS = smooth(lip - .14, lip - .02, s) * bare, m = .86 + n2 * .30; if (s > lip && s < lip + .5) { const dry = (lip + .5 - s) * .20; r *= 1 - dry * .7; gg *= 1 - dry; bb *= 1 - dry; }
+          const lip = lipAt(wx, wy) + (n3 - .5) * .10, bare = smooth(lip + .03, lip - .02, s), cutS = smooth(lip - .14, lip - .02, s) * bare, m = .86 + n2 * .30; if (s > lip && s < lip + .5) { const dry = (lip + .5 - s) * .20; r *= 1 - dry * .7; gg *= 1 - dry; bb *= 1 - dry; }
           r = lerp(r, 112 * m, bare); gg = lerp(gg, 94 * m, bare); bb = lerp(bb, 64 * m, bare); const k2 = 1 - cutS * .46; r *= k2; gg *= k2; bb *= k2; grass *= 1 - bare; pathW *= 1 - bare; pathW = Math.max(pathW, bare * .7);
           if (s < .06) { const d = -s, q = smooth(.05, -.02, s), z = smooth(0, 2.1, d + (n2 - .5) * .7); r = lerp(r, lerp(92, 22, z), q); gg = lerp(gg, lerp(96, 66, z), q); bb = lerp(bb, lerp(66, 80, z), q); grass = 0; pathW = 0; }
         } else {           // beach: dry sand, wet sand, shallows over sand, blue water
@@ -119,7 +126,7 @@
           if (s < .1) { const d = -s, q = smooth(.1, -.3, s), z = smooth(0, 4.5, d), y2 = smooth(3, 13, d); r = lerp(r, lerp(lerp(186, 48, z), 22, y2), q); gg = lerp(gg, lerp(lerp(192, 134, z), 60, y2), q); bb = lerp(bb, lerp(lerp(152, 158, z), 82, y2), q); sandW *= 1 - q; grass = 0; }
         }
       }
-      const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; D[o + 3] = 255; const so = at(soil, 1, 0), gA = grass * (1 - sandW) * (1 - so); grassM.data[o + 3] = gA * 255; dirtM.data[o + 3] = Math.max(pathW, so * grass) * 255; sandM.data[o + 3] = sandW * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
+      const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; const al = near ? smooth(.10, .40, at(near, 1, 0) + (n3 - .5) * .5) : 1; D[o + 3] = al * 255; const so = at(soil, 1, 0), gA = grass * (1 - sandW) * (1 - so); grassM.data[o + 3] = gA * al * 255; dirtM.data[o + 3] = Math.max(pathW, so * grass) * al * 255; sandM.data[o + 3] = sandW * al * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
     }
     lowG.putImageData(img, 0, 0);
     const P = (x, y) => [(x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy], x1 = Math.min(MAP, G.x0 + CH), y1 = Math.min(MAP, G.y0 + CH), e = 1.2;
@@ -132,8 +139,27 @@
       const ox = -(((G.ox % 512) + 512) % 512), oy = -(((G.oy % 512) + 512) % 512); q.setTransform(scale, 0, 0, scale, 0, 0); for (let yy = oy; yy < G.h; yy += 512) for (let xx = ox; xx < G.w; xx += 512) q.drawImage(bc, xx, yy, 512, 512);
       q.globalCompositeOperation = 'destination-in'; q.imageSmoothingEnabled = true; q.drawImage(mask, 0, 0, w * Q, h * Q); g.drawImage(layer, 0, 0, lw / scale, lh / scale);
     }
-    g.restore();
-    plant(g, G, E, { D, info, w, h, Q });
+    g.restore(); if (E.fringe) return;
+    E.shoreline = S; plant(g, G, E, { D, info, w, h, Q });
+  }
+  // The town's paving: setts in a running bond, laid in rings round the plaza, worn, with moss in the joints. Every stone comes from its
+  // own number, so the two chunks a stone lies across draw the same half of it.
+  const SETTS = ['#b3aa94', '#bdb39b', '#aba28e', '#c6bca4', '#b8ac92', '#a59e8c', '#c1b497'];
+  function pave(g, G, E, cells, city) {
+    if (!cells.length) return; const { TW, TH } = E, P = (x, y) => [(x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy], cx = city.plaza.x, cy = city.plaza.y, R = city.radius;
+    g.save(); g.beginPath(); for (const [px, py] of cells) { g.moveTo(px, py - .8); g.lineTo(px + TW / 2 + 1.6, py + TH / 2); g.lineTo(px, py + TH + .8); g.lineTo(px - TW / 2 - 1.6, py + TH / 2); g.closePath(); } g.clip(); g.fillStyle = '#8b856d'; g.fillRect(0, 0, G.w, G.h);
+    const by = new Map(), lit = [], moss = [], x0 = G.x0 - 1, y0 = G.y0 - 1, x1 = G.x0 + E.CH + 1, y1 = G.y0 + E.CH + 1;
+    const stone = (pts, seed) => { const r = rngf(seed), k = r(), q = pts.map(p => P(p[0], p[1])); if (q.every(p => p[0] < -8 || p[0] > G.w + 8) || q.every(p => p[1] < -8 || p[1] > G.h + 8)) return; const n = noise(pts[0][0] * .13, pts[0][1] * .13), c = SETTS[clamp((k * .6 + n * .5) * SETTS.length | 0, 0, SETTS.length - 1)]; if (!by.has(c)) by.set(c, []); by.get(c).push(q); if (k > .25) lit.push(q); if (r() < .05 + n * .10) moss.push([q[2][0], q[2][1], 1.5 + r() * 2.6]); };
+    const S = .36, inset = .020, j = r => (r() - .5) * .034;
+    for (let row = Math.floor(y0 / S); row <= Math.ceil(y1 / S); row++) { const off = (row & 1) * .27; for (let i = Math.floor(x0 / .54) - 1; i <= Math.ceil(x1 / .54); i++) { const a = i * .54 + off, b = row * S, mx = a + .27, my = b + S / 2; if (Math.hypot(mx - cx, my - cy) < R + .1) continue; const r = rngf(i * 8191 + row * 131071); stone([[a + inset + j(r), b + inset + j(r)], [a + .54 - inset + j(r), b + inset + j(r)], [a + .54 - inset + j(r), b + S - inset + j(r)], [a + inset + j(r), b + S - inset + j(r)]], i * 7907 + row * 104711); } }
+    if (cx + R > x0 && cx - R < x1 && cy + R > y0 && cy - R < y1) for (let k = 1; k * .38 < R + .3; k++) { const ra = k * .38, n = Math.max(8, Math.round(TAU * (ra + .19) / .50)), t = k * .37; for (let i = 0; i < n; i++) { const r = rngf(k * 6007 + i * 97), a = (i + t) / n * TAU, b = (i + 1 + t) / n * TAU, e = inset / (ra + .1), at = (rad, ang) => [cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad]; stone([at(ra + inset + j(r), a + e), at(ra + inset + j(r), b - e), at(ra + .38 - inset + j(r), b - e), at(ra + .38 - inset + j(r), a + e)], k * 9001 + i * 31); } }
+    const quad = (q, d) => { const mx = (q[0][0] + q[2][0]) / 2, my = (q[0][1] + q[2][1]) / 2, m = q.map((p, i) => { const n = q[(i + 1) % 4]; return [(p[0] + n[0]) / 2, (p[1] + n[1]) / 2]; }); g.moveTo(m[3][0], m[3][1] + d); for (let i = 0; i < 4; i++) { const c = q[i], t = .07; g.quadraticCurveTo(c[0] + (mx - c[0]) * t, c[1] + (my - c[1]) * t + d, m[i][0], m[i][1] + d); } };
+    g.fillStyle = 'rgba(74,68,52,.42)'; g.beginPath(); for (const l of by.values()) for (const q of l) quad(q, 1.5); g.fill();
+    for (const [c, l] of by) { g.fillStyle = c; g.beginPath(); for (const q of l) quad(q, 0); g.fill(); }
+    g.strokeStyle = 'rgba(255,248,224,.30)'; g.lineWidth = 1; g.beginPath(); for (const q of lit) { const top = q.slice().sort((a, b) => a[1] - b[1])[0], left = q.slice().sort((a, b) => a[0] - b[0])[0]; g.moveTo(left[0] + 3, left[1] - .6); g.lineTo(top[0] - 2, top[1] + 1.8); } g.stroke();
+    g.fillStyle = 'rgba(98,122,62,.62)'; g.beginPath(); for (const [x, y, r] of moss) { g.moveTo(x + r, y); g.ellipse(x, y, r, r * .55, 0, 0, TAU); } g.fill();
+    // trodden lighter toward the middle, damp along the walls
+    const [X, Y] = P(cx, cy), gr = g.createRadialGradient(0, 0, R * 14, 0, 0, R * 100); gr.addColorStop(0, 'rgba(255,240,205,.16)'); gr.addColorStop(.5, 'rgba(255,240,205,.04)'); gr.addColorStop(1, 'rgba(62,72,56,.20)'); g.translate(X, Y); g.scale(1, .5); g.fillStyle = gr; g.fillRect(-4000, -8000, 8000, 16000); g.restore();
   }
   // Tufts, stones and flower drifts: placed by noise, coloured from the ground they stand in.
   const FLOWERS = [['#ffffff', '#f2c94a'], ['#f6d24b', '#e09a24'], ['#8fa8e8', '#5c74c4'], ['#e79ac0', '#b75a8a'], ['#f3efe0', '#c9b98a']];
@@ -154,6 +180,12 @@
         if (!verge && cls !== 2 && cls !== 6) { const bloom = noise(wx * .11 + 20, wy * .11 + 7); if (bloom > .60 && r() < (bloom - .58) * 3.4) blossoms.push([px + (r() - .5) * 10, py, size, Math.floor(noise(wx * .045 + 31, wy * .045) * 9.99) % 5, r()]); }
       }
     }
+    if (E.shoreline.ponds) for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {      // long grass leaning over the lip, stones in the mud under it
+      const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP) continue; const s0 = sdAt(E.shoreline, x + .5, y + .5); if (Math.abs(s0) > 1.4 || !pondAt(E.shoreline, x + .5, y + .5)) continue; const r = rngf(x * 5077 + y * 90001 + 5);
+      for (let i = 0; i < 44; i++) { const wx = x + r(), wy = y + r(), e = sdAt(E.shoreline, wx, wy) - lipAt(wx, wy), px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy, k = r(), q = (clamp((py - 9) / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)) * 4;
+        if (e > -.03 && e < .15 && k < .34 + noise(wx * .5, wy * .5) * .7 && F.D[q + 3]) tufts[1].push([px, py + 1, 8 + r() * 8, [84 + k * 26, 124 + k * 22, 56], r()]); else if (e > -.36 && e < -.06 && k < .05) stones.push([px, py, 2.4 + r() * r() * 7, r()]); }
+    }
+    tufts[0].sort((a, b) => a[1] - b[1]); tufts[1].sort((a, b) => a[1] - b[1]);
     for (const [px, py, w, k] of stones) { g.fillStyle = 'rgba(58,40,26,.32)'; g.beginPath(); g.ellipse(px + 1, py + w * .35, w * 1.15, w * .55, 0, 0, TAU); g.fill(); g.fillStyle = k < .5 ? '#a99c86' : '#8f836f'; g.beginPath(); g.ellipse(px, py, w, w * .62, k * 3, 0, TAU); g.fill(); g.fillStyle = 'rgba(255,248,226,.5)'; g.beginPath(); g.ellipse(px - w * .25, py - w * .22, w * .5, w * .22, 0, 0, TAU); g.fill(); }
     for (const [px, py, h, c, k] of tufts[0].concat(tufts[1])) {
       const r = rngf(px * 91 + py * 57 | 0), n = 3 + (k * 4 | 0), fan = h * (.22 + r() * .25), B = []; for (let i = 0; i < n; i++) { const a = (i + r()) / n * 2 - 1; B.push([px + a * 2.1, h * (1.05 - Math.abs(a) * .45) * (.7 + r() * .5), a * fan + (r() - .3) * 2.2, r()]); }
@@ -181,5 +213,5 @@
       if (p.n) { for (const [n, r, col, up] of [[8, 5.4, '#d98fb4', 1.5], [8, 4.6, '#f6d3e2', 2.6], [5, 2.8, '#fff4f6', 4]]) { g.fillStyle = col; g.beginPath(); for (let i = 0; i < n; i++) { const b = i / n * TAU + up; const X = sx2 + Math.cos(b) * r * .6, Y = sy - up + Math.sin(b) * r * .34; g.moveTo(X + 2.4, Y); g.ellipse(X, Y, 2.4, 1.3, b * .5, 0, TAU); } g.fill(); } g.fillStyle = '#f0c14c'; g.beginPath(); g.ellipse(sx2, sy - 4.4, 1.5, 1, 0, 0, TAU); g.fill(); } }
   }
 
-  window.Landscape = { waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, paints: z => z?.theme === 'meadow' && !!z.shapeFloor };
+  window.Landscape = { look, pave, waterside, drawPads, shore, sdAt, pondAt, chunk, noise, noiseTable: table, paints: z => z?.theme === 'meadow' && !!z.shapeFloor };
 })();

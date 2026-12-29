@@ -34,7 +34,7 @@ void main() {
     float breeze = smoothstep(.44, .66, N(w * .042 + vec2(t * .012, -t * .006))), line = N(e1) * .5 + N(e2) * .5, rip = smoothstep(.565, .635, line) * breeze * smoothstep(.3, 1.3, d), dip = smoothstep(.44, .36, line) * breeze * smoothstep(.3, 1.3, d);
     col += vec3(.13, .17, .165) * rip * mix(.35, 1., day); col *= 1. - dip * .16;
     float spark = smoothstep(.66, .70, line) * breeze * smoothstep(.56, .70, N(vec2(s.x * .012 + t * .020, s.y * .04))) * z; col += vec3(1., .98, .88) * spark * .8 * day;
-    float rim = smoothstep(.00, .04, d) * smoothstep(.13, .06, d) * smoothstep(.42, .62, N(q * 6. + t * .008)); col = mix(col, vec3(.84, .90, .80), rim * .50); a = max(a, rim * .55);
+    float rim = smoothstep(.00, .04, d) * smoothstep(.13, .06, d) * smoothstep(.42, .62, N(q * 6. + t * .008)); col = mix(col, vec3(.84, .90, .80), rim * .22); a = max(a, rim * .25);
     col *= 1. - .34 * smoothstep(.34, .02, d);
     c = vec4(col * a, a) * edge;
   } else {
@@ -51,7 +51,7 @@ void main() {
       float caus = pow(1. - abs(N(w * .62 + n * .12 + t * .008) - N(w * .66 - n * .10 - t * .010)) * 2.4, 9.); col += vec3(.20, .22, .14) * max(0., caus) * smoothstep(1.9, .3, d) * day * .55;
       float a = mix(.30, .97, smoothstep(.0, 2.2, d));
       // Breakers: fronts that steepen and close in on the beach, crisp ahead and dissolving into lace behind.
-      float ph = d * .62 + t * .20 + slow * .55 + (N(w * .16) - .5) * 1.7, f = fract(ph), id = floor(ph), strength = .45 + .55 * fract(sin(id * 12.98) * 43758.5);
+      float ph = d * .62 + t * .20 + slow * .13 + (N(w * .12) - .5) * .85, f = fract(ph), id = floor(ph), strength = .45 + .55 * fract(sin(id * 12.98) * 43758.5);
       float zone = smoothstep(3.6, 1.6, d) * smoothstep(.0, .35, d), front = smoothstep(.0, .035, f) * smoothstep(.10 + .10 * zone, .045, f), trail = smoothstep(.02, .10, f) * smoothstep(.62, .10, f) * smoothstep(.50, .66, lace * .55 + fine * .45);
       float foam = zone * strength * max(front * smoothstep(.34, .50, fine * .4 + lace * .6), trail * .75);
       // The swash: a white lobed edge and torn lace that thins out behind it.

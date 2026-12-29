@@ -301,6 +301,7 @@
   }
   // The exact colour a class-painted zone gives a cell (what buildChunk fills), or null for a theme without class ground.
   function classLook(theme, k, tone, dirt, alt) {
+    if (theme === 'meadow' && window.Landscape) return Landscape.look(k, tone, dirt, alt);
     if (theme === 'worldtree') return dirt ? `hsl(${34+tone*8}, 42%, ${46+tone*8+alt}%)` : k ? veyrClassGround(k, tone, alt) : `hsl(${142+tone*18}, 51%, ${33+tone*10+alt}%)`;
     if (theme === 'tanglecrown') return dirt ? `hsl(${34+tone*8}, ${37+tone*7}%, ${44+tone*8+alt}%)` : k ? tangleClassGround(k, tone, alt) : `hsl(${133+tone*19}, ${48+tone*9}%, ${29+tone*11+alt}%)`;
     if (theme === 'lapiserg') return dirt ? `hsl(${34+tone*7}, 47%, ${63+tone*8+alt}%)` : k ? lapisClassGround(k, tone, alt) : `hsl(${35+tone*11}, ${58+tone*8}%, ${57+tone*12+alt}%)`;
@@ -375,6 +376,7 @@
     if (theme === 'ember') return dirt ? `hsl(${22 + tone * 8}, ${20 + tone * 8}%, ${30 + tone * 8 + alt}%)` : `hsl(${12 + tone * 14}, ${10 + tone * 8}%, ${15 + tone * 11 + alt}%)`;
     if (theme === 'frost') return dirt ? `hsl(${208 + tone * 8}, ${26 + tone * 8}%, ${66 + tone * 6 + alt}%)` : `hsl(${200 + tone * 12}, ${44 + tone * 10}%, ${84 + tone * 8 + alt * .6}%)`;
     if (theme === 'fen') return dirt ? `hsl(${30 + tone * 6}, ${30 + tone * 6}%, ${27 + tone * 6 + alt}%)` : `hsl(${92 + tone * 16}, ${26 + tone * 12}%, ${21 + tone * 9 + alt * .8}%)`;
+    if (theme === 'meadow' && window.Landscape) return Landscape.look(0, tone, dirt, alt);
     if (theme === 'meadow' || !BORDER_LOOK[theme]) return dirt ? `hsl(${30 + tone * 8}, ${38 + tone * 8}%, ${48 + tone * 8 + alt}%)` : `hsl(${100 + tone * 16}, ${46 + tone * 12}%, ${36 + tone * 12 + alt}%)`;
     const [h, sa, l] = BORDER_LOOK[theme]; return `hsl(${h + tone * 6}, ${sa}%, ${Math.min(88, l + (dirt ? 10 : 0) + tone * 8 + alt)}%)`;
   }
@@ -462,15 +464,16 @@
   // The neighbour's ground in this zone's frame (its cell = ours + shift), for the part of the screen beyond the border.
   function drawNeighbourGround(g, c, shift, cx, cy, sxo, syo, wanted) {
     const [shx, shy] = shift, cs = [s2w(0, 0), s2w(VW, 0), s2w(0, VH), s2w(VW, VH)];
-    const x0 = Math.min(...cs.map(q => q[0])) + shx - 2, x1 = Math.max(...cs.map(q => q[0])) + shx + 2, y0 = Math.min(...cs.map(q => q[1])) + shy - 2, y1 = Math.max(...cs.map(q => q[1])) + shy + 2, n = c.MAP / CH, out = [];
+    const x0 = Math.min(...cs.map(q => q[0])) + shx - 2, x1 = Math.max(...cs.map(q => q[0])) + shx + 2, y0 = Math.min(...cs.map(q => q[1])) + shy - 2, y1 = Math.max(...cs.map(q => q[1])) + shy + 2, n = c.MAP / CH, out = [], late = [];
     for (let by = clamp(Math.floor(y0 / CH), 0, n - 1); by <= clamp(Math.floor(y1 / CH), 0, n - 1); by++) for (let bx = clamp(Math.floor(x0 / CH), 0, n - 1); bx <= clamp(Math.floor(x1 / CH), 0, n - 1); bx++) out.push([bx, by]);
     out.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
     for (const [bx, by] of out) {
       const G = chunkGeom(bx, by), dx = G.ox - (shx - shy) * TW / 2 - cx + VW / 2 + sxo, dy = G.oy - (shx + shy) * TH / 2 - cy + VH / 2 + syo;
       if (dx > VW || dy > VH || dx + G.w < 0 || dy + G.h < 0) continue;
       if (wanted && !wanted(bx, by)) continue;      // a clipped region: never render a chunk nothing of it will show
-      const ch = neighbourChunk(c, bx, by); if (ch) { drawGroundChunk(g, ch.c, dx, dy, G); c.usedAt = performance.now(); }
+      const ch = neighbourChunk(c, bx, by); if (ch) { drawGroundChunk(g, ch.c, dx, dy, G); if (ch.fringe) late.push([ch.fringe, dx, dy, G]); c.usedAt = performance.now(); }
     }
+    for (const f of late) drawGroundChunk(g, ...f);
   }
   // A chunk drawn before a seam neighbour's context existed holds a generic stand-in for the ground beyond the line. Seen as a neighbour from across the line, such a chunk
   // would paint the stand-in over the real ground, so the ground would change when you cross: a chunk is stale once any zone it stood in for has its context.
@@ -848,14 +851,29 @@
   function paintLand(g, G) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (px, py, e) => { g.moveTo(px, py - e); g.lineTo(px + TW / 2 + e * 2, py + TH / 2); g.lineTo(px, py + TH + e); g.lineTo(px - TW / 2 - e * 2, py + TH / 2); g.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
-    if (cells.some(c => c[5])) {
+    let E = null, fringe = null; if (cells.some(c => c[5])) {
       g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(c[3], c[4], .8); g.clip(); }
-      Landscape.chunk(g, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: (x, y) => City.inside(x + .5, y + .5) }); g.restore();
+      Landscape.chunk(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: (x, y) => City.inside(x + .5, y + .5) }); g.restore();
     }
     for (const [x, y, i, px, py, own] of cells) {
-      if (own) { if (!map.floor || map.floor[i]) City.stoneTile(g, px, py, x, y); continue; }
+      if (map.nbFloor?.[i] && !ctxs.has(map.nbFloor[i] - 1)) stand_in.add(map.nbFloor[i] - 1);      // painted again once that neighbour can show its own floor
+      if (own) continue;
       if (map.edge?.[i] && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1))) outsideTile(g, px, py, map.edge[i], x, y, map.tone[i], ((x + y) & 1) ? 1.4 : -1.4, false, map.edgeDist[i]);
     }
+    const town = cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && City.inside(c[0] + .5, c[1] + .5)); if (town.length) Landscape.pave(g, G, E, town.map(c => [c[3], c[4]]), (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city);
+    // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
+    if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
+      fringe = document.createElement('canvas'); fringe.width = Math.ceil(G.w * chunkScale); fringe.height = Math.ceil(G.h * chunkScale); const f = fringe.getContext('2d'); f.scale(chunkScale, chunkScale);
+      f.beginPath(); for (const c of cells) if (map.nbFloor[c[2]] || map.floor[c[2]]) tile(c[3], c[4], .8); f.clip(); Landscape.chunk(f, G, { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, paved: () => false, fringe: true });
+      f.globalCompositeOperation = 'destination-out'; f.beginPath(); for (const c of cells) if (map.floor[c[2]]) tile(c[3], c[4], 0); f.fill();
+    }
+    return fringe;
+  }
+  // The landscaped zone on this screen: the hero's own, or a neighbour across a border; `shift` turns this zone's places into that one's.
+  function landView() {
+    if (landscaped()) return { map, MAP, objects, def: zdef, shift: [0, 0] };
+    for (const p of zdef.portals || []) if (p.seam) { const c = ctxs.get(p.to); if (c?.def && window.Landscape?.paints(c.def)) return { map: c.map, MAP: c.MAP, objects: c.objects, def: c.def, shift: p.seam.shift }; }
+    return null;
   }
   // Which grown plant (flora.js) stands for a scenery object, or null when the kind has its own art.
   const PLANT = { oak_tree: 'oak', birch_tree: 'birch', willow_tree: 'willow', apple_tree: 'apple', hawthorn_bush: 'hawthorn' };
@@ -871,9 +889,9 @@
     mirrors.set(S, m); return m;
   }
   // Fallen leaves lie under the trees that turn early: the ground painter asks per tile.
-  let litterOf = null, litterMap = null;
+  const litters = new WeakMap();
   function litterAt(x, y) {
-    if (litterOf !== objects) { litterOf = objects; litterMap = new Map(); for (const o of objects) if (plantOf(o, spriteSet()) === 'maple') for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const k = (Math.floor(o.y) + j) * MAP + Math.floor(o.x) + i; if (!litterMap.has(k)) litterMap.set(k, []); litterMap.get(k).push({ x: o.x, y: o.y, pal: ['#c4662c', '#dd8536', '#a24a25', '#8a4a2a', '#e0a04a'] }); } }
+    let litterMap = litters.get(objects); if (!litterMap) { litters.set(objects, litterMap = new Map()); for (const o of objects) if (plantOf(o, spriteSet()) === 'maple') for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const k = (Math.floor(o.y) + j) * MAP + Math.floor(o.x) + i; if (!litterMap.has(k)) litterMap.set(k, []); litterMap.get(k).push({ x: o.x, y: o.y, pal: ['#c4662c', '#dd8536', '#a24a25', '#8a4a2a', '#e0a04a'] }); } }
     return litterMap.get(y * MAP + x) || [];
   }
   let warmed = null;
@@ -882,15 +900,16 @@
   let cloudCv = null;
   function drawCloudShade(g, t) {
     if (!landscaped() || window.Prefs?.lowGraphics) return; const day = 1 - (window.DayNight?.nightMix || 0); if (day < .1) return;
-    if (!cloudCv) { const S = 256; cloudCv = document.createElement('canvas'); cloudCv.width = cloudCv.height = S; const q = cloudCv.getContext('2d'), d = q.createImageData(S, S), T = Landscape.noiseTable; for (let i = 0; i < S * S; i++) { const v = Math.max(0, Math.min(1, (T[i] - .50) / .16)); d.data[i * 4] = 14; d.data[i * 4 + 1] = 34; d.data[i * 4 + 2] = 58; d.data[i * 4 + 3] = v * v * (3 - 2 * v) * 255; } q.putImageData(d, 0, 0); }
+    if (!cloudCv) { const S = 256; cloudCv = document.createElement('canvas'); cloudCv.width = cloudCv.height = S; const q = cloudCv.getContext('2d'), d = q.createImageData(S, S), T = Landscape.noiseTable; for (let i = 0; i < S * S; i++) { const X = i % S, Y = i / S | 0, wa = T[((Y + 70) % S) * S + (X + 40) % S] - .5, wb = T[((Y + 150) % S) * S + (X + 90) % S] - .5, v = Math.max(0, Math.min(1, (T[(((Y + wb * 90 | 0) + S) % S) * S + ((X + wa * 90 | 0) + S) % S] * .7 + T[((Y * 2) % S) * S + (X * 2) % S] * .3 - .49) / .20)); d.data[i * 4] = 14; d.data[i * 4 + 1] = 34; d.data[i * 4 + 2] = 58; d.data[i * 4 + 3] = v * v * (3 - 2 * v) * 255; } q.putImageData(d, 0, 0); }
     const [cx, cy] = camS(), W = 5200, H = 2600, u = reducedMotion() ? 0 : t, ox = -(((cx - u * 26) % W) + W) % W, oy = -(((cy - u * 12) % H) + H) % H; g.save(); g.globalAlpha = .20 * day; g.imageSmoothingEnabled = true;
     for (let y = oy; y < VH; y += H) for (let x = ox; x < VW; x += W) if (x + W > 0 && y + H > 0) g.drawImage(cloudCv, x, y, W, H); g.restore();
   }
   const landscaped = () => !!window.Landscape?.paints(zdef);
   function drawLivingWater(g, t) {
-    if (!landscaped()) return; warmPlants(); const S = Landscape.shore(map, MAP, objects, zdef.dock), [cx, cy] = camS(), n = window.DayNight?.nightMix || 0;
-    waterDrawn = !!window.Water?.draw(g, { VW, VH, cam: [cx - VW / 2 - Math.round(shakeX), cy - VH / 2 - Math.round(shakeY)], TW, TH, t: reducedMotion() ? 40 : t, px: dpr * zoom, S, size: MAP, s2w, w2s, day: 1 - n * .85, low: !!window.Prefs?.lowGraphics, mirror: mirrorOf(S) });
-    if (S.ponds) Landscape.drawPads(g, S, zdef.fishingSpots, w2s, VW, VH, t, reducedMotion());
+    waterDrawn = false; const L = landView(); if (!L) return; if (landscaped()) warmPlants();
+    const S = Landscape.shore(L.map, L.MAP, L.objects, L.def.dock), [cx, cy] = camS(), [ax, ay] = L.shift, n = window.DayNight?.nightMix || 0, there = (x, y) => w2s(x - ax, y - ay);
+    waterDrawn = !!window.Water?.draw(g, { VW, VH, cam: [cx - VW / 2 - Math.round(shakeX) + (ax - ay) * TW / 2, cy - VH / 2 - Math.round(shakeY) + (ax + ay) * TH / 2], TW, TH, t: reducedMotion() ? 40 : t, px: dpr * zoom, S, size: L.MAP, s2w: (x, y) => { const p = s2w(x, y); return [p[0] + ax, p[1] + ay]; }, w2s: there, day: 1 - n * .85, low: !!window.Prefs?.lowGraphics, mirror: landscaped() ? mirrorOf(S) : null });
+    if (S.ponds) Landscape.drawPads(g, S, L.def.fishingSpots, there, VW, VH, t, reducedMotion());
   }
   // Every plant's shadow goes into one layer first: where two crowns' shadows meet, the ground does not get twice as dark.
   let shadeCv = null, shadeG = null, waterDrawn = false;
@@ -906,7 +925,7 @@
   function renderChunk(cx, cy) {
     const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale);
     stand_in = new Set();
-    if (window.Landscape?.paints(zdef)) { paintLand(g, G); return { c, G, standIn: stand_in.size ? [...stand_in] : null }; }
+    if (window.Landscape?.paints(zdef)) { const fringe = paintLand(g, G); return { c, G, fringe, standIn: stand_in.size ? [...stand_in] : null }; }
     const ember = zdef.theme === 'ember', frost = zdef.theme === 'frost', fen = zdef.theme === 'fen', city = zdef.theme === 'city' || zdef.theme === 'asterion', asterion = zdef.theme === 'asterion', vault = zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'vault' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme), wyrd = zdef.theme === 'wyrd', sky = zdef.theme === 'sky', astral = zdef.theme === 'astral', prism = zdef.theme === 'prismwaste', orrery = zdef.theme === 'orrery', moonspore = zdef.theme === 'moonspore', stormglass = zdef.theme === 'stormglass', sunward = zdef.theme === 'sunward', ribbonwild = zdef.theme === 'ribbonwild', tanglecrown = zdef.theme === 'tanglecrown', worldtree = zdef.theme === 'worldtree', heartwood = zdef.theme === 'heartwood', lapis = zdef.theme === 'lapiserg', frostwake = zdef.theme === 'frostwake', cairn = zdef.theme === 'cairnspine', yearwheel = zdef.theme === 'yearwheel', moonwell = zdef.theme === 'moonwell', deep = zdef.theme === 'deep' || zdef.theme === 'nacre';
     const arenas = vault ? (zdef.slimes || []).filter(m => BOSS_KINDS.includes(m.kind)) : [];
     for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {
@@ -5170,6 +5189,7 @@
       drawGroundChunk(g, getChunk(chx, chy).c, dx, dy, G);
     }
     for (const p of zdef.portals) if (p.seam) { const nc = ctxs.get(p.to); if (nc) drawNeighbourGround(g, nc, p.seam.shift, cx, cy, sxo, syo); }
+    if (landscaped()) for (const [chx, chy] of groundChunks) { const ch = chunks.get(chy * 100 + chx); if (ch?.fringe) drawGroundChunk(g, ch.fringe, ch.G.ox - cx + VW / 2 + sxo, ch.G.oy - cy + VH / 2 + syo, ch.G); }
     for (const R of map.vregs || []) {      // what the other zone owns beyond the wall line: its ground, clipped to that region (never over our own land)
       const nc = ctxs.get(R.to); if (!nc) continue;
       g.save();
@@ -5209,7 +5229,7 @@
     }
     if (zdef.dock) window.MeadowDock?.draw(g, zdef, w2s, t, landscaped() ? (x, y) => Landscape.sdAt(Landscape.shore(map, MAP, objects, zdef.dock), x, y) < -.2 : null);      // Greenmeadow's landing pier and its ship (meadowdock.js)
     if (zone === 0 && !landscaped() || zdef.theme === 'fen' || zdef.theme === 'wyrd' || zdef.theme === 'sunward' || zdef.theme === 'frost' || window.FISHING_WATERS?.[zone]?.ponds) drawWater(g, t);
-    if (map.ghostWater?.length) drawWater(g, t, true);
+    if (map.ghostWater?.length && !(L => L && L.def !== zdef)(landView())) drawWater(g, t, true);      // (a landscaped neighbour's ponds are painted in its ground)
     window.Enchanting?.drawFields(g, enchantFields, w2s, TW, TH, VW, VH);
     drawFishing(g, true);      // rich markers must be above the painted water, below people
     if (zdef.theme === 'wyrd') drawBridges(g, t);
@@ -5233,7 +5253,7 @@
     // build the depth-sorted list of everything standing on the ground
     const list = [], onScreen = (sx, sy, m) => sx > -m && sx < VW + m && sy > -m * 1.6 && sy < VH + m * 1.6;
     const set = spriteSet(), plants = [], stones = [];
-    if (landscaped()) { const S = Landscape.shore(map, MAP, objects, zdef.dock); if (S.ponds) for (const r of Landscape.waterside(S, zdef.fishingSpots).reeds) { const [sx, sy] = w2s(r.x, r.y); if (onScreen(sx, sy, 60)) list.push({ d: r.x + r.y, o: r, sx, sy, grown: ['reeds'] }); } }
+    const L = landView(); if (L) { const S = Landscape.shore(L.map, L.MAP, L.objects, L.def.dock), [ax, ay] = L.shift; if (S.ponds) for (const r of Landscape.waterside(S, L.def.fishingSpots).reeds) { const [sx, sy] = w2s(r.x - ax, r.y - ay); if (onScreen(sx, sy, 60)) list.push({ d: r.x - ax + r.y - ay, o: r, sx, sy, grown: ['reeds'] }); } }
     for (const source of [objects,window.Seasonal?.decor(zone)||[],window.Halloween?.objects(zone)||[],window.Christmas?.objects(zone)||[],window.Easter?.objects(zone)||[],window.Solstice?.objects(zone)||[],window.Valentines?.objects(zone)||[]]) for (const o of source) {
       if (o.kind === 'ew_lava' || o.kind === 'lava' || o.kind === 'water' || o.kind === 'post' || o.kind === 'void') continue;
       if (City.art[o.kind]?.ground) continue;
