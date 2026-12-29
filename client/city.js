@@ -321,7 +321,8 @@
     const def=art[o.kind], live=!!o.label&&(o.sign==='live'||['house','chapel'].includes(o.kind));
     const key=o.kind+'|'+o.width+'|'+o.depth+'|'+o.color+'|'+(live?'':o.label)+'|'+(o.v||0)+'|'+(o.big?1:0)+'|'+(def?.wallMounted&&o.z>0?1:0)+'|'+(o.style||'');let sprite=cache.get(key);
     const [bw,bh,ox,oy]=def?.box||spriteBox(o);
-    if(!sprite){const c=document.createElement('canvas');c.width=bw*2;c.height=bh*2;const cg=c.getContext('2d');cg.scale(2,2);cg.translate(ox,oy);if(def)def.draw(cg,o,kit);else objectArt(cg,o,live);if(BUILT.test(o.kind))window.Flora?.weather(c,2,ox,oy,o);sprite=c;cache.set(key,c);}
+    let built=false;if(!sprite){const c=document.createElement('canvas');c.width=bw*2;c.height=bh*2;const cg=c.getContext('2d');cg.scale(2,2);cg.translate(ox,oy);if(def)def.draw(cg,o,kit);else objectArt(cg,o,live);if(BUILT.test(o.kind))window.Flora?.weather(c,2,ox,oy,o);sprite=c;cache.set(key,c);built=true;}
+    if(!g)return built?sprite:null;      // (only made ready: see prepare)
     sprite.stay=spriteStay;
     g.save();g.globalAlpha=fade;g.drawImage(sprite,sx-ox,sy-oy,bw,bh);
     if(live)signBoard(g,o,sx,sy);
@@ -771,5 +772,5 @@
   $('npc-dialogue').addEventListener('keydown',event=>{
     if(event.key==='Tab') {const buttons=[...$('npc-dialogue').querySelectorAll('button:not(:disabled)')].filter(b=>b.offsetParent);const first=buttons[0],last=buttons.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}
   });
-  window.City={portraitTo:portrait,signHeight,nameplateTop:n=>headTop(n)+24,inside,spriteBox,stoneTile,drawObject,sweepSprites,get spriteInfo(){return spriteInfo();},animateObject,drawNpc,drawNpcPlate,drawPlaza,update,routePoint,art,kit,get npcs(){return folkOf(Field.zone||0);},npcsOf:folkOf,refresh(){if(current&&lastPacket)render();},dialogue,close,acceptQuest,blacksmithingUpdate,alchemyUpdate,shopGold(gold) { if(lastPacket) lastPacket.gold=gold; $('npc-gold').innerHTML=`${Locale.translate('Your purse:')} ${Money.html(gold)}`; },get open(){return !!current;}};
+  window.City={portraitTo:portrait,signHeight,nameplateTop:n=>headTop(n)+24,inside,spriteBox,stoneTile,drawObject,sweepSprites,prepare:o=>drawObject(null,o,0,0),get spriteInfo(){return spriteInfo();},animateObject,drawNpc,drawNpcPlate,drawPlaza,update,routePoint,art,kit,get npcs(){return folkOf(Field.zone||0);},npcsOf:folkOf,refresh(){if(current&&lastPacket)render();},dialogue,close,acceptQuest,blacksmithingUpdate,alchemyUpdate,shopGold(gold) { if(lastPacket) lastPacket.gold=gold; $('npc-gold').innerHTML=`${Locale.translate('Your purse:')} ${Money.html(gold)}`; },get open(){return !!current;}};
 })();

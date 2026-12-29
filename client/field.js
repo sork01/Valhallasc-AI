@@ -901,6 +901,7 @@
     const setts = zdef.theme !== 'fen' && zdef.theme !== 'city', inTown = (x, y) => setts && yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1);
     if ((!landscaped() || Landscape.land(zdef.theme).planks) && E) { if (zdef.theme === 'city') Landscape.pave(g, G, { ...E, trees: [] }, cells.filter(c => c[5] && map.dirt[c[2]] === 1).map(c => [c[3], c[4]]), { plaza: { x: -99, y: -99 }, radius: 0 }); renderChunk(0, 0, { g, G, paved: inTown }); }      // this zone's own small things lie on the painted ground
     if (setts) for (const hub of yards) { const town = cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && stoneIn(hub, c[0], c[1])); if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => stoneIn(hub, o.x - .5, o.y - .5) && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub); }
+    if (landscaped() && zdef.theme === 'emberwake') { EmberwakeArt.shine(g, G, CH, TW, TH, zdef); EmberwakeArt.molten(g, G, CH, TW, TH, zdef); }
     if (!landscaped()) return;
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
     if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && REACH.some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
@@ -2049,7 +2050,7 @@
     const carry = seamShift ? { slimes: slimes.slice(), players: [...remotePlayers.values()], gs: [...ghostSlimes.values()], gp: [...ghostPlayers.values()] } : null;
     // The minimap markers that only the hero's own zone has (quest guidance, far enemy dots, travel sparks) fade out with the zone left and in with the zone entered.
     const fadeOut = seamShift ? { zone, shift: seamShift.slice(), quests: (window.Quests?.mapMarkers(zone) || []).map(q => ({ ...q })), far: farDots.slice(), sparks: (ZONES[zone]?.npcs || []).filter(n => n.travelStop).map(n => ({ x: n.x, y: n.y })) } : null;
-    if (moved) setZone(own.zone || 0);
+    if (moved) { setZone(own.zone || 0); arrival = { frames: 0, shown: false, done: 0, from: performance.now() }; }
     if (fadeOut) miniFade = { ...fadeOut, start: performance.now() };
     if (seamShift) {
       const [cxs, cys] = seamShift, mv = a => { a.x += cxs; a.y += cys; if (Number.isFinite(a.nx)) { a.nx += cxs; a.ny += cys; } return a; };
@@ -5287,7 +5288,30 @@
   }
   let ghostCv = null, ghostG = null;
   function drawFishing(g, ground = false) { window.Fishing?.drawFishing(g, w2s, VW, VH, ground, reducedMotion() || !!window.Prefs?.lowGraphics); }
+  // Arriving somewhere new: everything on the screen has to be painted first. A quick machine does that inside the first frame. A slow one gets
+  // it in slices behind the zone's backdrop, which then fades, so that the game never stands still.
+  let arrival = null;
+  function settle() {
+    const now = performance.now(), slow = !!window.Water?.software, until = now + (slow ? 220 : arrival.frames ? 34 : 110), late = () => performance.now() > until, press = c => { if (slow) c?.getContext('2d').getImageData(0, 0, 1, 1); };      // (press: without a graphics chip the painting is put off until it is looked at, and would come all at once)
+    arrival.frames++; if (now - arrival.from > 5000) { arrival.done = now; return true; }
+    if (painted()) for (const [cx, cy] of visibleChunks()) {
+      const at = cy * 100 + cx, k = zone + '|' + at; if (chunks.has(at)) continue; const G = chunkGeom(cx, cy), [sx, sy] = camS(); if (G.ox > sx + VW / 2 || G.oy > sy + VH / 2 || G.ox + G.w < sx - VW / 2 || G.oy + G.h < sy - VH / 2) continue; let job = making.get(k); if (!job) making.set(k, job = { ...landJob(cx, cy), at: [cx, cy] });
+      for (let q; !(q = job.it.next()).done;) { if (slow && q.value === 'base' && job.ch.plain) { job.ch.partial = true; break; } if (late()) return false; }
+      if (!job.ch.partial) making.delete(k); chunks.set(at, job.ch); press(job.ch.c); if (late()) return false;
+    }
+    const set = spriteSet(); for (const o of objects) {
+      const [sx, sy] = w2s(o.x, o.y); if (sx < -160 || sy < -40 || sx > VW + 160 || sy > VH + 260) continue; const p = plantOf(o, set), w = p ? null : growthOf(o, set);
+      if (p) Flora.plant(p, plantV(o)); else if (w) { if (w[0] === 'wild') Wilds.get(w[2], plantV(o)); } else if (!set[o.kind] && o.kind !== 'void' && o.kind !== 'water') { const c = City.prepare(o); if (c) press(c); }
+      if (late()) return false;
+    }
+    arrival.done = performance.now(); return true;
+  }
+  function veil() {      // the last of it, over the finished picture
+    if (!arrival?.done) return; const a = arrival.shown ? 1 - (performance.now() - arrival.done) / 280 : 0; if (a <= 0) { arrival = null; return; }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
+  }
   function draw(t) {
+    if (arrival && !arrival.done && !settle()) { arrival.shown = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); return; }
     const k = dpr * zoom;
     const ghostMode = !!(hero.dead && hero.ghost);
     let g = ctx;
@@ -6149,7 +6173,7 @@
     window.DayNight?.tick(dt);
     window.Weather?.tick(dt, hero.x, hero.y, !!hero.inside);
     if (!document.hidden && (!window.Prefs?.lowGraphics || now - lastPaint >= 1000 / 30 - .5)) {
-      lastPaint = now; draw(now / 1000); paintAhead(); countFrame(now);
+      lastPaint = now; draw(now / 1000); veil(); if (!arrival || arrival.done) paintAhead(); else aheadAt = [hero.x, hero.y]; countFrame(now);
     }
   }
   const cancelHeldInput = () => {
@@ -6350,7 +6374,7 @@
         const w = .5 * (1 - d / BLEND_REACH); if (w > 0) return { theme: ZONES[R.to]?.theme, w };
       }
       return null;
-    }, get zoneTheme() { return zdef.theme; }, get yearCentre() { return zdef.yearCentre || null; }, place: id => (zdef.places || []).find(p => p.id === id) || null,
+    }, get arriving() { return !!arrival; }, get zoneTheme() { return zdef.theme; }, get yearCentre() { return zdef.yearCentre || null; }, place: id => (zdef.places || []).find(p => p.id === id) || null,
     _debug: { get floaters() { return floaters; }, get chests() { return chests; }, get chestSprites() { return chestSrc; }, get drops() { return drops; }, get pendingChest() { return pendingChest; }, get cityRoute() { return cityRoute; }, expirePendingNpc() { if (pendingNpc) pendingNpc.until = -1; return !!pendingNpc; }, get effects() { return effects; }, get bolts() { return bolts; }, get ebolts() { return ebolts; }, get cleared() { return instanceCleared; }, event: networkEvent, get objects() { return objects; }, get zones() { return ZONES; }, w2s, s2w, routeTo, pickPortal, visitPortal, drawLootPillar, drawFrame: draw, drawPlayerStun, drawMageWardShell, enemyFrame: s => slimeFrame(s, tAll), enemyHitbox, drawSlimeSprite, enemyCullMargin, enemyShadowK, enemySource },
   };
   window.Field = Field;
