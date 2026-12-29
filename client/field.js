@@ -861,7 +861,7 @@
     const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; ch.plain = all && !(hub && cells.some(([x, y]) => x + 1 >= hub.x0 && x <= hub.x1 && y + 1 >= hub.y0 && y <= hub.y1));
     let E = null, fringe = null; if (cells.some(c => c[5])) {
       g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(g, c[3], c[4], .8); g.clip(); }
-      yield* Landscape.steps(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S, from, part) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale, from, part) : null, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), mix: landscaped() ? .28 : 1, shade: landscaped() ? shadeInto : null, paved: (x, y) => { if (zdef.theme === 'city') return false; const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1; } }); g.restore();
+      yield* Landscape.steps(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S, from, part, l, r) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale, from, part, l, r) : null, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), mix: landscaped() ? .28 : 1, shade: landscaped() ? shadeInto : null, paved: (x, y) => { if (zdef.theme === 'city') return false; const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1; } }); g.restore();
     }
     const before = stand_in; stand_in = new Set(); for (const [x, y, i, px, py, own] of cells) {
       if (map.nbFloor?.[i] && !ctxs.has(map.nbFloor[i] - 1)) stand_in.add(map.nbFloor[i] - 1);      // painted again once that neighbour can show its own floor
@@ -965,10 +965,10 @@
   function landChunk(cx, cy) { const k = zone + '|' + (cy * 100 + cx); let job = making.get(k); making.delete(k); if (!job || job.ch.baked !== stillWater()) job = landJob(cx, cy); let r; while (!(r = job.it.next()).done) if (r.value === 'base' && early && job.ch.plain) { job.at = [cx, cy]; job.ch.partial = true; making.set(k, job); return job.ch; }      // shown with its colours, texture and water; the tufts and the shade follow within a few frames
     job.ch.partial = false; return job.ch; }
   const unfinished = ch => { if (!ch.partial) return false; for (const j of making.values()) if (j.ch === ch) return false; return true; };      // begun, shown, and then dropped by a jump to another place
-  let walked = 0, aheadAt = [0, 0], aheadGo = [0, 0], aheadThen = 0;
+  let aheadAt = [0, 0], aheadGo = [0, 0], aheadThen = 0;
   function paintAhead() {
     const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; const spare = () => window.Flora?.work(performance.now() + Math.max(3, dt * .08), window.Landscape?.tier > 0); if (!painted()) { making.clear(); spare(); return; }
-    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; walked = Math.hypot(vx, vy) > 3 ? 0 : walked + dt; if (!walked) { making.clear(); return; } const go = Math.hypot(...aheadGo) > .5;
+    const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) > 3) { for (const [k, j] of making) if (!j.ch.partial) making.delete(k); if (!making.size) return; aheadGo = [0, 0]; } const go = Math.hypot(...aheadGo) > .5;
     const f = Math.min(1, dt / 400), sp = 1000 / Math.max(8, dt); aheadGo = [aheadGo[0] + (vx * sp - aheadGo[0]) * f, aheadGo[1] + (vy * sp - aheadGo[1]) * f];
     let until = now + Math.max(4, dt * (go ? .16 : .12)), hurry = false; const M = go ? 60 : 200, qx = (aheadGo[0] - aheadGo[1]) * TW / 2, qy = (aheadGo[0] + aheadGo[1]) * TH / 2, px = qx * 3, py = qy * 3, [cx, cy] = camS(), l = cx - VW / 2 - M + Math.min(0, px), r = cx + VW / 2 + M + Math.max(0, px), t = cy - VH / 2 - M + Math.min(0, py), b = cy + VH / 2 + M + Math.max(0, py);
     // Ground less than about a second away gets a bigger share of each frame: many slightly longer frames are better than one long stop.
@@ -981,7 +981,7 @@
         if (chunks.size >= chunkCacheLimit) { const k = chunks.keys().next().value, old = chunks.get(k), O = old.G; if (O.ox < r && O.oy < b && O.ox + O.w > l && O.oy + O.h > t) return; old.c.width = old.c.height = 1; chunks.delete(k); }
         making.set(zone + '|' + (best[1] * 100 + best[0]), { ...landJob(...best), at: best });
       }
-      const [k, job] = [...making].find(e => e[1].ch.partial) || making.entries().next().value; if (!hurry && go && soon(job.ch.G)) { hurry = true; until = now + Math.max(8, dt * .34); } if (job.ch.baked !== stillWater()) { making.delete(k); continue; } if (job.it.next().done) { making.delete(k); const at = job.at[1] * 100 + job.at[0]; if (!job.ch.partial || chunks.get(at) === job.ch) chunks.set(at, job.ch); job.ch.partial = false; }
+      const [k, job] = [...making].find(e => e[1].ch.partial) || making.entries().next().value; if (!hurry && (job.ch.partial || go && soon(job.ch.G))) { hurry = true; until = now + Math.max(8, dt * .34); } if (job.ch.baked !== stillWater()) { making.delete(k); continue; } if (job.it.next().done) { making.delete(k); const at = job.at[1] * 100 + job.at[0]; if (!job.ch.partial || chunks.get(at) === job.ch) chunks.set(at, job.ch); job.ch.partial = false; }
     }
     if (!hurry) spare();
   }
@@ -1268,7 +1268,7 @@
     const k = cy * 100 + cx; let ch = chunks.get(k);
     if (ch && staleChunk(ch)) { ch.c.width = 1; ch.c.height = 1; chunks.delete(k); ch = null; }
     if (!ch) {
-      early = window.Landscape?.tier > 0 && chunks.size > 6 && walked > 700; try { ch = renderChunk(cx, cy); } finally { early = false; }
+      early = window.Landscape?.tier > 0 || !!window.Water?.software; try { ch = renderChunk(cx, cy); } finally { early = false; }
       if (chunks.size >= chunkCacheLimit) {
         const oldest = chunks.keys().next().value, old = chunks.get(oldest);
         old.c.width = 1; old.c.height = 1; chunks.delete(oldest);

@@ -7,7 +7,8 @@
   const LX = -.52, LY = -.70, LZ = .49;                      // toward the light: left, up, toward the viewer
   const SUNX = .34, SUNY = .15;                              // where a point at height h throws its shadow: h * (SUNX, SUNY)
   const rngf = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const canvas = (w, h, k = SCALE) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * k)); c.height = Math.max(1, Math.ceil(h * k)); const g = c.getContext('2d'); g.scale(k, k); return [c, g]; };
+  const fine = () => window.Water?.software ? Math.min(SCALE, Math.max(1.25, (window.devicePixelRatio || 1) * 1.1)) : SCALE;      // a machine without a graphics chip gets pictures the size it shows them
+  const canvas = (w, h, k = fine()) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * k)); c.height = Math.max(1, Math.ceil(h * k)); const g = c.getContext('2d'); g.scale(k, k); return [c, g]; };
 
   // Palettes run from the deepest shade to the sunlit tip; the hue turns from blue-green to yellow on the way.
   const SPECIES = {
@@ -176,10 +177,13 @@
   function drawStone(g, size, v, sx, sy, turf, ash) { const p = stone(size, v, ash); g.drawImage(turf ? p.turf : p.c, sx + p.x, sy + p.y, p.w, p.h); }
 
   // Cuts the empty margin off a finished part: every pixel of it would be blended each frame for nothing.
+  let eye = null;
   function trim(p) {
-    const W = p.c.width, H = p.c.height, D = new Uint32Array(p.c.getContext('2d').getImageData(0, 0, W, H).data.buffer); let x0 = W, y0 = H, x1 = -1, y1 = -1;
-    for (let y = 0; y < H; y++) { const r = y * W; let a = 0; while (a < W && !(D[r + a] >>> 24)) a++; if (a === W) continue; let b = W - 1; while (!(D[r + b] >>> 24)) b--; if (y < y0) y0 = y; y1 = y; if (a < x0) x0 = a; if (b > x1) x1 = b; }
-    if (x1 < 0) return p; x0 = Math.max(0, x0 - 1); y0 = Math.max(0, y0 - 1); x1 = Math.min(W - 1, x1 + 1); y1 = Math.min(H - 1, y1 + 1); const w = x1 - x0 + 1, h = y1 - y0 + 1; if (w * h > W * H * .94) return p;
+    const Z = 4, W = p.c.width, H = p.c.height, a = Math.ceil(W / Z), b = Math.ceil(H / Z); if (!eye) eye = document.createElement('canvas').getContext('2d', { willReadFrequently: true });      // looked at through a small copy
+    if (eye.canvas.width < a || eye.canvas.height < b) { eye.canvas.width = Math.max(a, eye.canvas.width); eye.canvas.height = Math.max(b, eye.canvas.height); } else eye.clearRect(0, 0, a, b); eye.drawImage(p.c, 0, 0, W / Z, H / Z);
+    const D = new Uint32Array(eye.getImageData(0, 0, a, b).data.buffer); let x0 = a, y0 = b, x1 = -1, y1 = -1;
+    for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) if (D[y * a + x] >>> 24) { if (y < y0) y0 = y; y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+    if (x1 < 0) return p; x0 = Math.max(0, (x0 - 1) * Z); y0 = Math.max(0, (y0 - 1) * Z); x1 = Math.min(W, (x1 + 2) * Z) - 1; y1 = Math.min(H, (y1 + 2) * Z) - 1; const w = x1 - x0 + 1, h = y1 - y0 + 1; if (w * h > W * H * .94) return p;
     const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(p.c, -x0, -y0); const kx = p.w / W, ky = p.h / H; p.c.width = 1; return { ...p, c, x: p.x + x0 * kx, y: p.y + y0 * ky, w: w * kx, h: h * ky };
   }
   const seedOf = (species, v) => 9176 * (v + 1) + species.length * 517 + species.charCodeAt(1), formOf = (species, v) => { const b = SPECIES[species]; return b.forms ? { ...b, ...b.forms[v % b.forms.length] } : b; };
@@ -247,7 +251,7 @@
     while (queue.length) { const [s, v] = queue[0], k = s + v; if (!cache.has(k) && !finish(k, s, v, until)) return true; shade(s, v); if (whole) flat(cache.get(k)); queue.shift(); if (performance.now() > until) return queue.length > 0; }
     return false;
   }
-  function flat(p) { if (p.flat) return p.flat; const [x, y, X, Y] = p.box, w = X - x, top = Math.min(y, ...p.parts.map(q => q.y)), h = Y - top, [c, g] = canvas(w, h); g.translate(-x, -top); for (const q of p.parts) g.drawImage(q.c, q.x, q.y, q.w, q.h); return p.flat = trim({ c, x, y: top, w, h }); }
+  function flat(p) { if (p.flat) return p.flat; const [x, y, X, Y] = p.box, w = X - x, top = Math.min(y, ...p.parts.map(q => q.y)), h = Y - top, [c, g] = canvas(w, h); g.translate(-x, -top); for (const q of p.parts) g.drawImage(q.c, q.x, q.y, q.w, q.h); p.flat = trim({ c, x, y: top, w, h }); if (window.Water?.software) { for (const q of p.parts) q.c.width = 1; p.parts = []; } return p.flat; }      // (without a graphics chip only the whole picture is ever used)
   const wind = (x, y, t) => {          // a gust front crosses the land from the north-west; between gusts the air only breathes
     const s = x * .115 + y * .075 - t * .62, gust = Math.max(0, Math.sin(s) * .6 + Math.sin(s * .43 + 1.7) * .5 + Math.sin(y * .05 - t * .13) * .3);
     return .22 + gust * gust * 1.05;
@@ -255,7 +259,7 @@
   function draw(g, species, v, o, sx, sy, t, { fade = 1, still = false, size = 1, whole = false } = {}) {
     const p = plant(species, v); if (size !== 1) { g.save(); g.translate(sx, sy); g.scale(size, size); sx = sy = 0; }
     if (still || fade < 1) { const f = flat(p), a = g.globalAlpha; g.globalAlpha = a * fade; g.drawImage(f.c, sx + f.x, sy + f.y, f.w, f.h); g.globalAlpha = a; }
-    else if (whole) {      // a slow machine: the tree bends as one picture instead of in groups
+    else if (whole || !p.parts.length) {      // a slow machine: the tree bends as one picture instead of in groups
       const f = flat(p), W = wind(o.x, o.y, t), ph = o.x * 1.7 + o.y * 2.3; g.save(); g.transform(1, 0, -W * (2.4 + 1.6 * Math.sin(t * 1.25 + ph)) / Math.max(90, -f.y), 1, sx, sy); g.drawImage(f.c, f.x, f.y, f.w, f.h); g.restore();
     } else {
       const W = wind(o.x, o.y, t), ph = o.x * 1.7 + o.y * 2.3;

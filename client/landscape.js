@@ -105,7 +105,7 @@
   const bench = () => { const c = r => { const v = document.createElement('canvas'); return [v, v.getContext('2d', r ? { willReadFrequently: true } : undefined)]; }; return { low: c(1), mask: c(1), layer: c(0) }; };
   function* steps(g, G, E) {
     const B = benches.pop() || bench(), [low, lowG] = B.low, [mask, maskG] = B.mask, [layer, layerG] = B.layer;
-    const { map, MAP, CH, TW, TH, scale } = E, LAND = E.land || LANDS.meadow, KIND = LAND.kinds, ROAD = LAND.path, S = LAND.whole ? shore(map, MAP, E.objects, E.dock) : DRY, Q = 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
+    const { map, MAP, CH, TW, TH, scale } = E, LAND = E.land || LANDS.meadow, KIND = LAND.kinds, ROAD = LAND.path, S = LAND.whole ? shore(map, MAP, E.objects, E.dock) : DRY, Q = window.Water?.software ? 3 : 2, w = Math.ceil(G.w / Q), h = Math.ceil(G.h / Q);
     // Per-tile inputs with a margin, so the field runs on across the chunk's edge exactly as the next chunk computes it.
     const road = (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && map.dirt[y * MAP + x], joins = (x, y) => {      // a road that stops just short of the town goes on until the stones begin
       if (E.paved(x, y)) return [1, 2, 3, 4].some(d => road(x + d, y) || road(x - d, y) || road(x, y + d) || road(x, y - d));
@@ -121,8 +121,10 @@
     const soft = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 0, k = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = clamp(i + dx, 0, N - 1), Y = clamp(j + dy, 0, N - 1), w = dx && dy ? .7 : dx || dy ? 1 : 1.5; t += dirt[Y * N + X] * w; k += w; } soft[j * N + i] = t / k; }
     if (low.width !== w || low.height !== h) { low.width = mask.width = w; low.height = mask.height = h; }
     const near = E.fringe ? new Float32Array(N * N) : null; if (near) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let t = 99; for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) { const x = G.x0 + i - M + dx, y = G.y0 + j - M + dy, z = dx * dx + dy * dy; if (z < t && x >= 0 && y >= 0 && x < MAP && y < MAP && map.floor[y * MAP + x]) t = z; } near[j * N + i] = Math.max(0, 1 - Math.sqrt(t) / 5.5); }
-    const img = lowG.createImageData(w, h), D = img.data, grassM = maskG.createImageData(w, h), dirtM = maskG.createImageData(w, h), sandM = maskG.createImageData(w, h);
-    const info = new Float32Array(w * h * 2);                       // path weight and shore distance, read again when tufts are planted
+    // The working buffers belong to the bench and are used again: about 2 MB for every chunk, thrown away, made slow machines run out of memory.
+    if (B.w !== w || B.h !== h) { B.w = w; B.h = h; B.data = [0, 1, 2, 3, 4].map(() => new ImageData(w, h)); B.info = new Float32Array(w * h * 2); } else { for (const d of B.data) d.data.fill(0); B.info.fill(0); }
+    const [img, grassM, dirtM, sandM, spareM] = B.data, D = img.data;
+    const info = B.info;                       // path weight and shore distance, read again when tufts are planted
     // The slow noises change little from pixel to pixel: every fourth sample is computed, the ones between are mixed.
     const K = 4, cw = (w / K | 0) + 2, chh = (h / K | 0) + 2, soft4 = new Float32Array(cw * chh * 3); for (let j = 0; j < chh; j++) for (let i = 0; i < cw; i++) { const X = (i * K + .5) * Q + G.ox, Y = (j * K + .5) * Q + G.oy, wx = X / TW + Y / TH, wy = Y / TH - X / TW, u = wx - G.x0, v = wy - G.y0; if (u < -2 || v < -2 || u > CH + 2 || v > CH + 2) continue; const o = (j * cw + i) * 3; soft4[o] = noise(wx * .17, wy * .17); soft4[o + 1] = noise(wx * .46 + 9, wy * .46 + 4); soft4[o + 2] = (noise(wx * .045 + 1, wy * .045) - .5) * 1.5 + (noise(wx * .19 + 5, wy * .19 + 2) - .5) * .8; }
     yield;
@@ -164,7 +166,7 @@
       const ox = -(((G.ox % 512) + 512) % 512), oy = -(((G.oy % 512) + 512) % 512); q.setTransform(scale, 0, 0, scale, 0, 0); for (let yy = oy; yy < G.h; yy += 512) for (let xx = ox; xx < G.w; xx += 512) q.drawImage(bc, xx, yy, 512, 512);
       q.globalCompositeOperation = 'destination-in'; q.imageSmoothingEnabled = true; q.drawImage(mask, 0, 0, w * Q, h * Q); g.drawImage(layer, 0, 0, lw / scale, lh / scale); yield;
     }
-    if (E.still && !E.fringe && S.any) { let wet = false; for (let i = 1; i < info.length && !wet; i += 14) wet = info[i] < 1 && img.data[(i - 1) * 2 + 3] > 0; if (wet) for (let i = 0; i < 6; i++) { yield; E.still(g, S, i / 6, 1 / 6); } }
+    if (E.still && !E.fringe && S.any) { for (let b = 0; b < 6; b++) { let l = w, r = -1; for (let y = Math.max(0, Math.floor(h * b / 6) - 2); y < Math.min(h, Math.ceil(h * (b + 1) / 6) + 2); y += 2) for (let x = 0; x < w; x += 3) { const i = y * w + x; if (info[i * 2 + 1] < 1.1 && D[i * 4 + 3]) { if (x < l) l = x; if (x > r) r = x; } } if (r >= 0) { yield; E.still(g, S, b / 6, 1 / 6, Math.max(0, l - 4) * Q, Math.min(w, r + 5) * Q); } } }
     g.restore();
     yield 'base'; E.shoreline = S; yield* plant(g, G, E, { D, info, w, h, Q, LAND });
     // The shade of everything that stands here, once: crowns that overlap do not darken the ground twice, and water keeps most of its light.
@@ -172,7 +174,7 @@
       yield; const k = .5, sw = Math.ceil(G.w * k), sh = Math.ceil(G.h * k); if (layer.width !== sw || layer.height !== sh) { layer.width = sw; layer.height = sh; }
       const q = layerG; q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, sw, sh); q.setTransform(k, 0, 0, k, 0, 0); const n = yield* E.shade(q, G);
       if (n) {
-        if (E.still && S.any) { const m = maskG.createImageData(w, h); let any = false; for (let i = 0; i < w * h; i++) if (info[i * 2 + 1] < 0 && D[i * 4 + 3]) { m.data[i * 4 + 3] = 210; any = true; } if (any) { maskG.putImageData(m, 0, 0); q.globalCompositeOperation = 'destination-out'; q.drawImage(mask, 0, 0, w * Q, h * Q); } }
+        if (E.still && S.any) { const m = spareM; let any = false; for (let i = 0; i < w * h; i++) if (info[i * 2 + 1] < 0 && D[i * 4 + 3]) { m.data[i * 4 + 3] = 210; any = true; } if (any) { maskG.putImageData(m, 0, 0); q.globalCompositeOperation = 'destination-out'; q.drawImage(mask, 0, 0, w * Q, h * Q); } }
         q.globalCompositeOperation = 'source-in'; q.fillStyle = '#12242c'; q.fillRect(0, 0, G.w, G.h);
         g.save(); g.beginPath(); { const A = P(G.x0, G.y0), B2 = P(x1, G.y0), C = P(x1, y1), F = P(G.x0, y1); g.moveTo(A[0], A[1] - e); g.lineTo(B2[0] + e * 2, B2[1]); g.lineTo(C[0], C[1] + e); g.lineTo(F[0] - e * 2, F[1]); g.closePath(); g.clip(); } g.globalAlpha = .32; g.imageSmoothingEnabled = true; g.drawImage(layer, 0, 0, sw / k, sh / k); g.restore();
       }
