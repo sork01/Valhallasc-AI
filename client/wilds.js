@@ -210,7 +210,15 @@
   function dressed(g, F, col) {      // one dressed block: its own tone, a bright upper arris, a dark lower one
     col = hexOf(col); const rnd = rngf(seed(F)), t = rnd(), Q = quad(F, .012, .02, .988, .98); poly(g, quad(F, 0, 0, 1, 1), mix(col, '#3a362f', .5)); poly(g, Q, mix(col, t < .5 ? '#5a5244' : '#fffaf0', Math.abs(t - .5) * .36)); weather(g, Q, { moss: 0, grain: .5, streak: .2 }); line(g, [Q[3], Q[0], Q[1]], 'rgba(255,252,236,.42)', 1.2); line(g, [Q[1], Q[2], Q[3]], 'rgba(40,34,30,.36)', 1.2);
   }
-  const mat = { face, tiles, plaster, ashlar, boards, beam, cloth, weather, dressed };
+  function thatch(g, F, col, wide = 2.6) {      // water reed laid in courses from the eave up, each bundle combed and cut, bleached towards the ridge, mossed below
+    col = hexOf(col); const rnd = rngf(seed(F)), W = span(F, 0, .5, 1, .5), H = span(F, .5, 0, .5, 1), R = 5; g.save(); clipTo(g, F); g.fillStyle = mix(col, '#3a2a18', .34); g.fill();
+    for (let j = R - 1; j >= 0; j--) { const v0 = j / R, v1 = (j + 1.10) / R, n = Math.round(W / wide) * 3; for (let i = 0; i < n; i++) { const u = rnd(), v = v0 + rnd() * .75 / R, l = (.45 + rnd() * .55) / R, sl = (rnd() - .5) * .016, t = rnd() * .7 + noise(u * 9, j * .8) * .5, c = t > .86 ? mix(col, '#fff0bd', .52) : t > .52 ? mix(col, '#ffe9b0', .16) : t > .26 ? mix(col, '#4a3216', .26) : mix(col, '#2e1f10', .52); line(g, [F(u, v), F(u + sl, Math.min(v1, v + l))], c, .8 + rnd() * .9); } const P = [], Q = []; for (let i = 0; i <= 26; i++) { const e = (rnd() - .5) * .05 / R; P.push(F(i / 26, v1 - .06 / R + e)); Q.push(F(i / 26, v1 + .06 / R + e)); } if (j < R - 1) { line(g, Q, 'rgba(40,24,10,.34)', 3.4); line(g, P, 'rgba(255,236,178,.34)', 1.2); } }
+    for (let i = 0; i < W / 7; i++) { const q = rnd(), p = F(rnd(), 1 - q * q * .5); g.fillStyle = ['rgba(104,120,58,.42)', 'rgba(134,146,78,.36)', 'rgba(78,92,46,.4)'][i % 3]; g.beginPath(); g.ellipse(p[0], p[1], 2 + rnd() * 6, 1.2 + rnd() * 2.6, .3, 0, TAU); g.fill(); } const p = F(.5, 0), q = F(.5, 1), G = g.createLinearGradient(0, p[1], 0, q[1]); G.addColorStop(0, 'rgba(255,240,190,.16)'); G.addColorStop(.7, 'rgba(60,38,14,0)'); G.addColorStop(1, 'rgba(60,38,14,.30)'); poly(g, quad(F, 0, 0, 1, 1), G); g.restore();
+  }
+  function glass(g, P, frame) {      // a small-paned window: sky in the upper lights, the dark room below, a sill that throws a shadow; P runs (u, v) with v downwards
+    const q = P(0, 0), w = P(1, 1), G = g.createLinearGradient(q[0], q[1], w[0], w[1]); G.addColorStop(0, '#9fc0c9'); G.addColorStop(.36, '#5b808f'); G.addColorStop(.40, '#3c5968'); G.addColorStop(1, '#283d49'); poly(g, quad(P, -.16, -.12, 1.16, 1.12), frame); g.strokeStyle = 'rgba(60,44,34,.8)'; g.lineWidth = 1.2; g.stroke(); poly(g, quad(P, 0, 0, 1, 1), G); g.strokeStyle = 'rgba(30,30,34,.7)'; g.lineWidth = 1; g.stroke(); poly(g, quad(P, 0, 0, .42, .34), 'rgba(236,248,250,.26)'); line(g, [P(.5, 0), P(.5, 1)], frame, 2.2); line(g, [P(0, .5), P(1, .5)], frame, 2); poly(g, quad(P, -.26, 1.10, 1.26, 1.24), mix(hexOf(frame), '#6a5844', .25)); line(g, [P(-.26, 1.28), P(1.26, 1.28)], 'rgba(40,28,22,.35)', 2);
+  }
+  const mat = { thatch, glass, face, tiles, plaster, ashlar, boards, beam, cloth, weather, dressed };
   const cache = new Map();
   // Finished picture: { c, x, y, w, h, shade, glow }
   function get(kind, v) {

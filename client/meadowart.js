@@ -31,7 +31,12 @@
       plinth: ['#b9ad92', '#9c917a', '#877d69'], h: 78, rise: 98, chimney: ['#b5654c', '#984f3c', '#7f4232'] },
   };
 
+  const mats = () => window.Wilds?.mat, along = (F, t0, t1, z0, z1) => mats().face(F(t0, z1), F(t1, z1), F(t1, z0), F(t0, z0));
+  const base = (g, K, ...a) => (mats() && K.block || City.kit.block || K.prism)(g, ...a);
+  // One wall in its material, a rectangle up to the top of its gable; the caller has already clipped to the wall's outline.
+  function wall(g, F, half, top, kind, col) { const M = mats(), Q = along(F, -half, half, 8, top); if (kind === 'stone') M.ashlar(g, Q, col, 12.5, 21); else if (kind === 'boards') M.boards(g, Q, col, Math.round((top - 8) / 9)); else M.plaster(g, Q, col); }
   function windowAt(g, K, F, t, z0, z1, half, S, o, shutters) {
+    if (mats()) { mats().glass(g, along(F, t - half, t + half, z0, z1), S.trim); if (shutters) for (const e of [-1, 1]) { const a = t + e * (half + .1), b = t + e * (half + .42); mats().boards(g, along(F, Math.min(a, b), Math.max(a, b), z0 - 3, z1 + 3), shutters, 3, true); for (const z of [z0 + 4, z1 - 4]) K.line(g, [F(a, z), F(b, z)], 'rgba(24,20,20,.6)', 2); } return; }
     K.poly(g, quad(F, t - half - .07, t + half + .07, z0 - 5, z1 + 5), S.trim, '#5a4a3c', 2);
     K.poly(g, quad(F, t - half, t + half, z0, z1), '#56798a', null);
     K.poly(g, quad(F, t - half, t - half * .1, z1 - 6, z1 - 14), 'rgba(220,240,240,.35)', null);
@@ -43,7 +48,8 @@
     const outline = [F(t - .42, 0), F(t + .42, 0), F(t + .42, top - 8), F(t + .2, top), F(t - .2, top), F(t - .42, top - 8)];
     K.poly(g, arched ? outline : quad(F, t - .42, t + .42, 0, top), col, '#3a2e25', 3);
     K.line(g, [F(t - .48, top + 4), F(t + .48, top + 4)], arched ? '#8f897b' : '#5c4433', 6);
-    for (const k of [-.2, .2]) K.line(g, [F(t + k, 6), F(t + k, top - 10)], 'rgba(0,0,0,.18)', 2);
+    if (mats()) { clipTo(g, arched ? outline : quad(F, t - .42, t + .42, 0, top), () => mats().boards(g, along(F, t - .42, t + .42, 0, top), col, 5, true)); for (const z of [14, 46]) { K.line(g, [F(t - .40, z), F(t + .16, z)], '#25211f', 4); K.line(g, [F(t - .40, z + 1), F(t + .16, z + 1)], '#6f6a66', 1.1); } if (arched) for (let i = 0; i < 7; i++) { const q = Math.PI * (1 - i / 6), [x, y] = F(t + Math.cos(q) * .46, top - 12 + Math.sin(q) * 15); K.ellipse(g, x, y, 5.4, 4.4, i % 2 ? '#a8a192' : '#c0b8a6', '#5e584d'); } }
+    else for (const k of [-.2, .2]) K.line(g, [F(t + k, 6), F(t + k, top - 10)], 'rgba(0,0,0,.18)', 2);
     const [kx, ky] = F(t + .25, 30); K.ellipse(g, kx, ky, 3, 3, '#e6c36f');
   }
 
@@ -56,7 +62,7 @@
     const L = (t, z) => K.iso(t, d / 2, z), R = (t, z) => K.iso(w / 2, t, z);
     const wallCol = o.style === 'fisher' ? S.wall[v] : S.wall;
     K.ellipse(g, 14, 30, 160, 52, 'rgba(32,43,22,.26)');
-    K.prism(g, w + .3, d + .3, 10, ...S.plinth);
+    base(g, K, w + .3, d + .3, 10, ...S.plinth, 0, 10, 24);
     // Walls, with the gable triangle on the gable side.
     const apexL = h + rise * (w / 2) / (rw / 2), apexR = h + rise * (d / 2) / (rd / 2);
     const left = ridgeX ? quad(L, -w / 2, w / 2, 8, h) : [L(-w / 2, 8), L(w / 2, 8), L(w / 2, h), L(0, apexL), L(-w / 2, h)];
@@ -64,6 +70,11 @@
     for (const [pts, F, half, col] of [[left, L, w / 2, wallCol[0]], [right, R, d / 2, wallCol[1]]]) {
       K.poly(g, pts, col, null);
       clipTo(g, pts, () => {
+        if (mats()) {
+          wall(g, F, half, Math.max(h, F === L ? (ridgeX ? h : apexL) : (ridgeX ? apexR : h)), S.course === 'slate' ? 'stone' : S.course === 'pantile' ? 'boards' : 'plaster', col);
+          if (S.course === 'thatch') { const tim = F === L ? S.timber : Wilds.mix(S.timber, '#22150f', .24), M = mats(); for (const z of [12, h * .52, h - 2]) M.beam(g, F(-half, z), F(half, z), 7, tim); for (let t = -half; t <= half + .01; t += half / 2) M.beam(g, F(t, 10), F(t, h), 7, tim); for (const e of [-1, 1]) M.beam(g, F(e * half, h * .52), F(e * half / 2, h), 5, tim); if (F === R === ridgeX) M.beam(g, F(0, h), F(0, 240), 6, tim); }
+          return;
+        }
         if (S.course === 'slate') {          // fieldstone: staggered rounded stones in mortar
           for (let row = 0, z = 10; z < 240; row++, z += 13) for (let t = -half - (row % 2) * .3; t < half; t += .62) {
             const k = row * 31 + Math.round((t + 9) * 10), c = S.stones[Math.floor(seed(k, v + 1) * 4)];
@@ -91,14 +102,15 @@
     if (!ridgeX) windowAt(g, K, L, 0, h + 16, h + 40, .26, S, o, null);   // loft window in the street gable
     else windowAt(g, K, R, 0, h + 14, h + 36, .24, S, o, null);
     // Step in front of the door.
-    g.save(); g.translate(...K.iso(doorT, d / 2 + .28)); K.prism(g, 1.05, .5, 7, ...S.plinth); g.restore();
+    g.save(); g.translate(...K.iso(doorT, d / 2 + .28)); base(g, K, 1.05, .5, 7, ...S.plinth, 0, 7, 30); g.restore();
     // Roof: P(u, s) is the visible plane (u along the ridge 0..1, s from eave 0 to ridge 1), Q the hidden one.
     const P = ridgeX ? (u, s) => K.iso(-rw / 2 + u * rw, rd / 2 * (1 - s), h + rise * s) : (u, s) => K.iso(rw / 2 * (1 - s), -rd / 2 + u * rd, h + rise * s);
     const Q = ridgeX ? (u, s) => K.iso(-rw / 2 + u * rw, -rd / 2 * (1 - s), h + rise * s) : (u, s) => K.iso(-rw / 2 * (1 - s), -rd / 2 + u * rd, h + rise * s);
     const roof = S.roof[v], hidden = [Q(0, 0), Q(1, 0), Q(1, 1), Q(0, 1)], plane = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)];
     K.poly(g, hidden, roof, S.roofLine, 2.5);
     K.poly(g, plane, roof, S.roofLine, 3);
-    clipTo(g, plane, () => {
+    if (mats()) { const M = mats(), lay = (T, c) => { const Q0 = M.face(T(0, 1), T(1, 1), T(1, 0), T(0, 0)); if (S.course === 'thatch') M.thatch(g, Q0, c); else if (S.course === 'slate') M.tiles(g, Q0, c, 10, 13); else M.tiles(g, Q0, c, 12, 9); }; lay(Q, Wilds.mix(roof, '#1e1c2c', .30)); lay(P, roof); }
+    else clipTo(g, plane, () => {
       if (S.course === 'slate') {
         for (let r = 1; r < 9; r++) { const s = r / 9; K.line(g, [P(0, s), P(1, s)], 'rgba(20,28,36,.55)', 1.6);
           for (let c = 0; c < 14; c++) { const u = (c + (r % 2) * .5) / 14; K.line(g, [P(u, s - 1 / 9), P(u, s)], 'rgba(20,28,36,.35)', 1); } }
@@ -111,7 +123,11 @@
         for (let r = 1; r < 4; r++) K.line(g, [P(0, r / 4), P(1, r / 4)], 'rgba(110,80,35,.35)', 2);
       }
     });
-    if (S.course === 'thatch') {             // a rounded eave lip and a patterned ridge roll
+    if (mats() && S.course === 'thatch') {      // the cut ends of the reed: a thick shaggy lip along the eave and up the gable, and a sewn ridge
+      const rnd = i => seed(i, v + 21), fringe = (A, B, n, len, dir) => { for (let i = 0; i < n; i++) { const u = rnd(i * 3 + n), x = A[0] + (B[0] - A[0]) * u, y = A[1] + (B[1] - A[1]) * u; K.line(g, [[x, y - 3], [x + dir[0] * len, y - 3 + dir[1] * len * (.7 + rnd(i * 7) * .6)]], ['#6f5227', '#a37f42', '#d6b468', '#8a6a35'][i % 4], 1.3); } };
+      K.line(g, [Q(1, 0), P(1, 1), P(1, 0)], '#4f3a1c', 11); K.line(g, [Q(1, 0), P(1, 1), P(1, 0)], '#a98646', 8); fringe(P(1, 1), P(1, 0), 90, 7, [.5, 1]); fringe(P(1, 1), Q(1, 0), 70, 7, [.5, 1]); K.line(g, [P(0, 0), P(1, 0)], '#4f3a1c', 9); K.line(g, [P(0, .01), P(1, .01)], '#a07c40', 6); fringe(P(0, 0), P(1, 0), 190, 8, [-.1, 1]);
+      K.line(g, [P(0, .94), P(1, .94)], 'rgba(60,40,16,.5)', 15); const M = mats(); M.thatch(g, M.face(P(0, 1), P(1, 1), P(1, .86), P(0, .86)), Wilds.mix(roof, '#6a4a20', .18), 2); for (const q of [.88, .96]) K.line(g, [P(0, q), P(1, q)], '#6b4c24', 1.8); for (let i = 0; i < 14; i++) K.line(g, [P(i / 14, .88), P((i + .5) / 14, .96), P((i + 1) / 14, .88)], '#6b4c24', 1.5); K.line(g, [P(0, 1), P(1, 1)], '#e0c07a', 3.4);
+    } else if (S.course === 'thatch') {             // a rounded eave lip and a patterned ridge roll
       K.line(g, [P(0, .02), P(1, .02)], '#9b7a40', 9); K.line(g, [P(0, .05), P(1, .05)], '#d9b96f', 3);
       K.line(g, [Q(1, 0), P(1, 1), P(1, 0)], '#8a6a3a', 9); K.line(g, [Q(1, .03), P(1, .97), P(1, .03)], '#d2b36c', 2.5);   // the thick cut edge of the thatch over the gable
       K.line(g, [P(0, .93), P(1, .93)], '#a88446', 10);
@@ -122,8 +138,8 @@
     }
     // Chimney on the ridge near the far end.
     const [cx, cy] = ridgeX ? [-rw / 2 + .3 * rw, -.15] : [-.15, -rd / 2 + .28 * rd];
-    g.save(); g.translate(...K.iso(cx, cy, h + rise - 14)); K.prism(g, .55, .55, 48, ...S.chimney);
-    K.prism(g, .7, .7, 7, ...S.chimney, 48); g.restore();
+    g.save(); g.translate(...K.iso(cx, cy, h + rise - 14)); base(g, K, .55, .55, 48, ...S.chimney, 0, 6, 10);
+    base(g, K, .7, .7, 7, ...S.chimney, 48, 7, 14); if (mats()) K.ellipse(g, 0, -56, 9, 4.500, '#1e1918'); g.restore();
     // Each hamlet's yard things.
     if (o.style === 'fisher') {
       const net = quad(R, -d / 2 + .3, -d / 2 + 1.6, 18, 64);
@@ -145,6 +161,7 @@
     } else {
       for (let i = 0; i < 22; i++) {           // a rose climbing the street wall beside the door
         const t = doorT + (doorT > 0 ? -.75 : .75) + (seed(i, v) - .5) * .45, z = 10 + seed(i + 50, v) * 70, [x, y] = L(t, z);
+        if (mats()) { for (let k = 0; k < 9; k++) { const a = seed(i * 9 + k, v + 3) * 6.283, q = seed(i * 9 + k, v + 8) * 8, X = x + Math.cos(a) * q, Y = y + Math.sin(a) * q * .8; g.fillStyle = ['#33552c', '#4b7336', '#6b9446', '#92b45c'][k & 3]; g.beginPath(); g.ellipse(X, Y, 3.1, 1.7, a, 0, 6.283); g.fill(); } if (i % 3 === 0) { K.ellipse(g, x + 1, y - 2, 3.4, 3.1, '#c65a72'); K.ellipse(g, x + .3, y - 2.8, 2, 1.7, '#f2a7b4'); } continue; }
         K.ellipse(g, x, y, 6, 5, i % 2 ? '#5f8a3e' : '#6f9b48'); if (i % 3 === 0) K.ellipse(g, x + 1, y - 2, 3, 3, '#e07a8c');
       }
       g.save(); g.translate(...K.iso(doorT + (doorT > 0 ? .95 : -.95), d / 2 + .45)); K.prism(g, .55, .4, 14, '#c49a5a', '#9e7a44', '#7f6236');
@@ -157,12 +174,13 @@
     const w = o.width || 6, d = o.depth || 4, h1 = 62, h = 132, rise = 86, rw = w + .7, rd = d + .8;
     const L = (t, z) => K.iso(t, d / 2, z), R = (t, z) => K.iso(w / 2, t, z);
     K.ellipse(g, 16, 30, 185, 58, 'rgba(28,43,21,.24)');
-    K.prism(g, w + .3, d + .3, 10, '#9a9486', '#8a8477', '#7a756a');
+    base(g, K, w + .3, d + .3, 10, '#9a9486', '#8a8477', '#7a756a', 0, 10, 24);
     const apex = h + rise * (d / 2) / (rd / 2);
     const left = quad(L, -w / 2, w / 2, 8, h), right = [R(-d / 2, 8), R(d / 2, 8), R(d / 2, h), R(0, apex), R(-d / 2, h)];
     for (const [pts, F, half, stone, board] of [[left, L, w / 2, '#bdb6a5', '#d9c7a2'], [right, R, d / 2, '#a8a190', '#c2b08c']]) {
       K.poly(g, pts, board, null);
       clipTo(g, pts, () => {
+        if (mats()) { wall(g, F, half, F === L ? h : apex, 'boards', board); mats().ashlar(g, along(F, -half, half, 8, h1), stone, 12.5, 21); mats().beam(g, F(-half, h1 + 2), F(half, h1 + 2), 8, '#6e4c35'); return; }
         K.poly(g, quad(F, -half, half, 8, h1), stone, null);
         for (let row = 0, z = 10; z < h1; row++, z += 13) for (let t = -half - (row % 2) * .3; t < half; t += .62)
           K.poly(g, quad(F, t + .04, t + .58, z + 1, z + 12), ['#c9c2b0', '#b3ad9c', '#d3cbb7', '#a9a393'][Math.floor(seed(row * 17 + Math.round((t + 9) * 10), 3) * 4)], '#857e70', 1.2);
@@ -183,12 +201,13 @@
     const P = (u, s) => K.iso(-rw / 2 + u * rw, rd / 2 * (1 - s), h + rise * s), Q = (u, s) => K.iso(-rw / 2 + u * rw, -rd / 2 * (1 - s), h + rise * s);
     K.poly(g, [Q(0, 0), Q(1, 0), Q(1, 1), Q(0, 1)], '#a66342', '#5e3328', 2.5);
     const plane = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)]; K.poly(g, plane, '#a66342', '#5e3328', 3);
-    clipTo(g, plane, () => { for (let c = 0; c <= 20; c++) { const u = c / 20; K.line(g, [P(u, 0), P(u, 1)], 'rgba(255,210,170,.30)', 3); }
+    if (mats()) { const M = mats(); M.tiles(g, M.face(Q(0, 1), Q(1, 1), Q(1, 0), Q(0, 0)), '#6b3f34', 12, 10); M.tiles(g, M.face(P(0, 1), P(1, 1), P(1, 0), P(0, 0)), '#a66342', 12, 10); }
+    else clipTo(g, plane, () => { for (let c = 0; c <= 20; c++) { const u = c / 20; K.line(g, [P(u, 0), P(u, 1)], 'rgba(255,210,170,.30)', 3); }
       for (let r = 1; r < 8; r++) K.line(g, [P(0, r / 8), P(1, r / 8)], 'rgba(60,20,10,.3)', 1.2); });
     K.line(g, [P(0, 1), P(1, 1)], '#7e3a2a', 6); K.line(g, [P(1, 0), P(1, 1)], '#5e3328', 4);
     // The race and the wheel: W(x, a, r) is a point of the wheel in the plane x = w/2 + x.
     const W = (x, a, r) => K.iso(w / 2 + x, Math.cos(a) * r, 56 + Math.sin(a) * r * 49);
-    K.poly(g, [K.iso(w / 2 + .05, -d / 2 - .4, 0), K.iso(w / 2 + 1.05, -d / 2 - .4, 0), K.iso(w / 2 + 1.05, d / 2 + .6, 0), K.iso(w / 2 + .05, d / 2 + .6, 0)], '#5f9fb8', '#6b5a44', 3);
+    K.poly(g, [K.iso(w / 2 + .05, -d / 2 - .4, 0), K.iso(w / 2 + 1.05, -d / 2 - .4, 0), K.iso(w / 2 + 1.05, d / 2 + .6, 0), K.iso(w / 2 + .05, d / 2 + .6, 0)], mats() ? '#4d8596' : '#5f9fb8', '#6b5a44', 3); if (mats()) for (let i = 0; i < 26; i++) { const x = w / 2 + .15 + seed(i, 4) * .8, y = -d / 2 - .3 + seed(i, 6) * (d + .8); K.line(g, [K.iso(x, y, 0), K.iso(x, y + .22 + seed(i, 9) * .3, 0)], i % 3 ? 'rgba(214,240,244,.45)' : 'rgba(24,60,74,.45)', 1.4); }
     K.line(g, [K.iso(w / 2 + .55, -d / 2 - .3, 1), K.iso(w / 2 + .55, d / 2 + .5, 1)], 'rgba(235,250,255,.6)', 2);
     const ring = (x, r) => Array.from({ length: 33 }, (_, i) => W(x, i / 32 * Math.PI * 2, r));
     K.line(g, ring(.25, 1.32), '#4c3a26', 7);

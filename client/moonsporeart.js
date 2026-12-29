@@ -50,20 +50,22 @@
     const K=City.kit,{iso,poly,prism,wallPlane}=K,w=o.width||4.5,d=o.depth||3.5,z0=8,zt=z0+P.h;
     const fill=(x,y,rx,ry,c)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,6.2832);g.fillStyle=c;g.fill();};
     fill(0,6,(w+d)*25,(w+d)*10,'rgba(5,16,30,.38)');
-    prism(g,w+.3,d+.3,z0,...P.base);
-    prism(g,w,d,P.h,...P.wall,z0);
+    const M=window.Wilds?.mat,lay=M&&K.block||prism;lay(g,w+.3,d+.3,z0,...P.base,0,8,24);
+    lay(g,w,d,P.h,...P.wall,z0,12.5,24);
     const onWall=(side,fn)=>{g.save();wallPlane(g,...(side==='y'?iso(0,d/2+.02,z0):iso(w/2+.02,0,z0)),side);fn();g.restore();};
+    const pane=x=>{const y=-P.h*.58;if(!M)return fill(x,y,12,15,P.glow);Wilds.pool(g,x,y,30,32,'216,245,184',.45);fill(x,y,15,18,'#a9c4b0');fill(x,y,13,16,'#48645d');const q=g.createRadialGradient(x,y,1,x,y,14);q.addColorStop(0,'#fbffe6');q.addColorStop(.5,P.glow);q.addColorStop(1,'#8fc488');fill(x,y,11.5,14.5,q);K.line(g,[[x,y-14],[x,y+14]],'#48645d',2);K.line(g,[[x-11,y],[x+11,y]],'#48645d',2);};
     onWall('y',()=>{
-      poly(g,[[-24,0],[-24,-P.h*.74],[24,-P.h*.74],[24,0]],P.door,P.trim,3);
-      for(const x of [-w*13,w*13]){fill(x,-P.h*.58,12,15,P.glow);}
+      poly(g,[[-24,0],[-24,-P.h*.74],[24,-P.h*.74],[24,0]],P.door,P.trim,3);if(M){M.boards(g,M.face([-22,-P.h*.72],[22,-P.h*.72],[22,0],[-22,0]),'#3c5a5c',6,true);M.beam(g,[-29,-P.h*.76],[29,-P.h*.76],7,'#8fae9c');for(const x of [-26,26])M.beam(g,[x,0],[x,-P.h*.76],6,'#7a998a');for(const y of [-P.h*.18,-P.h*.56])K.line(g,[[-20,y],[8,y]],'#1c2c2e',3.4);K.ellipse(g,14,-P.h*.36,2.6,2.6,'#d8f5b8');}
+      for(const x of [-w*13,w*13])pane(x);
     });
-    onWall('x',()=>fill(0,-P.h*.58,12,15,P.glow));
+    onWall('x',()=>pane(0));
     const rw=w+.7,rd=d+.7,rise=P.rise;
     const a=iso(-rw/2,-rd/2,zt),b=iso(rw/2,-rd/2,zt),c=iso(rw/2,rd/2,zt),e=iso(-rw/2,rd/2,zt),r0=iso(-rw/2,0,zt+rise),r1=iso(rw/2,0,zt+rise);
     poly(g,[a,b,r1,r0],P.roof,P.line,3);
     poly(g,[b,c,r1],P.gable,P.line,3);
     poly(g,[r0,r1,c,e],P.roof,P.line,3);
-    for(let row=1;row<6;row++){const t=row/6;K.line(g,[iso(-rw/2,rd/2*t,zt+rise*(1-t)),iso(rw/2,rd/2*t,zt+rise*(1-t))],P.course,1.6);}
+    if(M){M.tiles(g,M.face(r0,r1,b,a),Wilds.mix(P.roof,'#14242a',.35),11,13);M.ashlar(g,M.face(r1,r1,b,c),P.gable,12,20);M.beam(g,c,r1,7,'#5f7f74');M.beam(g,b,r1,6,'#49655e');M.tiles(g,M.face(r0,r1,c,e),P.roof,11,13);const Q=M.face(r0,r1,c,e);for(let i=0;i<70;i++){const u=Math.sin(i*12.9)*.5+.5,q=Math.sin(i*7.7)*.5+.5,p=Q(u,1-q*q*.6);fill(p[0],p[1],2+i%4,1.4+i%3*.6,i%5?'rgba(122,164,120,.34)':'rgba(196,246,196,.5)');}}
+    else for(let row=1;row<6;row++){const t=row/6;K.line(g,[iso(-rw/2,rd/2*t,zt+rise*(1-t)),iso(rw/2,rd/2*t,zt+rise*(1-t))],P.course,1.6);}
     K.line(g,[r0,r1],P.ridge||P.line,5);
     return {top:iso(0,0,zt+rise)};
   };

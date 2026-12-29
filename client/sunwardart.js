@@ -94,7 +94,26 @@
 
   // The Elder Hollow's door, drawn isometric (owner rule: gates are never a flat front elevation): a stepped stone plinth, two split oak trunks standing on the long sides of the footprint
   // (o.width x o.depth, the door on the +y wall) with a root arch between them over a dark stair, a root lintel and a leafy crown.
+  // The same gate grown and weathered: two old oaks whose roots grip the steps, a bough laid across them, their crowns meeting over a stair into the dark.
+  function grownGate(g,K){
+    const {iso}=K,W=Wilds,M=W.mat,B=City.kit.block,rnd=Flora.rngf(19),mixc=W.mix;W.pool(g,10,20,300,86,'18,34,20',.6);
+    for(const [y,w,d,h,z,c]of[[0,9.4,4.4,12,0,['#b3ad90','#908a72','#73705c']],[.3,6.6,3.2,8,12,['#bfb899','#9a947b','#7f7b66']],[.5,4.8,2.4,8,20,['#cbc4a4','#a59e84','#89856e']]]){g.save();g.translate(...iso(0,y));B(g,w,d,h,...c,z,h,32);g.restore();}
+    g.save();g.translate(...iso(0,1.55,12));g.transform(1,.5,0,1,0,0);
+    const arch=(w,t)=>{g.beginPath();g.moveTo(-w,0);g.lineTo(-w,-t*.58);g.quadraticCurveTo(-w*.92,-t*.92,0,-t);g.quadraticCurveTo(w*.92,-t*.92,w,-t*.58);g.lineTo(w,0);g.closePath();};
+    arch(100,258);g.fillStyle='#3d3a2e';g.fill();for(let i=0;i<19;i++){const a=Math.PI*(1-i/18),x=Math.cos(a)*88,y=-146-Math.sin(a)*96;g.save();g.translate(x,y);g.rotate(Math.atan2(Math.sin(a)*96,-Math.cos(a)*88)*-1+Math.PI/2);poly(g,[[-10,-9],[10,-9],[8.5,9],[-8.5,9]],i===9?'#efe3b8':mixc('#cfc6a2',i%2?'#8a846c':'#efe6c6',.3),'#4d493a');g.restore();}
+    for(const s of[-1,1])M.ashlar(g,M.face([s<0?-100:78,-146],[s<0?-78:100,-146],[s<0?-78:100,0],[s<0?-100:78,0]),s<0?'#cfc6a2':'#a8a084',16,22);
+    arch(78,222);const q=g.createLinearGradient(0,-222,0,0);q.addColorStop(0,'#060d0b');q.addColorStop(.55,'#10231c');q.addColorStop(1,'#2c4c38');g.fillStyle=q;g.fill();g.save();arch(78,222);g.clip();W.pool(g,0,-64,70,90,'176,232,140',.38);for(let i=0;i<8;i++){const y=-6-i*12,w=78-i*4.2;poly(g,[[-w,y],[w,y],[w-4,y-7],[-w+4,y-7]],mixc('#b6ab84','#12241c',i/8.5),null);poly(g,[[-w,y],[w,y],[w,y+5],[-w,y+5]],mixc('#6f6a50','#0a1410',i/8.5),null);}for(let i=0;i<16;i++){const x=-74+i*10,l=16+rnd()*46;stroke(g,[[x,-222+Math.abs(x)*.62],[x+(rnd()-.5)*8,-222+Math.abs(x)*.62+l]],i%2?'#4d7a3c':'#79a552',1.6);}g.restore();g.restore();
+    const trunk=(x,y,h,w,lean)=>{const L=[],R=[];for(let i=0;i<=16;i++){const u=i/16,flare=Math.pow(1-u,5)*w*.75,top=Math.pow(u,6)*w*.3,b=w/2*(1.02-u*.20)+flare+top+Math.sin(u*9+x)*3;L.push([x-b+lean*u,y-h*u]);R.push([x+b*.96+lean*u,y-h*u]);}const P=L.concat(R.reverse()),G=g.createLinearGradient(x-w*.7,0,x+w*.7,0);G.addColorStop(0,'#a4835d');G.addColorStop(.30,'#7f6144');G.addColorStop(.62,'#523c2b');G.addColorStop(1,'#33261d');poly(g,P,G,'#241a13');g.save();g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.clip();
+      for(let i=0;i<w*1.7;i++){let X=x+(rnd()-.5)*w*1.5,Y=y-rnd()*h;const S=[[X,Y]];for(let k=0;k<5;k++){X+=(rnd()-.5)*5;Y+=9+rnd()*9;S.push([X,Y]);}const dark=rnd()<.62;stroke(g,S,dark?'rgba(30,19,12,.5)':'rgba(218,184,140,.34)',dark?1.4+rnd()*2.4:1.1);}for(const [kx,ky]of[[-.16,.62],[.2,.38]]){K.ellipse(g,x+kx*w,y-h*ky,8,11,'#2b1e15','#8d6c4c');K.ellipse(g,x+kx*w,y-h*ky,4,6,'#160e09');}M.weather(g,P,{moss:1.6,grain:.12,streak:0});g.restore();
+      for(let k=0;k<6;k++){const s=k%2?1:-1,a=[x+s*w*(.34+k*.05),y-14+k*2],P2=[[...a,20-k*1.8],[a[0]+s*(20+k*7),a[1]+2+k*2,14-k],[a[0]+s*(46+k*12),a[1]+14+k*2,4]];W.ribbon(g,P2,['#2a1d14','#5a4230','#836449','#a98761'],rnd,{edge:.5,hi:.5});}};
+    for(const s of[-1,1]){const [x,y]=iso(s*3.05,.45,12);trunk(x,y,262,92,s*8);}
+    const [lx,ly]=iso(-4.6,.2,270),[hx,hy]=iso(4.6,.2,270);W.ribbon(g,[[lx-14,ly+6,30],[lx+(hx-lx)*.25,ly+(hy-ly)*.25-12,50],[(lx+hx)/2,(ly+hy)/2-16,54],[lx+(hx-lx)*.75,ly+(hy-ly)*.75-8,48],[hx+14,hy+2,28]],['#2a1d14','#5f4632','#8a6a4c','#b08d66'],rnd,{edge:.6,hi:.6});
+    for(let i=0;i<70;i++){const u=rnd(),x=lx+(hx-lx)*u,y=ly+(hy-ly)*u+4;const l=10+rnd()*34;stroke(g,[[x,y],[x+(rnd()-.5)*8,y+l]],i%3?'#4b7638':'#86ad57',1.3);if(i%6===0)K.ellipse(g,x,y+l,2.6,2.4,'#f3e6b0');}
+    for(const [u,sz,v,dy]of[[.5,1.30,1,-44],[.08,1.12,3,-10],[.92,1.16,0,0],[.52,1.0,4,14]]){const p=Flora.flat(Flora.plant('oak',v)),x=lx+(hx-lx)*u,y=ly+(hy-ly)*u-4+dy;g.save();g.translate(x,y);g.scale(sz,sz);g.drawImage(p.c,p.x,p.y,p.w,p.h);g.restore();}
+    for(const x of[-4.2,4.2]){g.save();g.translate(...iso(x,1.6,12));B(g,.46,.46,44,'#b3a37c','#8a7f61','#716750',0,11,16);B(g,.6,.6,5,'#c5b68f','#9a8f70','#80765c',44,5,18);g.restore();const [X,Y]=iso(x,1.6,72);W.pool(g,X,Y,46,46,'255,214,130',.5);const G=g.createRadialGradient(X-3,Y-3,1,X,Y,12);G.addColorStop(0,'#fffdf0');G.addColorStop(.6,'#ffe0a0');G.addColorStop(1,'#c98f3e');K.ellipse(g,X,Y,12,12,G);}
+  }
   City.art.elder_hollow_gate={box:[920,760,460,695],draw(g,o,K){
+    if(window.Wilds&&window.Flora&&City.kit.block)return grownGate(g,City.kit);
     const {iso,prism}=K;
     oval(g,0,17,254,49,'rgba(24,47,24,.38)');
     g.save();g.translate(...iso(0,0));prism(g,9.4,4.4,12,'#b7b08f','#8d8870','#76735f');g.restore();

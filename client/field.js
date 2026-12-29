@@ -860,7 +860,7 @@
   function* landSteps(g, G, ch) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (q, px, py, e) => { q.moveTo(px, py - e); q.lineTo(px + TW / 2 + e * 2, py + TH / 2); q.lineTo(px, py + TH + e); q.lineTo(px - TW / 2 - e * 2, py + TH / 2); q.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
-    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; ch.plain = all && !(hub && cells.some(([x, y]) => x + 1 >= hub.x0 && x <= hub.x1 && y + 1 >= hub.y0 && y <= hub.y1));
+    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; const yards = [hub, ...(zdef.theme === 'ember' || zdef.theme === 'moonspore' ? zdef.camps || [] : [])].filter(Boolean); ch.plain = all && !yards.some(h => cells.some(([x, y]) => x + 1 >= h.x0 && x <= h.x1 && y + 1 >= h.y0 && y <= h.y1));      // yards: the settlements that stand on laid stone
     let E = null, fringe = null; if (cells.some(c => c[5])) {
       g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(g, c[3], c[4], .8); g.clip(); }
       yield* Landscape.steps(g, G, E = { map, MAP, CH, TW, TH, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S, from, part, l, r) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale, from, part, l, r) : null, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), mix: landscaped() ? .28 : 1, shade: landscaped() ? shadeInto : null, paved: (x, y) => { if (zdef.theme === 'city') return false; const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && stoneIn(c, x, y); } }); g.restore();
@@ -871,9 +871,9 @@
       if (map.edge?.[i] && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1))) outsideTile(g, px, py, map.edge[i], x, y, map.tone[i], ((x + y) & 1) ? 1.4 : -1.4, false, map.edgeDist[i]);
     }
     if (stand_in.size) ch.standIn = [...stand_in]; stand_in = before; yield;
-    const setts = zdef.theme !== 'fen' && zdef.theme !== 'city', inTown = (x, y) => !!hub && setts && x + .5 >= hub.x0 && x + .5 <= hub.x1 && y + .5 >= hub.y0 && y + .5 <= hub.y1;
+    const setts = zdef.theme !== 'fen' && zdef.theme !== 'city', inTown = (x, y) => setts && yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1);
     if ((!landscaped() || Landscape.land(zdef.theme).planks) && E) { if (zdef.theme === 'city') Landscape.pave(g, G, { ...E, trees: [] }, cells.filter(c => c[5] && map.dirt[c[2]] === 1).map(c => [c[3], c[4]]), { plaza: { x: -99, y: -99 }, radius: 0 }); renderChunk(0, 0, { g, G, paved: inTown }); }      // this zone's own small things lie on the painted ground
-    const town = hub && setts ? cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && stoneIn(hub, c[0], c[1])) : []; if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => stoneIn(hub, o.x - .5, o.y - .5) && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub);
+    if (setts) for (const hub of yards) { const town = cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && stoneIn(hub, c[0], c[1])); if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => stoneIn(hub, o.x - .5, o.y - .5) && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub); }
     if (!landscaped()) return;
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
     if (map.nbFloor && cells.some(([x, y, i]) => map.nbFloor[i] && ctxs.has(map.nbFloor[i] - 1) && REACH.some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
