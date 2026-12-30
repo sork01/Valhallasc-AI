@@ -24,11 +24,11 @@ const fishers=[map,...map.zones].flatMap(z=>z.npcs||[]).filter(n=>n.id.startsWit
    for(const [id,cell] of Object.entries(meta.at)){
      const item=WORLD_ITEMS.find(i=>i.id===id),host=document.createElement('div');host.innerHTML=Inventory.icon(item);
      const icon=host.querySelector('.item-art');
-     rows.push({id,icon:!!icon,background:icon?.style.backgroundImage,position:icon?.style.backgroundPosition,expected:`${cell[0]/(meta.cols-1)*100}% ${cell[1]/(meta.rows-1)*100}%`});
+     rows.push({id,icon:!!icon,background:icon?.style.backgroundImage,position:icon?.style.backgroundPosition,page:`fishing-icons-${Math.floor((cell[1]*meta.cols+cell[0])/100)}.webp`,expected:(n=>{const rows=Math.ceil(Math.min(100,meta.cols*meta.rows-Math.floor(n/100)*100)/10),k=n%100;return `${k%10/9*100}% ${Math.floor(k/10)/(rows-1)*100}%`;})(cell[1]*meta.cols+cell[0])});
    }
    return rows;
  },meta);
- for(const row of result){assert(row.icon,`${row.id}: uses pixel artwork`);assert(row.background.includes('fishing-icons.png'));const actual=row.position.split(' ').map(parseFloat),expected=row.expected.split(' ').map(parseFloat);assert(actual.every((v,i)=>Math.abs(v-expected[i])<.001),row.id);}
+ for(const row of result){assert(row.icon,`${row.id}: uses its own picture`);assert(row.background.includes(row.page),`${row.id}: ${row.background}`);const actual=row.position.split(' ').map(parseFloat),expected=row.expected.split(' ').map(parseFloat);assert(actual.every((v,i)=>Math.abs(v-expected[i])<.001),row.id);}
  for(const n of fishers)assert.equal(await page.evaluate(n=>NpcArt.styleOf(n),n),'player',`${n.id}: new Fisher source selected`);
  await page.waitForFunction(f=>NpcArt.readyFor(f),fishers);
  const poses=await page.evaluate(fishers=>{

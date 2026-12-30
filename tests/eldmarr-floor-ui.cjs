@@ -1,4 +1,5 @@
-// Eldmarr's actual floor warning must remain visible through his real sprite.
+// Eldmarr's floor warnings lie under every character (owner's rule, 2026-12-30: danger zones are drawn behind characters, never in front).
+// Only the small countdown is drawn over his real sprite.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -32,7 +33,7 @@ const results = [];
       const proof = await page.evaluate(({ lava }) => {
         const fight = BossMech.fights.find(f => f.throne), tele = fight.tele.find(t => t.lava === lava), shape = tele.shapes[0];
         const cv = document.getElementById('fieldcv'), g = cv.getContext('2d'), atlas = Field.cathedralSprites.img.cf_eldmarr;
-        const foreground = BossMech.drawForeground, hud = BossMech.drawHud, drawImage = g.drawImage;
+        const floor = BossMech.drawFloor, foreground = BossMech.drawForeground, hud = BossMech.drawHud, drawImage = g.drawImage;
         const t = performance.now() / 1000, order = [];
         const [sx, sy] = Field._debug.w2s((shape.x0 + shape.x1) / 2, (shape.y0 + shape.y1) / 2);
         let skipBoss = false;
@@ -40,6 +41,8 @@ const results = [];
           if (img === atlas) { order.push('boss'); if (skipBoss) return; }
           return drawImage.call(this, img, ...args);
         };
+        const paint = Figures.draw;      // (figures.js paints the sheet's frame and draws that, so the sheet itself never reaches the canvas)
+        Figures.draw = function (g2, img, ...args) { if (img === atlas) { order.push('boss'); if (skipBoss) return; } return paint.call(this, g2, img, ...args); };
         BossMech.drawHud = () => {};
         const pixels = () => {
           Field._debug.drawFrame(t);
@@ -55,21 +58,25 @@ const results = [];
           BossMech.drawForeground = () => {};
           const covered = pixels(); skipBoss = true; const uncovered = pixels(); skipBoss = false;
           order.length = 0;
+          BossMech.drawFloor = function (...args) { order.push('zone'); return floor.apply(this, args); };
           BossMech.drawForeground = function (...args) { order.push('warning'); return foreground.apply(this, args); };
           const visible = pixels();
           const actorBeforeWarning = order.lastIndexOf('boss') >= 0 && order.lastIndexOf('warning') > order.lastIndexOf('boss');
+          const zoneBeforeActor = order.includes('zone') && order.indexOf('boss') > order.lastIndexOf('zone');
           Prefs.set({ lowGraphics: true });
           const low = pixels(); BossMech.drawForeground = () => {}; const lowCovered = pixels();
           Prefs.set({ lowGraphics: false });
-          return { lava, shape, coveredPixels: changed(covered, uncovered), warningPixels: changed(covered, visible), lowGraphicsPixels: changed(low, lowCovered), actorBeforeWarning, total: tele.total };
+          return { lava, shape, coveredPixels: changed(covered, uncovered), warningPixels: changed(covered, visible), lowGraphicsPixels: changed(low, lowCovered), zoneBeforeActor, actorBeforeWarning, total: tele.total };
         } finally {
-          g.drawImage = drawImage; BossMech.drawForeground = foreground; BossMech.drawHud = hud; Field._debug.drawFrame(t);
+          g.drawImage = drawImage; Figures.draw = paint; BossMech.drawFloor = floor; BossMech.drawForeground = foreground; BossMech.drawHud = hud; Field._debug.drawFrame(t);
         }
       }, { lava });
       check(proof.coveredPixels > 80, 'The real boss covers this floor cell: ' + JSON.stringify(proof));
-      check(proof.actorBeforeWarning, 'The warning is drawn after the boss');
-      check(proof.warningPixels > 150, 'The floor cue remains visible over the boss: ' + JSON.stringify(proof));
-      check(proof.lowGraphicsPixels > 150, 'Low graphics preserves the foreground cue');
+      check(proof.zoneBeforeActor, 'The danger zone is drawn before (behind) the boss');
+      check(proof.actorBeforeWarning, 'The countdown is drawn after the boss');
+      check(proof.warningPixels > 25, 'The countdown is readable over the boss: ' + JSON.stringify(proof));
+      check(proof.warningPixels < 44 * 32 * .6, 'Only the countdown covers the boss, not the zone: ' + JSON.stringify(proof));
+      check(proof.lowGraphicsPixels > 25, 'Low graphics keeps the countdown');
       check(proof.total === 8, 'The authoritative eight-second warning remains unchanged');
       await page.screenshot({ path: path.join(world.runDir, `eldmarr-floor-${viewport.width}-${lava ? 'lava' : 'warning'}.png`) });
       results.push({ viewport, ...proof });

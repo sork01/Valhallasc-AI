@@ -285,7 +285,7 @@
     }
     if (size !== 1) g.restore();
   }
-  function sweep() { stay++;            // called on a zone change: plants no zone has drawn for three changes go
-    for (const [k, p] of cache) if (p.stay < stay - 2) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; cache.delete(k); } for (const [k, p] of stones) if (p.stay < stay - 2) stones.delete(k); }
+  function sweep() { stay++;            // called on a zone change: plants the last two zones have not drawn go
+    for (const [k, p] of cache) if (p.stay < stay - 1) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; cache.delete(k); } for (const [k, p] of stones) if (p.stay < stay - 1) { p.c.width = 1; stones.delete(k); } }
   window.Flora = { trim, work, weather, sprig, isBush: s => !!SPECIES[s]?.bush, warm, drawSprig, stone, drawStone, SPECIES, VARIANTS, plant, shade, flat, draw, wind, sweep, SUNX, SUNY, rngf, canvas, leafAt, get info() { let px = 0; for (const p of cache.values()) for (const q of p.parts) px += q.c.width * q.c.height; return { plants: cache.size, mb: Math.round(px * 4 / 1048576) }; } };
 })();

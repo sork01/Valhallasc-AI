@@ -207,29 +207,10 @@
   }
   function itemIcon(i, emptyKind) {
     const kind = i?.kind || emptyKind;
-    if (i && /^orange_(0[1-9]|[1-4][0-9]|50)$/.test(i.id)) return `<span class="orange-item-art" role="img" aria-hidden="true" data-icon="${i.id}" style="background-image:url(assets/${i.id}.png)"></span>`;
-    const alchemyCell = i && window.ALCHEMY_ART?.at[i.id];
-    if (alchemyCell) {
-      const {cols, rows} = window.ALCHEMY_ART;
-      return `<span class="item-art" aria-hidden="true" style="background-image:url(assets/alchemy.png);background-size:${cols*100}% ${rows*100}%;background-position:${alchemyCell[0]*100/(cols-1)}% ${alchemyCell[1]*100/(rows-1)}%"></span>`;
-    }
-    const smithCell = i && window.BLACKSMITHING_ART?.at[i.id];
-    if (smithCell) {
-      const {cols, rows} = window.BLACKSMITHING_ART;
-      return `<span class="item-art" aria-hidden="true" style="background-image:url(assets/blacksmithing.png);background-size:${cols*100}% ${rows*100}%;background-position:${smithCell[0]*100/(cols-1)}% ${smithCell[1]*100/(rows-1)}%"></span>`;
-    }
-    const fishingCell = i && window.FISHING_ICONS?.at[i.id];
-    if (fishingCell) {
-      const { cols, rows } = FISHING_ICONS;
-      return `<span class="item-art" role="img" aria-hidden="true" data-icon="${i.id}" style="background-image:url(assets/fishing-icons.png);background-size:${cols * 100}% ${rows * 100}%;background-position:${fishingCell[0] / (cols - 1) * 100}% ${fishingCell[1] / (rows - 1) * 100}%"></span>`;
-    }
-    // A recoloured piece (art + tint in the catalog) shows its base piece's icon through the same colour filter the worn art gets.
-    const base = i?.art ? WORLD_ITEMS.find(o => o.kind === i.kind && o.class === i.class && o.variant === i.art) : null;
-    const cell = i?.rarity === 'hierloom' ? null : i && window.ITEM_ICONS?.at[i.id] || (base && window.ITEM_ICONS?.at[base.id]);   // equipment has its own pixel icon (assets/items.png); everything else keeps the glyph
-    if (cell) {
-      const { cols, rows } = ITEM_ICONS, t = i.tint;
-      const tint = t ? `hue-rotate(${t.hue}deg) saturate(${t.saturate}) brightness(${t.brightness}) ` : '';
-      return `<span class="item-art" role="img" aria-hidden="true" data-icon="${i.id}" style="background-size:${cols * 100}% ${rows * 100}%;background-position:${cell[0] / (cols - 1) * 100}% ${cell[1] / (rows - 1) * 100}%${t ? `;filter:${tint}drop-shadow(1px 2px 1px #000b)` : ''}"></span>`;
+    const at = i && Loot.place(i);      // painted pictures (assets/icons); everything without one keeps the glyph
+    if (at) {
+      const t = at.tint, tint = t ? `;filter:hue-rotate(${t.hue}deg) saturate(${t.saturate}) brightness(${t.brightness}) drop-shadow(1px 2px 1px #000b)` : '';
+      return `<span class="${/^orange_/.test(i.id) ? 'orange-item-art' : 'item-art'}" role="img" aria-hidden="true" data-icon="${i.id}" style="background-image:url(${at.url});background-size:1000% ${at.rows * 100}%;background-position:${at.x / 9 * 100}% ${at.rows > 1 ? at.y / (at.rows - 1) * 100 : 0}%${tint}"></span>`;
     }
     if (kind === 'enchant_recipe' || kind === 'enchant_scroll') {
       return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 12h29l-6 35H13z" fill="#e5ca9a" stroke="#482e1b" stroke-width="3"/><path d="M21 21h20M19 28h17M17 35h10" stroke="#97744e" stroke-width="2"/><path d="m43 31 10 8-6 12-9-6-8 6 1-12z" fill="${kind === 'enchant_recipe' ? '#b15148' : '#8160bf'}" stroke="#482e1b" stroke-width="2"/></svg>`;

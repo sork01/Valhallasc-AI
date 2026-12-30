@@ -43,13 +43,7 @@ window.RaidKey = (() => {
     draw(g, c, x, y) {
       const s = states.find(s => s.id === c.id), channel = s?.channel;
       g.save();
-      g.fillStyle = 'rgba(20,14,20,.25)'; g.beginPath(); g.ellipse(x,y,34,11,0,0,Math.PI*2); g.fill();
-      if (channel) {
-        g.shadowColor = c.color; g.shadowBlur = 22; g.strokeStyle = c.color; g.lineWidth = 4;
-        g.beginPath(); g.ellipse(x,y-4,40,17,0,0,Math.PI*2); g.stroke();
-      }
-      if (image.complete && image.naturalWidth) g.drawImage(tint(image,c.color),x-48,y-120);
-      g.shadowBlur = 0;
+      Relics.cross(g, x, y, c.color, !!channel, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : performance.now() / 1000);
       if (channel) {
         g.fillStyle = '#241c26'; g.fillRect(x-42,y-139,84,9);
         g.fillStyle = c.color; g.fillRect(x-40,y-137,80*(1-channel.left/3),5);

@@ -63,6 +63,7 @@ const errors = [];
     const { x, y } = defs[z].spawn;
     await debug({ op: 'teleport', zone: z, x, y });
     await page.waitForFunction(z => Field.zone === z, z, { timeout: 20000 });
+    await page.waitForFunction(() => !Field.arriving, null, { timeout: 20000 });      // the arrival cover lifts when the ground is painted
     await page.waitForTimeout(700 + 350 * near(z).length);      // the neighbours are built one per timer tick
     visited.unshift(z);
   };

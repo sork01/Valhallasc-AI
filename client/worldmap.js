@@ -16,8 +16,8 @@
     const [x,y,w,h] = r.box; LAYOUT[r.zone] = { x,y,w,h,s:Math.max(w,h),polygon:r.polygon };
   }
   for (const city of ATLAS.cities) if (!LAYOUT[city.zone]) LAYOUT[city.zone] = { x:city.at[0]-45,y:city.at[1]-45,w:90,h:90,s:90 };
-  const GROUND = { chained_forge:'#63332e', emberwake:'#49414d', blackhour:'#211b2e', longship:'#123b46', skybridge:'#222e4d', nornroot:'#44374f', meadow: '#3f9b48', ember: '#2b1f22', frost: '#cfe3f0', fen: '#2f4a2c', city: '#5f9b4a', asterion: '#364a72', moonwell:'#153d58', stormglass:'#263b51', sunward:'#5baa49', ribbonwild:'#d98db2', tanglecrown:'#287a5b', worldtree:'#2f9369', lapiserg:'#d3a468', frostwake:'#c8e6f1', cairnspine:'#6b7378', yearwheel:'#a6cf9b', heartwood:'#806244', vault: '#07080e', eye_below: '#102b3d', elder_hollow: '#31492f', thousandfold: '#40264d', rain_crown: '#1c5251', seed_vault: '#415532', sunken_astrolabe: '#254e59', thunderheart_gate: '#273f60', blooming_labyrinth:'#36553f', solar_crucible:'#754530', amber_archive:'#735238', silent_solstice:'#3b5872', wyrd: '#6a5430', sky: '#1a1838', deep: '#0b3550', nacre: '#286776', astral: '#39776f', prismwaste: '#ad887e', orrery: '#37394e', moonspore: '#1c4244', cathedral_left: '#123b38', cathedral_right: '#442c3e', cathedral_main: '#161529' };
-  const DIRT = { chained_forge:'#b4a09c', emberwake:"#b39170", blackhour:'#8d7ca3', longship:'#bf9c71', skybridge:'#8fd8f2', nornroot:'#c4a77f', meadow: '#c9a26a', ember: '#6a5040', frost: '#9fb7cc', fen: '#8a6a40', city: '#b6a98c', asterion: '#9ec6d9', moonwell:'#a8d5cf', stormglass:'#9ebdc1', sunward:'#d8bd83', ribbonwild:'#ffe3a0', tanglecrown:'#b99a62', worldtree:'#bd9662', lapiserg:'#efd59e', frostwake:'#8abfd3', cairnspine:'#b7a07b', yearwheel:'#f0d6a7', heartwood:'#b18a5f', vault: '#3a3f55', eye_below: '#386c78', elder_hollow: '#819965', thousandfold: '#ae779d', rain_crown: '#6aa895', seed_vault: '#b6a676', sunken_astrolabe: '#c0ac79', thunderheart_gate: '#a9cde3', blooming_labyrinth:'#deb4cd', solar_crucible:'#e9bb79', amber_archive:'#eac286', silent_solstice:'#b8d5e8', wyrd: '#b89860', sky: '#f0c8f4', deep: '#c8c29a', nacre: '#addbd3', astral: '#d7bc84', prismwaste: '#ead7a8', orrery: '#ad907b', moonspore: '#a5c4a8', cathedral_left: '#50877c', cathedral_right: '#967086', cathedral_main: '#514568' };
+  const GROUND = { chained_forge:'#63332e', emberwake:'#49414d', blackhour:'#211b2e', longship:'#123b46', skybridge:'#222e4d', nornroot:'#44374f', meadow: '#6a9440', ember: '#6b4a34', frost: '#dce8f2', fen: '#46562f', city: '#6a9440', asterion: '#364a72', moonwell:'#153d58', stormglass:'#263b51', sunward:'#7ba048', ribbonwild:'#d98db2', tanglecrown:'#287a5b', worldtree:'#2f9369', lapiserg:'#d3a468', frostwake:'#c8e6f1', cairnspine:'#6b7378', yearwheel:'#a6cf9b', heartwood:'#806244', vault: '#07080e', eye_below: '#102b3d', elder_hollow: '#31492f', thousandfold: '#40264d', rain_crown: '#1c5251', seed_vault: '#415532', sunken_astrolabe: '#254e59', thunderheart_gate: '#273f60', blooming_labyrinth:'#36553f', solar_crucible:'#754530', amber_archive:'#735238', silent_solstice:'#3b5872', wyrd: '#6a5430', sky: '#34548c', deep: '#0b3550', nacre: '#286776', astral: '#39776f', prismwaste: '#ad887e', orrery: '#37394e', moonspore: '#1c4244', cathedral_left: '#123b38', cathedral_right: '#442c3e', cathedral_main: '#161529' };
+  const DIRT = { chained_forge:'#b4a09c', emberwake:"#b39170", blackhour:'#8d7ca3', longship:'#bf9c71', skybridge:'#8fd8f2', nornroot:'#c4a77f', meadow: '#b48d5e', ember: '#a08468', frost: '#9fb7cc', fen: '#8a6a40', city: '#b6a98c', asterion: '#9ec6d9', moonwell:'#a8d5cf', stormglass:'#9ebdc1', sunward:'#d8bd83', ribbonwild:'#ffe3a0', tanglecrown:'#b99a62', worldtree:'#bd9662', lapiserg:'#efd59e', frostwake:'#8abfd3', cairnspine:'#b7a07b', yearwheel:'#f0d6a7', heartwood:'#b18a5f', vault: '#3a3f55', eye_below: '#386c78', elder_hollow: '#819965', thousandfold: '#ae779d', rain_crown: '#6aa895', seed_vault: '#b6a676', sunken_astrolabe: '#c0ac79', thunderheart_gate: '#a9cde3', blooming_labyrinth:'#deb4cd', solar_crucible:'#e9bb79', amber_archive:'#eac286', silent_solstice:'#b8d5e8', wyrd: '#b89860', sky: '#eac6ee', deep: '#c8c29a', nacre: '#addbd3', astral: '#d7bc84', prismwaste: '#ead7a8', orrery: '#ad907b', moonspore: '#a5c4a8', cathedral_left: '#50877c', cathedral_right: '#967086', cathedral_main: '#514568' };
   const PORTAL = { chained_forge:'#77e5df', emberwake:"#ffbc70", blackhour:'#8aece1', longship:'#79dcc4', skybridge:'#7fe5ff', nornroot:'#edd293', meadow: '#7ae8c8', ember: '#ff8a3a', frost: '#8fd8ff', fen: '#b8e060', city: '#ffd36a', asterion: '#d9e8ff', moonwell:'#f8e8ad', stormglass:'#aaf2f0', sunward:'#f8da90', ribbonwild:'#ff86b9', tanglecrown:'#a6e5ae', worldtree:'#c8f7a7', lapiserg:'#79d5d3', frostwake:'#9af0da', cairnspine:'#f2cb89', yearwheel:'#ffe7a4', heartwood:'#ffe0a1', vault: '#59d9ff', eye_below: '#a3eee5', elder_hollow: '#d7ecaa', thousandfold: '#ffdcb4', rain_crown: '#c2f5db', seed_vault: '#f3df9a', sunken_astrolabe: '#a3e9ed', thunderheart_gate: '#d1eaff', blooming_labyrinth:'#f7c3df', solar_crucible:'#ffe0a0', amber_archive:'#f6d99d', silent_solstice:'#e6f3ff', wyrd: '#e0963a', sky: '#9fc4ff', deep: '#4fe0e8', nacre: '#b0ffe6', astral: '#c4b6ff', prismwaste: '#ffe3ac', orrery: '#f4c981', moonspore: '#c4f4af', cathedral_left: '#64daca', cathedral_right: '#f29cb4', cathedral_main: '#d5b9ff' };
   const BLURB = { chained_forge:'Ten halls descend beneath Asterion to Eldmarr and his nine Wardens. A level-99 raid for ten fighters.', emberwake:'A volcanic road beyond Asterion. Three elites guard the failing chains; Eldmarr speaks behind the sealed Nine-Chain Door.',
     blackhour: 'A level-99 midnight clockwork foundry beneath the Equinox Crossing. Five blue-geared fighters face giant machines for exclusive purple Nullforged equipment.',
@@ -209,7 +209,7 @@
       case 'pearllamp': return '#c8fff0';
       case 'lava': return '#ff6a2a';
       case 'ice': return '#4f93c8';
-      case 'water': return theme === 'sunward' ? '#70bcd4' : wyrd ? '#2f6f9a' : theme === 'frost' ? '#2f77c0' : '#244f5c';
+      case 'water': return theme === 'sunward' ? '#70bcd4' : wyrd ? '#2f6f9a' : theme === 'frost' ? '#2f77c0' : fen ? '#244f5c' : '#3f86a4';
       case 'oak_tree': case 'apple_tree': case 'willow_tree': return '#285d30';
       case 'birch_tree': return '#538547';
       case 'hawthorn_bush': return '#6a9d51';
@@ -291,6 +291,19 @@
   }
   const FEATURE = new Set(['lava', 'ice', 'water', 'thicket']);
   const RADIUS = { crag: 1.3, pine: 1.4, elderash: 3.5, lava: 1.5, water: 1.1, ice: 1.15, thicket: 1.15, tree: 1.4, bush: .8, rock: .9, spire: 1, lamp: .5, flowers: .5 };
+  // What lies past the zone's outline: the sea along a coast, deeper farther out, and the neighbouring lands faint in the dusk.
+  function beyond(g, z, k) {
+    const n = z.size, kind = new Uint8Array(n * n), dist = new Uint16Array(n * n); let front = [];
+    z.shapeFloor.forEach((row, y) => { for (let x = 0; x < n; x++) if (row[x] === '#') { kind[y * n + x] = 1; front.push(y * n + x); } });
+    const edge = (x, y) => { const e = z.shapeEdge?.[y]?.[x]; return !e || e === ' ' ? 0 : e.charCodeAt(0); };
+    for (let d = 1; front.length; d++) { const next = []; for (const i of front) { const x = i % n, y = (i / n) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const a = x + dx, b = y + dy; if (a < 0 || b < 0 || a >= n || b >= n) continue; const j = b * n + a; if (kind[j]) continue; kind[j] = edge(a, b) || (kind[i] === 1 ? 108 : kind[i]); dist[j] = d; next.push(j); } } front = next; }
+    const blend = (p, q, t) => { const v = MapInk.rgb(p), w = MapInk.rgb(q); return `rgb(${v.map((e, i) => Math.round(e + (w[i] - e) * t))})`; }, nb = z.shape?.neighbours || [], NIGHT = '#101c26', memo = new Map();
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const q = kind[y * n + x], d = dist[y * n + x]; if (q === 1) continue; const key = q * 1000 + Math.min(d, 60); let c = memo.get(key);
+      if (!c) { const land = q >= 65 && q <= 90 ? GROUND[zones[nb[q - 65]]?.theme] || '#4a5040' : q === 108 || q === 98 ? '#4a5040' : null; c = land ? blend(land, NIGHT, Math.min(.84, .46 + d / 60)) : d <= 1 ? '#8fc4c0' : d <= 3 ? '#4f97a4' : blend('#2f7288', '#163448', Math.min(1, d / 34)); memo.set(key, c); }
+      g.fillStyle = c; g.fillRect(x * k, y * k, k + .6, k + .6);
+    }
+  }
   function paint(index, px) {
     const showSpirit = !!window.Field?.hero?.dead;
     const key = `${index}:${px}:${showSpirit ? 1 : 0}`; if (cache.has(key)) return cache.get(key);
@@ -300,11 +313,12 @@
     if(z.gmOnly)for(let y=0;y<z.size;y++)for(let x=0;x<z.size;x++){g.fillStyle=GMIsland.ground(x,y,0,false,0);g.fillRect(x*k,y*k,k+.1,k+.1);}
     if(z.theme==='yearwheel'){const half=px/2;for(const [x,y,c] of [[0,0,'#c3dfeb'],[half,0,'#c88055'],[0,half,'#8acb83'],[half,half,'#ecc274']]){g.fillStyle=c;g.fillRect(x,y,half,half);}g.fillStyle='#f5e4b4';g.beginPath();g.arc(half,half,px*.028,0,6.283);g.fill();}
     let seed = 7 + index * 131; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-    for (let n = 0; n < 70; n++) { g.fillStyle = rnd() < .5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.07)'; g.beginPath(); g.arc(rnd() * px, rnd() * px, (4 + rnd() * 9) * k, 0, 6.283); g.fill(); }
+    if (z.theme !== 'sky') for (let n = 0; n < 70; n++) { g.fillStyle = rnd() < .5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.07)'; g.beginPath(); g.arc(rnd() * px, rnd() * px, (4 + rnd() * 9) * k, 0, 6.283); g.fill(); }
+    if (z.groundSpans) { const own = window.Field?.groundPalette?.(z.theme) || []; for (const [y, a, b, q] of z.groundSpans) if (own[q]) { g.fillStyle = own[q]; g.fillRect(a * k, y * k, (b - a + 1) * k + .6, k + .6); } }   // the kinds of ground the zone is made of
     g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = DIRT[z.theme] || '#dac8a0'; g.lineWidth = 2.8 * k;
     for (const p of z.paths || []) { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x * k, y * k) : g.moveTo(x * k, y * k)); g.stroke(); }
     if (z.theme === 'meadow') { const o = z.shape ? z.shape.offset : [0, 0]; g.beginPath(); g.arc((36 + o[0]) * k, (36 + o[1]) * k, 3.5 * k, 0, 6.283); g.fill(); }
-    if (z.shapeFloor) { g.fillStyle = 'rgba(6,10,9,.9)'; z.shapeFloor.forEach((row, y) => { for (let x = 0; x < z.size; x++) if (row[x] !== '#') g.fillRect(x * k, y * k, k + .6, k + .6); }); }
+    if (z.shapeFloor) beyond(g, z, k);
     (z.sky || []).forEach((row, y) => { for (let x = 0; x < z.size; x++) { const c = row[x]; if (c && c !== ' ') { g.fillStyle = c === '=' ? '#f0c8f4' : '#8ad4b8'; g.fillRect(x * k, y * k, k + .6, k + .6); } } });   // floating islands and their bridges
     (z.moonwellFloor || []).forEach((row,y)=>{for(let x=0;x<z.size;x++){const c=row[x];if(c&&c!==' '){g.fillStyle=c==='='?'#f8e8ad':'#a8d5cf';g.fillRect(x*k,y*k,k+.6,k+.6);}}});
     (z.forgeFloor || z.blackhourFloor || z.longshipFloor || []).forEach((row,y)=>{for(let x=0;x<z.size;x++)if(row[x]==='='){g.fillStyle=z.forgeFloor?'#b4a09c':z.blackhourFloor?'#87749b':Math.abs(x+.5-64)<2?'#668c80':'#bf9c71';g.fillRect(x*k,y*k,k+.6,k+.6);}});
@@ -321,12 +335,15 @@
       g.fillRect(t.x0 * k, t.y0 * k, (t.x1 - t.x0) * k, (t.y1 - t.y0) * k);
     }
     const objects = (z.objects || []).filter(o => o.kind !== 'post' && o.kind !== 'void');
-    for (const pass of [0, 1]) for (const o of objects) {
-      if (FEATURE.has(o.kind) !== (pass === 0)) continue;
-      g.fillStyle = z.theme==='yearwheel' ? (o.kind.includes('gate')?'#ffe9a6':o.kind.includes('lodge')?'#e5c3a2':o.kind.includes('pool')?'#75c8d0':['#84bd79','#e7a950','#bf6e45','#b5dce5'][(o.x<200?(o.y<200?3:0):(o.y<200?2:1))]) : objectColour(o, z.theme);
-      if (o.width) { g.fillRect((o.x - o.width / 2) * k, (o.y - o.depth / 2) * k, Math.max(1, o.width * k), Math.max(1, o.depth * k)); continue; }
-      if (o.kind === 'grandfountain' || o.kind === 'fountain' || o.kind === 'meetingstone') { g.fillStyle = o.kind === 'meetingstone' ? '#59d9ff' : '#58a8d8'; g.beginPath(); g.arc(o.x * k, o.y * k, Math.max(2, (o.r || 1) * k), 0, 6.283); g.fill(); continue; }
-      g.beginPath(); g.arc(o.x * k, o.y * k, Math.max(1, (o.kind === 'water' || o.kind === 'ew_lava' ? o.r : RADIUS[o.kind] || .8) * k), 0, 6.283); g.fill();
+    const colourOf = o => z.theme==='yearwheel' ? (o.kind.includes('gate')?'#ffe9a6':o.kind.includes('lodge')?'#e5c3a2':o.kind.includes('pool')?'#75c8d0':['#84bd79','#e7a950','#bf6e45','#b5dce5'][(o.x<200?(o.y<200?3:0):(o.y<200?2:1))]) : objectColour(o, z.theme);
+    const radiusOf = o => (o.kind === 'water' || o.kind === 'ew_lava' ? o.r : RADIUS[o.kind] || .8) * k, fluid = objects.filter(o => (FEATURE.has(o.kind) || o.kind === 'ew_lava') && !o.width);
+    // Water, ice and lava first with their banks, all banks before all surfaces, so pools that touch become one; then the sheet is painted, and what stands on it is drawn on top.
+    for (const o of fluid) { g.fillStyle = MapInk.tone(colourOf(o), o.kind === 'thicket' ? -.3 : /lava/.test(o.kind) ? -.62 : .42); g.beginPath(); g.arc(o.x * k, o.y * k, radiusOf(o) + .5 * k, 0, 6.283); g.fill(); }
+    for (const o of fluid) { g.fillStyle = colourOf(o); g.beginPath(); g.arc(o.x * k, o.y * k, Math.max(1, radiusOf(o)), 0, 6.283); g.fill(); }
+    MapInk.finish(c, k, 7 + index, z.players || z.rooms ? { warp: .28, relief: .7 } : z.gmOnly ? { warp: .4 } : {});
+    for (const o of objects.filter(o => !fluid.includes(o)).sort((a, b) => a.y - b.y)) {
+      const fill = /^(grand)?fountain$/.test(o.kind) ? '#58a8d8' : o.kind === 'meetingstone' ? '#59d9ff' : colourOf(o), r = /fountain|meetingstone/.test(o.kind) ? Math.max(2, (o.r || 1) * k) : Math.max(1, radiusOf(o));
+      MapInk.mark(g, o.kind, o.x * k, o.y * k, o.width ? k : r, fill, o.width ? Math.max(1.4, o.width * k) : 0, o.width ? Math.max(1.4, o.depth * k) : 0);
     }
     if (z.city && z.theme !== 'city' && z.theme !== 'nacre' && z.theme !== 'asterion') for (const t of [z.city, ...(z.camps || [])]) { g.fillStyle = '#ffe9a0'; g.beginPath(); g.arc(t.plaza.x * k, t.plaza.y * k, Math.max(2, 2.4 * k), 0, 6.283); g.fill(); }
     for (const n of (z.npcs||[]).filter(n=>(!n.season||window.Seasonal?.isActive(n.season))&&(showSpirit||n.art!=='spirit_guide'))) { g.fillStyle = '#f5d477'; g.beginPath(); g.arc(n.x * k, n.y * k, Math.max(1, .55 * k), 0, 6.283); g.fill(); }
@@ -733,7 +750,7 @@
   function renderZone(index) {
     if (current !== index) selectedPerson = null;
     const z = zones[index]; current = index;
-    copy($('wm-ground'), paint(index, 768)); highlight = null; drawDots(z);
+    copy($('wm-ground'), paint(index, $('wm-ground').width)); highlight = null; drawDots(z);
     const fg = $('wm-fog').getContext('2d'); fg.clearRect(0, 0, 768, 768); window.Field.fog.paint(fg, 768, 768, index);
     const markers = $('wm-markers'); markers.replaceChildren();
     for (const p of z.portals) {

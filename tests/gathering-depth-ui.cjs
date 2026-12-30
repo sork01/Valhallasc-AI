@@ -53,8 +53,8 @@ let browser;
       setTransform(...args);
     };
     g.drawImage = (image,...args) => {
-      if (image.src?.endsWith('/blacksmithing.png')) window.gatheringFrame?.push(['ore',args[6],args[7]]);
-      if (image.src?.endsWith('/alchemy.png')) window.gatheringFrame?.push(['flowers',args[6],args[7]]);
+      if (/\/blacksmithing-\d+\.webp/.test(image.src)) window.gatheringFrame?.push(['ore',args[6],args[7]]);
+      if (/\/alchemy-\d+\.webp/.test(image.src)) window.gatheringFrame?.push(['flowers',args[6],args[7]]);
       drawImage(image,...args);
     };
     const drawAura = Rebirth.drawAura;

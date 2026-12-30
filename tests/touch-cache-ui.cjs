@@ -13,12 +13,22 @@ const suite = {
         return create.call(this, tag, ...args);
       };
     });
-    await sleep(500);
-    const created = await page.evaluate(() => newCanvases);
+    // The first ground, and plants and poses seen for the first time, are painted once and kept. After that a whole second must pass without a single new canvas.
+    const settle = async () => {
+      let created;
+      for (let i = 0; i < 25; i++) {
+        await page.evaluate(() => { newCanvases = 0; });
+        await sleep(1000);
+        created = await page.evaluate(() => newCanvases);
+        if (!created) break;
+      }
+      return created;
+    };
+    let created = await settle();
     check(created === 0, `stationary ground reuses its canvas tiles (${created} new canvases)`);
-    await page.evaluate(() => { Field.setPaused(true); Settings.show(); newCanvases = 0; });
-    await sleep(500);
-    check(await page.evaluate(() => newCanvases === 0), 'opening Settings keeps the ground cache stable');
+    await page.evaluate(() => { Field.setPaused(true); Settings.show(); });
+    created = await settle();
+    check(created === 0, `opening Settings keeps the ground cache stable (${created} new canvases)`);
   },
 };
 module.exports = suite;

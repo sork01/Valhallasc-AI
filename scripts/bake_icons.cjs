@@ -1,0 +1,60 @@
+// Paints the item icons: every cell of the pixel sheets goes through client/figures.js (the painter that also smooths the figures) and lands in
+// client/assets/icons/<sheet>-<page>.webp, 100 icons a page. Gear gets a picture of its 3D piece instead (gear_icon.js), the first pieces a sculpted one. Things without any pixel picture (gels, fangs, potions, bags, scrolls ...) are sculpted in
+// props3d.js, relics are medallions with their creature's likeness; they make the sheet "small" and its table client/smallicons.js. Run after any change to those sheets or to client/assets/folk3d: node scripts/bake_icons.cjs [sheet …]
+const fs = require('node:fs'), path = require('node:path'), root = path.resolve(__dirname, '..'), A = path.join(root, 'client/assets');
+const { chromium } = require('playwright'); const K = +(process.env.K || 2.5), OUT = process.env.OUT || path.join(A, 'icons');
+const data = f => { const s = fs.readFileSync(path.join(root, 'client', f), 'utf8'); const w = {}; new Function('window', s)(w); return Object.values(w)[0]; };
+const SHEETS = { items: data('itemicons.js'), 'fishing-icons': data('fishingicons.js'), alchemy: data('alchemy-art.js'), blacksmithing: data('blacksmithing-art.js') };
+SHEETS.orange = { size: 64, cols: 10, rows: 5, files: Array.from({ length: 50 }, (_, i) => `orange_${String(i + 1).padStart(2, '0')}.png`) };
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true }); const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), page = await browser.newPage();
+  page.on('pageerror', e => { console.error(e.message); process.exitCode = 1; }); const web = require('node:http').createServer((q, r) => fs.readFile(path.join(root, 'client', decodeURIComponent(q.url.split('?')[0])), (e, b) => { if (q.url === '/') { r.setHeader('content-type', 'text/html'); r.end('<body>'); } else if (e) { r.statusCode = 404; r.end(); } else r.end(b); })).listen(0, '127.0.0.1');
+  await new Promise(r => web.once('listening', r)); await page.goto(`http://127.0.0.1:${web.address().port}/`); for (const f of ['client/items.js', 'client/itemicons.js', 'client/figures.js', 'client/alchemy-art.js', 'client/blacksmithing-art.js', 'client/fishingicons.js', 'client/cathedral.js', 'client/figures3d.js', 'client/folk3d.js', 'client/beasts3d.js', 'scripts/gear_icon.js', 'scripts/props3d.js']) await page.addScriptTag({ path: path.join(root, f) });
+  await page.evaluate(() => { const SLOT = { headgear: 'head', armor: 'armor', gloves: 'gloves', shoulders: 'shoulders', pants: 'pants', necklace: 'necklace', accessory: 'accessory', weapon: 'weapon', cloak: 'cloak' }, any = new Set(['pants', 'necklace', 'accessory', 'cloak']); window.gearAt = new Map(); for (const i of WORLD_ITEMS) { const c = ITEM_ICONS.at[i.id], s = SLOT[i.kind], v = i.art || i.variant; if (c && s && v && c[1] * ITEM_ICONS.cols + c[0] >= 0 && (any.has(s) || i.class)) gearAt.set(c[1] * ITEM_ICONS.cols + c[0], [`${any.has(s) ? 'any' : i.class}_${s}_${v}`, s]); } window.made = [0, 0]; });
+  await page.evaluate(() => { Figures.on = Figures.fine = true; Figures.start?.(); });
+  const want = process.argv.slice(2);
+  for (const [name, art] of Object.entries(SHEETS)) {
+    if (want.length && !want.includes(name)) continue; const files = art.files || [name + '.png']; let bytes = 0;
+    await page.evaluate(async u => { window.src = await Promise.all(u.map(async s => { const i = new Image(); i.src = s; await i.decode(); return i; })); }, files.map(f => 'data:image/png;base64,' + fs.readFileSync(path.join(A, f)).toString('base64')));
+    // The pixel sheets fake a middle tone with a checkerboard of two near colours. Painted, that shows as a weave: mix the two first.
+    await page.evaluate(() => { window.src = src.map(im => { const c = document.createElement('canvas'), w = c.width = im.naturalWidth, h = c.height = im.naturalHeight, g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0);
+      const I = g.getImageData(0, 0, w, h), P = new Uint32Array(I.data.buffer), near = (a, b) => { const d = k => (a >>> k & 255) - (b >>> k & 255); return a >>> 24 > 250 && b >>> 24 > 250 && Math.abs(d(0)) + Math.abs(d(8)) + Math.abs(d(16)) < 150; }, half = (a, b, k) => ((a >>> k & 255) + (b >>> k & 255)) >> 1;
+      for (let r = 0; r < 2; r++) { const O = P.slice(); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, a = O[i], N = [O[i - 1], O[i + 1], O[i - w], O[i + w]], D = [O[i - w - 1], O[i - w + 1], O[i + w - 1], O[i + w + 1]]; for (const b of N) if (b !== a && near(a, b) && N.filter(v => v === b).length >= 3 && D.filter(v => v === a).length >= 2) { P[i] = (half(a, b, 0) | half(a, b, 8) << 8 | half(a, b, 16) << 16 | 255 << 24) >>> 0; break; } } }
+      g.putImageData(I, 0, 0); c.naturalWidth = w; c.naturalHeight = h; return c; }); });
+    const total = art.cols * art.rows, pages = Math.ceil(total / 100), only = process.env.PAGES ? process.env.PAGES.split(',').map(Number) : null;
+    for (let p = 0; p < pages; p++) {
+      if (only && !only.includes(p)) continue;
+      const url = await page.evaluate(async ({ p, art, K, total, name }) => {
+        const S = art.S, ids = {}; for (const [k, v] of Object.entries(art.at || {})) ids[v[1] * art.cols + v[0]] = k; const n = Math.min(100, total - p * 100), c = document.createElement('canvas'); c.width = S * 10; c.height = S * Math.ceil(n / 10); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        // what stands in the ground has its foot on the lower edge of the cell, so the game can plant it there
+        const stand = (g, first, S) => { const t = document.createElement('canvas'); t.width = t.height = S; const q = t.getContext('2d'); if (!GearIcon.paint(q, [Props3D.make(...first)], S)) return false; const D = q.getImageData(0, 0, S, S).data; let y = S - 1; while (y > 0 && !Array.from({ length: S }, (_, x) => D[(y * S + x) * 4 + 3]).some(a => a > 120)) y--; g.drawImage(t, 0, Math.round(S * .97) - y); return true; };
+        for (let i = 0; i < n; i++) { Figures.tick(); const q = p * 100 + i, col = q % art.cols, row = Math.floor(q / art.cols), one = art.files; const im = one ? src[q] : src[0]; g.save(); g.translate(i % 10 * S, Math.floor(i / 10) * S); g.beginPath(); g.rect(0, 0, S, S); g.clip(); const s = im.naturalWidth / (one ? 1 : art.cols), h = im.naturalHeight / (one ? 1 : art.rows); const piece = name === 'items' && gearAt.get(q), first = name === 'items' ? Props3D.FIRST[q] : name === 'orange' ? Props3D.craft('orange_' + String(q + 1).padStart(2, '0')) : ids[q] && Props3D.craft(ids[q], WORLD_ITEMS.find(i => i.id === ids[q])?.name); if (first && /^(vein|patch)_/.test(ids[q] || '') && stand(g, first, S)) { made[0]++; g.restore(); continue; } if (first && GearIcon.paint(g, [Props3D.make(...first)], S) || piece && await GearIcon.draw(g, ...piece, S)) { made[0]++; g.restore(); continue; } made[1]++; const f = Figures.get(im, one ? 0 : col * s, one ? 0 : row * h, s, h, 3); if (f?.c) { const k = S / s; g.drawImage(f.c, f.x * k, f.y * k, f.w * k, f.h * k); } g.restore(); }
+        return c.toDataURL('image/webp', .85);
+      }, { p, art: { size: art.size, cols: art.cols, rows: art.rows, files: !!art.files, S: 48 * K, at: name === 'items' ? null : art.at }, K, total, name });
+      const b = Buffer.from(url.split(',')[1], 'base64'); bytes += b.length; fs.writeFileSync(path.join(OUT, `${name}-${p}.webp`), b);
+    }
+    console.log(name, total, 'cells', pages, 'pages', Math.round(bytes / 1024), 'KB');
+  }
+  if (!want.length || want.includes('small')) {
+    const w = fs.readFileSync(path.join(root, 'client/worldmap.js'), 'utf8'), k = w.slice(w.indexOf('const KINDS = {') + 14), kinds = new Function('return ' + k.slice(0, k.indexOf('\n  };') + 4))();
+    const { total, at, left } = await page.evaluate(kinds => { const by = {}; for (const [k, v] of Object.entries(kinds)) by[v[0]] = [k, v[2]]; for (const e of CATHEDRAL_ENEMIES) by[e.name] ??= [e.kind, e.color];
+      const SLOT = { headgear: 'head', weapon: 'weapon', armor: 'armor', gloves: 'gloves', shoulders: 'shoulders', pants: 'pants', necklace: 'necklace', accessory: 'accessory', cloak: 'cloak' }, any = new Set(['pants', 'necklace', 'accessory', 'cloak']), cells = window.small = [], seen = new Map(), at = {}, left = [];
+      for (const i of WORLD_ITEMS) { if (i.rarity !== 'hierloom' && [ITEM_ICONS, ALCHEMY_ART, BLACKSMITHING_ART, FISHING_ICONS].some(a => a.at[i.id]) || /^orange_\d\d$/.test(i.id) || i.rarity !== 'hierloom' && i.art) continue;
+        const r = i.kind === 'material' && /^(.*) (Relic|Fragment)( \(|$)/.exec(i.name), e = r && (by[r[1]] || by['The ' + r[1]] || by[r[1].replace(/^The /, '')]), s = i.rarity === 'hierloom' ? null : SLOT[i.kind], v = i.art || i.variant, l = e ? ['relic', ...e, r[2] === 'Relic' ? '#d9a840' : '#aeb8c4'] : s ? ['gear', `${any.has(s) ? 'any' : i.class}_${s}_${v}`, s] : Props3D.look(i); if (!l) { left.push(i.id); continue; }
+        const key = JSON.stringify(l); if (!seen.has(key)) { seen.set(key, cells.length); cells.push(l); } const q = seen.get(key); at[i.id] = [q % 10, Math.floor(q / 10)]; } return { total: cells.length, at, left }; }, kinds); let bytes = 0;
+    for (let p = 0; p < Math.ceil(total / 100); p++) {
+      const { url, bad } = await page.evaluate(async ({ p, S }) => { const L = small.slice(p * 100, p * 100 + 100), c = document.createElement('canvas'), bad = []; c.width = S * 10; c.height = S * Math.ceil(L.length / 10); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; Figures3D.set(true);
+        for (let i = 0; i < L.length; i++) { const l = L[i]; g.save(); g.translate(i % 10 * S, Math.floor(i / 10) * S); g.beginPath(); g.rect(0, 0, S, S); g.clip(); let ok = true;
+          if (l[0] === 'gear') ok = await GearIcon.draw(g, l[1], l[2], S);
+          else if (l[0] === 'relic') { GearIcon.paint(g, [Props3D.make('medal', l[3], l[2])], S); const R = S * .372; g.save(); g.beginPath(); g.arc(S / 2, S / 2, R, 0, 7); g.clip(); const b = R * 2.12, one = document.createElement('canvas'); one.width = one.height = Math.round(b * 2); const h = one.getContext('2d'); h.imageSmoothingQuality = 'high'; ok = false; for (let q = 0; q < 1500 && !ok; q++) { ok = !!Figures3D.face(h, l[1], {}, l[1], one.width); if (!ok) { if (!Figures3D.coming(l[1], l[1])) break; await new Promise(r => setTimeout(r, 10)); } }
+            g.drawImage(one, S / 2 - b / 2, S / 2 - b / 2, b, b); const G = g.createRadialGradient(S / 2 + R * .12, S / 2 + R * .15, R * .72, S / 2, S / 2, R); G.addColorStop(0, 'rgba(14,8,18,0)'); G.addColorStop(1, 'rgba(14,8,18,.55)'); g.fillStyle = G; g.fillRect(0, 0, S, S); g.restore(); }
+          else ok = GearIcon.paint(g, [Props3D.make(...l)], S);
+          if (!ok) bad.push(l.join(' ')); g.restore(); } return { url: c.toDataURL('image/webp', .85), bad }; }, { p, S: 48 * K });
+      if (bad.length) { console.error('no picture:', bad.join('; ')); process.exitCode = 1; } const b = Buffer.from(url.split(',')[1], 'base64'); bytes += b.length; fs.writeFileSync(path.join(OUT, `small-${p}.webp`), b);
+    }
+    if (!process.env.OUT) fs.writeFileSync(path.join(root, 'client/smallicons.js'), `// Written by scripts/bake_icons.cjs: where each small thing's picture is in assets/icons/small-<page>.webp.\nwindow.SMALL_ICONS = ${JSON.stringify({ size: 48, cols: 10, rows: Math.ceil(total / 10), at })};\n`); console.log('small', total, 'cells', Math.round(bytes / 1024), 'KB; without a picture:', left.join(', ') || 'none');
+  }
+  console.log('from the 3D gear, painted:', await page.evaluate(() => made.join(', ')));
+  await browser.close(); web.close();
+  if (!process.env.OUT) { const h = require('node:crypto').createHash('sha1'); for (const f of fs.readdirSync(OUT).sort()) h.update(f).update(fs.readFileSync(path.join(OUT, f))); const js = path.join(root, 'client/loot.js'); fs.writeFileSync(js, fs.readFileSync(js, 'utf8').replace(/const ART = '[^']*'/, `const ART = '${h.digest('hex').slice(0, 10)}'`)); }
+})();

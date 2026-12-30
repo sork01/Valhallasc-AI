@@ -50,13 +50,13 @@ async function reloadGuest(world) {
     // A piece with its own atlas icon (e.g. the Nornroot set's bespoke "fatewoven" art) needs no tint or base; a piece
     // without one must be a tinted recolour of a base piece that has an icon.
     const badRecolour = recoloured.filter(i => !at0[i.id] && !(i.tint && WORLD_ITEMS.some(o => o.kind === i.kind && o.class === i.class && o.variant === i.art && at0[o.id]))).map(i => i.id);
-    const img = new Image(); img.src = 'assets/items.png'; await img.decode();
-    const { size, at } = ITEM_ICONS, seen = new Map(), missing = [], blank = [];
+    const pages = new Map(); for (const i of gear) { const p = Loot.place(i); if (p && !pages.has(p.url)) { const img = new Image(); img.src = p.url; await img.decode(); pages.set(p.url, img); } }      // the painted pages (scripts/bake_icons.cjs)
+    const { size } = ITEM_ICONS, at = ITEM_ICONS.at, seen = new Map(), missing = [], blank = [];
     const c = document.createElement('canvas'); c.width = size; c.height = size; const g = c.getContext('2d', { willReadFrequently: true });
     for (const i of gear) {
       const cell = at[i.id]; if (!cell) { missing.push(i.id); continue; }
       g.clearRect(0, 0, size, size);
-      g.drawImage(img, cell[0] * size, cell[1] * size, size, size, 0, 0, size, size);
+      const p = Loot.place(i), img = pages.get(p.url), w = img.naturalWidth / 10, h = img.naturalHeight / p.rows; g.drawImage(img, p.x * w, p.y * h, w, h, 0, 0, size, size);
       const px = g.getImageData(0, 0, size, size).data;
       let opaque = 0; for (let k = 3; k < px.length; k += 4) opaque += px[k] > 0;
       if (opaque < 150) blank.push(i.id);
@@ -65,7 +65,7 @@ async function reloadGuest(world) {
       const list = seen.get(key);
       if (list) list.push(i.id); else seen.set(key, [i.id]);
     }
-    c.width = c.height = 0; img.src = '';
+    c.width = c.height = 0; pages.clear();
     return { gear: gear.length, recoloured: recoloured.length, badRecolour, missing, blank, twins: [...seen.values()].filter(v => v.length > 1) };
   });
   // Known art gap (lookinto.md, 2026-11-15): the Hierloom ring, necklace and cloak (Beta 1.25.0 / 1.55.0 raid gear) have no
@@ -75,7 +75,7 @@ async function reloadGuest(world) {
   check(icons.gear >= 50 && unexpectedMissing.length === 0, `Every original equipment item has an icon outside the known gaps (missing: ${icons.missing})`);
   check(icons.recoloured >= 400 && icons.badRecolour.length === 0, `Every recoloured piece has a tint and a base piece with an icon (${icons.recoloured} pieces; bad: ${icons.badRecolour.slice(0, 5)})`);
   check(icons.blank.length === 0 && icons.twins.length === 0, `No icon is blank or a copy of another (blank ${icons.blank}; twins ${JSON.stringify(icons.twins)})`);
-  check(await page.locator('#inventory-list [data-item="mage_headgear_apprentice"] .item-art').evaluate(n => getComputedStyle(n).backgroundImage.includes('items.png') && n.getBoundingClientRect().width > 20), 'Bag tiles draw the item\'s own pixel icon');
+  check(await page.locator('#inventory-list [data-item="mage_headgear_apprentice"] .item-art').evaluate(n => getComputedStyle(n).backgroundImage.includes('icons/items-') && n.getBoundingClientRect().width > 20), 'Bag tiles draw the item\'s own pixel icon');
   check(await page.locator('[data-slot="hands"] .item-art').count() === 1 && await page.locator('[data-slot="hands"] .item-art').getAttribute('data-icon') === 'mage_weapon_ash', 'The Hands slot shows the equipped staff icon');
   await page.locator('#field-mageArmor').selectOption('none'); await page.locator('#field-mageWeapon').selectOption('none');
   await page.waitForFunction(() => Field.hero.look.mageArmor === 'none' && Field.hero.look.mageWeapon === 'none');
@@ -156,7 +156,7 @@ async function reloadGuest(world) {
     const slot = i.kind === 'weapon' ? 'hands' : 'chest';
     await page.waitForFunction(i => Field.hero.look[i.kind === 'weapon' ? 'mageWeapon' : 'mageArmor'] === i.variant, i);
     check(await page.locator(`[data-slot="${slot}"] b`).textContent() === i.name, `${i.name}: owned piece equips through the server`);
-    check(await page.locator(`[data-slot="${slot}"] .item-art`).evaluate((n, i) => n.dataset.icon === i.id && getComputedStyle(n).backgroundImage.includes('items.png') && n.style.filter.includes(`hue-rotate(${i.tint.hue}deg)`), i), `${i.name}: worn slot uses its matching recoloured icon`);
+    check(await page.locator(`[data-slot="${slot}"] .item-art`).evaluate((n, i) => n.dataset.icon === i.id && getComputedStyle(n).backgroundImage.includes('icons/items-') && n.style.filter.includes(`hue-rotate(${i.tint.hue}deg)`), i), `${i.name}: worn slot uses its matching recoloured icon`);
     await page.keyboard.press('Escape');
   }
   await reloadGuest(world);

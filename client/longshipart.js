@@ -128,5 +128,16 @@
   g.font='15px "Jua",sans-serif';g.textAlign='center';g.strokeStyle=C.ink;g.lineWidth=4;g.fillStyle=C.rope;
   const name=window.Locale?.translate(p.name)||p.name;g.strokeText(name,0,-224);g.fillText(name,0,-224);g.restore();
  }
- window.LongshipArt={deck,ground,detail,background,portal};
+ // For each piece of the ship's side: which of the two faces we see look out to sea ('x', 'y', both, or 'in' for neither: its picture is kept by
+ // this style), and how far its place in the drawing order must move so that overlapping pieces cover each other rightly (`ahead`).
+ function outboard(z,objects){
+  const H=objects.filter(o=>o.kind==='keel_hull');if(!H.length||H[0].style)return;
+  for(const o of H){const w=o.width/2,d=o.depth/2,sea=(dx,dy)=>{for(let n=1;n<40;n++)if(deck(z,Math.floor(o.x+dx*(w+n-.5)),Math.floor(o.y+dy*(d+n-.5))))return false;return true;};
+   o.style=(o.depth>=o.width&&sea(1,0)?'x':'')+(o.width>=o.depth&&sea(0,1)?'y':'')||'in';o.ahead=0;}
+  const pairs=[],e=.01;
+  for(const a of H)for(const b of H){if(a===b)continue;const x=Math.min(a.x+a.width/2,b.x+b.width/2)-Math.max(a.x-a.width/2,b.x-b.width/2),y=Math.min(a.y+a.depth/2,b.y+b.depth/2)-Math.max(a.y-a.depth/2,b.y-b.depth/2);
+   if(y>e&&Math.abs(x)<=e&&a.x>b.x||x>e&&Math.abs(y)<=e&&a.y>b.y)pairs.push([a,b]);}      // a stands in front of b
+  for(let n=0,more=true;more&&n<60;n++){more=false;for(const [a,b] of pairs){const want=b.x+b.y+b.ahead+.004-a.x-a.y;if(a.ahead<want-1e-6){a.ahead=want;more=true;}}}
+ }
+ window.LongshipArt={outboard,deck,ground,detail,background,portal};
 })();

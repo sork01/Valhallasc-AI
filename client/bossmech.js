@@ -6,7 +6,7 @@
 //   - the screen pass: the boss's cast bar with its countdown, a one-line banner, the shield and break counters, a "Stunned" tag;
 //   - the death cause on the defeat screen.
 // Shapes are projected as polygons, so one routine draws a circle, ring, cone, lane, half-arena or room whatever the camera does.
-// No filters, no blur, no per-frame allocation beyond the points of a shape; reduced motion switches the pulsing and the dash
+// No filters and no blur; props and chain links are small pictures made once; reduced motion switches the pulsing and the dash
 // crawl off (the shapes, the colours and the countdown stay).
 (() => {
   const RED = '#e0453b', BLUE = '#3f9bea', GOLD = '#f1e3b4', GREEN = '#4fc26b', AMBER = '#ffb028';
@@ -61,10 +61,37 @@
   }
   const centre = s => s.t === 'lane' ? [(s.x1 + s.x2) / 2, (s.y1 + s.y2) / 2] : s.t === 'rect' ? [(s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2] : [s.x, s.y];
 
+  // The light of a marking: it burns hardest at its rim and dies away inwards, and a little spills outside.
+  function rim(g, polys, w2s, colour, a, k = 1) {
+    g.save(); g.setLineDash([]); g.strokeStyle = colour; g.lineJoin = 'round';
+    path(g, polys, w2s); g.globalAlpha = .13 * a; g.lineWidth = 13 * k; g.stroke();
+    g.clip('evenodd'); for (const [w, q] of [[58, .10], [34, .14], [17, .20], [8, .26]]) { g.globalAlpha = q * a; g.lineWidth = w * k; g.stroke(); }
+    g.restore();
+  }
+  const hot = (g, a, w = 1) => { g.globalAlpha = a; g.lineWidth = w; g.strokeStyle = '#fff4e2'; g.stroke(); };
+  // Props the fight puts on the floor, built once from the same turned and cut pieces as the halls.
+  const props = new Map();
+  function prop(g, name, sx, sy, draw) {
+    let c = props.get(name); if (!c) { c = document.createElement('canvas'); c.width = 240; c.height = 280; const q = c.getContext('2d'); q.scale(2, 2); q.translate(60, 110); draw(q, window.Relics, window.Gates.tools); props.set(name, c); }
+    g.drawImage(c, sx - 60, sy - 110, 120, 140);
+  }
+  const PROPS = {
+    cover: (g, R, T) => { T.soft(g, 26, .4); T.block(g, 0, 0, .7, .7, 0, 7, '#7f8d9c'); R.at(g, 0, -7, () => R.lathe(g, [[0, 13], [4, 13], [8, 10], [44, 9], [48, 13], [53, 13]], '#8fa2b2', { shine: 1 })); T.gem(g, 0, -68, 8, [170, 226, 255]); T.rune(g, -1, -32, 6, 3, [170, 226, 255]); },
+    cracked: (g, R, T) => { T.soft(g, 26, .4); T.block(g, 0, 0, .7, .7, 0, 7, '#8d8274'); R.at(g, 0, -7, () => R.lathe(g, [[0, 13], [4, 13], [8, 10], [44, 9], [48, 13], [53, 13]], '#a08f7c')); T.gem(g, 0, -68, 7, [240, 196, 120]); for (const P of [[[-6, -56], [1, -45], [-4, -36], [4, -24], [-1, -12]], [[4, -24], [8, -17]], [[1, -45], [7, -50]]]) { g.strokeStyle = '#1c1418'; g.lineWidth = 2.4; g.beginPath(); P.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); g.stroke(); g.strokeStyle = '#ffd896'; g.lineWidth = .8; g.stroke(); } },
+    seat: (g, R, T) => { T.soft(g, 24, .4); T.block(g, 0, 0, .74, .74, 0, 12, '#6b646e', 'boards'); T.block(g, 0, -.3, .74, .14, 12, 38, '#7d7480', 'boards'); T.metal(g, [[-17, -21], [0, -12], [17, -21]], 3, '#b58d54'); },
+    post: (g, R, T) => { T.soft(g, 20, .4); R.lathe(g, [[0, 12], [4, 12], [7, 7], [26, 6], [29, 10], [34, 10]], '#6f7684', { shine: 1 }); R.link(g, 9, -20, 4, 6, .3, 2.6, '#8a8290'); R.link(g, 13, -13, 4, 6, -.3, 2.6, '#8a8290'); },
+    anvil: (g, R, T) => { T.soft(g, 24, .4); R.lathe(g, [[0, 14], [5, 13], [11, 7], [15, 9]], '#5f5a66', { shine: 1 }); T.block(g, 0, 0, .86, .36, 15, 27, '#7b7682', 'boards'); T.metal(g, [[-22, -30], [-11, -29]], 7, '#8b8592'); },
+  };
+  let linkPic = null;
+  const chainLink = (g, x, y, a, dead) => { if (!linkPic) { linkPic = document.createElement('canvas'); linkPic.width = 96; linkPic.height = 40; const q = linkPic.getContext('2d'); q.scale(2, 2); window.Relics.link(q, 12, 10, 7.6, 4.8, 0, 3, '#c99a5e'); window.Relics.link(q, 36, 10, 7.6, 4.8, 0, 3, '#5d5560'); } g.save(); g.translate(x, y); g.rotate(a); g.drawImage(linkPic, dead ? 48 : 0, 0, 48, 40, -12, -10, 24, 20); g.restore(); };
+
   // ---- the floor pass ------------------------------------------------------------------------------------------------------
   // opts: w2s, roomAt(x, y) -> [x0, y0, x1, y1] | null, pos(characterId) -> {x, y} | null
   function drawFloor(g, t, opts) {
     if (!fights.length) return;
+    drawZones(g, t, opts); drawSquares(g, opts.w2s);
+  }
+  function drawZones(g, t, opts) {
     const { w2s, roomAt, pos } = opts, calm = reduced();
     g.save();
     for (const f of fights) {
@@ -74,14 +101,14 @@
         // remain as stumps; the forge's colour changes at each health gate.
         const phaseColours=['','#dd7950','#ffb455','#d9ae77','#ff7048'];
         path(g,polygons({t:'rect',x0,y0,x1,y1},null),w2s);
-        g.globalAlpha=.06;g.fillStyle=phaseColours[throne.phase];g.fill();
+        g.globalAlpha=.06;g.fillStyle=phaseColours[throne.phase];g.fill();rim(g,polygons({t:'rect',x0,y0,x1,y1},null),w2s,phaseColours[throne.phase],.5,1.4);
         for(let i=0;i<9;i++){
           const a=i/9*Math.PI*2, broken=i<throne.broken;
           const start=broken?.77:.28;
-          g.strokeStyle=broken?'#986d52':'#f1c88b';g.globalAlpha=broken?.55:.8;g.lineWidth=3;
-          for(let k=0;k<5;k++){
-            const r=(start+(1-start)*k/5)*12, [sx,sy]=w2s(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
-            g.beginPath();g.ellipse(sx,sy,4,2.5,a,0,Math.PI*2);g.stroke();
+          g.globalAlpha=broken?.75:.95;
+          for(let k=0;k<(broken?8:30);k++){
+            const r=(start+(1-start)*k/(broken?8:30))*12, [sx,sy]=w2s(cx+Math.cos(a)*r,cy+Math.sin(a)*r), [ex,ey]=w2s(cx+Math.cos(a)*(r+.5),cy+Math.sin(a)*(r+.5));
+            chainLink(g,sx,sy,Math.atan2(ey-sy,ex-sx),broken);
           }
         }
         g.globalAlpha=1;
@@ -98,7 +125,7 @@
     const pulse = calm ? 1 : .75 + .25 * Math.sin(t * 8);
     path(g, [arc(x, y, r, 24)], w2s);
     g.globalAlpha = .85 * pulse; g.lineWidth = 3; g.strokeStyle = colour; g.setLineDash([]); g.stroke();
-    g.globalAlpha = .2 * pulse; g.fillStyle = colour; g.fill();
+    g.globalAlpha = .2 * pulse; g.fillStyle = colour; g.fill(); hot(g, .55 * pulse); rim(g, [arc(x, y, r, 24)], w2s, colour, .8 * pulse, .5);
   }
   function drawTele(g, tele, t, w2s, roomAt, calm) {
     const live = left(tele), total = tele.total || 0, p = total > 0 ? Math.min(1, Math.max(0, 1 - live / total)) : 1;
@@ -111,30 +138,27 @@
       if (!tele.standing) g.setLineDash([6, 6]);
       g.stroke(); g.setLineDash([]);
       if (tele.standing && tele.shapes[0]?.t === 'circle') {
-        const s = tele.shapes[0], [bx, by] = w2s(s.x, s.y), [tx, ty] = w2s(s.x, s.y, 52);
-        g.globalAlpha = .9; g.lineWidth = 8; g.strokeStyle = tele.hits ? '#a9896b' : '#688b9b';
-        g.beginPath(); g.moveTo(bx, by); g.lineTo(tx, ty); g.stroke();
-        g.lineWidth = 2; g.strokeStyle = tele.hits ? '#f0d191' : '#b6e7e3';
-        g.beginPath(); g.ellipse(tx, ty, 8, 13, 0, 0, Math.PI * 2); g.stroke();
-        if (tele.hits) { g.beginPath(); g.moveTo(tx - 4, ty - 9); g.lineTo(tx + 3, ty); g.lineTo(tx - 2, ty + 10); g.stroke(); }
+        const s = tele.shapes[0], [bx, by] = w2s(s.x, s.y);
+        g.globalAlpha = 1; prop(g, tele.hits ? 'cracked' : 'cover', bx, by, PROPS[tele.hits ? 'cracked' : 'cover']);
       }
       return;
     }
     const colour = tele.color || (tele.tele === 'blue' ? BLUE : tele.tele === 'green gap' ? GREEN : tele.tele === 'dashed line' ? GOLD : RED);
     const echo = !!tele.echo, danger = tele.tele === 'red';
     // A cast fills in as it runs: the body gets denser, and a circle also grows from its centre to its edge.
-    const body = echo ? .1 : danger ? (total > 0 ? .13 + .3 * p : .5) : tele.tele === 'blue' ? (tele.lit ? .34 : .2) : tele.tele === 'green gap' ? .38 : .1;
+    const body = echo ? .1 : danger ? (total > 0 ? .21 + .24 * p : .5) : tele.tele === 'blue' ? (tele.lit ? .34 : .2) : tele.tele === 'green gap' ? .38 : .1;
     path(g, polys, w2s);
     g.globalAlpha = body; g.fillStyle = colour; g.fill('evenodd');
     if (danger && !echo && total > 0 && p < 1) {
       const grown = (tele.shapes || []).filter(s => s.t === 'circle').flatMap(s => polygons({ ...s, r: s.inner + (s.r - s.inner) * p }, null));
       if (grown.length) { path(g, grown, w2s); g.globalAlpha = .2 + .15 * p; g.fill('evenodd'); }
     }
+    rim(g, polys, w2s, colour, echo ? .4 : danger ? .55 + .45 * p : tele.tele === 'dashed line' ? .5 : .85);
     path(g, polys, w2s);
     const urgent = danger && !echo && total > 0 && live < 1 && !calm ? .5 + .5 * Math.sin(t * 24) : 1;
     g.globalAlpha = (echo ? .45 : .9) * urgent; g.lineWidth = tele.tele === 'dashed line' ? 3 : 2.5; g.strokeStyle = colour;
     if (tele.dashed || echo) { g.setLineDash([12, 8]); g.lineDashOffset = calm ? 0 : -t * 30; }
-    g.stroke(); g.setLineDash([]); g.lineDashOffset = 0;
+    g.stroke(); if (!echo) hot(g, .6 * urgent); g.setLineDash([]); g.lineDashOffset = 0;
     if (tele.reversing && tele.reverseLeft > 0) {
       const lane = tele.shapes[0], hub = lane?.t === 'lane' ? { x: lane.x1, y: lane.y1 } : null;
       if (hub) {
@@ -157,21 +181,9 @@
     }
     if (tele.role && !tele.chain && tele.shapes[0]?.t === 'circle') {
       const s = tele.shapes[0], [sx, sy] = w2s(s.x, s.y);
-      g.globalAlpha = 1; g.lineWidth = tele.current ? 4 : 2;
-      g.strokeStyle = tele.current ? GOLD : '#a6dcff'; g.fillStyle = '#354755';
-      // Iron posts and anvils remain distinct at game scale.
-      if (tele.seat) {
-        // A seat plate has a backrest; it must not look like a cooling post.
-        g.fillRect(sx-11,sy-17,22,14);g.strokeRect(sx-11,sy-17,22,14);
-        g.fillRect(sx-12,sy-5,24,8);g.strokeRect(sx-12,sy-5,24,8);
-      } else if (tele.capacity && !tele.need) {
-        g.fillRect(sx - 5, sy - 24, 10, 22); g.strokeRect(sx - 5, sy - 24, 10, 22);
-        g.beginPath(); g.ellipse(sx, sy - 24, 8, 4, 0, 0, Math.PI * 2); g.fill(); g.stroke();
-      } else {
-        g.beginPath(); g.moveTo(sx - 15, sy - 12); g.lineTo(sx + 15, sy - 12); g.lineTo(sx + 8, sy - 5);
-        g.lineTo(sx + 6, sy + 2); g.lineTo(sx - 6, sy + 2); g.lineTo(sx - 8, sy - 5); g.closePath(); g.fill(); g.stroke();
-      }
-
+      const name = tele.seat ? 'seat' : tele.capacity && !tele.need ? 'post' : 'anvil';      // a seat has a backrest, a cooling post a ring, an anvil its horn
+      g.globalAlpha = 1; if (tele.current) { const q = Craft.puff([255, 226, 150]); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = calm ? .6 : .5 + .2 * Math.sin(t * 5); g.drawImage(q, sx - 44, sy - 50, 88, 70); g.restore(); }
+      prop(g, name, sx, sy, PROPS[name]);
     }
     if (tele.arrow && tele.shapes[0]?.t === 'lane') {
       const s = tele.shapes[0], [ax, ay] = w2s(s.x1, s.y1), [bx, by] = w2s(s.x2, s.y2);
@@ -182,28 +194,28 @@
     }
     if (tele.gaze && live > 0 && !calm) {              // the eye that is about to look: a small pulsing mark at its source
       const s = tele.shapes[0], [sx, sy] = w2s(s.x, s.y, 36);
-      g.globalAlpha = .6 + .4 * Math.sin(t * 10); g.fillStyle = RED; g.beginPath(); g.arc(sx, sy, 7, 0, 7); g.fill();
+      const q = Craft.puff([255, 96, 70]), k = .6 + .4 * Math.sin(t * 10); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = k * .8; g.drawImage(q, sx - 34, sy - 26, 68, 52); g.restore(); g.globalAlpha = .7 + .3 * k; g.fillStyle = '#fff0e0'; g.beginPath(); g.moveTo(sx - 13, sy); g.quadraticCurveTo(sx, sy - 11, sx + 13, sy); g.quadraticCurveTo(sx, sy + 11, sx - 13, sy); g.fill(); g.fillStyle = RED; g.beginPath(); g.arc(sx, sy, 5, 0, 7); g.fill(); g.fillStyle = '#1a0608'; g.beginPath(); g.ellipse(sx, sy, 1.5, 4.4, 0, 0, 7); g.fill();
     }
   }
 
-  // Eldmarr's floor remains readable through his large sprite and the raid crew.
-  // Draw only the server's cracked/lava cells here, after actors and darkness.
+  // Eldmarr is as wide as a square of his own floor. The zone itself lies under everybody; only its countdown stands in front, like a name plate.
   function drawForeground(g, t, { w2s }) {
     if (!fights.length) return;
-    g.save(); g.lineJoin = 'round'; g.setLineDash([]);
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 15px "Jua", sans-serif';
+    g.save(); g.lineJoin = 'round'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '24px "Jua", sans-serif';
     for (const f of fights) for (const tele of f.tele || []) {
-      if (typeof tele.lava !== 'boolean') continue;
-      const polys = (tele.shapes || []).flatMap(s => polygons(s, null));
-      if (!polys.length) continue;
-      path(g, polys, w2s);
-      g.globalAlpha = .14; g.fillStyle = RED; g.fill('evenodd');
-      g.globalAlpha = 1; g.lineWidth = 7; g.strokeStyle = '#250e19'; g.stroke();
-      g.lineWidth = 3; g.strokeStyle = tele.lava ? '#ff6150' : '#ffcc99'; g.stroke();
-      const [x, y] = centre(tele.shapes[0]), [sx, sy] = w2s(x, y);
-      g.fillStyle = '#250e19'; g.fillRect(sx - 17, sy - 12, 34, 24);
-      g.strokeStyle = tele.lava ? '#ff6150' : '#ffcc99'; g.lineWidth = 2; g.strokeRect(sx - 17, sy - 12, 34, 24);
-      g.fillStyle = '#fff4dc'; g.fillText(tele.lava ? '!' : `${Math.ceil(left(tele))}s`, sx, sy);
+      if (typeof tele.lava !== 'boolean' || !tele.shapes?.length) continue;
+      const [x, y] = centre(tele.shapes[0]), [sx, sy] = w2s(x, y), text = tele.lava ? '!' : `${Math.ceil(left(tele))}s`;
+      g.lineWidth = 5; g.strokeStyle = 'rgba(37,14,25,.95)'; g.strokeText(text, sx, sy); g.fillStyle = tele.lava ? '#ff8a76' : '#ffe2b8'; g.fillText(text, sx, sy);
+    }
+    g.restore();
+  }
+  // The squares of the forge floor that are about to melt, or have: on the ground, under everybody.
+  function drawSquares(g, w2s) {
+    g.save(); g.lineJoin = 'round'; g.setLineDash([]);
+    for (const f of fights) for (const tele of f.tele || []) {
+      if (typeof tele.lava !== 'boolean') continue; const polys = (tele.shapes || []).flatMap(s => polygons(s, null)); if (!polys.length) continue;
+      path(g, polys, w2s); g.globalAlpha = .14; g.fillStyle = RED; g.fill('evenodd');
+      g.globalAlpha = 1; g.lineWidth = 7; g.strokeStyle = '#250e19'; g.stroke(); g.lineWidth = 3; g.strokeStyle = tele.lava ? '#ff6150' : '#ffcc99'; g.stroke();
     }
     g.restore();
   }

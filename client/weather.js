@@ -48,42 +48,60 @@
   }
   // Fixed hashes keep particle positions stable across frames without allocations or randomness.
   const hash = n => { const v = Math.sin(n * 127.1 + 53.7) * 43758.5453; return v - Math.floor(v); };
+  // Small soft pictures, made once: a drop's trail (bright at the falling end) and a speck.
+  const pics = new Map(), pic = (k, w, h, fn) => { let c = pics.get(k); if (!c) { c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'), I = q.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [r, g, b, a] = fn((x + .5) / w, (y + .5) / h), o = (y * w + x) * 4; I.data[o] = r; I.data[o + 1] = g; I.data[o + 2] = b; I.data[o + 3] = Math.max(0, a) * 255; } q.putImageData(I, 0, 0); pics.set(k, c); } return c; };
+  const trail = (L = [206, 228, 250]) => pic('t' + L, 8, 48, (u, v) => { const x = (u - .5) * 2; return [...L, Math.exp(-x * x * 5) * Math.pow(v, 1.7) * (v > .94 ? (1 - v) / .06 : 1)]; });
+  const speck = (L, soft = 1) => pic('s' + L + soft, 24, 24, (u, v) => { const d = Math.hypot(u - .5, v - .5) * 2; return [...L, soft ? Math.pow(Math.max(0, 1 - d), 1.25) : Math.min(1, Math.max(0, (1 - d) * 4))]; });
+  const hexRgb = h => { const n = h.length === 4 ? h.slice(1).split('').map(c => c + c) : h.slice(1).match(/../g); return n.map(c => parseInt(c, 16)); };
+  const wrap = (v, n) => ((v % n) + n) % n;
+  // A leaf or a petal turning over in the wind: seen flat, edge on and flat again.
+  function leaf(g, x, y, s, turn, flip, colour, petal) {
+    g.save(); g.translate(x, y); g.rotate(turn); g.scale(1, .25 + .75 * Math.abs(flip)); g.fillStyle = colour; g.beginPath();
+    if (petal) { g.moveTo(-s, 0); g.bezierCurveTo(-s * .6, -s * .9, s * .8, -s * .9, s, -s * .12); g.quadraticCurveTo(s * .72, 0, s, s * .12); g.bezierCurveTo(s * .8, s * .9, -s * .6, s * .9, -s, 0); }
+    else { g.moveTo(-s * 1.25, 0); g.quadraticCurveTo(-s * .1, -s * .95, s * 1.15, 0); g.quadraticCurveTo(-s * .1, s * .95, -s * 1.25, 0); }
+    g.fill(); if (flip < 0) { g.fillStyle = 'rgba(30,18,10,.22)'; g.fill(); } g.strokeStyle = petal ? 'rgba(255,255,255,.35)' : 'rgba(40,22,10,.45)'; g.lineWidth = Math.max(.5, s * .13); g.beginPath(); g.moveTo(-s * 1.4, 0); g.lineTo(s * .8, 0); g.stroke(); g.restore();
+  }
   function paint(g, width, height, state, opacity, time, view) {
     const a = strength(state) * opacity;
     if (a < .002) return;
-    const moving = !reduced(), type = state.type;
-    g.save();
+    const moving = !reduced(), type = state.type, low = !!window.Prefs?.lowGraphics, T = moving ? time : 0, vx0 = moving ? view.x : 0, vy0 = moving ? view.y : 0;
+    const haze = (L, seed, alpha, w, h, dx, dy) => { if (low || !window.Depths) return; g.globalAlpha = alpha * a; Depths.tiles(g, Depths.mist(L, seed), w, h, vx0 + dx, vy0 + dy, width, height); g.globalAlpha = 1; };
+    g.save(); g.imageSmoothingEnabled = true;
     if (type === 'rain' || type === 'thunderstorm') {
       g.fillStyle = `rgba(17,37,70,${.12*a})`; g.fillRect(0,0,width,height);
-      const count = window.Prefs?.lowGraphics ? 16 : moving ? Math.round(45 + a*105) : 40;
-      g.lineWidth = a > .7 ? 1.8 : 1.2; g.strokeStyle = `rgba(183,220,255,${.36*a})`;
-      const wind = 115;
-      for (let i=0;i<count;i++) {
-        const speed = 260+i%7*18, length = 14+a*11, trail = length/speed;
-        const x = ((hash(i+7)*width + (moving ? time*wind-view.x : 0)) % width + width) % width;
-        const y = ((hash(i+871)*height + (moving ? time*speed-view.y : 0)) % height + height) % height;
-        // Motion and streaks are relative to the camera: walking into rain
-        // makes it pass faster, while walking with it makes it pass slower.
-        const vx = wind-(moving ? view.vx : 0), vy = speed-(moving ? view.vy : 0);
-        g.beginPath(); g.moveTo(x-vx*trail,y-vy*trail); g.lineTo(x,y); g.stroke();
-        if (i%9===0 && y>height*.6) { g.beginPath(); g.ellipse(x,y,4+a*4,1.3,0,0,Math.PI*2); g.stroke(); }
+      haze([40, 58, 88], 3, .22, 1900, 980, -T * 34, -T * 9);      // the shade of the clouds, crossing the land
+      // Three depths. A drop's trail is relative to the camera: walking into the rain makes it pass faster, walking with it slower.
+      const wind = 115, S = trail(), t0 = g.getTransform();
+      for (const [n, sp, len, w, alpha, seed] of low ? [[16, 300, 22, 2, .5, 7]] : [[Math.round(40 + a * 130), 520, 24, 2.2, .62, 7], [Math.round(24 + a * 80), 760, 44, 3, .78, 401], [Math.round(4 + a * 14), 1150, 92, 5.5, .42, 811]]) {
+        g.globalAlpha = alpha * a;
+        for (let i = 0; i < n; i++) {
+          const speed = sp * (.86 + hash(i * 3 + seed) * .28), x = wrap(hash(i + seed) * width + T * wind * sp / 520 - vx0, width), y = wrap(hash(i + seed + 71) * (height + 90) + T * speed - vy0, height + 90) - 45;
+          const vx = wind * sp / 520 - (moving ? view.vx : 0), vy = Math.max(60, speed - (moving ? view.vy : 0)), v = Math.hypot(vx, vy), L = len * Math.min(1.7, v / sp) * (.75 + a * .3);
+          g.setTransform(t0); g.transform(vy / v, -vx / v, vx / v, vy / v, x, y); g.drawImage(S, -w / 2, -L, w, L);
+        }
       }
+      g.setTransform(t0);
+      // Where drops land: a ring opening on the ground and a few beads thrown up. Each stays where it fell while the camera moves on.
+      const hits = low ? 0 : Math.round(10 + a * 34); g.lineWidth = 1;
+      for (let i = 0; i < hits; i++) { const life = .42 + hash(i + 31) * .2, c = T / life + hash(i + 77), k = Math.floor(c), u = c - k, x = wrap(hash(k * 13 + i * 7.7) * width - vx0, width), y = wrap(hash(k * 29 + i * 3.1) * height - vy0, height), r = 1.5 + u * (5 + a * 4);
+        g.globalAlpha = (1 - u) * .7 * a; g.strokeStyle = '#d6e8fb'; g.beginPath(); g.ellipse(x, y, r, r * .48, 0, 0, 6.283); g.stroke();
+        if (u < .6) { const q = u / .6; g.fillStyle = '#eef7ff'; g.globalAlpha = (1 - q) * .75 * a; for (const d of [-1, .25, 1]) { g.beginPath(); g.arc(x + d * q * 6, y - Math.sin(q * 3.14) * (6 - Math.abs(d) * 2), .9, 0, 6.283); g.fill(); } } }
+      g.globalAlpha = 1;
     } else if (type === 'snow') {
       g.fillStyle = `rgba(202,228,248,${.055*a})`; g.fillRect(0,0,width,height);
-      const count = window.Prefs?.lowGraphics ? 12 : moving ? Math.round(35 + a*70) : 35;
-      g.fillStyle = `rgba(242,250,255,${.72*a})`;
-      for (let i=0;i<count;i++) {
-        const x = (hash(i+11)*width + (moving ? time*(11+i%5*4)+Math.sin(time+i)*13 : 0)) % width;
-        const y = (hash(i+514)*height + (moving ? time*(25+i%9*4) : 0)) % height;
-        g.beginPath(); g.arc(x,y,1.4+(i%5)*.48,0,Math.PI*2); g.fill();
-      }
+      haze([236, 244, 252], 3, .16, 1700, 860, -T * 46, -T * 14);
+      const S = speck([250, 253, 255]);
+      for (const [n, r0, r1, sp, wd, alpha, seed, par] of low ? [[12, 2, 3, 30, 14, .8, 11, 1]] : [[Math.round(50 + a * 150), 2, 3.4, 34, 13, .95, 11, 1], [Math.round(24 + a * 70), 3.6, 6, 58, 24, 1, 211, 1.15], [Math.round(3 + a * 12), 10, 19, 112, 52, .42, 511, 1.6]])
+        for (let i = 0; i < n; i++) { const h = hash(i + seed + 5), r = r0 + (r1 - r0) * h, x = wrap(hash(i + seed) * (width + 40) + T * wd * (.7 + h * .6) + Math.sin(T * (.7 + h) + i * 1.7) * (8 + r * 2) - vx0 * par, width + 40) - 20, y = wrap(hash(i + seed + 503) * (height + 40) + T * sp * (.75 + h * .5) - vy0 * par, height + 40) - 20; g.globalAlpha = alpha * a * (.7 + .3 * h); g.drawImage(S, x - r, y - r, r * 2, r * 2); }
+      g.globalAlpha = 1;
     } else if (type === 'fog') {
-      // A soft horizon and edge veil leave the hero and the HUD legible.
+      // Banks of mist lying on the ground and drifting over it, a paler horizon, and a veil that leaves the hero and the HUD legible.
       const horizon = g.createLinearGradient(0,0,0,height);
       horizon.addColorStop(0,`rgba(166,181,191,${.18*a})`);
       horizon.addColorStop(.65,`rgba(184,193,199,${.1*a})`);
       horizon.addColorStop(1,`rgba(176,189,195,${.035*a})`);
       g.fillStyle=horizon; g.fillRect(0,0,width,height);
+      haze([206, 214, 218], 3, .40, 1500, 760, -T * 9, T * 1.5); haze([222, 228, 230], 4, .30, 900, 430, -T * 17, -T * 2);
       const veil=g.createRadialGradient(width*.5,height*.58,height*.12,width*.5,height*.58,Math.max(width,height)*.72);
       veil.addColorStop(0,'rgba(206,215,217,0)');
       veil.addColorStop(1,`rgba(185,195,199,${.28*a})`);
@@ -92,16 +110,19 @@
       const sand=type==='sandstorm', variant=state.variant || 'leaves';
       g.fillStyle=sand?`rgba(155,116,62,${.17*a})`:`rgba(119,131,143,${.035*a})`;
       g.fillRect(0,0,width,height);
-      const colors={leaves:['#af8237','#d7a649','#865b32'],ash:['#aaa49a','#d3c8b5','#6e6a68'],dust:['#d0aa71','#c39a60','#e6c593'],cloud:['#dce4e9','#acbecb','#eee'],stardust:['#e8dcac','#a7c9d9','#fff4c8'],shards:['#9bdbdb','#c5edeb','#7fb9c5'],petals:['#e7a1b1','#f4c4ce','#d98caa'],snow:['#e9f5ff','#bfdbe9','#fff']};
-      const palette=sand?colors.dust:(colors[variant]||colors.leaves);
-      const count=moving?Math.round(24+a*(sand?80:40)):28;
-      for(let i=0;i<count;i++){
-        const x=(hash(i+19)*width+(moving?time*(sand?130:75)*(1+i%4*.2):0))%width;
-        const y=(hash(i+633)*height+(moving?Math.sin(time*2+i)*9:0)+height)%height;
-        const s=1.5+(i%4)*.65;
-        g.globalAlpha=(.3+(i%3)*.16)*a;g.fillStyle=palette[i%3];
-        g.beginPath();g.ellipse(x,y,s*(sand?1.3:1),sand?1:s*.55,-.25,0,Math.PI*2);g.fill();
-      }
+      const colors={leaves:['#af8237','#d7a649','#865b32','#8c9a3e'],ash:['#aaa49a','#d3c8b5','#6e6a68'],dust:['#d0aa71','#c39a60','#e6c593'],cloud:['#dce4e9','#acbecb','#eeeeee'],stardust:['#e8dcac','#a7c9d9','#fff4c8'],shards:['#9bdbdb','#c5edeb','#7fb9c5'],petals:['#e7a1b1','#f4c4ce','#d98caa'],snow:['#e9f5ff','#bfdbe9','#ffffff']};
+      const palette=sand?colors.dust:(colors[variant]||colors.leaves), rgb=palette.map(hexRgb), flat=variant==='leaves'||variant==='petals';
+      if (sand) { haze([214, 172, 108], 3, .44, 1500, 520, -T * 210, -T * 16); haze([236, 200, 140], 4, .30, 820, 300, -T * 330, -T * 24); }
+      else haze(['ash', 'dust', 'cloud', 'snow'].includes(variant) ? rgb[0] : [236, 240, 236], 3, variant === 'cloud' ? .26 : .11, 1500, 420, -T * 120, -T * 8);
+      if (sand) { const S = trail([255, 226, 172]), t0 = g.getTransform(), n = low ? 14 : Math.round(30 + a * 110); for (let i = 0; i < n; i++) { const h = hash(i + 91), v = 420 + h * 520, L = 12 + h * 30, x = wrap(hash(i + 19) * (width + 80) + T * v - vx0, width + 80) - 40, y = wrap(hash(i + 633) * height + Math.sin(T * 1.7 + i) * 14 + T * 26 - vy0, height); g.globalAlpha = (.22 + h * .34) * a; g.setTransform(t0); g.transform(.08, -1, 1, .08, x, y); g.drawImage(S, -.9 - h * .5, -L, 1.8 + h, L); } g.setTransform(t0); }
+      else { const n = low ? 12 : Math.round(16 + a * (flat ? 30 : 46));
+        for (let i = 0; i < n; i++) { const h = hash(i + 91), near = i % 6 === 0, v = (90 + h * 110) * (near ? 1.5 : 1), gust = Math.sin(T * .6 + i) * 30, x = wrap(hash(i + 19) * (width + 60) + T * v + gust - vx0 * (near ? 1.3 : 1), width + 60) - 30, y = wrap(hash(i + 633) * (height + 40) + Math.sin(T * (1.2 + h) + i) * (16 + h * 18) + T * 16 - vy0 * (near ? 1.3 : 1), height + 40) - 20, s = (flat ? 4.6 + h * 3.4 : 2.4 + h * 3) * (near ? 1.7 : 1);
+          g.globalAlpha = (flat ? .95 : .75) * (near ? .8 : 1) * a;
+          if (flat) leaf(g, x, y, s, T * (1.1 + h * 1.6) * (i % 2 ? 1 : -1) + i, Math.sin(T * (2.2 + h * 2.4) + i * 1.3), palette[i % palette.length], variant === 'petals');
+          else if (variant === 'shards') { const f = Math.abs(Math.sin(T * 3 + i)); g.save(); g.translate(x, y); g.rotate(T * .9 + i); g.fillStyle = palette[i % 3]; g.beginPath(); g.moveTo(-s * 1.5, 0); g.lineTo(0, -s * .6 * f - .3); g.lineTo(s * 1.5, 0); g.lineTo(0, s * .6 * f + .3); g.fill(); g.restore(); if (f > .9) g.drawImage(speck([240, 255, 255]), x - 5, y - 5, 10, 10); }
+          else { const tw = variant === 'stardust' ? .5 + .5 * Math.sin(T * 4 + i * 2) : 1; g.globalAlpha *= tw; g.drawImage(speck(rgb[i % 3]), x - s * 1.8, y - s * 1.3, s * 3.6, s * 2.6); if (variant === 'stardust') g.drawImage(speck([255, 252, 236]), x - s * .7, y - s * .7, s * 1.4, s * 1.4); } }
+        // gusts: long faint strokes of air
+        g.lineCap = 'round'; g.strokeStyle = '#ffffff'; g.lineWidth = 1.1; for (let i = 0; i < (low ? 0 : 5); i++) { const c = T * .42 + hash(i + 5), k = Math.floor(c), u = c - k, L = 150 + hash(i + 40) * 160, y = wrap(hash(k * 7 + i * 5.3) * height - vy0, height), x = wrap(hash(k * 3 + i * 9.1) * width - vx0, width) + u * 210; g.globalAlpha = Math.sin(u * Math.PI) * .13 * a; g.beginPath(); g.moveTo(x - L, y); g.bezierCurveTo(x - L * .6, y - 13, x - L * .3, y + 11, x, y - 3); g.stroke(); } }
       g.globalAlpha=1;
     }
     if(type==='thunderstorm') {

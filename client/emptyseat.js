@@ -87,6 +87,24 @@ window.EmptySeat = (() => {
     for (let i = 0; i < 13; i++) { const x = (r() * 2 - 1) * hw * 1.05; m.grass.push([x, hd * Math.sqrt(Math.max(0, 1 - (x / hw / 1.1) ** 2)) + 2, 4 + r() * 6, (r() - .4) * 5, r()]); }
     roughs.set(st, m); return m;
   }
+  // The slab, painted once at three times its size: a weathered disc with a worn rim, moss in the joints, and the chair chiselled into it.
+  let slabArt = null;
+  function slabs() {
+    if (slabArt) return slabArt;
+    const K = 3, make = () => { const c = document.createElement('canvas'); c.width = 88 * K; c.height = 52 * K; const g = c.getContext('2d'); g.scale(K, K); g.translate(44, 24); return [c, g]; };
+    let q = 77; const R = () => (q = (q * 16807) % 2147483647) / 2147483647, rim = Array.from({ length: 40 }, () => 1 - R() * .045), edge = (g, k, dy) => { g.beginPath(); rim.forEach((r, i) => { const a = i / 40 * Math.PI * 2; g.lineTo(Math.cos(a) * 34 * r * k, Math.sin(a) * 17 * r * k + dy); }); g.closePath(); };
+    const chair = g => { g.beginPath(); g.moveTo(-9, -5); g.lineTo(2, -9.5); g.lineTo(11, -5); g.lineTo(0, -.5); g.closePath(); g.moveTo(-9, -5); g.lineTo(-9, 4); g.moveTo(0, -.5); g.lineTo(0, 8.5); g.moveTo(11, -5); g.lineTo(11, 4); g.moveTo(-9, -5); g.lineTo(-9, -11.5); g.lineTo(2, -15); g.lineTo(2, -9.5); };
+    const [stone, g] = make(), sh = g.createRadialGradient(4, 5, 6, 4, 5, 42); g.save(); g.scale(1, .52); g.fillStyle = sh; sh.addColorStop(0, 'rgba(12,9,18,.6)'); sh.addColorStop(.72, 'rgba(12,9,18,.42)'); sh.addColorStop(1, 'rgba(12,9,18,0)'); g.fillRect(-44, -46, 88, 100); g.restore();
+    edge(g, 1, 5); g.fillStyle = '#4c4854'; g.fill(); g.save(); g.clip(); for (let i = 0; i < 26; i++) { const x = -34 + R() * 68; g.fillStyle = R() < .5 ? 'rgba(20,16,28,.30)' : 'rgba(190,186,200,.16)'; g.fillRect(x, 4, 1 + R() * 2, 20); } g.restore();
+    edge(g, 1, 0); const top = g.createLinearGradient(-30, -16, 30, 16); top.addColorStop(0, '#b4b0bc'); top.addColorStop(.5, '#918d9a'); top.addColorStop(1, '#75717f'); g.fillStyle = top; g.fill(); g.save(); g.clip();
+    for (let i = 0; i < 420; i++) { const x = -34 + R() * 68, y = -17 + R() * 34, r = .4 + R() * R() * 2.6; g.fillStyle = R() < .5 ? `rgba(38,34,48,${.05 + R() * .12})` : `rgba(236,232,240,${.05 + R() * .12})`; g.beginPath(); g.ellipse(x, y, r * 1.5, r * .8, R(), 0, 7); g.fill(); }
+    for (let i = 0; i < 34; i++) { const a = R() * Math.PI * 2, d = .82 + R() * .2; g.fillStyle = R() < .5 ? 'rgba(96,118,62,.55)' : 'rgba(132,150,84,.45)'; g.beginPath(); g.ellipse(Math.cos(a) * 34 * d, Math.sin(a) * 17 * d, 1 + R() * 2.6, .6 + R() * 1.3, 0, 0, 7); g.fill(); }
+    g.lineWidth = .9; g.strokeStyle = 'rgba(30,26,38,.55)'; g.beginPath(); g.moveTo(20, -15); g.lineTo(17, -9); g.lineTo(21, -4); g.lineTo(18, 1); g.moveTo(-31, 5); g.lineTo(-23, 6); g.lineTo(-19, 11); g.stroke(); g.restore();
+    edge(g, .985, .4); g.lineWidth = 1.1; g.strokeStyle = 'rgba(238,234,244,.42)'; g.stroke(); g.save(); g.scale(1, .5); g.lineWidth = 1.6; g.strokeStyle = 'rgba(34,30,44,.60)'; g.beginPath(); g.arc(0, 0, 27.5, 0, 7); g.stroke(); g.lineWidth = .9; g.strokeStyle = 'rgba(240,236,246,.35)'; g.beginPath(); g.arc(0, 1.8, 27.5, 0, 7); g.stroke(); g.restore();
+    g.lineJoin = g.lineCap = 'round'; g.translate(-1, 2.4); g.save(); g.translate(.7, 1); g.strokeStyle = 'rgba(240,236,246,.45)'; g.lineWidth = 2; chair(g); g.stroke(); g.restore(); g.strokeStyle = '#322e3a'; g.lineWidth = 2; chair(g); g.stroke();
+    const glowing = (core, halo) => { const [c, g] = make(); g.lineJoin = g.lineCap = 'round'; g.save(); g.scale(1, .5); g.shadowColor = halo; g.shadowBlur = 12; g.strokeStyle = core; g.lineWidth = 1.6; g.beginPath(); g.arc(0, 0, 27.5, 0, 7); g.stroke(); g.restore(); g.translate(-1, 2.4); g.shadowColor = halo; g.shadowBlur = 16; g.strokeStyle = core; g.lineWidth = 2; chair(g); g.stroke(); g.stroke(); return c; };
+    return slabArt = { stone, gold: glowing('#ffe7ae', '#ffb648'), echo: glowing('#f0d8ff', '#b070f0') };
+  }
   return {
     sync(own, zone) {
       hero = own; area = zone ? WORLD_MAP.zones[zone-1] : WORLD_MAP;
@@ -108,16 +126,12 @@ window.EmptySeat = (() => {
         const l = glow.get(p.id), tint = site?.kind === 'echo' ? '#d49ffa' : '#ffd493';
         g.save();
         if (l > 0) {   // warm light pooled on the ground inside the ring
-          g.globalCompositeOperation = 'lighter'; g.globalAlpha = .34 * l; g.fillStyle = tint;
-          g.beginPath(); g.ellipse(x, y, u * Math.SQRT2 * .98, v * Math.SQRT2 * .98, 0, 0, Math.PI * 2); g.fill();
+          g.globalCompositeOperation = 'lighter'; g.globalAlpha = .62 * l; const gu = u * Math.SQRT2 * 1.12, gv = v * Math.SQRT2 * 1.12;
+          g.drawImage(Craft.puff(site?.kind === 'echo' ? [168, 110, 216] : [216, 168, 96]), x - gu, y - gv, gu * 2, gv * 2);
           g.globalCompositeOperation = 'source-over';
         }
-        // A flat stone slab at the centre with the empty chair cut into it.
-        g.globalAlpha = 1; g.fillStyle = '#4f4c58'; g.beginPath(); g.ellipse(x, y + 3, 33, 16.5, 0, 0, Math.PI * 2); g.fill();
-        g.fillStyle = mix('#8d8a94', tint, .5 * l); g.beginPath(); g.ellipse(x, y, 33, 16.5, 0, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = mix('#4a4752', tint, .85 * l); g.lineWidth = 2.5; g.lineJoin = 'round';
-        g.beginPath(); g.moveTo(x - 9, y - 9); g.lineTo(x + 3, y - 14); g.lineTo(x + 11, y - 9); g.lineTo(x - 1, y - 4); g.closePath();
-        g.moveTo(x - 9, y - 9); g.lineTo(x - 9, y + 2); g.moveTo(x - 1, y - 4); g.lineTo(x - 1, y + 7); g.moveTo(x + 11, y - 9); g.lineTo(x + 11, y + 1); g.stroke();
+        // A stone slab at the centre with the empty chair cut into it; the cut fills with light while the hero stands inside.
+        const slab = slabs(); g.globalAlpha = 1; g.drawImage(slab.stone, x - 44, y - 24, 88, 52); if (l > 0) { g.globalAlpha = l; g.drawImage(site?.kind === 'echo' ? slab.echo : slab.gold, x - 44, y - 24, 88, 52); g.globalAlpha = 1; }
         if (site) {   // caption and hint only for a site the current chapter asks for
           g.font = 'bold 14px sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#211c2b'; g.fillStyle = '#ffe5b1';
           g.strokeText(tr(site.name), x, y - 43); g.fillText(tr(site.name), x, y - 43);

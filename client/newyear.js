@@ -59,6 +59,9 @@
   line(g,[[0,-198],[-5,-224]],'#2e2850',4);line(g,[[0,-198],[3,-229]],'#2e2850',3);ellipse(g,0,-198,3.5,3.5,'#c9a24e');
   star(g,0,-250,15);
  }};
+ const made=new Map(),picture=(k,w,h,fn)=>{let c=made.get(k);if(!c){c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d'),I=q.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=fn((x+.5)/w,(y+.5)/h);I.data.set([v[0],v[1],v[2],Math.max(0,v[3])*255],(y*w+x)*4);}q.putImageData(I,0,0);made.set(k,c);}return c;};
+ const tail=c=>picture('t'+c,64,10,(u,v)=>{const y=(v-.5)*2,w=Math.pow(u,5)*.8;return [...c.map(k=>k+(255-k)*w),Math.pow(u,1.6)*Math.exp(-y*y*(9-6*u))*(u>.95?(1-u)/.05:1)];});
+ const head=c=>picture('h'+c,20,20,(u,v)=>{const d=Math.hypot(u-.5,v-.5)*2,w=Math.max(0,1-d*2.4);return [...c.map(k=>k+(255-k)*w),Math.pow(Math.max(0,1-d),1.8)];});
  window.NewYear={
   sync(next,nextRolls,seasons){state=next;rolls=nextRolls||{};day=seasons?.find(s=>s.id==='newyear')?.day||0;},
   get source(){return source;},
@@ -85,17 +88,26 @@
   fireworksPlan:plan,
   drawFireworks(g,zone,hero,t,w,h,reduced){
    const bursts=plan(zone,hero,t,reduced,w,h);if(!bursts.length)return {bursts:0,rays:0};
-   const rays=reduced?10:window.Prefs?.lowGraphics?12:24;let painted=0;
-   g.save();g.globalCompositeOperation='source-over';g.lineCap='round';
-   for(const b of bursts){
-    const p=b.phase;
-    if(!reduced&&p<.23){const y=b.y+(1-p/.23)*h*.19;g.globalAlpha=.5;line(g,[[b.x,y+15],[b.x,y]],b.color,2);continue;}
-    const age=reduced?.45:(p-.23)/.77,fade=reduced?.32:Math.max(0,1-age)*.95,r=b.r*(.2+Math.sqrt(age)*1.45);
-    g.globalAlpha=fade;
+   const rays=reduced?10:window.Prefs?.lowGraphics?12:24,low=!!window.Prefs?.lowGraphics;let painted=0;
+   const rgb=c=>c.slice(1).match(/../g).map(v=>parseInt(v,16)),rnd=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v);};
+   // A spark drags a tail along the way it has just flown: bright and nearly white at the head, gone at the end.
+   const spark=(x,y,vx,vy,len,wide,c,a)=>{const v=Math.hypot(vx,vy)||1;g.save();g.globalAlpha=a;g.translate(x,y);g.transform(vx/v,vy/v,-vy/v,vx/v,0,0);g.drawImage(tail(c),-len,-wide/2,len,wide);g.restore();};
+   const light=(x,y,r,c,a)=>{if(low||!window.Craft)return;g.globalAlpha=a;g.drawImage(Craft.puff(c),x-r,y-r,r*2,r*2);};
+   g.save();g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=true;
+   for(const [n,b] of bursts.entries()){
+    const p=b.phase,c=rgb(b.color),kind=n%4;
+    if(!reduced&&p<.23){      // the rocket climbing, slowing down, shedding gold
+     const u=p/.23,e=1-(1-u)*(1-u),x=b.x+Math.sin(u*9+n)*2.5,y=b.y+(1-e)*h*.27;light(x,y,16,[255,220,150],.5);spark(x,y,Math.sin(n)*.06,-1,20+46*(1-u),4.5,[255,214,140],.9);
+     if(!low)for(let i=0;i<6;i++){const q=rnd(n*31+i),d=q*44*(1-u*.6);g.globalAlpha=(1-q)*.7;g.fillStyle='#ffd58a';g.fillRect(x+(rnd(n*17+i+Math.floor(t*20))-.5)*8*q,y+d,1.6,1.6);}
+     continue;}
+    const age=reduced?.45:(p-.23)/.77,R=b.r*1.3,open=1-Math.pow(1-age,3.2),fall=age*age*(kind===1?92:44),r=R*(kind===1?1.75:1.9)*open,fade=(reduced?.34:Math.min(1,(1-age)*1.9))*.95;
+    if(!reduced){light(b.x,b.y,R*(2.4+age),c,.5*Math.pow(1-age,1.4));if(age<.12)light(b.x,b.y,b.r*1.3,[255,250,232],(1-age/.12)*.9);if(age>.35)light(b.x,b.y+fall*.5,b.r*1.8,[150,146,170],.10*Math.sin((age-.35)/.65*Math.PI));}
     for(let i=0;i<rays;i++){
-     const a=i*Math.PI*2/rays,spread=1+(i%3)*.08,x=b.x+Math.cos(a)*r*spread,y=b.y+Math.sin(a)*r*.85*spread+age*age*22;
-     line(g,[[b.x+Math.cos(a)*r*.72*spread,b.y+Math.sin(a)*r*.72*.85*spread+age*age*18],[x,y]],b.color,reduced?1.5:2.8);
-     if(!reduced&&!window.Prefs?.lowGraphics){ellipse(g,x,y,1.6,1.6,'#fff1cb');}
+     const q=rnd(n*53+i),inner=kind!==2&&i%3===2,a=i*Math.PI*2/rays+(q-.5)*.16,k=(inner?.56:.94)+q*(kind===2?.02:.14),cx=Math.cos(a)*k,cy=Math.sin(a)*k*(kind===2?.42:.92);
+     const x=b.x+cx*r,y=b.y+cy*r+fall,slow=Math.pow(1-age,2.2)*3.2,vx=cx*R*slow,vy=cy*R*slow+age*(kind===1?150:80),len=Math.max(5,R*(kind===1?.95:.62)*(.35+.65*Math.pow(1-age,.7)))*(inner?.7:1);
+     const tw=reduced||age<.55?1:.45+.55*Math.abs(Math.sin(t*17+i*2.7)),col=kind===1?[255,206,112]:inner?[255,240,206]:c;
+     spark(x,y,vx,vy,len,reduced?3:8,col,fade*tw);
+     if(!reduced&&!low){g.globalAlpha=fade*tw;g.drawImage(head(col),x-7.5,y-7.5,15,15);}
     }
     painted++;
    }

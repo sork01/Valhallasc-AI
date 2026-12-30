@@ -14,6 +14,7 @@
 
   // A picture painted once at twice the size; `lay` puts it at a world point through the caller's own camera, whatever its zoom.
   const sheets = new Map();
+  const sweep = () => { for (const s of sheets.values()) s.c.width = 1; sheets.clear(); };      // the hero has left the shore: nearly 20 MB of pictures go
   function sheet(key, [x, y, w, h], paint) {
     let s = sheets.get(key); if (s) return s; const k = window.Water?.software ? 1.25 : 2, c = document.createElement('canvas'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k);
     const g = c.getContext('2d'); g.scale(k, k); g.translate(-x, -y); paint(g); s = { c, x, y, w, h }; sheets.set(key, s); return s;
@@ -174,11 +175,11 @@
 
   window.MeadowDock = {
     // The pieces, for the opening cutscene (client/intro.js), which sails the ship in on its own camera.
-    ship, pier, moor,
+    ship, pier, moor, sweep,
     draw(g, zdef, w2s, t, wet) {
       const d = zdef.dock; if (!d) return;
       const [cx, cy] = w2s((d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2), W = g.canvas.width, Hh = g.canvas.height;
-      if (cx < -900 || cx > W + 900 || cy < -700 || cy > Hh + 700) { sheets.clear(); return; }
+      if (cx < -900 || cx > W + 900 || cy < -700 || cy > Hh + 700) { sweep(); return; }
       ship(g, d, w2s, t);
       pier(g, d, w2s, t, wet);
       moor(g, d, w2s);

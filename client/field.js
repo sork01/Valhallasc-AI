@@ -541,13 +541,13 @@
   // would paint the stand-in over the real ground, so the ground would change when you cross: a chunk is stale once any zone it stood in for has its context.
   const staleChunk = ch => ch.partial && unfinished(ch) || ch.standIn && ch.standIn.some(nb => ctxs.has(nb)) || ch.baked !== undefined && ch.baked !== stillWater();      // (or its water moves now and did not then, or the other way round)
   function setZone(z) {
-    window.Landscape?.repace(); window.Flora?.sweep(); window.Wilds?.sweep(); dropJobs(); calmSince = strolled = 0;
+    window.Landscape?.repace(); window.Flora?.sweep(); window.Wilds?.sweep(); window.MeadowDock?.sweep(); dropJobs(); calmSince = strolled = 0;
     miniFade = null;
     { const left = ctxs.get(zone); if (left) left.usedAt = performance.now(); }     // the zone you leave is still on screen: keep its ground
     const leftZone = zone;
     zone = ZONES[z] ? z : 0;
     ctxRecent = (leftZone === zone ? ctxRecent : [leftZone, ...ctxRecent]).filter((k, i, a) => k !== zone && a.indexOf(k) === i).slice(0, CTX_RECENT);
-    adoptCtx(ctxFor(zone));
+    adoptCtx(ctxFor(zone)); if (zdef.theme === 'longship') window.LongshipArt?.outboard(zdef, objects);
     // Neighbours across a seam keep a context too, built now so their ground is ready to draw beside the border and to swap
     // in when you cross; every other zone's ground is released.
     const keepZones = new Set([zone]);
@@ -1117,6 +1117,7 @@
       if (zdef.theme === 'chained_forge') for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) if (open(x, y)) ChainedForgeArt.detail(g, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, x, y, TW, TH, zdef);
       return { c, G, standIn: null };
     }
+    const boards = onto && fen && window.Floors ? [] : null, yards = boards && [zdef.city, ...(zdef.camps || [])].filter(Boolean), square = (x, y) => yards.some(c => x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1);      // the marsh town's walkways (floors.js); the bog around them is landscape.js's
     for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {
       const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP) continue;
       const i = y * MAP + x, px = (x - y) * TW / 2 - G.ox, py = (x + y) * TH / 2 - G.oy, tone = map.tone[i], dirt = map.dirt[i];
@@ -1125,6 +1126,7 @@
       if (map.nbFloor?.[i] && (zdef.theme === 'deep' || zdef.theme === 'nacre' || ctxs.has(map.nbFloor[i] - 1))) continue;   // a seam neighbour's floor: its own chunk draws it
       if (onto && (!map.floor[i] || !dirt && zdef.theme === 'city' || onto.paved(x, y))) continue;
       if (zdef.shapeFloor && !map.floor[i] && zdef.theme !== 'deep' && zdef.theme !== 'nacre') { if (map.edge[i]) outsideTile(g, px, py, map.edge[i], x, y, tone, ((x + y) & 1) ? 1.4 : -1.4, zdef.theme === 'ember', map.edgeDist[i]); continue; }
+      if (boards) { if (dirt || square(x, y)) boards.push([x, y, px, py]); continue; }
       const alt = city || onto ? 0 : ((x + y) & 1) ? 1.4 : -1.4, e = .7;
       if (!onto || planks && dirt && !(city && dirt === 1)) {
       g.fillStyle = flat(x, y, i, tone, dirt, alt);
@@ -1372,6 +1374,7 @@
       if (sky || moonwell) { if (isVoid(x + 1, y)) face(1); if (isVoid(x, y + 1)) face(-1); }
       else if (!zdef.shapeFloor) { if (!vault && x === MAP - 1) face(1); if (!vault && y === MAP - 1) face(-1); }
     }
+    if (boards?.length) Floors.deck(g, boards, (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && !!map.floor[y * MAP + x] && (!!map.dirt[y * MAP + x] || square(x, y)) && !onto.paved(x, y));
     if(zdef.theme==='ember') EmberwakeArt.shine(g,G,CH,TW,TH,zdef);
     if(zdef.theme==='emberwake'||zdef.theme==='ember') EmberwakeArt.molten(g,G,CH,TW,TH,zdef);
     return { c, G, standIn: stand_in.size ? [...stand_in] : null };
@@ -5086,6 +5089,7 @@
   function drawSky(g, t) {
     if (zdef.shapeFloor) { g.fillStyle = backdrop(); g.fillRect(0, 0, VW, VH); return; }   // beyond the drawn shallows (and the grid) lies open sea
     if (zdef.theme === 'arena') { g.fillStyle = '#191723'; g.fillRect(0, 0, VW, VH); return; }
+    if (window.Depths?.LOOK[zdef.theme]) { const [cx, cy] = camS(); Depths.draw(g, zdef.theme, VW, VH, t, cx, cy); return; }
     if (zdef.theme === 'emberwake') { EmberwakeArt.background(g,VW,VH,t); return; }
     if (zdef.theme === 'chained_forge') { const [cx,cy]=camS(); ChainedForgeArt.background(g,VW,VH,t,zdef,cx,cy,TW,TH); return; }
     if (zdef.theme === 'blackhour') { BlackhourArt.background(g,VW,VH,t); return; }
@@ -5161,18 +5165,11 @@
     return out.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
   }
   // A boss sign (BOSSMECH-SIGN-ENGINE): a wooden board on a post with a gold "!" that glints, so it is noticed. The
-  // words are not here; the server sends them when the sign is read. Pixel art through PixelFlow is still to come.
+  // words are not here; the server sends them when the sign is read. The picture is made in relics.js.
   function drawSign(g, sign, sx, sy, near) {
     const glint = reducedMotion() ? .5 : .5 + .5 * Math.sin(tAll * 3 + sign.x);
-    g.save(); g.translate(sx, sy); g.lineJoin = 'round'; g.lineWidth = 2.5; g.strokeStyle = '#2b1b12';
-    g.fillStyle = '#6b4526'; g.fillRect(-4, -34, 8, 34); g.strokeRect(-4, -34, 8, 34);
-    g.fillStyle = '#a26d3a'; g.beginPath(); g.roundRect(-26, -66, 52, 34, 4); g.fill(); g.stroke();
-    g.strokeStyle = '#7a4d27'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-24, -54); g.lineTo(24, -54); g.moveTo(-24, -44); g.lineTo(24, -44); g.stroke();
-    g.fillStyle = '#3a2412'; for (const x of [-21, 21]) for (const y of [-62, -37]) g.fillRect(x - 1.5, y - 1.5, 3, 3);
-    g.font = 'bold 32px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.strokeStyle = '#2b1b12'; g.fillStyle = '#ffd866';
-    g.strokeText('!', 0, -49); g.fillText('!', 0, -49);
-    if (glint > .75) { g.globalAlpha = (glint - .75) * 3; g.fillStyle = '#fff6cf'; g.beginPath(); g.arc(14, -60, 3.2, 0, 7); g.fill(); g.globalAlpha = 1; }
-    if (near) { g.font = 'bold 13px sans-serif'; g.lineWidth = 3; g.strokeStyle = '#281d20'; g.fillStyle = '#fff1c8'; g.strokeText('F · Read', 0, -78); g.fillText('F · Read', 0, -78); }
+    Relics.notice(g, sx, sy, glint); g.save(); g.translate(sx, sy); g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (near) { g.font = 'bold 13px sans-serif'; g.lineWidth = 3; g.strokeStyle = '#281d20'; g.fillStyle = '#fff1c8'; g.strokeText('F · Read', 0, -96); g.fillText('F · Read', 0, -96); }
     g.restore();
   }
   function drawChest(g, chest, sx, sy) {
@@ -5471,6 +5468,11 @@
     for (const e of effects) if (e.kind === 'splat') { const [sx, sy] = w2s(e.x, e.y), a = clamp(1 - (e.t - 3) / 3, 0, 1) * .5; g.fillStyle = e.col; g.globalAlpha = a; g.beginPath(); g.ellipse(sx, sy, 26 * e.s, 12 * e.s, 0, 0, 6.283); g.fill(); g.globalAlpha = 1; }
     for (const e of effects) {
       if (e.kind === 'slam') Craft.soft(g, () => drawGroundSlam(g, e), true);
+      else if (e.kind === 'forgeGround') {      // the burning patch the forge weapon leaves: a pool of embers on the floor
+        const [sx, sy] = w2s(e.x, e.y), a = Math.min(1, (e.life - e.t) * 2), beat = reducedMotion() ? .8 : .8 + .2 * Math.sin(e.t * 9); g.save(); g.globalAlpha = .55 * a; g.drawImage(Craft.puff([58, 16, 10]), sx - 78, sy - 37, 156, 74);
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = .8 * a * beat; g.drawImage(Craft.puff([255, 92, 26]), sx - 74, sy - 34, 148, 68); g.globalAlpha = .7 * a * beat; g.drawImage(Craft.puff([255, 206, 110]), sx - 34, sy - 15, 68, 30);
+        if (!reducedMotion()) for (let n = 0; n < 7; n++) { const u = (e.t * .9 + n * .37) % 1, x = Math.sin(n * 2.4) * 44; g.globalAlpha = Math.sin(u * Math.PI) * a * .9; g.drawImage(Craft.puff([255, 190, 96]), sx + x - 3, sy + Math.cos(n * 2.4) * 18 - u * 38 - 3, 6, 6); } g.restore();
+      }
       else if (groundSkillFx(e)) Craft.soft(g, () => drawSkillFx(g, e, 'floor'), true);
     }
     // Selection belongs to the floor, below every body and foreground object.
@@ -5487,7 +5489,7 @@
       if (City.art[o.kind]?.ground) continue;
       if (ownHidden(o)) continue;
       const [sx, sy] = w2s(o.x, o.y,o.z||0);
-      if (onScreen(sx, sy, Math.max(200, City.art[o.kind]?.box?.[3] || 0, (City.signHeight?.(o)||0)+25))) { const plant = plantOf(o, set), grown = plant ? null : growthOf(o, set); if (grown) { const it = { d: o.x + o.y, o, sx, sy, grown }; list.push(it); if (grown[0] === 'wild') stones.push([sx, sy, 0, 0, it]); else if (grown[1]) stones.push([sx, sy, grown[1]]); continue; } list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy, plant }); if (plant) plants.push(list[list.length - 1]); else if (o.kind === 'tree' || o.kind === 'pine') shadow(g, o.x, o.y, 46, 17, .22); else if (o.kind === 'bush') shadow(g, o.x, o.y, 30, 10, .22); else if (set[o.kind] || (zdef.theme === 'wyrd' && ['rock', 'spire', 'crag', 'elderash', 'ribcage', 'gallows'].includes(o.kind))) shadow(g, o.x, o.y, 26, 9, .25); }
+      if (onScreen(sx, sy, Math.max(200, City.art[o.kind]?.box?.[3] || 0, (City.signHeight?.(o)||0)+25))) { const plant = plantOf(o, set), grown = plant ? null : growthOf(o, set); if (grown) { const it = { d: o.x + o.y, o, sx, sy, grown }; list.push(it); if (grown[0] === 'wild') stones.push([sx, sy, 0, 0, it]); else if (grown[1]) stones.push([sx, sy, grown[1]]); continue; } list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0) + (o.ahead || 0), o, sx, sy, plant }); if (plant) plants.push(list[list.length - 1]); else if (o.kind === 'tree' || o.kind === 'pine') shadow(g, o.x, o.y, 46, 17, .22); else if (o.kind === 'bush') shadow(g, o.x, o.y, 30, 10, .22); else if (set[o.kind] || (zdef.theme === 'wyrd' && ['rock', 'spire', 'crag', 'elderash', 'ribcage', 'gallows'].includes(o.kind))) shadow(g, o.x, o.y, 26, 9, .25); }
     }
     ghostShadowKinds = new Set();
     for (const o of map.ghosts || []) {
@@ -5582,22 +5584,7 @@
       } else if (it.drop) {
         const d = it.drop, item = WORLD_ITEMS.find(i => i.id === d.item);
         drawLootPillar(g, d, item, it.sx, it.sy, t);
-        g.save(); g.translate(it.sx + (d.item ? 12 : -8), it.sy - d.z); g.fillStyle = item?.kind==='bag'?bagColor(item):d.col; g.strokeStyle = OL; g.lineWidth = 2.4;
-        if(item?.kind==='bag') {
-          g.shadowColor=bagColor(item);g.shadowBlur=13;
-          g.fillRect(-10,-7,20,16);g.strokeRect(-10,-7,20,16);
-          g.beginPath();g.arc(0,-7,5,Math.PI,0);g.stroke();g.shadowBlur=0;
-          g.fillStyle='#fff7dd';g.font='bold 10px sans-serif';g.textAlign='center';g.fillText(String(item.bagSlots),0,5);
-          g.restore();continue;
-        }
-        if (item && (d.gear?.rarity || item.rarity) !== 'common') { g.shadowColor = d.col; g.shadowBlur = 12; }
-        g.beginPath();
-        if (d.item) { g.moveTo(0,-12); g.lineTo(10,-2); g.lineTo(0,8); g.lineTo(-10,-2); g.closePath(); }
-        else { g.moveTo(0, -9); g.bezierCurveTo(8, -1, 8, 6, 0, 6); g.bezierCurveTo(-8, 6, -8, -1, 0, -9); }
-        g.fill(); g.stroke(); g.shadowBlur = 0;
-        if (item?.class) { g.fillStyle = '#112b49'; g.font = 'bold 12px sans-serif'; g.textAlign = 'center'; g.fillText(item.kind === 'weapon' ? '⚔' : '◆', 0, 3); }
-        else { g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(-2.4, -1, 1.8, 0, 6.283); g.fill(); }
-        g.restore();
+        g.save(); g.translate(it.sx + (d.item ? 12 : -8), it.sy); Loot.draw(g, d, item, item?.kind === 'bag' ? bagColor(item) : null, reducedMotion() ? 0 : t); g.restore();
         if (d.gear && hero && Math.hypot(hero.x-d.x, hero.y-d.y) < 8) plates.push({ drop: d, item, sx: it.sx, sy: it.sy });
       } else if (it.remote) {
         const remote = it.remote; g.save(); g.translate(it.sx, it.sy);
@@ -5624,6 +5611,7 @@
     // Light is applied after the world and before UI plates, attacks, loot labels and other combat feedback.
     const nightFocus = { hero: [hsx, hsy], target: hero.target && !hero.target.dead ? w2s(hero.target.x, hero.target.y) : null };
     window.DayNight?.draw(g, VW, VH, map.vlights?.length ? nightLights.filter(o => !ownHidden(o)).concat(map.vlights) : nightLights, w2s, nightFocus);
+    { const n = (window.DayNight?.nightMix || 0) * (window.DayNight?.outdoorBlend ?? 1); if (n > .05) window.EmberwakeArt?.nightShine(g, VW, VH, zdef, ...camS(), n); }
     window.Wilds?.night(g);
     if (marker) { const [sx, sy] = w2s(marker.x, marker.y), p = (marker.t * 2) % 1; g.strokeStyle = `rgba(255,236,150,${1 - p * .6})`; g.lineWidth = 3; g.beginPath(); g.ellipse(sx, sy, 10 + p * 12, 5 + p * 6, 0, 0, 6.283); g.stroke(); }
     for (const p of plates) {
@@ -5708,12 +5696,6 @@
       const [sx, sy] = w2s(actor.x + Math.cos(phase) * .8, actor.y + Math.sin(phase) * .8, 75);
       g.save(); g.fillStyle='#ff8d37'; g.beginPath(); g.arc(sx,sy,7,0,Math.PI*2); g.fill();
       g.fillStyle='#fff0ae'; g.beginPath(); g.arc(sx-1,sy-2,3,0,Math.PI*2); g.fill(); g.restore();
-    } else if (e.kind === 'forgeGround') {
-      const [sx,sy]=w2s(e.x,e.y);g.save();g.globalAlpha=.4*Math.min(1,(e.life-e.t)*2);
-      g.fillStyle='#e35b23';g.beginPath();g.ellipse(sx,sy,58,26,0,0,Math.PI*2);g.fill();
-      g.strokeStyle='#ffc477';g.lineWidth=2;g.beginPath();
-      for(let n=0;n<5;n++){const x=sx-36+n*18;g.moveTo(x,sy+7);g.lineTo(x+5,sy-7);}
-      g.stroke();g.restore();
     } else if (e.kind === 'ring') Craft.soft(g, () => {
       if (e.t < 0) return;
       const p = e.still ? .25 : e.t / (e.life ?? .9), [sx, sy] = w2s(e.x, e.y), m = e.grow || 1;
@@ -5855,9 +5837,10 @@
     const d = darkG; d.globalCompositeOperation = 'source-over'; d.clearRect(0, 0, VW, VH); d.fillStyle = zdef.theme === 'chained_forge' ? 'rgba(28,9,15,.15)' : zdef.theme === 'blackhour' ? 'rgba(18,11,30,.24)' : zdef.theme === 'longship' ? 'rgba(5,25,30,.24)' : zdef.theme === 'skybridge' ? 'rgba(9,16,34,.36)' : zdef.theme === 'nornroot' ? 'rgba(9,22,18,.26)' : zdef.theme === 'eye_below' ? 'rgba(2,15,28,.65)' : zdef.theme === 'elder_hollow' ? 'rgba(12,24,12,.30)' : zdef.theme === 'thousandfold' ? 'rgba(24,11,31,.32)' : zdef.theme === 'rain_crown' ? 'rgba(4,28,26,.49)' : zdef.theme === 'seed_vault' ? 'rgba(19,28,8,.34)' : zdef.theme === 'sunken_astrolabe' ? 'rgba(8,24,32,.49)' : zdef.theme === 'thunderheart_gate' ? 'rgba(7,19,38,.50)' : zdef.theme === 'blooming_labyrinth' ? 'rgba(14,27,17,.29)' : zdef.theme === 'solar_crucible' ? 'rgba(39,17,9,.43)' : zdef.theme === 'cathedral_left' ? 'rgba(4,24,29,.49)' : zdef.theme === 'cathedral_right' ? 'rgba(24,9,24,.51)' : zdef.theme === 'cathedral_main' ? 'rgba(8,10,30,.54)' : CathedralArt.isTheme(zdef.theme) ? 'rgba(3,9,24,.56)' : zdef.theme === 'vault' ? 'rgba(7,12,20,.63)' : 'rgba(3,4,10,.84)'; d.fillRect(0, 0, VW, VH);
     d.globalCompositeOperation = 'destination-out';
     const pool = (x, y, r, a) => {
-      if (x < -r || x > VW + r || y < -r || y > VH + r) return;
-      const gr = d.createRadialGradient(x, y, r * .06, x, y, r); gr.addColorStop(0, `rgba(0,0,0,${a})`); gr.addColorStop(.5, `rgba(0,0,0,${a * .62})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      d.fillStyle = gr; d.beginPath(); d.ellipse(x, y, r, r * .6, 0, 0, 6.283); d.fill();
+      if (x < -r * 1.1 || x > VW + r * 1.1 || y < -r || y > VH + r) return;
+      // the light itself is flattened, so it has faded to nothing where it ends (a round one cut to an oval stopped dead above and below)
+      const gr = d.createRadialGradient(0, 0, r * .05, 0, 0, r); for (const [at, k] of [[0, 1], [.2, .92], [.4, .7], [.6, .4], [.8, .13], [1, 0]]) gr.addColorStop(at, `rgba(0,0,0,${a * k})`);
+      d.save(); d.translate(x, y); d.scale(1.1, .74); d.fillStyle = gr; d.beginPath(); d.arc(0, 0, r, 0, 6.283); d.fill(); d.restore();
     };
     const [hx, hy] = w2s(hero.x, hero.y); pool(hx, hy - 36, 540, .97);
     for (const o of objects) {
@@ -5931,39 +5914,42 @@
     }
     g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(mask, 0, 0, w, h); g.restore();
   }
+  // The colours of a zone's own kinds of ground (scree, marsh, blossom, ash …) on the maps, by the number in its groundSpans.
+  const groundPalette = theme => ({ emberwake: EMBERWAKE_MINI, ember: EMBER_MINI, frost: FROST_MINI, fen: FEN_MINI, wyrd: WYRD_MINI, astral: ASTRAL_MINI, orrery: ORRERY_MINI, prismwaste: PRISM_MINI, stormglass: STORM_MINI, sunward: SUNWARD_MINI, ribbonwild: RIBBON_MINI, tanglecrown: TANGLE_MINI, worldtree: VEYR_MINI, lapiserg: LAPIS_MINI, cairnspine: CAIRN_MINI, frostwake: FROSTWAKE_MINI })[theme] || MEADOW_MINI;
   function renderMini() {
     const U = miniUnits(), [c, g] = canvasOf(U, U, 4), k = U / MAP, ember = zdef.theme === 'ember', frost = zdef.theme === 'frost', fen = zdef.theme === 'fen', city = zdef.theme === 'city' || zdef.theme === 'asterion', vault = zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'vault' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme), wyrd = zdef.theme === 'wyrd', sky = zdef.theme === 'sky', astral = zdef.theme === 'astral', prism = zdef.theme === 'prismwaste', orrery = zdef.theme === 'orrery', moonspore = zdef.theme === 'moonspore', stormglass = zdef.theme === 'stormglass', sunward = zdef.theme === 'sunward', ribbonwild = zdef.theme === 'ribbonwild', tanglecrown = zdef.theme === 'tanglecrown', worldtree = zdef.theme === 'worldtree', heartwood = zdef.theme === 'heartwood', lapis = zdef.theme === 'lapiserg', frostwake = zdef.theme === 'frostwake', cairn = zdef.theme === 'cairnspine', yearwheel = zdef.theme === 'yearwheel', moonwell = zdef.theme === 'moonwell', deep = zdef.theme === 'deep' || zdef.theme === 'nacre';
-    g.fillStyle = zdef.theme === 'emberwake' ? '#49414d' : zdef.theme === 'chained_forge' ? '#6b302b' : zdef.theme === 'blackhour' ? '#181522' : zdef.theme === 'longship' ? '#123b46' : zdef.theme === 'skybridge' ? '#19223b' : zdef.theme === 'nornroot' ? '#273c32' : moonwell ? '#153d58' : CathedralArt.isTheme(zdef.theme) ? '#080e20' : deep ? '#0b3550' : sky ? (bigSky() ? '#4f88dc' : '#1a1838') : worldtree ? '#2d8866' : heartwood ? '#795b41' : frostwake ? '#c9e4ee' : cairn ? '#656b71' : lapis ? '#d5ac6c' : tanglecrown ? '#287a5b' : ribbonwild ? '#e58fb4' : sunward ? '#5baa49' : stormglass ? '#263b51' : zdef.theme === 'elder_hollow' ? '#192b1f' : zdef.theme === 'thousandfold' ? '#40264d' : zdef.theme === 'rain_crown' ? '#1c5251' : zdef.theme === 'seed_vault' ? '#415532' : zdef.theme === 'sunken_astrolabe' ? '#244653' : zdef.theme === 'thunderheart_gate' ? '#263e62' : zdef.theme === 'blooming_labyrinth' ? '#274531' : zdef.theme === 'solar_crucible' ? '#65402d' : moonspore ? '#1c4244' : orrery ? '#37394e' : prism ? '#ad887e' : astral ? '#39776f' : vault ? '#07080e' : city ? '#5f9b4a' : wyrd ? '#6a5430' : fen ? '#2f4a2c' : frost ? '#cfe3f0' : ember ? '#2b1f22' : '#3f9b48'; g.fillRect(0, 0, U, U);   // the whole canvas: a shaped zone's is bigger than 144 units, and the strip the fill missed was black on the minimap
+    g.fillStyle = zdef.theme === 'emberwake' ? '#49414d' : zdef.theme === 'chained_forge' ? '#6b302b' : zdef.theme === 'blackhour' ? '#181522' : zdef.theme === 'longship' ? '#123b46' : zdef.theme === 'skybridge' ? '#19223b' : zdef.theme === 'nornroot' ? '#273c32' : moonwell ? '#153d58' : CathedralArt.isTheme(zdef.theme) ? '#080e20' : deep ? '#0b3550' : sky ? (bigSky() ? '#4f88dc' : '#1a1838') : worldtree ? '#2d8866' : heartwood ? '#795b41' : frostwake ? '#c9e4ee' : cairn ? '#656b71' : lapis ? '#d5ac6c' : tanglecrown ? '#287a5b' : ribbonwild ? '#e58fb4' : sunward ? '#5baa49' : stormglass ? '#263b51' : zdef.theme === 'elder_hollow' ? '#192b1f' : zdef.theme === 'thousandfold' ? '#40264d' : zdef.theme === 'rain_crown' ? '#1c5251' : zdef.theme === 'seed_vault' ? '#415532' : zdef.theme === 'sunken_astrolabe' ? '#244653' : zdef.theme === 'thunderheart_gate' ? '#263e62' : zdef.theme === 'blooming_labyrinth' ? '#274531' : zdef.theme === 'solar_crucible' ? '#65402d' : moonspore ? '#1c4244' : orrery ? '#37394e' : prism ? '#ad887e' : astral ? '#39776f' : vault ? '#07080e' : city ? '#6a9440' : wyrd ? '#6a5430' : fen ? '#2f4a2c' : frost ? '#dce8f2' : ember ? '#6b4a34' : '#6a9440'; g.fillRect(0, 0, U, U);   // the whole canvas: a shaped zone's is bigger than 144 units, and the strip the fill missed was black on the minimap
     if(zdef.gmOnly)for(let y=0;y<MAP;y++)for(let x=0;x<MAP;x++){g.fillStyle=GMIsland.ground(x,y,0,map.dirt[y*MAP+x],0);g.fillRect(x*k,y*k,k+.1,k+.1);}
     if (yearwheel) { const yc=zdef.yearCentre||[200,200], qx=yc[0]*k, qy=yc[1]*k; for(const [x,y,w,h,col] of [[0,0,qx,qy,'#d7edf5'],[qx,0,U-qx,qy,'#bd7951'],[0,qy,qx,U-qy,'#73bc77'],[qx,qy,U-qx,U-qy,'#dbb45a']]) {g.fillStyle=col;g.fillRect(x,y,w,h);} }
     if (ribbonwild && !map.gk) for(let y=0;y<MAP;y++)for(let x=0;x<MAP;x++){const hue=[344,44,177,272][Math.floor(((Math.atan2(y-67,x-72)+Math.PI*2+Math.PI/4)%(Math.PI*2))/(Math.PI/2))];g.fillStyle=`hsl(${hue},57%,68%)`;g.fillRect(x*k,y*k,k+.5,k+.5);}
-    if (map.gk) for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) { const q = map.gk[y * MAP + x]; if (q) { g.fillStyle = (zdef.theme === 'emberwake' ? EMBERWAKE_MINI : ember ? EMBER_MINI : frost ? FROST_MINI : fen ? FEN_MINI : wyrd ? WYRD_MINI : astral ? ASTRAL_MINI : orrery ? ORRERY_MINI : prism ? PRISM_MINI : stormglass ? STORM_MINI : sunward ? SUNWARD_MINI : ribbonwild ? RIBBON_MINI : tanglecrown ? TANGLE_MINI : worldtree ? VEYR_MINI : lapis ? LAPIS_MINI : cairn ? CAIRN_MINI : frostwake ? FROSTWAKE_MINI : MEADOW_MINI)[q]; g.fillRect(x * k, y * k, k + .5, k + .5); } }
+    if (map.gk) for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) { const q = map.gk[y * MAP + x]; if (q) { g.fillStyle = groundPalette(zdef.theme)[q]; g.fillRect(x * k, y * k, k + .5, k + .5); } }
     if (sky || moonwell) { for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) if (map.floor[y * MAP + x]) { g.fillStyle = moonwell ? MoonwellArt.minimap(x,y,map.dirt[y*MAP+x],zdef) : map.dirt[y * MAP + x] ? '#f0c8f4' : '#8ad4b8'; g.fillRect(x * k, y * k, k + .5, k + .5); } }
-    else for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) if (map.dirt[y * MAP + x]) { g.fillStyle = zdef.theme === 'emberwake' ? '#ae8a6e' : zdef.theme === 'chained_forge' ? '#bca69e' : zdef.theme === 'blackhour' ? '#82758d' : zdef.theme === 'longship' ? '#c5a475' : zdef.theme === 'skybridge' ? '#8dd8f2' : zdef.theme === 'nornroot' ? '#c29b59' : DungeonVisual.styles[zdef.theme] ? DungeonVisual.minimap(zdef.theme,x,y,zdef) : CathedralArt.isTheme(zdef.theme) ? CathedralArt.style(zdef.theme).left : yearwheel ? ['#e8c498','#e9bd7d','#bf8c6b','#b8d9e9'][yearSeason(x,y)] : deep ? '#c8c29a' : zdef.theme === 'elder_hollow' ? '#597251' : zdef.theme === 'thousandfold' ? '#ae779d' : zdef.theme === 'rain_crown' ? '#6aa895' : zdef.theme === 'seed_vault' ? '#b6a676' : zdef.theme === 'sunken_astrolabe' ? '#c0ac79' : zdef.theme === 'thunderheart_gate' ? '#b6d4e6' : zdef.theme === 'blooming_labyrinth' ? '#e2b7cf' : zdef.theme === 'solar_crucible' ? '#e8ba77' : zdef.theme === 'amber_archive' ? '#eac286' : zdef.theme === 'silent_solstice' ? '#b8d5e8' : zdef.theme === 'vault' ? VaultArt.minimap(x,y,zdef.rooms) : vault ? '#3a3f55' : city ? (map.dirt[y * MAP + x] === 2 ? '#ece2c8' : map.dirt[y * MAP + x] === 3 ? '#b8765a' : '#b6a98c') : worldtree ? '#c19a60' : heartwood ? '#b58a5b' : frostwake ? '#8fc6d8' : cairn ? '#b49a75' : lapis ? '#efd49b' : tanglecrown ? '#b99a62' : ribbonwild ? '#ffe2a2' : sunward ? '#d8bd83' : stormglass ? '#9ebdc1' : moonspore ? '#a5c4a8' : orrery ? '#ad907b' : prism ? '#ead7a8' : astral ? '#d7bc84' : wyrd ? '#b89860' : fen ? '#8a6a40' : frost ? '#9fb7cc' : ember ? '#6a5040' : '#c9a26a'; g.fillRect(x * k, y * k, k + .5, k + .5); }
+    else for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) if (map.dirt[y * MAP + x]) { g.fillStyle = zdef.theme === 'emberwake' ? '#ae8a6e' : zdef.theme === 'chained_forge' ? '#bca69e' : zdef.theme === 'blackhour' ? '#82758d' : zdef.theme === 'longship' ? '#c5a475' : zdef.theme === 'skybridge' ? '#8dd8f2' : zdef.theme === 'nornroot' ? '#c29b59' : DungeonVisual.styles[zdef.theme] ? DungeonVisual.minimap(zdef.theme,x,y,zdef) : CathedralArt.isTheme(zdef.theme) ? CathedralArt.style(zdef.theme).left : yearwheel ? ['#e8c498','#e9bd7d','#bf8c6b','#b8d9e9'][yearSeason(x,y)] : deep ? '#c8c29a' : zdef.theme === 'elder_hollow' ? '#597251' : zdef.theme === 'thousandfold' ? '#ae779d' : zdef.theme === 'rain_crown' ? '#6aa895' : zdef.theme === 'seed_vault' ? '#b6a676' : zdef.theme === 'sunken_astrolabe' ? '#c0ac79' : zdef.theme === 'thunderheart_gate' ? '#b6d4e6' : zdef.theme === 'blooming_labyrinth' ? '#e2b7cf' : zdef.theme === 'solar_crucible' ? '#e8ba77' : zdef.theme === 'amber_archive' ? '#eac286' : zdef.theme === 'silent_solstice' ? '#b8d5e8' : zdef.theme === 'vault' ? VaultArt.minimap(x,y,zdef.rooms) : vault ? '#3a3f55' : city ? (map.dirt[y * MAP + x] === 2 ? '#ece2c8' : map.dirt[y * MAP + x] === 3 ? '#b8765a' : '#b6a98c') : worldtree ? '#c19a60' : heartwood ? '#b58a5b' : frostwake ? '#8fc6d8' : cairn ? '#b49a75' : lapis ? '#efd49b' : tanglecrown ? '#b99a62' : ribbonwild ? '#ffe2a2' : sunward ? '#d8bd83' : stormglass ? '#9ebdc1' : moonspore ? '#a5c4a8' : orrery ? '#ad907b' : prism ? '#ead7a8' : astral ? '#d7bc84' : wyrd ? '#b89860' : fen ? '#8a6a40' : frost ? '#9fb7cc' : ember ? '#a08468' : '#b48d5e'; g.fillRect(x * k, y * k, k + .5, k + .5); }
     if (wyrd) { const rv = zdef.shape ? 226 / MAP : .5625, gr = g.createLinearGradient(0, 0, 0, U); gr.addColorStop(0, 'rgba(120,128,92,.95)'); gr.addColorStop(rv - .14, 'rgba(120,128,92,.9)'); gr.addColorStop(rv, 'rgba(120,128,92,0)'); g.fillStyle = gr; g.fillRect(0, 0, U, U); for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) if (map.dirt[y * MAP + x]) { g.fillStyle = '#c4b290'; if (y < MAP * (zdef.shape ? 226 / MAP : .5)) g.fillRect(x * k, y * k, k + .5, k + .5); } }
     if (zdef.city && !city && zdef.theme !== 'nacre') for (const c of [zdef.city, ...(zdef.camps || [])]) {
       g.fillStyle=yearwheel ? ['#a1d9a1','#ecc583','#d59468','#b7d9e8'][yearSeason(c.plaza.x,c.plaza.y)] : deep ? '#4a7a82' : sky ? '#cdd2f2' : worldtree ? '#77b475' : heartwood ? '#b18b5f' : frostwake ? '#aad9e7' : cairn ? '#bdab8e' : lapis ? '#e6bb78' : tanglecrown ? '#6dab70' : ribbonwild ? '#e9a8c7' : sunward ? '#76ad56' : stormglass ? '#55798a' : moonspore ? '#719b83' : orrery ? '#a58a77' : prism ? '#c5a58d' : astral ? '#8fa9b2' : wyrd ? '#8a6a44' : fen ? '#6a5238' : frost ? '#8fa6bd' : ember ? '#88705d' : '#d8cbb0'; g.fillRect(c.x0*k,c.y0*k,(c.x1-c.x0)*k,(c.y1-c.y0)*k);
       g.fillStyle=wyrd ? '#ffd9a0' : fen ? '#ffe08a' : frost ? '#ffd27a' : ember ? '#ffb65c' : '#68bcc6'; g.beginPath();g.arc(c.plaza.x*k,c.plaza.y*k,3,0,Math.PI*2);g.fill();
     }
+    const late = [];      // what stands on the ground: drawn when the ground is painted
     for (const o of objects) {
       if (o.kind === 'post' || o.kind === 'void') continue;
       if (o.fishingWater) { g.fillStyle = '#65cce8'; g.beginPath(); g.arc(o.x * k, o.y * k, Math.max(2.5, o.r * k), 0, Math.PI * 2); g.fill(); continue; }
       if (o.kind === 'ew_lava') {g.fillStyle='#ed864a';g.beginPath();g.arc(o.x*k,o.y*k,o.r*k,0,Math.PI*2);g.fill();continue;}
-      if (moonwell) {g.fillStyle=o.kind==='moonmirror'?'#f8e8ad':o.kind==='moonlily'?'#c6e4d6':'#9af2d7';g.fillRect(o.x*k-.7,o.y*k-.7,1.4,1.4);continue;}
-      if (orrery) { g.fillStyle = o.kind === 'clockwall' ? '#c8aa80' : o.kind === 'blackspire' ? '#778399' : o.kind === 'stillpoint' ? '#d3b683' : '#9b8693'; g.fillRect(o.x*k-.7,o.y*k-.7,1.4,1.4); continue; }
-      if (moonspore) { g.fillStyle = o.kind === 'mooncaps' ? '#c4f4af' : o.kind === 'gloomstalk' ? '#426e62' : o.kind === 'lamphouse' ? '#9ac3a7' : '#83bfa1'; g.fillRect(o.x*k-.7,o.y*k-.7,1.4,1.4); continue; }
-      if (zdef.theme === 'stormglass') {g.fillStyle=o.kind==='eye_arch'?'#d5f6f2':o.kind==='meetingstone'?'#59d9ff':o.kind==='stormlamp'?'#9fe8ee':'#729ba6';g.fillRect(o.x*k-.7,o.y*k-.7,1.4,1.4);continue;}
-      if (worldtree) {g.fillStyle=o.kind==='worldheart_trunk'?'#d5ae6e':o.kind==='hollow_arch'?'#e3d296':o.kind==='hanging_pod'?'#93cc83':'#5db979';g.fillRect(o.x*k-1,o.y*k-1,2,2);continue;}
-      if (heartwood) {g.fillStyle=o.kind==='heartwood_vault'?'#ffe09f':o.kind==='heartwood_core'?'#a4e5a5':'#c59a68';g.fillRect(o.x*k-1,o.y*k-1,2,2);continue;}
-      if (yearwheel) {g.fillStyle=o.kind.includes('gate')?'#ffe9b7':o.kind.includes('lodge')?'#f3e2b0':o.kind.includes('pool')?'#80dedc':['#87bf8d','#f4bb65','#d77d53','#a8dce9'][yearSeason(o.x,o.y)];g.fillRect(o.x*k-1,o.y*k-1,2,2);continue;}
-      if (cairn) {g.fillStyle=o.kind==='cairn_thunder_gate'?'#e7c180':o.kind==='cairn_dead_tree'?'#d8d3c5':o.kind==='cairn_boulder'?'#4a5661':'#a39785';g.fillRect(o.x*k-1,o.y*k-1,2,2);continue;}
-      if (frostwake) {g.fillStyle=o.kind==='frostwake_crevasse'?'#27769f':o.kind==='frostwake_frozen_pool'?'#68b7d0':o.kind==='frostwake_snow_pine'?'#438496':o.kind==='frostwake_obelisk'?'#9af1d3':o.kind==='frostwake_peak'?'#7e8da3':o.kind==='frostwake_lodge'?'#8f6f4f':o.kind==='rampart'||o.kind==='tower'?'#f4fbff':'#c6e8ef';g.fillRect(o.x*k-1,o.y*k-1,2,2);continue;}
-      if (lapis) {g.fillStyle=o.kind==='lapis_astrolabe'?'#e9d2a3':o.kind==='lapis_oasis'?'#56c2c5':o.kind==='lapis_date_palm'?'#6a9c6d':'#d8ae79';g.fillRect(o.x*k-1,o.y*k-1,2,2);continue;}
-      if (tanglecrown) {g.fillStyle=o.kind==='rain_crown_temple'?'#f1d78b':o.kind==='jungle_water'||o.kind==='jade_pool'?'#59bac0':o.kind==='kapok_tree'||o.kind==='strangler_fig'?'#255d4b':o.kind==='banyan_lodge'?'#c4ab77':'#70b77c';g.fillRect(o.x*k-.9,o.y*k-.9,1.8,1.8);continue;}
-      if (ribbonwild) {if(map.gk&&(o.kind==='festival_bloom'||o.kind==='pinwheel'||o.kind==='ribbon_pole'||o.kind==='confetti_lantern'||o.kind==='rw_blossom_tree'||o.kind==='mosaic_disc'))continue;g.fillStyle=o.kind==='grand_pavilion_gate'?'#fff0b5':o.kind==='silk_pavilion'?'#f6d166':o.kind==='fan_topiary'?'#52bfc9':o.kind==='parade_standard'||o.kind==='mask_dais'?'#e670a0':'#edb7cc';g.fillRect(o.x*k-.9,o.y*k-.9,1.8,1.8);continue;}
-      if (sunward) {if(o.kind==='water'){g.fillStyle='#73bad0';g.beginPath();g.arc(o.x*k,o.y*k,Math.max(1.3,o.r*k),0,6.283);g.fill();continue;}g.fillStyle=o.kind==='elder_hollow_gate'?'#ffe28a':o.kind==='meetingstone'?'#59d9ff':o.kind.includes('tree')?'#316e35':o.kind==='vale_cottage'||o.kind==='watermill'||o.kind==='meadow_cottage'||o.kind==='meadow_mill'?'#f0d7a2':o.kind==='rampart'||o.kind==='tower'?'#f3ead0':'#8cac56';g.fillRect(o.x*k-.8,o.y*k-.8,1.6,1.6);continue;}
-      if (prism) { g.fillStyle = o.kind === 'mirrorwall' ? '#e8d9ef' : o.kind === 'sunspire' ? '#ffe3ae' : o.kind === 'shade_tent' ? '#a5798f' : '#a9909a'; g.fillRect(o.x*k-.7,o.y*k-.7,1.4,1.4); continue; }
-      if (astral) { g.fillStyle = o.kind === 'crystal' || o.kind === 'obelisk' ? '#a4e9e3' : o.kind === 'astraltree' ? '#244f64' : o.kind === 'starstone' ? '#637994' : o.kind === 'astrolamp' ? '#ffe2a0' : o.kind === 'starbloom' ? '#d8afe9' : '#5eaa91'; g.fillRect(o.x * k - .55, o.y * k - .55, 1.1, 1.1); continue; }
+      if (moonwell) {g.fillStyle=o.kind==='moonmirror'?'#f8e8ad':o.kind==='moonlily'?'#c6e4d6':'#9af2d7';late.push([o, g.fillStyle, .7]); continue;}
+      if (orrery) { g.fillStyle = o.kind === 'clockwall' ? '#c8aa80' : o.kind === 'blackspire' ? '#778399' : o.kind === 'stillpoint' ? '#d3b683' : '#9b8693'; late.push([o, g.fillStyle, .7]); continue; }
+      if (moonspore) { g.fillStyle = o.kind === 'mooncaps' ? '#c4f4af' : o.kind === 'gloomstalk' ? '#426e62' : o.kind === 'lamphouse' ? '#9ac3a7' : '#83bfa1'; late.push([o, g.fillStyle, .7]); continue; }
+      if (zdef.theme === 'stormglass') {g.fillStyle=o.kind==='eye_arch'?'#d5f6f2':o.kind==='meetingstone'?'#59d9ff':o.kind==='stormlamp'?'#9fe8ee':'#729ba6';late.push([o, g.fillStyle, .7]); continue;}
+      if (worldtree) {g.fillStyle=o.kind==='worldheart_trunk'?'#d5ae6e':o.kind==='hollow_arch'?'#e3d296':o.kind==='hanging_pod'?'#93cc83':'#5db979';late.push([o, g.fillStyle, 1]); continue;}
+      if (heartwood) {g.fillStyle=o.kind==='heartwood_vault'?'#ffe09f':o.kind==='heartwood_core'?'#a4e5a5':'#c59a68';late.push([o, g.fillStyle, 1]); continue;}
+      if (yearwheel) {g.fillStyle=o.kind.includes('gate')?'#ffe9b7':o.kind.includes('lodge')?'#f3e2b0':o.kind.includes('pool')?'#80dedc':['#87bf8d','#f4bb65','#d77d53','#a8dce9'][yearSeason(o.x,o.y)];late.push([o, g.fillStyle, 1]); continue;}
+      if (cairn) {g.fillStyle=o.kind==='cairn_thunder_gate'?'#e7c180':o.kind==='cairn_dead_tree'?'#d8d3c5':o.kind==='cairn_boulder'?'#4a5661':'#a39785';late.push([o, g.fillStyle, 1]); continue;}
+      if (frostwake) {g.fillStyle=o.kind==='frostwake_crevasse'?'#27769f':o.kind==='frostwake_frozen_pool'?'#68b7d0':o.kind==='frostwake_snow_pine'?'#438496':o.kind==='frostwake_obelisk'?'#9af1d3':o.kind==='frostwake_peak'?'#7e8da3':o.kind==='frostwake_lodge'?'#8f6f4f':o.kind==='rampart'||o.kind==='tower'?'#f4fbff':'#c6e8ef';late.push([o, g.fillStyle, 1]); continue;}
+      if (lapis) {g.fillStyle=o.kind==='lapis_astrolabe'?'#e9d2a3':o.kind==='lapis_oasis'?'#56c2c5':o.kind==='lapis_date_palm'?'#6a9c6d':'#d8ae79';late.push([o, g.fillStyle, 1]); continue;}
+      if (tanglecrown) {g.fillStyle=o.kind==='rain_crown_temple'?'#f1d78b':o.kind==='jungle_water'||o.kind==='jade_pool'?'#59bac0':o.kind==='kapok_tree'||o.kind==='strangler_fig'?'#255d4b':o.kind==='banyan_lodge'?'#c4ab77':'#70b77c';late.push([o, g.fillStyle, .9]); continue;}
+      if (ribbonwild) {if(map.gk&&(o.kind==='festival_bloom'||o.kind==='pinwheel'||o.kind==='ribbon_pole'||o.kind==='confetti_lantern'||o.kind==='rw_blossom_tree'||o.kind==='mosaic_disc'))continue;g.fillStyle=o.kind==='grand_pavilion_gate'?'#fff0b5':o.kind==='silk_pavilion'?'#f6d166':o.kind==='fan_topiary'?'#52bfc9':o.kind==='parade_standard'||o.kind==='mask_dais'?'#e670a0':'#edb7cc';late.push([o, g.fillStyle, .9]); continue;}
+      if (sunward) {if(o.kind==='water'){g.fillStyle='#73bad0';g.beginPath();g.arc(o.x*k,o.y*k,Math.max(1.3,o.r*k),0,6.283);g.fill();continue;}g.fillStyle=o.kind==='elder_hollow_gate'?'#ffe28a':o.kind==='meetingstone'?'#59d9ff':o.kind.includes('tree')?'#316e35':o.kind==='vale_cottage'||o.kind==='watermill'||o.kind==='meadow_cottage'||o.kind==='meadow_mill'?'#f0d7a2':o.kind==='rampart'||o.kind==='tower'?'#f3ead0':'#8cac56';late.push([o, g.fillStyle, .8]); continue;}
+      if (prism) { g.fillStyle = o.kind === 'mirrorwall' ? '#e8d9ef' : o.kind === 'sunspire' ? '#ffe3ae' : o.kind === 'shade_tent' ? '#a5798f' : '#a9909a'; late.push([o, g.fillStyle, .7]); continue; }
+      if (astral) { g.fillStyle = o.kind === 'crystal' || o.kind === 'obelisk' ? '#a4e9e3' : o.kind === 'astraltree' ? '#244f64' : o.kind === 'starstone' ? '#637994' : o.kind === 'astrolamp' ? '#ffe2a0' : o.kind === 'starbloom' ? '#d8afe9' : '#5eaa91'; late.push([o, g.fillStyle, .55]); continue; }
       if (vault) { if (o.kind === 'eye_lamp' || o.kind === 'eye_lens' || o.kind === 'eye_rune') { g.fillStyle = '#9de9dc'; g.fillRect(o.x*k-1,o.y*k-1,2,2); } if (o.kind === 'elder_lantern' || o.kind === 'elder_crown' || o.kind === 'elder_seed') { g.fillStyle = '#d9e9a6'; g.fillRect(o.x*k-1,o.y*k-1,2,2); } if (o.kind === 'brazier' || o.kind === 'cathedrallamp') { g.fillStyle = '#ff9a3a'; g.fillRect(o.x * k - 1, o.y * k - 1, 2, 2); } continue; }
       if (deep && zdef.theme !== 'nacre') {                                                                   // coral walls as footprints, bells as gold dots, the rest as specks
         if (o.kind === 'reefwall') { g.fillStyle = '#d86a78'; g.fillRect((o.x - o.width / 2) * k, (o.y - o.depth / 2) * k, Math.max(1, o.width * k), Math.max(1, o.depth * k)); }
@@ -5972,18 +5958,20 @@
         else if (o.kind === 'kelp' || o.kind === 'coral' || o.kind === 'anemone') { g.fillStyle = o.kind === 'kelp' ? '#2a8a5a' : '#e0708a'; g.fillRect(o.x * k - .5, o.y * k - .5, 1.2, 1.2); }
         continue;
       }
-      if (zdef.shapeFloor && (o.kind === 'rampart' || o.kind === 'tower')) { g.fillStyle = o.kind === 'tower' ? '#4a7a9a' : '#e6dfc9'; g.fillRect((o.x - o.width / 2) * k, (o.y - o.depth / 2) * k, Math.max(1.4, o.width * k), Math.max(1.4, o.depth * k)); continue; }   // Skaldholm's wall along a border
+      if (zdef.shapeFloor && (o.kind === 'rampart' || o.kind === 'tower')) { g.fillStyle = o.kind === 'tower' ? '#4a7a9a' : '#e6dfc9'; late.push([o, g.fillStyle, 1]); continue; }   // Skaldholm's wall along a border
       if ((city || zdef.theme === 'nacre') && o.width) {                                                          // buildings and walls as footprints
         g.fillStyle = o.kind === 'rampart' ? '#6f7078' : o.kind === 'tower' ? '#3f6a8a' : o.kind === 'stall' ? '#e0a040' : o.kind === 'house' || o.kind === 'chapel' || o.kind === 'nacrehouse' || o.kind === 'nacrestall' ? o.color : '#8a7a62';
-        g.fillRect((o.x - o.width / 2) * k, (o.y - o.depth / 2) * k, Math.max(1, o.width * k), Math.max(1, o.depth * k)); continue;
+        late.push([o, g.fillStyle, 1]); continue;
       }
       if ((city || zdef.theme === 'nacre') && (o.kind === 'grandfountain' || o.kind === 'nacrefountain' || o.kind === 'meetingstone' || o.kind === 'fountain')) { g.fillStyle = o.kind === 'meetingstone' ? '#59d9ff' : '#58a8d8'; g.beginPath(); g.arc(o.x * k, o.y * k, Math.max(2, o.r * k), 0, 6.283); g.fill(); continue; }
       if ((ember || frost || fen || zdef.theme === 'emberwake') && map.gk && (MINI_QUIET.has(o.kind) || fen && (o.kind === 'thicket' || o.kind === 'lamp'))) continue;
       if (o.kind === 'rime_peak') { g.fillStyle = '#f4f8fc'; g.strokeStyle = '#6f8aa8'; g.lineWidth = .6; g.beginPath(); g.moveTo(o.x * k, (o.y - o.r * 1.5) * k); g.lineTo((o.x + o.r) * k, o.y * k); g.lineTo((o.x - o.r) * k, o.y * k); g.closePath(); g.fill(); g.stroke(); continue; }
       if (o.kind === 'crag_peak') { g.fillStyle = '#d8d2cc'; g.beginPath(); g.moveTo(o.x * k, (o.y - o.r * 1.5) * k); g.lineTo((o.x + o.r) * k, o.y * k); g.lineTo((o.x - o.r) * k, o.y * k); g.fill(); continue; }
-      g.fillStyle = o.kind === 'lava' ? '#ff6a2a' : o.kind === 'ice' ? '#4f93c8' : o.kind === 'water' ? (zone === 0 ? '#4fa9c8' : wyrd ? '#2f6f9a' : frost ? '#2f77c0' : '#244f5c') : o.kind === 'crag' ? '#4a4a58' : o.kind === 'pine' ? '#1f4a3a' : o.kind === 'beacon' ? '#ff9a2e' : o.kind === 'gallows' || o.kind === 'ribcage' ? '#d8d0b8' : o.kind === 'elderash' ? '#8a5a2a' : o.kind === 'thicket' ? '#6a2f58' : o.kind === 'tree' ? (wyrd ? '#a8451e' : fen ? '#1b4a2a' : frost ? '#1f5a52' : ember ? '#150f13' : '#1f6b3a') : o.kind === 'spire' ? (wyrd ? '#d8d8c8' : fen ? '#b8c0b0' : frost ? '#8ccdf0' : '#4b3b5e') : o.kind === 'rock' ? (wyrd ? '#7a7a80' : fen ? '#6b7a68' : frost ? '#7f93aa' : ember ? '#6a6672' : '#8a93a8') : (fen ? '#3f6a35' : frost ? '#3a7a70' : ember ? '#5a3a30' : '#2f8a45');
-      g.beginPath(); g.arc(o.x * k, o.y * k, o.kind === 'lava' ? 2.2 : o.kind === 'water' ? 1.6 : o.kind === 'ice' || o.kind === 'thicket' ? 1.7 : o.kind === 'tree' ? 2.1 : 1.2, 0, 6.283); g.fill();
+      g.fillStyle = o.kind === 'lava' ? '#ff6a2a' : o.kind === 'ice' ? '#4f93c8' : o.kind === 'water' ? (zone === 0 ? '#4fa9c8' : wyrd ? '#2f6f9a' : frost ? '#2f77c0' : '#244f5c') : o.kind === 'crag' ? '#4a4a58' : o.kind === 'pine' ? '#1f4a3a' : o.kind === 'beacon' ? '#ff9a2e' : o.kind === 'gallows' || o.kind === 'ribcage' ? '#d8d0b8' : o.kind === 'elderash' ? '#8a5a2a' : o.kind === 'thicket' ? '#6a2f58' : o.kind === 'tree' ? (wyrd ? '#a8451e' : fen ? '#1b4a2a' : frost ? '#1f5a52' : ember ? '#150f13' : '#2f6334') : o.kind === 'spire' ? (wyrd ? '#d8d8c8' : fen ? '#b8c0b0' : frost ? '#8ccdf0' : '#4b3b5e') : o.kind === 'rock' ? (wyrd ? '#7a7a80' : fen ? '#6b7a68' : frost ? '#7f93aa' : ember ? '#6a6672' : '#8a93a8') : (fen ? '#3f6a35' : frost ? '#3a7a70' : ember ? '#5a3a30' : '#4c7d38');
+      if (/^(lava|water|ice|thicket)$/.test(o.kind)) { g.beginPath(); g.arc(o.x * k, o.y * k, o.kind === 'lava' ? 2.2 : o.kind === 'water' ? 1.6 : o.kind === 'ice' || o.kind === 'thicket' ? 1.7 : o.kind === 'tree' ? 2.1 : 1.2, 0, 6.283); g.fill(); } else late.push([o, o.width ? o.color || (MapInk.styleOf(o.kind) === 'house' ? '#a8684a' : '#9a948c') : g.fillStyle, o.kind === 'tree' ? 2.1 : 1.25]);
     }
+    if (!window.Prefs?.lowGraphics) MapInk.finish(c, c.width / MAP, 7 + zone, zdef.players ? { warp: .25, relief: .7 } : { warp: .5 });      // the same hand as the zone map (mapink.js)
+    late.sort((a, b) => a[0].y - b[0].y); for (const [o, colour, r] of late) MapInk.mark(g, o.kind, o.x * k, o.y * k, o.width ? k : r * .92, colour, o.width ? Math.max(1.2, o.width * k) : 0, o.width ? Math.max(1.2, o.depth * k) : 0);
     for (const p of zdef.portals) { if (p.gmOnly && !hero?.gm || p.seam || p.vault || p.after_clear && !instanceCleared) continue; if (p.walk) { g.strokeStyle='#f1d89b';g.lineWidth=2;g.beginPath();g.moveTo((p.x-p.walk[0]*2)*k,(p.y-p.walk[1]*2)*k);g.lineTo((p.x+p.walk[0]*2)*k,(p.y+p.walk[1]*2)*k);g.stroke();continue; } g.strokeStyle = ZONES[p.to]?.theme === 'ember' ? '#ff8a3a' : ZONES[p.to]?.theme === 'frost' ? '#8fd8ff' : ZONES[p.to]?.theme === 'fen' ? '#b8e060' : ZONES[p.to]?.theme === 'wyrd' ? '#e0963a' : ZONES[p.to]?.theme === 'sky' ? '#9fc4ff' : ['deep','nacre'].includes(ZONES[p.to]?.theme) ? '#4fe0e8' : ZONES[p.to]?.theme === 'city' ? '#ffd36a' : '#7ae8c8'; g.lineWidth = 2; g.beginPath(); g.arc(p.x * k, p.y * k, 4, 0, 6.283); g.stroke(); }
     if (bigSky() && zdef.shape.outline) {                   // Bifrost: the sky shows between the islands, inside the outline only; beyond it the sea (or a neighbour) shows
       g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.rect(0, 0, U, U);
@@ -6444,7 +6432,7 @@
       for (const o of map.ghosts || []) out.push([o.kind, o.x, o.y]);
       for (const R of map.vregs || []) for (const o of vaultSeason(R)) out.push([o.kind, o.x, o.y]);
       return out.filter(o => Math.hypot(o[1] - x, o[2] - y) < r);
-    }, get miniZones() { return [...miniCache.keys()].sort((a, b) => a - b); }, get ctxInfo() { return { zones: [...ctxs.keys()].sort((a, b) => a - b), near: [...ctxNear].sort((a, b) => a - b), recent: [...ctxRecent], builds: ctxBuilds, drops: ctxDrops, chunks: Object.fromEntries([...ctxs].map(([k, c]) => [k, c.chunks.size])) }; }, get vaultZones() { return (map.vregs || []).map(r => r.to); }, get ghostWater() { return (map.ghostWater || []).length; }, get ghostKinds() { const c = {}; for (const o of map.ghosts || []) c[o.kind] = (c[o.kind] || 0) + 1; return c; }, get miniFade() { return miniFade ? { left: miniFade.zone, quests: miniFade.quests.length, far: miniFade.far.length, sparks: miniFade.sparks.length, t: (performance.now() - miniFade.start) / MINI_FADE_MS } : null; }, get miniRippleOrigin() { return miniRippleOrigin; }, get miniTiles() { return miniSpan() / miniZoom; }, get ghosts() { return { walls: (map.ghosts || []).filter(o => WALL_KINDS.has(o.kind)).map(o => [o.x, o.y]), slimes: ghostSlimes.size, players: ghostPlayers.size, objects: (map.ghosts || []).length, kinds: [...new Set((map.ghosts || []).map(o => o.kind))], shadowed: [...ghostShadowKinds], drawn: lastGhostDrawn }; }, get ghostObjects() { return map.ghosts || []; }, get seamBlend() {
+    }, get miniZones() { return [...miniCache.keys()].sort((a, b) => a - b); }, get ctxInfo() { return { zones: [...ctxs.keys()].sort((a, b) => a - b), near: [...ctxNear].sort((a, b) => a - b), recent: [...ctxRecent], builds: ctxBuilds, drops: ctxDrops, chunks: Object.fromEntries([...ctxs].map(([k, c]) => [k, c.chunks.size])) }; }, get vaultZones() { return (map.vregs || []).map(r => r.to); }, get ghostWater() { return (map.ghostWater || []).length; }, get ghostKinds() { const c = {}; for (const o of map.ghosts || []) c[o.kind] = (c[o.kind] || 0) + 1; return c; }, get miniFade() { return miniFade ? { left: miniFade.zone, quests: miniFade.quests.length, far: miniFade.far.length, sparks: miniFade.sparks.length, t: (performance.now() - miniFade.start) / MINI_FADE_MS } : null; }, get miniRippleOrigin() { return miniRippleOrigin; }, groundPalette, get miniTiles() { return miniSpan() / miniZoom; }, get ghosts() { return { walls: (map.ghosts || []).filter(o => WALL_KINDS.has(o.kind)).map(o => [o.x, o.y]), slimes: ghostSlimes.size, players: ghostPlayers.size, objects: (map.ghosts || []).length, kinds: [...new Set((map.ghosts || []).map(o => o.kind))], shadowed: [...ghostShadowKinds], drawn: lastGhostDrawn }; }, get ghostObjects() { return map.ghosts || []; }, get seamBlend() {
       for (const p of zdef.portals || []) if (p.seam) {
         let d = 1e9; for (let k = 0; k < p.seam.points.length - 1; k++) d = Math.min(d, segDist(hero.x, hero.y, p.seam.points[k][0], p.seam.points[k][1], p.seam.points[k + 1][0], p.seam.points[k + 1][1]));
         const w = .5 * (1 - d / BLEND_REACH); if (w > 0) return { theme: ZONES[p.to]?.theme, w };

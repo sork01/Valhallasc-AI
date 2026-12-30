@@ -7,8 +7,6 @@
   const zoneName = id => tr((id === 0 ? WORLD_MAP : WORLD_MAP.zones[id - 1])?.name || '');
   const recipesByItem = new Map(data.recipes.map(recipe => [recipe.item, recipe]));
   const status = document.getElementById('picking-status');
-  const image = new Image();
-  image.src = 'assets/alchemy.png';
 
   let patches = [], workshop = null, pending = false, section = 'recipes';
   let active = null, noticeTimer = 0, craftedTimer = 0, sound = null;
@@ -234,19 +232,17 @@
   function start(patch) { Online.send({type:'pick_flower', id:patch.id}); }
   function drawPatch(g, patch, x, y) {
     const art = window.ALCHEMY_ART;
-    if (!art || !image.complete || !image.naturalWidth) return;
+    if (!art) return;
     const flower = data.flowers[patch.flower];
-    const [col, row] = art.at['patch_' + flower.item];
-    const {size} = art;
     g.save();
-    g.imageSmoothingEnabled = false;
-    if (window.Figures) Figures.draw(g, image, col * size, row * size, size, size, x - 23, y - 43, 46, 46); else g.drawImage(image, col * size, row * size, size, size, x - 23, y - 43, 46, 46);
+    g.globalAlpha = .4; g.drawImage(Craft.puff([18, 14, 22]), x - 20, y - 8, 48, 16); g.globalAlpha = 1;
+    Loot.stand(g, 'alchemy', art, 'patch_' + flower.item, x, y + 3, 46);
     if (active?.id === patch.id) {
       const fraction = Math.min(1, (performance.now() - active.start) / active.duration);
       g.fillStyle = '#261d1e';
-      g.fillRect(x - 18, y - 45, 36, 5);
+      g.fillRect(x - 18, y - 50, 36, 5);
       g.fillStyle = '#dcf29a';
-      g.fillRect(x - 17, y - 44, 34 * fraction, 3);
+      g.fillRect(x - 17, y - 49, 34 * fraction, 3);
     }
     g.restore();
   }

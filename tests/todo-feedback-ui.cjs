@@ -291,15 +291,17 @@ async function screenshot(page, name) { await page.screenshot({ path: path.join(
       return x > 350 && x < 1250 && y > 350 && y < r.height / r.width * 1600 - 60;
     }, target);
     const result = await page.evaluate(tree => {
-      const cv = document.getElementById('fieldcv'), g = cv.getContext('2d'), original = City.drawObject;
+      const cv = document.getElementById('fieldcv'), g = cv.getContext('2d'), original = City.drawObject, flora = Flora.draw;
       let faded = false, solid = false;
       City.drawObject = (ctx, o, x, y, alpha) => { if (o.kind === tree.kind && o.x === tree.x && o.y === tree.y) { faded ||= alpha < 1; if (solid) alpha = 1; } return original(ctx, o, x, y, alpha); };
+      // Trees are drawn by Flora, which takes the fade among its options.
+      Flora.draw = (ctx, plant, v, o, x, y, t, opts) => { if (o?.kind === tree.kind && o.x === tree.x && o.y === tree.y) { faded ||= opts?.fade < 1; if (solid) opts = { ...opts, fade: 1 }; } return flora(ctx, plant, v, o, x, y, t, opts); };
       try {
         Field._debug.drawFrame(4); const a = g.getImageData(0,0,cv.width,cv.height).data;
         solid = true; Field._debug.drawFrame(4); const b = g.getImageData(0,0,cv.width,cv.height).data;
         let changed = 0; for (let i=0;i<a.length;i+=4) if (Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>12) changed++;
         return { faded, changed };
-      } finally { City.drawObject = original; }
+      } finally { City.drawObject = original; Flora.draw = flora; }
     }, target.tree);
     check(result.faded && result.changed > 250, `${kind} visibly fades in the real renderer when the hero stands behind it (${JSON.stringify(result)})`);
   }

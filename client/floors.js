@@ -70,6 +70,7 @@
     g.save(); T(); if (indoor) for (const [x, y] of cells) for (const [dx, dy] of [[-1, 0], [0, -1], [1, 0], [0, 1]]) if (!at(x + dx, y + dy)) { const q = dx ? g.createLinearGradient(x + (dx < 0 ? 0 : 1), 0, x + (dx < 0 ? .95 : .55), 0) : g.createLinearGradient(0, y + (dy < 0 ? 0 : 1), 0, y + (dy < 0 ? .95 : .55)); q.addColorStop(0, `rgba(0,0,0,${dx < 0 || dy < 0 ? .50 : .30})`); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(x, y, 1, 1); }
     for (const o of A.objects || []) if (o.width && /wall$|_hull$/.test(o.kind) && Math.abs(o.x - X0 - CH / 2) < CH / 2 + o.width / 2 + 2 && Math.abs(o.y - Y0 - CH / 2) < CH / 2 + o.depth / 2 + 2) for (const [e, a] of [[.9, .10], [.62, .12], [.34, .14], [.12, .20]]) { g.fillStyle = `rgba(0,0,0,${a})`; g.fillRect(o.x - o.width / 2 - e * .25, o.y - o.depth / 2 - e * .25, o.width + e * 1.25, o.depth + e * 1.25); }
     g.restore(); g.restore();
+    if (S.cliff && S.stone) for (const [x, y] of cells) if (!A.paved(x, y)) for (const side of [-1, 1]) if (!(side < 0 ? at(x - 1, y) : at(x, y - 1))) Depths.lip(g, (x - y) * 44 - G.ox, (x + y) * 22 - G.oy, x, y, side);
   }
   // The eleven private dungeons: the colour of the stone itself, without the squares that used to stand for its pattern.
   function base(theme, S, x, y, tone, zone) { const c = DungeonVisual.styles[theme], i = DungeonVisual.roomAt(x, y, zone), r = zone.rooms?.[i], main = r && r[2] - r[0] >= 12 && r[3] - r[1] >= 12; return `hsl(${c.h + (main ? (i % 3 - 1) * 5 : 0) + tone * 4},${c.s * .82 + tone * 3}%,${(main ? c.l : c.hall) + tone * 5}%)`; }
@@ -112,11 +113,7 @@
   function tufts(g, G, S, cells, ms) { const c = `#${ms.map(v => v.toString(16).padStart(2, '0')).join('')}`, D = [mix(c, '#000000', .42), c, mix(c, '#f4ffc8', .32)]; for (const [x, y] of cells) { const r = rngf(hash(x, y, 77) * 1e9 | 0); if (noise(x * .8 + 40, y * .8) < .80 - S.mossy * .28) continue; const n = 1 + r() * 3 | 0; for (let k = 0; k < n; k++) { const a = r() - .5, b = r() - .5, px = (x - y) * 44 - G.ox + (a - b) * 40, py = (x + y + 1) * 22 - G.oy + (a + b) * 20; for (let q = 0; q < 3; q++) { g.fillStyle = D[q]; g.beginPath(); for (let i = 0; i < 9; i++) { const u = (r() - .5) * 15, v = (r() - .5) * 6; g.moveTo(px + u + 2, py + v - q); g.ellipse(px + u, py + v - q, 2.2 - q * .4, 1.3 - q * .2, 0, 0, TAU); } g.fill(); } } } }
   function scatter(g, G, S, cells) { for (const [x, y] of cells) { const r = rngf(hash(x, y, 91) * 1e9 | 0), n = r() < .55 ? r() * 4 | 0 : 0; for (let k = 0; k < n; k++) { const a = r() - .5, b = r() - .5, px = (x - y) * 44 - G.ox + (a - b) * 44, py = (x + y + 1) * 22 - G.oy + (a + b) * 22, t = r() * TAU, s = 4 + r() * 4; g.fillStyle = 'rgba(10,8,4,.32)'; g.beginPath(); leafAt(g, px + 1, py + 1.4, s, t); g.fill(); g.fillStyle = S.litter[r() * S.litter.length | 0]; g.beginPath(); leafAt(g, px, py, s, t); g.fill(); } } }
   // The rock under a floating island or a terrace above water.
-  function cliff(g, A, S, cells, at, T) {
-    const { G } = A, C = S.cliff; for (const [x, y] of cells) for (const side of [0, 1]) { if (side ? at(x + 1, y) : at(x, y + 1)) continue; const p = side ? [[x + 1, y], [x + 1, y + 1]] : [[x, y + 1], [x + 1, y + 1]], P = p.map(([a, b]) => [(a - b) * 44 - G.ox, (a + b) * 22 - G.oy]), r = rngf(hash(x, y, 51 + side) * 1e9 | 0), D = q => 66 + noise(q[0] * .9 + 3, q[1] * .9) * 74, d0 = D(p[0]), d1 = D(p[1]), n = 5;
-      for (let k = 0; k < n; k++) { const u0 = k / n, u1 = (k + 1) / n, L = (u, v) => { const X = lerp(P[0][0], P[1][0], u), Y = lerp(P[0][1], P[1][1], u); return [X, Y + v * lerp(d0, d1, u) * (1 + (noise(X * .05, Y * .05 + 9) - .5) * .5)]; }, t = r(), q = g.createLinearGradient(0, P[0][1], 0, P[0][1] + 130), f = side ? .34 : .06; q.addColorStop(0, mix(mix(C[0], '#000000', f), t < .5 ? '#000000' : '#ffffff', Math.abs(t - .5) * .28)); q.addColorStop(.5, mix(C[1], '#000000', f + (t - .5) * .16)); q.addColorStop(1, mix(C[2], '#000000', f)); poly(g, [L(u0, -.01), L(u1 + .02, -.01), L(u1 + .02, .92 + r() * .12), L((u0 + u1) / 2, 1.02 + r() * .22), L(u0, .92 + r() * .12)], q); for (let i = 0; i < 3; i++) { const v = .12 + r() * .7; line(g, [L(u0, v), L(u1, v + (r() - .5) * .05)], 'rgba(0,0,0,.20)', 1.2); line(g, [L(u0, v + .02), L(u1, v + .02)], 'rgba(255,255,255,.12)', 1); } line(g, [L(u0, 0), L(u0, .9)], 'rgba(0,0,0,.24)', 1.1); }
-      line(g, P, 'rgba(255,255,255,.5)', 2); }
-  }
+  function cliff(g, A, S, cells, at) { for (const [x, y] of cells) for (const dir of [1, -1]) if (!(dir > 0 ? at(x + 1, y) : at(x, y + 1))) Depths.brink(g, (x - y) * 44 - A.G.ox, (x + y) * 22 - A.G.oy, x, y, dir, S.cliff, !!S.stone && !A.paved(x, y)); }
 
   // ---------- inlays: a groove, the metal or pale stone in it, a worn shine ----------
   const curve = (g, pts, w, c, a = .72) => { g.save(); g.globalAlpha = a; g.lineCap = 'butt'; line(g, pts, 'rgba(0,0,0,.55)', w + .07); line(g, pts, c, w); line(g, pts, 'rgba(255,255,255,.20)', w * .3); g.restore(); };
@@ -205,5 +202,33 @@
   if (window.DungeonVisual) DungeonVisual.structure = (g, o, theme) => wall(g, o, theme);
   const put = (kind, name) => { const a = City.art[kind]; if (a) { a.draw = (g, o) => wall(g, o, typeof name === 'function' ? name(o) : name); const [, h, , y] = a.box; if (h - y < 110 || y < 200) a.box = [Math.max(a.box[0], 460), Math.max(520, h), Math.max(a.box[2], 230), Math.max(400, y)]; } };
   put('vaultwall', 'vault'); put('cathedralwall', o => ['cathedral_left', 'cathedral_right', 'cathedral_main'][o.v] || 'cathedral_left'); put('span_wall', 'skybridge'); put('null_wall', 'blackhour'); put('norn_wall', 'nornroot');
-  window.Floors = { paint, has, of, wall, SPEC, WALLS, texture };
+  // ---------- a walkway of boards laid over wet ground: every board its own length, colour and wear; the front edge shows their ends and the posts below ----------
+  function deck(g, cells, on, TW = 88, TH = 44) {
+    const N = 3, L = 3.2, at = (px, py, u, v, z = 0) => [px + (u - v) * TW / 2, py + (u + v) * TH / 2 - z], T = ['#7f6b55', '#8a745a', '#74624f', '#94806a', '#6d5b49', '#87705a'], up = 5;
+    const quad = (px, py, u0, v0, u1, v1, c, z = up) => poly(g, [at(px, py, u0, v0, z), at(px, py, u1, v0, z), at(px, py, u1, v1, z), at(px, py, u0, v1, z)], c); g.save(); g.lineCap = 'round';
+    for (const [x, y, px, py] of cells) for (const [dx, dy] of [[1, 0], [0, 1]]) if (!on(x + dx, y + dy)) { const a = dx ? at(px, py, 1, 0) : at(px, py, 0, 1), b = at(px, py, 1, 1); for (const [w, k] of [[15, .10], [9, .16], [4, .22]]) line(g, [[a[0] + 3, a[1] + 3], [b[0] + 3, b[1] + 3]], `rgba(10,14,12,${k})`, w); }
+    for (const [, , px, py] of cells) quad(px, py, -.01, -.01, 1.01, 1.01, '#221a14');
+    for (const [x, y, px, py] of cells) {
+      for (let i = 0; i < N; i++) {
+        const row = x * N + i, off = hash(row, 5, 3) * L, k0 = Math.floor((y + off) / L), k1 = Math.floor((y + .999 + off) / L), u0 = i / N + .012, u1 = (i + 1) / N - .012;
+        for (let k = k0; k <= k1; k++) {
+          const s0 = k * L - off, s1 = s0 + L, v0 = Math.max(k === k0 ? -.02 : 0, s0 - y + .012), v1 = Math.min(on(x, y + 1) ? 1.02 : 1, s1 - y - .012); if (v1 <= v0) continue; const h = hash(row, k, 11), h2 = hash(row, k, 23), sag = (h2 - .5) * 1.1, col = mix(T[Math.floor(h * T.length)], h2 < .5 ? '#2e241c' : '#c9b596', Math.abs(h2 - .5) * .42), z = up + sag;
+          quad(px, py, u0, v0, u1, v1, col, z); line(g, [at(px, py, u0, v0, z), at(px, py, u0, v1, z)], 'rgba(255,238,208,.26)', .9); line(g, [at(px, py, u1, v0, z), at(px, py, u1, v1, z)], 'rgba(18,12,8,.42)', 1);
+          for (let q = 0; q < 3; q++) { const uu = lerp(u0, u1, .2 + .3 * q + (hash(row, k, 31 + q) - .5) * .16), P = []; for (let e = 0; e <= 4; e++) { const v = lerp(v0, v1, e / 4); P.push(at(px, py, uu + Math.sin((v + y) * 2.6 + h * 9 + q) * .012, v, z)); } line(g, P, `rgba(44,30,20,${.16 + .16 * hash(row, k, 41 + q)})`, .8); }
+          const kn = lerp(s0, s1, .2 + h * .6) - y; if (h2 > .62 && kn > .06 && kn < .94) { const c = at(px, py, (u0 + u1) / 2, kn, z); g.fillStyle = 'rgba(40,26,18,.55)'; g.beginPath(); g.ellipse(c[0], c[1], 3, 1.8, -.5, 0, TAU); g.fill(); }
+          for (const [e, inside] of [[s0 + .09, s0 - y > -.09], [s1 - .09, s1 - y < 1.09]]) { const v = e - y; if (!inside || v < 0 || v > 1) continue; for (const f of [.28, .72]) { const c = at(px, py, lerp(u0, u1, f), v, z); g.fillStyle = 'rgba(16,12,12,.75)'; g.beginPath(); g.arc(c[0], c[1], 1.05, 0, TAU); g.fill(); g.fillStyle = 'rgba(220,214,206,.5)'; g.fillRect(c[0] - .8, c[1] - .9, .8, .6); } }
+        }
+      }
+      if (hash(x, y, 71) < .34) { const c = at(px, py, .2 + hash(x, y, 72) * .6, .2 + hash(x, y, 73) * .6, up), s = 14 + hash(x, y, 74) * 26; pool(g, c[0], c[1], s, s * .5, hash(x, y, 75) < .5 ? '24,26,18' : '92,108,54', .20); }
+    }
+    for (const [x, y, px, py] of cells) for (const [dx, dy] of [[1, 0], [0, 1]]) if (!on(x + dx, y + dy)) {      // the front edges: board ends, or the side of the last board, and what carries them
+      const E = (t, z) => dx ? at(px, py, 1, t, z) : at(px, py, t, 1, z);
+      if (hash(x, y, 81 + dx) < .5) { const c = E(.5, -4); poly(g, [[c[0] - 3, c[1] - 9], [c[0] + 3, c[1] - 9], [c[0] + 3, c[1] + 6], [c[0] - 3, c[1] + 6]], '#3c2f25'); line(g, [[c[0] - 2, c[1] - 8], [c[0] - 2, c[1] + 5]], 'rgba(210,186,150,.35)', 1.2); }
+      if (dx) { poly(g, [E(0, up), E(1, up), E(1, -1), E(0, -1)], '#4c3c2e'); line(g, [E(0, up), E(1, up)], 'rgba(255,236,204,.34)', 1); line(g, [E(0, -1), E(1, -1)], 'rgba(12,8,6,.6)', 1); }
+      else for (let i = 0; i < N; i++) { const h = hash(x * N + i, Math.floor(y), 91), a = i / N + .012, b = (i + 1) / N - .012; poly(g, [E(a, up), E(b, up), E(b, -h * 1.2), E(a, -h * 1.2)], mix('#665241', h < .5 ? '#2e241c' : '#a58d70', Math.abs(h - .5) * .5)); line(g, [E(a, up), E(b, up)], 'rgba(255,236,204,.34)', 1); const c = E((a + b) / 2, up / 2); g.strokeStyle = 'rgba(40,26,18,.4)'; g.lineWidth = .7; g.beginPath(); g.ellipse(c[0], c[1], 3.4, 1.3, .45, 0, TAU); g.stroke(); }
+      if (hash(x, y, 95 + dx) < .55) { const c = E(.15 + hash(x, y, 96) * .7, -1), n = 4 + Math.floor(hash(x, y, 97) * 5); for (let q = 0; q < n; q++) { const X = c[0] + (hash(x * 9 + q, y, 98) - .5) * 15, H = 6 + hash(x, y * 9 + q, 99) * 9; g.strokeStyle = ['#5d7a37', '#76923f', '#48602c'][q % 3]; g.lineWidth = 1.3; g.beginPath(); g.moveTo(X, c[1] + 5); g.quadraticCurveTo(X + (q - n / 2) * .7, c[1] - H * .5, X + (q - n / 2) * 1.8, c[1] + 4 - H); g.stroke(); } }
+    }
+    g.restore();
+  }
+  window.Floors = { deck, paint, has, of, wall, SPEC, WALLS, texture };
 })();

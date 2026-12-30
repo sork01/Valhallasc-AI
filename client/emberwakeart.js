@@ -174,6 +174,27 @@
     if(cache.chunks.size>192)cache.chunks.delete(cache.chunks.keys().next().value);
     return points;
   }
+  // Melt gives its own light: over it the darkness is burnt away again (a colour dodge: what is bright grows brighter, what stands there is
+  // lit, and nothing shines through anybody), and a red light reaches the banks. Small smooth masks of eight by eight tiles, kept.
+  const shineCache=new WeakMap(),SHINE=5,SHINE_TILES=8,REACH=3;
+  function shinePatch(z,ix,iy){
+    let cache=shineCache.get(z);if(!cache){cache={kept:new Map(),pieces:lavaPieces(z)};shineCache.set(z,cache);}
+    const key=ix+','+iy;if(cache.kept.has(key))return cache.kept.get(key);
+    const M=SHINE_TILES,near=cache.pieces.filter(o=>Math.abs(o.x-(ix+.5)*M)<o.r+M/2+REACH+.4&&Math.abs(o.y-(iy+.5)*M)<o.r+M/2+REACH+.4);let c=null;
+    if(near.length){const N=M*SHINE+2;c=document.createElement('canvas');c.width=c.height=N;const q=c.getContext('2d'),I=q.createImageData(N,N);
+      for(let py=0;py<N;py++)for(let px=0;px<N;px++){const x=ix*M+(px-.5)/SHINE,y=iy*M+(py-.5)/SHINE,n=(py*N+px)*4;let e=-9;for(const o of near)e=Math.max(e,o.r-Math.hypot(x-o.x,y-o.y));if(e<=-REACH)continue;
+        const far=Math.min(1,1+e/REACH),halo=far*far,m=smooth(sat((e+.25)/.8));I.data[n]=mix(150*halo,176,m);I.data[n+1]=mix(58*halo,126,m);I.data[n+2]=mix(10*halo,34,m);I.data[n+3]=255;}
+      q.putImageData(I,0,0);}
+    cache.kept.set(key,c);if(cache.kept.size>120)cache.kept.delete(cache.kept.keys().next().value);return c;
+  }
+  function nightShine(g,w,h,z,cx,cy,dark,tw=88,th=44){
+    if(!(z.theme==='ember'||broad(z))||dark<.05)return;const M=SHINE_TILES,ox=w/2-cx,oy=h/2-cy,at=(a,b)=>[Math.floor((a/tw+b/th)/M),Math.floor((b/th-a/tw)/M)];
+    const [x0]=at(cx-w/2,cy-h/2),[x1]=at(cx+w/2,cy+h/2),y0=at(cx+w/2,cy-h/2)[1],y1=at(cx-w/2,cy+h/2)[1];
+    g.save();g.globalCompositeOperation='color-dodge';g.globalAlpha=Math.min(1,dark*(z.theme==='ember'?.74:1.05));g.imageSmoothingEnabled=true;const T=g.getTransform();
+    for(let iy=y0;iy<=y1;iy++)for(let ix=x0;ix<=x1;ix++){const X=(ix-iy)*M*tw/2+ox,Y=(ix+iy)*M*th/2+oy;if(X-M*tw/2>w||X+M*tw/2<0||Y>h||Y+M*th<0)continue;const c=shinePatch(z,ix,iy);if(!c)continue;
+      g.setTransform(T);g.transform(tw/2,th/2,-tw/2,th/2,X,Y);g.drawImage(c,1,1,M*SHINE,M*SHINE,0,0,M,M);}
+    g.restore();
+  }
   let hot=null;function heat(){if(hot)return hot;hot=document.createElement('canvas');hot.width=128;hot.height=64;const q=hot.getContext('2d');q.scale(1,.5);const G=q.createRadialGradient(64,64,2,64,64,64);G.addColorStop(0,'rgba(255,176,70,.95)');G.addColorStop(.45,'rgba(255,104,28,.42)');G.addColorStop(1,'rgba(255,70,16,0)');q.fillStyle=G;q.fillRect(0,0,128,128);return hot;}
   function moltenMotion(g,w,h,t,z,cx,cy,tw=88,th=44,calm=false){
     if(calm)return;
@@ -192,7 +213,7 @@
         if(sx< -20||sx>w+20||sy< -12||sy>h+12)continue;
         if(!saved){g.save();g.lineCap='round';saved=true;}
         if(z.theme==='ember'||broad(z)){      // slow breaths of heat welling up; at night they light the river
-          const q=heat(),a=.5+.5*Math.sin(t*(.5+p.seed*.5)+phase),w=70+p.seed*44;g.globalCompositeOperation='lighter';g.globalAlpha=.10+.20*a;g.drawImage(q,sx-w/2,sy-w/4,w,w/2);g.globalCompositeOperation='source-over';window.Wilds?.ember(q,sx,sy,w*1.7,.20+.14*a);
+          const q=heat(),a=.5+.5*Math.sin(t*(.5+p.seed*.5)+phase),w=70+p.seed*44;g.globalCompositeOperation='lighter';g.globalAlpha=.10+.20*a;g.drawImage(q,sx-w/2,sy-w/4,w,w/2);g.globalCompositeOperation='source-over';window.Wilds?.ember(q,sx,sy,w*1.7,.06+.07*a);
         }
         g.globalAlpha=.09+.05*Math.sin(t*.37+phase);g.strokeStyle='#efa565';g.lineWidth=1.3;
         g.beginPath();g.moveTo(sx-11,sy+1);g.quadraticCurveTo(sx-2,sy-3,sx+12,sy-1);g.stroke();
@@ -370,5 +391,5 @@
     for(let s of [-1,1])chain(g,s*60,-115,5);
     g.font='15px "Jua",sans-serif';g.textAlign='center';g.strokeStyle=C.ink;g.lineWidth=4;g.fillStyle=C.pale;const name=window.Locale?.translate(p.name)||p.name;g.strokeText(name,0,-192);g.fillText(name,0,-192);g.restore();
   }
-  window.EmberwakeArt={ground,detail,background,portal,molten,shine,moltenColor,calderaColor,moltenMotion};
+  window.EmberwakeArt={nightShine,ground,detail,background,portal,molten,shine,moltenColor,calderaColor,moltenMotion};
 })();
