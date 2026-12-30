@@ -1095,6 +1095,22 @@
     }
     if (!hurry) spare();
   }
+  // Where a street meets the lawn no edge is ruled: grass has grown in over the outer stones and rounded every corner. The grass is real grass, taken from the lawn next to the place,
+  // and lies along a smoothed line; its shade falls on the stones.
+  function lawnEdges(g, G) {
+    const M = 3, Q = 4, N = (CH + M * 2) * Q, lawnAt = (x, y) => { if (x < 0 || y < 0 || x >= MAP || y >= MAP) return 0; const i = y * MAP + x; return !map.dirt[i] && (!map.floor || map.floor[i]) ? 1 : 0; }, from = new Int8Array(CH * CH * 2); let mixed = false;
+    let A = new Float32Array(N * N), B = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) A[y * N + x] = lawnAt(G.x0 - M + (x / Q | 0), G.y0 - M + (y / Q | 0));
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CH; x++) { const X = G.x0 + x, Y = G.y0 + y, o = (y * CH + x) * 2; from[o] = 99; if (X >= MAP || Y >= MAP || !map.dirt[Y * MAP + X]) continue; let best = 99; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const d = Math.hypot(a, b); if (d < best && x + a >= 0 && y + b >= 0 && x + a < CH && y + b < CH && lawnAt(X + a, Y + b)) { best = d; from[o] = a; from[o + 1] = b; mixed = true; } } }
+    if (!mixed) return; for (let pass = 0; pass < 4; pass++) { const R = 2; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let t = 0; for (let k = -R; k <= R; k++) { const q = Math.max(0, Math.min(N - 1, (pass & 1 ? y : x) + k)); t += pass & 1 ? A[q * N + x] : A[y * N + q]; } B[y * N + x] = t / (R * 2 + 1); } [A, B] = [B, A]; }
+    const c = g.canvas, k = chunkScale, W = Math.ceil(G.w * k), H = Math.ceil(G.h * k), I = g.getImageData(0, 0, W, H), D = new Uint32Array(I.data.buffer), S = D.slice(), P = I.data; let any = false;
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CH; x++) { const o = (y * CH + x) * 2; if (from[o] === 99) continue; const X = G.x0 + x, Y = G.y0 + y, cx = (X - Y) * TW / 2 - G.ox, cy = (X + Y) * TH / 2 - G.oy, mx = Math.round((from[o] - from[o + 1]) * TW / 2 * k), my = Math.round((from[o] + from[o + 1]) * TH / 2 * k);
+      for (let py = Math.max(0, Math.floor(cy * k)); py < Math.min(H, (cy + TH) * k + 1); py++) for (let px = Math.max(0, Math.floor((cx - TW / 2) * k)); px < Math.min(W, (cx + TW / 2) * k + 1); px++) {
+        const sx = (px + .5) / k - cx, sy = (py + .5) / k - cy, u = sx / TW + sy / TH, v = sy / TH - sx / TW; if (u < -.012 || v < -.012 || u >= 1.012 || v >= 1.012) continue;
+        const fx = (x + u + M) * Q - .5, fy = (y + v + M) * Q - .5, ix = fx | 0, iy = fy | 0, a = fx - ix, b = fy - iy, e = iy * N + ix, L = (A[e] * (1 - a) + A[e + 1] * a) * (1 - b) + (A[e + N] * (1 - a) + A[e + N + 1] * a) * b; if (L < .16) continue;
+        const wx = X + u, wy = Y + v, n = L - .40 + (Landscape.noise(wx * 1.7 + 5, wy * 1.7) - .5) * .20 + (Landscape.noise(wx * 9, wy * 9 + 3) - .5) * .13; if (n < -.10) continue; const q = py * W + px; any = true;
+        if (n > 0) { const z = (py + my) * W + px + mx; if (z >= 0 && z < S.length && S[z] >>> 24) D[q] = S[z]; } else { const f = 1 - .42 * (1 + n / .10) ** 2, w = q * 4; P[w] *= f; P[w + 1] *= f; P[w + 2] *= f; } } }
+    if (any) g.putImageData(I, 0, 0);
+  }
   function renderChunk(cx, cy, onto) {      // onto { g, G }: the ground is there already (landscape.js), only its details are drawn
     if (!onto && painted()) return landChunk(cx, cy);
     const G = onto ? onto.G : chunkGeom(cx, cy), [c, g] = onto ? [null, onto.g] : canvasOf(G.w, G.h, chunkScale), planks = onto && Landscape.land(zdef.theme).planks;
@@ -1239,7 +1255,7 @@
             g.fillStyle = '#f5b82e'; g.beginPath(); g.arc(qx, qy - 5, 1.4, 0, 6.283); g.fill();
           }
         }
-        if (dirt === 1 || dirt === 3) {                                                // kerbs where a street meets the lawn
+        if ((dirt === 1 || dirt === 3) && !onto) {                                     // kerbs where a street meets the lawn (painted ground: lawnEdges)
           const edge = (a, b, c, d2) => { g.strokeStyle = '#6c6250'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d2); g.stroke(); g.strokeStyle = 'rgba(255,248,226,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(a, b + 1.6); g.lineTo(c, d2 + 1.6); g.stroke(); };
           const bare = (nx, ny) => nx >= 0 && ny >= 0 && nx < MAP && ny < MAP && !map.dirt[ny * MAP + nx];
           if (bare(x, y - 1)) edge(px, py, px + TW / 2, py + TH / 2);
@@ -1390,6 +1406,7 @@
       if (sky || moonwell) { if (isVoid(x + 1, y)) face(1); if (isVoid(x, y + 1)) face(-1); }
       else if (!zdef.shapeFloor) { if (!vault && x === MAP - 1) face(1); if (!vault && y === MAP - 1) face(-1); }
     }
+    if (onto && zdef.theme === 'city') lawnEdges(g, G);
     if (boards?.length) Floors.deck(g, boards, (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && !!map.floor[y * MAP + x] && (!!map.dirt[y * MAP + x] || square(x, y)) && !onto.paved(x, y));
     if(zdef.theme==='ember') EmberwakeArt.shine(g,G,CH,TW,TH,zdef);
     if(zdef.theme==='emberwake'||zdef.theme==='ember') EmberwakeArt.molten(g,G,CH,TW,TH,zdef);
