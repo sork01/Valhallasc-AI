@@ -315,13 +315,15 @@
 .gear-label { display: block; color: #b7a27e; font: .67cqw/1.1 'Jua', sans-serif; margin-top: .2cqw; white-space: nowrap; }
 .equipped-slot[data-empty="true"] .gear-icon { border-color: #6b6554; background: #111717; }
 .equipped-slot[data-empty="true"] svg { opacity: .22; filter: grayscale(1); }
+.equipped-slot[data-empty="true"] .item-art { opacity: .30; filter: grayscale(1) brightness(.85) contrast(.8) !important; }
 .equipped-slot select { position: absolute; right: -.1cqw; bottom: .9cqw; width: 1.25cqw; height: 1.25cqw; padding: 0; font-size: 0; color: transparent; border: 1px solid #827252; border-radius: 2px; appearance: none; background: #2c2921 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 4 3 4 3-4' fill='none' stroke='%23dec394' stroke-width='2'/%3E%3C/svg%3E") center/80% no-repeat; cursor: pointer; }
 .equipped-slot select option { color: #f5e8ce; background: #171b1e; font-size: 13px; }
 .character-instructions { font: .7cqw 'Jua', sans-serif; color: #a8997b; text-align: center; margin: .7cqw 0; }
 .character-stats { display: flex; justify-content: center; margin: .6cqw 0 0; padding: .8cqw; border: 1px solid #7d6b4244; background: #06090a80; color: #efdbad; font: 1cqw 'Jua', sans-serif; }
 .bag-tabs { display: flex; gap: .5cqw; margin: .7cqw 0; min-height: 3.4cqw; overflow-x: auto; }
 .bag-tab { display: flex; align-items: center; gap: .2cqw; padding: .15cqw .4cqw; border: 1px solid #71664c; border-radius: 2px; background: #1c211f; color: #b5a486; cursor: pointer; font: .65cqw 'Jua', sans-serif; }
-.bag-tab svg { width: 2.7cqw; height: 2.7cqw; }
+.bag-tab :is(svg, .item-art) { width: 2.7cqw; height: 2.7cqw; }
+.bag-tab .item-art { display: block; flex: none; }
 .bag-tab[aria-pressed="true"] { color: #f1dfb3; border-color: #ccad70; background: #423d2b; box-shadow: inset 0 0 .6cqw #cfbd7829; }
 .bag-toolbar { display: flex; gap: .5cqw; margin-bottom: .7cqw; }
 .bag-toolbar input { width: 0; min-width: 0; flex: 1; padding: .4cqw .6cqw; border: 1px solid #696044; border-radius: 2px; background: #0b0f11; color: #e6dfca; font: .85cqw 'Jua', sans-serif; }
@@ -448,7 +450,7 @@
 }
 
 .bag-tab[data-locked="true"] { border-style: dashed; opacity: .45; }
-.bag-tab[data-locked="true"] svg { opacity: .5; }
+.bag-tab[data-locked="true"] :is(svg, .item-art) { opacity: .5; filter: grayscale(1) !important; }
 .bags-full { color: #eb9b76; }
 .bags-over { color: #ff6a5a; font-weight: 700; }
 
@@ -1301,7 +1303,8 @@
 .wm-city b { position:absolute;top:100%;left:50%;transform:translateX(-50%);font:calc(12px / var(--window-k,.8)) 'Jua',sans-serif;white-space:nowrap;color:#ffe7a7;text-shadow:0 1px 3px #000,0 0 3px #000; }
 .wm-city[hidden] { display:none; }
 .wm-city[data-here="true"] { outline:3px solid #ffe27a; }
-.wm-path-gate {border-color:#e0c797!important;background:#695c3f!important;box-shadow:none!important;border-radius:3px!important}
+.wm-path-gate { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff3d2'/%3E%3Cstop offset='.55' stop-color='%23d3bd8c'/%3E%3Cstop offset='1' stop-color='%238a7146'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23241a12'/%3E%3Cstop offset='1' stop-color='%236b5434'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='25' cy='42' rx='20' ry='4' fill='%230008'/%3E%3Cpath d='M7 41V22C7 11 14 5 24 5s17 6 17 17v19H31V23c0-5-3-8-7-8s-7 3-7 8v18z' fill='url(%23a)' stroke='%232c2013' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M17 41V23c0-5 3-8 7-8s7 3 7 8v18z' fill='url(%23b)'/%3E%3Cpath d='M20 41c0-6 6-7 4-13 5 4 3 8 5 13z' fill='%23d9b878'/%3E%3Cpath d='M7 31h10M31 31h10M8 21l9 2M40 21l-9 2M15 9l4 7M33 9l-4 7' stroke='%235c4828' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") center / contain no-repeat !important; filter: drop-shadow(0 1px 1px #000a); }
+.wm-path-gate:hover { filter: drop-shadow(0 0 .4cqw #ffe9a8) brightness(1.12); }
 
 /* Direct tracker selection remains separate from opening the journal. */
 .tracker-quest { border-left: 2px solid transparent; }

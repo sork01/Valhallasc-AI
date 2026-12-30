@@ -306,7 +306,7 @@
   }
   function paint(index, px) {
     const showSpirit = !!window.Field?.hero?.dead;
-    const key = `${index}:${px}:${showSpirit ? 1 : 0}`; if (cache.has(key)) return cache.get(key);
+    const key = `${index}:${px}:${showSpirit ? 1 : 0}`; if (cache.has(key)) { const c = cache.get(key); cache.delete(key); cache.set(key, c); return c; }
     const z = zones[index], k = px / z.size, c = document.createElement('canvas'); c.width = c.height = px;
     const g = c.getContext('2d');
     g.fillStyle = GROUND[z.theme] || '#6a8f7e'; g.fillRect(0, 0, px, px);
@@ -347,7 +347,8 @@
     }
     if (z.city && z.theme !== 'city' && z.theme !== 'nacre' && z.theme !== 'asterion') for (const t of [z.city, ...(z.camps || [])]) { g.fillStyle = '#ffe9a0'; g.beginPath(); g.arc(t.plaza.x * k, t.plaza.y * k, Math.max(2, 2.4 * k), 0, 6.283); g.fill(); }
     for (const n of (z.npcs||[]).filter(n=>(!n.season||window.Seasonal?.isActive(n.season))&&(showSpirit||n.art!=='spirit_guide'))) { g.fillStyle = '#f5d477'; g.beginPath(); g.arc(n.x * k, n.y * k, Math.max(1, .55 * k), 0, 6.283); g.fill(); }
-    cache.set(key, c); return c;
+    cache.set(key, c); let kept = 0; for (const [old, m] of [...cache].reverse()) { kept += m.width * m.height * 4; if (kept > 30e6 && m !== c) { cache.delete(old); m.width = m.height = 0; } }      // some 30 MB of maps stay, the last ones opened
+    return c;
   }
   function copy(canvas, source) { canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height); canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height); }
 
@@ -750,7 +751,8 @@
   function renderZone(index) {
     if (current !== index) selectedPerson = null;
     const z = zones[index]; current = index;
-    copy($('wm-ground'), paint(index, $('wm-ground').width)); highlight = null; drawDots(z);
+    const sheet = $('wm-ground'), px = !window.Water?.software && Math.min(innerWidth, innerHeight) * devicePixelRatio > 860 ? 1536 : 768; if (sheet.width !== px) sheet.width = sheet.height = px;      // no finer than the screen can show
+    copy(sheet, paint(index, px)); highlight = null; drawDots(z);
     const fg = $('wm-fog').getContext('2d'); fg.clearRect(0, 0, 768, 768); window.Field.fog.paint(fg, 768, 768, index);
     const markers = $('wm-markers'); markers.replaceChildren();
     for (const p of z.portals) {

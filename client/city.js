@@ -5,7 +5,7 @@
   // Scenery sprites are megabytes per zone and were never released. Each carries the "stay" it was last drawn in; Field calls
   // sweepSprites on every zone change, and a sprite not drawn during the last two stays gives its pixels back (redrawn on return).
   let spriteStay = 0;
-  function sweepSprites() { spriteStay++; let n = 0; for (const [k, c] of cache) if (c.stay < spriteStay - 2) { c.width = 0; c.height = 0; cache.delete(k); n++; } return n; }
+  function sweepSprites() { spriteStay++; if (window.Field?.zone > 0) window.Plates?.sweep(); let n = 0; for (const [k, c] of cache) if (c.stay < spriteStay - 2) { c.width = 0; c.height = 0; cache.delete(k); n++; } return n; }
   const spriteInfo = () => { let px = 0; for (const c of cache.values()) px += c.width * c.height; return { sprites: cache.size, mb: Math.round(px * 4 / 1048576) }; };
   const area = () => window.Field?.zone > 0 ? WORLD_MAP.zones[Field.zone - 1] : WORLD_MAP;
   const iso = (x, y, z = 0) => [(x - y) * 44, (x + y) * 22 - z];
@@ -532,8 +532,7 @@
   function drawPlaza(g,w2s) {
     const city = area().city; if (!city || Field.zone > 0) return;
     const [x,y]=w2s(city.plaza.x,city.plaza.y);
-    for(const radius of [city.radius,city.radius-.2,2.3]) {g.beginPath();g.ellipse(x,y,radius*62.225,radius*31.112,0,0,Math.PI*2);g.strokeStyle='#eee2c5';g.lineWidth=radius===2.3?3:6;g.stroke();}
-    for(let i=0;i<4;i++){const a=i*Math.PI/2;poly(g,[[x+Math.cos(a)*167,y+Math.sin(a)*83],[x+Math.cos(a+.13)*123,y+Math.sin(a+.13)*61],[x+Math.cos(a)*102,y+Math.sin(a)*51],[x+Math.cos(a-.13)*123,y+Math.sin(a-.13)*61]],'#b0a794',null);}
+    Plates.plaza(g,x,y,city.radius);
   }
   let current=null,previousFocus=null,view={kind:'gossip'},lastPacket=null,pendingAccept=null,acceptTimer=0;
   const $=id=>document.getElementById(id);

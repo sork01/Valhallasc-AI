@@ -271,10 +271,11 @@
         let pixels, z;
         if (!width || !height) { pixels = new Uint8ClampedArray(0); z = new Uint16Array(0); box = [fw, fh, 0, 0]; }
         else {
-          pixels = readColor(color, bx + x, by + y, width, height).slice();
+          pixels = readColor(color, bx + x, by + y, width, height);
           const d = readDepth(depth, bx + x, by + y, width, height);
           z = new Uint16Array(width * height);
           for (let k = 0; k < z.length; k++) z[k] = d[k * 4] * 256 + d[k * 4 + 1];
+          try { d.buffer.transfer?.(0); } catch { /* an older browser frees it in its own time */ }
         }
         const key = `${clip}/${dir}/${i}`, frame = { x: box[0], y: box[1], w: box[2], h: box[3], pixels, z };
         frames[key] = frame;

@@ -38,15 +38,13 @@
     timer = setTimeout(clear, 4600);
   }
   // Soft cloud banks below the islands give the void a visible floor far below.
-  function cloud(g, x, y, r) {
-    g.beginPath(); g.ellipse(x, y, r, r * .16, 0, 0, Math.PI * 2);
-    g.ellipse(x - r * .5, y + r * .04, r * .55, r * .13, 0, 0, Math.PI * 2);
-    g.ellipse(x + r * .48, y + r * .03, r * .6, r * .12, 0, 0, Math.PI * 2); g.fill();
+  function cloud(g, x, y, r) {      // painted heaps of vapour (depths.js), three to a bank, no two banks alike
+    const n = Math.abs(Math.round(r * 7)) % 5; for (const [k, dx, dy, w] of [[1, -.46, .05, 1.15], [3, .44, .04, 1.25], [0, 0, 0, 1.7]]) g.drawImage(Depths.bank((n + k) % 5), x + (dx - w / 2) * r, y + dy * r - w * r * .30, w * r, w * r * .42);
   }
   function belowClouds(g, w, h, t, cx, cy, still) {
     g.save();
     for (let layer = 0; layer < 2; layer++) {
-      g.fillStyle = layer ? 'rgba(240,249,255,.58)' : 'rgba(158,202,236,.5)';
+      g.globalAlpha = layer ? .8 : .5;
       for (let i = 0; i < 8; i++) {
         const span = w + 650, drift = still ? 0 : t * (5 + layer * 4);
         const x = ((i * 317 + layer * 143 + drift - cx * (.08 + layer * .05)) % span + span) % span - 325;
@@ -68,8 +66,7 @@
     wash.addColorStop(0, active.kind === 'sky' ? 'rgba(198,229,255,.22)' : 'rgba(8,99,139,.26)');
     wash.addColorStop(1, 'rgba(8,30,60,0)'); g.fillStyle = wash; g.fillRect(0, 0, w, h);
     if (active.kind === 'sky') {
-      g.fillStyle = 'rgba(244,250,255,.58)';
-      for (let i = 0; i < 10; i++) {
+            for (let i = 0; i < 10; i++) {
         const x = i % 2 ? w * .94 : w * .06;
         const y = ((i * 173 + sign * age * (190 + i % 3 * 45)) % (h + 300) + h + 300) % (h + 300) - 150;
         cloud(g, x + Math.sin(i * 3) * 90, y, 150 + i % 3 * 35);

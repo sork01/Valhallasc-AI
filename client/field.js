@@ -79,6 +79,7 @@
       if (!ember && !frost && !fen && !city && !vault && !wyrd && !sky && !astral && !prism && !orrery && !moonspore && zdef.theme !== 'stormglass' && zdef.theme !== 'sunward' && zdef.theme !== 'ribbonwild' && zdef.theme !== 'tanglecrown' && zdef.theme !== 'worldtree' && zdef.theme !== 'heartwood' && zdef.theme !== 'lapiserg' && zdef.theme !== 'frostwake' && zdef.theme !== 'cairnspine' && zdef.theme !== 'yearwheel' && zdef.theme !== 'emberwake' && !deep) d = Math.min(d, Math.hypot(cx - 36 - SHIFT[0], cy - 36 - SHIFT[1]) - 2.4);
       map.dirt[i] = d < TRAIL_REACH && d < 1.15 + vnoise(cx * .5, cy * .5, 3) * .6 ? 1 : 0;
     }
+    Landscape.gone(near);
     if (city || zdef.theme === 'nacre') paintRoads(zdef.roads);
     if (vault) paintRooms(zdef.rooms);
     map.floor = null; map.nbFloor = null;
@@ -126,6 +127,7 @@
   }
   // A zone with the outline of its province on the world atlas (docs/zone-shapes.md): `shapeFloor` rows mark the land
   // ('#'), `shapeEdge` rows say what the outside cells next to it are (b border, c coast, l outer land, g gap).
+  const DX4 = [1, -1, 0, 0], DY4 = [0, 0, 1, -1];      // (kept, not written out in the loops: a new list for every tile was 500 MB of scrap over five lands)
   function paintShape(rows, edge) {
     map.floor = new Uint8Array(MAP * MAP); map.edge = new Uint8Array(MAP * MAP); map.edgeDist = new Uint8Array(MAP * MAP); map.edgeCoast = new Uint8Array(MAP * MAP);
     (rows || []).forEach((row, y) => { for (let x = 0; x < MAP; x++) if (row[x] === '#') map.floor[y * MAP + x] = 1; });
@@ -135,12 +137,12 @@
     for (let i = 0; i < MAP * MAP; i++) if (map.floor[i]) front.push(i);
     for (let d = 1; d <= 14 && front.length; d++) {
       const next = [];
-      for (const i of front) { const x = i % MAP, y = (i / MAP) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP) continue; const k = ny * MAP + nx; if (!map.floor[k] && !map.edgeDist[k]) { map.edgeDist[k] = d; map.edgeCoast[k] = d === 1 ? +(map.edge[k] === 99) : map.edgeCoast[i]; next.push(k); } } }
+      for (const i of front) { const x = i % MAP, y = (i / MAP) | 0; for (let q = 0; q < 4; q++) { const dx = DX4[q], dy = DY4[q], nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP) continue; const k = ny * MAP + nx; if (!map.floor[k] && !map.edgeDist[k]) { map.edgeDist[k] = d; map.edgeCoast[k] = d === 1 ? +(map.edge[k] === 99) : map.edgeCoast[i]; next.push(k); } } }
       front = next;
     }
     if (zdef.theme === 'city' && painted()) {      // The town's map says nothing about some stretches outside its wall, and they gaped black between two neighbours: they take the land that lies nearest.
       let at = []; const given = map.edge.slice(), green = c => ZONES[(zdef.shape?.neighbours || [])[c - 65]]?.theme === 'meadow'; for (const turf of [true, false]) { for (let i = 0; i < MAP * MAP; i++) if (map.edge[i] && !map.floor[i] && (!turf || green(map.edge[i]))) at.push(i);      // (grass first: burnt ground and snow end somewhere, grass goes on)
-      while (at.length) { const next = []; for (const i of at) { const x = i % MAP, y = (i / MAP) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = ny * MAP + nx; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP || map.floor[k] || map.edge[k] || !map.edgeDist[k]) continue; map.edge[k] = map.edge[i]; next.push(k); } } at = next; } }
+      while (at.length) { const next = []; for (const i of at) { const x = i % MAP, y = (i / MAP) | 0; for (let q = 0; q < 4; q++) { const dx = DX4[q], dy = DY4[q], nx = x + dx, ny = y + dy, k = ny * MAP + nx; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP || map.floor[k] || map.edge[k] || !map.edgeDist[k]) continue; map.edge[k] = map.edge[i]; next.push(k); } } at = next; } }
       map.scree = new Set(); for (let i = 0; i < MAP * MAP; i++) if (map.edge[i] && !given[i]) for (const k of [i + 1, i - 1, i + MAP, i - MAP]) if (given[k] && given[k] !== map.edge[i]) map.scree.add(i);      // where two lands meet out there, loose rock lies along the line
     }
     // Land near a border: how far the ground has to go to meet the neighbour's, and which neighbour (letter code).
@@ -148,11 +150,11 @@
     front = [];
     for (let i = 0; i < MAP * MAP; i++) if (!map.floor[i] && map.edge[i] >= 65 && map.edge[i] <= 90 && ZONES[(zdef.shape?.neighbours || [])[map.edge[i] - 65]]?.theme !== 'city') {   // (a walled city's ground is not blended into: its wall stands between)
       const x = i % MAP, y = (i / MAP) | 0;
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP) continue; const k = ny * MAP + nx; if (map.floor[k] && !map.blendD[k]) { map.blendD[k] = 1; map.blendNb[k] = map.edge[i]; front.push(k); } }
+      for (let q = 0; q < 4; q++) { const dx = DX4[q], dy = DY4[q], nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP) continue; const k = ny * MAP + nx; if (map.floor[k] && !map.blendD[k]) { map.blendD[k] = 1; map.blendNb[k] = map.edge[i]; front.push(k); } }
     }
     for (let d = 2; d <= BLEND_REACH && front.length; d++) {
       const next = [];
-      for (const i of front) { const x = i % MAP, y = (i / MAP) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP) continue; const k = ny * MAP + nx; if (map.floor[k] && !map.blendD[k]) { map.blendD[k] = d; map.blendNb[k] = map.blendNb[i]; next.push(k); } } }
+      for (const i of front) { const x = i % MAP, y = (i / MAP) | 0; for (let q = 0; q < 4; q++) { const dx = DX4[q], dy = DY4[q], nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= MAP || ny >= MAP) continue; const k = ny * MAP + nx; if (map.floor[k] && !map.blendD[k]) { map.blendD[k] = d; map.blendNb[k] = map.blendNb[i]; next.push(k); } } }
       front = next;
     }
     if (zdef.theme === 'city' || zdef.theme === 'deep' || zdef.theme === 'nacre') map.blendD.fill(0);   // Skaldholm: a wall, not a seam, lies between it and its neighbours
@@ -505,7 +507,7 @@
   // The neighbour's ground in this zone's frame (its cell = ours + shift), for the part of the screen beyond the border.
   function drawNeighbourGround(g, c, shift, cx, cy, sxo, syo, wanted, later) {
     const [shx, shy] = shift, cs = [s2w(0, 0), s2w(VW, 0), s2w(0, VH), s2w(VW, VH)];
-    const x0 = Math.min(...cs.map(q => q[0])) + shx - 2, x1 = Math.max(...cs.map(q => q[0])) + shx + 2, y0 = Math.min(...cs.map(q => q[1])) + shy - 2, y1 = Math.max(...cs.map(q => q[1])) + shy + 2, n = c.MAP / CH, out = [], late = later || [];
+    const x0 = Math.min(...cs.map(q => q[0])) + shx - 2, x1 = Math.max(...cs.map(q => q[0])) + shx + 2, y0 = Math.min(...cs.map(q => q[1])) + shy - 2, y1 = Math.max(...cs.map(q => q[1])) + shy + 2, n = Math.ceil(c.MAP / CH), out = [], late = later || [];
     for (let by = clamp(Math.floor(y0 / CH), 0, n - 1); by <= clamp(Math.floor(y1 / CH), 0, n - 1); by++) for (let bx = clamp(Math.floor(x0 / CH), 0, n - 1); bx <= clamp(Math.floor(x1 / CH), 0, n - 1); bx++) out.push([bx, by]);
     out.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
     for (const [bx, by] of out) {
@@ -4616,8 +4618,8 @@
   // discs merge into one lake: muddy rim, algae edge, black-teal depths, then moving ripples, lily pads and glints.
   function drawWater(g, t, ghost) {
     const rows = [];
-    for (const o of ghost ? map.ghostWater : objects) if (o.kind === 'water') { const [sx, sy] = w2s(o.x, o.y); if (sx > -140 && sx < VW + 140 && sy > -90 && sy < VH + 90) rows.push([o, sx, sy]); }
-    if (!rows.length) return;
+    for (const o of ghost ? map.ghostWater : objects) if (o.kind === 'water') { const [sx, sy] = w2s(o.x, o.y); if (sx > -300 && sx < VW + 300 && sy > -170 && sy < VH + 170) rows.push([o, sx, sy]); }
+    if (!rows.length) return; if (!ghost && window.Basins?.has(zdef.theme)) { for (const [o, sx, sy] of rows) Basins.pool(g, zdef.theme, o, sx, sy, t); return; }      // built pools (basins.js)
     const ex = o => o.r * TW * .7071, ey = o => o.r * TH * .7071;
     const pass = (grow, fill) => { for (const [o, sx, sy] of rows) { g.fillStyle = typeof fill === 'function' ? fill(o) : fill; g.beginPath(); g.ellipse(sx, sy + (grow < 0 ? 1 : 0), ex(o) * grow, ey(o) * grow, 0, 0, 6.283); g.fill(); } };
     const shimmer = o => .5 + .5 * Math.sin(t * .8 + o.x * .45 + o.y * .33);
@@ -4664,7 +4666,7 @@
       const hue = (x * 17 + y * 29) % 360;
       return `hsl(${hue}, 78%, ${74 + tone * 8 + alt * .4}%)`;
     }
-    return `hsl(${148 + tone * 20}, ${25 + tone * 9}%, ${50 + tone * 11 + alt}%)`;  // windswept turquoise grass, paled by the height
+    return `hsl(${143 + tone * 20}, ${18 + tone * 8}%, ${50 + tone * 11 + alt}%)`;  // windswept turquoise grass, paled by the height
   }
   function skyDetail(g, r, inTile, px, py, x, y, tone, dirt) {
     if (dirt) {
@@ -4727,7 +4729,7 @@
     g.save();
     for (let i = 0; i < 7; i++) {
       const x = ((i * 313 + t * (38 + (i % 3) * 14)) % (VW + 600) + VW + 600) % (VW + 600) - 300, y = (i * 137 + 40 + Math.sin(t * .2 + i) * 20) % VH, sc = 1 + (i % 3) * .5;
-      g.globalAlpha = .1; g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, y, 190 * sc, 12 * sc, 0, 0, 6.283); g.fill();
+      g.globalAlpha = .16; g.drawImage(Depths.bank(i % 5), x - 210 * sc, y - 34 * sc, 420 * sc, 56 * sc);
     }
     g.globalAlpha = 1; g.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 26; i++) { const a = Math.max(0, Math.sin(t * 1.7 + i * 2.3)); if (a < .2) continue; const x = (i * 211.7 + Math.sin(t * .3 + i) * 30) % VW, y = (i * 97.3 + t * 12) % VH; g.fillStyle = `hsla(${(i * 47 + t * 30) % 360}, 100%, 80%, ${a * .6})`; g.fillRect(x, y, 2, 2); }
@@ -5103,7 +5105,7 @@
     g.globalAlpha = 1;
   }
   function drawSky(g, t) {
-    if (zdef.shapeFloor) { g.fillStyle = backdrop(); g.fillRect(0, 0, VW, VH); return; }   // beyond the drawn shallows (and the grid) lies open sea
+    if (zdef.shapeFloor && zdef.theme !== 'heartwood') { g.fillStyle = backdrop(); g.fillRect(0, 0, VW, VH); return; }   // beyond the drawn shallows (and the grid) lies open sea
     if (zdef.theme === 'arena') { g.fillStyle = '#191723'; g.fillRect(0, 0, VW, VH); return; }
     if (window.Depths?.LOOK[zdef.theme]) { const [cx, cy] = camS(); Depths.draw(g, zdef.theme, VW, VH, t, cx, cy); return; }
     if (zdef.theme === 'emberwake') { EmberwakeArt.background(g,VW,VH,t); return; }
@@ -5176,7 +5178,7 @@
   }
   function visibleChunks() {
     const cs = [s2w(0, 0), s2w(VW, 0), s2w(0, VH), s2w(VW, VH)], x0 = Math.min(...cs.map(c => c[0])) - 2, x1 = Math.max(...cs.map(c => c[0])) + 2, y0 = Math.min(...cs.map(c => c[1])) - 2, y1 = Math.max(...cs.map(c => c[1])) + 2;
-    const out = [], n = MAP / CH;
+    const out = [], n = Math.ceil(MAP / CH);
     for (let cy = clamp(Math.floor(y0 / CH), 0, n - 1); cy <= clamp(Math.floor(y1 / CH), 0, n - 1); cy++) for (let cx = clamp(Math.floor(x0 / CH), 0, n - 1); cx <= clamp(Math.floor(x1 / CH), 0, n - 1); cx++) out.push([cx, cy]);
     return out.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
   }
@@ -5196,12 +5198,7 @@
       const text = `${Math.floor(left / 60)}:${String(left % 60).padStart(2,'0')}`, ty = Math.round(-40 * CHEST_SCALE); g.strokeText(text,0,ty); g.fillText(text,0,ty); g.restore();
       return;
     }
-    g.save(); g.translate(sx, sy); g.save(); g.scale(CHEST_SCALE, CHEST_SCALE); g.lineJoin = 'round'; g.lineWidth = 2.5; g.strokeStyle = '#2d1b17';
-    g.fillStyle = '#8f5129'; g.beginPath(); g.moveTo(-24,-22); g.lineTo(0,-29); g.lineTo(24,-22); g.lineTo(24,1); g.lineTo(0,8); g.lineTo(-24,1); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = '#b97837'; g.beginPath(); g.moveTo(-24,-22); g.lineTo(0,-29); g.lineTo(24,-22); g.lineTo(0,-15); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = '#704025'; g.beginPath(); g.moveTo(0,-15); g.lineTo(24,-22); g.lineTo(24,1); g.lineTo(0,8); g.closePath(); g.fill(); g.stroke();
-    g.strokeStyle = '#e9c56f'; g.lineWidth = 4; g.beginPath(); g.moveTo(-20,-18); g.lineTo(-20,0); g.moveTo(20,-18); g.lineTo(20,1); g.moveTo(0,-15); g.lineTo(0,7); g.stroke();
-    g.fillStyle = '#ffe08b'; g.strokeStyle = '#6b401a'; g.lineWidth = 2; g.fillRect(-5,-13,10,10); g.strokeRect(-5,-13,10,10); g.restore();
+    g.save(); g.translate(sx, sy); g.save(); g.scale(CHEST_SCALE, CHEST_SCALE); Plates.chest(g); g.restore();
     g.font = 'bold 13px sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#281d20'; g.fillStyle = left <= 30 ? '#ff9a83' : '#fff1c8';
     const label = `${Math.floor(left / 60)}:${String(left % 60).padStart(2,'0')}`, ly = Math.round(-40 * CHEST_SCALE); g.strokeText(label,0,ly); g.fillText(label,0,ly); g.restore();
   }
@@ -5273,10 +5270,7 @@
     const [sx, sy] = w2s(hero.x, hero.y), [tx, ty] = w2s(hero.corpse.x, hero.corpse.y);
     const angle = Math.atan2(ty - sy, tx - sx), ux = Math.cos(angle), uy = Math.sin(angle);
     const distance = 82 + Math.max(0, -uy) * 90;
-    g.save(); g.translate(sx + ux * distance, sy + uy * distance); g.rotate(angle);
-    g.fillStyle = '#8cf0ff'; g.strokeStyle = '#0e2238'; g.lineWidth = 3; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(22, 0); g.lineTo(-2, -15); g.lineTo(-2, -6); g.lineTo(-20, -6);
-    g.lineTo(-20, 6); g.lineTo(-2, 6); g.lineTo(-2, 15); g.closePath(); g.fill(); g.stroke(); g.restore();
+    Plates.arrow(g, sx + ux * distance, sy + uy * distance, angle, tAll);
   }
   function drawGhostFog(g, t) {
     g.save();
@@ -5349,7 +5343,7 @@
   // frame, the nearest first; until then the sea lies there.
   let vistaAt = 0, vistaKeep = 0, seaTile = null;
   function vistaChunks(W, H, left, topY, S) {      // the pieces of ground in a view: painted ones, and those still to be made (the nearest first)
-    const back = (sx, sy) => { const rx = sx + left, ry = sy + topY; return [rx / TW + ry / TH, ry / TH - rx / TW]; }, cs = [back(0, 0), back(W, 0), back(0, H), back(W, H)], lo = q => Math.max(0, Math.floor(Math.min(...cs.map(c => c[q])) / CH) - 1), hi = q => Math.min(MAP / CH - 1, Math.ceil(Math.max(...cs.map(c => c[q])) / CH) + 1), have = [], want = [];
+    const back = (sx, sy) => { const rx = sx + left, ry = sy + topY; return [rx / TW + ry / TH, ry / TH - rx / TW]; }, cs = [back(0, 0), back(W, 0), back(0, H), back(W, H)], lo = q => Math.max(0, Math.floor(Math.min(...cs.map(c => c[q])) / CH) - 1), hi = q => Math.min(Math.ceil(MAP / CH) - 1, Math.ceil(Math.max(...cs.map(c => c[q])) / CH) + 1), have = [], want = [];
     for (let by = lo(1); by <= hi(1); by++) for (let bx = lo(0); bx <= hi(0); bx++) {
       const G = chunkGeom(bx, by), dx = G.ox - left, dy = G.oy - topY; if (dx > W || dy > H || dx + G.w < 0 || dy + G.h < 0) continue;
       if (S.any && [[0, 0], [CH, 0], [0, CH], [CH, CH], [CH / 2, CH / 2]].every(([a, b]) => Landscape.sdAt(S, bx * CH + a, by * CH + b) < -7)) continue;      // open sea
@@ -5502,7 +5496,10 @@
       }
       else if (groundSkillFx(e)) Craft.soft(g, () => drawSkillFx(g, e, 'floor'), true);
     }
-    // Selection belongs to the floor, below every body and foreground object.
+    // Selection belongs to the floor, below every body and foreground object: so do the click marker, the ring round your own body and a duel's ring.
+    if (marker) { const [sx, sy] = w2s(marker.x, marker.y); Plates.mark(g, sx, sy, marker.t); }
+    if (hero.dead) for (const body of corpses) if (body.id === Online.id) { const [sx, sy] = w2s(body.x, body.y); Plates.rest(g, sx, sy, t); }
+    { const foe = hero.pvpTargetId && remotePlayers.get(hero.pvpTargetId); if (foe && !foe.dead) { const [sx, sy] = w2s(foe.x, foe.y); for (const k of [1, .6]) Craft.ring(g, sx, sy + 2, 30, 12, '#ffe066', k); } }
     if (hero.target && !hero.target.dead) {
       const target = hero.target, [sx, sy] = w2s(target.x, target.y);
       Craft.ring(g, sx, sy + 2, 32 * target.d.scale, 13 * target.d.scale, '#ffe066', 1); Craft.ring(g, sx, sy + 2, 32 * target.d.scale, 13 * target.d.scale, '#ffe066', .6);
@@ -5555,6 +5552,7 @@
       const origin = fxOrigin(e), [sx, sy] = w2s(origin.x, origin.y); if (!onScreen(sx, sy, 450)) continue;
       list.push({ d: origin.x + origin.y - .002, fx: e, back: true }, { d: origin.x + origin.y + .002, fx: e, back: false });
     }
+    for (const e of effects) if (e.kind === 'forgeOrb') { const a = actorById(e.actor), phase = reducedMotion() ? .8 : e.t * 3, dx = Math.cos(phase) * .8, dy = Math.sin(phase) * .8; if (!a || a.dead || !a.signatureWeapon || dx + dy >= 0) continue; const [sx, sy] = w2s(a.x + dx, a.y + dy, 75); if (onScreen(sx, sy, 60)) list.push({ d: a.x + a.y + dx + dy, orb: e, phase, sx, sy }); }
     for (const arch of zdef.exitArches || []) { const [sx,sy]=w2s(arch.x,arch.y); if(onScreen(sx,sy,480))list.push({d:arch.x+arch.y,arch,sx,sy}); }
     if (window.EmptySeat) list.push(...EmptySeat.ringItems(w2s, onScreen));      // the Empty Seat's standing-stone rings (emptyseat.js)
     for (const R of map.vregs || []) {
@@ -5569,6 +5567,7 @@
       if (it.stone) { EmptySeat.drawStone(g, it); continue; }
       if (it.fx) { drawMeleeFx(g, it.fx, it.back); continue; }
       if (it.vein) { Blacksmithing.drawVein(g, it.vein, it.sx, it.sy); continue; }
+      if (it.orb) { Plates.orb(g, it.sx, it.sy, it.phase / 3, Math.min(1, (it.orb.life - it.orb.t) * 3)); continue; }
       if (it.patch) { Alchemy.drawPatch(g, it.patch, it.sx, it.sy); continue; }
       if (it.o) {
         const o = it.o;
@@ -5619,7 +5618,7 @@
         if (!remote.sparkTravel && !remote.dead) window.Rebirth?.drawAura(g, remote.reborn?.tier, remote.mounted ? 1.25 : 1);
         if (remote.sparkTravel) Spark.draw(g,remote,t);
         else if (remote.sprite) { const seated = seatedInArt(remote, remote.sprite); if(!seated)drawMount(g,remote); if(remote.mounted&&!seated)g.translate(0,-23); remote.sprite.draw(g, remote, t); if(remote.mounted&&!seated)g.translate(0,23); }
-        else { g.fillStyle = '#cfb5fa'; g.font = '24px sans-serif'; g.textAlign = 'center'; g.fillText('✦', 0, -40); }
+        else Plates.shade(g);
         drawMageWardShell(g, remote, t); drawPriestBuffShell(g, remote, t); drawHunterBuffShell(g, remote, t); drawLeadShoes(g, remote, t); drawPlayerStun(g, remote, t);
         g.restore();
         plates.push({ remote, sx: it.sx, sy: it.sy });
@@ -5628,8 +5627,7 @@
         if (isModular() && body.sprite) body.sprite.draw(g, body, t);
         else if (body.id === Online.id && warSpr) drawWarriorSprite(g, body, t);
         else if (body.id === Online.id && heroSpr) drawHeroSprite(g, body, t);
-        else if (body.id === Online.id) { g.scale(1.3, 1.3); drawHero(g, body, t); }
-        else { g.fillStyle = '#c5d2e8'; g.strokeStyle = '#101826'; g.lineWidth = 2; g.beginPath(); g.ellipse(0, -6, 16, 8, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
+        else Plates.shade(g, true);
         g.restore();
         if (body.id === Online.id) plates.push({ body, sx: it.sx, sy: it.sy });
       } else if (it.hero) { if (!window.Cutscene?.alone) { g.save(); g.translate(it.sx, it.sy); paintHeroBody(g, t); g.restore(); } }
@@ -5640,12 +5638,11 @@
     window.DayNight?.draw(g, VW, VH, map.vlights?.length ? nightLights.filter(o => !ownHidden(o)).concat(map.vlights) : nightLights, w2s, nightFocus);
     { const n = (window.DayNight?.nightMix || 0) * (window.DayNight?.outdoorBlend ?? 1); if (n > .05) window.EmberwakeArt?.nightShine(g, VW, VH, zdef, ...camS(), n); }
     window.Wilds?.night(g);
-    if (marker) { const [sx, sy] = w2s(marker.x, marker.y), p = (marker.t * 2) % 1; g.strokeStyle = `rgba(255,236,150,${1 - p * .6})`; g.lineWidth = 3; g.beginPath(); g.ellipse(sx, sy, 10 + p * 12, 5 + p * 6, 0, 0, 6.283); g.stroke(); }
     for (const p of plates) {
       if (p.npc) { City.drawNpcPlate(g, p.npc, p.sx, p.sy, p.near); continue; }
       if (p.s) {
         const s = p.s; g.save(); g.translate(p.sx, p.sy);
-        if (s.hp < s.maxHp) { const w = 52 * s.d.scale ** .7; g.fillStyle = 'rgba(20,10,30,.8)'; g.fillRect(-w / 2 - 2, p.barY - 2, w + 4, 8); g.fillStyle = '#ff5a6e'; g.fillRect(-w / 2, p.barY, w * s.hp / s.maxHp, 4); }
+        if (s.hp < s.maxHp) { const w = 52 * s.d.scale ** .7; Plates.bar(g, s, -w / 2, p.barY - 1, w, 5.5, s.hp / s.maxHp, s.d.elite || s.d.boss ? 'elite' : 'foe'); }
         if (hero.target === s || Math.hypot(hero.x - s.x, hero.y - s.y) < 7) {
           const label = `Lv ${s.level ?? '?'} ${s.d.name || s.kind}${s.d.elite ? ' · Elite' : ''}`;
           g.font = '16px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = OL; g.fillStyle = levelColor(s.level);
@@ -5656,8 +5653,7 @@
       if (p.drop) {
         const d = p.drop, gear = d.gear, a = Object.fromEntries(Object.keys(gear.bonusStats || {}).map(k => [k, (gear.bonusStats?.[k] || 0) + (gear.rolledStats?.[k] || 0)]));
         const label = `${gear.rarity === 'epic' ? 'Epic · ' : ''}${p.item?.name || 'Gear'} · ${gear.attack} ATK · ${gear.defense} DEF · ${a.stamina || 0} STA · ${a.accuracy || 0} ACC · ${a.dexterity || 0} DEX`;
-        g.save(); g.translate(p.sx + 12, p.sy - d.z); g.font = '12px sans-serif'; g.textAlign = 'center'; g.lineWidth = 3;
-        g.strokeStyle = '#24120b'; g.fillStyle = gear.rarity === 'epic' ? '#b45cff' : '#ffb65b'; g.strokeText(label, 0, -24); g.fillText(label, 0, -24); g.restore(); continue;
+        Plates.label(g, label, p.sx + 12, p.sy - d.z - 24, 13, gear.rarity === 'epic' ? '#cf94ff' : '#ffc27a'); continue;
       }
       if (p.remote) {
         const remote = p.remote; g.save(); g.translate(p.sx, p.sy);
@@ -5665,15 +5661,11 @@
         const nameText = (remote.gauntlet ? remote.look.name + ' · Opponent' : remote.escort ? remote.look.name + ' · Escort' : remote.guard ? `${remote.look.name} · Lv ${remote.level ?? ''}` : (window.Achievements?.displayName(remote) || remote.look.name) + (remote.pvpFlag ? ' · PvP' : '')) + (remote.dead && remote.ghost ? ' · Ghost' : '');
         g.strokeText(nameText, 0, -128); g.fillText(nameText, 0, -128);
         if (remote.reborn?.tier) { const label = window.Rebirth.title(remote.reborn.tier); g.font = '13px "Jua", sans-serif'; g.fillStyle = window.Rebirth.color(remote.reborn.tier); g.lineWidth = 3; g.strokeText(label, 0, -144); g.fillText(label, 0, -144); }
-        if (hero.pvpTargetId === remote.id) for (const k of [1, .6]) Craft.ring(g, 0, 2, 30, 12, '#ffe066', k);
-        g.fillStyle = '#16263dcc'; g.fillRect(-25, -116, 50, 5); g.fillStyle = remote.escort ? '#ffcf5a' : remote.guard ? '#7cd4ff' : '#8ee7a5'; g.fillRect(-25, -116, 50 * remote.hp / remote.maxHp, 5);
+        Plates.bar(g, remote, -26, -117, 52, 5.5, remote.hp / remote.maxHp, remote.escort ? 'escort' : remote.guard ? 'guard' : 'friend');
         g.restore(); continue;
       }
       if (p.body) {
-        const pulse = .55 + .25 * Math.sin(t * 3); g.save(); g.translate(p.sx, p.sy);
-        g.strokeStyle = `rgba(175, 225, 255, ${pulse})`; g.lineWidth = 2.5; g.beginPath(); g.ellipse(0, 2, 30, 12, 0, 0, Math.PI * 2); g.stroke();
-        g.font = '15px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#101826'; g.fillStyle = '#d8f0ff';
-        g.strokeText('Your Corpse', 0, -56); g.fillText('Your Corpse', 0, -56); g.restore();
+        Plates.wisps(g, p.sx, p.sy, t); Plates.label(g, 'Your Corpse', p.sx, p.sy - 56, 15, '#d8f0ff');
       }
     }
     // Keep the soak readout legible even when another actor stands in front of the warded fighter.
@@ -5721,8 +5713,7 @@
       if (!actor || actor.dead || !actor.signatureWeapon) continue;
       const phase = reducedMotion() ? .8 : e.t * 3;
       const [sx, sy] = w2s(actor.x + Math.cos(phase) * .8, actor.y + Math.sin(phase) * .8, 75);
-      g.save(); g.fillStyle='#ff8d37'; g.beginPath(); g.arc(sx,sy,7,0,Math.PI*2); g.fill();
-      g.fillStyle='#fff0ae'; g.beginPath(); g.arc(sx-1,sy-2,3,0,Math.PI*2); g.fill(); g.restore();
+      if (Math.cos(phase) + Math.sin(phase) >= 0) Plates.orb(g, sx, sy, phase / 3, Math.min(1, (e.life - e.t) * 3));      // (behind its bearer it is drawn with the bodies)
     } else if (e.kind === 'ring') Craft.soft(g, () => {
       if (e.t < 0) return;
       const p = e.still ? .25 : e.t / (e.life ?? .9), [sx, sy] = w2s(e.x, e.y), m = e.grow || 1;
@@ -5890,9 +5881,8 @@
     const w = 520, x = (VW - w) / 2, y = 128, f = clamp(boss.hp / boss.maxHp, 0, 1);
     g.save(); g.textAlign = 'center'; g.font = '20px "Jua", sans-serif'; g.lineWidth = 4; g.strokeStyle = 'rgba(8,6,16,.95)'; g.fillStyle = '#ffe2a0';
     const label = `${boss.d.name} · Lv ${boss.level ?? '?'}`; g.strokeText(label, VW / 2, y); g.fillText(label, VW / 2, y);
-    g.fillStyle = 'rgba(12,8,20,.85)'; g.fillRect(x - 3, y + 6, w + 6, 18); g.fillStyle = '#5a1020'; g.fillRect(x, y + 9, w, 12); g.fillStyle = f > .3 ? '#d8344a' : '#ff7a3a'; g.fillRect(x, y + 9, w * f, 12);
-    g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(x, y + 9, w * f, 3); g.strokeStyle = '#c8a45a'; g.lineWidth = 2; g.strokeRect(x - 3, y + 6, w + 6, 18);
-    g.fillStyle = '#fff4ca'; g.font = '13px "Jua", sans-serif'; g.fillText(`${Math.min(Math.ceil(boss.hp), Math.round(boss.maxHp)).toLocaleString('en')} / ${Math.round(boss.maxHp).toLocaleString('en')}`, VW / 2, y + 20);
+    Plates.boss(g, boss, x, y + 9, w, 14, f);
+    g.lineWidth = 3; g.strokeStyle = 'rgba(20,6,10,.85)'; g.fillStyle = '#fff4ca'; g.font = '13px "Jua", sans-serif'; { const n = `${Math.min(Math.ceil(boss.hp), Math.round(boss.maxHp)).toLocaleString('en')} / ${Math.round(boss.maxHp).toLocaleString('en')}`; g.strokeText(n, VW / 2, y + 20.5); g.fillText(n, VW / 2, y + 20.5); }
     g.restore();
   }
   // ---------- fog of war ----------
@@ -6062,7 +6052,7 @@
   function miniPump() {
     miniTimer = 0; if (arrival && !arrival.done) { miniTimer = setTimeout(miniPump, 250); return; }      // what the hero stands in comes first
     const z = miniQueue.shift();
-    if (z !== undefined && !miniCache.has(z) && worldZone(z) && worldZone(zone)) { miniCache.set(z, miniRenderOf(miniCtx(z))); trimMini(); }
+    if (z !== undefined && !miniCache.has(z) && worldZone(z) && worldZone(zone)) { const c = miniCtx(z); miniCache.set(z, miniRenderOf(c)); if (ctxs.get(z) !== c) Landscape.gone(...Object.values(c.map).filter(a => ArrayBuffer.isView(a))); trimMini(); }
     if (miniQueue.length) miniTimer = setTimeout(miniPump, 250);   // a build is a hitch of its own: leave real frames between two of them
   }
   function buildMini() {

@@ -205,12 +205,18 @@
     const crack = i && conditionState(copy) === 'broken' ? '<svg class="item-break" viewBox="0 0 64 64" aria-hidden="true"><path d="M43 3 27 21 39 24 20 43 30 45 18 61 M30 17 17 13 M24 39 43 42" fill="none" stroke="#270000" stroke-width="10" stroke-linejoin="miter"/><path d="M43 3 27 21 39 24 20 43 30 45 18 61 M30 17 17 13 M24 39 43 42" fill="none" stroke="#ff2525" stroke-width="6" stroke-linejoin="miter"/></svg>' : '';
     return itemIcon(i, emptyKind) + crack;
   }
+  // An empty place shows the outline of what belongs there: the painted picture of a plain piece of that kind, for your own class (inventory CSS greys it).
+  const plain = new Map();
+  function plainOf(kind) {
+    const cls = window.Field?.hero?.look?.class || '', key = kind + cls; if (plain.has(key)) return plain.get(key);
+    const all = (window.WORLD_ITEMS || []).filter(i => i.kind === kind && i.rarity === 'common' && Loot.place(i)), i = all.find(i => i.class === cls) || all.find(i => !i.class) || all[0]; if (i) plain.set(key, i); return i || null;
+  }
   function itemIcon(i, emptyKind) {
     const kind = i?.kind || emptyKind;
-    const at = i && Loot.place(i);      // painted pictures (assets/icons); everything without one keeps the glyph
+    const at = !window.Loot ? null : i ? Loot.place(i) : emptyKind && Loot.place(plainOf(emptyKind) || {});      // painted pictures (assets/icons); everything without one keeps the glyph
     if (at) {
       const t = at.tint, tint = t ? `;filter:hue-rotate(${t.hue}deg) saturate(${t.saturate}) brightness(${t.brightness}) drop-shadow(1px 2px 1px #000b)` : '';
-      return `<span class="${/^orange_/.test(i.id) ? 'orange-item-art' : 'item-art'}" role="img" aria-hidden="true" data-icon="${i.id}" style="background-image:url(${at.url});background-size:1000% ${at.rows * 100}%;background-position:${at.x / 9 * 100}% ${at.rows > 1 ? at.y / (at.rows - 1) * 100 : 0}%${tint}"></span>`;
+      return `<span class="${/^orange_/.test(i?.id || '') ? 'orange-item-art' : 'item-art'}" role="img" aria-hidden="true" data-icon="${i?.id || ''}" style="background-image:url(${at.url});background-size:1000% ${at.rows * 100}%;background-position:${at.x / 9 * 100}% ${at.rows > 1 ? at.y / (at.rows - 1) * 100 : 0}%${tint}"></span>`;
     }
     if (kind === 'enchant_recipe' || kind === 'enchant_scroll') {
       return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 12h29l-6 35H13z" fill="#e5ca9a" stroke="#482e1b" stroke-width="3"/><path d="M21 21h20M19 28h17M17 35h10" stroke="#97744e" stroke-width="2"/><path d="m43 31 10 8-6 12-9-6-8 6 1-12z" fill="${kind === 'enchant_recipe' ? '#b15148' : '#8160bf'}" stroke="#482e1b" stroke-width="2"/></svg>`;
@@ -504,7 +510,7 @@
       $('bag-tabs').replaceChildren(...Array.from({ length: 5 }, (_, index) => {
         const bag = pages[index], used = bag ? layout.slice(bag.start, bag.start + bag.size).filter(Boolean).length : 0;
         const b = button('', () => { if (!bag) { $('bag-details').replaceChildren(node('b', 'Empty bag slot', 'item-name'), node('p', 'Fit a bag from your inventory to use this slot.', 'bag-empty-note')); return; } activeBag = index; search = ''; $('bag-search').value = ''; render(container); }, 'bag-tab');
-        b.innerHTML = icon(null, 'bag'); b.append(node('span', bag ? `${used}/${bag.size}` : '+')); b.dataset.bag = index; b.dataset.locked = String(!bag);
+        b.innerHTML = icon((bag && index && (window.WORLD_ITEMS || []).find(i => i.kind === 'bag' && i.name === bag.name)) || null, 'bag'); b.append(node('span', bag ? `${used}/${bag.size}` : '+')); b.dataset.bag = index; b.dataset.locked = String(!bag);
         b.setAttribute('aria-label', bag ? `${bag.name}, ${used} of ${bag.size} slots` : `Empty expansion bag slot ${index}`); b.setAttribute('aria-pressed', String(index === activeBag));
         if(bag)b.title=`${bag.name} · ${bag.size} slots`;
         if (bag) dropTarget(b, data => { const empty = layout.slice(bag.start, bag.start + bag.size).indexOf(null); if (empty >= 0) { search = ''; $('bag-search').value = ''; activeBag = index; moveToBag(data, bag.start + empty); } });

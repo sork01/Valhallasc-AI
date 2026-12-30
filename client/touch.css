@@ -224,8 +224,8 @@ html, body { overscroll-behavior: none; }
     padding: calc(2px / var(--window-k, .8)) calc(5px / var(--window-k, .8));
     font-size: calc(10.5px / var(--window-k, .8));
   }
-  #stage .equipment-workspace .bag-tab svg,
-  #stage #merchant-bags .bag-tab svg {
+  #stage .equipment-workspace .bag-tab :is(svg, .item-art),
+  #stage #merchant-bags .bag-tab :is(svg, .item-art) {
     width: calc(18px / var(--window-k, .8));
     height: calc(18px / var(--window-k, .8));
   }

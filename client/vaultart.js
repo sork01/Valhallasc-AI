@@ -304,26 +304,8 @@
   function stairsUp(g, sx, sy, t) {
     g.save(); g.translate(sx, sy);
     const P = (x, y, z = 0) => iso(x, y, z);
-    // a pale pool of daylight on the floor in front of the stairs
-    g.save(); g.globalCompositeOperation = 'lighter';
-    const q = P(1.4, 0, 0), gr = g.createRadialGradient(q[0], q[1], 4, q[0], q[1], 200); gr.addColorStop(0, 'rgba(255,236,190,.34)'); gr.addColorStop(1, 'rgba(255,236,190,0)');
-    g.fillStyle = gr; g.beginPath(); g.ellipse(q[0], q[1], 200, 105, 0, 0, 6.283); g.fill(); g.restore();
-    const steps = 5, run = .62, rise = 7, x0 = 1.9;
-    // the doorway of light in the wall at the top of the stairs (the +x face of the wall)
-    const doorX = x0 - steps * run, top0 = steps * rise;
-    glow(g, '#ffe3a0', 26 + 6 * Math.sin(t * 1.3), () => {
-      g.fillStyle = 'rgba(255,240,200,.96)'; g.beginPath();
-      const a = P(doorX, -1.05, top0), b = P(doorX, 1.05, top0), c = P(doorX, 1.05, top0 + 38), d = P(doorX, -1.05, top0 + 38), m = P(doorX, 0, top0 + 62);
-      g.moveTo(...a); g.lineTo(...b); g.lineTo(...c); g.quadraticCurveTo(m[0], m[1] - 8, d[0], d[1]); g.closePath(); g.fill();
-    });
-    for (let k = steps - 1; k >= 0; k--) {
-      const x1 = x0 - k * run, z0 = k * rise, shade = .3 + .7 * (k / steps);
-      const tread = lerpColor([86, 90, 108], [252, 242, 216], shade), riser = lerpColor([46, 50, 66], [208, 194, 162], shade);
-      poly(g, [P(x1, -1.4, z0), P(x1, 1.4, z0), P(x1, 1.4, z0 + rise), P(x1, -1.4, z0 + rise)], rgb(riser), 'rgba(12,12,20,.5)', 1.2);
-      poly(g, [P(x1 - run, -1.4, z0 + rise), P(x1, -1.4, z0 + rise), P(x1, 1.4, z0 + rise), P(x1 - run, 1.4, z0 + rise)], rgb(tread), 'rgba(12,12,20,.4)', 1.2);
-    }
-    for (const side of [-1, 1]) { g.save(); g.translate(...P(x0 - steps * run / 2 + .3, side * 1.7)); prism(g, steps * run + .8, .45, 36, '#8a90a6', '#5c637a', '#40465a'); g.restore(); }
-    const label = P(.4, -2.1, 100);
+    Basins.stairs(g, t);
+    const label = P(.4, -2.1, 128);
     text(g, 'Stairs up', label[0], label[1], 16, '#ffe9b0');
     g.restore();
   }

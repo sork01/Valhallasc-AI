@@ -97,11 +97,12 @@ void main() {
   if (d < -1.2) discard;
   o = sh.g > .5 ? pondWater(s, w, d) : seaWater(s, w, d);
 }`;
-  let cv = null, gl = null, prog = null, U = null, failed = false, nzTex, shoreTex, reflTex, software = false, known = false, restTimer = 0, shoreOf = null, rc = null, rg = null;
+  let cv = null, gl = null, prog = null, U = null, failed = false, nzTex, shoreTex, reflTex, software = false, known = false, shoreOf = null, rc = null, rg = null;
   function init() {
     cv = document.createElement('canvas'); gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
     if (!gl) return false;
-    const who = gl.getExtension('WEBGL_debug_renderer_info'); if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(who ? who.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) software = !window.__waterAnyway;      // drawn by the processor: only good for still water
+    const who = gl.getExtension('WEBGL_debug_renderer_info'); if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(who ? who.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) software = !window.__waterAnyway;      // drawn by the processor: the water stands still, and stillwater.js paints it
+    if (software) { gl.getExtension('WEBGL_lose_context')?.loseContext(); cv.width = cv.height = 1; gl = cv = null; return true; }
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error('water shader: ' + gl.getShaderInfoLog(s)); return s; };
     prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error('water link: ' + gl.getProgramInfoLog(prog));
     gl.useProgram(prog); U = {}; for (const k of ['shore', 'nz', 'refl', 'view', 'cam', 'tile', 't', 'size', 'day', 'hasRefl', 'calm', 'bog', 'barren']) U[k] = gl.getUniformLocation(prog, k);
@@ -123,15 +124,13 @@ void main() {
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const [x, y] = E.s2w(E.VW * i / nx, E.VH * j / ny); if (Landscape.sdAt(S, x, y) < 1.9) { x0 = Math.min(x0, i); y0 = Math.min(y0, j); x1 = Math.max(x1, i); y1 = Math.max(y1, j); } }
     if (x1 < 0) return null; x0 = Math.max(0, x0 - 1) / nx * E.VW; y0 = Math.max(0, y0 - 1) / ny * E.VH; return [Math.floor(x0), Math.floor(y0), Math.ceil(Math.min(nx, x1 + 1) / nx * E.VW - x0), Math.ceil(Math.min(ny, y1 + 1) / ny * E.VH - y0)];
   }
-  function up() { if (failed) return false; try { if (!gl && !init()) failed = true; } catch (e) { console.warn(e.message); failed = true; } return !failed; }
+  function up() { if (failed) return false; if (software) return true; try { if (!gl && !init()) failed = true; } catch (e) { console.warn(e.message); failed = true; } return !failed; }
   // Does the water move here? False on machines without a graphics chip, and once Landscape.pace has given up on it.
   const moving = (low, tier) => !low && tier < 2 && up() && !software;
-  // Without a graphics chip the water engine itself costs about 80 MB: it goes when no new water has been painted for a while.
-  function rest() { clearTimeout(restTimer); if (software) restTimer = setTimeout(() => { gl?.getExtension('WEBGL_lose_context')?.loseContext(); if (cv) cv.width = cv.height = 1; gl = null; cv = null; shoreOf = null; }, 6000); }
   // One still frame over a ground chunk, for screens where the water does not move. x, y: the chunk's corner in world pixels.
   // (from, part: only that horizontal band of it, so a slow machine can spread one chunk over several frames; left, right: where in the band there is any water)
   function still(g, S, x, y, w, h, TW, TH, size, scale, from = 0, part = 1, left = 0, right = w) {
-    if (!S.any || !up()) return; rest(); const top = Math.floor(h * from), end = Math.min(h, Math.ceil(h * (from + part))); y += top; h = end - top; x += left; w = Math.min(w, right) - left; if (w <= 0) return; const k = Math.min(1, scale) * (software ? .75 : 1), W = Math.ceil(w * k), H = Math.ceil(h * k); cv.width = W; cv.height = H; load(S); gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST);
+    if (!S.any || !up()) return; const top = Math.floor(h * from), end = Math.min(h, Math.ceil(h * (from + part))); y += top; h = end - top; x += left; w = Math.min(w, right) - left; if (w <= 0) return; if (software) { StillWater.paint(g, S, x, y, w, h, TW, TH, .5, left, top); return; } const k = Math.min(1, scale), W = Math.ceil(w * k), H = Math.ceil(h * k); cv.width = W; cv.height = H; load(S); gl.viewport(0, 0, W, H); gl.disable(gl.SCISSOR_TEST);
     gl.uniform2f(U.view, w, h); gl.uniform2f(U.cam, x, y); gl.uniform2f(U.tile, TW, TH); gl.uniform1f(U.t, 41.5); gl.uniform1f(U.size, size); gl.uniform1f(U.day, 1); gl.uniform1f(U.hasRefl, 0); gl.uniform1f(U.calm, 1); gl.uniform1f(U.bog, S.bog ? 1 : 0); gl.uniform1f(U.barren, S.barren ? 1 : 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); g.save(); g.beginPath(); g.rect(left, top, w, h); g.clip(); g.drawImage(cv, left, top, W / k, H / k); g.restore();
   }
   function draw(g, E) {                     // E: { VW, VH, cam: [x, y] of the screen's corner, TW, TH, t, px, S, size, s2w, w2s, day, mirror }
@@ -148,5 +147,5 @@ void main() {
     gl.uniform2f(U.view, E.VW, E.VH); gl.uniform2f(U.cam, E.cam[0], E.cam[1]); gl.uniform2f(U.tile, E.TW, E.TH); gl.uniform1f(U.t, E.t % 5000); gl.uniform1f(U.size, E.size); gl.uniform1f(U.day, E.day); gl.uniform1f(U.hasRefl, has); gl.uniform1f(U.calm, 0); gl.uniform1f(U.bog, S.bog ? 1 : 0); gl.uniform1f(U.barren, S.barren ? 1 : 0);
     gl.clearColor(0, 0, 0, 0); gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(R[0]), ry, Math.ceil(R[2]) + 1, Math.ceil(R[3]) + 1); gl.drawArrays(gl.TRIANGLES, 0, 3); g.drawImage(cv, 0, 0, E.VW, E.VH); return true;
   }
-  window.Water = { draw, still, moving, get canvas() { return cv; }, get software() { if (!known) { up(); known = true; } return software && !failed; }, get ready() { return !!gl && !failed; }, get failed() { return failed; } };
+  window.Water = { draw, still, moving, get canvas() { return cv; }, get software() { if (!known) { up(); known = true; } return software && !failed; }, get ready() { return (!!gl || software) && !failed; }, get failed() { return failed; } };
 })();

@@ -19,6 +19,8 @@
     amber_archive:      { ramp: ['#211713', '#1b120f', '#0e0908'], mist: [206, 150, 90, .13], shape: 'shelves', ink: [196, 140, 84, .13], dust: [255, 214, 140], rise: 4 },
     blackhour:          { ramp: ['#14131f', '#1d1729', '#2b1c36'], mist: [150, 110, 190, .20], shape: 'gears', ink: [140, 120, 176, .20], under: [150, 84, 190, .22], dust: [150, 226, 236], rise: 15 },
   };
+  LOOK.asterion = { ramp: ['#10133a', '#2c3566', '#6f6592'], mist: [176, 170, 226, .30], stars: 150, aurora: [[126, 176, 255], [214, 160, 255]], dust: [255, 240, 200], rise: 4 };
+  LOOK.heartwood = { ramp: ['#241a10', '#33240f', '#1a1108'], mist: [236, 190, 110, .15], shape: 'roots', ink: [150, 104, 56, .30], rays: [255, 220, 140, .12], dust: [255, 224, 140], rise: 5 };
   LOOK.sky = { ramp: ['#3f78c0', '#6aa2da', '#9cc6ea'], mist: [255, 255, 255, 0], sea: true, dust: [255, 255, 255], rise: 6 };
   const make = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const kept = new Map(), once = (k, fn) => { let v = kept.get(k); if (!v) kept.set(k, v = fn()); return v; };
