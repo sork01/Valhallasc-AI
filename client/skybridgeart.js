@@ -387,35 +387,12 @@
     const i = room(x, y, z), r = z.rooms?.[i];
     if (!r) return 'rgba(0,0,0,0)'; // Transparent: reveals live storm backdrop & clouds underneath
 
-    const dx = Math.abs(x - 56);
     const edge = (x === r[0] || y === r[1] || x === r[2] - 1 || y === r[3] - 1);
-    const cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
-    const distCenter = Math.hypot(x + .5 - cx, y + .5 - cy);
 
-    // Fractured breakages along outer viaduct edges
-    if (edge) return '#1b2a44';
-
-    // The Central Rainbow Bifrost Causeway down the middle of the bridge
-    if (dx <= 1.5) {
-      const hue = Math.floor((y * 12 + tPhase(x, y)) % 360);
-      return `hsl(${hue}, 75%, ${58 + tone * 6 + alt * .5}%)`;
-    }
-
-    // Plazas of the Seven Arches: concentric gold & lapis medallions
-    if (i < 6) {
-      if (Math.abs(distCenter - 4) < .8 || Math.abs(distCenter - 7) < .8) return '#dfb668'; // Gold ring inlay
-      if (distCenter < 3.2) return '#2e4c74'; // Lapis inner disc
-      if (Math.abs(Math.abs(x - cx) - Math.abs(y - cy)) < .7) return '#68b8e0'; // Azure compass spokes
-    }
-
-    // Polished Asgardian White-and-Azure Celestial Marble flagstones
-    const marbleHue = 210 + (i % 3) * 6;
-    const marbleLight = 62 + tone * 7 + ((x + y) % 2 ? 2.5 : -2.5) + alt * .6;
-    return `hsl(${marbleHue}, 28%, ${marbleLight}%)`;
-  }
-
-  function tPhase(x, y) {
-    return (x * 17 + y * 23) % 40;
+    // Marble, a shade deeper along the walls. The glass causeway, the gold rings and the stars are laid over it in one piece (Floors.causeway):
+    // coloured tile by tile they looked like a chequerboard.
+    if (edge) return `hsl(214, 17%, ${43 + tone * 6}%)`;
+    return `hsl(${212 + (i % 3) * 5}, 15%, ${62 + tone * 10}%)`;
   }
 
   // ---- 13. TILE DETAIL (Inlaid Gold Seams, Valkyrie Crests & Glowing Crystal Fissures) ----

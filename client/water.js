@@ -20,6 +20,7 @@ vec4 pondWater(vec2 s, vec2 w, float d) {
   vec3 body = mix(vec3(.33, .33, .19), vec3(.13, .25, .20), smoothstep(.0, 1.1, d)); body = mix(body, vec3(.050, .150, .165), z);
   if (bog > .5) { body = mix(vec3(.25, .19, .08), vec3(.10, .085, .040), smoothstep(.0, .9, d)); body = mix(body, vec3(.026, .040, .032), smoothstep(.1, 2.0, d)); }      // a fen: clear, and brown as tea
   if (barren > .5) body = mix(mix(vec3(.22, .37, .41), vec3(.10, .29, .36), smoothstep(.0, .8, d)), vec3(.035, .150, .215), z);      // among ice or glass: clear and blue, nothing grows in it
+  if (barren > 1.5) body = mix(mix(vec3(.34, .66, .80), vec3(.13, .47, .73), smoothstep(.0, .8, d)), vec3(.045, .300, .610), z);      // meltwater on ice: the ice below drinks the red out of the light
   vec2 n = G(w * .11 + vec2(t * .011, t * .007)) + .8 * G(w * .25 + vec2(-t * .017, t * .012));
   // The breeze: everywhere a little, in broad soft-edged paws more. The ripples are level lines, close together far up the screen.
   float paw = smoothstep(.34, .72, N(w * .016 + vec2(t * .006, -t * .004)) * .7 + N(w * .045 + vec2(-t * .005, t * .006)) * .3), breeze = mix(.22, 1., paw) * mix(.7, 1., 1. - calm);
@@ -28,7 +29,7 @@ vec4 pondWater(vec2 s, vec2 w, float d) {
   float cloud = smoothstep(.40, .78, N(k) * .75 + N(k * 2.1 + .3) * .25), up = mix(1. - uv.y, .5, calm);
   vec3 sky = mix(mix(vec3(.24, .46, .56), vec3(.42, .63, .70), up), vec3(.84, .89, .86), cloud * mix(.62, .26, bog));
   if (bog > .5) sky *= vec3(.58, .62, .50);
-  float fres = mix(.10, .46, z) * mix(.84, 1.12, up) * mix(.6, 1., day); vec3 col = mix(body, sky * mix(.40, 1., day), fres);
+  float fres = mix(.10, .46, z) * mix(.84, 1.12, up) * mix(.6, 1., day) * (barren > 1.5 ? .40 : 1.); vec3 col = mix(body, sky * mix(.40, 1., day), fres);
   float a = mix(.42, .96, smoothstep(.0, 1.1, d));
   // What stands on the far bank hangs mirrored from the waterline, smeared downward and cut by the ripples.
   float h = 15. + 17. * N(vec2(s.x * .0105, 3.)) + 9. * N(vec2(s.x * .047, 9.)), wob = (lap.x * 26. + sin(s.y * .42 + t * 1.1 + s.x * .02) * 1.2) * smoothstep(.0, .7, d);
@@ -51,9 +52,9 @@ vec4 pondWater(vec2 s, vec2 w, float d) {
     vec3 weed = mix(vec3(.17, .25, .055), vec3(.47, .55, .17), smoothstep(.25, .75, tiny * .65 + leaf * .35)) * (.86 + .28 * N(w * .3)) * mix(.42, 1., day); col = mix(col, weed, m); a = max(a, m);
   }
   if (barren > 1.5) {      // frost: a shelf of ice grown out from the bank, broken off in a clean edge, and floes adrift beyond it
-    float shelf = (N(w * .030 + 3.) - .36) * 3.4 + (N(w * .16) - .5) * .9, off = shelf - d, on = smoothstep(-.02, .02, off), fl = N(w * .075 + vec2(.4 + t * .0007, .2)) * .72 + N(w * .31) * .28, floe = smoothstep(.600, .612, fl) * smoothstep(.10, .30, -off) * smoothstep(.2, .5, d); float ice = max(on, floe);
+    float shelf = (N(w * .030 + 3.) - .36) * 3.4 + (N(w * .16) - .5) * .9, off = shelf - d, on = smoothstep(-.02, .02, off), fl = N(w * .075 + vec2(.4 + t * .0007, .2)) * .72 + N(w * .31) * .28 - .30 * smoothstep(1.1, 2.6, d), floe = smoothstep(.600, .612, fl) * smoothstep(.10, .30, -off) * smoothstep(.2, .5, d); float ice = max(on, floe);
     float cr = smoothstep(.020, .004, abs(N(w * .060 + 20.) - .5)) * .9 + smoothstep(.016, .003, abs(N(w * .13 + 5.) - .5)) * .5, frost = N(w * .22 + 8.) * .6 + N(w * 1.1) * .4, rimI = max(on * smoothstep(.10, .02, off), floe * smoothstep(.630, .612, fl));
-    vec3 iceC = mix(vec3(.50, .70, .80), vec3(.86, .94, .97), smoothstep(.34, .64, frost)); iceC = mix(iceC, vec3(.96, .99, 1.), min(1., cr * .55 + rimI * .75)) * mix(.42, 1., day);
+    vec3 iceC = mix(vec3(.50, .70, .80), vec3(.86, .94, .97), smoothstep(.34, .64, frost)); iceC = mix(iceC, vec3(.96, .99, 1.), min(1., cr * .55 + rimI * .75)) * mix(.88, 1., day);
     float under = max(smoothstep(.22, .0, -off) * (1. - on), smoothstep(.585, .600, fl) * (1. - floe) * smoothstep(.10, .30, -off) * smoothstep(.2, .5, d)); col *= 1. - .42 * under; col = mix(col, iceC, ice * .95); a = max(a, ice * .97);
   }
   return vec4(col * a, a) * edge;
@@ -93,7 +94,7 @@ vec4 seaWater(vec2 s, vec2 w, float d) {
   float fresh = smoothstep(.0, .10, cyc) * (1. - smoothstep(.42, 1., cyc)), thick = .036 + .10 * N(foot * .13), front = smoothstep(.0, .018, e) * smoothstep(thick * 1.7, thick * .7, e) * mix(.35, 1., fresh);
   float sheet = smoothstep(.95, .05, e) * mix(.26, .97, fresh) * smoothstep(1.7, .6, d); foam = max(foam, max(front * .96, smoothstep(1. - sheet, 1.26 - sheet * .70, lace * .62 + lace2 * .46 + (fine - .5) * .18) * .84));
   float cap = smoothstep(.80, .97, sw) * smoothstep(.62, .74, N(w * vec2(.070, .055) + vec2(t * .003, -t * .002))) * set * smoothstep(4., 6.5, d) * smoothstep(.35, .70, lace + fine * .5); foam = max(foam, cap * .42);
-  col = mix(col, mix(vec3(.46, .56, .70), vec3(.955, .975, .955), day), foam); a = max(a, foam);
+  col = mix(col, mix(vec3(.84, .93, 1.), vec3(.955, .975, .955), day), foam); a = max(a, foam);
   float spark = smoothstep(.44, .56, n.x + n.y * .8) * smoothstep(.50, .74, N(w * .05 + vec2(t * .008, 0.))) * smoothstep(.9, 2.4, d) * (1. - foam); col += mix(vec3(.55, .72, .95) * .5, vec3(1., .97, .86) * .55, day) * spark;
   float edge = smoothstep(.0, .025, e); vec4 water = vec4(col * a, a) * edge; return water + c * (1. - water.a);
 }

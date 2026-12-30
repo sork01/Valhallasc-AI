@@ -288,7 +288,7 @@
       case 4:return `hsl(${250+tone*6},6%,${30+tone*7+alt*.12}%)`;
       case 5:return `hsl(${24+tone*8},30%,${24+tone*7+alt*.12}%)`;
       case 6:return `hsl(${8+tone*6},34%,${19+tone*6+alt*.1}%)`;
-      case 7:return `hsl(${205+tone*8},14%,${31+tone*7+alt*.1}%)`;
+      case 7:return `hsl(${190+tone*20},5%,${35+tone*8+alt*.1}%)`;
       case 8:return `hsl(${28+tone*6},8%,${42+tone*6+alt*.12}%)`;
       case 9:return `hsl(${240+tone*8},8%,${15+tone*5+alt*.1}%)`;
       case 10:return `hsl(${14+tone*8},18%,${20+tone*6+alt*.1}%)`;

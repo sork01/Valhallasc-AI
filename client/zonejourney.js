@@ -143,7 +143,7 @@
     cloud(g,0,up?4:-5,77);
     g.restore();
     const heading = water ? (up ? 'Rising current' : 'Dive into the depths') : (up ? 'Ride the updraft' : 'Descend through the clouds');
-    const label = (up ? '↑  ' : '↓  ') + tr(heading), labelY = sy - (up ? height+32 : 69);
+    const label = (up ? '↑  ' : '↓  ') + tr(heading), labelY = sy - (up ? height+32 : 184);      // (above the signpost's board)
     g.save(); g.font = '22px "Jua",sans-serif'; g.textAlign = 'center'; g.lineWidth = 5;
     g.strokeStyle = '#102d46'; g.fillStyle = '#ecfaff';
     g.strokeText(label,sx,labelY); g.fillText(label,sx,labelY);

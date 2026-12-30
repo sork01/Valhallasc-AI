@@ -60,7 +60,7 @@
     [[36, 36], [26, 32], [16, 26], [10, 16]],
   ];
   let map = { dirt: new Uint8Array(0), tone: new Float32Array(0) };
-  const FIRES = ['lamp', 'brazier', 'torch', 'campfire', 'hearth', 'forge', 'lantern', 'house', 'inn', 'shop', 'meadow_cottage', 'meadow_mill', 'signal'], burns = o => o.kind === 'beacon' ? !!o.great : FIRES.some(k => o.kind.includes(k));      // what gives light at night
+  const FIRES = ['lamp', 'brazier', 'torch', 'campfire', 'hearth', 'forge', 'lantern', 'house', 'inn', 'shop', 'meadow_cottage', 'meadow_mill', 'signal', 'moonobelisk', 'astrolabe'], burns = o => o.kind === 'beacon' ? !!o.great : FIRES.some(k => o.kind.includes(k));      // what gives light at night
   let objects = [], nightLights = [], SHIFT = [0, 0], seamlessUntil = 0, lastGhostDrawn = 0;
   // Enemies and players of a neighbouring zone seen across a seam border (view only), already moved into this zone's frame.
   const ghostSlimes = new Map(), ghostPlayers = new Map();
@@ -476,7 +476,8 @@
   // arrays, cloned objects and ground canvases are megabytes, and a long session or a Spark flight passes many zones). Anything else
   // is dropped in setZone and built again by ctxFor on return.
   const CTX_RECENT = 2; let ctxNear = new Set(), ctxRecent = [], ctxBuilds = 0, ctxDrops = 0;
-  function dropCtx(k, cc) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); cc.empty.clear(); ctxs.delete(k); ctxDrops++; }
+  const dropBegun = cc => { if (cc.jobs) { for (const j of cc.jobs.values()) freeChunk(j.ch); cc.jobs.clear(); } };
+  function dropCtx(k, cc) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); dropBegun(cc); cc.empty.clear(); ctxs.delete(k); ctxDrops++; }
   const snapCtx = () => ({ z: zone, def: zdef, MAP, map, objects, nightLights, SHIFT, SPAWN, chunks });
   function adoptCtx(c) { zone = c.z; zdef = c.def; MAP = c.MAP; map = c.map; objects = c.objects; nightLights = c.nightLights; SHIFT = c.SHIFT; SPAWN = c.SPAWN; chunks = c.chunks; }
   function ctxFor(z) {
@@ -489,6 +490,22 @@
     return c;
   }
   // A ground chunk of a neighbour's context (rendered with that context current), or null when the chunk has no ground to draw.
+  // Painted ground is made a few milliseconds a frame here too: WAIT means it has been begun, and a piece of that zone's small map lies there until it is ready.
+  const WAIT = {}; let nbUntil = Infinity, nbThen = 0;
+  // Without a graphics chip the ground takes seconds to paint. The world is shown at once all the same: what is not ready lies there as a piece of the small map and is painted a little every frame.
+  const inSteps = () => !!window.Water?.software && painted() && !!miniCache.get(zone)?.base; let waiting = 0;
+  function neighbourSteps(c, cx, cy, until) {
+    const k = cy * 100 + cx, jobs = c.jobs ||= new Map(), keep = snapCtx(); adoptCtx(c);
+    try {
+      if (!painted()) return renderChunk(cx, cy); let job = jobs.get(k); if (job && job.ch.baked !== stillWater()) { freeChunk(job.ch); job = null; } if (!job) jobs.set(k, job = landJob(cx, cy));
+      while (!job.it.next().done) if (performance.now() > until) return WAIT; jobs.delete(k); job.ch.partial = false; return job.ch;
+    } finally { adoptCtx(keep); }
+  }
+  function standIn(g, c, cx, cy, ox, oy) {
+    const base = miniCache.get(c.z)?.base, w = Math.min(CH, c.MAP - cx * CH), h = Math.min(CH, c.MAP - cy * CH); g.save(); g.transform(TW / 2, TH / 2, -TW / 2, TH / 2, ox, oy);
+    if (!base) { const [H, S, L] = BORDER_LOOK[ZONES[c.z].theme] || [100, 30, 34], F = c.map.floor; g.fillStyle = `hsl(${H}, ${S}%, ${L}%)`; for (let y = cy * CH; y < cy * CH + h; y++) for (let x = cx * CH; x < cx * CH + w; x++) if (!F || F[y * c.MAP + x]) g.fillRect(x, y, 1.02, 1.02); g.restore(); return; }
+    const q = base.width / c.MAP; g.imageSmoothingEnabled = true; g.drawImage(base, cx * CH * q, cy * CH * q, w * q, h * q, cx * CH, cy * CH, w, h); g.restore();
+  }
   function neighbourChunk(c, cx, cy) {
     const k = cy * 100 + cx; if (c.empty.has(k)) return null;
     let ch = c.chunks.get(k);
@@ -497,8 +514,8 @@
       let any = false; const m = c.map;
       for (let ty = 0; ty < CH && !any; ty++) for (let tx = 0; tx < CH; tx++) { const x = cx * CH + tx, y = cy * CH + ty; if (x < c.MAP && y < c.MAP && (m.floor ? m.floor[y * c.MAP + x] || m.edge[y * c.MAP + x] : true)) { any = true; break; } }
       if (!any) { c.empty.add(k); return null; }
-      const keep = snapCtx(); adoptCtx(c);
-      try { ch = renderChunk(cx, cy); } finally { adoptCtx(keep); }
+      const softly = miniCache.has(c.z) || inSteps(); if (performance.now() > nbUntil && softly) return WAIT;
+      ch = neighbourSteps(c, cx, cy, softly ? nbUntil : Infinity); if (ch === WAIT) return WAIT;
       if (c.chunks.size >= c.limit) { const oldest = c.chunks.keys().next().value, old = c.chunks.get(oldest); old.c.width = 1; old.c.height = 1; c.chunks.delete(oldest); }
     } else c.chunks.delete(k);
     c.chunks.set(k, ch); return ch;
@@ -511,15 +528,17 @@
   // The neighbour's ground in this zone's frame (its cell = ours + shift), for the part of the screen beyond the border.
   function drawNeighbourGround(g, c, shift, cx, cy, sxo, syo, wanted, later) {
     const [shx, shy] = shift, cs = [s2w(0, 0), s2w(VW, 0), s2w(0, VH), s2w(VW, VH)];
-    const x0 = Math.min(...cs.map(q => q[0])) + shx - 2, x1 = Math.max(...cs.map(q => q[0])) + shx + 2, y0 = Math.min(...cs.map(q => q[1])) + shy - 2, y1 = Math.max(...cs.map(q => q[1])) + shy + 2, n = Math.ceil(c.MAP / CH), out = [], late = later || [];
+    const x0 = Math.min(...cs.map(q => q[0])) + shx - 2, x1 = Math.max(...cs.map(q => q[0])) + shx + 2, y0 = Math.min(...cs.map(q => q[1])) + shy - 2, y1 = Math.max(...cs.map(q => q[1])) + shy + 2, n = Math.ceil(c.MAP / CH), out = [], late = later || [], need = [];
     for (let by = clamp(Math.floor(y0 / CH), 0, n - 1); by <= clamp(Math.floor(y1 / CH), 0, n - 1); by++) for (let bx = clamp(Math.floor(x0 / CH), 0, n - 1); bx <= clamp(Math.floor(x1 / CH), 0, n - 1); bx++) out.push([bx, by]);
     out.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
     for (const [bx, by] of out) {
       const G = chunkGeom(bx, by), dx = G.ox - (shx - shy) * TW / 2 - cx + VW / 2 + sxo, dy = G.oy - (shx + shy) * TH / 2 - cy + VH / 2 + syo;
       if (dx > VW || dy > VH || dx + G.w < 0 || dy + G.h < 0) continue;
       if (wanted && !wanted(bx, by)) continue;      // a clipped region: never render a chunk nothing of it will show
-      const ch = neighbourChunk(c, bx, by); if (ch) { drawGroundChunk(g, ch.c, dx, dy, G); if (ch.fringe) late.push([ch.fringe, dx, dy]); c.usedAt = performance.now(); }
+      if (!g) { need.push([bx, by]); continue; }
+      const ch = neighbourChunk(c, bx, by); if (ch === WAIT) { standIn(g, c, bx, by, dx - G.ox, dy - G.oy); c.usedAt = performance.now(); } else if (ch) { drawGroundChunk(g, ch.c, dx, dy, G); if (ch.fringe) late.push([ch.fringe, dx, dy]); c.usedAt = performance.now(); }
     }
+    if (!g) return need;      // (without a picture to draw on: which chunks it would take)
     if (!later) for (const f of late) drawFringe(g, ...f);
   }
   // Out there the drawn land stops somewhere: where it would stop at a ruled edge it goes into the mist instead (the edges that already fade by themselves are left alone).
@@ -527,6 +546,23 @@
     const L = map.country?.mist; if (!L?.length) return;
     const col = backdrop(); let puff = mistPuffs.get(col); if (!puff) { puff = document.createElement('canvas'); puff.width = 128; puff.height = 64; const q = puff.getContext('2d'); q.scale(1, .5); const G = q.createRadialGradient(64, 64, 2, 64, 64, 64), at = a => /^#/.test(col) ? col + Math.round(a * 255).toString(16).padStart(2, '0') : col.replace('hsl(', 'hsla(').replace(')', `, ${a})`); for (const [t, a] of [[0, .92], [.35, .74], [.7, .22], [1, 0]]) G.addColorStop(t, at(a)); q.fillStyle = G; q.fillRect(0, 0, 128, 128); mistPuffs.set(col, puff); }
     for (const [x, y, a] of L) { const [sx, sy] = w2s(x, y); if (sx < -150 || sy < -75 || sx > VW + 150 || sy > VH + 75) continue; g.globalAlpha = a; g.drawImage(puff, sx - 150, sy - 75, 300, 150); } g.globalAlpha = 1;
+  }
+  // Between the city's lawn and the foot of its own wall the land outside showed through as a cold strip: trodden earth lies there, with grass leaning in over it.
+  const feet = new Map();
+  function footOf(side, road, v) {
+    const key = side * 100 + road * 10 + v; let F = feet.get(key); if (F) return F; const D = .46, [c, g] = canvasOf(84, 62, SPR), r = rngf(side * 97 + road * 31 + v * 13 + 5), ox = side ? 62 : 24, oy = 22, P = (a, b) => side ? [ox + (-b - a) * TW / 2, oy + (-b + a) * TH / 2] : [ox + (a + b) * TW / 2, oy + (a - b) * TH / 2];      // a along the wall, b out from the lawn to the wall
+    const path = (a0, b0, a1, b1) => { g.beginPath(); [[a0, b0], [a1, b0], [a1, b1], [a0, b1]].forEach((q, i) => { const p = P(...q); i ? g.lineTo(...p) : g.moveTo(...p); }); g.closePath(); }, A = P(.5, 0), B = P(.5, D), G = g.createLinearGradient(A[0], A[1], B[0], B[1]); for (const [t, col] of road ? [[0, '#867d6c'], [.6, '#6b6355'], [1, '#4a443b']] : [[0, '#5d6a35'], [.35, '#5a5236'], [1, '#393325']]) G.addColorStop(t, col); path(-.02, -.05, 1.02, D); g.fillStyle = G; g.fill();
+    for (let i = 0; i < 26; i++) { const p = P(r(), r() * D), w = .7 + r() * r() * 2.6; g.fillStyle = r() < .5 ? 'rgba(30,26,18,.42)' : 'rgba(190,178,150,.34)'; g.beginPath(); g.ellipse(p[0], p[1], w, w * .55, 0, 0, 6.283); g.fill(); }
+    if (!road) for (let i = 0; i < 30; i++) { const near = i < 22, p = P(r() * 1.02 - .01, near ? -.03 + r() * .13 : r() * D * .8), h = near ? 4 + r() * 5 : 3 + r() * 4; g.strokeStyle = ['#4d8a33', '#3c7229', '#68a343', '#5a8f3a'][i & 3]; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p[0], p[1] + 1.5); g.quadraticCurveTo(p[0] + (r() - .5) * 2, p[1] - h * .5, p[0] + (r() - .5) * 5, p[1] - h); g.stroke(); }
+    F = { c, w: 84, h: 62, ox, oy }; feet.set(key, F); return F;
+  }
+  function wallFoot(g) {
+    let L = map.foot; if (!L) {      // (only along the long wall lines: the floor also runs a few tiles out through each gate, and there is no wall beside it there)
+      const all = [], runs = new Map(), f = (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && map.floor[y * MAP + x], gate = (x, y) => (zdef.exitArches || []).some(a => Math.hypot(a.x - x - .5, a.y - y - .5) < 3.6), add = (x, y, side, road, v) => { const k = side ? -1 - x : y; runs.set(k, (runs.get(k) || 0) + 1); all.push([x, y, side, road, v, k]); };
+      for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) if (f(x, y)) { const road = map.dirt[y * MAP + x] ? 1 : 0, v = Math.floor(hash2(x, y, 53) * 4); if (!f(x, y - 1)) add(x, y, 0, road, v); if (!f(x - 1, y)) add(x, y, 1, road, v); }
+      L = map.foot = all.filter(([x, y, , road, , k]) => runs.get(k) >= 14 && !(road && gate(x, y)));
+    }
+    for (const [x, y, side, road, v] of L) { const [sx, sy] = w2s(x, y); if (sx < -90 || sy < -70 || sx > VW + 90 || sy > VH + 70) continue; const F = footOf(side, road, v); g.drawImage(F.c, sx - F.ox, sy - F.oy, F.w, F.h); }
   }
   const mistPuffs = new Map();
   // Behind the walls several lands lie side by side, and their drawn borders overlap: each cell shows the one whose land is really nearest (0 our own ground, 1.. a neighbour). Rows of equal extent are joined into one piece.
@@ -937,7 +973,8 @@
     for (const [x, y, i, px, py] of burnt) for (let k = 0; k < (map.gk[i] === 2 ? 5 : 1); k++) { const X = px + (hash2(x, y, 81 + k) - .5) * 80, Y = py + TH / 2 + (hash2(x, y, 91 + k) - .5) * 38, w = .7 + hash2(x, y, 101 + k) ** 3 * 3.4, c = hash2(x, y, 111 + k); g.fillStyle = c < .6 ? 'rgba(14,11,13,.72)' : c < .92 ? 'rgba(178,170,164,.46)' : 'rgba(196,92,38,.55)'; g.beginPath(); g.ellipse(X, Y, w, w * .55, c * 3, 0, 6.283); g.fill(); }
     g.restore();
   }
-  function* landSteps(g, G, ch) {
+  function* landSteps(g, G, ch) { yield* landWork(g, G, ch); Flora.settle(g.canvas); }
+  function* landWork(g, G, ch) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (q, px, py, e) => { q.moveTo(px, py - e); q.lineTo(px + TW / 2 + e * 2, py + TH / 2); q.lineTo(px, py + TH + e); q.lineTo(px - TW / 2 - e * 2, py + TH / 2); q.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
     const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; const yards = [hub, ...(zdef.theme === 'ember' || zdef.theme === 'moonspore' || Landscape.of(zdef.theme)?.camps ? zdef.camps || [] : [])].filter(Boolean); ch.plain = all && landscaped() && !Landscape.land(zdef.theme).planks && !objects.some(o => (o.kind === 'ew_lava' || o.kind === 'lava') && o.x > G.x0 - (o.r || 1) - 3 && o.x < G.x0 + CH + (o.r || 1) + 3 && o.y > G.y0 - (o.r || 1) - 3 && o.y < G.y0 + CH + (o.r || 1) + 3) && !yards.some(h => cells.some(([x, y]) => x + 1 >= h.x0 && x <= h.x1 && y + 1 >= h.y0 && y <= h.y1));      // plain: can be shown before its last details are in, because nothing large is still missing (lava, laid stone, the zone's own floor). yards: the settlements that stand on laid stone
@@ -1101,7 +1138,7 @@
   function tintShade() { shadeG.save(); shadeG.globalCompositeOperation = 'source-in'; shadeG.fillStyle = '#12242c'; shadeG.fillRect(0, 0, VW, VH); shadeG.restore(); return shadeCv; }
   // Painted ground takes a while, so it is made in steps: a chunk about to come into view gets a few milliseconds a frame, and one that is
   // needed now is finished at once from wherever it had got to.
-  function landJob(cx, cy) { const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale), ch = { c, G, fringe: null, baked: stillWater(), standIn: null }; const steps = function* () { yield* landSteps(g, G, ch); Flora.settle(c); }; return { ch, it: steps() }; }
+  function landJob(cx, cy) { const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale), ch = { c, G, fringe: null, baked: stillWater(), standIn: null }; return { ch, it: landSteps(g, G, ch) }; }
   let early = false;      // a slow machine may show a chunk before its last details are in
   function landChunk(cx, cy) { const k = zone + '|' + (cy * 100 + cx); let job = making.get(k); making.delete(k); if (!job || job.ch.baked !== stillWater()) job = landJob(cx, cy); let r; while (!(r = job.it.next()).done) if (r.value === 'base' && early && job.ch.plain) { job.at = [cx, cy]; job.ch.partial = true; making.set(k, job); return job.ch; }      // shown with its colours, texture and water; the tufts and the shade follow within a few frames
     job.ch.partial = false; return job.ch; }
@@ -1111,7 +1148,7 @@
     const now = performance.now(), dt = Math.min(200, now - aheadThen); aheadThen = now; calmSince ||= now; const spare = () => (now - calmSince > 20000 || strolled > 1) && window.Flora?.work(performance.now() + Math.max(3, dt * .08), window.Landscape?.tier > 0); if (!painted()) { dropJobs(); spare(); return; }
     const vx = hero.x - aheadAt[0], vy = hero.y - aheadAt[1]; aheadAt = [hero.x, hero.y]; if (Math.hypot(vx, vy) <= 3) strolled += Math.hypot(vx, vy); else { for (const [k, j] of making) if (!j.ch.partial) { freeChunk(j.ch); making.delete(k); } if (!making.size) return; aheadGo = [0, 0]; } const go = Math.hypot(...aheadGo) > .5;
     const f = Math.min(1, dt / 400), sp = 1000 / Math.max(8, dt); aheadGo = [aheadGo[0] + (vx * sp - aheadGo[0]) * f, aheadGo[1] + (vy * sp - aheadGo[1]) * f];
-    let until = now + Math.max(4, dt * (go ? .16 : .12)), hurry = false; const M = window.Water?.software ? 30 : go ? 60 : 200, qx = (aheadGo[0] - aheadGo[1]) * TW / 2, qy = (aheadGo[0] + aheadGo[1]) * TH / 2, px = qx * 3, py = qy * 3, [cx, cy] = camS(), l = cx - VW / 2 - M + Math.min(0, px), r = cx + VW / 2 + M + Math.max(0, px), t = cy - VH / 2 - M + Math.min(0, py), b = cy + VH / 2 + M + Math.max(0, py);
+    let until = now + Math.max(4, dt * (go ? .16 : .12)), hurry = false; if (waiting) { hurry = true; until = now + (slowFrame ? 170 : Math.min(260, Math.max(24, dt * .6))); } const M = window.Water?.software ? 30 : go ? 60 : 200, qx = (aheadGo[0] - aheadGo[1]) * TW / 2, qy = (aheadGo[0] + aheadGo[1]) * TH / 2, px = qx * 3, py = qy * 3, [cx, cy] = camS(), l = cx - VW / 2 - M + Math.min(0, px), r = cx + VW / 2 + M + Math.max(0, px), t = cy - VH / 2 - M + Math.min(0, py), b = cy + VH / 2 + M + Math.max(0, py);
     // Ground less than about a second away gets a bigger share of each frame: many slightly longer frames are better than one long stop.
     const soon = G => G.ox < cx + VW / 2 + 40 + Math.max(0, qx * 1.2) && G.oy < cy + VH / 2 + 40 + Math.max(0, qy * 1.2) && G.ox + G.w > cx - VW / 2 - 40 + Math.min(0, qx * 1.2) && G.oy + G.h > cy - VH / 2 - 40 + Math.min(0, qy * 1.2);
     while (performance.now() < until) {
@@ -1122,7 +1159,7 @@
         if (chunks.size >= chunkCacheLimit) { const k = chunks.keys().next().value, old = chunks.get(k), O = old.G; if (O.ox < r && O.oy < b && O.ox + O.w > l && O.oy + O.h > t) return; freeChunk(old); chunks.delete(k); }
         making.set(zone + '|' + (best[1] * 100 + best[0]), { ...landJob(...best), at: best });
       }
-      const [k, job] = [...making].find(e => e[1].ch.partial) || making.entries().next().value; if (!hurry && (job.ch.partial || go && soon(job.ch.G))) { hurry = true; until = now + Math.max(8, dt * .34); } if (job.ch.baked !== stillWater()) { making.delete(k); continue; } if (job.it.next().done) { making.delete(k); const at = job.at[1] * 100 + job.at[0]; if (!job.ch.partial || chunks.get(at) === job.ch) chunks.set(at, job.ch); job.ch.partial = false; }
+      const [k, job] = [...making].find(e => e[1].ch.partial) || making.entries().next().value; if (!hurry && (job.ch.partial || go && soon(job.ch.G))) { hurry = true; until = now + Math.max(8, dt * .34); } if (job.ch.baked !== stillWater()) { making.delete(k); continue; } const step = job.it.next(); if (step.value === 'base' && !job.ch.partial && job.ch.plain && inSteps()) { job.ch.partial = true; chunks.set(job.at[1] * 100 + job.at[0], job.ch); } if (step.done) { making.delete(k); const at = job.at[1] * 100 + job.at[0]; if (!job.ch.partial || chunks.get(at) === job.ch) chunks.set(at, job.ch); job.ch.partial = false; }
     }
     if (!hurry) spare();
   }
@@ -1176,7 +1213,7 @@
     if (!onto && window.Floors?.has(zdef)) {      // halls, vaults, islands: laid with real material (floors.js)
       const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city, yards = [hub, ...(zdef.camps || [])].filter(Boolean), theirs = i => map.nbFloor?.[i] && (zdef.theme === 'deep' || zdef.theme === 'nacre' || ctxs.has(map.nbFloor[i] - 1));
       const open = (x, y) => { const i = y * MAP + x; return !theirs(i) && (vault ? !!map.dirt[i] : sky || moonwell || map.floor && zdef.theme !== 'deep' && zdef.theme !== 'nacre' ? !!map.floor[i] : true); };
-      Floors.paint(g, { G, CH, MAP, map, zdef, open, arenas, objects, flat: (x, y) => { const i = y * MAP + x; return flat(x, y, i, map.tone[i], map.dirt[i], 0); }, paved: (x, y) => !!map.dirt[y * MAP + x] && sky || yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1) });
+      Floors.paint(g, { G, CH, MAP, map, zdef, open, arenas, objects, flat: (x, y) => { const i = y * MAP + x; return flat(x, y, i, map.tone[i], map.dirt[i], 0); }, town: (x, y) => yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1), paved: (x, y) => !!map.dirt[y * MAP + x] && sky || yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1) });
       if (zdef.theme === 'chained_forge') for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) if (open(x, y)) ChainedForgeArt.detail(g, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, x, y, TW, TH, zdef);
       return { c, G, standIn: null };
     }
@@ -2173,7 +2210,7 @@
     const leapt = !moved && !initial && hero && Math.hypot(own.x - hero.nx, own.y - hero.ny) > 18;      // set down far off in the same zone (Spark Travel): its ground is as new as another zone's
     // Set down somewhere that does not lie beside where you stood: the ground you left cannot be seen from here and goes at once (some 60 MB; walked away from, it stays a few seconds).
     const beside = moved && hero && (zdef.portals || []).some(p => { const s = p.to === (own.zone || 0) && (p.seam?.shift || p.vault); return s && Math.hypot(own.x - hero.nx - s[0], own.y - hero.ny - s[1]) < 18; });
-    if (moved) setZone(own.zone || 0); if (moved && hero && !beside) for (const [k, cc] of ctxs) if (k !== zone && cc.chunks.size) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); } if (leapt) dropJobs(); if (moved || leapt) { arrival = { frames: 0, shown: false, done: 0, spent: 0, from: performance.now() }; for (const n of zdef.npcs || []) if (Math.hypot(n.x - own.x, n.y - own.y) < 22) window.NpcArt?.readyFor?.([n]); }      // the faces of the place are fetched while its ground is painted
+    if (moved) setZone(own.zone || 0); if (moved && hero && !beside) for (const [k, cc] of ctxs) if (k !== zone && (cc.chunks.size || cc.jobs?.size)) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); dropBegun(cc); } if (leapt) dropJobs(); if (moved || leapt) { arrival = { frames: 0, shown: false, done: 0, spent: 0, from: performance.now() }; for (const n of zdef.npcs || []) if (Math.hypot(n.x - own.x, n.y - own.y) < 22) window.NpcArt?.readyFor?.([n]); }      // the faces of the place are fetched while its ground is painted
     if (fadeOut) miniFade = { ...fadeOut, start: performance.now() };
     if (seamShift) {
       const [cxs, cys] = seamShift, mv = a => { a.x += cxs; a.y += cys; if (Number.isFinite(a.nx)) { a.nx += cxs; a.ny += cys; } return a; };
@@ -4732,7 +4769,7 @@
       const hue = (x * 17 + y * 29) % 360;
       return `hsl(${hue}, 78%, ${74 + tone * 8 + alt * .4}%)`;
     }
-    return `hsl(${143 + tone * 20}, ${18 + tone * 8}%, ${50 + tone * 11 + alt}%)`;  // windswept turquoise grass, paled by the height
+    return `hsl(${157 + tone * 14}, ${31 + tone * 8}%, ${46 + tone * 11 + alt}%)`;  // windswept turquoise grass, paled by the height
   }
   function skyDetail(g, r, inTile, px, py, x, y, tone, dirt) {
     if (dirt) {
@@ -4931,14 +4968,14 @@
   // The Prismwaste's ground classes (scripts/prism_design.py): rose desert, salt flats, ridge glass, the Mirror Court's deep rose, the Broken Crown's pale gold, watch slate, cairn scree, sunspire quartz, brine, the burnt ground round the Ember Grave Cross.
   const PRISM_MINI = ['', '#a07068', '#c8b8a0', '#8a6c8c', '#98506e', '#d0b878', '#646e8c', '#7e6c64', '#b884b8', '#6c98a8', '#783840'];
   function prismClassGround(k, tone, alt) {
-    if (k === 1) return `hsl(${352 + tone * 12}, ${27 + tone * 10}%, ${50 + tone * 10 + alt}%)`;
+    if (k === 1) return `hsl(${356 + tone * 14}, ${17 + tone * 7}%, ${51 + tone * 10 + alt}%)`;
     if (k === 2) return `hsl(${36 + tone * 12}, ${26 + tone * 8}%, ${67 + tone * 8 + alt}%)`;
-    if (k === 3) return `hsl(${305 + tone * 12}, ${15 + tone * 6}%, ${48 + tone * 8 + alt}%)`;
-    if (k === 4) return `hsl(${334 + tone * 10}, ${33 + tone * 8}%, ${40 + tone * 9 + alt}%)`;
+    if (k === 3) return `hsl(${312 + tone * 14}, ${9 + tone * 5}%, ${49 + tone * 8 + alt}%)`;
+    if (k === 4) return `hsl(${342 + tone * 12}, ${20 + tone * 7}%, ${42 + tone * 9 + alt}%)`;
     if (k === 5) return `hsl(${42 + tone * 8}, ${46 + tone * 8}%, ${66 + tone * 8 + alt}%)`;
-    if (k === 6) return `hsl(${222 + tone * 12}, ${15 + tone * 6}%, ${40 + tone * 8 + alt}%)`;
+    if (k === 6) return `hsl(${224 + tone * 12}, ${18 + tone * 6}%, ${30 + tone * 7 + alt}%)`;
     if (k === 7) return `hsl(${24 + tone * 10}, ${12 + tone * 6}%, ${44 + tone * 8 + alt}%)`;
-    if (k === 8) return `hsl(${306 + tone * 12}, ${30 + tone * 8}%, ${58 + tone * 9 + alt}%)`;
+    if (k === 8) return `hsl(${316 + tone * 14}, ${16 + tone * 7}%, ${58 + tone * 9 + alt}%)`;
     if (k === 9) return `hsl(${196 + tone * 10}, ${23 + tone * 7}%, ${52 + tone * 8 + alt}%)`;
     return `hsl(${352 + tone * 10}, ${20 + tone * 6}%, ${26 + tone * 6 + alt}%)`;
   }
@@ -5084,25 +5121,10 @@
       else if (r() < .02) { const [qx, qy] = inTile(); g.fillStyle = 'rgba(60,82,110,.55)'; g.beginPath(); g.ellipse(qx, qy, 8 + r() * 5, 3.2 + r() * 2, 0, 0, 6.283); g.fill(); g.fillStyle = 'rgba(190,215,235,.35)'; g.fillRect(qx - 3, qy - 1, 5, 1); }
     }
   }
-  // The Troll Bridge: a plank deck over the gap in the river, with rails (the zone lists `bridges`; the server only has the gap).
-  function drawBridges(g, t) {
-    for (const b of zdef.bridges || []) {
-      const dx = b.x1 - b.x0, dy = b.y1 - b.y0, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, half = b.w / 2 + .45;
-      const P = (u, v, z = 0) => w2s(b.x0 + ux * u - uy * half * v, b.y0 + uy * u + ux * half * v, z);
-      const quad = (pts, fill, stroke) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fillStyle = fill; g.fill(); if (stroke) { g.strokeStyle = stroke; g.lineWidth = 2; g.lineJoin = 'round'; g.stroke(); } };
-      quad([P(-.4, -1, -2), P(len + .4, -1, -2), P(len + .4, 1, -2), P(-.4, 1, -2)], 'rgba(10,18,20,.45)', null);        // the shadow on the water
-      quad([P(0, 1, 5), P(len, 1, 5), P(len, 1, -9), P(0, 1, -9)], '#4a3320', OL);                                  // the near side beam
-      quad([P(0, -1, 5), P(len, -1, 5), P(len, 1, 5), P(0, 1, 5)], '#8f6d44', OL);                                  // the deck
-      g.lineWidth = 1.4; g.strokeStyle = 'rgba(40,24,10,.5)';
-      for (let u = .5; u < len; u += .75) { const a = P(u, -1, 5), c = P(u, 1, 5); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); g.stroke(); }
-      g.strokeStyle = 'rgba(255,225,170,.18)'; for (let u = .5; u < len; u += 1.5) { const a = P(u, -.8, 5), c = P(u + .5, -.8, 5); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); g.stroke(); }
-      for (const v of [-1, 1]) {                                                                                       // rails: posts and two bars
-        for (let u = 0; u <= len + .01; u += 2.4) { const a = P(u, v, 5), c = P(u, v, 34); g.strokeStyle = OL; g.lineWidth = 6; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); g.stroke(); g.strokeStyle = '#6a4a2a'; g.lineWidth = 3.4; g.stroke(); }
-        for (const z of [34, 20]) { const a = P(0, v, z), c = P(len, v, z); g.strokeStyle = OL; g.lineWidth = 6; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); g.stroke(); g.strokeStyle = z > 30 ? '#8a6238' : '#75522e'; g.lineWidth = 3.2; g.stroke(); }
-      }
-      for (const u of [0, len]) for (const v of [-1, 1]) { const a = P(u, v, 34); g.fillStyle = '#c9a870'; g.strokeStyle = OL; g.lineWidth = 2; g.beginPath(); g.arc(a[0], a[1] - 3, 4, 0, 6.283); g.fill(); g.stroke(); }
-    }
-  }
+  // The Troll Bridge over the gap in the river (the zone lists `bridges`; the server only has the gap). Deck and piles lie on the floor, the railing
+  // stands in the back-to-front list. Painted by Floors.span.
+  const bridgeOf = b => Floors.span(b, landscaped() ? (x, y) => Landscape.sdAt(Landscape.shore(map, MAP, objects, zdef.dock), x, y) < -.2 : null);
+  function drawBridges(g) { for (const b of zdef.bridges || []) { const S = bridgeOf(b), [x, y] = w2s(b.x0, b.y0); g.drawImage(S.c, x + S.x, y + S.y, S.w, S.h); } }
   const lightningAt = t => { const k = Math.floor(t / 7.3), ph = t - k * 7.3; return { k, ph, flash: ph < .12 ? 1 - ph / .12 : ph > .3 && ph < .4 ? .55 * (1 - (ph - .3) / .1) : 0 }; };
   const stormLevel = () => zdef.shape ? clamp((226 - hero.y) / 130, 0, 1) : clamp((100 - hero.y) / 55, 0, 1);       // 0 in the forest, 1 on the heights (the shaped zone climbs from the river to the summit)
   function drawSkyWyrd(g, t) {
@@ -5374,12 +5396,16 @@
   let arrival = null;
   function settle() {
     const now = performance.now(), slow = !!window.Water?.software, until = now + (slow ? 220 : arrival.frames ? 34 : 110), late = () => { const n = performance.now(); if (n <= until) return false; arrival.spent += n - now; return true; }, press = c => { if (slow) c?.getContext('2d').getImageData(0, 0, 1, 1); };      // (press: without a graphics chip the painting is put off until it is looked at, and would come all at once)
-    arrival.frames++; if (arrival.spent > 5000 || now - arrival.from > 9000) { arrival.done = now; return true; }
-    if (painted()) for (const [cx, cy] of visibleChunks()) {
+    arrival.frames++; if (arrival.spent > (inSteps() ? 1500 : 5000) || now - arrival.from > (inSteps() ? 2200 : 9000)) { arrival.done = now; return true; }
+    if (painted() && !inSteps()) for (const [cx, cy] of visibleChunks()) {
       const at = cy * 100 + cx, k = zone + '|' + at; if (chunks.has(at)) continue; const G = chunkGeom(cx, cy), [sx, sy] = camS(); if (G.ox > sx + VW / 2 || G.oy > sy + VH / 2 || G.ox + G.w < sx - VW / 2 || G.oy + G.h < sy - VH / 2) continue; let job = making.get(k); if (!job) making.set(k, job = { ...landJob(cx, cy), at: [cx, cy] });
       for (let q; !(q = job.it.next()).done;) { if (slow && q.value === 'base' && job.ch.plain) { job.ch.partial = true; break; } if (late()) return false; }
       if (!job.ch.partial) making.delete(k); while (chunks.size >= chunkCacheLimit) { const old = chunks.keys().next().value; freeChunk(chunks.get(old)); chunks.delete(old); } chunks.set(at, job.ch); press(job.ch.c); if (late()) return false;
     }
+    // The neighbours' ground in view belongs to the picture as well: painted in the first frame after this, it stopped a slow machine for seconds.
+    if (!inSteps()) { const [cx, cy] = camS(), nb = []; for (const p of zdef.portals) if (p.seam) nb.push([p.to, p.seam.shift, null]); for (const R of map.vregs || []) nb.push([R.to, R.shift, (bx, by) => [[0, 0], [CH, 0], [0, CH], [CH, CH], [CH / 2, CH / 2]].some(([a, b]) => inPoly(R.other, bx * CH - R.shift[0] + a, by * CH - R.shift[1] + b))]);
+      for (const [to, shift, wanted] of nb) { const c = ctxs.get(to); if (!c) continue; for (const [bx, by] of drawNeighbourGround(null, c, shift, cx, cy, 0, 0, wanted)) { nbUntil = until; const had = c.chunks.has(by * 100 + bx), k = by * 100 + bx; if (had || c.empty.has(k)) continue; let any = false; for (let y = by * CH; y < by * CH + CH && !any; y++) for (let x = bx * CH; x < bx * CH + CH; x++) if (x < c.MAP && y < c.MAP && (c.map.floor ? c.map.floor[y * c.MAP + x] || c.map.edge[y * c.MAP + x] : true)) { any = true; break; } if (!any) { c.empty.add(k); continue; }
+        if (c.chunks.size >= c.limit) break; const ch = neighbourSteps(c, bx, by, until); c.usedAt = performance.now(); if (ch === WAIT) { late(); return false; } c.chunks.set(k, ch); press(ch.c); if (late()) return false; } } }
     const set = spriteSet(); for (const o of objects) {
       const [sx, sy] = w2s(o.x, o.y); if (sx < -160 || sy < -40 || sx > VW + 160 || sy > VH + 260) continue; const p = plantOf(o, set), w = p ? null : growthOf(o, set);
       if (p) Flora.plant(p, plantV(o)); else if (w) { if (w[0] === 'wild') Wilds.get(w[2], plantV(o)); } else if (!set[o.kind] && o.kind !== 'void' && o.kind !== 'water') { const c = City.prepare(o); if (c) press(c); }
@@ -5467,13 +5493,16 @@
     const sxo = Math.round(shakeX), syo = Math.round(shakeY);
     // Keep the entire viewport's working set. A taller tablet viewport needs
     // more than 31 chunks; evicting visible chunks recreated canvases every frame.
-    const groundChunks = visibleChunks();
+    const groundChunks = visibleChunks(); { const now = performance.now(), dt = Math.min(200, now - nbThen); nbThen = now; nbUntil = now + Math.max(10, dt * .34); }
     chunkCacheLimit = Math.max(32, groundChunks.length); if (painted()) chunkCacheLimit = Math.min(chunkCacheLimit, groundChunks.length + (window.Water?.software ? 4 : 8)); if (performance.now() - vistaAt < 1500) chunkCacheLimit = Math.max(chunkCacheLimit, groundChunks.length + vistaKeep);
+    const steps = inSteps(); waiting = 0;
     for (const [chx, chy] of groundChunks) {
       const G = chunkGeom(chx, chy), dx = G.ox - cx + VW / 2 + sxo, dy = G.oy - cy + VH / 2 + syo;
       if (dx > VW || dy > VH || dx + G.w < 0 || dy + G.h < 0) continue;      // the world box of the screen is much bigger than the screen itself
+      if (steps && !chunks.has(chy * 100 + chx)) { standIn(g, { z: zone, MAP, map }, chx, chy, dx - G.ox, dy - G.oy); waiting++; continue; }
       drawGroundChunk(g, getChunk(chx, chy).c, dx, dy, G);
     }
+    if (waiting) nbUntil = 0;      // our own ground first, then the neighbours'
     const late = []; for (const p of zdef.portals) if (p.seam) { const nc = ctxs.get(p.to); if (nc) drawNeighbourGround(g, nc, p.seam.shift, cx, cy, sxo, syo, null, late); }
     for (const f of late) drawFringe(g, ...f);      // (only now: two neighbours can also meet each other, and the second one's floor covered what the first had let grow over it)
     const grown = [], country = [];
@@ -5505,10 +5534,11 @@
       g.save(); g.beginPath(); for (const [x0, y0, x1, y1] of country) { const a = w2s(x0, y0 - .02), b = w2s(x1, y0 - .02), c = w2s(x1, y1 + .02), d = w2s(x0, y1 + .02); if (Math.max(b[0], c[0]) < 0 || Math.min(a[0], d[0]) > VW || c[1] < 0 || a[1] > VH) continue; g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); } g.clip(); for (const f of grown) drawFringe(g, ...f); g.restore();
     }
     if (creeps()) for (const [chx, chy] of groundChunks) { const ch = chunks.get(chy * 100 + chx); if (ch?.fringe) drawFringe(g, ch.fringe, ch.G.ox - cx + VW / 2 + sxo, ch.G.oy - cy + VH / 2 + syo); }
+    if (zdef.theme === 'city' && map.floor && painted()) wallFoot(g);
     if (painted()) mistEdges(g);      // the mist last, over every land out there
     // A neighbour's ground canvases are released a few seconds after the last one was drawn (walked away from that border): they are the
     // biggest thing the client holds, and they come back chunk by chunk as they reach the screen.
-    { const now = performance.now(); for (const [k, cc] of ctxs) if (k !== zone && cc.chunks.size && now - (cc.usedAt || 0) > 4000) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); } }
+    { const now = performance.now(); for (const [k, cc] of ctxs) if (k !== zone && (cc.chunks.size || cc.jobs?.size) && now - (cc.usedAt || 0) > 4000) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); dropBegun(cc); } }
     g.imageSmoothingEnabled = true;
     drawLivingWater(g, t);
     if (zdef.theme === 'emberwake' || zdef.theme === 'chained_forge' || zdef.theme === 'ember') {
@@ -5533,7 +5563,7 @@
     if (map.ghostWater?.length && !(L => L && L.def !== zdef)(landView())) drawWater(g, t, true);      // (a landscaped neighbour's ponds are painted in its ground)
     window.Enchanting?.drawFields(g, enchantFields, w2s, TW, TH, VW, VH);
     drawFishing(g, true);      // rich markers must be above the painted water, below people
-    if (zdef.theme === 'wyrd') drawBridges(g, t);
+    if (zdef.bridges) drawBridges(g);
     drawWardRings(g, t);
     if (zdef.theme === 'deep') drawChimeRings(g, t);
     window.EmptySeat?.drawFloor(g, w2s);
@@ -5608,6 +5638,7 @@
     }
     for (const e of effects) if (e.kind === 'forgeOrb') { const a = actorById(e.actor), phase = reducedMotion() ? .8 : e.t * 3, dx = Math.cos(phase) * .8, dy = Math.sin(phase) * .8; if (!a || a.dead || !a.signatureWeapon || dx + dy >= 0) continue; const [sx, sy] = w2s(a.x + dx, a.y + dy, 75); if (onScreen(sx, sy, 60)) list.push({ d: a.x + a.y + dx + dy, orb: e, phase, sx, sy }); }
     for (const arch of zdef.exitArches || []) { const [sx,sy]=w2s(arch.x,arch.y); if(onScreen(sx,sy,480))list.push({d:arch.x+arch.y,arch,sx,sy}); }
+    for (const b of zdef.bridges || []) { const [sx, sy] = w2s(b.x0, b.y0); for (const rail of bridgeOf(b).rails) if (sx + rail.x < VW && sx + rail.x + rail.w > 0 && sy + rail.y < VH && sy + rail.y + rail.h > 0) list.push({ d: rail.d, rail, sx, sy }); }
     if (window.EmptySeat) list.push(...EmptySeat.ringItems(w2s, onScreen));      // the Empty Seat's standing-stone rings (emptyseat.js)
     for (const R of map.vregs || []) {
       for (const o of vaultSeason(R)) { const [sx, sy] = w2s(o.x, o.y); if (onScreen(sx, sy, Math.max(220, City.art[o.kind]?.box?.[3] || 0))) list.push({ d: o.x + o.y + (City.art[o.kind]?.depthOffset || 0), o, sx, sy }); }
@@ -5618,6 +5649,7 @@
     const [hsx, hsy] = w2s(hero.x, hero.y), hd = hero.x + hero.y, plates = [];
     for (const it of list) {
       if (it.arch) { ExitPaths.arch(g,it.arch,w2s); continue; }
+      if (it.rail) { const r = it.rail; g.drawImage(r.c, it.sx + r.x, it.sy + r.y, r.w, r.h); continue; }
       if (it.stone) { EmptySeat.drawStone(g, it); continue; }
       if (it.fx) { drawMeleeFx(g, it.fx, it.back); continue; }
       if (it.vein) { Blacksmithing.drawVein(g, it.vein, it.sx, it.sy); continue; }
@@ -6109,7 +6141,7 @@
     miniQueue.push(z); if (!miniTimer) miniTimer = setTimeout(miniPump, 60);
   }
   function miniPump() {
-    miniTimer = 0; if (arrival && !arrival.done) { miniTimer = setTimeout(miniPump, 250); return; }      // what the hero stands in comes first
+    miniTimer = 0; if (arrival && !arrival.done || waiting && inSteps()) { miniTimer = setTimeout(miniPump, 250); return; }      // what the hero stands in comes first
     const z = miniQueue.shift();
     if (z !== undefined && !miniCache.has(z) && worldZone(z) && worldZone(zone)) { const c = miniCtx(z); miniCache.set(z, miniRenderOf(c)); if (ctxs.get(z) !== c) Landscape.gone(...Object.values(c.map).filter(a => ArrayBuffer.isView(a))); trimMini(); }
     if (miniQueue.length) miniTimer = setTimeout(miniPump, 250);   // a build is a hitch of its own: leave real frames between two of them
@@ -6309,6 +6341,7 @@
     if (box.lastElementChild.textContent !== text) box.lastElementChild.textContent = text;
     fpsSince = now; fpsFrames = 0;
   }
+  let rest = 0, slowFrame = false, paintedAt = [0, 0];      // slowFrame: a full frame takes over a tenth of a second (no graphics chip, one weak core)
   function loop(now) {
     if (!running) return; raf = requestAnimationFrame(loop);
     if (!last) last = now;                                  // the first frame's timestamp can precede start()
@@ -6318,9 +6351,13 @@
     window.DayNight?.tick(dt);
     window.Weather?.tick(dt, hero.x, hero.y, !!hero.inside);
     if (!document.hidden && (!window.Prefs?.lowGraphics || now - lastPaint >= 1000 / 30 - .5)) {
-      lastPaint = now; draw(now / 1000); veil(); if (!arrival || arrival.done) paintAhead(); else aheadAt = [hero.x, hero.y]; countFrame(now);
+      // While the ground is being filled in, such a machine paints ground and shows the result now and then: drawing the same view over and over took more time than the painting.
+      if (waiting && slowFrame && inSteps() && (!arrival || arrival.done) && now - lastPaint < 700 && Math.hypot(hero.x - paintedAt[0], hero.y - paintedAt[1]) < .05) { paintAhead(); return breathe(); }
+      slowFrame = elapsed > .12 && !!window.Water?.software; paintedAt = [hero.x, hero.y]; lastPaint = now; draw(now / 1000); veil(); if (!arrival || arrival.done) paintAhead(); else aheadAt = [hero.x, hero.y]; countFrame(now); if (slowFrame) breathe();
     }
   }
+  // Frames laid end to end leave the browser no time for what the server sends, and the game falls further and further behind: a short gap after each slow one.
+  function breathe() { cancelAnimationFrame(raf); clearTimeout(rest); rest = setTimeout(() => { if (running) raf = requestAnimationFrame(loop); }, 45); }
   const cancelHeldInput = () => {
     const held = touchDirection.some(Boolean) || keys?.size || pointer?.down;
     Field.clearInput(); if (held && Online.connected) Online.send({ type: 'input', dx: 0, dy: 0 });
@@ -6356,7 +6393,7 @@
         onSnapshot: packet => applySnapshot(packet), onEvent: networkEvent,
         onDisconnect: () => { Field.clearInput(); hero.moving = false; },
       });
-      running = true; paused = false; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+      running = true; paused = false; last = 0; clearTimeout(rest); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     },
     // A crossing cutscene starts: let go of everything the hero was doing, so nothing carries on underneath it.
     cutsceneBegin() { City.close(false); keys.clear(); pointer.down = false; cityRoute = []; pendingNpc = null; pendingChest = null; pendingGather = null; hero.target = null; hero.pvpTargetId = null; hero.goal = null; emitHud(); },
@@ -6519,7 +6556,7 @@
         const w = .5 * (1 - d / BLEND_REACH); if (w > 0) return { theme: ZONES[R.to]?.theme, w };
       }
       return null;
-    }, get arriving() { return !!arrival; }, get zoneTheme() { return zdef.theme; }, get yearCentre() { return zdef.yearCentre || null; }, place: id => (zdef.places || []).find(p => p.id === id) || null,
+    }, get arriving() { return !!arrival || waiting > 0; }, get zoneTheme() { return zdef.theme; }, get yearCentre() { return zdef.yearCentre || null; }, place: id => (zdef.places || []).find(p => p.id === id) || null,
     vista, vistaThings, vistaSoon,
     _debug: { get floaters() { return floaters; }, get chests() { return chests; }, get chestSprites() { return chestSrc; }, get drops() { return drops; }, get pendingChest() { return pendingChest; }, get cityRoute() { return cityRoute; }, expirePendingNpc() { if (pendingNpc) pendingNpc.until = -1; return !!pendingNpc; }, get effects() { return effects; }, get bolts() { return bolts; }, get ebolts() { return ebolts; }, get cleared() { return instanceCleared; }, event: networkEvent, get objects() { return objects; }, get zones() { return ZONES; }, w2s, s2w, routeTo, pickPortal, visitPortal, drawLootPillar, drawFrame(t) { arrival = null; draw(t); }, drawPlayerStun, drawMageWardShell, enemyFrame: s => slimeFrame(s, tAll), enemyHitbox, drawSlimeSprite, enemyCullMargin, enemyShadowK, enemySource },
   };

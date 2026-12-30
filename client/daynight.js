@@ -45,7 +45,7 @@
   const LIGHT_ANCHORS = {
     cairn_signal: [0, -286, 255, 196, 110], frostwake_signal: [0, -224, 130, 240, 232],
     lamp: [0, -122], brazier: [0, -60], torch: [0, -88], campfire: [0, -26], pearllamp: [0, -77, 150, 215, 230], cathedrallamp: [0, -90, 140, 235, 215], astrolamp: [0, -145, 130, 210, 255],
-    sporelamp: [0, -82, 130, 240, 150], glasslamp: [0, -158, 255, 230, 160], stormlamp: [0, -115, 130, 215, 245], confetti_lantern: [0, -117, 240, 180, 225], leaf_lantern: [0, -106, 236, 226, 130], heart_lamp: [0, -85, 255, 206, 110],
+    sporelamp: [0, -82, 130, 240, 150], glasslamp: [0, -158, 255, 230, 160], moonobelisk: [0, -240, 130, 214, 244], astrolabe: [0, -196, 244, 218, 150], stormlamp: [0, -115, 130, 215, 245], confetti_lantern: [0, -117, 240, 180, 225], leaf_lantern: [0, -106, 236, 226, 130], heart_lamp: [0, -85, 255, 206, 110],
     frostwake_hearth: [0, -46], frostwake_lantern: [18, -128, 130, 226, 222], year_lantern: [0, -185, 255, 200, 226], eye_lamp: [0, -98, 110, 230, 230], elder_lantern: [0, -95, 200, 240, 130], pavilion_lantern: [0, -95, 255, 170, 205],
     rain_brazier: [0, -106, 110, 235, 205], seed_lamp: [0, -98, 255, 216, 110], astro_lamp: [0, -102, 130, 215, 255], bloom_lamp: [0, -97, 255, 176, 215], solar_brazier: [0, -100], solar_forge: [0, -115], pith_forge: [18, -200],
     amber_lantern: [0, -75, 255, 206, 110], solstice_lantern: [0, -95, 170, 215, 255], norn_lamp: [18, -92, 255, 184, 80], span_brazier: [0, -86, 120, 200, 255], keel_lamp: [22, -90, 120, 240, 225], null_lamp: [34, -112, 110, 225, 245],

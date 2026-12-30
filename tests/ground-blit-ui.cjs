@@ -38,7 +38,7 @@ const check = (condition, message) => { assert.ok(condition, message); checks++;
       window.__groundCalls = [];
       const drawImage = CanvasRenderingContext2D.prototype.drawImage;
       CanvasRenderingContext2D.prototype.drawImage = function(image,...args) {
-        if (image.__ground && __groundCalls.length < 4000) {
+        if (image.__ground && this.canvas.id === 'fieldcv' && __groundCalls.length < 4000) {      // (what reaches the screen; a finished piece is also copied once onto itself, see Flora.settle)
           const { a, d } = this.getTransform();
           __groundCalls.push({ raster:image.__ground, size:[image.width,image.height], args, backing:[a,d] });
         }
@@ -49,8 +49,8 @@ const check = (condition, message) => { assert.ok(condition, message); checks++;
     const tag = 'return { c, G, standIn: stand_in.size ? [...stand_in] : null };';
     assert.ok(field.includes(tag));
     field = field.replace(tag, 'c.__ground={zone,scale:chunkScale,w:G.w,h:G.h};'+tag);
-    // Painted ground (landscape.js) is made in steps on a path of its own; its tiles and their border fringe answer to the same checks.
-    for (const [made, canvas] of [['return { ch, it: landSteps(g, G, ch) };', 'c'], ['ch.fringe = fringe;', 'if(fringe)fringe']]) {
+    // Painted ground (landscape.js) is made in steps on a path of its own; its tiles and their border fringe answer to the same checks, and so does the ground of halls and islands (floors.js).
+    for (const [made, canvas] of [['return { ch, it: landSteps(g, G, ch) };', 'c'], ['ch.fringe = fringe;', 'if(fringe)fringe'], ['return { c, G, standIn: null };', 'c']]) {
       assert.equal(field.split(made).length, 2);
       field = field.replace(made, `${canvas}.__ground={zone,scale:chunkScale,w:G.w,h:G.h};`+made);
     }
@@ -91,6 +91,7 @@ const check = (condition, message) => { assert.ok(condition, message); checks++;
       await page.waitForFunction(zone => Field.zone === zone, zone);
       await page.waitForTimeout(1500);
       await page.waitForFunction(()=>Field.canAct,null,{timeout:15000});
+      await page.waitForFunction(()=>!Field.arriving,null,{timeout:60000});      // (a slow machine paints the ground a little at a time after a jump)
       const start = await page.evaluate(() => { document.activeElement?.blur();__groundCalls=[]; return [Field.hero.x,Field.hero.y]; });
       await page.keyboard.down('ArrowRight'); await page.keyboard.down('ArrowDown');
       await page.waitForFunction(start=>Math.hypot(Field.hero.x-start[0],Field.hero.y-start[1])>2,start,{timeout:15000});
