@@ -28,8 +28,13 @@
     else if(m==1u){ float wrap=smoothstep(-.45,1.,nl); vec3 sss=vec3(1.,.42,.28)*max(0.,wrap-d*.9)*.42; d=mix(d,smoothstep(-.35,.9,nl)*mix(.42,1.,sh),.65); c=a*1.06*(sun*(d*.95+sss*mix(.55,1.,sh))+amb*1.62*mix(.62,1.,ao))+sun*pow(nh,24.)*.05*sh; }
     else if(m==4u){ c=a*.78*(sun*d+amb*ao); float k=pow(max(0.,1.-abs(nh-.93)*9.),2.); c+=sun*k*sh*(a*1.3+.025)*.7; }
     else if(m==5u){ float g=pow(nh,34.), wide=pow(nh,7.); vec3 r=sky(reflect(-v,n)); r=r*r*2.1; c=a*(sun*d*.66+amb*ao*.40)+sun*(g*1.15+wide*.16)*sh*mix(vec3(1.),a*1.6+.1,.45)+r*(a*.95+.06)*mix(.35,1.,ao)+(a*.9+.05)*vec3(.55,.72,.95)*fr*1.1*ao; }
-    else if(m==6u){ float thin=pow(1.-nv,1.7), y=smoothstep(.0,.6,vo.y); vec3 glowc=a*(a.g>max(a.r,a.b)*1.2?vec3(1.02,1.10,.66):vec3(1.10,1.06,1.02)); c=a*(sun*mix(.20,.72,smoothstep(-.25,1.,nl))*mix(.6,1.,sh)+amb*.62); c+=glowc*sun*pow(max(0.,dot(n,normalize(-L*vec3(1.,.55,-.2)+vec3(0,0,.55)))),2.4)*.34; float core=1.-smoothstep(.0,.20,length((vo-vec3(.05,.24,.0))*vec3(1.,1.15,1.))-.10); c*=1.-.20*core*nv; c+=glowc*thin*.22; c*=mix(.52,1.,ao); float win=smoothstep(.930,.948,nh)*(1.-smoothstep(.0,.05,abs(fract(vo.y*1.+vo.x*.35+.12)-.5)<.012?1.:0.)*.0); c=mix(c,vec3(1.35,1.45,1.25),win*.72*sh); c*=.47; c+=vec3(.8,.95,.85)*fr*.12+vec3(1.,1.,.92)*(pow(nh,70.)*1.9+pow(nh,9.)*.07)*sh; float ly=dot(c,vec3(.3,.59,.11)); c=max(vec3(0),mix(vec3(ly),c,1.38))*.86; }
-    else if(m==7u){ c=a*(sun*max(d,.55)*.78+amb*1.25)+sun*pow(nh,90.)*.6; if(vc.r>.985&&vc.g>.985) c=vec3(1.); }
+    else if(m==6u){      // jelly: light goes in on the lit side, gathers on the far side and leaves through the thin edge
+      vec3 warm=mix(a,vec3(dot(a,vec3(.33))),.12)*(a.g>max(a.r,a.b)*1.2?vec3(1.9,1.10,1.):vec3(1.14,1.10,1.08))+vec3(.03,.035,.03); float edge=pow(1.-nv,1.7), far=pow(max(0.,dot(n,normalize(vec3(-L.x,-L.y*.8,.42)))),2.6), hit=smoothstep(-.45,1.,nl);
+      c=a*(sun*mix(.17,.46,hit)*mix(.75,1.,sh)+amb*.60)+warm*sun*(far*.62+edge*.34+.05);
+      float core=1.-smoothstep(-.02,.20,length((vo-vec3(.03,.22,.0))*vec3(1.,1.2,1.))-.12); c*=1.-.30*core*nv; c*=mix(.80,1.,ao);
+      vec2 q=n.xy-H.xy-vec2(-.10,.24); q=vec2(q.x*.80+q.y*.60,q.y*.80-q.x*.60); float win=smoothstep(1.,.62,length(q/vec2(.20,.115))), dot2=smoothstep(1.,.5,length((q-vec2(-.27,-.05))/.050));
+      c=mix(c,vec3(3.0,3.1,2.9),max(win*.80,dot2*.62)*sh); c+=vec3(.9,1.,.95)*(pow(nh,7.)*.13*sh+fr*.34*smoothstep(-.3,.6,n.y)); float ly=dot(c,vec3(.3,.59,.11)); c=max(vec3(0),mix(vec3(ly),c,.98))*.82; }
+    else if(m==7u){ c=a*(sun*max(d,.62)*1.25+amb*1.9)+sun*pow(nh,90.)*.6; if(vc.r>.985&&vc.g>.985) c=vec3(1.); }
     else c=a*(sun*d+amb*ao)*1.14+sun*pow(nh,m==3u?18.:30.)*(m==3u?.10:.05)*sh;
     c+=vec3(.72,.82,.92)*pow(1.-nv,3.)*max(0.,dot(n,normalize(vec3(-.6,.7,.1))))*(m==0u?.07:m==7u?0.:m==4u?.16:.30)*ao; c*=1.-smoothstep(.30,.02,nv)*.34*(m==6u?.2:m==7u?0.:1.); c*=.56;
     if((mat&16u)!=0u&&glow.a>0.){ float w=ns(vo*22.+vec3(0.,-T*1.6,T*.5)); c=c*.75+glow.rgb*glow.a*(.22+pow(1.-nv,2.)*1.5+smoothstep(.52,.78,w)*1.3); }
