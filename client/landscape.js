@@ -15,7 +15,7 @@
 
   // ---------- shoreline ----------
   // Signed distance in tiles, + on land, - in water, two samples a tile: coast cells of the outline rounded off, pond discs melted into lakes.
-  const SD = 2, shores = new WeakMap();
+  const SD = 2, shores = new WeakMap(), lately = [];      // the shores of the last five zones: a megabyte each
   function edt(mask, n) {       // squared distance to the nearest set cell (Felzenszwalb), in cells
     const INF = 1e9, d = new Float32Array(n * n), f = new Float32Array(n), v = new Int32Array(n), z = new Float32Array(n + 1);
     for (let i = 0; i < d.length; i++) d[i] = mask[i] ? 0 : INF;
@@ -55,7 +55,7 @@
       const dry = new Uint8Array(n * n); for (let i = 0; i < dry.length; i++) dry[i] = pond[i] && sd[i] < 0 ? 0 : 1; const far = edt(dry, n); for (let i = 0; i < dry.length; i++) if (!dry[i]) { const D = Math.sqrt(far[i]) / SD; sd[i] = -(D < .5 ? Math.min(D, -sd[i]) : D < 1.2 ? lerp(Math.min(D, -sd[i]), D, (D - .5) / .7) : D); }
       gone(P, dry, far);
     }
-    s = { n, sd, pond, sea, ponds: discs.length > 0, any: sea || discs.length > 0, objects }; shores.set(map, s); return s;
+    s = { n, sd, pond, sea, ponds: discs.length > 0, any: sea || discs.length > 0, objects }; shores.set(map, s); lately.push(map); if (lately.length > 5) shores.delete(lately.shift()); return s;
   }
   const sdAt = (s, x, y) => { x = clamp(x * SD - .5, 0, s.n - 1.001); y = clamp(y * SD - .5, 0, s.n - 1.001); const i = x | 0, j = y | 0, f = x - i, h = y - j, k = j * s.n + i; return (s.sd[k] * (1 - f) + s.sd[k + 1] * f) * (1 - h) + (s.sd[k + s.n] * (1 - f) + s.sd[k + s.n + 1] * f) * h; };
   const pondAt = (s, x, y) => s.pond[clamp(y * SD | 0, 0, s.n - 1) * s.n + clamp(x * SD | 0, 0, s.n - 1)];
@@ -219,7 +219,7 @@
         g.save(); g.beginPath(); { const A = P(G.x0, G.y0), B2 = P(x1, G.y0), C = P(x1, y1), F = P(G.x0, y1); g.moveTo(A[0], A[1] - e); g.lineTo(B2[0] + e * 2, B2[1]); g.lineTo(C[0], C[1] + e); g.lineTo(F[0] - e * 2, F[1]); g.closePath(); g.clip(); } g.globalAlpha = .32; g.imageSmoothingEnabled = true; g.drawImage(B.shade[0], 0, 0, sw / k, sh / k); g.restore();
       }
     }
-    give(pool.keep, keep);
+    give(pool.keep, keep); gone(soft4);
   }
   // The town's paving: setts in a running bond, laid in rings round the plaza, worn, with moss in the joints. Every stone comes from its
   // own number, so the two chunks a stone lies across draw the same half of it.

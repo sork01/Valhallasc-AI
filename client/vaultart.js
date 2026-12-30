@@ -269,9 +269,14 @@
     const wall = g.createLinearGradient(0, P(0, Y0, 0)[1], 0, P(0, Y0, -60)[1]); wall.addColorStop(0, '#62697c'); wall.addColorStop(1, '#10131c');
     face([P(X0, Y0, 0), P(X1, Y0, 0), P(X1, Y0, -64), P(X0, Y0, -64)], wall, null);
     face([P(X0, Y0, 0), P(X0, Y1, 0), P(X0, Y1, -52), P(X0, Y0, -52)], '#2b3042', null);
+    // the courses of the two walls, block by block
+    for (let k = 0; k < 6; k++) { const z = -k * 9; for (let i = 0; i < 6; i++) { const w = (X1 - X0) / 5, a = Math.max(X0, X0 + (i - (k % 2 ? .5 : 0)) * w), b = Math.min(X1, a + w - .02), c = 92 - k * 11 + ((i * 7 + k * 5) % 5) * 4; if (b > a) face([P(a, Y0, z), P(b, Y0, z), P(b, Y0, z - 8), P(a, Y0, z - 8)], `rgb(${c},${c + 3},${c + 12})`, 'rgba(8,8,16,.6)'); }
+      for (let i = 0; i < 6; i++) { const w = (Y1 - Y0) / 5, a = Math.max(Y0, Y0 + (i - (k % 2 ? .5 : 0)) * w), b = Math.min(Y1, a + w - .02), c = 58 - k * 7 + ((i * 3 + k * 5) % 4) * 4; if (b > a) face([P(X0, a, z), P(X0, b, z), P(X0, b, z - 8), P(X0, a, z - 8)], `rgb(${c},${c + 2},${c + 12})`, 'rgba(6,6,14,.6)'); } }
     glow(g, '#59d9ff', 24 + 8 * Math.sin(t * 1.7), () => { const q = P(0, Y0, -44); g.fillStyle = 'rgba(80,190,255,.32)'; g.beginPath(); g.ellipse(q[0], q[1], 54, 20, 0, 0, 6.283); g.fill(); });
-    // the tunnel mouth itself: an arch of black
-    { const l = P(-.95, Y0, -64), r = P(.95, Y0, -64), top = P(0, Y0, -8); g.fillStyle = '#020306'; g.beginPath(); g.moveTo(...l); g.lineTo(l[0], P(0, Y0, -26)[1]); g.quadraticCurveTo(top[0], top[1] - 14, r[0], P(0, Y0, -26)[1]); g.lineTo(...r); g.closePath(); g.fill(); }
+    // the tunnel mouth: a ring of cut stones round the dark, with what burns far below just reaching it
+    { const mouth = (w, up) => { const l = P(-w, Y0, -64), r = P(w, Y0, -64), a = P(-w, Y0, -34), b = P(w, Y0, -34), m = P(0, Y0, up); g.beginPath(); g.moveTo(...l); g.lineTo(...a); g.bezierCurveTo(a[0], a[1] - 17, m[0] - 26, m[1] - 9, ...m); g.bezierCurveTo(m[0] + 26, m[1] + 15, b[0], b[1] - 17, ...b); g.lineTo(...r); g.closePath(); };
+      mouth(1.36, -3); g.fillStyle = '#8d8b94'; g.fill(); g.strokeStyle = 'rgba(8,8,16,.8)'; g.lineWidth = 1.4; g.stroke(); for (let i = 1; i < 10; i++) { const a = Math.PI * i / 10, x = -Math.cos(a), z = Math.sin(a), p = P(x * 1.1, Y0, -34 + z * 21), q = P(x * 1.36, Y0, -34 + z * 30); line(g, [p, q], 'rgba(12,10,20,.7)', 1.2); }
+      mouth(1.1, -12); const d = g.createLinearGradient(0, P(0, Y0, -10)[1], 0, P(0, Y0, -50)[1]); d.addColorStop(0, '#04050a'); d.addColorStop(1, '#16384e'); g.fillStyle = d; g.fill(); g.strokeStyle = 'rgba(0,0,0,.7)'; g.stroke(); }
     // steps, deepest first: each further north and lower, darker the deeper it goes
     const steps = 7, run = (Y1 - Y0) / steps;
     for (let k = steps - 1; k >= 0; k--) {
@@ -292,7 +297,7 @@
       g.save(); g.translate(...P(side * 1.95, 1.55));
       laid(g, .55, .55, 62, '#bdb5a4', '#948c7a', '#726a5a');
       laid(g, .7, .7, 8, '#c9c1b0', '#9c9482', '#7a7262', 62);
-      g.fillStyle = '#ffd890'; g.strokeStyle = '#3a3226'; g.lineWidth = 2; g.beginPath(); g.moveTo(-8, -78); g.lineTo(8, -78); g.lineTo(6, -96); g.lineTo(-6, -96); g.closePath(); g.fill(); g.stroke();
+{ const L = g.createLinearGradient(0, -96, 0, -76); L.addColorStop(0, '#ffb14a'); L.addColorStop(.6, '#fff0b8'); L.addColorStop(1, '#ffc066'); g.fillStyle = L; g.fillRect(-7, -95, 14, 18); g.strokeStyle = '#2b2620'; g.lineWidth = 1.8; g.strokeRect(-7, -95, 14, 18); line(g, [[0, -95], [0, -77]], '#2b2620', 1.4); poly(g, [[-10, -94], [10, -94], [4, -103], [-4, -103]], '#4a4236', '#1c1813', 1.2); poly(g, [[-9, -75], [9, -75], [8, -78], [-8, -78]], '#4a4236', '#1c1813', 1); line(g, [[-3, -103], [0, -108], [3, -103]], '#2b2620', 1.6); }
       g.restore();
       glow(g, '#ffb860', 16, () => { const q = P(side * 1.95, 1.55, 87); g.fillStyle = 'rgba(255,200,120,.4)'; g.beginPath(); g.arc(q[0], q[1], 9, 0, 6.283); g.fill(); });
     }

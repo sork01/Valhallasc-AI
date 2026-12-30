@@ -116,7 +116,7 @@ void main() {
   }
   function load(S) {
     if (shoreOf === S) return; shoreOf = S; const a = new Float32Array(S.n * S.n * 2); for (let i = 0; i < S.sd.length; i++) { a[i * 2] = S.sd[i]; a[i * 2 + 1] = S.pond[i]; }
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shoreTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, S.n, S.n, 0, gl.RG, gl.FLOAT, a);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shoreTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, S.n, S.n, 0, gl.RG, gl.FLOAT, a); try { a.buffer.transfer?.(0); } catch { /* an older browser frees it in its own time */ }
   }
   // The part of the screen with water on it, from a coarse walk over the shore field: a dry view costs nothing, a corner of a pond a corner.
   function wetRect(S, E) {

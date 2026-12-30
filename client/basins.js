@@ -75,5 +75,7 @@
     const p = once('stairs', flight), a = calm() ? .8 : .78 + .10 * Math.sin(t * 1.1) + .05 * Math.sin(t * 2.7), glow = window.Craft.puff([255, 226, 160]); g.save(); const f = iso(X0 + .7, 0); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .30 * a; g.drawImage(glow, f[0] - 190, f[1] - 92, 380, 184); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.drawImage(p.c, -p.OX, -p.OY, p.W, p.H);
     const d = iso(DOOR, 0, TOP + 28); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .55 * a; g.drawImage(glow, d[0] - 85, d[1] - 80, 170, 160); if (!calm()) for (let i = 0; i < 9; i++) { const u = (t * .07 + i * .27) % 1, q = iso(DOOR + u * 3.2, ((i * .618) % 1 - .5) * 2, TOP * (1 - u) + 34 + Math.sin(t * .8 + i) * 7 - u * 14); g.globalAlpha = Math.sin(u * Math.PI) * .6; g.fillStyle = '#fff0c8'; g.beginPath(); g.arc(q[0], q[1], 1.3, 0, TAU); g.fill(); } g.restore();
   }
-  window.Basins = { stairs, pool, has: th => !!MAKE[th] };
+  // The same water for basins others have built: rx by ry pixels, lo at the wall, hi in the middle.
+  const water = (g, x, y, rx, ry, lo, hi, seed = 3) => g.drawImage(once(['w', rx | 0, ry | 0, lo, hi, seed].join(), () => surface(rx, ry, lo, hi, seed)), x - rx, y - ry, rx * 2, ry * 2);
+  window.Basins = { water, stairs, pool, has: th => !!MAKE[th] };
 })();

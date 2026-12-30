@@ -191,10 +191,7 @@
       const [dx, dy] = beaconLight(o), lx = sx + dx, ly = sy + dy;
       const gl = g.createRadialGradient(lx, ly, 6, lx, ly, 140 * R); gl.addColorStop(0, 'rgba(255,170,70,.5)'); gl.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gl; g.fillRect(bx - 150 * R, by - 150 * R, 300 * R, 300 * R);
       g.restore();
-      for (let i = 0; i < 6; i++) {
-        const ph = (t * (1.3 + i * .12) + i * .17) % 1, w = (20 - i * 2.5) * R * (1 - ph * .55), h = (34 + i * 7) * R * (.7 + .3 * Math.sin(t * 9 + i * 2)), ox = Math.sin(t * 5 + i * 1.7) * 3 * R;
-        g.fillStyle = ['#c8301a', '#f0601c', '#ffa030', '#ffd860', '#fff2b0', '#ffffff'][i]; g.beginPath(); g.moveTo(bx - w + ox, by); g.quadraticCurveTo(bx - w * .6 + ox, by - h * .6, bx + ox * 2, by - h); g.quadraticCurveTo(bx + w * .6 + ox, by - h * .6, bx + w + ox, by); g.closePath(); g.fill();
-      }
+      window.Landmarks.flames(g, bx, by + 4 * R, 1.05 * R, t, 1.7 + (o.x % 5));
       g.fillStyle = '#ffd860'; for (let i = 0; i < 5; i++) { const ph = (t * .8 + i * .21) % 1; g.globalAlpha = 1 - ph; g.fillRect(bx + Math.sin(i * 3 + t) * 16 * R, by - 20 * R - ph * 70 * R, 2, 2); } g.globalAlpha = 1;
     },
   };

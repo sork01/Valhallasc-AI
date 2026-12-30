@@ -39,6 +39,8 @@
   }
   // Soft cloud banks below the islands give the void a visible floor far below.
   function cloud(g, x, y, r) {      // painted heaps of vapour (depths.js), three to a bank, no two banks alike
+    g.beginPath(); g.ellipse(x, y + r * .04, r * 1.1, r * .22, 0, 0, Math.PI * 2);      // the thin haze the heaps stand in
+    g.save(); g.translate(x, y + r * .04); g.scale(1, .2); const G = g.createRadialGradient(0, 0, 0, 0, 0, r * 1.1); G.addColorStop(0, 'rgba(236,245,255,.42)'); G.addColorStop(1, 'rgba(236,245,255,0)'); g.fillStyle = G; g.fill(); g.restore();
     const n = Math.abs(Math.round(r * 7)) % 5; for (const [k, dx, dy, w] of [[1, -.46, .05, 1.15], [3, .44, .04, 1.25], [0, 0, 0, 1.7]]) g.drawImage(Depths.bank((n + k) % 5), x + (dx - w / 2) * r, y + dy * r - w * r * .30, w * r, w * r * .42);
   }
   function belowClouds(g, w, h, t, cx, cy, still) {

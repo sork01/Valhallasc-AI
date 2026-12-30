@@ -21,6 +21,7 @@
   };
   LOOK.asterion = { ramp: ['#10133a', '#2c3566', '#6f6592'], mist: [176, 170, 226, .30], stars: 150, aurora: [[126, 176, 255], [214, 160, 255]], dust: [255, 240, 200], rise: 4 };
   LOOK.heartwood = { ramp: ['#241a10', '#33240f', '#1a1108'], mist: [236, 190, 110, .15], shape: 'roots', ink: [150, 104, 56, .30], rays: [255, 220, 140, .12], dust: [255, 224, 140], rise: 5 };
+  LOOK.arena = { ramp: ['#221c30', '#1b1626', '#0c0a13'], mist: [190, 130, 110, .13], under: [214, 96, 44, .16], dust: [255, 190, 120], rise: 14 };
   LOOK.sky = { ramp: ['#3f78c0', '#6aa2da', '#9cc6ea'], mist: [255, 255, 255, 0], sea: true, dust: [255, 255, 255], rise: 6 };
   const make = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const kept = new Map(), once = (k, fn) => { let v = kept.get(k); if (!v) kept.set(k, v = fn()); return v; };

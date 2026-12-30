@@ -17,7 +17,8 @@
     for (let i = 0; i < r * 22; i++) { const a = rnd() * Math.PI, p = at(a, z0 + rnd() * rnd() * Math.min(H, 9)); ellipse(g, p[0], p[1], 1.5 + rnd() * 3, 1 + rnd() * 1.5, ['rgba(92,112,62,.42)', 'rgba(118,136,78,.36)'][i & 1]); }
   };
   // Still water in a basin: sky towards the back, depth in front, a lit rim and the shadow of the wall.
-  const basin = (g, r, z) => { const G = g.createLinearGradient(0, -z - r * RY, 0, -z + r * RY); G.addColorStop(0, '#3d7580'); G.addColorStop(.35, '#5fa3ae'); G.addColorStop(.75, '#7fbfc6'); G.addColorStop(1, '#a5d6d6'); ring(g, r, z, G, 'rgba(30,54,58,.75)', 2); g.save(); g.beginPath(); g.ellipse(0, -z, r * RX, r * RY, 0, 0, 6.2832); g.clip(); g.strokeStyle = 'rgba(20,48,54,.35)'; g.lineWidth = 6; g.beginPath(); g.ellipse(0, -z + 1, r * RX, r * RY, 0, Math.PI, 0); g.stroke(); for (let i = 1; i < 7; i++) { const q = r * (.25 + i * .115); g.strokeStyle = `rgba(236,252,252,${.34 - i * .03})`; g.lineWidth = 1.3; g.beginPath(); g.ellipse(0, -z, q * RX, q * RY, 0, i * 1.9, i * 1.9 + 1.1); g.stroke(); g.beginPath(); g.ellipse(0, -z, q * RX, q * RY, 0, i * 1.9 + 2.6, i * 1.9 + 3.3); g.stroke(); } g.restore(); };
+  // painted water with the wall's shadow in it, and the wet line along the stone
+  const basin = (g, r, z, lo = [96, 160, 170], hi = [26, 84, 104]) => { if (window.Basins) Basins.water(g, 0, -z, r * RX, r * RY, lo, hi, 7 + (r | 0)); else ring(g, r, z, '#4d95a2', null); g.lineCap = 'round'; g.strokeStyle = 'rgba(14,38,46,.55)'; g.lineWidth = 2.4; g.beginPath(); g.ellipse(0, -z, r * RX, r * RY, 0, Math.PI, 0); g.stroke(); g.strokeStyle = 'rgba(232,250,252,.55)'; g.lineWidth = 1.4; g.beginPath(); g.ellipse(0, -z, r * RX - 1, r * RY - 1, 0, .12, Math.PI - .12); g.stroke(); };
   // A stone drum: a cylinder of world radius r from z0 up to z1, lit from the left.
   const drum = (g, r, z0, z1, top, side, edge = '#6c716c') => {
     g.beginPath(); g.ellipse(0, -z0, r * RX, r * RY, 0, 0, Math.PI); g.lineTo(-r * RX, -z1); g.ellipse(0, -z1, r * RX, r * RY, 0, Math.PI, 0, true); g.closePath();
@@ -109,7 +110,7 @@
     box: [920, 780, 460, 540],
     draw(g, o) {
       const R = o.r || FOUNTAIN.R;
-      ring(g, R + .75, 0, 'rgba(30,50,30,.20)');
+      for (let i = 9; i > 0; i--) { g.fillStyle = 'rgba(18,26,30,.045)'; g.beginPath(); g.ellipse(9, 7, (R + i * .10) * RX, (R + i * .11) * RY, 0, 0, 6.283); g.fill(); }      // soft, and fallen to the right like every other shade
       // the great basin: a stone wall, the rim, then water
       drum(g, R, 0, 26, '#e8e1cb', ['#d5ceb8', '#c3bba3', '#8d8873']);
       ring(g, R - .55, 26, '#b9b19a', null);
@@ -129,7 +130,7 @@
         drum(g, t.r * .55, top - 2, t.z, '#d4ccb2', ['#cfc8b2', '#b8b09a', '#85806c']);
         drum(g, t.r, t.z, t.z + 12, '#e8e1cb', ['#dad3bd', '#c8c0a8', '#8d8873']);
         ring(g, t.r - .32, t.z + 12, '#5da8b6', null);
-        ring(g, t.r - .45, t.z + 11, '#8cd0d8', null);
+        if (window.Wilds) basin(g, t.r - .32, t.z + 11, [120, 184, 192], [44, 112, 130]); else ring(g, t.r - .45, t.z + 11, '#8cd0d8', null);
         top = t.z + 12;
       }
       drum(g, .62, top, FOUNTAIN.top, '#eee8d4', ['#e2dbc4', '#cdc5ac', '#948f78']);
@@ -149,24 +150,17 @@
     animate(g, o, sx, sy, t) {
       const R = o.r || FOUNTAIN.R;
       g.save(); g.translate(sx, sy);
+      // Falling water: a clear thread, brighter where it bends over, breaking into drops on the way down, and a ring and spray where it lands.
+      const jet = (a, r0, r1, z0, z1, peak, w, ph) => {
+        const at = s => { const r = r0 + (r1 - r0) * s; return [Math.cos(a) * r * RX, -(z0 + (z1 - z0) * s * s * s + peak * 4 * s * (1 - s)) + Math.sin(a) * r * RY]; }, n = 16; g.lineCap = 'round';
+        for (let k = 0; k < n; k++) { const s = k / n, p = at(s), q = at((k + 1) / n), wob = .75 + .25 * Math.sin(t * 13 - k * 1.9 + ph * 40); g.strokeStyle = `rgba(206,234,240,${(.44 - s * .26) * wob})`; g.lineWidth = w * (1 + s * .9); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); if ((k + 1) % 2) { g.strokeStyle = `rgba(255,255,255,${(.72 - s * .5) * wob})`; g.lineWidth = w * .36; g.beginPath(); g.moveTo(p[0] - .5, p[1] - .5); g.lineTo(q[0] - .5, q[1] - .5); g.stroke(); } }
+        for (let k = 0; k < 4; k++) { const s = (t * .72 + k / 4 + ph) % 1; if (s < .3) continue; const p = at(s), q = at(Math.min(1, s + .035)), o = Math.sin(k * 5 + ph * 30) * 2.6 * s; g.strokeStyle = `rgba(255,255,255,${.75 * Math.sin(s * Math.PI)})`; g.lineWidth = 1.5; g.beginPath(); g.moveTo(p[0] + o, p[1]); g.lineTo(q[0] + o, q[1]); g.stroke(); }
+        const e = at(1); for (let k = 0; k < 2; k++) { const s = (t * .9 + k * .5 + ph) % 1; g.strokeStyle = `rgba(232,248,250,${.5 * (1 - s)})`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(e[0], e[1], 3 + s * 15, 1.5 + s * 7.5, 0, 0, 6.283); g.stroke(); }
+        const mist = window.Craft?.puff([226, 244, 248]); if (mist) { g.globalAlpha = .34; g.drawImage(mist, e[0] - 15, e[1] - 13, 30, 19); g.globalAlpha = 1; }
+      };
+      for (let j = 0; j < 10; j++) jet(j * Math.PI * 2 / 10 + .3, .25, 3.3 + (j % 2) * 1.6, FOUNTAIN.top - 60, 25, 86 + (j % 3) * 9, 2.6, j * .13);
+      for (let j = 0; j < 8; j++) jet(j * Math.PI / 4 + .12, 2.95, 3.0 + (R - 3.0) * .42, 42, 25, 9, 3.4, j * .17);
       g.fillStyle = '#e8ffff';
-      for (let j = 0; j < 10; j++) {
-        const a = j * Math.PI * 2 / 10 + .3, reach = 3.3 + (j % 2) * .9, peak = 118 + (j % 3) * 14, z0 = 104;
-        for (let k = 0; k < 7; k++) {
-          const s = ((t * .55 + k / 7 + j * .13) % 1);
-          const r = reach * s, z = z0 + peak * 4 * s * (1 - s) - (z0 - 26) * s * s * s;
-          g.globalAlpha = Math.min(1, Math.sin(Math.min(s, .999) * Math.PI) * 1.6) * .85;
-          g.beginPath(); g.arc(Math.cos(a) * r * RX, -z + Math.sin(a) * r * RY, 2.4 - s * .6, 0, 6.283); g.fill();
-        }
-      }
-      for (let j = 0; j < 6; j++) {                       // the lower tier spills outward into the basin
-        const a = j * Math.PI / 3 + t * .1;
-        for (let k = 0; k < 5; k++) {
-          const s = ((t * .5 + k / 5 + j * .17) % 1), r = 3.0 + (R - 3.7) * s, z = 44 + 22 * 4 * s * (1 - s) - 20 * s;
-          g.globalAlpha = Math.sin(s * Math.PI) * .7;
-          g.beginPath(); g.arc(Math.cos(a) * r * RX, -z + Math.sin(a) * r * RY, 2, 0, 6.283); g.fill();
-        }
-      }
       for (let i = 0; i < 16; i++) {                      // glints on the water
         const a = i * 2.4 + t * .15, rr = (1.2 + (i % 5) * .9);
         g.globalAlpha = Math.max(0, Math.sin(t * 1.7 + i * 1.9)) * .75;
