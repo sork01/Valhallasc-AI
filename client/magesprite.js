@@ -26,6 +26,8 @@
   // so waiting for that count to reach zero would wait for the job itself (a permanent stall).
   const whenIdleOrPromoted = job => new Promise(resolve => { job.wake = resolve; whenForegroundIdle().then(resolve); });
   // `work(slicer)` does the decoding. A background job can be promoted when your own character needs the same art.
+  // Other players' sheets are 60 MB apiece while they are taken apart: not on top of a new place being painted.
+  const placePainted = async () => { for (let n = 0; n < 60 && window.Field?.arriving; n++) await new Promise(r => setTimeout(r, 150)); };
   function createJob(background, work) {
     const job = { background, started: false };
     let slicedAt = performance.now();
@@ -43,7 +45,7 @@
     });
     // Your own character's art (a foreground load) keeps the loading screen up until it is decoded; other players' art loads quietly in the background.
     if (!background) { const release = window.LoadGate?.hold?.('sprite job'); if (release) job.promise.then(release, release); }
-    if (background) backgroundChain = backgroundChain.then(whenForegroundIdle).then(() => { job.start(); return job.promise.catch(() => {}); });
+    if (background) backgroundChain = backgroundChain.then(whenForegroundIdle).then(placePainted).then(() => { job.start(); return job.promise.catch(() => {}); });
     else job.start();
     return job;
   }
@@ -347,6 +349,7 @@
     let next = null;
     try {
       for (let k = 0; k < names.length; k++) {
+        if (job.background && !next) await placePainted();
         const images = await (next || loadImages(meta.parts[names[k]]));
         next = k + 1 < names.length && !job.background ? loadImages(meta.parts[names[k + 1]]) : null;
         parts[names[k]] = await decodePart(meta, boundsOf(names[k]), images, job.slicer, names[k]);

@@ -7,7 +7,7 @@
   const LX = -.52, LY = -.70, LZ = .49;                      // toward the light: left, up, toward the viewer
   const SUNX = .34, SUNY = .15;                              // where a point at height h throws its shadow: h * (SUNX, SUNY)
   const rngf = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const fine = () => window.Water?.software ? Math.min(SCALE, Math.max(1.25, (window.devicePixelRatio || 1) * 1.1)) : SCALE;      // a machine without a graphics chip gets pictures the size it shows them
+  const fine = () => window.Water?.software ? Math.min(SCALE, Math.max(1.1, (window.devicePixelRatio || 1) * 1.1)) : SCALE;      // a machine without a graphics chip gets pictures the size it shows them
   const canvas = (w, h, k = fine()) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * k)); c.height = Math.max(1, Math.ceil(h * k)); const g = c.getContext('2d'); g.scale(k, k); return [c, g]; };
 
   // Palettes run from the deepest shade to the sunlit tip; the hue turns from blue-green to yellow on the way.

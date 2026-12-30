@@ -110,7 +110,7 @@
   // ---------- brushes ----------
   const brushes = new Map();
   function brush(name) {
-    let c = brushes.get(name); if (c) return c; const N = 512, r = rngf(name.length * 77), [cv, g] = Flora.canvas(N, N, 1.5);
+    let c = brushes.get(name); if (c) return c; const N = 512, r = rngf(name.length * 77), [cv, g] = Flora.canvas(N, N, window.Water?.software ? 1 : 1.5);
     const wrap = (x, y, m, f) => { for (const dx of [0, x < m ? N : x > N - m ? -N : 0]) for (const dy of [0, y < m ? N : y > N - m ? -N : 0]) { f(x + dx, y + dy); if (!dy && !(y < m || y > N - m)) break; } };
     if (name === 'grass') for (let i = 0; i < 13000; i++) {
       const x = r() * N, y = r() * N, len = 3.5 + r() * 6.5, lean = (r() - .36) * 4.6, lit = r(); g.strokeStyle = lit < .5 ? `rgba(38,78,36,${.07 + r() * .11})` : lit < .86 ? `rgba(190,214,110,${.06 + r() * .10})` : `rgba(228,236,150,${.06 + r() * .10})`;

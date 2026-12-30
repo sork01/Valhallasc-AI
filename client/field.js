@@ -2119,7 +2119,9 @@
     // The minimap markers that only the hero's own zone has (quest guidance, far enemy dots, travel sparks) fade out with the zone left and in with the zone entered.
     const fadeOut = seamShift ? { zone, shift: seamShift.slice(), quests: (window.Quests?.mapMarkers(zone) || []).map(q => ({ ...q })), far: farDots.slice(), sparks: (ZONES[zone]?.npcs || []).filter(n => n.travelStop).map(n => ({ x: n.x, y: n.y })) } : null;
     const leapt = !moved && !initial && hero && Math.hypot(own.x - hero.nx, own.y - hero.ny) > 18;      // set down far off in the same zone (Spark Travel): its ground is as new as another zone's
-    if (moved) setZone(own.zone || 0); if (leapt) dropJobs(); if (moved || leapt) { arrival = { frames: 0, shown: false, done: 0, spent: 0, from: performance.now() }; for (const n of zdef.npcs || []) if (Math.hypot(n.x - own.x, n.y - own.y) < 22) window.NpcArt?.readyFor?.([n]); }      // the faces of the place are fetched while its ground is painted
+    // Set down somewhere that does not lie beside where you stood: the ground you left cannot be seen from here and goes at once (some 60 MB; walked away from, it stays a few seconds).
+    const beside = moved && hero && (zdef.portals || []).some(p => { const s = p.to === (own.zone || 0) && (p.seam?.shift || p.vault); return s && Math.hypot(own.x - hero.nx - s[0], own.y - hero.ny - s[1]) < 18; });
+    if (moved) setZone(own.zone || 0); if (moved && hero && !beside) for (const [k, cc] of ctxs) if (k !== zone && cc.chunks.size) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); } if (leapt) dropJobs(); if (moved || leapt) { arrival = { frames: 0, shown: false, done: 0, spent: 0, from: performance.now() }; for (const n of zdef.npcs || []) if (Math.hypot(n.x - own.x, n.y - own.y) < 22) window.NpcArt?.readyFor?.([n]); }      // the faces of the place are fetched while its ground is painted
     if (fadeOut) miniFade = { ...fadeOut, start: performance.now() };
     if (seamShift) {
       const [cxs, cys] = seamShift, mv = a => { a.x += cxs; a.y += cys; if (Number.isFinite(a.nx)) { a.nx += cxs; a.ny += cys; } return a; };
