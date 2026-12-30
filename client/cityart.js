@@ -135,6 +135,7 @@
       }
       drum(g, .62, top, FOUNTAIN.top, '#eee8d4', ['#e2dbc4', '#cdc5ac', '#948f78']);
       // a winged guardian in bronze and gold on the top of the column
+      if (o.bare) return;      // (relics.js sets its own there)
       g.save(); g.translate(0, -FOUNTAIN.top);
       glow(g, '#ffd36a', 14, () => {
         poly(g, [[-30, -50], [-14, -30], [-20, -62], [-34, -80]], '#e6bb55', '#8a6a1c', 2);
@@ -158,7 +159,7 @@
         const e = at(1); for (let k = 0; k < 2; k++) { const s = (t * .9 + k * .5 + ph) % 1; g.strokeStyle = `rgba(232,248,250,${.5 * (1 - s)})`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(e[0], e[1], 3 + s * 15, 1.5 + s * 7.5, 0, 0, 6.283); g.stroke(); }
         const mist = window.Craft?.puff([226, 244, 248]); if (mist) { g.globalAlpha = .34; g.drawImage(mist, e[0] - 15, e[1] - 13, 30, 19); g.globalAlpha = 1; }
       };
-      for (let j = 0; j < 10; j++) jet(j * Math.PI * 2 / 10 + .3, .25, 3.3 + (j % 2) * 1.6, FOUNTAIN.top - 60, 25, 86 + (j % 3) * 9, 2.6, j * .13);
+      for (let j = 0; j < 10; j++) jet(j * Math.PI * 2 / 10 + .3, .25, 3.3 + (j % 2) * 1.6, FOUNTAIN.top - 60, 25, 44 + (j % 3) * 6, 2.6, j * .13);
       for (let j = 0; j < 8; j++) jet(j * Math.PI / 4 + .12, 2.95, 3.0 + (R - 3.0) * .42, 42, 25, 9, 3.4, j * .17);
       g.fillStyle = '#e8ffff';
       for (let i = 0; i < 16; i++) {                      // glints on the water

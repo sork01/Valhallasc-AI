@@ -11,12 +11,13 @@ Every enemy is built from its own SpriteMaker script, so each solid follows the 
    - The inside of a mouth and opened wings are only drawn in some poses. They are built from the picture where they are largest.
 2. `python3 skins.py` turns the skins into WebP.
 3. `node pack.mjs ../../../client/assets/beasts3d <kinds or all>` makes the files the game loads.
+   Then `python3 tone.py` compares light and colour of every solid with its drawing (`tone.json`); run steps 2 and 3 once more and the skins are brought to it.
 4. `python3 iou.py` measures how well every pose covers the original picture (`iou.json`). About 0.9 is normal; under 0.7 a part has been lost.
 5. `python3 falls.py iou.json` marks, in the packed files, where a death was redrawn with other parts. From there the game lets the solid body fall instead. **Run it after every pack.**
 6. `python3 ../stamp.py` stamps a fingerprint of the files into the client, so nobody gets old ones from the browser's cache. Run it after packing people or mounts too.
 
 `node mstrip.cjs out.jpg wolf,yeti` shows ten pictures of each beside the original; `node dstrip.cjs out.jpg wolf,yeti` shows how they die. Both read `../p3d/figures3d.js` and `beasts3d.js`: copy those from `client/` first.
-`list.json` holds a few hand-set options per creature (`o`): `front` for one drawn from the front, `body` for which part is the body, `horn` (thickness) and `hornz` (how far out to the sides) for horns that would cover the face.
+`list.json` holds a few hand-set options per creature (`o`): `front` for one drawn from the front, `body` for which part is the body, `mats` for what a palette is made of (`skin fur bone ice metal stone shell wood cloth glow slime`), `thin: false` for wings that should stay thick, `horn` (thickness) and `hornz` (how far out to the sides) for horns that would cover the face.
 
 ## People and gear (`folk/`), mounts (`mounts/`)
 `p3d/human.mjs` is the body, `folk/people.mjs`, `hair.mjs`, `gear.mjs`, `wear.mjs`, `cloak.mjs` and `race.mjs` what is put on it, and `folk/pack.mjs` writes the files. `p3d/sdf.mjs` does the sculpting. `mounts/export.py` and `mounts/build.mjs` do the same for the mounts.
