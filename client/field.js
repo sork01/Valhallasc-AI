@@ -497,10 +497,15 @@
     } else c.chunks.delete(k);
     c.chunks.set(k, ch); return ch;
   }
+  // The tiles beyond a gate's arch that are floor on both sides.
+  function sharedStrip(c, { shift: [shx, shy], arch, walk }) {
+    const all = map.shared ||= new Map(); let L = all.get(c.z); if (L) return L; L = []; const n = c.MAP, F = c.map.floor; if (!F || !map.floor) return null;
+    for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) { if (!map.floor[y * MAP + x] || (x + .5 - arch.x) * walk[0] + (y + .5 - arch.y) * walk[1] < -1.2) continue; const X = Math.round(x + shx), Y = Math.round(y + shy); if (X >= 0 && Y >= 0 && X < n && Y < n && F[Y * n + X]) L.push([x, y]); } all.set(c.z, L); return L;
+  }
   // The neighbour's ground in this zone's frame (its cell = ours + shift), for the part of the screen beyond the border.
-  function drawNeighbourGround(g, c, shift, cx, cy, sxo, syo, wanted) {
+  function drawNeighbourGround(g, c, shift, cx, cy, sxo, syo, wanted, later) {
     const [shx, shy] = shift, cs = [s2w(0, 0), s2w(VW, 0), s2w(0, VH), s2w(VW, VH)];
-    const x0 = Math.min(...cs.map(q => q[0])) + shx - 2, x1 = Math.max(...cs.map(q => q[0])) + shx + 2, y0 = Math.min(...cs.map(q => q[1])) + shy - 2, y1 = Math.max(...cs.map(q => q[1])) + shy + 2, n = c.MAP / CH, out = [], late = [];
+    const x0 = Math.min(...cs.map(q => q[0])) + shx - 2, x1 = Math.max(...cs.map(q => q[0])) + shx + 2, y0 = Math.min(...cs.map(q => q[1])) + shy - 2, y1 = Math.max(...cs.map(q => q[1])) + shy + 2, n = c.MAP / CH, out = [], late = later || [];
     for (let by = clamp(Math.floor(y0 / CH), 0, n - 1); by <= clamp(Math.floor(y1 / CH), 0, n - 1); by++) for (let bx = clamp(Math.floor(x0 / CH), 0, n - 1); bx <= clamp(Math.floor(x1 / CH), 0, n - 1); bx++) out.push([bx, by]);
     out.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
     for (const [bx, by] of out) {
@@ -509,7 +514,7 @@
       if (wanted && !wanted(bx, by)) continue;      // a clipped region: never render a chunk nothing of it will show
       const ch = neighbourChunk(c, bx, by); if (ch) { drawGroundChunk(g, ch.c, dx, dy, G); if (ch.fringe) late.push([ch.fringe, dx, dy]); c.usedAt = performance.now(); }
     }
-    for (const f of late) drawFringe(g, ...f);
+    if (!later) for (const f of late) drawFringe(g, ...f);
   }
   // Out there the drawn land stops somewhere: where it would stop at a ruled edge it goes into the mist instead (the edges that already fade by themselves are left alone).
   function mistEdges(g) {
@@ -918,7 +923,14 @@
   const stoneIn = (c, x, y) => Landscape.of(zdef.theme)?.common ? Math.hypot(x + .5 - c.plaza.x, y + .5 - c.plaza.y) < c.radius : x + .5 >= c.x0 && x + .5 <= c.x1 && y + .5 >= c.y0 && y + .5 <= c.y1;
   // Which land creeps over the other where two meet: turf over moss, moss over snow, snow over bare ground.
   const GROWS = { meadow: 9, sunward: 9, city: 9, ribbonwild: 8, astral: 8, tanglecrown: 7, veyrroot: 7, wyrd: 7, fen: 6, moonspore: 6, worldtree: 7, heartwood: 6, frost: 4, frostwake: 4, cairnspine: 3, prismwaste: 2, stormglass: 1 };
-  const outgrows = (a, b) => { const can = z => !!window.Landscape?.paints(ZONES[z]); if (can(a) !== can(b)) return can(a); const A = GROWS[ZONES[a]?.theme] || 0, B = GROWS[ZONES[b]?.theme] || 0; return A !== B ? A > B : a < b; };
+  const outgrows = (a, b) => { const can = z => !!window.Landscape?.paints(ZONES[z]) || ZONES[z]?.theme === 'city'; if (can(a) !== can(b)) return can(a); const A = GROWS[ZONES[a]?.theme] || 0, B = GROWS[ZONES[b]?.theme] || 0; return A !== B ? A > B : a < b; };
+  // Soot, ash flakes and charcoal where the fire of the Crags came into the city (the ground classes 1 and 2 of burntfield.js): over grass and cobbles alike.
+  function sootOn(g, cells) {
+    const burnt = cells.filter(c => c[5] && map.gk[c[2]]); if (!burnt.length) return; g.save(); g.beginPath(); for (const [, , , px, py, own] of cells) if (own) { g.moveTo(px, py - .8); g.lineTo(px + TW / 2 + 1.6, py + TH / 2); g.lineTo(px, py + TH + .8); g.lineTo(px - TW / 2 - 1.6, py + TH / 2); g.closePath(); } g.clip();
+    for (const [x, y, i, px, py] of burnt) for (let k = 0; k < 2; k++) { const deep = map.gk[i] === 2, r = 44 + hash2(x, y, 71 + k) * 46, X = px + (hash2(x, y, 73 + k) - .5) * 70, Y = py + TH / 2 + (hash2(x, y, 75 + k) - .5) * 34, a = (deep ? .20 : .06) * (map.dirt[i] ? 1.3 : 1) * (.6 + hash2(x, y, 77 + k) * .7), q = g.createRadialGradient(0, 0, 2, 0, 0, r); q.addColorStop(0, `rgba(20,15,18,${a})`); q.addColorStop(.55, `rgba(24,18,20,${a * .55})`); q.addColorStop(1, 'rgba(24,18,20,0)'); g.save(); g.translate(X, Y); g.scale(1, .5); g.fillStyle = q; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); }
+    for (const [x, y, i, px, py] of burnt) for (let k = 0; k < (map.gk[i] === 2 ? 5 : 1); k++) { const X = px + (hash2(x, y, 81 + k) - .5) * 80, Y = py + TH / 2 + (hash2(x, y, 91 + k) - .5) * 38, w = .7 + hash2(x, y, 101 + k) ** 3 * 3.4, c = hash2(x, y, 111 + k); g.fillStyle = c < .6 ? 'rgba(14,11,13,.72)' : c < .92 ? 'rgba(178,170,164,.46)' : 'rgba(196,92,38,.55)'; g.beginPath(); g.ellipse(X, Y, w, w * .55, c * 3, 0, 6.283); g.fill(); }
+    g.restore();
+  }
   function* landSteps(g, G, ch) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (q, px, py, e) => { q.moveTo(px, py - e); q.lineTo(px + TW / 2 + e * 2, py + TH / 2); q.lineTo(px, py + TH + e); q.lineTo(px - TW / 2 - e * 2, py + TH / 2); q.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
@@ -936,9 +948,10 @@
     if (stand_in.size) ch.standIn = [...stand_in]; stand_in = before; yield;
     const setts = zdef.theme !== 'fen' && zdef.theme !== 'city', inTown = (x, y) => setts && yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1);
     if ((!landscaped() || Landscape.land(zdef.theme).planks) && E) { if (zdef.theme === 'city') Landscape.pave(g, G, { ...E, trees: [] }, cells.filter(c => c[5] && map.dirt[c[2]] === 1).map(c => [c[3], c[4]]), { plaza: { x: -99, y: -99 }, radius: 0 }); renderChunk(0, 0, { g, G, paved: inTown }); }      // this zone's own small things lie on the painted ground
+    if (zdef.theme === 'city' && map.gk) sootOn(g, cells);
     if (setts) for (const hub of yards) { const town = cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && stoneIn(hub, c[0], c[1])); if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => stoneIn(hub, o.x - .5, o.y - .5) && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub); }
     if (landscaped() && zdef.theme === 'emberwake') { EmberwakeArt.shine(g, G, CH, TW, TH, zdef); EmberwakeArt.molten(g, G, CH, TW, TH, zdef); }
-    if (!landscaped()) return;
+    if (!creeps()) return;
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
     // Only one of two neighbours does this, the same one from either side: when both did, they changed places along the line.
     const over = i => map.nbFloor[i] && outgrows(zone, map.nbFloor[i] - 1);
@@ -1008,6 +1021,7 @@
     const [cx, cy] = camS(), W = 8200, H = 4100, u = reducedMotion() ? 0 : t, ox = -(((cx - u * 26) % W) + W) % W, oy = -(((cy - u * 12) % H) + H) % H; g.save(); g.globalAlpha = .17 * day; g.imageSmoothingEnabled = true;
     for (let y = oy; y < VH; y += H) for (let x = ox; x < VW; x += W) if (x + W > 0 && y + H > 0) g.drawImage(cloudCv, x, y, W, H); g.restore();
   }
+  const creeps = () => landscaped() || zdef.theme === 'city' && painted();      // whose turf runs on past its border
   const landscaped = () => !!window.Landscape?.paints(zdef), painted = () => !!window.Landscape?.grounds(zdef), scened = () => painted() || !!window.Floors?.has(zdef);      // everything painted, or at least the ground
   // The Yearwheel has a season to each quarter instead of ground classes.
   const seasonClass = (x, y) => yearSeason(x, y) + 1;
@@ -5410,8 +5424,9 @@
       if (dx > VW || dy > VH || dx + G.w < 0 || dy + G.h < 0) continue;      // the world box of the screen is much bigger than the screen itself
       drawGroundChunk(g, getChunk(chx, chy).c, dx, dy, G);
     }
-    for (const p of zdef.portals) if (p.seam) { const nc = ctxs.get(p.to); if (nc) drawNeighbourGround(g, nc, p.seam.shift, cx, cy, sxo, syo); }
-    if (landscaped()) for (const [chx, chy] of groundChunks) { const ch = chunks.get(chy * 100 + chx); if (ch?.fringe) drawFringe(g, ch.fringe, ch.G.ox - cx + VW / 2 + sxo, ch.G.oy - cy + VH / 2 + syo); }
+    const late = []; for (const p of zdef.portals) if (p.seam) { const nc = ctxs.get(p.to); if (nc) drawNeighbourGround(g, nc, p.seam.shift, cx, cy, sxo, syo, null, late); }
+    for (const f of late) drawFringe(g, ...f);      // (only now: two neighbours can also meet each other, and the second one's floor covered what the first had let grow over it)
+    const grown = [], country = [];
     for (const R of map.vregs || []) {      // what the other zone owns beyond the wall line: its ground, clipped to that region (never over our own land)
       const nc = ctxs.get(R.to); if (!nc) continue;
       g.save();
@@ -5428,8 +5443,18 @@
         const x0 = bx * CH - R.shift[0], y0 = by * CH - R.shift[1];
         if (lands) return lands.some(([a, b, c, d]) => a < x0 + CH && c > x0 && b < y0 + CH && d > y0);
         return [[0, 0], [CH, 0], [0, CH], [CH, CH], [CH / 2, CH / 2]].some(([a, b]) => (inPoly(R.other, x0 + a, y0 + b)) && (!R.hide || !R.arch || (x0 + a - R.arch.x) * R.walk[0] + (y0 + b - R.arch.y) * R.walk[1] >= -CH));
-      }); g.restore();
+      }, lands ? grown : null); if (lands) country.push(...lands); g.restore();
     }
+    // The last tiles in a city gate belong to both sides. The land outside is drawn there, as it is when you come from outside: the road runs up to the arch, and the city's floor ends under it.
+    if (zdef.theme === 'city' && painted()) for (const R of map.vregs || []) if (R.arch) {
+      const nc = ctxs.get(R.to), strip = nc && sharedStrip(nc, R); if (!strip?.length) continue; let any = false; g.save(); g.beginPath();
+      for (const [x, y] of strip) { const [sx, sy] = w2s(x, y); if (sx < -TW || sx > VW + TW || sy < -TH * 2 || sy > VH + TH) continue; any = true; g.moveTo(sx, sy - .8); g.lineTo(sx + TW / 2 + 1.6, sy + TH / 2); g.lineTo(sx, sy + TH + .8); g.lineTo(sx - TW / 2 - 1.6, sy + TH / 2); g.closePath(); }
+      if (any) { g.clip(); drawNeighbourGround(g, nc, R.shift, cx, cy, sxo, syo, (bx, by) => strip.some(([x, y]) => { const X = x + R.shift[0], Y = y + R.shift[1]; return X >= bx * CH && X < bx * CH + CH && Y >= by * CH && Y < by * CH + CH; })); } g.restore();
+    }
+    if (grown.length) {      // where two of the lands out there meet, one's growth runs on over the other's floor: laid down when both are drawn, and never over our own
+      g.save(); g.beginPath(); for (const [x0, y0, x1, y1] of country) { const a = w2s(x0, y0 - .02), b = w2s(x1, y0 - .02), c = w2s(x1, y1 + .02), d = w2s(x0, y1 + .02); if (Math.max(b[0], c[0]) < 0 || Math.min(a[0], d[0]) > VW || c[1] < 0 || a[1] > VH) continue; g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); } g.clip(); for (const f of grown) drawFringe(g, ...f); g.restore();
+    }
+    if (creeps()) for (const [chx, chy] of groundChunks) { const ch = chunks.get(chy * 100 + chx); if (ch?.fringe) drawFringe(g, ch.fringe, ch.G.ox - cx + VW / 2 + sxo, ch.G.oy - cy + VH / 2 + syo); }
     if (painted()) mistEdges(g);      // the mist last, over every land out there
     // A neighbour's ground canvases are released a few seconds after the last one was drawn (walked away from that border): they are the
     // biggest thing the client holds, and they come back chunk by chunk as they reach the screen.
@@ -5915,7 +5940,8 @@
     g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(mask, 0, 0, w, h); g.restore();
   }
   // The colours of a zone's own kinds of ground (scree, marsh, blossom, ash …) on the maps, by the number in its groundSpans.
-  const groundPalette = theme => ({ emberwake: EMBERWAKE_MINI, ember: EMBER_MINI, frost: FROST_MINI, fen: FEN_MINI, wyrd: WYRD_MINI, astral: ASTRAL_MINI, orrery: ORRERY_MINI, prismwaste: PRISM_MINI, stormglass: STORM_MINI, sunward: SUNWARD_MINI, ribbonwild: RIBBON_MINI, tanglecrown: TANGLE_MINI, worldtree: VEYR_MINI, lapiserg: LAPIS_MINI, cairnspine: CAIRN_MINI, frostwake: FROSTWAKE_MINI })[theme] || MEADOW_MINI;
+  const CITY_MINI = ['', '#6d6638', '#3b3230'];      // singed grass, scorched earth (burntfield.js)
+  const groundPalette = theme => ({ city: CITY_MINI, emberwake: EMBERWAKE_MINI, ember: EMBER_MINI, frost: FROST_MINI, fen: FEN_MINI, wyrd: WYRD_MINI, astral: ASTRAL_MINI, orrery: ORRERY_MINI, prismwaste: PRISM_MINI, stormglass: STORM_MINI, sunward: SUNWARD_MINI, ribbonwild: RIBBON_MINI, tanglecrown: TANGLE_MINI, worldtree: VEYR_MINI, lapiserg: LAPIS_MINI, cairnspine: CAIRN_MINI, frostwake: FROSTWAKE_MINI })[theme] || MEADOW_MINI;
   function renderMini() {
     const U = miniUnits(), [c, g] = canvasOf(U, U, 4), k = U / MAP, ember = zdef.theme === 'ember', frost = zdef.theme === 'frost', fen = zdef.theme === 'fen', city = zdef.theme === 'city' || zdef.theme === 'asterion', vault = zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'vault' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme), wyrd = zdef.theme === 'wyrd', sky = zdef.theme === 'sky', astral = zdef.theme === 'astral', prism = zdef.theme === 'prismwaste', orrery = zdef.theme === 'orrery', moonspore = zdef.theme === 'moonspore', stormglass = zdef.theme === 'stormglass', sunward = zdef.theme === 'sunward', ribbonwild = zdef.theme === 'ribbonwild', tanglecrown = zdef.theme === 'tanglecrown', worldtree = zdef.theme === 'worldtree', heartwood = zdef.theme === 'heartwood', lapis = zdef.theme === 'lapiserg', frostwake = zdef.theme === 'frostwake', cairn = zdef.theme === 'cairnspine', yearwheel = zdef.theme === 'yearwheel', moonwell = zdef.theme === 'moonwell', deep = zdef.theme === 'deep' || zdef.theme === 'nacre';
     g.fillStyle = zdef.theme === 'emberwake' ? '#49414d' : zdef.theme === 'chained_forge' ? '#6b302b' : zdef.theme === 'blackhour' ? '#181522' : zdef.theme === 'longship' ? '#123b46' : zdef.theme === 'skybridge' ? '#19223b' : zdef.theme === 'nornroot' ? '#273c32' : moonwell ? '#153d58' : CathedralArt.isTheme(zdef.theme) ? '#080e20' : deep ? '#0b3550' : sky ? (bigSky() ? '#4f88dc' : '#1a1838') : worldtree ? '#2d8866' : heartwood ? '#795b41' : frostwake ? '#c9e4ee' : cairn ? '#656b71' : lapis ? '#d5ac6c' : tanglecrown ? '#287a5b' : ribbonwild ? '#e58fb4' : sunward ? '#5baa49' : stormglass ? '#263b51' : zdef.theme === 'elder_hollow' ? '#192b1f' : zdef.theme === 'thousandfold' ? '#40264d' : zdef.theme === 'rain_crown' ? '#1c5251' : zdef.theme === 'seed_vault' ? '#415532' : zdef.theme === 'sunken_astrolabe' ? '#244653' : zdef.theme === 'thunderheart_gate' ? '#263e62' : zdef.theme === 'blooming_labyrinth' ? '#274531' : zdef.theme === 'solar_crucible' ? '#65402d' : moonspore ? '#1c4244' : orrery ? '#37394e' : prism ? '#ad887e' : astral ? '#39776f' : vault ? '#07080e' : city ? '#6a9440' : wyrd ? '#6a5430' : fen ? '#2f4a2c' : frost ? '#dce8f2' : ember ? '#6b4a34' : '#6a9440'; g.fillRect(0, 0, U, U);   // the whole canvas: a shaped zone's is bigger than 144 units, and the strip the fill missed was black on the minimap

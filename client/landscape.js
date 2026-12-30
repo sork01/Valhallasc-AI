@@ -75,7 +75,7 @@
     meadow: { whole: true, kinds: [0, 1, 2, 3, 4, 5, 6], tones: TONES, path: PATH, blossoms: true },
     sunward: { common: true, setts: ['#cdbf9f', '#d8cbae', '#c3b594', '#ddd1b5', '#c9ba9a', '#b8aa8b'], joint: '#8f805f', whole: true, kinds: [0, 0, 5, 3, 4, 5, 6, 3, 1, 6], path: [[164, 138, 98], [202, 176, 130]], blossoms: true, tones: { 0: [[90, 134, 54], [142, 176, 72]], 1: [[90, 134, 54], [142, 176, 72]], 2: [[72, 124, 60], [114, 164, 80]], 3: [[170, 156, 70], [206, 192, 98]], 4: [[58, 94, 52], [92, 128, 62]], 5: [[112, 148, 60], [160, 192, 82]], 6: [[132, 152, 138], [168, 182, 164]], 7: [[134, 122, 116], [168, 154, 146]], 8: [[196, 176, 122], [224, 206, 152]], 9: [[120, 94, 64], [154, 124, 86]] } },
     fen: { whole: true, bog: true, kinds: [0, 0, 6, 5, 3, 6, 6, 6, 6], planks: true },
-    city: { kinds: [0], planks: true, mown: true, setts: ['#9d968c', '#aaa297', '#8f897f', '#b5ac9f', '#a2988b', '#958f88', '#a89a8a'], joint: '#6f6a60' },
+    city: { kinds: [0, 3, 6], scorch: { 1: [[92, 92, 48], [136, 124, 66]], 2: [[40, 32, 32], [66, 52, 46]] }, planks: true, mown: true, setts: ['#9d968c', '#aaa297', '#8f897f', '#b5ac9f', '#a2988b', '#958f88', '#a89a8a'], joint: '#6f6a60' },
     ember: { kinds: [6, 6, 6, 6, 6, 6, 6, 6], bare: true, setts: ['#6b625e', '#746a64', '#625a58', '#7f736b', '#6f6560', '#5a5352', '#786c64'], joint: '#3a3434', moss: 'rgba(214,112,52,.40)' },
     // Kinds past 6: 7 snow, 8 ice, 9 wind-rippled sand. `frosty`: white ground, no turf at the water; `neutral`: grass that is not green; `natural`, `calm`: tones brought in from neon.
     frost: { whole: true, camps: true, frosty: true, kinds: [7, 7, 8, 6, 6, 7, 8, 7], bank: [150, 170, 188], setts: ['#8c99a6', '#97a4b0', '#7f8c9a', '#a3afb9', '#8a96a2', '#76838f', '#9caab5'], joint: '#d7e4ee', moss: 'rgba(240,248,255,.75)' },
@@ -95,7 +95,7 @@
     moonspore: { kinds: [0], own: true, setts: ['#6f8683', '#7a918c', '#678079', '#88a098', '#728a84', '#5e7672', '#7f968e'], joint: '#34494a', moss: 'rgba(150,226,170,.42)' },
   };
   function land(theme, look) {      // look(class, tone, dirt): the zone's own flat colour
-    const L = LANDS[theme]; if (!L || L.tones || !look) return L; L.tones = {}; for (let k = 0; k < 10; k++) L.tones[k] = [parse(look(k, 0, 0)), parse(look(k, 1, 0))]; L.path = [parse(look(0, 0, 1)), parse(look(0, 1, 1))]; if (L.bog) for (const T of Object.values(L.tones)) for (const c of T) if (c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .80, .62); c[1] = g * .93; c[2] = lerp(c[2], g * .42, .62); }      // (a bog's green is never emerald)
+    const L = LANDS[theme]; if (!L || L.tones || !look) return L; L.tones = {}; for (let k = 0; k < 10; k++) L.tones[k] = [parse(look(k, 0, 0)), parse(look(k, 1, 0))]; L.path = [parse(look(0, 0, 1)), parse(look(0, 1, 1))]; Object.assign(L.tones, L.scorch); if (L.bog) for (const T of Object.values(L.tones)) for (const c of T) if (c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .80, .62); c[1] = g * .93; c[2] = lerp(c[2], g * .42, .62); }      // (a bog's green is never emerald)
     for (const T of [...Object.values(L.tones), L.path]) for (const c of T) {
       if (L.natural && c[2] > c[0] * 1.25 && c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .70, .55); c[1] = g * .92; c[2] = lerp(c[2], g * .58, .60); }      // turquoise turf
       if (L.natural && c[1] > c[0] * 1.12 && c[1] > c[2] * 1.06) { const g = c[1]; c[0] = lerp(c[0], g * .76, .66); c[1] = g * .94; c[2] = lerp(c[2], g * .44, .60); }
