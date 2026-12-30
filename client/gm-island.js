@@ -12,6 +12,17 @@
     const c=colors[nearest(x,y)?.id]||[105,42,45];
     return dirt?`hsl(38,28%,${61+tone*6+alt}%)`:`hsl(${c[0]+tone*6},${c[1]}%,${c[2]+tone*7+alt}%)`;
   }
+  // The painted ground (landscape.js) wants a class per tile, and a colour per class: 1-6 the towns' own land, 7 the arena's stone, 8 the yard's sand.
+  const arena={x0:184,x1:241,y0:174,y1:225,square:true,plaza:{x:212.5,y:199.5},radius:9};      // paved like a town square, rings round the middle
+  const ORDER=['christmas','newyear','halloween','solstice','easter','valentine'];
+  function cls(x,y) {
+    if(x>=184&&x<=240&&y>=174&&y<=224)return 7;
+    if(x>=176&&x<=248&&y>=256&&y<=282)return 8;
+    const wx=Math.sin(y*.31)*2.4+Math.sin(y*.113+x*.07)*4+Math.sin(x*.83+y*.57)*.8, wy=Math.sin(x*.27+2)*2.4+Math.sin(x*.129-y*.05)*4+Math.sin(y*.91-x*.44)*.8;      // two towns meet in a wandering line
+    return 1+Math.max(0,ORDER.indexOf(nearest(x+wx,y+wy)?.id));
+  }
+  const LOOK={1:[204,26,85],2:[214,20,72],3:[31,42,37],4:[88,44,44],5:[112,38,47],6:[336,24,56],7:[225,9,50],8:[38,36,60]};
+  const look=(k,t,dirt)=>{const c=LOOK[k]||LOOK[4];return dirt?`hsl(${36+t*6},30%,${55+t*8}%)`:`hsl(${c[0]+t*7},${c[1]+t*4}%,${c[2]+t*9}%)`;};
   function select(label, options, id) {
     const wrap=make('label',label), input=make('select'); input.id=id;
     for(const [value,text]of options){const opt=make('option',text);opt.value=value;input.append(opt);}
@@ -92,5 +103,5 @@
     K.line(g,[[-9,-108],[-3,-108]],'#584735',2);K.line(g,[[4,-108],[10,-108]],'#584735',2);
     g.restore();
   }
-  window.GMIsland={controls,ground,dummy,enter:()=>GM.request({op:'gm_island',action:'enter'}).then(r=>{if(!r.ok)Online.log(r.error,null,'gm');})};
+  window.GMIsland={controls,ground,cls,look,arena,dummy,enter:()=>GM.request({op:'gm_island',action:'enter'}).then(r=>{if(!r.ok)Online.log(r.error,null,'gm');})};
 })();
