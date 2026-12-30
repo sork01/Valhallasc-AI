@@ -94,22 +94,33 @@
     g.restore();
   }
   // Wind and water passages stay anchored to the crossing, without raised fake floor.
+  // The mouth of a passage: a ring of cut stones round a shaft whose far wall catches the light. Made once for sky and once for sea.
+  const mouths = {};
+  function mouth(water) {
+    const key = water ? 'sea' : 'sky'; if (mouths[key]) return mouths[key]; const K = 2, W = 220, H = 130, c = document.createElement('canvas'); c.width = W * K; c.height = H * K; const g = c.getContext('2d'); g.scale(K, K); g.translate(W / 2, 62);
+    const C = water ? { top: ['#6f9a9c', '#5b8890', '#84aaa6', '#4e7c86'], side: '#23464f', wall: ['#2f6672', '#0c2f40', '#04141f'], trim: '#8feaf0' } : { top: ['#cfd3e4', '#bcc2d8', '#dcdfea', '#aeb6cf'], side: '#6d7596', wall: ['#8f98ba', '#4a5580', '#1c2650'], trim: '#e2bf7c' }, N = 20, hash = i => { const v = Math.sin(i * 91.7 + (water ? 3 : 0)) * 43758.5; return v - Math.floor(v); };
+    { g.save(); g.translate(5, 7); g.scale(1, .47); const q = g.createRadialGradient(0, 0, 78, 0, 0, 106); q.addColorStop(0, 'rgba(14,18,40,.50)'); q.addColorStop(1, 'rgba(14,18,40,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, 106, 0, Math.PI * 2); g.fill(); g.restore(); }
+    // the outer face of the ring, the shaft, and the far wall of the shaft going down into the dark
+    g.fillStyle = C.side; g.beginPath(); g.ellipse(0, 7, 91, 42, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = C.wall[2]; g.beginPath(); g.ellipse(0, 0, 73, 33.5, 0, 0, Math.PI * 2); g.fill();
+    g.save(); g.beginPath(); g.ellipse(0, 0, 73, 33.5, 0, 0, Math.PI * 2); g.clip(); for (let k = 0; k < 4; k++) { g.fillStyle = k < 2 ? C.wall[k] : C.wall[1]; g.globalAlpha = [1, 1, .5, .0][k]; g.beginPath(); g.ellipse(0, 0, 74, 34.5, 0, 0, Math.PI * 2); g.ellipse(0, [9, 18, 26, 30][k], 73, 33.5, 0, 0, Math.PI * 2, true); if (k === 0) g.fill('evenodd'); else { g.globalAlpha *= .62; g.fill('evenodd'); } } g.globalAlpha = 1; g.strokeStyle = 'rgba(8,14,34,.45)'; g.lineWidth = 1.2; for (let i = 0; i < 15; i++) { const a = Math.PI * (1.06 + i / 14 * .88), x = Math.cos(a) * 73, y = Math.sin(a) * 33.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 13); g.stroke(); } g.restore();
+    for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2 + (hash(i) - .5) * .05, b = (i + 1) / N * Math.PI * 2 + (hash(i + 1) - .5) * .05, e = .012, m = (a + b) / 2, col = C.top[hash(i + 40) * 4 | 0]; g.beginPath(); g.ellipse(0, 0, 90, 41, 0, a + e, b - e); g.ellipse(0, 0, 73.5, 34, 0, b - e, a + e, true); g.closePath(); g.fillStyle = col; g.fill(); const q = g.createLinearGradient(-80, -30, 80, 36); q.addColorStop(0, 'rgba(255,255,255,.30)'); q.addColorStop(.5, 'rgba(255,255,255,0)'); q.addColorStop(1, 'rgba(18,22,56,.28)'); g.fillStyle = q; g.fill(); g.strokeStyle = 'rgba(255,255,255,.42)'; g.lineWidth = 1; g.beginPath(); if (Math.sin(m) > 0) g.ellipse(0, 0, 74.5, 34.6, 0, a + e, b - e); else g.ellipse(0, 0, 89, 40.4, 0, a + e, b - e); g.stroke();
+      if (Math.sin(a) > .1) { const x = Math.cos(a) * 90.5, y = Math.sin(a) * 41.5; g.strokeStyle = 'rgba(12,16,40,.55)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 7); g.stroke(); } }
+    for (const [w, col] of [[4, 'rgba(20,18,40,.55)'], [2.2, C.trim], [.8, 'rgba(255,250,230,.8)']]) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.ellipse(0, 0, 82, 37.6, 0, 0, Math.PI * 2); g.stroke(); }
+    return mouths[key] = { c, w: W, h: H, x: W / 2, y: 62 };
+  }
   function approach(g, p, from, to, project, t, still) {
     window.Depths?.warm(to?.theme); const trip = route(from, to); if (!trip || trip.up === null) return false;
     const [sx, sy] = project(p.x, p.y), up = trip.up, water = trip.kind === 'sea' || sea(from);
     const time = still ? 0 : t, height = 200;
     g.save(); g.translate(sx, sy); g.lineCap = 'round'; g.lineJoin = 'round';
     // A grounded ring marks the actual server crossing in both directions.
-    g.fillStyle = water ? 'rgba(2,28,48,.78)' : 'rgba(22,35,65,.65)';
-    g.beginPath(); g.ellipse(0, 0, 72, 33, 0, 0, Math.PI*2); g.fill();
-    g.strokeStyle = water ? '#93e7ef' : '#d0eaff'; g.lineWidth = 3;
-    g.beginPath(); g.ellipse(0, 0, 72, 33, 0, 0, Math.PI*2); g.stroke();
+    { const M = mouth(water); g.drawImage(M.c, -M.x, -M.y, M.w, M.h); }
     if (up) {
       // Only the LOWER end has a tall rising column.
       const glow = g.createLinearGradient(0, 0, 0, -height);
       glow.addColorStop(0, water ? 'rgba(68,202,222,.27)' : 'rgba(177,224,255,.24)');
       glow.addColorStop(1, 'rgba(177,224,255,0)');
-      g.fillStyle = glow; g.beginPath(); g.moveTo(-58,0); g.lineTo(-80,-height); g.lineTo(80,-height); g.lineTo(58,0); g.closePath(); g.fill();
+      g.fillStyle = glow; g.globalAlpha = .27; for (let k = 0; k < 6; k++) { const w = 66 - k*10, q = w*1.32; g.beginPath(); g.moveTo(-w,2); g.lineTo(-q,-height); g.lineTo(q,-height); g.lineTo(w,2); g.ellipse(0,2,w,w*.45,0,0,Math.PI); g.closePath(); g.fill(); } g.globalAlpha = 1;      // (six beams inside one another: no hard side)
       for (let i = 0; i < 15; i++) {
         const f = (time*.32 + i/15)%1, y = -f*height, r = 40 + f*27, angle = time*2 + i*1.6;
         g.strokeStyle = water ? 'rgba(181,250,255,.7)' : 'rgba(233,248,255,.8)'; g.lineWidth = 2 + i%2;
@@ -119,8 +130,8 @@
     } else {
       // At the UPPER end the passage sinks into the floor; no upward flight.
       for (let i = 0; i < 8; i++) {
-        const f = i/7, r = 66-f*48, y = f*17;
-        g.fillStyle = water ? `rgba(12,${74-i*6},${100-i*8},.7)` : `rgba(${43-i*4},${57-i*5},${89-i*7},.8)`;
+        const f = i/7, r = 56-f*42, y = 7+f*11;
+        g.fillStyle = water ? `rgba(10,${70-i*6},${96-i*8},.22)` : `rgba(${43-i*4},${57-i*5},${89-i*7},.24)`;
         g.beginPath(); g.ellipse(0,y,r,r*.42,0,0,Math.PI*2); g.fill();
       }
       for (let i = 0; i < 12; i++) {
@@ -140,7 +151,7 @@
     }
     g.globalAlpha = 1;
     g.fillStyle = water ? 'rgba(157,238,250,.12)' : 'rgba(236,248,255,.2)';
-    cloud(g,0,up?4:-5,77);
+    g.save(); g.beginPath(); g.ellipse(0, 0, 73, 33.5, 0, 0, Math.PI*2); if (up) g.rect(-90, -90, 180, 90); g.clip(); g.globalAlpha = water ? .35 : .9; cloud(g,0,up?6:12,64); g.restore();
     g.restore();
     const heading = water ? (up ? 'Rising current' : 'Dive into the depths') : (up ? 'Ride the updraft' : 'Descend through the clouds');
     const label = (up ? '↑  ' : '↓  ') + tr(heading), labelY = sy - (up ? height+32 : 184);      // (above the signpost's board)

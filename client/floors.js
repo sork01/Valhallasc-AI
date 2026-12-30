@@ -61,9 +61,16 @@
   // The Bifrost itself: seven strands of glass running the length of the span between two gold kerbs, lit from below, with rings and a star of inlay in each plaza.
   // The bridges of Bifrost Reach. A road tile with open sky about it is glass and not marble; where the road comes ashore the marble takes over.
   function isGlass(A, x, y) {
-    if (A.zdef.theme !== 'sky') return false; const { map, MAP } = A, G = map.glass ||= new Int8Array(MAP * MAP), i = y * MAP + x; if (x < 0 || y < 0 || x >= MAP || y >= MAP) return false; if (G[i]) return G[i] > 0;
-    let land = map.dirt[i] && map.floor[i] && !A.town?.(x, y) ? 0 : 99, sky = 0; if (!land) for (let b = -4; b <= 4; b++) for (let a = -4; a <= 4; a++) { const X = x + a, Y = y + b, k = Y * MAP + X, open = X >= 0 && Y >= 0 && X < MAP && Y < MAP && map.floor[k]; if (!open) sky++; else if (!map.dirt[k] && Math.max(Math.abs(a), Math.abs(b)) <= 2) land++; }
-    G[i] = !land && sky > 12 ? 1 : -1; return G[i] > 0;
+    const { map, MAP } = A; if (A.zdef.theme !== 'sky' || x < 0 || y < 0 || x >= MAP || y >= MAP) return false; const G = map.glass ||= glassMap(A); return G[y * MAP + x] > 0;
+  }
+  // How far every tile is from turf or a settlement, and how far from open sky: a road nearer to the sky than to the land is a bridge, however wide it is.
+  function glassMap({ map, MAP, town }) {
+    const N = MAP * MAP, L = new Float32Array(N).fill(99), K = new Float32Array(N).fill(99), G = new Int8Array(N); for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) { const i = y * MAP + x; if (!map.floor[i]) K[i] = 0; else if (!map.dirt[i] || town?.(x, y)) L[i] = 0; }
+    for (const D of [L, K]) { const f = (i, j, w) => { if (D[j] + w < D[i]) D[i] = D[j] + w; }; for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) { const i = y * MAP + x; if (x) f(i, i - 1, 1); if (y) { f(i, i - MAP, 1); if (x) f(i, i - MAP - 1, 1.414); if (x < MAP - 1) f(i, i - MAP + 1, 1.414); } } for (let y = MAP - 1; y >= 0; y--) for (let x = MAP - 1; x >= 0; x--) { const i = y * MAP + x; if (x < MAP - 1) f(i, i + 1, 1); if (y < MAP - 1) { f(i, i + MAP, 1); if (x < MAP - 1) f(i, i + MAP + 1, 1.414); if (x) f(i, i + MAP - 1, 1.414); } } }
+    for (let i = 0; i < N; i++) if (map.floor[i] && map.dirt[i] && L[i] > 3.2 && L[i] > K[i] * .8) G[i] = 1;
+    // no lone panes and no lone slabs: a tile goes with most of its neighbours
+    for (let pass = 0; pass < 3; pass++) { const was = G.slice(); for (let y = 1; y < MAP - 1; y++) for (let x = 1; x < MAP - 1; x++) { const i = y * MAP + x; if (!map.floor[i] || !map.dirt[i] || !L[i]) continue; let a = 0, b = 0; for (let q = -1; q <= 1; q++) for (let p = -1; p <= 1; p++) { const k = i + q * MAP + p; if (p || q) { if (was[k]) a++; else if (map.floor[k]) b++; } } if (was[i] ? b > a + 1 : a > b + 1) G[i] = was[i] ? 0 : 1; } }
+    return G;
   }
   const hueAt = (x, y) => ((x * 17 + y * 29) % 360 + 360) % 360, glassy = (h, s, l) => hexOf(`hsl(${Math.round(h) % 360}, ${s}%, ${Math.round(l)}%)`), shard = (x, y) => { const h = Math.round(hueAt(x, y) / 12) * 12; return [glassy(h, 52, 84), glassy(h + 14, 34, 62), glassy(h + 40, 34, 33)]; };
   // Leaded glass: panes of uneven cut, no two alike, that run through the spectrum along the bridge; each has a bevel, some a bubble or a crack; a gilded kerb holds the edge.

@@ -45,6 +45,7 @@ const skills = [
   // New heroes start on the Saltby pier, where a wall blocks every bolt (shotBlocked): stand on open ground in zone 0.
   await page.evaluate(() => Online.send({ type: 'debug', ref: 7, command: { op: 'teleport', zone: 0, x: 250, y: 235 } }));
   await page.waitForFunction(() => Field.zone === 0 && Math.hypot(Field.hero.x - 250, Field.hero.y - 235) < 2, null, { timeout: 20000 });
+  await page.waitForFunction(() => !Field.arriving, null, { timeout: 60000 }); // the new ground is painted
   await page.waitForTimeout(1000);
   const catalog = await page.evaluate(() => WORLD_SKILLS.filter(s => s.class === 'mage').map(s => ({ id: s.id, icon: s.icon, description: s.description })));
   assert.deepEqual(catalog.map(s => s.id).sort(), skills.map(s => s[0]).sort(), 'All ten Mage skills have catalog entries');

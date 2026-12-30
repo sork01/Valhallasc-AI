@@ -179,8 +179,9 @@
   }
   function lightPool(g, x, y, r, a) {
     g.save(); g.globalCompositeOperation = 'lighter';
-    const gr = g.createRadialGradient(x, y, 2, x, y, r); gr.addColorStop(0, `rgba(255,170,80,${a})`); gr.addColorStop(.45, `rgba(255,120,40,${a * .35})`); gr.addColorStop(1, 'rgba(255,100,30,0)');
-    g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, r, r * .55, 0, 0, 6.283); g.fill(); g.restore();
+    g.translate(x, y); g.scale(1, .55);      // the light fades in the same oval as it is cut, or its long sides show an edge
+    const gr = g.createRadialGradient(0, 0, 2, 0, 0, r); gr.addColorStop(0, `rgba(255,170,80,${a})`); gr.addColorStop(.45, `rgba(255,120,40,${a * .35})`); gr.addColorStop(1, 'rgba(255,100,30,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill(); g.restore();
   }
   City.art.brazier = {
     box: [200, 260, 100, 200],
