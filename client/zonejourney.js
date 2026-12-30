@@ -78,16 +78,15 @@
       const surface = g.createLinearGradient(0, 0, 0, h * .5);
       surface.addColorStop(0, `rgba(132,238,255,${.36 * Math.max(0, 1 - age / 2.8)})`);
       surface.addColorStop(1, 'rgba(40,159,195,0)'); g.fillStyle = surface; g.fillRect(0, 0, w, h * .5);
-      g.strokeStyle = 'rgba(169,240,252,.45)'; g.lineWidth = 3;
-      const surfaceY = active.up ? -h * .3 + age * h * .15 : h * .28 - age * h * .28;
-      for (let i = 0; i < 5; i++) {
-        g.beginPath(); g.ellipse(w * .5, surfaceY + i * 13, w * (.3 + i * .04), 20 + i * 7, 0, 0, Math.PI * 2); g.stroke();
-      }
-      g.strokeStyle = 'rgba(196,246,255,.8)'; g.lineWidth = 2;
-      for (let i = 0; i < 38; i++) {
-        const x = i % 2 ? w - 30 - (i * 47 % (w * .23)) : 30 + (i * 47 % (w * .23));
-        const y = ((i * 97 + sign * age * (220 + i % 4 * 55)) % (h + 80) + h + 80) % (h + 80) - 40;
-        g.beginPath(); g.arc(x + Math.sin(i + age) * 9, y, 3 + i % 5 * 2, 0, Math.PI * 2); g.stroke();
+      const surfaceY = active.up ? -h * .3 + age * h * .15 : h * .28 - age * h * .28, light = [176, 244, 252], puff = Craft.puff(light);
+      g.globalCompositeOperation = 'lighter'; g.save(); g.beginPath(); g.ellipse(w * .5, surfaceY, w * .8, h * .5, 0, 0, Math.PI * 2); g.clip();      // the light around the break in the surface
+      g.globalAlpha = fade * .34; g.drawImage(puff, -w * .3, surfaceY - h * .5, w * 1.6, h); g.restore();
+      for (const [k, dx, wide] of [[.80, Math.sin(age * .8) * 24, 1.5], [.50, -Math.sin(age * .6 + 1) * 34, 1.9]]) { g.globalAlpha = fade * k; g.drawImage(Depths.ceiling(light), w * (.5 - wide / 2) + dx, surfaceY - h * .17, w * wide, h * .60); }
+      g.globalCompositeOperation = 'source-over'; const air = Depths.bubble();
+      for (let i = 0; i < 46; i++) {      // small ones in strings, now and then a large one; each wobbles on its way
+        const near = (i * 7 % 11) / 11, x = i % 2 ? w - 20 - (i * 47 % (w * .27)) : 20 + (i * 47 % (w * .27)), r = i % 9 === 4 ? 13 + near * 9 : 2.4 + near * 6;
+        const y = ((i * 97 + sign * age * (170 + near * 190 + r * 5)) % (h + 80) + h + 80) % (h + 80) - 40, X = x + Math.sin(i * 2.3 + age * (3.4 - near)) * (4 + r * .7), q = 1 + Math.sin(age * 9 + i) * .05;
+        g.globalAlpha = fade * (.45 + near * .5); g.strokeStyle = 'rgba(214,248,255,.16)'; g.lineWidth = 1; g.beginPath(); g.arc(X, y, r * .9, 0, Math.PI * 2); g.stroke(); g.drawImage(air, X - r * q, y - r / q, r * 2 * q, r * 2 / q);
       }
     }
     g.restore();

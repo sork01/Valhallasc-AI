@@ -291,10 +291,9 @@
     g.strokeStyle='rgba(7,12,25,.5)';g.lineWidth=1;
     g.beginPath();g.moveTo(px-TW/2,py+TH/2);g.lineTo(px,py);g.lineTo(px+TW/2,py+TH/2);g.stroke();
   }
-  function weather(g,theme,t,w,h) {
-    const s=style(theme);g.save();g.globalAlpha=.11;g.fillStyle=s.light;
-    for(let k=0;k<9;k++) { const x=(k*193+Math.sin(t*.25+k)*60)%w;poly(g,[[x,0],[x+45,0],[x+280,h],[x+120,h]],s.light); }
-    g.globalAlpha=.3;for(let k=0;k<28;k++) { const x=(k*137+t*(theme==='cathedral_right'?5:2))%w,y=(h+k*79-t*(theme==='cathedral_left'?14:5))%h;ring(g,x,y,k%3+1,k%3+1,s.light,1); }g.restore();
+  function weather(g,theme,t,w,h,cx=0,cy=0) {      // the light of the flooded hall and what hangs in its water (depths.js)
+    const n=parseInt(style(theme).light.slice(1),16),L=[n>>16,n>>8&255,n&255];if(!window.Depths)return;Depths.sealight(g,L,w,h,t,cx,cy,.8);
+    g.save();Depths.motes(g,{dust:L,ring:true,rise:theme==='cathedral_left'?20:8},w,h,t,cx,cy,22,.7);Depths.motes(g,{dust:L,rise:-6},w,h,t,cx+300,cy,30,.5);g.restore();
   }
   function portal(g,p,sx,sy,t,dest) {
     const s=style(dest.theme);

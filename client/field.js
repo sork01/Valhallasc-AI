@@ -4809,7 +4809,7 @@
     const [sx, sy] = w2sRaw(p.seam.shift[0], p.seam.shift[1]); return [cx + sx, cy + sy];
   }
   function drawSkyDeep(g, t) {
-    const [cx, cy] = deepCam();
+    const [cx, cy] = deepCam(); if (window.Depths?.draw(g, 'deep', VW, VH, t, cx, cy)) return;
     const gr = g.createLinearGradient(0, 0, 0, VH); gr.addColorStop(0, '#0a5a78'); gr.addColorStop(.45, '#073a56'); gr.addColorStop(1, '#020c18');
     g.fillStyle = gr; g.fillRect(0, 0, VW, VH);
     g.save(); g.globalCompositeOperation = 'lighter';
@@ -4821,24 +4821,7 @@
     const [cx, cy] = deepCam();
     g.save();
     g.fillStyle = 'rgba(6,74,104,.17)'; g.fillRect(0, 0, VW, VH);
-    g.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 4; i++) {                                                                  // shafts of light, swaying
-      const bx = ((i * 463 + t * 6 - cx * .12) % (VW + 600) + VW + 600) % (VW + 600) - 300, sway = Math.sin(t * .3 + i * 1.7) * 50;
-      g.fillStyle = `rgba(170,240,245,${.035 + .01 * Math.sin(t * .5 + i)})`; g.beginPath(); g.moveTo(bx - 40 + sway, -20); g.lineTo(bx + 40 + sway, -20); g.lineTo(bx + 250, VH + 20); g.lineTo(bx - 150, VH + 20); g.closePath(); g.fill();
-    }
-    for (let i = 0; i < 10; i++) {                                                                 // caustic light drifting over the floor
-      const x = ((i * 241 + t * (10 + i % 3 * 4) - cx * .5) % (VW + 300) + VW + 300) % (VW + 300) - 150, y = ((i * 173 + Math.sin(t * .4 + i) * 40 - cy * .5) % (VH + 200) + VH + 200) % (VH + 200) - 100;
-      const rx = 90 + (i % 4) * 30; g.fillStyle = 'rgba(200,255,245,.028)'; g.beginPath(); g.ellipse(x, y, rx, rx * .4, Math.sin(t * .3 + i) * .3, 0, 6.283); g.fill();
-    }
-    g.globalCompositeOperation = 'source-over';
-    for (let i = 0; i < 28; i++) {                                                                 // bubbles
-      const f = ((t * (.05 + (i % 5) * .018) + i * .137) % 1), x = ((i * 97.3 - cx * .35 + Math.sin(f * 9 + i) * 14) % VW + VW) % VW, y = VH + 20 - f * (VH + 60), r = 1.6 + (i % 4) * 1.1;
-      g.globalAlpha = Math.min(1, f * 5) * (1 - f * .5) * .5; g.strokeStyle = 'rgba(230,250,255,.9)'; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.stroke();
-      g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(x - r * .3, y - r * .3, r * .3, 0, 6.283); g.fill();
-    }
-    g.globalAlpha = 1;
-    g.fillStyle = 'rgba(190,225,230,.28)';                                                         // marine snow
-    for (let i = 0; i < 40; i++) { const x = ((i * 211.7 + Math.sin(t * .3 + i) * 26 - cx * .6) % VW + VW) % VW, y = ((i * 97.3 + t * (6 + i % 4 * 2) - cy * .6) % VH + VH) % VH; g.fillRect(x, y, 1.6, 1.6); }
+    window.Depths?.motes(g, { dust: [214, 244, 250], ring: true, rise: 26 }, VW, VH, t, cx, cy, 24, .7); window.Depths?.motes(g, { dust: [190, 225, 230], rise: -8 }, VW, VH, t, cx + 400, cy, 44, .5); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;      // bubbles and marine snow
     for (let s = 0; s < 3; s++) {                                                                  // shoals: a handful of small fish crossing in a loose bunch
       const dir = s % 2 ? -1 : 1, base = ((t * (22 + s * 7) * dir + s * 700 - cx * .3 * dir) % (VW + 600) + VW + 600) % (VW + 600) - 300, y0 = VH * (.18 + s * .26) + Math.sin(t * .2 + s) * 20;
       g.fillStyle = 'rgba(12,40,58,.55)';
@@ -5130,8 +5113,10 @@
     if (zdef.theme === 'longship') { LongshipArt.background(g,VW,VH,t); return; }
     if (zdef.theme === 'skybridge') { SkybridgeArt.backdrop(g, VW, VH, t); return; }
     if (DungeonVisual.styles[zdef.theme]) { DungeonVisual.backdrop(g,zdef.theme,VW,VH,t); return; }
+    if (window.Depths && (zdef.theme === 'vault' || CathedralArt.isTheme(zdef.theme)) && Depths.draw(g, zdef.theme, VW, VH, t, ...camS())) return;
     if (zdef.theme === 'nornroot' || zdef.theme === 'vault' || CathedralArt.isTheme(zdef.theme)) { g.fillStyle = '#03040a'; g.fillRect(0, 0, VW, VH); return; }
     if (zdef.theme === 'moonwell') {
+      if (window.Depths?.draw(g, 'moonwell', VW, VH, t, ...camS())) return;
       const water=g.createLinearGradient(0,0,0,VH);water.addColorStop(0,'#0e2945');water.addColorStop(.56,'#194f68');water.addColorStop(1,'#235e70');g.fillStyle=water;g.fillRect(0,0,VW,VH);
       const [cx,cy]=camS();
       for(let layer=0;layer<2;layer++)for(let i=0;i<10;i++){
@@ -5809,7 +5794,7 @@
     if (zdef.theme === 'fen') Craft.soft(g, () => drawFireflies(g, t));
     if (zdef.theme === 'wyrd') Craft.soft(g, () => drawWyrdWeather(g, t));
     if (zdef.theme === 'sky') Craft.soft(g, () => drawSkyWeather(g, t));
-    if (zdef.theme === 'deep' || zdef.theme === 'nacre') Craft.soft(g, () => drawDeepWeather(g, t));
+    if (zdef.theme === 'deep' || zdef.theme === 'nacre') { window.Depths?.sealight(g, [176, 240, 244], VW, VH, t, ...deepCam()); Craft.soft(g, () => drawDeepWeather(g, t)); }
     if (zdef.theme === 'city') drawBlossom(g, t);
     if (zdef.theme === 'skybridge') SkybridgeArt.weather(g,t,VW,VH);
     if (zdef.theme === 'eye_below') EyeBelowArt.weather(g,t,VW,VH);
@@ -5820,7 +5805,7 @@
     if (zdef.theme === 'sunken_astrolabe') SunkenArt.weather(g,t,VW,VH);
     if (zdef.theme === 'thunderheart_gate') ThunderArt.weather(g,t,VW,VH);
     if (SeasonDungeonArt.isTheme(zdef.theme)) SeasonDungeonArt.weather(g,zdef.theme,t,VW,VH);
-    if (CathedralArt.isTheme(zdef.theme)) CathedralArt.weather(g,zdef.theme,t,VW,VH);
+    if (CathedralArt.isTheme(zdef.theme)) CathedralArt.weather(g,zdef.theme,t,VW,VH,...camS());
     if (zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'vault' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme)) { drawDarkness(g, t); drawBossBar(g); }
     if (zdef.theme === 'moonwell') drawBossBar(g);
     window.NewYear?.drawFireworks(g,zone,hero,t,VW,VH,reducedMotion());

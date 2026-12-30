@@ -168,6 +168,7 @@
 
   // ---- fire: a brazier and a torch stand. The flame is drawn live (`animate`). -------------------------------------------------------
   function flame(g, x, y, s, t, seed) {
+    if (window.Landmarks?.flames) return Landmarks.flames(g, x, y, s * .52, t, seed);
     const a = Math.sin(t * 9 + seed) * .12, b = Math.sin(t * 13 + seed * 2) * .1, h = 36 * s * (1 + a);
     g.save(); g.translate(x, y);
     for (const [col, k] of [['rgba(255,110,30,.95)', 1], ['rgba(255,176,60,.95)', .72], ['rgba(255,236,170,.95)', .42]]) {
