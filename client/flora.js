@@ -43,7 +43,27 @@
   };
 
   // ---------- one plant ----------
+  // A broad tree grows as real ones do: the trunk splits below the crown into a few boughs of unequal length, and every bough carries its own cloud of
+  // leaves. Forks show from below, sky and ground between the clouds, and no two outlines are alike.
+  function boughs(S, rnd) {
+    const lean = (rnd() - .5) * .34 * S.h, big = S.r * S.squash, cy = -S.h - big * .52, cx = lean * 1.35, wild = S.wild || .35, lobes = [], limbs = [], n = Math.max(4, Math.min(6, Math.round(S.lobes / 3.2))), per = Math.max(2, Math.round(S.lobes * .92 / n));
+    const crotch = .60 + rnd() * .10, at = t => [lean * t * t, -S.h * t], turn = (rnd() - .5) * .30, order = Array.from({ length: n }, (_, i) => i), missing = rnd() < .5 ? -1 : 1;      // missing: the side the wind has been harder on
+    for (const i of order) {
+      const u = n === 1 ? 0 : i / (n - 1) * 2 - 1, th = u * 1.50 + turn + (rnd() - .5) * .34, z = (i % 2 ? .46 : -.40) * (1 - Math.abs(u) * .55) + (rnd() - .5) * .16, long = (.94 + (rnd() - .5) * .34 * wild) * (u * missing > .3 ? .84 : 1), X = cx + Math.sin(th) * S.r * .70 * long, Y = cy + big * .16 - Math.cos(th) * big * (z > 0 ? .34 : .66) * long;
+      const t = crotch - .05 + (1 - Math.abs(u)) * .10 + rnd() * .05, from = at(t), w = S.trunk * (.70 - Math.abs(u) * .14), mid = [from[0] + (X - from[0]) * (.30 + Math.abs(u) * .22), from[1] + (Y - from[1]) * (.62 - Math.abs(u) * .24)];
+      limbs.push({ from, mid, to: [X, Y], w, z: z > 0 ? 1 : -1 });
+      for (let k = 0; k < per; k++) {
+        const a = k * 2.39996 + rnd() * 1.1 + i, q = k ? .17 + rnd() * .13 : 0, r = S.r * (k ? .205 + rnd() * .10 : .295 + rnd() * .055), lx = X + Math.cos(a) * q * S.r * 1.28, ly = Y + Math.sin(a) * q * S.r * .92 * Math.min(1.15, S.squash + .2);
+        lobes.push({ x: lx, y: ly, z: z * S.r * .8 + (k ? (rnd() - .35) * S.r * .22 : 0), r, ry: r * .80 });
+        if (k && k < 3) { const b0 = .52 + rnd() * .26, bx = (1 - b0) * (1 - b0) * from[0] + 2 * b0 * (1 - b0) * mid[0] + b0 * b0 * X, by = (1 - b0) * (1 - b0) * from[1] + 2 * b0 * (1 - b0) * mid[1] + b0 * b0 * Y; limbs.push({ from: [bx, by], mid: [(bx + lx) / 2 + (rnd() - .5) * 6, (by + ly) / 2 - 3], to: [lx, ly], w: w * .44, z: z > 0 ? 1 : -1 }); }
+      }
+    }
+    // a little shade behind the middle, high up, so that the crown holds together without closing its underside
+    lobes.push({ x: cx, y: cy - big * .16, z: -S.r * .55, r: S.r * .27, ry: S.r * .22 });
+    lobes.sort((p, q) => p.z - q.z || q.y - p.y); limbs.sort((p, q) => p.z - q.z); return { lean, lobes, limbs, cy, fork: crotch + .17 };
+  }
   function skeleton(S, rnd) {
+    if (!S.white && !S.bush) return boughs(S, rnd);
     const lean = (rnd() - .5) * (S.bush ? 0 : S.white ? .12 : .34) * S.h, lobes = [], limbs = [], n = S.lobes, big = S.r * S.squash;
     // The crown is an uneven envelope that starts below the fork; lobes sit under its skin, so limbs show where it opens at the bottom.
     const cy = S.bush ? -big * .62 : S.white ? -S.h * .74 : -S.h - big * .52, cx = lean * 1.35, notch = rnd() * TAU, bias = (rnd() - .5) * .26;
@@ -64,7 +84,8 @@
 
   function drawTrunk(g, S, K, rnd) {
     const w = S.trunk, H = S.h, lean = K.lean, B = S.bark, flare = S.flare || (S.white ? 1.35 : 1.75);
-    const side = (s, k) => { const t = k / 12, y = -t * H * 1.02, bend = lean * t * t + Math.sin(t * 5 + H) * w * .10; const ww = w * (S.white ? .20 + .80 * (1 - t) : .74 + .26 * (1 - t)) * (1 + (flare - 1) * Math.pow(1 - t, 7)) * .5 * (1 + (rnd() - .5) * .10); return [bend + s * ww, y]; };
+    const T = K.fork || 1.02;      // (a broad tree's trunk ends in its forks: it narrows away between the boughs)
+    const side = (s, k) => { const t = k / 12, y = -t * H * T, bend = lean * (K.fork ? t * T : t) ** 2 + Math.sin(t * 5 + H) * w * .10; const ww = w * (K.fork && t > .70 ? 1 - Math.pow((t - .70) / .30, 1.4) * .86 : 1) * (S.white ? .20 + .80 * (1 - t) : .74 + .26 * (1 - t)) * (1 + (flare - 1) * Math.pow(1 - t, 7)) * .5 * (1 + (rnd() - .5) * .10); return [bend + s * ww, y]; };
     const L = [], R = []; for (let k = 0; k <= 12; k++) { L.push(side(-1, k)); R.push(side(1, k)); }
     for (const l of K.limbs) limb(g, l, B, l.z < 0 ? 0 : 1);
     const toes = [[-.92, 2.5], [-.55, 6.5], [-.2, 3.4], [.16, 8], [.52, 4], [.95, 5.5]].map(([a, b]) => [a * w * flare * .58, b * Math.min(1, w / 13) * (.8 + rnd() * .5)]);
@@ -83,6 +104,7 @@
         g.strokeStyle = rnd() < .5 ? (lit ? B[3] : B[1]) : B[0]; g.globalAlpha = .55; g.lineWidth = .9 + rnd() * .9; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (rnd() - .5) * 4, y - len * .5, x + (rnd() - .5) * 3, y - len); g.stroke();
       } g.globalAlpha = 1;
     }
+    if (K.fork) { g.restore(); g.save(); g.globalCompositeOperation = 'source-atop'; const q = g.createLinearGradient(0, K.cy + S.r * S.squash * .10, 0, -H * T * .62); q.addColorStop(0, 'rgba(16,26,24,.74)'); q.addColorStop(.55, 'rgba(16,26,24,.42)'); q.addColorStop(1, 'rgba(16,26,24,0)'); g.fillStyle = q; g.fillRect(-S.r * 2, -H * 1.1 - S.r * 2, S.r * 4, H * 1.1 + S.r * 2); g.restore(); return; }      // boughs lie in the crown's shade
     // The crown's own shade on the upper trunk.
     const sh = g.createLinearGradient(0, -H * 1.02, 0, S.white ? -H * .30 : -H * .30); sh.addColorStop(0, 'rgba(18,28,24,.62)'); sh.addColorStop(1, 'rgba(18,28,24,0)'); g.fillStyle = sh; g.fillRect(-w * 4, -H * 1.1, w * 8, H * .7);
     g.restore();
