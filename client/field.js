@@ -922,7 +922,7 @@
   function* landSteps(g, G, ch) {
     const mine = i => !map.floor || map.floor[i] || map.edge[i] === 99 && !(map.nbFloor?.[i] && ctxs.has(map.nbFloor[i] - 1)), tile = (q, px, py, e) => { q.moveTo(px, py - e); q.lineTo(px + TW / 2 + e * 2, py + TH / 2); q.lineTo(px, py + TH + e); q.lineTo(px - TW / 2 - e * 2, py + TH / 2); q.closePath(); };
     const cells = []; let all = true; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) { const i = y * MAP + x, own = !!mine(i); cells.push([x, y, i, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, own]); if (!own) all = false; }
-    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; const yards = [hub, ...(zdef.theme === 'ember' || zdef.theme === 'moonspore' || Landscape.of(zdef.theme)?.camps ? zdef.camps || [] : [])].filter(Boolean); ch.plain = all && !yards.some(h => cells.some(([x, y]) => x + 1 >= h.x0 && x <= h.x1 && y + 1 >= h.y0 && y <= h.y1));      // yards: the settlements that stand on laid stone
+    const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; const yards = [hub, ...(zdef.theme === 'ember' || zdef.theme === 'moonspore' || Landscape.of(zdef.theme)?.camps ? zdef.camps || [] : [])].filter(Boolean); ch.plain = all && landscaped() && !Landscape.land(zdef.theme).planks && !objects.some(o => (o.kind === 'ew_lava' || o.kind === 'lava') && o.x > G.x0 - (o.r || 1) - 3 && o.x < G.x0 + CH + (o.r || 1) + 3 && o.y > G.y0 - (o.r || 1) - 3 && o.y < G.y0 + CH + (o.r || 1) + 3) && !yards.some(h => cells.some(([x, y]) => x + 1 >= h.x0 && x <= h.x1 && y + 1 >= h.y0 && y <= h.y1));      // plain: can be shown before its last details are in, because nothing large is still missing (lava, laid stone, the zone's own floor). yards: the settlements that stand on laid stone
     let E = null, fringe = null; if (cells.some(c => c[5])) {
       g.save(); if (!all) { g.beginPath(); for (const c of cells) if (c[5]) tile(g, c[3], c[4], .8); g.clip(); }
       yield* Landscape.steps(g, G, E = { map, MAP, CH, TW, TH, cls: zdef.theme === 'yearwheel' ? seasonClass : null, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, still: stillWater() ? (q, S, from, part, l, r) => Water.still(q, S, G.ox, G.oy, G.w, G.h, TW, TH, MAP, chunkScale, from, part, l, r) : null, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), mix: landscaped() ? .28 : 1, shade: landscaped() ? shadeInto : null, paved: (x, y) => { if (zdef.theme === 'city') return false; const c = (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city; return !!c && stoneIn(c, x, y); } }); g.restore();
@@ -2101,7 +2101,8 @@
     const carry = seamShift ? { slimes: slimes.slice(), players: [...remotePlayers.values()], gs: [...ghostSlimes.values()], gp: [...ghostPlayers.values()] } : null;
     // The minimap markers that only the hero's own zone has (quest guidance, far enemy dots, travel sparks) fade out with the zone left and in with the zone entered.
     const fadeOut = seamShift ? { zone, shift: seamShift.slice(), quests: (window.Quests?.mapMarkers(zone) || []).map(q => ({ ...q })), far: farDots.slice(), sparks: (ZONES[zone]?.npcs || []).filter(n => n.travelStop).map(n => ({ x: n.x, y: n.y })) } : null;
-    if (moved) { setZone(own.zone || 0); arrival = { frames: 0, shown: false, done: 0, spent: 0, from: performance.now() }; for (const n of zdef.npcs || []) if (Math.hypot(n.x - own.x, n.y - own.y) < 22) window.NpcArt?.readyFor?.([n]); }      // the faces of the place are fetched while its ground is painted
+    const leapt = !moved && !initial && hero && Math.hypot(own.x - hero.nx, own.y - hero.ny) > 18;      // set down far off in the same zone (Spark Travel): its ground is as new as another zone's
+    if (moved) setZone(own.zone || 0); if (leapt) dropJobs(); if (moved || leapt) { arrival = { frames: 0, shown: false, done: 0, spent: 0, from: performance.now() }; for (const n of zdef.npcs || []) if (Math.hypot(n.x - own.x, n.y - own.y) < 22) window.NpcArt?.readyFor?.([n]); }      // the faces of the place are fetched while its ground is painted
     if (fadeOut) miniFade = { ...fadeOut, start: performance.now() };
     if (seamShift) {
       const [cxs, cys] = seamShift, mv = a => { a.x += cxs; a.y += cys; if (Number.isFinite(a.nx)) { a.nx += cxs; a.ny += cys; } return a; };
@@ -5317,7 +5318,7 @@
     if (painted()) for (const [cx, cy] of visibleChunks()) {
       const at = cy * 100 + cx, k = zone + '|' + at; if (chunks.has(at)) continue; const G = chunkGeom(cx, cy), [sx, sy] = camS(); if (G.ox > sx + VW / 2 || G.oy > sy + VH / 2 || G.ox + G.w < sx - VW / 2 || G.oy + G.h < sy - VH / 2) continue; let job = making.get(k); if (!job) making.set(k, job = { ...landJob(cx, cy), at: [cx, cy] });
       for (let q; !(q = job.it.next()).done;) { if (slow && q.value === 'base' && job.ch.plain) { job.ch.partial = true; break; } if (late()) return false; }
-      if (!job.ch.partial) making.delete(k); chunks.set(at, job.ch); press(job.ch.c); if (late()) return false;
+      if (!job.ch.partial) making.delete(k); while (chunks.size >= chunkCacheLimit) { const old = chunks.keys().next().value; freeChunk(chunks.get(old)); chunks.delete(old); } chunks.set(at, job.ch); press(job.ch.c); if (late()) return false;
     }
     const set = spriteSet(); for (const o of objects) {
       const [sx, sy] = w2s(o.x, o.y); if (sx < -160 || sy < -40 || sx > VW + 160 || sy > VH + 260) continue; const p = plantOf(o, set), w = p ? null : growthOf(o, set);
