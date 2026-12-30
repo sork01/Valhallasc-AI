@@ -9,7 +9,7 @@
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
   const mix = (a, b, v) => `rgb(${a.map((c, i) => Math.round(lerp(c, b[i], v))).join(',')})`;
   const L = { cloud: [], blur: [], kelp: [], far: [], isle: [] }; let job = null, done = false;
-  function* paint(w, h, f) { const [c, g] = canvas(w, h), im = g.createImageData(w, h), d = im.data, o = [0, 0, 0, 0]; for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) { f(x, y, o); const i = (y * w + x) * 4; d[i] = o[0]; d[i + 1] = o[1]; d[i + 2] = o[2]; d[i + 3] = o[3] * 255; } if (y % 8 === 7) yield; } g.putImageData(im, 0, 0); return c; }
+  function* paint(w, h, f) { const [c, g] = canvas(w, h), im = g.createImageData(w, h), d = im.data, o = [0, 0, 0, 0]; for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) { f(x, y, o); const i = (y * w + x) * 4; d[i] = o[0]; d[i + 1] = o[1]; d[i + 2] = o[2]; d[i + 3] = o[3] * 255; } if (y % 8 === 7) yield; } g.putImageData(im, 0, 0), window.giveBack?.(im); return c; }
   const heap = (x, y, O = 5) => { let v = 0, a = .5, X = x + (N(x * .8 + 20, y * .8) - .5) * 1.1, Y = y + (N(x * .8, y * .8 + 50) - .5) * .8; for (let o = 0; o < O; o++) { const n = N(X, Y); v += a * (o ? 1 - Math.abs(n * 2 - 1) * .9 : n * 1.1); X = X * 2.07 + 17.3; Y = Y * 2.07 + 9.1; a *= .48; } return v; };      // round heads of cloud
   const ridge = (x, y) => { const q = N(x * .7 + 9, y * .7) * 2.2, a = 1 - Math.abs(N(x + q, y - q) * 2 - 1), b = 1 - Math.abs(N(x * 1.9 - q, y * 1.9 + 31) * 2 - 1); return Math.pow(a, 7) * .75 + Math.pow(b, 8) * .45; };      // the net of light that waves draw
 

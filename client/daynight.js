@@ -40,30 +40,16 @@
     const el = document.getElementById('world-clock');
     if (el) { el.textContent = label; const title = `World time · ${phase(h)}${isOutdoor(zone) ? '' : ' · indoor light'} · one day every 20 minutes`; el.title = window.Locale?.translate(title) || title; }
   }
-  // Emitter [dx, dy] from each object's ground origin (sx, sy) to its flame, bulb, or lit facade.
+  // Emitter [dx, dy] from each object's ground origin (sx, sy) to its flame, bulb or crystal, measured on the lamps' pictures, and the colour of
+  // its light where that is not firelight.
   const LIGHT_ANCHORS = {
-    lamp: [0, -120],
-    astrolamp: [0, -123],
-    glasslamp: [0, -143],
-    pearllamp: [0, -78],
-    sporelamp: [0, -94],
-    stormlamp: [0, -98],
-    leaf_lantern: [0, -106],
-    frostwake_lantern: [0, -146],
-    year_lantern: [0, -194],
-    ew_lantern: [19, -127],
-    confetti_lantern: [0, -134],
-    brazier: [0, -68],
-    torch: [0, -88],
-    campfire: [0, -24],
-    lamphouse: [0, -164],
-    house: [0, -52],
-    aetherhouse: [0, -34],
-    astralhouse: [0, -18],
-    nacrehouse: [0, -36],
-    nacreinn: [0, -24],
-    meadow_cottage: [0, -16],
-    meadow_mill: [0, -24],
+    cairn_signal: [0, -286, 255, 196, 110], frostwake_signal: [0, -224, 130, 240, 232],
+    lamp: [0, -122], brazier: [0, -60], torch: [0, -88], campfire: [0, -26], pearllamp: [0, -77, 150, 215, 230], cathedrallamp: [0, -90, 140, 235, 215], astrolamp: [0, -145, 130, 210, 255],
+    sporelamp: [0, -82, 130, 240, 150], glasslamp: [0, -158, 255, 230, 160], stormlamp: [0, -115, 130, 215, 245], confetti_lantern: [0, -117, 240, 180, 225], leaf_lantern: [0, -106, 236, 226, 130], heart_lamp: [0, -85, 255, 206, 110],
+    frostwake_hearth: [0, -46], frostwake_lantern: [18, -128, 130, 226, 222], year_lantern: [0, -185, 255, 200, 226], eye_lamp: [0, -98, 110, 230, 230], elder_lantern: [0, -95, 200, 240, 130], pavilion_lantern: [0, -95, 255, 170, 205],
+    rain_brazier: [0, -106, 110, 235, 205], seed_lamp: [0, -98, 255, 216, 110], astro_lamp: [0, -102, 130, 215, 255], bloom_lamp: [0, -97, 255, 176, 215], solar_brazier: [0, -100], solar_forge: [0, -115], pith_forge: [18, -200],
+    amber_lantern: [0, -75, 255, 206, 110], solstice_lantern: [0, -95, 170, 215, 255], norn_lamp: [18, -92, 255, 184, 80], span_brazier: [0, -86, 120, 200, 255], keel_lamp: [22, -90, 120, 240, 225], null_lamp: [34, -112, 110, 225, 245],
+    ew_lantern: [30, -112, 255, 144, 74], cf_lantern: [0, -98, 110, 235, 235], lamphouse: [0, -164, 190, 235, 160], aetherhouse: [0, -34], astralhouse: [0, -18], nacrehouse: [0, -36], nacreinn: [0, -24],
   };
   function lightAnchor(light) {
     const k = light?.kind;
@@ -86,7 +72,10 @@
     g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
     return glow;
   }
+  const HOMES = /house$|^chapel$|cottage|lodge|_mill$|watchhall/, hollow = [];
+  function hole() { if (hollow[0]) return hollow[0]; const c = document.createElement('canvas'); c.width = c.height = 128; const q = c.getContext('2d'), G = q.createRadialGradient(64, 64, 4, 64, 64, 64); G.addColorStop(0, 'rgba(0,0,0,1)'); G.addColorStop(.5, 'rgba(0,0,0,.52)'); G.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = G; q.fillRect(0, 0, 128, 128); return hollow[0] = c; }
   function draw(g, width, height, lights, project, focus) {
+    const homes = (window.City?.glowing || []).splice(0);
     if (!clock.synced || outdoorBlend < .002) return;
     const h = hour(), n = night(h), w = warm(h), amount = window.Prefs?.night ?? 1;
     // Near a border you can cross, the neighbour's light and glow mix in by the same weight as the ground (.5 at the line), so the
@@ -99,14 +88,15 @@
     const visibleLights = [];
     if (!lowGfx && n > .01 && lights?.length) {
       for (const light of lights) {
-        const [ax, ay] = lightAnchor(light);
+        if (HOMES.test(light.kind)) continue;      // a house is lit through its windows
+        const [ax, ay, r, gr, bl] = lightAnchor(light);
         const [bx, by] = project(light.x, light.y);
         const lx = bx + ax, ly = by + ay;
         const greatBeacon = light.kind === 'beacon' && light.great;
         const cutRadius = greatBeacon ? 320 : 120;
         const glowRadius = greatBeacon ? 240 : 64;
         if (lx > -cutRadius - 20 && lx < width + cutRadius + 20 && ly > -cutRadius - 20 && ly < height + cutRadius + 20) {
-          visibleLights.push({ x: lx, y: ly, cutRadius, glowRadius });
+          visibleLights.push({ hue: r === undefined ? null : [r, gr, bl], x: lx, y: ly, cutRadius, glowRadius, gx: bx, gy: by, pool: greatBeacon ? 380 : light.kind.includes('campfire') ? 210 : 170 });
           if (visibleLights.length >= 32) break;
         }
       }
@@ -138,7 +128,7 @@
       vig.addColorStop(0, `rgba(${darkColor},0)`);
       vig.addColorStop(1, `rgba(${darkColor},${(.24 * nightDepth).toFixed(4)})`);
       v.fillStyle = vig; v.fillRect(0, 0, vw, vh);
-      if (visibleLights.length || focus?.hero || focus?.target) {
+      if (visibleLights.length || homes.length || focus?.hero || focus?.target) {
         v.globalCompositeOperation = 'destination-out';
         const cut = (sx, sy, r, peak) => {
           const cx = sx * .5, cy = sy * .5, cr = r * .5;
@@ -149,7 +139,10 @@
           v.fillStyle = gr; v.beginPath(); v.arc(cx, cy, cr, 0, Math.PI * 2); v.fill();
         };
         const lightCut = .92 * Math.min(1, n * 1.15);
-        for (const { x, y, cutRadius } of visibleLights) cut(x, y, cutRadius, lightCut);
+        const open = (x, y, rx, ry, a) => { v.globalAlpha = a; v.drawImage(hole(), (x - rx) * .5, (y - ry) * .5, rx, ry); };
+        for (const { x, y, cutRadius, gx, gy, pool } of visibleLights) { open(x, y, cutRadius, cutRadius, lightCut); open(gx, gy, pool, pool * .5, lightCut * .8); }      // round the flame, and the pool it throws on the ground
+        for (const h of homes) { open(h.x, h.y, 64, 64, lightCut * .9 * h.k); open(h.gx, h.gy, 92, 46, lightCut * .7 * h.k); }
+        v.globalAlpha = 1;
         if (focus?.hero) cut(focus.hero[0], focus.hero[1] - 34, 195, .36);
         if (focus?.target) cut(focus.target[0], focus.target[1] - 24, 95, .36);
       }
@@ -159,8 +152,8 @@
     const nightGlow = (theme, k) => {
       if (n <= .2 || k < .01) return;
       if (theme === 'frostwake') {
-        g.fillStyle = `rgba(99,245,204,${.1 * n * outdoorBlend * k})`;
-        g.beginPath(); g.ellipse(width * .53, height * .08, width * .42, height * .09, -.13, 0, Math.PI * 2); g.fill();
+        const q = Craft.puff([99, 245, 204]); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .13 * n * outdoorBlend * k;      // northern light on the snow: a glow without an edge
+        g.drawImage(q, width * .02, -height * .34, width * 1.05, height * .78); g.drawImage(q, width * .42, -height * .22, width * .62, height * .5); g.restore();
       } else if (theme === 'ember' || theme === 'emberwake') {
         const gr = g.createLinearGradient(0, height * .6, 0, height);
         gr.addColorStop(0, 'rgba(255,107,44,0)'); gr.addColorStop(1, `rgba(255,107,44,${.11 * n * outdoorBlend * k})`);
@@ -174,11 +167,13 @@
     if (sb) nightGlow(sb.theme, wN);
     // No sun or moon crosses the sky any more (they were hard to read); the time of day is the clock under the minimap.
     const glowAlpha = Math.max(0, n * outdoorBlend * (.58 + .27 * amount));
-    if (glowAlpha > .01 && visibleLights.length) {
+    if (glowAlpha > .01 && (visibleLights.length || homes.length)) {
       const sprite = glowSprite();
       g.globalCompositeOperation = 'lighter';
       g.globalAlpha = glowAlpha;
-      for (const { x, y, glowRadius: r } of visibleLights) g.drawImage(sprite, x - r, y - r, 2 * r, 2 * r);
+      for (const { x, y, glowRadius: r, gx, gy, pool, hue } of visibleLights) { const q = hue ? Craft.puff(hue) : sprite, k = hue ? .62 : 1; g.globalAlpha = glowAlpha * k; g.drawImage(q, x - r, y - r, 2 * r, 2 * r); g.globalAlpha = glowAlpha * .60 * k; g.drawImage(q, gx - pool, gy - pool * .5, 2 * pool, pool); }
+      for (const h of homes) { g.globalAlpha = glowAlpha * .42 * h.k; g.drawImage(sprite, h.x - 44, h.y - 44, 88, 88); g.globalAlpha = glowAlpha * .48 * h.k; g.drawImage(sprite, h.gx - 92, h.gy - 46, 184, 92); }
+      g.globalAlpha = 1;
       g.globalCompositeOperation = 'source-over';
     }
     g.restore();

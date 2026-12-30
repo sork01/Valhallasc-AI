@@ -275,7 +275,7 @@
           const d = readDepth(depth, bx + x, by + y, width, height);
           z = new Uint16Array(width * height);
           for (let k = 0; k < z.length; k++) z[k] = d[k * 4] * 256 + d[k * 4 + 1];
-          try { d.buffer.transfer?.(0); } catch { /* an older browser frees it in its own time */ }
+          window.giveBack?.(d);
         }
         const key = `${clip}/${dir}/${i}`, frame = { x: box[0], y: box[1], w: box[2], h: box[3], pixels, z };
         frames[key] = frame;

@@ -6,6 +6,7 @@
   const hash = n => { const s = sin(n * 127.1 + 311.7) * 43758.5453; return s - floor(s); }, N = (x, y) => Landscape.noise(x, y);
   const KINDS = {
     rime: { lit: [150, 164, 184], dark: [52, 64, 90], band: [104, 114, 138], ice: 1, low: .10, foot: [214, 228, 242], tall: 1 },
+    horn: { lit: [146, 166, 190], dark: [44, 60, 92], band: [92, 112, 146], ice: 1, low: .10, foot: [212, 228, 244], tall: 1.26, size: [2.9, 3.2, 3.6] },      // Frostwake's needles: smaller at the foot, steeper
     crag: { lit: [205, 150, 104], dark: [66, 40, 40], band: [136, 78, 62], ice: 0, low: 9, foot: [112, 84, 66], tall: .94 },
     cone: { lit: [116, 106, 112], dark: [30, 27, 36], band: [92, 62, 60], ice: 0, low: 9, foot: [74, 66, 68], tall: .86, crater: 1 },
   };
@@ -32,7 +33,7 @@
   function blur(A, nx, ny, r) { const B = new Float32Array(A.length), C = new Float32Array(A.length), n = 2 * r + 1; for (let j = 0; j < ny; j++) { let s = 0; for (let i = -r; i <= r; i++) s += A[j * nx + clamp(i, 0, nx - 1)]; for (let i = 0; i < nx; i++) { B[j * nx + i] = s / n; s += A[j * nx + min(nx - 1, i + r + 1)] - A[j * nx + max(0, i - r)]; } } for (let i = 0; i < nx; i++) { let s = 0; for (let j = -r; j <= r; j++) s += B[clamp(j, 0, ny - 1) * nx + i]; for (let j = 0; j < ny; j++) { C[j * nx + i] = s / n; s += B[min(ny - 1, j + r + 1) * nx + i] - B[max(0, j - r) * nx + i]; } } return C; }
   const LX = -.74, LY = .60, LZ = -.06;      // the sun: high on the left, so shade falls to the right
   function picture(kind, v, W, D, tall, q) {      // W, D: half width and half depth of the foot in pixels; tall: height in pixels; q: pixels per pixel
-    const K = KINDS[kind], seed = { rime: 11, crag: 43, cone: 71 }[kind] + v * 17, nx = 300, ny = 220, raw = field(K, v, seed, nx, ny), calm = blur(raw, nx, ny, 1), H = raw.map((h, i) => h * .25 + calm[i] * .75), soft = blur(H, nx, ny, 5), wide = blur(H, nx, ny, 16), up = tall / .866 / W, sun = new Float32Array(nx * ny);
+    const K = KINDS[kind], seed = { rime: 11, crag: 43, cone: 71, horn: 127 }[kind] + v * 17, nx = 300, ny = 220, raw = field(K, v, seed, nx, ny), calm = blur(raw, nx, ny, 1), H = raw.map((h, i) => h * .25 + calm[i] * .75), soft = blur(H, nx, ny, 5), wide = blur(H, nx, ny, 16), up = tall / .866 / W, sun = new Float32Array(nx * ny);
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * nx + i, x0 = i / (nx - 1) * 2 - 1, y0 = j / (ny - 1) * 2 - 1; let open = 1; for (let s = 1; s < 22; s++) { const d = s * .034 * (1 + s * .03), x = x0 + LX * d, y = y0 + LZ * d; if (x < -1) break; const over = at(H, nx, ny, x, y) - H[k] - LY / up * d; open = min(open, 1 - over * 16 / (1 + s * .12)); if (open <= 0) break; } sun[k] = clamp(open); }
     const w = Math.ceil((W + 24) * 2 * q), h = Math.ceil((tall * 1.10 + D + 30) * q), cx = w / 2, foot = h - (D + 14) * q, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), I = g.createImageData(w, h), P = I.data, rows = Math.ceil(D * 2 * q * 1.0), deep = new Float32Array(w * h).fill(9);
     let hot = null, fire = null; if (K.crater) {      // lava finds its way down from the lowest place of the rim
@@ -64,15 +65,17 @@
   }
   const SIZE = [4.6, 5.2, 6.1];
   function paint(g, kind, o, q = 1.5) {
-    const v = min(o?.v || 0, 2), size = SIZE[v], W = size * 62.2, D = size * 31.1, tall = size * 96 * KINDS[kind].tall, p = picture(kind, v, W, D, tall, q);
+    const v = min(o?.v || 0, 2), size = (KINDS[kind].size || SIZE)[v], W = size * 62.2, D = size * 31.1, tall = size * 96 * KINDS[kind].tall, p = picture(kind, v, W, D, tall, q);
     const G = g.createRadialGradient(0, 0, .3, 0, 0, 1); G.addColorStop(0, 'rgba(10,14,28,.42)'); G.addColorStop(.72, 'rgba(10,14,28,.30)'); G.addColorStop(1, 'rgba(10,14,28,0)'); g.save(); g.translate(W * .07, D * .08); g.scale(W * 1.02, D * 1.06); g.fillStyle = G; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore();
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(p.c, -p.x, -p.y, p.c.width / p.q, p.c.height / p.q);
     // rocks that came down, lying round the foot
-    const r = i => hash(i * 3.7 + v * 31 + kind.length * 7), L = []; for (let i = 0; i < 16; i++) { const a = r(i) * 6.2832, k = .93 + r(i + 40) * .10; L.push([cos(a) * W * k, sin(a) * D * k, [11, 16, 22, 30, 14][floor(r(i + 80) * 5)], i]); } for (const [x, y, z, i] of L.sort((a, b) => a[1] - b[1])) if (y > -D * .35) Flora.drawStone(g, z, i % 6, x, y, false, kind === 'rime' ? Scenery.THEMED.frost.rock[2] : 'ash');
+    const r = i => hash(i * 3.7 + v * 31 + kind.length * 7), L = []; let n = 0;      // they lie where a gully let them out: a few fans, big ones furthest down, and long stretches with none
+    for (let f = 0; f < 5; f++) { const a = .15 + (f + r(f + 200) * .8) / 5 * 2.9, m = 3 + floor(r(f + 210) * 6), far = r(f + 220); for (let j = 0; j < m; j++, n++) { const t = r(n), big = r(n + 40) ** 2, k = .90 + t * (.10 + far * .16) + big * .05, w = (r(n + 80) + r(n + 120) - 1) * (.10 + t * .16); L.push([cos(a + w) * W * k, sin(a + w) * D * k, 5 + big * (18 + far * 12) + r(n + 160) * 4, n]); } }
+    for (const [x, y, z, i] of L.sort((a, b) => a[1] - b[1])) if (y > -D * .35) Flora.drawStone(g, z, i % 6, x, y, false, KINDS[kind].ice ? Scenery.THEMED.frost.rock[2] : 'ash');
     return p;
   }
   // { file name: picture } of all nine, and the fire of the volcanoes by itself (black, laid over the night)
-  window.bakePeaks = async () => { const out = {}, blob = c => new Promise(r => c.toBlob(b => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(b); }, 'image/webp', .86)), q = 1.5, W = 840, H = 780, X = 420, Y = 560;
-    for (const kind in KINDS) for (let v = 0; v < 3; v++) { const c = document.createElement('canvas'); c.width = W * q; c.height = H * q; const g = c.getContext('2d'); g.scale(q, q); g.translate(X, Y); const p = paint(g, kind, { v }, q); out[kind + v] = await blob(c); if (p.hot) { const f = document.createElement('canvas'); f.width = W / 2; f.height = H / 2; const t = f.getContext('2d'); t.scale(.5, .5); t.translate(X, Y); t.drawImage(p.glow, -p.x, -p.y, p.c.width / p.q, p.c.height / p.q); t.globalCompositeOperation = 'lighter'; t.drawImage(p.hot, -p.x, -p.y, p.c.width / p.q, p.c.height / p.q); out[kind + v + '_fire'] = await blob(f); } } return JSON.stringify(out); };
+  window.bakePeaks = async only => { const out = {}, blob = c => new Promise(r => c.toBlob(b => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(b); }, 'image/webp', .86)), q = 1.5, W = 840, H = 780, X = 420, Y = 560;
+    for (const kind in KINDS) if (!only || kind === only) for (let v = 0; v < 3; v++) { const c = document.createElement('canvas'); c.width = W * q; c.height = H * q; const g = c.getContext('2d'); g.scale(q, q); g.translate(X, Y); const p = paint(g, kind, { v }, q); out[kind + v] = await blob(c); if (p.hot) { const f = document.createElement('canvas'); f.width = W / 2; f.height = H / 2; const t = f.getContext('2d'); t.scale(.5, .5); t.translate(X, Y); t.drawImage(p.glow, -p.x, -p.y, p.c.width / p.q, p.c.height / p.q); t.globalCompositeOperation = 'lighter'; t.drawImage(p.hot, -p.x, -p.y, p.c.width / p.q, p.c.height / p.q); out[kind + v + '_fire'] = await blob(f); } } return JSON.stringify(out); };
   window.PeakPainter = { paint };
 })();

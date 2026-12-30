@@ -8,7 +8,15 @@
   const SUNX = .34, SUNY = .15;                              // where a point at height h throws its shadow: h * (SUNX, SUNY)
   const rngf = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const fine = () => window.Water?.software ? Math.min(SCALE, Math.max(1.1, (window.devicePixelRatio || 1) * 1.1)) : SCALE;      // a machine without a graphics chip gets pictures the size it shows them
-  const canvas = (w, h, k = fine()) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * k)); c.height = Math.max(1, Math.ceil(h * k)); const g = c.getContext('2d'); g.scale(k, k); return [c, g]; };
+  // An emptied picture still costs the browser some 50 kB until it gets round to clearing it, and a jump across the world empties hundreds: they are used again instead.
+  const spare = [], free = c => { if (!c || c.spare) return; c.width = c.height = 1; if (spare.length < 120) { c.spare = true; spare.push(c); } }, sheet = () => { const c = spare.pop(); if (!c) return document.createElement('canvas'); c.spare = false; return c; };
+  // The browser keeps every stroke that made a picture for as long as the picture lives: some 600 kB for a piece of ground. A finished picture is
+  // therefore copied once, onto itself: the same pixels, and one stroke.
+  const press = document.createElement('canvas'), settle = c => {
+    if (!c || c.width < 24 || c.height < 24) return c; const g = c.getContext('2d'), T = g.getTransform(), w = c.width, h = c.height, q = press.getContext('2d'); press.width = w; press.height = h; q.drawImage(c, 0, 0);
+    c.width = c.height = 1; c.width = w; c.height = h; g.drawImage(press, 0, 0); g.setTransform(T); press.width = press.height = 1; return c;
+  };
+  const canvas = (w, h, k = fine()) => { const c = sheet(); c.width = Math.max(1, Math.ceil(w * k)); c.height = Math.max(1, Math.ceil(h * k)); const g = c.getContext('2d'); g.scale(k, k); return [c, g]; };
 
   // Palettes run from the deepest shade to the sunlit tip; the hue turns from blue-green to yellow on the way.
   const SPECIES = {
@@ -140,11 +148,11 @@
     }
   }
 
-  const GRASS = ['#35592e', '#466f34', '#5a863b', '#719c43'];
+  const DRY = ['#3d3424', '#5a4c30', '#76643c', '#8f7c4a'], GRASS = ['#35592e', '#466f34', '#5a863b', '#719c43'];
   function blades(g, x, y, n, spread, h, rnd, cols = GRASS) {
     for (let k = 0; k < cols.length; k++) { g.fillStyle = cols[k]; g.beginPath(); for (let i = k; i < n; i += cols.length) { const a = (rnd() - .5) * 2, bx = x + a * spread, hh = h * (.55 + rnd() * .6) * (1 - Math.abs(a) * .35), lean = a * h * .35 + (rnd() - .4) * h * .3, w = .9 + rnd() * .7; g.moveTo(bx - w, y); g.quadraticCurveTo(bx - w * .4 + lean * .25, y - hh * .6, bx + lean, y - hh); g.quadraticCurveTo(bx + w * .9 + lean * .3, y - hh * .5, bx + w, y); } g.fill(); }
   }
-  function footGrass(g, w, rnd) { for (let i = 0; i < 6; i++) { const x = (rnd() - .5) * 2.1 * w; blades(g, x, 4 + (1 - Math.min(1, Math.abs(x) / w)) * 5, 5 + rnd() * 5 | 0, 3.5, 5 + rnd() * 6, rnd); } }
+  function footGrass(g, w, rnd, cols) { for (let i = 0; i < 6; i++) { const x = (rnd() - .5) * 2.1 * w; blades(g, x, 4 + (1 - Math.min(1, Math.abs(x) / w)) * 5, 5 + rnd() * 5 | 0, 3.5, 5 + rnd() * 6, rnd, cols); } }
 
   // ---------- small things that bend as one: flowers, reeds ----------
   const PETALS = [['#fdfaf0', '#dcd8cc', '#edc04a'], ['#f7d548', '#d9a52c', '#b9791f'], ['#93a9ec', '#6079c6', '#f2e6a0'], ['#ec9cc2', '#c1688f', '#f8dfe8'], ['#d6433c', '#9e2c2c', '#33241f']];
@@ -183,9 +191,9 @@
     for (let i = 0; i < W * 7; i++) { const x = (rnd() - .5) * W * 2.4, y = -H + rnd() * (H + W * .4), q = .5 + rnd() * W * .055; g.fillStyle = rnd() < .5 ? 'rgba(30,34,38,.16)' : 'rgba(255,252,236,.16)'; g.beginPath(); g.ellipse(x, y, q * 1.5, q, rnd() * 3, 0, TAU); g.fill(); }
     g.strokeStyle = 'rgba(30,32,36,.42)'; g.lineWidth = 1; for (let i = 0; i < 2; i++) { let x = (rnd() - .6) * W, y = -H * (.3 + rnd() * .5); g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 3; k++) { x += (rnd() - .3) * W * .3; y += rnd() * W * .26; g.lineTo(x, y); } g.stroke(); }
     const sh = g.createLinearGradient(0, -W * .15, 0, W * .4); sh.addColorStop(0, 'rgba(24,34,28,0)'); sh.addColorStop(1, 'rgba(24,34,28,.5)'); g.fillStyle = sh; g.fillRect(-W * 2, -W * .15, W * 4, W); g.restore();
-    p = { c, x: -w / 2, y: -(h - W * .62), w, h, W, H, stay }; stones.set(key, p);
-    const [c2, g2] = canvas(w, h); g2.drawImage(c, 0, 0, w, h); g2.translate(w / 2, h - W * .62); if (v % 4 < 2) { g2.globalCompositeOperation = 'source-atop'; const m0 = (rnd() - .5) * .5; for (let i = 0; i < W * (v % 4 ? .9 : 1.9); i++) { const a = rnd(), x = W * (m0 - .60 + a * .9), y = -H * (.58 + rnd() * .36) + Math.abs(a - .45) * H * .35; g2.fillStyle = ['#5d7a3c', '#7b9a49', '#9ab85c'][rnd() * 3 | 0]; g2.beginPath(); g2.ellipse(x, y, 1.2 + rnd() * W * .055, 1 + rnd() * W * .03, 0, 0, TAU); g2.fill(); } g2.globalCompositeOperation = 'source-over'; }      // moss only where it is green around
-    for (let i = 0; i < 4 + W / 12; i++) { const x = (rnd() - .5) * W * 1.9; blades(g2, x, W * .42 - Math.abs(x) * .16, 6 + rnd() * 4 | 0, 4.5, 6 + W * .10 + rnd() * 4, rnd); } p.turf = c2; return p;
+    p = { c, x: -w / 2, y: -(h - W * .62), w, h, W, H, stay }; stones.set(key, p); settle(c);
+    let turf = null; Object.defineProperty(p, 'turf', { get: () => turf || (turf = mossed()) }); const mossed = () => { const [c2, g2] = canvas(w, h); g2.drawImage(c, 0, 0, w, h); g2.translate(w / 2, h - W * .62); if (v % 4 < 2) { g2.globalCompositeOperation = 'source-atop'; const m0 = (rnd() - .5) * .5; for (let i = 0; i < W * (v % 4 ? .9 : 1.9); i++) { const a = rnd(), x = W * (m0 - .60 + a * .9), y = -H * (.58 + rnd() * .36) + Math.abs(a - .45) * H * .35; g2.fillStyle = ['#5d7a3c', '#7b9a49', '#9ab85c'][rnd() * 3 | 0]; g2.beginPath(); g2.ellipse(x, y, 1.2 + rnd() * W * .055, 1 + rnd() * W * .03, 0, 0, TAU); g2.fill(); } g2.globalCompositeOperation = 'source-over'; }      // moss only where it is green around
+    for (let i = 0; i < 4 + W / 12; i++) { const x = (rnd() - .5) * W * 1.9; blades(g2, x, W * .42 - Math.abs(x) * .16, 6 + rnd() * 4 | 0, 4.5, 6 + W * .10 + rnd() * 4, rnd); } return settle(c2); }; return p;
   }
   function drawStone(g, size, v, sx, sy, turf, ash) { const p = stone(size, v, ash); g.drawImage(turf ? p.turf : p.c, sx + p.x, sy + p.y, p.w, p.h); }
 
@@ -194,10 +202,10 @@
   function trim(p) {
     const Z = 4, W = p.c.width, H = p.c.height, a = Math.ceil(W / Z), b = Math.ceil(H / Z); if (!eye) eye = document.createElement('canvas').getContext('2d', { willReadFrequently: true });      // looked at through a small copy
     if (eye.canvas.width < a || eye.canvas.height < b) { eye.canvas.width = Math.max(a, eye.canvas.width); eye.canvas.height = Math.max(b, eye.canvas.height); } else eye.clearRect(0, 0, a, b); eye.drawImage(p.c, 0, 0, W / Z, H / Z);
-    const D = new Uint32Array(eye.getImageData(0, 0, a, b).data.buffer); let x0 = a, y0 = b, x1 = -1, y1 = -1;
+    const seen = eye.getImageData(0, 0, a, b).data, D = new Uint32Array(seen.buffer); let x0 = a, y0 = b, x1 = -1, y1 = -1;
     for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) if (D[y * a + x] >>> 24) { if (y < y0) y0 = y; y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
-    if (x1 < 0) return p; x0 = Math.max(0, (x0 - 1) * Z); y0 = Math.max(0, (y0 - 1) * Z); x1 = Math.min(W, (x1 + 2) * Z) - 1; y1 = Math.min(H, (y1 + 2) * Z) - 1; const w = x1 - x0 + 1, h = y1 - y0 + 1; if (w * h > W * H * .94) return p;
-    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(p.c, -x0, -y0); const kx = p.w / W, ky = p.h / H; p.c.width = 1; return { ...p, c, x: p.x + x0 * kx, y: p.y + y0 * ky, w: w * kx, h: h * ky };
+    window.Landscape?.gone(seen); if (x1 < 0) return p; x0 = Math.max(0, (x0 - 1) * Z); y0 = Math.max(0, (y0 - 1) * Z); x1 = Math.min(W, (x1 + 2) * Z) - 1; y1 = Math.min(H, (y1 + 2) * Z) - 1; const w = x1 - x0 + 1, h = y1 - y0 + 1; if (w * h > W * H * .94) { settle(p.c); return p; }
+    const c = sheet(); c.width = w; c.height = h; c.getContext('2d').drawImage(p.c, -x0, -y0); const kx = p.w / W, ky = p.h / H; free(p.c); return { ...p, c, x: p.x + x0 * kx, y: p.y + y0 * ky, w: w * kx, h: h * ky };
   }
   const seedOf = (species, v) => 9176 * (v + 1) + species.length * 517 + species.charCodeAt(1), formOf = (species, v) => { const b = SPECIES[species]; return b.forms ? { ...b, ...b.forms[v % b.forms.length] } : b; };
   const shades = new Map();
@@ -205,7 +213,7 @@
   function* build(species, v) {      // in steps, so that a slow machine can spread one tree over several frames
     const S = formOf(species, v), rnd = rngf(seedOf(species, v)), K = skeleton(S, rnd), parts = [], drop = S.weep ? 96 : 0, pad = 14;
     const reach = K.lobes.reduce((b, l) => [Math.min(b[0], l.x - l.r * 1.35 - pad), Math.min(b[1], l.y - l.ry * 1.4 - pad), Math.max(b[2], l.x + l.r * 1.35 + pad), Math.max(b[3], l.y + l.ry * 1.35 + pad + drop)], [-S.trunk * 2, -S.h, S.trunk * 2, 10]);
-    { const x = Math.floor(reach[0]), y = Math.floor(-S.h * 1.05 - S.r * 1.2), w = Math.ceil(reach[2]) - x, h = 14 - y, [c, g] = canvas(w, h); g.translate(-x, -y); if (S.bush) for (const l of K.limbs) limb(g, l, S.bark, 0); else drawTrunk(g, S, K, rnd); if (!S.bush && !S.bald) footGrass(g, S.trunk * 1.25, rnd); parts.push({ c, x, y, w, h, sway: 0, px: 0, py: 0, ph: 0 }); } yield;
+    { const x = Math.floor(reach[0]), y = Math.floor(-S.h * 1.05 - S.r * 1.2), w = Math.ceil(reach[2]) - x, h = 14 - y, [c, g] = canvas(w, h); g.translate(-x, -y); if (S.bush) for (const l of K.limbs) limb(g, l, S.bark, 0); else drawTrunk(g, S, K, rnd); if (!S.bush && !S.bald) footGrass(g, S.trunk * 1.25, rnd, S.dry ? DRY : undefined); parts.push({ c, x, y, w, h, sway: 0, px: 0, py: 0, ph: 0 }); } yield;
     const groups = S.bush ? 2 : S.white ? 5 : 4, order = S.white ? K.lobes.slice().sort((p, q) => p.y - q.y) : K.lobes, all = [];
     for (let i = 0; i < groups; i++) { const set = order.slice(Math.floor(order.length * i / groups), Math.floor(order.length * (i + 1) / groups)); if (set.length) all.push(set.sort((p, q) => p.z - q.z)); }
     if (S.white) all.sort((p, q) => p.reduce((t, l) => t + l.z, 0) / p.length - q.reduce((t, l) => t + l.z, 0) / q.length);
@@ -229,7 +237,7 @@
     for (const e of E) { g.beginPath(); g.ellipse(e.x, e.y, e.rx * .84, e.ry * .84, 0, 0, TAU); g.fill(); g.beginPath(); for (let i = 0; i < e.rx * 1.3; i++) { const a = rnd() * TAU, q = .78 + rnd() * .34; const x = e.x + Math.cos(a) * e.rx * q, y = e.y + Math.sin(a) * e.ry * q; g.moveTo(x + 5, y); g.ellipse(x, y, 2.6 + rnd() * 4, 1.6 + rnd() * 2.2, 0, 0, TAU); } g.fill(); }
     g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.60)';           // flecks of sun: they gather toward the edge, where the crown is thin
     for (let i = 0; i < S.r * (S.bush ? .15 : 1.5); i++) { const e = E[Math.floor(rnd() * E.length)], a = rnd() * TAU, q = .45 + Math.sqrt(rnd()) * .6, m = .5 + rnd() * rnd() * 2.2; g.beginPath(); g.ellipse(e.x + Math.cos(a) * e.rx * q, e.y + Math.sin(a) * e.ry * q, 2.2 * m, 1.2 * m, (rnd() - .5) * .8, 0, TAU); g.fill(); }
-    return { c, x: B[0], y: B[1], w, h };
+    return { c: settle(c), x: B[0], y: B[1], w, h };
   }
 
   // ---------- wear for flat-coloured things ----------
@@ -265,7 +273,7 @@
     while (queue.length) { const [s, v] = queue[0], k = s + v; if (!cache.has(k) && !finish(k, s, v, until)) return true; shade(s, v); if (whole) flat(cache.get(k)); queue.shift(); if (performance.now() > until) return queue.length > 0; }
     return false;
   }
-  function flat(p) { if (p.flat) return p.flat; const [x, y, X, Y] = p.box, w = X - x, top = Math.min(y, ...p.parts.map(q => q.y)), h = Y - top, [c, g] = canvas(w, h); g.translate(-x, -top); for (const q of p.parts) g.drawImage(q.c, q.x, q.y, q.w, q.h); p.flat = trim({ c, x, y: top, w, h }); if (window.Water?.software) { for (const q of p.parts) q.c.width = 1; p.parts = []; } return p.flat; }      // (without a graphics chip only the whole picture is ever used)
+  function flat(p) { if (p.flat) return p.flat; const [x, y, X, Y] = p.box, w = X - x, top = Math.min(y, ...p.parts.map(q => q.y)), h = Y - top, [c, g] = canvas(w, h); g.translate(-x, -top); for (const q of p.parts) g.drawImage(q.c, q.x, q.y, q.w, q.h); p.flat = trim({ c, x, y: top, w, h }); if (window.Water?.software) { for (const q of p.parts) free(q.c); p.parts = []; } return p.flat; }      // (without a graphics chip only the whole picture is ever used)
   const wind = (x, y, t) => {          // a gust front crosses the land from the north-west; between gusts the air only breathes
     const s = x * .115 + y * .075 - t * .62, gust = Math.max(0, Math.sin(s) * .6 + Math.sin(s * .43 + 1.7) * .5 + Math.sin(y * .05 - t * .13) * .3);
     return .22 + gust * gust * 1.05;
@@ -286,6 +294,6 @@
     if (size !== 1) g.restore();
   }
   function sweep() { stay++;            // called on a zone change: plants the last two zones have not drawn go
-    for (const [k, p] of cache) if (p.stay < stay - 1) { for (const q of p.parts) q.c.width = 1; if (p.flat) p.flat.c.width = 1; cache.delete(k); } for (const [k, p] of stones) if (p.stay < stay - 1) { p.c.width = 1; stones.delete(k); } }
-  window.Flora = { trim, work, weather, sprig, isBush: s => !!SPECIES[s]?.bush, warm, drawSprig, stone, drawStone, SPECIES, VARIANTS, plant, shade, flat, draw, wind, sweep, SUNX, SUNY, rngf, canvas, leafAt, get info() { let px = 0; for (const p of cache.values()) for (const q of p.parts) px += q.c.width * q.c.height; return { plants: cache.size, mb: Math.round(px * 4 / 1048576) }; } };
+    for (const [k, p] of cache) if (p.stay < stay - 1) { for (const q of p.parts) free(q.c); if (p.flat) free(p.flat.c); cache.delete(k); } for (const [k, p] of stones) if (p.stay < stay - 1) { free(p.c); stones.delete(k); } }
+  window.Flora = { settle, trim, free, sheet, work, weather, sprig, isBush: s => !!SPECIES[s]?.bush, warm, drawSprig, stone, drawStone, SPECIES, VARIANTS, plant, shade, flat, draw, wind, sweep, SUNX, SUNY, rngf, canvas, leafAt, get info() { let px = 0; for (const p of cache.values()) for (const q of p.parts) px += q.c.width * q.c.height; return { plants: cache.size, mb: Math.round(px * 4 / 1048576) }; } };
 })();

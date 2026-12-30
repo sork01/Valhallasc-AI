@@ -49,7 +49,7 @@
   // Fixed hashes keep particle positions stable across frames without allocations or randomness.
   const hash = n => { const v = Math.sin(n * 127.1 + 53.7) * 43758.5453; return v - Math.floor(v); };
   // Small soft pictures, made once: a drop's trail (bright at the falling end) and a speck.
-  const pics = new Map(), pic = (k, w, h, fn) => { let c = pics.get(k); if (!c) { c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'), I = q.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [r, g, b, a] = fn((x + .5) / w, (y + .5) / h), o = (y * w + x) * 4; I.data[o] = r; I.data[o + 1] = g; I.data[o + 2] = b; I.data[o + 3] = Math.max(0, a) * 255; } q.putImageData(I, 0, 0); pics.set(k, c); } return c; };
+  const pics = new Map(), pic = (k, w, h, fn) => { let c = pics.get(k); if (!c) { c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'), I = q.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [r, g, b, a] = fn((x + .5) / w, (y + .5) / h), o = (y * w + x) * 4; I.data[o] = r; I.data[o + 1] = g; I.data[o + 2] = b; I.data[o + 3] = Math.max(0, a) * 255; } q.putImageData(I, 0, 0), window.giveBack?.(I); pics.set(k, c); } return c; };
   const trail = (L = [206, 228, 250]) => pic('t' + L, 8, 48, (u, v) => { const x = (u - .5) * 2; return [...L, Math.exp(-x * x * 5) * Math.pow(v, 1.7) * (v > .94 ? (1 - v) / .06 : 1)]; });
   const speck = (L, soft = 1) => pic('s' + L + soft, 24, 24, (u, v) => { const d = Math.hypot(u - .5, v - .5) * 2; return [...L, soft ? Math.pow(Math.max(0, 1 - d), 1.25) : Math.min(1, Math.max(0, (1 - d) * 4))]; });
   const hexRgb = h => { const n = h.length === 4 ? h.slice(1).split('').map(c => c + c) : h.slice(1).match(/../g); return n.map(c => parseInt(c, 16)); };
@@ -96,15 +96,14 @@
       g.globalAlpha = 1;
     } else if (type === 'fog') {
       // Banks of mist lying on the ground and drifting over it, a paler horizon, and a veil that leaves the hero and the HUD legible.
+      // At night no daylight stands in it: it is dark blue and thin, and in the burnt lands it is smoke with the glow of the ground below.
+      const N = window.DayNight?.nightMix || 0, burnt = /ember|forge/.test((window.Field?.zone ? window.WORLD_MAP?.zones[Field.zone - 1]?.theme : '') || ''), tint = (c, night) => c.map((v, i) => Math.round(v + (night[i] - v) * N * .86)), day = c => burnt ? c.map((v, i) => Math.round(v * [.86, .78, .72][i])) : c, dark = burnt ? [74, 52, 50] : [62, 80, 112], C = (c, al) => `rgba(${tint(day(c), dark).join()},${al * a})`, thin = 1 - N * .30;
       const horizon = g.createLinearGradient(0,0,0,height);
-      horizon.addColorStop(0,`rgba(166,181,191,${.18*a})`);
-      horizon.addColorStop(.65,`rgba(184,193,199,${.1*a})`);
-      horizon.addColorStop(1,`rgba(176,189,195,${.035*a})`);
+      horizon.addColorStop(0,C([166,181,191],.18*thin)); horizon.addColorStop(.65,C([184,193,199],.1*thin)); horizon.addColorStop(1,C([176,189,195],.035*thin));
       g.fillStyle=horizon; g.fillRect(0,0,width,height);
-      haze([206, 214, 218], 3, .40, 1500, 760, -T * 9, T * 1.5); haze([222, 228, 230], 4, .30, 900, 430, -T * 17, -T * 2);
+      for (const [part, of] of [[1 - N, day], [N, c => dark.map((v, i) => Math.round(v + (day(c)[i] - v) * .14))]]) if (part > .02) { haze(of([206, 214, 218]), 3, .40 * thin * part, 1500, 760, -T * 9, T * 1.5); haze(of([222, 228, 230]), 4, .30 * thin * part, 900, 430, -T * 17, -T * 2); }
       const veil=g.createRadialGradient(width*.5,height*.58,height*.12,width*.5,height*.58,Math.max(width,height)*.72);
-      veil.addColorStop(0,'rgba(206,215,217,0)');
-      veil.addColorStop(1,`rgba(185,195,199,${.28*a})`);
+      veil.addColorStop(0,C([206,215,217],0)); veil.addColorStop(1,C([185,195,199],.28*thin));
       g.fillStyle=veil;g.fillRect(0,0,width,height);
     } else if (type === 'wind' || type === 'sandstorm') {
       const sand=type==='sandstorm', variant=state.variant || 'leaves';

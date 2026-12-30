@@ -42,8 +42,8 @@ window.MapInk = (() => {
         O[i] = O[i] * t + 1; O[i + 1] = O[i + 1] * t; O[i + 2] = O[i + 2] * t - 1;      // (the array clamps)
       }
     }
-    g.putImageData(out, 0, 0); for (const b of [src, out, low]) try { b.data.buffer.transfer?.(0); } catch { /* an older browser frees them in its own time */ }      // some 7 MB for every map: given back now, not at the next big clean-up
-    return c;
+    g.putImageData(out, 0, 0); window.giveBack?.(src, out, low);      // some 7 MB for every map: given back now, not at the next big clean-up
+    s.width = s.height = 1; return c;
   }
   const parts = new Map(), rgb = c => { let v = parts.get(c); if (!v) { const s = /^#([0-9a-f]{6})/i.exec(c), t = /(\d+)\D+(\d+)\D+(\d+)/.exec(c); v = s ? [0, 2, 4].map(i => parseInt(s[1].slice(i, i + 2), 16)) : t ? t.slice(1, 4).map(Number) : [140, 130, 110]; parts.set(c, v); } return v; };
   const tone = (c, f) => { const v = rgb(c); return f > 0 ? `rgb(${v.map(e => Math.round(e + (255 - e) * f))})` : `rgb(${v.map(e => Math.round(e * (1 + f)))})`; };

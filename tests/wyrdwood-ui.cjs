@@ -80,6 +80,7 @@ const look = (page, [x0, y0, x1, y1] = [.3, .35, .7, .65]) => page.evaluate(([x0
   const stageAt = async (x, y) => {
     await debug({ op: 'teleport', zone: 6, x, y });
     await page.waitForFunction(([x, y]) => Field.zone === 6 && Math.hypot(Field.hero.x - x, Field.hero.y - y) < 2, [x, y], { timeout: 10000 });
+    await page.waitForFunction(() => !Field.arriving, null, { timeout: 30000 });
     let last = null;
     for (let i = 0; i < 40; i++) {
       const now = await page.evaluate(() => Field._debug.w2s(Field.hero.x, Field.hero.y));

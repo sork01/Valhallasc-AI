@@ -12,5 +12,5 @@
       const [cx, cy] = TOP[v(o)], p = window.Craft?.puff([58, 52, 58]), q = window.Craft?.puff([150, 140, 142]); if (!p) return; const at = calm ? 0 : t; g.save(); for (let i = 0; i < 9; i++) { const u = ((at * .055 + i / 9 + o.x * .13) % 1 + 1) % 1, R = 34 + u * 120, x = sx + cx + Math.sin(i * 2.4 + u * 3) * (10 + u * 26) + u * u * 130, y = sy - cy - u * 250; g.globalAlpha = .50 * Math.min(1, u * 7) * (1 - u) ** 1.3; g.drawImage(p, x - R, y - R * .8, R * 2, R * 1.6); g.globalAlpha *= .5; g.drawImage(q, x - R * .95, y - R * .95, R * 1.4, R * 1.1); } g.restore();
     } } : {}),
   });
-  window.Peaks = { file }; if (window.City) { City.art.crag_peak = make('crag'); City.art.rime_peak = make('rime'); City.art.ew_cone = make('cone'); }
+  window.Peaks = { file }; if (window.City) { City.art.crag_peak = make('crag'); City.art.rime_peak = make('rime'); City.art.ew_cone = make('cone'); City.art.frostwake_peak = make('horn'); }
 })();

@@ -269,8 +269,8 @@
     richTooltip.style.top = Math.max(8, Math.min(innerHeight - box.height - 8, richPointer.y + 12)) + 'px';
   }
   function spotLabel(g, x, y) {
-    g.save(); g.globalAlpha = 1; g.font = 'bold 14px sans-serif'; g.textAlign = 'center'; g.strokeStyle = '#10212b'; g.lineWidth = 4;
-    g.strokeText(tr('Rich fishing spot'), x, y - 45); g.fillStyle = '#fff1a5'; g.fillText(tr('Rich fishing spot'), x, y - 45); g.font = '12px sans-serif'; g.strokeText(requirement(own?.zone || 0, true), x, y - 28); g.fillText(requirement(own?.zone || 0, true), x, y - 28); g.restore();
+    g.save(); g.globalAlpha = 1; g.font = '14px "Jua", sans-serif'; g.textAlign = 'center'; g.strokeStyle = '#10212b'; g.lineWidth = 4;
+    g.strokeText(tr('Rich fishing spot'), x, y - 45); g.fillStyle = '#fff1a5'; g.fillText(tr('Rich fishing spot'), x, y - 45); g.font = '12px "Jua", sans-serif'; g.strokeText(requirement(own?.zone || 0, true), x, y - 28); g.fillText(requirement(own?.zone || 0, true), x, y - 28); g.restore();
   }
 
   // A ripple: a lit crest on the far side and a darker trough behind it, both fading out at the ends.
@@ -301,6 +301,7 @@
       }
       return;
     }
+    for (const spot of spots) { const [x, y] = project(spot.x, spot.y); if (x > -160 && y > -20 && x < width + 160 && y < height + 80) spotLabel(g, x, y); }      // over the water and whatever grows in it, like every other name
     if (cast && !cast.landed && time - cast.at >= 500) { cast.landed = true; sound('plop'); if (cast.lava) sound('lava'); }
     for (const [id, line] of lines) {
       const actor = id === own?.id ? window.Field?.hero || line.actor : line.actor;
@@ -319,13 +320,13 @@
       g.fillStyle = line.lava ? '#ffb33b' : '#df4d49'; g.fillRect(x - 3, y + bob + dip - 10, 6, 5);
       if (line.lava && !reduced) { g.fillStyle = '#ffd581'; g.fillRect(x + 5 * Math.sin(time / 200), y - 15 - (time / 80 % 10), 2, 3); }
       if (biting) {
-        g.fillStyle = '#ffe078'; g.font = 'bold 28px sans-serif'; g.textAlign = 'center'; g.fillText('!', bx, by - 24);
+        g.fillStyle = '#ffe078'; g.font = '28px "Jua", sans-serif'; g.textAlign = 'center'; g.fillText('!', bx, by - 24);
         const left = Number.isFinite(line.deadline) ? clamp((line.deadline * 1000 - Date.now() - clockOffset) / 1200) : clamp(1 - (time - line.biteAt) / 1200);
         g.strokeStyle = '#ffdf71'; g.lineWidth = 3; g.beginPath(); g.arc(bx, by - 35, 20, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); g.stroke();
         if (!reduced) for (let i = 0; i < 5; i++) { const a = i * 1.256 + time / 300; g.fillStyle = line.lava ? '#ffae61' : '#c0eeff'; g.fillRect(bx + Math.cos(a) * 15, by - 10 + Math.sin(a) * 7, 2, 4); }
-        if (id === own?.id) { g.font = 'bold 14px sans-serif'; g.globalAlpha *= reduced ? 1 : .8 + .2 * Math.sin(time / 90); g.fillText(tr('Hook!') + (touch.matches ? '' : '  ' + Keys.label('fish')), hx, hy + 27); }
+        if (id === own?.id) { g.font = '14px "Jua", sans-serif'; g.globalAlpha *= reduced ? 1 : .8 + .2 * Math.sin(time / 90); g.fillText(tr('Hook!') + (touch.matches ? '' : '  ' + Keys.label('fish')), hx, hy + 27); }
       }
-      if (id === own?.id) { const label = tr(usingRichSpot() ? 'Rich fishing spot' : 'Ordinary fishing water'); g.globalAlpha = 1; g.font = 'bold 14px sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#10212b'; g.strokeText(label, hx, hy + 49); g.fillStyle = usingRichSpot() ? '#fff1a5' : '#d2e6ec'; g.fillText(label, hx, hy + 49); }
+      if (id === own?.id) { const label = tr(usingRichSpot() ? 'Rich fishing spot' : 'Ordinary fishing water'); g.globalAlpha = 1; g.font = '14px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#10212b'; g.strokeText(label, hx, hy + 49); g.fillStyle = usingRichSpot() ? '#fff1a5' : '#d2e6ec'; g.fillText(label, hx, hy + 49); }
       g.restore();
     }
     if (result?.from && time - result.at < 600 && own) {

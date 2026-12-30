@@ -35,7 +35,9 @@
       notice.querySelector('span').textContent = tr(trip.detail);
       notice.hidden = false;
     }
-    timer = setTimeout(clear, 4600);
+    // It stays for 4.6 seconds that can be seen: time the screen stood still while the new place was being painted is given back, up to 6 s.
+    let last = performance.now(), lost = 0; const mine = active, watch = now => { if (active !== mine) return; lost += Math.max(0, now - last - 400); last = now; requestAnimationFrame(watch); }; requestAnimationFrame(watch);
+    const done = () => { const more = Math.min(6000, lost); lost = -1e9; if (more > 0) timer = setTimeout(clear, more); else clear(); }; timer = setTimeout(done, 4600);
   }
   // Soft cloud banks below the islands give the void a visible floor far below.
   function cloud(g, x, y, r) {      // painted heaps of vapour (depths.js), three to a bank, no two banks alike
@@ -93,7 +95,7 @@
   }
   // Wind and water passages stay anchored to the crossing, without raised fake floor.
   function approach(g, p, from, to, project, t, still) {
-    const trip = route(from, to); if (!trip || trip.up === null) return false;
+    window.Depths?.warm(to?.theme); const trip = route(from, to); if (!trip || trip.up === null) return false;
     const [sx, sy] = project(p.x, p.y), up = trip.up, water = trip.kind === 'sea' || sea(from);
     const time = still ? 0 : t, height = 200;
     g.save(); g.translate(sx, sy); g.lineCap = 'round'; g.lineJoin = 'round';

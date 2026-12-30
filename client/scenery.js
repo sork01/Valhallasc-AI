@@ -129,7 +129,7 @@
     strangler: { pal: jungle, bark: ['#2a2119', '#4b3b2c', '#6f5941', '#96795a'], h: 104, r: 112, lobes: 18, squash: .60, leaf: 5.8, trunk: 34, gap: .24, wild: 1.2, flare: 2.6, weep: true, forms: [{}, { h: 116, r: 102, squash: .70 }, { h: 94, r: 120, squash: .52 }, { h: 110, r: 96, squash: .74, lobes: 15 }, { h: 100, r: 112, squash: .56 }, { h: 122, r: 106, squash: .64 }] },
     canopy: { pal: canopy, bark: ['#33291f', '#574736', '#7d6951', '#a48f72'], h: 122, r: 92, lobes: 16, squash: .62, leaf: 5.6, trunk: 20, gap: .28, wild: 1.1, flare: 2.4, forms: [{}, { h: 138, r: 84, squash: .74 }, { h: 108, r: 100, squash: .54 }, { h: 128, r: 78, squash: .80, lobes: 13 }, { pal: gold, h: 116, r: 94, squash: .58 }, { h: 144, r: 90, squash: .66 }] },
     epiphytes: { ...S.hazel, pal: jungle, r: 44, squash: .56, blossom: ['#c98aa8', '#f0bccb', '#fff0ee'] },
-    wyrdoak: { pal: rust, bark: ['#241d1a', '#41352e', '#615147', '#857164'], h: 66, r: 74, lobes: 14, squash: .86, leaf: 5.6, trunk: 17, gap: .32, wild: 1.25, forms: [{}, { pal: amber, h: 74, r: 68, squash: .96 }, { h: 60, r: 82, squash: .74 }, { pal: gold, h: 70, r: 64, squash: .98, lobes: 12 }, { pal: amber, h: 80, r: 72, squash: .84 }, { h: 64, r: 78, squash: .78 }] },
+    wyrdoak: { dry: true, pal: rust, bark: ['#241d1a', '#41352e', '#615147', '#857164'], h: 66, r: 74, lobes: 14, squash: .86, leaf: 5.6, trunk: 17, gap: .32, wild: 1.25, forms: [{}, { pal: amber, h: 74, r: 68, squash: .96 }, { h: 60, r: 82, squash: .74 }, { pal: gold, h: 70, r: 64, squash: .98, lobes: 12 }, { pal: amber, h: 80, r: 72, squash: .84 }, { h: 64, r: 78, squash: .78 }] },
   });
 
   // ---------- what stands for what ----------

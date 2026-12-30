@@ -105,7 +105,7 @@
   }};
   City.art.cf_rally={box:[210,130,105,80],draw(g,o){
     oval(g,0,0,64,27,C.iron,C.ink,4);oval(g,0,-4,43,18,C.basalt,C.cyan,3);
-    g.font='bold 24px sans-serif';g.textAlign='center';g.fillStyle=C.pale;g.fillText(String(o.v+1),0,-1);
+    g.font='24px "Jua", sans-serif';g.textAlign='center';g.fillStyle=C.pale;g.fillText(String(o.v+1),0,-1);
   }};
   City.art.cf_vent={box:[230,150,115,90],draw(g){
     oval(g,0,0,72,29,C.basalt,C.ink,4);oval(g,0,-5,54,21,'#b74733',C.hot,3);
@@ -132,7 +132,7 @@
       const x=x0+(px-.5)/RES,y=y0+(py-.5)/RES;let edge=Infinity;
       for(const [bx,by]of banks){const dx=Math.max(bx-x,0,x-bx-1),dy=Math.max(by-y,0,y-by-1);if(dx<1.5&&dy<1.5)edge=Math.min(edge,Math.hypot(dx,dy));}
       const q=EmberwakeArt.calderaColor(x,y,edge),n=(py*c.width+px)*4;pixels.data[n]=q[0];pixels.data[n+1]=q[1];pixels.data[n+2]=q[2];pixels.data[n+3]=255;
-    }}g.putImageData(pixels,0,0);return true;}};
+    }}g.putImageData(pixels,0,0), window.giveBack?.(pixels);return true;}};
   }
   function refine(){timer=0;const until=performance.now()+6;while(due.length&&performance.now()<until){const [cache,key,job]=due[0];if(!cache.has(key)){due.shift();continue;}if(!job.run(until))break;const was=cache.get(key);cache.set(key,job);was.c.width=was.c.height=1;due.shift();}if(due.length)timer=setTimeout(refine,16);}
   function moltenChunk(z,cx,cy){

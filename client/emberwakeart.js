@@ -132,7 +132,7 @@
       if(deep&&edge>.6){const n=(py*c.width+px)*4;pixels.data[n]=226;pixels.data[n+1]=62;pixels.data[n+2]=16;pixels.data[n+3]=255;continue;}      // the finer texture covers it whole
       pixels.data.set(wide?calderaColor(x,y,edge):moltenColor(x,y,edge,flow),(py*c.width+px)*4);
     }
-    ctx.putImageData(pixels,0,0);return c;
+    ctx.putImageData(pixels,0,0), window.giveBack?.(pixels);return c;
   }
   function shine(g,G,CH,TW,TH,z){if(z.theme==='ember'||z.theme==='emberwake')molten(g,G,CH,TW,TH,z,true);}
   function molten(g,G,CH,TW,TH,z,shine=false){
@@ -184,7 +184,7 @@
     if(near.length){const N=M*SHINE+2;c=document.createElement('canvas');c.width=c.height=N;const q=c.getContext('2d'),I=q.createImageData(N,N);
       for(let py=0;py<N;py++)for(let px=0;px<N;px++){const x=ix*M+(px-.5)/SHINE,y=iy*M+(py-.5)/SHINE,n=(py*N+px)*4;let e=-9;for(const o of near)e=Math.max(e,o.r-Math.hypot(x-o.x,y-o.y));if(e<=-REACH)continue;
         const far=Math.min(1,1+e/REACH),halo=far*far,m=smooth(sat((e+.25)/.8));I.data[n]=mix(150*halo,176,m);I.data[n+1]=mix(58*halo,126,m);I.data[n+2]=mix(10*halo,34,m);I.data[n+3]=255;}
-      q.putImageData(I,0,0);}
+      q.putImageData(I,0,0), window.giveBack?.(I);}
     cache.kept.set(key,c);if(cache.kept.size>120)cache.kept.delete(cache.kept.keys().next().value);return c;
   }
   function nightShine(g,w,h,z,cx,cy,dark,tw=88,th=44){

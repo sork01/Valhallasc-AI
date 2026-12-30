@@ -39,17 +39,22 @@
     const c = make(MIST, MIST), q = c.getContext('2d'), I = q.createImageData(MIST, MIST), r = rng(seed * 7919 + 13), G = [4, 8, 16, 32].map(n => ({ n, v: Float32Array.from({ length: n * n }, r) }));
     const at = ({ n, v }, x, y) => { x *= n; y *= n; const i = x | 0, j = y | 0, s = f => f * f * (3 - 2 * f), u = s(x - i), w = s(y - j), k = (a, b) => v[(b % n) * n + a % n]; return (k(i, j) * (1 - u) + k(i + 1, j) * u) * (1 - w) + (k(i, j + 1) * (1 - u) + k(i + 1, j + 1) * u) * w; };
     for (let y = 0; y < MIST; y++) for (let x = 0; x < MIST; x++) { const u = x / MIST, v = y / MIST, n = at(G[0], u, v) * .5 + at(G[1], u, v) * .27 + at(G[2], u, v) * .15 + at(G[3], u, v) * .08, t = Math.max(0, Math.min(1, (n - .40) / .34)), o = (y * MIST + x) * 4; I.data[o] = L[0]; I.data[o + 1] = L[1]; I.data[o + 2] = L[2]; I.data[o + 3] = t * t * (3 - 2 * t) * 255; }
-    q.putImageData(I, 0, 0); return c;
+    q.putImageData(I, 0, 0), window.giveBack?.(I); return c;
   });
-  // Heaped cloud seen from above, repeating without a seam: the light comes from the upper left, the far side of every heap is blue.
-  const billows = seed => once('b' + seed, () => {
-    const N = 448, c = make(N, N), q = c.getContext('2d'), I = q.createImageData(N, N), r = rng(seed * 6151 + 3), G = [[3, .40], [6, .26], [12, .16], [24, .10], [48, .08]].map(([n, w]) => ({ n, w, v: Float32Array.from({ length: n * n }, r) })), H = new Float32Array(N * N);
-    for (const { n, w, v } of G) for (let y = 0; y < N; y++) { const Y = y / N * n, j = Y | 0, f = Y - j, b = f * f * (3 - 2 * f), j1 = (j + 1) % n * n, j0 = j * n; for (let x = 0; x < N; x++) { const X = x / N * n, i = X | 0, u = X - i, a = u * u * (3 - 2 * u), i1 = (i + 1) % n, t = (v[j0 + i] * (1 - a) + v[j0 + i1] * a) * (1 - b) + (v[j1 + i] * (1 - a) + v[j1 + i1] * a) * b; H[y * N + x] += w * (n > 3 ? 1 - Math.abs(t * 2 - 1) * .8 : t); } }
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const d = H[y * N + x], e = H[((y - 5 + N) % N) * N + (x - 4 + N) % N], a = Math.max(0, Math.min(1, (d - .47) / .13)), l = Math.max(0, Math.min(1, .60 + (d - e) * 7 + (d - .60) * 1.1)), o = (y * N + x) * 4; I.data[o] = 138 + 114 * l; I.data[o + 1] = 172 + 81 * l; I.data[o + 2] = 218 + 37 * l; I.data[o + 3] = a * a * (3 - 2 * a) * 245; }
-    q.putImageData(I, 0, 0); return c;
+  // Heaped cloud seen from above, repeating without a seam. Every heap is a dome with smaller domes growing out of it, and smaller ones out of
+  // those, the way cumulus boils up; the light comes from the upper left, and the clefts between the heaps are blue.
+  const billows = seed => once('sea' + seed, () => {
+    const N = 448, c = make(N, N), q = c.getContext('2d'), I = q.createImageData(N, N), r = rng(seed * 6151 + 3), H = new Float32Array(N * N), m = v => ((v % N) + N) % N;
+    const dome = (x, y, R, z) => { const n = Math.ceil(R); for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const e = R * R - i * i - j * j; if (e <= 0) continue; const o = m(y + j | 0) * N + m(x + i | 0), h = z + Math.sqrt(e); if (h > H[o]) H[o] = h; } };
+    const heaps = Array.from({ length: 11 }, () => [r() * N, r() * N, 40 + r() * 42]); for (const [x, y, R] of heaps) for (let i = 0; i < 9; i++) { const a = r() * TAU, k = Math.sqrt(r()) * R * 1.15; dome(x + Math.cos(a) * k * 1.3, y + Math.sin(a) * k * .8, R * (.42 + r() * .34), -R * .10 - k * .16); }
+    for (const [n, lo, hi, sink] of [[420, 10, 21, .58], [1500, 4.5, 10, .60], [2600, 2.2, 4.6, .62]]) for (let i = 0; i < n; i++) { const x = r() * N, y = r() * N, z = H[m(y | 0) * N + m(x | 0)], R = lo + r() * (hi - lo); if (z > 3) dome(x, y, R * Math.min(1, .35 + z / 26), z - R * sink); }
+    const blur = (A, k) => { let P = A; for (const [dx, dy] of [[1, 0], [0, 1]]) { const Q = new Float32Array(N * N); for (let v = 0; v < N; v++) { let s = 0; const at = u => dx ? P[v * N + m(u)] : P[m(u) * N + v]; for (let u = -k; u <= k; u++) s += at(u); for (let u = 0; u < N; u++) { Q[dx ? v * N + u : u * N + v] = s / (k * 2 + 1); s += at(u + k + 1) - at(u - k); } } P = Q; } return P; };
+    const S = blur(blur(H, 1), 1), W = blur(blur(H, 13), 9);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = y * N + x, h = S[o], gx = S[y * N + m(x + 1)] - S[y * N + m(x - 1)], gy = S[m(y + 1) * N + x] - S[m(y - 1) * N + x], z = 1 / Math.hypot(gx * .5, gy * .5, 1), lit = (gx * .5 * .55 + gy * .5 * .62 + .74) * z, l = Math.max(0, Math.min(1, .30 + lit * .58 + (h - W[o]) * .016)), a = Math.max(0, Math.min(1, (h - 1) / 17)), k = o * 4; I.data[k] = 126 + 129 * Math.pow(l, .9); I.data[k + 1] = 160 + 94 * l; I.data[k + 2] = 212 + 41 * l; I.data[k + 3] = a * a * (3 - 2 * a) * 250; }
+    q.putImageData(I, 0, 0), window.giveBack?.(I); return c;
   });
   // One soft shaft: bright in the middle, gone at both sides and at the foot.
-  const shaft = L => once('s' + L, () => { const c = make(64, 128), q = c.getContext('2d'), I = q.createImageData(64, 128); for (let y = 0; y < 128; y++) for (let x = 0; x < 64; x++) { const u = (x - 31.5) / 31.5, o = (y * 64 + x) * 4; I.data[o] = L[0]; I.data[o + 1] = L[1]; I.data[o + 2] = L[2]; I.data[o + 3] = Math.exp(-u * u * 5) * (1 - u * u) * Math.pow(1 - y / 127, 1.4) * 255; } q.putImageData(I, 0, 0); return c; });
+  const shaft = L => once('s' + L, () => { const c = make(64, 128), q = c.getContext('2d'), I = q.createImageData(64, 128); for (let y = 0; y < 128; y++) for (let x = 0; x < 64; x++) { const u = (x - 31.5) / 31.5, o = (y * 64 + x) * 4; I.data[o] = L[0]; I.data[o + 1] = L[1]; I.data[o + 2] = L[2]; I.data[o + 3] = Math.exp(-u * u * 5) * (1 - u * u) * Math.pow(1 - y / 127, 1.4) * 255; } q.putImageData(I, 0, 0), window.giveBack?.(I); return c; });
   // The far shapes. Painted at a sixth of their size, so they are as soft as things seen through deep haze; they repeat every TW x TH.
   const TW = 1500, TH = 1100, SOFT = 6;
   const shapes = (kind, L) => once('f' + kind + L, () => {
@@ -73,7 +78,7 @@
   }
   const moonFace = () => once('moon', () => { const c = make(128, 128), q = c.getContext('2d'), r = rng(9), G = q.createRadialGradient(50, 46, 6, 64, 64, 63); G.addColorStop(0, '#fffbe6'); G.addColorStop(.7, '#f0e6bd'); G.addColorStop(.95, '#c9c49c'); G.addColorStop(1, 'rgba(180,186,160,0)'); q.fillStyle = G; q.beginPath(); q.arc(64, 64, 63, 0, TAU); q.fill(); q.globalCompositeOperation = 'source-atop'; const spot = (x, y, R, a) => { const S = q.createRadialGradient(x, y, 0, x, y, R); S.addColorStop(0, `rgba(122,132,128,${a})`); S.addColorStop(.6, `rgba(122,132,128,${a * .7})`); S.addColorStop(1, 'rgba(122,132,128,0)'); q.fillStyle = S; q.fillRect(x - R, y - R, R * 2, R * 2); }; for (const [x, y, R] of [[44, 40, 24], [66, 34, 17], [38, 62, 22], [82, 44, 15], [92, 60, 12], [58, 86, 13]]) for (let i = 0; i < 4; i++) spot(x + (r() - .5) * R, y + (r() - .5) * R, R * (.5 + r() * .5), .26); for (let i = 0; i < 22; i++) spot(20 + r() * 88, 20 + r() * 88, 2 + r() * 4, .3); return c; });
   // The net of light that waves above throw on a sea floor. It repeats without a seam: every step below has a period of one tile.
-  const net = L => once('n' + L, () => { const N = 256, c = make(N, N), q = c.getContext('2d'), I = q.createImageData(N, N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const X = x / N * TAU - 250, Y = y / N * TAU - 250; let a = X, b = Y, k = 1; for (let n = 0; n < 5; n++) { const T = 41.3 * (1 - 3.5 / (n + 1)), A = X + Math.cos(T - a) + Math.sin(T + b), B = Y + Math.sin(T - b) + Math.cos(T + a); a = A; b = B; k += 1 / Math.hypot(X / (Math.sin(a + T) / .005), Y / (Math.cos(b + T) / .005)); } const v = Math.min(1, Math.pow(Math.abs(1.17 - Math.pow(k / 5, 1.4)), 8) * 1.15), o = (y * N + x) * 4; I.data[o] = L[0]; I.data[o + 1] = L[1]; I.data[o + 2] = L[2]; I.data[o + 3] = v * 255; } q.putImageData(I, 0, 0); return c; });
+  const net = L => once('n' + L, () => { const N = 256, c = make(N, N), q = c.getContext('2d'), I = q.createImageData(N, N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const X = x / N * TAU - 250, Y = y / N * TAU - 250; let a = X, b = Y, k = 1; for (let n = 0; n < 5; n++) { const T = 41.3 * (1 - 3.5 / (n + 1)), A = X + Math.cos(T - a) + Math.sin(T + b), B = Y + Math.sin(T - b) + Math.cos(T + a); a = A; b = B; k += 1 / Math.hypot(X / (Math.sin(a + T) / .005), Y / (Math.cos(b + T) / .005)); } const v = Math.min(1, Math.pow(Math.abs(1.17 - Math.pow(k / 5, 1.4)), 8) * 1.15), o = (y * N + x) * 4; I.data[o] = L[0]; I.data[o + 1] = L[1]; I.data[o + 2] = L[2]; I.data[o + 3] = v * 255; } q.putImageData(I, 0, 0), window.giveBack?.(I); return c; });
   // The surface seen from below: the net of light drawn out toward the viewer, gone at every edge.
   const ceiling = L => once('c' + L, () => { const W = 640, H = 240, c = make(W, H), q = c.getContext('2d'), N = net(L); q.globalCompositeOperation = 'lighter'; for (let y = 0; y < H; y++) { const v = y / H, z = .34 + v * v * 1.5, sy = (Math.log(z / .34) * 210) % 256; for (let x = -Math.ceil(1.3 / z) * 256; x < W / z / 1 + 256; x += 256) q.drawImage(N, 0, sy, 256, 1, W / 2 + x * z, y, 256 * z, 1.4); } q.globalCompositeOperation = 'destination-in'; q.setTransform(W / 2, 0, 0, H * .62, W / 2, H * .34); const G = q.createRadialGradient(0, 0, .05, 0, 0, 1); G.addColorStop(0, '#000'); G.addColorStop(.45, 'rgba(0,0,0,.7)'); G.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = G; q.fillRect(-1, -1, 2, 3); return c; });
   // One bubble: clear in the middle, bright at the rim, a glint at the upper left and a weaker one opposite.
@@ -89,7 +94,7 @@
   // Without a graphics chip every full-screen blend costs milliseconds: there the whole backdrop, soft as it is, is painted at a quarter of its size, a few times a second.
   let small = null, smallAt = -1, smallKey = '';
   function draw(g, key, w, h, t, cx = 0, cy = 0) {
-    if (!LOOK[key]) return false; if (!window.Water?.software || window.Prefs?.lowGraphics || LOOK[key].sea) return paint(g, key, w, h, t, cx, cy); const W = Math.ceil(w / 4), H = Math.ceil(h / 4), now = performance.now(), id = key + W + ',' + H;
+    if (!LOOK[key]) return false; if (!window.Water?.software || window.Prefs?.lowGraphics) return paint(g, key, w, h, t, cx, cy); const W = Math.ceil(w / 4), H = Math.ceil(h / 4), now = performance.now(), id = key + W + ',' + H;
     if (!small) small = make(1, 1).getContext('2d'); if (small.canvas.width !== W || small.canvas.height !== H) { small.canvas.width = W; small.canvas.height = H; smallAt = -1; } if (id !== smallKey || smallAt < 0 || now - smallAt > 160 || now < smallAt) { smallKey = id; smallAt = now; small.setTransform(W / w, 0, 0, H / h, 0, 0); paint(small, key, w, h, t, cx, cy); }
     g.save(); g.imageSmoothingEnabled = true; g.drawImage(small.canvas, 0, 0, w, h); g.restore(); return true;
   }
@@ -105,7 +110,7 @@
     if (o.shape) { g.globalAlpha = o.ink[3]; tiles(g, shapes(o.shape, o.ink), TW, TH, cx * .16, cy * .16, w, h); }
     const M = mist(o.mist.slice(0, 3), 1); g.globalAlpha = o.mist[3]; tiles(g, M, 1900, 1050, cx * .22 + t * 5, cy * .22, w, h); g.globalAlpha = o.mist[3] * .7; tiles(g, mist(o.mist.slice(0, 3), 2), 1150, 620, cx * .38 - t * 8, cy * .38 + 200, w, h);
     if (o.sea) {      // a sea of cloud under the islands: each deck throws its shadow down and to the right, the nearer decks slide faster
-      for (const [seed, tw, th, par, v, a] of [[2, 860, 430, .10, 3, .46], [1, 1300, 660, .20, 6, .94]]) tiles(g, billows(seed), tw, th, cx * par + t * v + seed * 311, cy * par + seed * 173, w, h, g.globalAlpha = a);
+      for (const [seed, tw, th, par, v, a] of [[2, 1010, 560, .10, 3, .50], [1, 1390, 790, .20, 6, .97]]) tiles(g, billows(seed), tw, th, cx * par + t * v + seed * 311, cy * par + seed * 173, w, h, g.globalAlpha = a);
       g.globalCompositeOperation = 'lighter'; g.globalAlpha = .13; g.drawImage(Craft.puff([255, 236, 190]), -w * .35, -h * .7, w * 1.1, h * 1.5);
     }
     g.globalCompositeOperation = 'lighter';
@@ -150,11 +155,19 @@
     g.lineCap = 'round'; for (let i = 0; i < 15; i++) { const f = (i + hash(base * 5 + i, line, 59)) / 15, [a, b] = P(f), o = out(f), h = 4 + hash(base * 5 + i, line, 61) * 7, k = (hash(base + i, line, 67) - .4) * 6, x0 = a + (side < 0 ? -1 : 1) * o * .32; g.strokeStyle = S.turf[i % 3]; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x0, b - o + 3); g.quadraticCurveTo(x0 + k * .3, b - o - h * .5, x0 + k, b - o - h); g.stroke(); }
   }
   // One small bank of cloud lying on the grass: vapour, thick at the foot and frayed at the edge, lit from the upper left.
-  const bank = v => once('b' + v, () => {
+  const bank = v => once('bank' + v, () => {
     const W = 148, H = 82, c = make(W, H), q = c.getContext('2d'), I = q.createImageData(W, H), N = (x, y) => { const i = Math.floor(x), j = Math.floor(y), s = f => f * f * (3 - 2 * f), a = s(x - i), b = s(y - j), k = (m, n) => hash(m, n, 71 + v * 7); return (k(i, j) * (1 - a) + k(i + 1, j) * a) * (1 - b) + (k(i, j + 1) * (1 - a) + k(i + 1, j + 1) * a) * b; };
     const D = (x, y) => { const u = (x - W * .5) / (W * .47), y0 = H * .74, z = y < y0 ? (y0 - y) / (H * .60) : (y - y0) / (H * .20); return (1 - Math.hypot(u, z)) * 1.25 + ((N(x / 21, y / 15) * .52 + N(x / 10, y / 8) * .30 + N(x / 5, y / 4) * .18) - .56) * 1.5; };
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const d = D(x, y), a = Math.max(0, Math.min(1, (d - .02) / .62)), l = Math.max(0, Math.min(1, .62 + (d - D(x - 5, y - 6)) * 1.5 - Math.max(0, y / H - .62) * .9)), o = (y * W + x) * 4; I.data[o] = 150 + 105 * l; I.data[o + 1] = 172 + 82 * l; I.data[o + 2] = 212 + 43 * l; I.data[o + 3] = a * a * (3 - 2 * a) * 222; }
-    q.putImageData(I, 0, 0); return c;
+    q.putImageData(I, 0, 0), window.giveBack?.(I); return c;
   });
-  window.Depths = { draw, sealight, motes, ceiling, bubble, LOOK, mist, tiles, brink, lip, bank };
+  // The pictures a place needs, painted one at a time while the traveller is still walking up to it: all at once, on arrival, they froze the screen.
+  const warmed = new Set();
+  function warm(key) {
+    const o = LOOK[key]; if (!o || warmed.has(key) || window.Prefs?.lowGraphics) return; warmed.add(key); const L = v => v.slice(0, 3), sea = [176, 240, 244], jobs = [() => mist(L(o.mist), 1), () => mist(L(o.mist), 2)];
+    if (o.sea) jobs.push(() => billows(2), () => billows(1), ...[0, 1, 2, 3, 4].map(n => () => bank(n))); if (o.shape) jobs.push(() => shapes(o.shape, o.ink)); if (o.rays) jobs.push(() => shaft(L(o.rays))); if (o.ripple) jobs.push(() => net(L(o.ripple)));
+    if (key === 'deep' || key === 'nacre') jobs.push(() => net(sea), () => shaft(sea), () => net([176, 244, 252]), () => ceiling([176, 244, 252]), bubble);
+    const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 400 }) : f => setTimeout(f, 60), next = () => { const j = jobs.shift(); if (!j) return; j(); idle(next); }; idle(next);
+  }
+  window.Depths = { warm, draw, sealight, motes, ceiling, bubble, LOOK, mist, tiles, brink, lip, bank };
 })();

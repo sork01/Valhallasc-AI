@@ -17,7 +17,7 @@
       const shade = 1 - .42 * ss(.62, 1.0, r) * ss(.15, -.75, u * .6 + v * .8);      // the wall's shadow, on the side the light comes from
       const q = [0, 1, 2]; for (const k of q) { let t = mix(lo[k], hi[k], deep) * (1 + rip + (m - .5) * .14); t += cell * [150, 165, 140][k]; t = mix(t, [170, 206, 222][k], sky); d[(y * w + x) * 4 + k] = t * shade; } d[(y * w + x) * 4 + 3] = 255 * ss(1, .985, r);
     }
-    g.putImageData(I, 0, 0); return c;
+    g.putImageData(I, 0, 0), window.giveBack?.(I); return c;
   }
   function boulder(g, x, y, w, h, col, r) {
     const n = 9, P = []; for (let i = 0; i < n; i++) { const a = i / n * TAU + r() * .3, q = .84 + r() * .26; P.push([x + Math.cos(a) * w * q, y - h * .45 + Math.sin(a) * h * q * .8]); }
@@ -79,3 +79,6 @@
   const water = (g, x, y, rx, ry, lo, hi, seed = 3) => g.drawImage(once(['w', rx | 0, ry | 0, lo, hi, seed].join(), () => surface(rx, ry, lo, hi, seed)), x - rx, y - ry, rx * 2, ry * 2);
   window.Basins = { water, stairs, pool, has: th => !!MAKE[th] };
 })();
+// Room for the artwork: how far each of these reaches past the picture box it was given (left, top, right, bottom), measured by drawing every
+// object of the world with space around it. Without this a tent's corner or a mountain's foot ends in a ruled line.
+for (const [k, [l, t, r, b]] of Object.entries({tower:[0,0,0,11],haystack:[0,0,0,6],cairn_boulder:[0,0,0,14],shade_tent:[0,0,0,8],elder_hollow_gate:[0,0,0,92],mask_dais:[6,0,6,0],festival_bloom:[0,0,0,6],jaguar_totem:[0,0,0,8],jungle_water:[0,0,0,9],strangler_fig:[27,0,27,0],hollow_arch:[0,0,0,16],canopy_market:[0,0,0,25],sunleaf_observatory:[0,0,0,19],epiphyte_garden:[8,0,8,0],heartwood_vault:[0,0,0,36],amber_library:[0,0,0,10],heart_burl_tall:[0,0,0,13],heartwood_column:[38,0,29,13],lapis_astrolabe:[0,0,0,99],lapis_caravan_tent:[0,0,0,35],frostwake_obelisk:[0,0,0,45],frostwake_leviathan_rib:[0,0,0,48],frostwake_fossil:[0,0,0,34],frostwake_frozen_pool:[0,0,0,53],frostwake_lodge:[0,0,0,9],cairn_whitegrove:[0,0,0,27],cairn_watchhall:[0,0,0,9],cairn_lichen_rock:[0,0,0,5],year_bloomtree:[0,0,0,29],year_amberoak:[0,0,0,32],year_citrus:[0,9,0,0],year_iceobelisk:[0,6,0,0],norn_loom:[0,0,0,36],ew_door:[0,22,0,0],cf_chain:[0,21,0,0],christmasGrandTree:[0,23,0,0],newyearLaunchpad:[0,0,0,8],festivalPumpkins:[0,0,0,22],gmi_rail:[0,7,0,0],frostwake_camp:[0,0,0,17],festivalCandles:[0,0,0,6],christmasTree:[0,0,0,6],greatChristmasTree:[0,19,0,0],christmasCandles:[0,0,0,6],easterCandles:[0,0,0,9],valentineCandles:[0,0,0,9]})) { const A = window.City?.art[k]; if (A?.box) A.box = [A.box[0] + l + r, A.box[1] + t + b, A.box[2] + l, A.box[3] + t]; }

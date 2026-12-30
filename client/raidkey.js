@@ -47,11 +47,11 @@ window.RaidKey = (() => {
       if (channel) {
         g.fillStyle = '#241c26'; g.fillRect(x-42,y-139,84,9);
         g.fillStyle = c.color; g.fillRect(x-40,y-137,80*(1-channel.left/3),5);
-        g.font = 'bold 13px sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fff0d1';
+        g.font = '13px "Jua", sans-serif'; g.textAlign = 'center'; g.fillStyle = '#fff0d1';
         g.fillText(tr('Communing…') + ' ' + channel.left.toFixed(1),x,y-146);
       } else if (ready(c) && Math.hypot(hero.x-c.x,hero.y-c.y)<=2.6) {
         const text = tr('Commune with the cross') + ' · ' + Keys.label('interact',false);
-        g.font = 'bold 14px sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#201724';
+        g.font = '14px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#201724';
         g.strokeText(text,x,y-128); g.fillStyle = '#ffe5aa'; g.fillText(text,x,y-128);
       }
       g.restore();

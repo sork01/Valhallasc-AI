@@ -38,7 +38,7 @@ const RINGS = [[46, 149], [77, 149], [232, 149], [288, 149]];   // the four ice 
   await page.locator('#name').fill('IceWalker'); await page.locator('#go').click({ timeout: 60000 });
   await page.waitForFunction(() => Online.connected && Field.hero?.hp > 0, null, { timeout: 60000 });
   const debug = c => page.evaluate(x => Online.send({ type: 'debug', command: x }), c);
-  const go = async (x, y) => { await debug({ op: 'teleport', zone: 2, x, y }); await page.waitForFunction(([a, b]) => Field.zone === 2 && Math.hypot(Field.hero.nx - a, Field.hero.ny - b) < 2, [x, y], { timeout: 20000 }); await page.waitForTimeout(1800); };
+  const go = async (x, y) => { await debug({ op: 'teleport', zone: 2, x, y }); await page.waitForFunction(([a, b]) => Field.zone === 2 && Math.hypot(Field.hero.nx - a, Field.hero.ny - b) < 2, [x, y], { timeout: 20000 }); await page.waitForFunction(() => !Field.arriving, null, { timeout: 30000 }); await page.waitForTimeout(1800); };
   await debug({ op: 'set_time', hour: 12, freeze: true }); await debug({ op: 'set_weather', kind: 'clear' });
   if (!process.env.SEAMS) {
     const W = JSON.parse(fs.readFileSync(path.join(root, 'world/map.txt'), 'utf8')), Z = W.zones[1];

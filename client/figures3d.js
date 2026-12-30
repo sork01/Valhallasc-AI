@@ -107,7 +107,7 @@
     for (let i = 0; i < todo.length && i < most; i++) put(todo[i]);
     for (const s of slots.values()) if (!s.cell && s.again) put(s);      // the sheet was laid out anew
   }
-  const lay = (g, r, u, lift = 0) => { const k = r.k * u; g.drawImage(r.c, r.x, r.y, r.S, r.S, -r.S / 2 * k, -r.foot * k - lift, r.S * k, r.S * k); };      // u: canvas units per device pixel
+  const lay = (g, r, u, lift = 0) => { const k = r.k * u; const e = 1.5; g.drawImage(r.c, r.x + e, r.y + e, r.S - e * 2, r.S - e * 2, (e - r.S / 2) * k, (e - r.foot) * k - lift, (r.S - e * 2) * k, (r.S - e * 2) * k); };      // e: stay clear of the next figure on the sheet, or a hairline of it comes along      // u: canvas units per device pixel
   const alone = fn => { const was = direct; direct = true; try { return fn(); } finally { direct = was; } };      // a portrait: not the figure in the world
   function buffer(S) {      // figures are painted with smooth edges to the side, then moved to the sheet
     const g = gl; if (ms && ms.S >= S) return ms; const n = Math.ceil(max(S, 256) / 128) * 128; if (ms) { for (const b of ms.rb) g.deleteRenderbuffer(b); g.deleteFramebuffer(ms.a); g.deleteFramebuffer(ms.b); }
@@ -190,7 +190,9 @@
   const paint = (g, name, bones, a, o = {}) => { const T = g.getTransform(), k = hypot(T.a, T.b) || 1, size = o.size || 1, px = PX * size * k, r = picture(name, bones, { yaw: a.show ?? a.yaw, px, night: (window.DayNight?.nightMix || 0) * .0, who: a, ...o }); if (!r) return false; lay(g, r, 1 / k); return true; };
   const FOES = { green: ['slime', 1.32, 1], blue: ['slime_blue', 1.32, 1], pink: ['slime_pink', 1.32, 1], yellow: ['slime_yellow', 1.32, 1], big: ['slime_king', 1.32, 1], beetle: ['beetle', 1.14, 0] };      // model, size, a jelly?
   // A figure whose model is still on its way is held back for a moment, so nobody sees the old picture turn into the new one; if it takes longer, the picture stands in.
-  const firstAsk = new WeakMap(); function hold(who) { const n = performance.now(), s = firstAsk.get(who); if (s === undefined) firstAsk.set(who, n); return on && !direct && n - (s ?? n) < 1500 ? 'soon' : false; }
+  const firstAsk = new WeakMap(), waited = new WeakMap(); function hold(who) { const n = performance.now(), s = firstAsk.get(who); waited.set(who, n); if (s === undefined) firstAsk.set(who, n); return on && !direct && n - (s ?? n) < 5000 ? 'soon' : false; }
+  // Whoever had to wait does not pop up: it fades in over a third of a second.
+  const arriving = fn => (g, who, ...rest) => { const w = who && waited.get(who); if (!w) return fn(g, who, ...rest); const k = (performance.now() - w) / 330; if (k >= 1) { waited.delete(who); return fn(g, who, ...rest); } const q = g.globalAlpha; g.globalAlpha = q * clamp(k, .02, 1); const r = fn(g, who, ...rest); g.globalAlpha = q; return r; };
   function foe(g, s, t, art) {
     const F = FOES[s.kind]; if (on && !F) return !!window.Beasts3D?.foe(g, s, t, art); if (!on || !F) return false; if (!want(F[0])) return !lost.has(F[0]) && hold(s); const a = actor(s, t), H = window.Field?.hero, near = H && !H.dead && hypot(H.x - s.x, H.y - s.y) < 7 && (s.state === 'windup' || s.state === 'lunge' || s.recT > 0 || s.target || s.aggro || s.hp < s.maxHp);
     if (near && !s.dead) face(a, yawOf(H.x - s.x, H.y - s.y), 9); else if (a.step > .004) face(a, yawOf(a.dx, a.dy), 7); else face(a, a.yaw ?? (s.dir < 0 ? -.9 : .9), 5);
@@ -211,5 +213,5 @@
   // Is there a graphics chip? Browsers without one fall back to a software renderer, which takes most of a second per figure.
   let chip = null;
   const quick = () => { if (chip === null) { chip = false; const c = document.createElement('canvas'), G = c.getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (G) { const x = G.getExtension('WEBGL_debug_renderer_info'); chip = !/swiftshader|llvmpipe|software|basic render/i.test(String(G.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : G.RENDERER))); G.getExtension('WEBGL_lose_context')?.loseContext(); } } return chip; };
-  window.Figures3D = { LIB, FLAT, make, uniforms, stage, frame, still, lay, alone, hold, coming, get sheet() { return { size: W, figures: slots.size, pace }; }, get gl() { return start() ? gl : null; }, get quick() { return quick(); }, start, add, addSteed, drop, load, picture, people, slime, beetle, bonesFor, MOVES, mixP, M, about, models, PX, REST, jelly, set, foe, turnTo, yawOf, face: likeness, get on() { return on; }, get canvas() { return cv; }, get ok() { return start(); } };
+  window.Figures3D = { LIB, FLAT, make, uniforms, stage, frame, still, lay, alone, hold, coming, get sheet() { return { size: W, figures: slots.size, pace }; }, get gl() { return start() ? gl : null; }, get quick() { return quick(); }, start, add, addSteed, drop, load, picture, people, slime, beetle, bonesFor, MOVES, mixP, M, about, models, PX, REST, jelly, set, foe: arriving(foe), arriving, turnTo, yawOf, face: likeness, get on() { return on; }, get canvas() { return cv; }, get ok() { return start(); } };
 })();

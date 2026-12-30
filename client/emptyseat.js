@@ -133,11 +133,11 @@ window.EmptySeat = (() => {
         // A stone slab at the centre with the empty chair cut into it; the cut fills with light while the hero stands inside.
         const slab = slabs(); g.globalAlpha = 1; g.drawImage(slab.stone, x - 44, y - 24, 88, 52); if (l > 0) { g.globalAlpha = l; g.drawImage(site?.kind === 'echo' ? slab.echo : slab.gold, x - 44, y - 24, 88, 52); g.globalAlpha = 1; }
         if (site) {   // caption and hint only for a site the current chapter asks for
-          g.font = 'bold 14px sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#211c2b'; g.fillStyle = '#ffe5b1';
+          g.font = '14px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#211c2b'; g.fillStyle = '#ffe5b1';
           g.strokeText(tr(site.name), x, y - 43); g.fillText(tr(site.name), x, y - 43);
           if (inside && !scene()) {
             const hint = site.kind === 'echo' ? 'The echo answers your presence.' : site.kind === 'memory' ? 'Stand still and listen.' : site.kind === 'chime' ? 'Ring all three together.' : 'Keep the circle alive.';
-            g.font = '13px sans-serif'; g.strokeText(tr(hint), x, y + 35); g.fillText(tr(hint), x, y + 35);
+            g.font = '13px "Jua", sans-serif'; g.strokeText(tr(hint), x, y + 35); g.fillText(tr(hint), x, y + 35);
           }
         }
         g.restore();
@@ -182,12 +182,12 @@ window.EmptySeat = (() => {
       // Width follows the canvas. No controls or movement are captured by a memory.
       const unit=Math.max(1,vw/(document.getElementById('fieldcv')?.clientWidth||vw));
       const w=Math.min(620*unit,vw-24*unit), x=(vw-w)/2, pad=16*unit;
-      g.save();g.textAlign='left';g.textBaseline='alphabetic';g.font=`${15*unit}px sans-serif`;
+      g.save();g.textAlign='left';g.textBaseline='alphabetic';g.font=`${15*unit}px "Jua", sans-serif`;
       const text=lines(g,tr(s.description),w-2*pad),h=(70+text.length*21)*unit;
       const y=Math.max(10*unit,Math.min(vh*.13,vh-h-20*unit));
       g.fillStyle='rgba(24,19,32,.94)';g.fillRect(x,y,w,h);g.strokeStyle='#d8b27c';g.lineWidth=2*unit;g.strokeRect(x,y,w,h);
-      g.fillStyle='#ffe0a6';g.font=`bold ${17*unit}px sans-serif`;g.fillText(tr(s.label),x+pad,y+25*unit,w-2*pad);
-      g.font=`${15*unit}px sans-serif`;g.fillStyle='#f3ebe2';text.forEach((line,i)=>g.fillText(line,x+pad,y+(50+i*21)*unit));
+      g.fillStyle='#ffe0a6';g.font=`${17*unit}px "Jua", sans-serif`;g.fillText(tr(s.label),x+pad,y+25*unit,w-2*pad);
+      g.font=`${15*unit}px "Jua", sans-serif`;g.fillStyle='#f3ebe2';text.forEach((line,i)=>g.fillText(line,x+pad,y+(50+i*21)*unit));
       const progress=Math.min(1,hero.storyMemory.elapsed/s.seconds);g.fillStyle='#6a5262';g.fillRect(x+pad,y+h-16*unit,w-2*pad,4*unit);g.fillStyle='#ffd59d';g.fillRect(x+pad,y+h-16*unit,(w-2*pad)*progress,4*unit);
       g.restore();
     }

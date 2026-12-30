@@ -60,6 +60,7 @@
     [[36, 36], [26, 32], [16, 26], [10, 16]],
   ];
   let map = { dirt: new Uint8Array(0), tone: new Float32Array(0) };
+  const FIRES = ['lamp', 'brazier', 'torch', 'campfire', 'hearth', 'forge', 'lantern', 'house', 'inn', 'shop', 'meadow_cottage', 'meadow_mill', 'signal'], burns = o => o.kind === 'beacon' ? !!o.great : FIRES.some(k => o.kind.includes(k));      // what gives light at night
   let objects = [], nightLights = [], SHIFT = [0, 0], seamlessUntil = 0, lastGhostDrawn = 0;
   // Enemies and players of a neighbouring zone seen across a seam border (view only), already moved into this zone's frame.
   const ghostSlimes = new Map(), ghostPlayers = new Map();
@@ -91,7 +92,7 @@
     if (zdef.shapeFloor) paintShape(zdef.shapeFloor, zdef.shapeEdge);
     paintVault();
     kin(zdef); objects = zdef.objects.map(o => ({ ...o }));
-    nightLights = objects.filter(o => (o.kind === 'beacon' && o.great) || ['lamp', 'brazier', 'torch', 'campfire', 'lantern', 'house', 'inn', 'shop', 'meadow_cottage', 'meadow_mill'].some(k => o.kind.includes(k)));
+    nightLights = objects.filter(burns);
   }
   // Skaldholm's ground: the zone lists its streets (type 1 cobbles), plazas and squares (2 marble, 3 brick) as rectangles, discs and rings.
   function paintRoads(roads) {
@@ -218,7 +219,7 @@
       const T = ZONES[R.to]; if (!T) continue;
       map.ghosts.push(...vaultGhosts(R, [T.objects]));
       for (const o of T.objects || []) {      // the other side's lamps and fires light the night through the opening too
-        if (!['lamp', 'brazier', 'torch', 'campfire', 'lantern', 'house', 'inn', 'shop', 'meadow_cottage', 'meadow_mill'].some(k => o.kind.includes(k))) continue;
+        if (!['lamp', 'brazier', 'torch', 'campfire', 'hearth', 'forge', 'lantern', 'house', 'inn', 'shop', 'meadow_cottage', 'meadow_mill'].some(k => o.kind.includes(k))) continue;
         const gx = o.x - R.shift[0], gy = o.y - R.shift[1]; if (inRegion(R, gx, gy)) map.vlights.push({ ...o, x: gx, y: gy });
       }
     }
@@ -408,6 +409,9 @@
   const backdrop = () => zdef.theme === 'ember' || zdef.theme === 'city' ? '#0c0605' : zdef.theme === 'heartwood' ? '#140d07' : zdef.theme === 'deep' || zdef.theme === 'nacre' ? '#071018' : SEA_COLOR;      // what fills the screen past the last tile
   // The country past a border, painted like ours: the neighbour's own ground in its own colours, boulders where there is no way across,
   // and mist that takes it all into the backdrop before the last tile.
+  // The ground beside the last tile runs on outside, two to seven tiles, before the land's common ground takes over: cut off at the tile's edge it stood in teeth.
+  const nearClass = () => { const seen = new Map(), at = (x, y) => zdef.theme === 'yearwheel' ? seasonClass(x, y) : map.gk[y * MAP + x]; return (x, y) => { if (x < 0 || y < 0 || x >= MAP || y >= MAP) return 0; const k = y * MAP + x; if (!map.floor || map.floor[k]) return at(x, y); let v = seen.get(k); if (v !== undefined) return v;
+    const R = 2 + Landscape.noise(x * .012 + 4, y * .012 + 9) * 6 | 0; let best = R * R + 1; v = 0; for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const X = x + dx, Y = y + dy, d = dx * dx + dy * dy; if (d < best && X >= 0 && Y >= 0 && X < MAP && Y < MAP && map.floor[Y * MAP + X]) { best = d; v = at(X, Y); } } seen.set(k, v); return v; }; };
   function* outland(g, G, cells) {
     const by = new Map(), rim = [], far = [];
     for (const [x, y, i, px, py, own] of cells) {
@@ -423,7 +427,7 @@
     if (!by.size) return;
     for (const [theme, list] of by) {
       const land = Landscape.land(theme, flatLook(theme)); if (!land?.tones) continue; g.save(); g.beginPath(); for (const [px, py] of list) { g.moveTo(px, py - .8); g.lineTo(px + TW / 2 + 1.6, py + TH / 2); g.lineTo(px, py + TH + .8); g.lineTo(px - TW / 2 - 1.6, py + TH / 2); g.closePath(); } g.clip();
-      yield* Landscape.steps(g, G, { map: { tone: map.tone, dirt: NO_ROADS(MAP), floor: null, gk: null, edge: null }, MAP, CH, TW, TH, scale: chunkScale, objects: [], litter: () => [], still: null, blend: () => null, land: { ...land, whole: false }, mix: 0, shade: null, paved: () => false }); g.restore();
+      yield* Landscape.steps(g, G, { map: { tone: map.tone, dirt: NO_ROADS(MAP), floor: null, gk: null, edge: null }, MAP, CH, TW, TH, cls: theme === zdef.theme && (map.gk || zdef.theme === 'yearwheel') ? nearClass() : null, scale: chunkScale, objects: [], litter: () => [], still: null, blend: () => null, land: { ...land, whole: false }, mix: 0, shade: null, paved: () => false }); g.restore();
     }
     rim.sort((a, b) => a[1] - b[1]); for (const [px, py, x, y, theme] of rim) { const st = Flora.stone([26, 34, 22, 42][hash2(x, y, 6) * 4 | 0], hash2(x, y, 7) * 6 | 0, theme === 'ember' || theme === 'emberwake' ? 'ash' : theme === 'moonspore' ? 'moon' : undefined); g.fillStyle = 'rgba(16,26,30,.30)'; g.beginPath(); g.ellipse(px + st.w * .16, py, st.w * .52, st.w * .20, 0, 0, 6.283); g.fill(); g.drawImage(st.c, px + st.x, py + st.y, st.w, st.h); }
     // (the mist of the tiles around this chunk reaches into it: without them every chunk's edge showed)
@@ -953,6 +957,7 @@
     if (zdef.theme === 'city' && map.gk) sootOn(g, cells);
     if (setts) for (const hub of yards) { const town = cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && stoneIn(hub, c[0], c[1])); if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => stoneIn(hub, o.x - .5, o.y - .5) && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub); }
     if (landscaped() && zdef.theme === 'emberwake') { EmberwakeArt.shine(g, G, CH, TW, TH, zdef); EmberwakeArt.molten(g, G, CH, TW, TH, zdef); }
+    if (window.City && !zdef.players) builtShade(g, G, cells);
     if (!creeps()) return;
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
     // Only one of two neighbours does this, the same one from either side: when both did, they changed places along the line.
@@ -960,10 +965,13 @@
     if (map.nbFloor && cells.some(([x, y, i]) => over(i) && ctxs.has(map.nbFloor[i] - 1) && REACH.some(([a, b]) => map.floor[(y + b) * MAP + x + a]))) {
       fringe = document.createElement('canvas'); fringe.width = Math.ceil(G.w * chunkScale); fringe.height = Math.ceil(G.h * chunkScale); const f = fringe.getContext('2d'); f.scale(chunkScale, chunkScale);
       f.beginPath(); for (const c of cells) if (over(c[2]) || map.floor[c[2]]) tile(f, c[3], c[4], .8); f.clip(); yield* Landscape.steps(f, G, { map, MAP, CH, TW, TH, cls: zdef.theme === 'yearwheel' ? seasonClass : null, scale: chunkScale, objects, dock: zdef.dock, litter: litterAt, blend: borderBlend, land: Landscape.land(zdef.theme, flatLook(zdef.theme)), paved: () => false, fringe: true });
+      // The seam itself is set aside and laid back after the erasing: without it a hair of the neighbour's floor showed along the whole border, with a dot at every tile corner.
+      const hem = document.createElement('canvas'); hem.width = fringe.width; hem.height = fringe.height; { const q = hem.getContext('2d'); q.scale(chunkScale, chunkScale); q.lineWidth = 6; q.lineCap = 'round'; q.beginPath(); for (const [x, y, i, px, py] of cells) { const a = !!map.floor[i]; for (const [dx, dy, ax, ay, bx, by] of [[1, 0, px + TW / 2, py + TH / 2, px, py + TH], [0, 1, px - TW / 2, py + TH / 2, px, py + TH], [-1, 0, px, py, px - TW / 2, py + TH / 2], [0, -1, px, py, px + TW / 2, py + TH / 2]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= MAP || Y >= MAP) continue; const j = Y * MAP + X; if (a !== !!map.floor[j] && over(a ? j : i)) { q.moveTo(ax, ay); q.lineTo(bx, by); } } } q.stroke(); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-in'; q.drawImage(fringe, 0, 0); }
       f.globalCompositeOperation = 'destination-out'; f.globalAlpha = 1; f.fillStyle = f.strokeStyle = '#000'; f.beginPath();      // (a faint fill left from the last brush only half erased the tiles, and the joints stood out as a grid)
       for (const c of cells) if (map.floor[c[2]]) tile(f, c[3], c[4], -1); f.fill();
       // (the joints between two floor tiles go too: left standing, they drew a net of unshaded grass across every shadow near a border)
       f.lineWidth = 3.2; f.beginPath(); for (const [x, y, i, px, py] of cells) if (map.floor[i]) { if (x + 1 < MAP && map.floor[i + 1]) { f.moveTo(px + TW / 2, py + TH / 2); f.lineTo(px, py + TH); } if (y + 1 < MAP && map.floor[i + MAP]) { f.moveTo(px - TW / 2, py + TH / 2); f.lineTo(px, py + TH); } if (x > 0 && map.floor[i - 1]) { f.moveTo(px, py); f.lineTo(px - TW / 2, py + TH / 2); } if (y > 0 && map.floor[i - MAP]) { f.moveTo(px, py); f.lineTo(px + TW / 2, py + TH / 2); } } f.stroke();
+      f.globalCompositeOperation = 'source-over'; f.setTransform(1, 0, 0, 1, 0, 0); f.drawImage(hem, 0, 0); hem.width = hem.height = 0;
     }
     if (fringe) { const p = Flora.trim({ c: fringe, x: 0, y: 0, w: fringe.width / chunkScale, h: fringe.height / chunkScale }); if (p.w * p.h < 1) fringe = null; else { fringe = p.c; fringe.lies = [p.x, p.y, p.w, p.h]; } }      // a border crosses a corner of the tile: only that corner is kept
     ch.fringe = fringe;
@@ -1043,10 +1051,33 @@
   // The zone's own flat colour of a ground class, for a land that takes its tones from it.
   const flatLook = theme => (k, tone, dirt) => theme === 'ember' ? (dirt ? `hsl(${22 + tone * 8}, ${20 + tone * 8}%, ${30 + tone * 8}%)` : k ? emberGround(k, tone, 0) : groundOf('ember', tone, 0, 0)) : theme === 'city' ? (dirt ? '#b9ab90' : `hsl(${92 + tone * 14}, ${40 + tone * 4}%, ${35 + tone * 9}%)`) : theme === 'fen' ? (dirt || !k ? groundOf('fen', tone, dirt, 0) : fenGround(k, tone, 0))
     : LOOKS[theme] ? LOOKS[theme](k, tone, dirt) : dirt ? `hsl(${151 + tone * 9}, 18%, ${35 + tone * 9}%)` : `hsl(${177 + tone * 20}, ${25 + tone * 12}%, ${19 + tone * 10}%)`;
+  // What people built throws its shade the same way as trees and figures do: from every point as far right as .40 of its height, and .15 down. Houses, stalls
+  // and walls by their corners; lamps, signs and statues by their own outline laid on the ground.
+  const THROW = [.40, .15], SOLID = { house: [129, 69, .33], chapel: [162, 90, .33], stall: [96, 11, .12], tower: [190, 40, .2], rampart: [92, 0, 0], wall: [58, 0, 0] }, UPRIGHT = /lamp|lantern|torch|brazier|statue|signal|banner|flag|obelisk|signpost|notice|sign$|waymarker|monument|standard/, outlines = new Map();
+  function hull(P) { P.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = L => { const H = []; for (const p of L) { while (H.length > 1 && (H[H.length - 1][0] - H[H.length - 2][0]) * (p[1] - H[H.length - 2][1]) - (H[H.length - 1][1] - H[H.length - 2][1]) * (p[0] - H[H.length - 2][0]) <= 0) H.pop(); H.push(p); } H.pop(); return H; }; return half(P).concat(half(P.reverse())); }
+  function castOf(o) {      // the outline of an upright thing, thrown on the ground: a small black picture, soft at the far end
+    const k = o.kind + '|' + (o.v || 0); if (outlines.has(k)) return outlines.get(k); outlines.set(k, null); const box = City.art[o.kind]?.box || [200, 330, 100, 290], [w, h, ox, oy] = box; if (w > 420 || h > 520 || City.art[o.kind]?.live) return null;
+    const s = .5, c = document.createElement('canvas'); c.width = Math.ceil((w + h * THROW[0]) * s); c.height = Math.ceil((h * THROW[1] + 24) * s); const q = c.getContext('2d'), a = document.createElement('canvas'); a.width = w; a.height = h; const u = a.getContext('2d'); try { City.drawObject(u, { ...o, label: '' }, ox, oy); } catch { return null; }
+    const D = u.getImageData(0, 0, w, h), P = D.data; for (let i = 3; i < P.length; i += 4) { P[i - 3] = P[i - 2] = P[i - 1] = 0; P[i] = P[i] > 150 ? 255 : 0; } u.putImageData(D, 0, 0), window.giveBack?.(D); for (const [dx, dy, al] of [[0, 0, .5], [1.2, 0, .4], [-1.2, 0, .4], [0, .9, .4], [0, -.9, .4]]) { q.globalAlpha = al; q.setTransform(s, 0, -THROW[0] * s, -THROW[1] * s, (oy * THROW[0] + dx) * s, (oy * THROW[1] + 10 + dy) * s); q.drawImage(a, 0, 0, w, oy + 2, 0, 0, w, oy + 2); }
+    const r = { c, x: -ox, y: -10, w: c.width / s, h: c.height / s }; outlines.set(k, r); return r;
+  }
+  const throwsOwn = o => !!SOLID[o.kind] || o.kind === 'meadow_cottage' || UPRIGHT.test(o.kind);
+  let castCv = null;
+  function builtShade(g, G, cells) {      // laid last, over grass and paving alike
+    const near = objects.filter(o => { if (!throwsOwn(o)) return false; const sx = (o.x - o.y) * TW / 2 - G.ox, sy = (o.x + o.y) * TH / 2 - G.oy; return sx > -330 && sy > -190 && sx < G.w + 220 && sy < G.h + 160; }); if (!near.length) return; const k = .75, w = Math.ceil(G.w * k), h = Math.ceil(G.h * k); castCv ||= document.createElement('canvas'); castCv.width = w; castCv.height = h; const q = castCv.getContext('2d'); q.scale(k, k); q.fillStyle = '#000'; let n = 0;
+    for (const o of near) if (throwShade(q, G, o, (o.x - o.y) * TW / 2 - G.ox, (o.x + o.y) * TH / 2 - G.oy)) n++; if (n) { q.globalCompositeOperation = 'source-in'; q.fillStyle = '#12242c'; q.fillRect(0, 0, G.w, G.h);
+      g.save(); g.beginPath(); for (const [, , , px, py, own] of cells) if (own) { g.moveTo(px, py - .4); g.lineTo(px + TW / 2 + .8, py + TH / 2); g.lineTo(px, py + TH + .4); g.lineTo(px - TW / 2 - .8, py + TH / 2); g.closePath(); } g.clip(); g.imageSmoothingEnabled = true; const e = 1.1; for (const [dx, dy] of [[-e, 0], [e, 0], [0, -e * .7], [0, e * .7]]) { g.globalAlpha = .095; g.drawImage(castCv, dx, dy, w / k, h / k); } g.restore(); }
+    castCv.width = castCv.height = 1;
+  }
+  function throwShade(q, G, o, sx, sy) {
+    const S = SOLID[o.kind] || (o.kind === 'meadow_cottage' ? [92, 74, .33] : null); if (S) { let [h, rise, over] = S; if (o.big) { h += 23; rise += 19; } const w = o.width || 1.8, d = o.depth || 1.2, P = [], at = (x, y, z) => P.push([sx + (x - y) * TW / 2 + z * THROW[0], sy + (x + y) * TH / 2 + z * THROW[1]]);
+      for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { at(a * w / 2, b * d / 2, 0); at(a * (w / 2 + over), b * (d / 2 + over), h); } if (rise) for (const a of [-1, 1]) at(a * (w / 2 + over), 0, h + rise); const H = hull(P); q.beginPath(); H.forEach((p, i) => i ? q.lineTo(...p) : q.moveTo(...p)); q.closePath(); q.fill(); return true; }
+    if (!UPRIGHT.test(o.kind) || City.art[o.kind]?.ground) return false; const c = castOf(o); if (!c) return false; q.drawImage(c.c, sx + c.x, sy + c.y, c.w, c.h); return true;
+  }
   // The shade of the plants and stones that stand in or near a chunk, into its one shade layer.
   function* shadeInto(q, G) {
     let n = 0; const set = spriteSet(); q.fillStyle = '#000';
-    for (const o of objects) { const sx = (o.x - o.y) * TW / 2 - G.ox, sy = (o.x + o.y) * TH / 2 - G.oy; if (sx < -190 || sy < -130 || sx > G.w + 150 || sy > G.h + 110) continue; const p = plantOf(o, set);
+    for (const o of objects) { const sx = (o.x - o.y) * TW / 2 - G.ox, sy = (o.x + o.y) * TH / 2 - G.oy; if (sx < -190 || sy < -130 || sx > G.w + 150 || sy > G.h + 110) continue; if (throwsOwn(o)) continue; const p = plantOf(o, set);
       if (p) { const s = Flora.shade(p, plantV(o)), z = plantSize(o); q.drawImage(s.c, sx + s.x * z, sy + s.y * z, s.w * z, s.h * z); if (++n % 6 === 0) yield; }
       else { const w = growthOf(o, set), r = w?.[1]; if (w?.[2] && w[0] === 'wild') { const s = Wilds.get(w[2], plantV(o)).shade, z = plantSize(o); q.drawImage(s.c, sx + s.x * z, sy + s.y * z, s.w * z, s.h * z); if (++n % 6 === 0) yield; } else if (r) { q.beginPath(); q.ellipse(sx + r * .42, sy + r * .20, r * 1.18, r * .46, .10, 0, 6.283); q.fill(); n++; } } }
     return n;
@@ -1070,7 +1101,7 @@
   function tintShade() { shadeG.save(); shadeG.globalCompositeOperation = 'source-in'; shadeG.fillStyle = '#12242c'; shadeG.fillRect(0, 0, VW, VH); shadeG.restore(); return shadeCv; }
   // Painted ground takes a while, so it is made in steps: a chunk about to come into view gets a few milliseconds a frame, and one that is
   // needed now is finished at once from wherever it had got to.
-  function landJob(cx, cy) { const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale), ch = { c, G, fringe: null, baked: stillWater(), standIn: null }; return { ch, it: landSteps(g, G, ch) }; }
+  function landJob(cx, cy) { const G = chunkGeom(cx, cy), [c, g] = canvasOf(G.w, G.h, chunkScale), ch = { c, G, fringe: null, baked: stillWater(), standIn: null }; const steps = function* () { yield* landSteps(g, G, ch); Flora.settle(c); }; return { ch, it: steps() }; }
   let early = false;      // a slow machine may show a chunk before its last details are in
   function landChunk(cx, cy) { const k = zone + '|' + (cy * 100 + cx); let job = making.get(k); making.delete(k); if (!job || job.ch.baked !== stillWater()) job = landJob(cx, cy); let r; while (!(r = job.it.next()).done) if (r.value === 'base' && early && job.ch.plain) { job.at = [cx, cy]; job.ch.partial = true; making.set(k, job); return job.ch; }      // shown with its colours, texture and water; the tufts and the shade follow within a few frames
     job.ch.partial = false; return job.ch; }
@@ -1104,12 +1135,12 @@
     if (!mixed) return; for (let pass = 0; pass < 4; pass++) { const R = 2; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let t = 0; for (let k = -R; k <= R; k++) { const q = Math.max(0, Math.min(N - 1, (pass & 1 ? y : x) + k)); t += pass & 1 ? A[q * N + x] : A[y * N + q]; } B[y * N + x] = t / (R * 2 + 1); } [A, B] = [B, A]; }
     const c = g.canvas, k = chunkScale, W = Math.ceil(G.w * k), H = Math.ceil(G.h * k), I = g.getImageData(0, 0, W, H), D = new Uint32Array(I.data.buffer), S = D.slice(), P = I.data; let any = false;
     for (let y = 0; y < CH; y++) for (let x = 0; x < CH; x++) { const o = (y * CH + x) * 2; if (from[o] === 99) continue; const X = G.x0 + x, Y = G.y0 + y, cx = (X - Y) * TW / 2 - G.ox, cy = (X + Y) * TH / 2 - G.oy, mx = Math.round((from[o] - from[o + 1]) * TW / 2 * k), my = Math.round((from[o] + from[o + 1]) * TH / 2 * k);
-      for (let py = Math.max(0, Math.floor(cy * k)); py < Math.min(H, (cy + TH) * k + 1); py++) for (let px = Math.max(0, Math.floor((cx - TW / 2) * k)); px < Math.min(W, (cx + TW / 2) * k + 1); px++) {
-        const sx = (px + .5) / k - cx, sy = (py + .5) / k - cy, u = sx / TW + sy / TH, v = sy / TH - sx / TW; if (u < -.012 || v < -.012 || u >= 1.012 || v >= 1.012) continue;
-        const fx = (x + u + M) * Q - .5, fy = (y + v + M) * Q - .5, ix = fx | 0, iy = fy | 0, a = fx - ix, b = fy - iy, e = iy * N + ix, L = (A[e] * (1 - a) + A[e + 1] * a) * (1 - b) + (A[e + N] * (1 - a) + A[e + N + 1] * a) * b; if (L < .16) continue;
-        const wx = X + u, wy = Y + v, n = L - .40 + (Landscape.noise(wx * 1.7 + 5, wy * 1.7) - .5) * .20 + (Landscape.noise(wx * 9, wy * 9 + 3) - .5) * .13; if (n < -.10) continue; const q = py * W + px; any = true;
-        if (n > 0) { const z = (py + my) * W + px + mx; if (z >= 0 && z < S.length && S[z] >>> 24) D[q] = S[z]; } else { const f = 1 - .42 * (1 + n / .10) ** 2, w = q * 4; P[w] *= f; P[w + 1] *= f; P[w + 2] *= f; } } }
-    if (any) g.putImageData(I, 0, 0);
+      for (let py = Math.max(0, Math.floor((cy - 2) * k)); py < Math.min(H, (cy + TH + 3) * k + 1); py++) for (let px = Math.max(0, Math.floor((cx - TW / 2 - 6) * k)); px < Math.min(W, (cx + TW / 2 + 6) * k + 1); px++) {
+        const sx = (px + .5) / k - cx, sy = (py + .5) / k - cy, u = sx / TW + sy / TH, v = sy / TH - sx / TW; if (u < -.075 || v < -.075 || u >= 1.075 || v >= 1.075) continue; const rim = u < -.012 || v < -.012 || u >= 1.012 || v >= 1.012;
+        const fx = (x + u + M) * Q - .5, fy = (y + v + M) * Q - .5, ix = fx | 0, iy = fy | 0, a = fx - ix, b = fy - iy, e = iy * N + ix, L = (A[e] * (1 - a) + A[e + 1] * a) * (1 - b) + (A[e + N] * (1 - a) + A[e + N + 1] * a) * b; if (L < (rim ? .5 : .16)) continue;
+        const wx = X + u, wy = Y + v, n = L - .40 + (Landscape.noise(wx * 1.7 + 5, wy * 1.7) - .5) * .20 + (Landscape.noise(wx * 9, wy * 9 + 3) - .5) * .13; if (n < (rim ? 0 : -.10)) continue; const q = py * W + px; any = true;
+        if (n > 0) { const z = (py + my) * W + px + mx; if (z >= 0 && z < S.length && S[z] >>> 24 === 255 && S[q] >>> 24 === 255) D[q] = S[z]; } else { const f = 1 - .42 * (1 + n / .10) ** 2, w = q * 4; P[w] *= f; P[w + 1] *= f; P[w + 2] *= f; } } }
+    if (any) g.putImageData(I, 0, 0); window.giveBack?.(I, S);
   }
   function renderChunk(cx, cy, onto) {      // onto { g, G }: the ground is there already (landscape.js), only its details are drawn
     if (!onto && painted()) return landChunk(cx, cy);
@@ -1233,6 +1264,7 @@
             g.fillStyle = `hsl(${30 + r() * 12}, ${8 + r() * 6}%, ${l}%)`; g.beginPath(); g.ellipse(qx, qy, TW / 6.6, TH / 6.6, 0, 0, 6.283); g.fill();
             g.strokeStyle = 'rgba(60,52,40,.35)'; g.lineWidth = .9; g.stroke();
           }
+        } else if (onto && window.Floors && (dirt === 2 || dirt === 3)) {              // squares and brick courts: laid whole (floors.js flags)
         } else if (dirt === 2) {                                                       // marble paving: seams and a few inlays
           g.strokeStyle = 'rgba(120,105,80,.38)'; g.lineWidth = 1; g.beginPath(); g.moveTo(px, py); g.lineTo(px + TW / 2, py + TH / 2); g.lineTo(px, py + TH); g.lineTo(px - TW / 2, py + TH / 2); g.closePath(); g.stroke();
           if (((x * 7 + y * 13) % 5) === 0) { g.fillStyle = 'rgba(190,168,120,.55)'; g.beginPath(); g.moveTo(px, py + TH * .3); g.lineTo(px + TW * .2, py + TH / 2); g.lineTo(px, py + TH * .7); g.lineTo(px - TW * .2, py + TH / 2); g.closePath(); g.fill(); }
@@ -1407,6 +1439,7 @@
       else if (!zdef.shapeFloor) { if (!vault && x === MAP - 1) face(1); if (!vault && y === MAP - 1) face(-1); }
     }
     if (onto && zdef.theme === 'city') lawnEdges(g, G);
+    if (onto && zdef.theme === 'city' && window.Floors) for (const kind of [2, 3]) { const on = (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && map.dirt[y * MAP + x] === kind, cells = []; for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) if (on(x, y)) cells.push([x, y, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy]); Floors.flags(g, G, kind, cells, on); }
     if (boards?.length) Floors.deck(g, boards, (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP && !!map.floor[y * MAP + x] && (!!map.dirt[y * MAP + x] || square(x, y)) && !onto.paved(x, y));
     if(zdef.theme==='ember') EmberwakeArt.shine(g,G,CH,TW,TH,zdef);
     if(zdef.theme==='emberwake'||zdef.theme==='ember') EmberwakeArt.molten(g,G,CH,TW,TH,zdef);
@@ -1416,7 +1449,7 @@
     const k = cy * 100 + cx; let ch = chunks.get(k);
     if (ch && staleChunk(ch)) { freeChunk(ch); chunks.delete(k); ch = null; }
     if (!ch) {
-      early = window.Landscape?.tier > 0 || !!window.Water?.software; try { ch = renderChunk(cx, cy); } finally { early = false; }
+      early = window.Landscape?.tier > 0 || !!window.Water?.software; try { ch = renderChunk(cx, cy); } finally { early = false; } if (!painted()) window.Flora?.settle(ch.c);
       if (chunks.size >= chunkCacheLimit) {
         const oldest = chunks.keys().next().value, old = chunks.get(oldest);
         freeChunk(old); chunks.delete(oldest);
@@ -3063,7 +3096,7 @@
       layers(g, [[17, OUTLINE, .5, 0], [10, e.glow, .75, 1], [4, '#ffffff', 1, 0]], fade, 0, () => {
         g.beginPath(); g.moveTo(x - dx * len, y - dy * len); g.lineTo(x + dx * len, y + dy * len);
       });
-      g.globalAlpha = fade; g.fillStyle = e.core; g.font = 'bold 20px sans-serif'; g.textAlign = 'center';
+      g.globalAlpha = fade; g.fillStyle = e.core; g.font = '20px "Jua", sans-serif'; g.textAlign = 'center';
       g.fillText(String(e.index + 1), x + Math.cos(an + 1.571) * 58, y + Math.sin(an + 1.571) * 58);
     } else if (e.kind === 'skAssassinAssassinate') {
       const [x, y] = w2s(e.x, e.y, 45), charge = Math.min(1, e.t / .23), blow = Math.max(0, (e.t - .22) / .5);
@@ -4042,7 +4075,7 @@
         Figures.draw(g, frame, ...(head ? [Math.round(head[0]) - 24, Math.round(head[1]) - 27, 48, 48] : sprite.meta.portrait || [56, 18, 48, 48]), 0, 0, 96, 96);
         return !window.Figures3D?.on;      // with models on, ask again until the model is in
       }
-      g.fillStyle='#352c49'; g.fillRect(0,0,96,96); g.fillStyle='#f8e0a4'; g.font='bold 50px sans-serif'; g.textAlign='center'; g.fillText(target.name.slice(0,1).toUpperCase(),48,65); return false;
+      g.fillStyle='#352c49'; g.fillRect(0,0,96,96); g.fillStyle='#f8e0a4'; g.font='50px "Jua", sans-serif'; g.textAlign='center'; g.fillText(target.name.slice(0,1).toUpperCase(),48,65); return false;
     }
     const g = canvas.getContext('2d'), s = { kind: target.kind, d: SLIME[target.kind] }, src = enemySource(s), img = src?.img[target.kind];
     g.clearRect(0, 0, canvas.width, canvas.height);
@@ -4609,6 +4642,16 @@
       g.beginPath(); g.ellipse(px, py, 130 * sc, 28 * sc, 0, 0, 6.283); g.ellipse(px - 70 * sc, py + 8 * sc, 80 * sc, 22 * sc, 0, 0, 6.283); g.ellipse(px + 76 * sc, py + 10 * sc, 90 * sc, 22 * sc, 0, 0, 6.283); g.fill();
     }
   }
+  // Names in a crowd make room for each other: the target's name and the nearest ones keep their place, the others glide up a line at a time.
+  const foeLabel = s => `Lv ${s.level ?? '?'} ${s.d.name || s.kind}${s.d.elite ? ' · Elite' : ''}`, foeWidth = new Map();
+  function spreadNames(g, plates) {
+    const L = plates.filter(p => p.s && (hero.target === p.s || Math.hypot(hero.x - p.s.x, hero.y - p.s.y) < 7)); if (!L.length) return;
+    L.sort((a, b) => (b.s === hero.target) - (a.s === hero.target) || b.sy - a.sy || a.sx - b.sx); const put = []; g.save(); g.font = '16px "Jua", sans-serif';
+    for (const p of L) { const t = foeLabel(p.s); let w = foeWidth.get(t); if (!w) { if (foeWidth.size > 400) foeWidth.clear(); foeWidth.set(t, w = g.measureText(t).width + 8); }
+      const y = p.sy + p.barY - 8; let up = 0; for (let n = 0; n < 7; n++) { const hit = put.find(q => Math.abs(q[0] - p.sx) < (q[2] + w) / 2 && Math.abs(q[1] - (y - up)) < 17); if (!hit) break; up = y - hit[1] + 17.5; }
+      put.push([p.sx, y - up, w]); const was = p.s.nameUp ?? up; p.s.nameUp = Math.abs(up - was) < .5 ? up : was + (up - was) * .18; }
+    g.restore();
+  }
   // Over the city (screen space): drifting blossom petals and the odd pigeon crossing the sky.
   function drawBlossom(g, t) {
     for (let i = 0; i < 34; i++) {
@@ -4616,11 +4659,17 @@
       g.globalAlpha = .55 + (i % 3) * .15; g.fillStyle = i % 4 ? '#ffd0dc' : '#fff0d0';
       g.save(); g.translate(x, y); g.rotate(t * (.8 + i % 3 * .4) + i); g.beginPath(); g.ellipse(0, 0, 3.4, 1.8, 0, 0, 6.283); g.fill(); g.restore();
     }
-    g.globalAlpha = 1; g.strokeStyle = 'rgba(70,64,80,.7)'; g.lineWidth = 2; g.lineCap = 'round';
-    for (let i = 0; i < 6; i++) {
-      const u = ((t * .028 + i * .17) % 1), x = -40 + u * (VW + 80), y = 120 + i * 58 + Math.sin(u * 9 + i) * 24, flap = Math.sin(t * 9 + i * 2) * 5;
-      g.beginPath(); g.moveTo(x - 9, y + flap); g.quadraticCurveTo(x - 3, y - 4, x, y); g.quadraticCurveTo(x + 3, y - 4, x + 9, y + flap); g.stroke();
+    g.globalAlpha = 1; if ((window.DayNight?.nightMix || 0) < .35) for (let i = 0; i < 6; i++) {      // pigeons over the roofs, seen from above (asleep at night): a loose flock, each beating its wings in its own time and gliding between
+      const T = t * .034 + (i > 3 ? .52 : 0), u = ((T + (i % 4) * .021) % 1 + 1) % 1, run = Math.floor(T + (i % 4) * .021), y0 = 130 + hash2(run, i > 3 ? 7 : 3, 91) * 470, at = v => [-90 + v * (VW + 180), y0 + (i % 4) * 27 - (i % 2) * 13 + Math.sin(v * 5 + i * .4 + run) * 46 - v * 60], [x, y] = at(u), [nx, ny] = at(u + .004);
+      const glide = Math.sin(t * .9 + i * 1.7) > .55, beat = glide ? .25 : Math.sin(t * 13 + i * 2.1), s = 1 + (i % 3) * .08; pigeon(g, x + 46, y + 96, Math.atan2(ny - y, nx - x), beat, s, i, true); pigeon(g, x, y, Math.atan2(ny - y, nx - x), beat, s, i, false);
     }
+  }
+  function pigeon(g, x, y, a, beat, s, i, shadow) {
+    const C = [['#8d96a8', '#5d6578', '#c9ced8'], ['#a7adb9', '#6b7182', '#dfe2e8'], ['#7b7f90', '#4a4e60', '#b4b9c6']][i % 3], span = 12.5 * (.62 + .38 * Math.abs(beat)), up = -beat * 5; g.save(); g.translate(x, y); g.scale(s, s * (shadow ? .6 : 1)); g.rotate(a); if (shadow) { g.globalAlpha = .16; g.fillStyle = '#1a2230'; }
+    const wing = e => { g.beginPath(); g.moveTo(3.4, e * 1.6); g.quadraticCurveTo(4.6, e * span * .55 + up * .5, .6, e * span + up); g.quadraticCurveTo(-3.6, e * span * .82 + up, -4.6, e * span * .45 + up * .4); g.quadraticCurveTo(-4.4, e * 3, -2.8, e * 1.6); g.closePath(); };
+    for (const e of [-1, 1]) { if (!shadow) g.fillStyle = e < 0 ? C[0] : C[1]; wing(e); g.fill(); if (!shadow) { g.strokeStyle = 'rgba(38,40,54,.7)'; g.lineWidth = .8; g.stroke(); g.strokeStyle = 'rgba(40,42,58,.75)'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(-1.6, e * 3); g.quadraticCurveTo(-1.8, e * span * .5 + up * .4, -1, e * span * .8 + up * .8); g.stroke(); } }
+    if (!shadow) g.fillStyle = C[2]; g.beginPath(); g.moveTo(-5, -1.6); g.lineTo(-11, -3.4); g.lineTo(-11.6, 0); g.lineTo(-11, 3.4); g.lineTo(-5, 1.6); g.closePath(); g.fill(); if (!shadow) { const q = g.createLinearGradient(0, -3, 0, 3); q.addColorStop(0, C[2]); q.addColorStop(1, C[1]); g.fillStyle = q; } g.beginPath(); g.ellipse(0, 0, 7, 2.9, 0, 0, 6.283); g.fill(); if (!shadow) { g.strokeStyle = 'rgba(38,40,54,.6)'; g.lineWidth = .7; g.stroke(); g.fillStyle = '#4d6a66'; } g.beginPath(); g.ellipse(6.6, 0, 2.5, 2, 0, 0, 6.283); g.fill(); if (!shadow) { g.fillStyle = '#d8b48a'; g.fillRect(8.8, -.5, 1.8, 1); }
+    g.restore();
   }
   // Fireflies drifting over the fen (screen space): slow wandering dots that pulse yellow-green.
   function drawFireflies(g, t) {
@@ -4744,9 +4793,9 @@
   // Wisps of cloud drifting past in front, and sparks of bridge-glass.
   function drawSkyWeather(g, t) {
     g.save();
-    for (let i = 0; i < 7; i++) {
-      const x = ((i * 313 + t * (38 + (i % 3) * 14)) % (VW + 600) + VW + 600) % (VW + 600) - 300, y = (i * 137 + 40 + Math.sin(t * .2 + i) * 20) % VH, sc = 1 + (i % 3) * .5;
-      g.globalAlpha = .16; g.drawImage(Depths.bank(i % 5), x - 210 * sc, y - 34 * sc, 420 * sc, 56 * sc);
+    const wisp = Craft.puff([236, 243, 255]); for (let i = 0; i < 7; i++) {      // thin cloud blowing past: soft tufts strung out along the wind, no two strings alike
+      const sc = 1 + (i % 3) * .5, W = 210 * sc, x = ((i * 313 + t * (38 + (i % 3) * 14)) % (VW + W * 4) + VW + W * 4) % (VW + W * 4) - W * 2, y = (i * 137 + 40 + Math.sin(t * .2 + i) * 20) % VH;
+      for (let k = 0; k < 7; k++) { const q = hash2(i, k, 71), u = (k - 3) / 3, w = W * (.45 + q * .5) * (1.1 - Math.abs(u) * .5), h = w * (.16 + hash2(k, i, 72) * .12); g.globalAlpha = .13 * (1 - Math.abs(u) * .6) * (.6 + q * .4); g.drawImage(wisp, x + u * W - w / 2 + Math.sin(t * .3 + k * 2 + i) * 8, y + (hash2(i, k, 73) - .5) * 26 * sc - h / 2, w, h); }
     }
     g.globalAlpha = 1; g.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 26; i++) { const a = Math.max(0, Math.sin(t * 1.7 + i * 2.3)); if (a < .2) continue; const x = (i * 211.7 + Math.sin(t * .3 + i) * 30) % VW, y = (i * 97.3 + t * 12) % VH; g.fillStyle = `hsla(${(i * 47 + t * 30) % 360}, 100%, 80%, ${a * .6})`; g.fillRect(x, y, 2, 2); }
@@ -5076,6 +5125,11 @@
       g.beginPath(); let x = x0, y = 40; g.moveTo(x, y); for (let i = 0; i < 9; i++) { x += (rng() - .5) * 60; y += 38 + rng() * 22; g.lineTo(x, y); if (i === 3) { const bx = x, by = y; g.moveTo(bx, by); g.lineTo(bx + 40 * (rng() - .3), by + 90); g.moveTo(x, y); } } g.stroke(); g.shadowBlur = 0;
     }
   }
+  // Rain: every drop falls at its own place, a new one each time, near ones long and quick, far ones short and faint; where they land a ring opens.
+  function downpour(g, t, st) {
+    g.save(); g.lineCap = 'round'; for (let L = 0; L < 3; L++) { const n = [90, 70, 34][L] * st, len = [11, 19, 34][L], sp = [620, 880, 1250][L]; g.strokeStyle = `rgba(200,216,238,${[.20, .28, .30][L] * st})`; g.lineWidth = [.8, 1.1, 1.6][L]; g.beginPath(); for (let i = 0; i < n; i++) { const f = t * sp * (.9 + hash2(i, L, 81) * .2) / (VH + 80) + hash2(i, L, 82), c = Math.floor(f), y = (f - c) * (VH + 80) - 40, x = hash2(i + L * 200, c % 997, 83) * (VW + 160) - 40 - (f - c) * VH * .2, l = len * (.7 + hash2(i, c % 991, 84) * .6); g.moveTo(x, y); g.lineTo(x - l * .2, y + l); } g.stroke(); }
+    g.lineWidth = 1; for (let i = 0; i < 46 * st; i++) { const f = t * 2.2 + hash2(i, 3, 85), c = Math.floor(f), u = f - c, x = hash2(i, c % 983, 86) * VW, y = hash2(i, c % 977, 87) * VH, r = 2 + u * 7; g.strokeStyle = `rgba(214,228,246,${(1 - u) * .34 * st})`; g.beginPath(); g.ellipse(x, y, r, r * .5, 0, 0, 6.283); g.stroke(); } g.restore();
+  }
   function drawWyrdWeather(g, t) {
     const st = stormLevel();
     g.save();
@@ -5087,9 +5141,7 @@
     }
     g.globalAlpha = 1;
     if (st > .08) {                                                   // rain on the heights
-      g.strokeStyle = `rgba(190,210,235,${.32 * st})`; g.lineWidth = 1.2; g.beginPath();
-      for (let i = 0; i < 150 * st; i++) { const x = ((i * 97.3 + t * 160) % (VW + 200)) - 100, y = (i * 53.9 + t * 760) % (VH + 60) - 30; g.moveTo(x, y); g.lineTo(x - 7, y + 18); }
-      g.stroke();
+      downpour(g, t, st);
     }
     const L = lightningAt(t);
     if (L.flash > 0) { g.fillStyle = `rgba(215,232,255,${L.flash * (.1 + .3 * st)})`; g.fillRect(0, 0, VW, VH); }
@@ -5188,19 +5240,19 @@
   function drawSign(g, sign, sx, sy, near) {
     const glint = reducedMotion() ? .5 : .5 + .5 * Math.sin(tAll * 3 + sign.x);
     Relics.notice(g, sx, sy, glint); g.save(); g.translate(sx, sy); g.textAlign = 'center'; g.textBaseline = 'middle';
-    if (near) { g.font = 'bold 13px sans-serif'; g.lineWidth = 3; g.strokeStyle = '#281d20'; g.fillStyle = '#fff1c8'; g.strokeText('F · Read', 0, -96); g.fillText('F · Read', 0, -96); }
+    if (near) { g.font = '13px "Jua", sans-serif'; g.lineWidth = 3; g.strokeStyle = '#281d20'; g.fillStyle = '#fff1c8'; g.strokeText('F · Read', 0, -96); g.fillText('F · Read', 0, -96); }
     g.restore();
   }
   function drawChest(g, chest, sx, sy) {
     const left = Math.max(0, Math.ceil(chest.expiresAt - tAll));
     if (chestSrc) {
       drawChestFrame(g, 0, reducedMotion() ? 0 : Math.floor(tAll * 6 + chest.x * 7) % 6, sx, sy);
-      g.save(); g.translate(sx, sy); g.font = 'bold 13px sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#281d20'; g.fillStyle = left <= 30 ? '#ff9a83' : '#fff1c8';
+      g.save(); g.translate(sx, sy); g.font = '13px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#281d20'; g.fillStyle = left <= 30 ? '#ff9a83' : '#fff1c8';
       const text = `${Math.floor(left / 60)}:${String(left % 60).padStart(2,'0')}`, ty = Math.round(-40 * CHEST_SCALE); g.strokeText(text,0,ty); g.fillText(text,0,ty); g.restore();
       return;
     }
     g.save(); g.translate(sx, sy); g.save(); g.scale(CHEST_SCALE, CHEST_SCALE); Plates.chest(g); g.restore();
-    g.font = 'bold 13px sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#281d20'; g.fillStyle = left <= 30 ? '#ff9a83' : '#fff1c8';
+    g.font = '13px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#281d20'; g.fillStyle = left <= 30 ? '#ff9a83' : '#fff1c8';
     const label = `${Math.floor(left / 60)}:${String(left % 60).padStart(2,'0')}`, ly = Math.round(-40 * CHEST_SCALE); g.strokeText(label,0,ly); g.fillText(label,0,ly); g.restore();
   }
   // A gate: two stone posts, a lintel and a swirling plane between them. The server owns the actual move.
@@ -5312,7 +5364,7 @@
   function paintHeroBody(g, t) {
     drawMageWardShell(g, hero, t, true); drawPriestBuffShell(g, hero, t, true); drawHunterBuffShell(g, hero, t, true); if (hero.gm && hero.hidden) g.globalAlpha = .35; if (hero.sparkTravel) Spark.draw(g,hero,t); else { if (!hero.dead) window.Rebirth?.drawAura(g, hero.reborn?.tier, hero.mounted ? 1.25 : 1); const seated = isModular() && seatedInArt(hero, mageSpr); if(!seated)drawMount(g,hero); if(hero.mounted&&!seated)g.translate(0,-23); if (isModular()) {
         if (mageSpr) mageSpr.draw(g, hero, t);
-        else { g.fillStyle = '#8acfff'; g.font = '24px sans-serif'; g.textAlign = 'center'; g.fillText('✦', 0, -40); }
+        else { g.fillStyle = '#8acfff'; g.font = '24px "Jua", sans-serif'; g.textAlign = 'center'; g.fillText('✦', 0, -40); }
       } else { if (!warSpr && hero.hurtT > 0 && Math.floor(hero.hurtT * 40) % 2) g.globalAlpha = .6; if (warSpr) drawWarriorSprite(g, hero, t); else if (heroSpr) drawHeroSprite(g, hero, t); else { g.scale(1.3, 1.3); drawHero(g, hero, t); } } } drawMageWardShell(g, hero, t); drawPriestBuffShell(g, hero, t); drawHunterBuffShell(g, hero, t); drawLeadShoes(g, hero, t); drawPlayerStun(g, hero, t); if (hero.gm && hero.hidden) { g.globalAlpha = .8; g.strokeStyle = '#ffd24a'; g.lineWidth = 2; g.beginPath(); g.ellipse(0, 1, 26, 11, 0, 0, Math.PI * 2); g.stroke(); }
   }
   let ghostCv = null, ghostG = null;
@@ -5385,6 +5437,7 @@
     for (const [, o, sx, sy, plant, grown] of list) {
       if (plant) Flora.draw(g, plant, plantV(o), o, sx, sy, t, { size: plantSize(o), fade: 1, still: calm, whole: true });
       else if (grown?.[0] === 'wild') Wilds.draw(g, grown[2], plantV(o), o, sx, sy, t, { size: plantSize(o), fade: 1, still: calm });
+      else if (grown?.[0] === 'shorestone') Landscape.drawShoreStone(g, o, sx, sy, grown[1] || {}, calm ? 0 : t);
       else if (grown?.[0] === 'stone') Flora.drawStone(g, grown[1], plantV(o) + (o.v || 0) % 2 * 4, sx, sy + 3, true);
       else if (grown) Flora.drawSprig(g, grown[0], grown[0] === 'reeds' ? o.v : Math.floor(hash2(o.x * 5 | 0, o.y * 3 | 0, 7) * 12), o, sx, sy, t, calm, o.flip ?? hash2(o.x * 2 | 0, o.y * 7 | 0, 5) < .5);
       else if (!set[o.kind]) { City.drawObject(g, o, sx, sy, 1); City.animateObject(g, o, sx, sy, t); }
@@ -5508,7 +5561,7 @@
     // build the depth-sorted list of everything standing on the ground
     const list = [], onScreen = (sx, sy, m) => sx > -m && sx < VW + m && sy > -m * 1.6 && sy < VH + m * 1.6;
     const set = spriteSet(), plants = [], stones = [];
-    const L = landView(); if (L) { const S = Landscape.shore(L.map, L.MAP, L.objects, L.def.dock), [ax, ay] = L.shift; if (S.ponds) for (const r of Landscape.waterside(S, L.def.fishingSpots).reeds) { const [sx, sy] = w2s(r.x - ax, r.y - ay); if (onScreen(sx, sy, 60)) list.push({ d: r.x - ax + r.y - ay, o: r, sx, sy, grown: ['reeds'] }); } }
+    const L = landView(); if (L) { const S = Landscape.shore(L.map, L.MAP, L.objects, L.def.dock), [ax, ay] = L.shift; if (S.ponds) { const W = Landscape.waterside(S, L.def.fishingSpots); for (const r of W.reeds) { const [sx, sy] = w2s(r.x - ax, r.y - ay); if (onScreen(sx, sy, 60)) list.push({ d: r.x - ax + r.y - ay, o: r, sx, sy, grown: ['reeds'] }); } for (const r of W.stones) { const [sx, sy] = w2s(r.x - ax, r.y - ay); if (onScreen(sx, sy, 40)) list.push({ d: r.x - ax + r.y - ay, o: r, sx, sy, grown: ['shorestone', Landscape.land(L.def.theme)] }); } } }
     for (const source of [objects,window.Seasonal?.decor(zone)||[],window.Halloween?.objects(zone)||[],window.Christmas?.objects(zone)||[],window.Easter?.objects(zone)||[],window.Solstice?.objects(zone)||[],window.Valentines?.objects(zone)||[]]) for (const o of source) {
       if (o.kind === 'ew_lava' || o.kind === 'lava' || o.kind === 'water' || o.kind === 'post' || o.kind === 'void') continue;
       if (City.art[o.kind]?.ground) continue;
@@ -5575,6 +5628,7 @@
         if (it.grown) {
           const [kind, size] = it.grown, calm = reducedMotion() || !!window.Prefs?.lowGraphics;
           if (kind === 'wild') { const p = Wilds.get(it.grown[2], plantV(o)), z = plantSize(o), over = p.tall && it.d > hd && hsx > it.sx + (p.x + p.w * .22) * z && hsx < it.sx + (p.x + p.w * .78) * z && hsy > it.sy + (p.y + 10) * z && hsy - 110 < it.sy - 20; Wilds.draw(g, it.grown[2], plantV(o), o, it.sx, it.sy, t, { size: z, fade: over ? .45 : 1, still: calm || window.Landscape?.tier > 2 }); if (o.kind === 'ew_vent') City.animateObject(g, o, it.sx, it.sy, t); continue; }
+          if (kind === 'shorestone') Landscape.drawShoreStone(g, o, it.sx, it.sy, size || {}, calm ? 0 : t); else
           if (kind === 'stone') Flora.drawStone(g, size, plantV(o) + (o.v || 0) % 2 * 4, it.sx, it.sy + 3, o.kind !== 'cairn_pebble' && (!it.grown[2] || it.grown[2].id === 'v') && !(map.gk && [1, 2, 6].includes(map.gk[(o.y | 0) * MAP + (o.x | 0)])), it.grown[2]?.pal ? it.grown[2] : o.kind === 'cairn_pebble' || it.grown[2] === 'ash');
           else Flora.drawSprig(g, kind, kind === 'reeds' ? o.v : Math.floor(hash2(o.x * 5 | 0, o.y * 3 | 0, 7) * 12), o, it.sx, it.sy, t, calm, o.flip ?? hash2(o.x * 2 | 0, o.y * 7 | 0, 5) < .5); continue;
         }
@@ -5636,18 +5690,21 @@
     drawCloudShade(g, t);
     // Light is applied after the world and before UI plates, attacks, loot labels and other combat feedback.
     const nightFocus = { hero: [hsx, hsy], target: hero.target && !hero.target.dead ? w2s(hero.target.x, hero.target.y) : null };
-    window.DayNight?.draw(g, VW, VH, map.vlights?.length ? nightLights.filter(o => !ownHidden(o)).concat(map.vlights) : nightLights, w2s, nightFocus);
+    const across = map.ghosts?.length ? (map.ghostLights?.of === map.ghosts && map.ghostLights.n === map.ghosts.length ? map.ghostLights : (map.ghostLights = Object.assign(map.ghosts.filter(burns), { of: map.ghosts, n: map.ghosts.length }))) : null;      // lamps beyond the border shine too
+    const own = map.vlights?.length ? nightLights.filter(o => !ownHidden(o)).concat(map.vlights) : nightLights;
+    window.DayNight?.draw(g, VW, VH, across?.length ? own.concat(across) : own, w2s, nightFocus);
     { const n = (window.DayNight?.nightMix || 0) * (window.DayNight?.outdoorBlend ?? 1); if (n > .05) window.EmberwakeArt?.nightShine(g, VW, VH, zdef, ...camS(), n); }
     window.Wilds?.night(g);
+    spreadNames(g, plates);
     for (const p of plates) {
       if (p.npc) { City.drawNpcPlate(g, p.npc, p.sx, p.sy, p.near); continue; }
       if (p.s) {
         const s = p.s; g.save(); g.translate(p.sx, p.sy);
         if (s.hp < s.maxHp) { const w = 52 * s.d.scale ** .7; Plates.bar(g, s, -w / 2, p.barY - 1, w, 5.5, s.hp / s.maxHp, s.d.elite || s.d.boss ? 'elite' : 'foe'); }
         if (hero.target === s || Math.hypot(hero.x - s.x, hero.y - s.y) < 7) {
-          const label = `Lv ${s.level ?? '?'} ${s.d.name || s.kind}${s.d.elite ? ' · Elite' : ''}`;
-          g.font = '16px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = OL; g.fillStyle = levelColor(s.level);
-          g.strokeText(label, 0, p.barY - 8); g.fillText(label, 0, p.barY - 8);
+          const label = foeLabel(s), y = p.barY - 8 - (s.nameUp || 0);
+          g.font = '16px "Jua", sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = OL; g.fillStyle = levelColor(s.level);
+          g.strokeText(label, 0, y); g.fillText(label, 0, y);
         }
         g.restore(); continue;
       }
@@ -6043,7 +6100,8 @@
   }
   function miniRenderOf(c) {                  // land and shallows of the zone context `c`
     const keep = snapCtx(); adoptCtx(c);
-    try { return { base: renderMini(), water: renderShallows(), size: c.MAP, at: performance.now() }; } finally { adoptCtx(keep); }
+    const set = c => window.Flora && c instanceof HTMLCanvasElement ? Flora.settle(c) : c;
+    try { return { base: set(renderMini()), water: set(renderShallows()), size: c.MAP, at: performance.now() }; } finally { adoptCtx(keep); }
   }
   // One zone per timer tick (250 ms apart), so building the map arrays and the canvases of a far neighbour never lands inside a single frame or two builds back to back.
   function miniWant(z) {
@@ -6205,7 +6263,7 @@
           mctx.beginPath(); mctx.moveTo(x, y - 8); mctx.lineTo(x + 7, y); mctx.lineTo(x, y + 8); mctx.lineTo(x - 7, y); mctx.closePath(); mctx.stroke();
           mctx.strokeStyle = q.color; mctx.lineWidth = 1.5; mctx.stroke();
         } else {
-          mctx.font = 'bold 15px sans-serif'; mctx.strokeText(q.symbol, x, y); mctx.fillText(q.symbol, x, y);
+          mctx.font = '15px "Jua", sans-serif'; mctx.strokeText(q.symbol, x, y); mctx.fillText(q.symbol, x, y);
         }
       }
       mctx.restore();

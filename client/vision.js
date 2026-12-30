@@ -11,7 +11,7 @@
   const L = {}; let job = null, done = false;
 
   // Per-pixel painting, a band of rows at a time so that no frame waits for it.
-  function* paint(w, h, f) { const [c, g] = canvas(w, h), im = g.createImageData(w, h), d = im.data, o = [0, 0, 0, 0]; for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) { f(x, y, o); const i = (y * w + x) * 4; d[i] = o[0]; d[i + 1] = o[1]; d[i + 2] = o[2]; d[i + 3] = o[3] * 255; } if (y % 10 === 9) yield; } g.putImageData(im, 0, 0); return c; }
+  function* paint(w, h, f) { const [c, g] = canvas(w, h), im = g.createImageData(w, h), d = im.data, o = [0, 0, 0, 0]; for (let y = 0; y < h; y++) { for (let x = 0; x < w; x++) { f(x, y, o); const i = (y * w + x) * 4; d[i] = o[0]; d[i + 1] = o[1]; d[i + 2] = o[2]; d[i + 3] = o[3] * 255; } if (y % 10 === 9) yield; } g.putImageData(im, 0, 0), window.giveBack?.(im); return c; }
   const billow = (x, y) => { const wx = N(x * .6 + 40, y * .6) * 9, wy = N(x * .6, y * .6 + 70) * 6, a = N(x + wx, y + wy), b = 1 - Math.abs(N(x * 2.1 + wy, y * 2.1 + 13) * 2 - 1); return a * .72 + b * .28; };
 
   function* build() {
