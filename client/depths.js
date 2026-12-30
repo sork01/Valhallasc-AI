@@ -81,12 +81,19 @@
   // Light under water, over everything: shafts from the surface, soft at both sides, and two nets of light sliding across each other. Both are
   // overlays, so they light the floor and leave the dark beyond the walls dark; the net lies on the floor and so moves with it.
   function sealight(g, L, w, h, t, cx, cy, k = 1) {
-    if (window.Prefs?.lowGraphics) return; g.save(); g.imageSmoothingEnabled = true; g.globalCompositeOperation = 'overlay'; const N = net(L);
+    if (window.Prefs?.lowGraphics) return; g.save(); g.imageSmoothingEnabled = true; if (window.Water?.software) { const s = shaft(L); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 3; i++) { g.globalAlpha = .07 * k; g.save(); g.transform(1, 0, .36, 1, wrap(i * 560 + t * 3 - cx * .14, w + 500) - 400, -30); g.drawImage(s, 0, 0, 150, h * .8); g.restore(); } g.restore(); return; } g.globalCompositeOperation = 'overlay'; const N = net(L);
     g.globalAlpha = .62 * k; tiles(g, N, 560, 290, cx + t * 7, cy + Math.sin(t * .21) * 12, w, h); g.globalAlpha = .44 * k; tiles(g, N, 390, 204, cx - t * 9 + 170, cy + t * 3 + 60, w, h);
     const s = shaft(L); for (let i = 0; i < 7; i++) { const x = wrap(i * 337 + t * 3 - cx * .14 + Math.sin(t * .13 + i * 2) * 30, w + 900) - 560, W = 130 + (i * 71) % 210; g.globalAlpha = .62 * k * (.6 + .4 * Math.sin(t * (.19 + i % 3 * .05) + i * 1.9)); g.save(); g.transform(1, 0, .36, 1, x, -30); g.drawImage(s, 0, 0, W, h * (.95 + (i % 3) * .16)); g.restore(); }
     g.restore();
   }
+  // Without a graphics chip every full-screen blend costs milliseconds: there the whole backdrop, soft as it is, is painted at a quarter of its size, a few times a second.
+  let small = null, smallAt = -1, smallKey = '';
   function draw(g, key, w, h, t, cx = 0, cy = 0) {
+    if (!LOOK[key]) return false; if (!window.Water?.software || window.Prefs?.lowGraphics || LOOK[key].sea) return paint(g, key, w, h, t, cx, cy); const W = Math.ceil(w / 4), H = Math.ceil(h / 4), now = performance.now(), id = key + W + ',' + H;
+    if (!small) small = make(1, 1).getContext('2d'); if (small.canvas.width !== W || small.canvas.height !== H) { small.canvas.width = W; small.canvas.height = H; smallAt = -1; } if (id !== smallKey || smallAt < 0 || now - smallAt > 160 || now < smallAt) { smallKey = id; smallAt = now; small.setTransform(W / w, 0, 0, H / h, 0, 0); paint(small, key, w, h, t, cx, cy); }
+    g.save(); g.imageSmoothingEnabled = true; g.drawImage(small.canvas, 0, 0, w, h); g.restore(); return true;
+  }
+  function paint(g, key, w, h, t, cx = 0, cy = 0) {
     const o = LOOK[key]; if (!o) return false; const calm = !!window.Prefs?.lowGraphics, gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, o.ramp[0]); gr.addColorStop(.5, o.ramp[1]); gr.addColorStop(1, o.ramp[2]); g.fillStyle = gr; g.fillRect(0, 0, w, h); if (calm) return true;
     g.save(); g.imageSmoothingEnabled = true;
     if (o.stars) for (let i = 0; i < o.stars; i++) { const x = wrap(i * 197.31 - cx * .03, w), y = wrap(i * i * 13.7 + i * 91.7 - cy * .03, h), s = .7 + (i * 7 % 10) / 9; g.globalAlpha = (.25 + .5 * ((i * 37 % 11) / 11)) * (.75 + .25 * Math.sin(t * (1 + i % 5 * .3) + i)); g.fillStyle = '#e4f2ff'; g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill(); }
