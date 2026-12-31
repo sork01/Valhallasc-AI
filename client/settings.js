@@ -352,13 +352,11 @@
   for (const [id, enabled] of [['set-floating-all', true], ['set-floating-none', false]]) $(id).addEventListener('click', () => {
     window.Prefs.set({ floatingText: Object.fromEntries(floatingChecks.map(input => [input.dataset.floatingText, enabled])) });
   });
-  const figureStyle = $('set-figure-style');
   function syncPanel() {
     for (const input of floatingChecks) input.checked = window.Prefs.floatingText[input.dataset.floatingText];
     language.value = window.Prefs.lang;
     $('set-low-graphics').checked = window.Prefs.lowGraphics;
     $('set-show-fps').checked = window.Prefs.showFps;
-    const canModel = !!window.Figures3D?.ok; figureStyle.value = canModel && window.Prefs.models3d ? 'models' : 'sprites'; figureStyle.disabled = !canModel;   // no WebGL 2: sprites only
     $('set-quest-arrow').checked = window.Prefs.questArrow;
     $('set-track-ore').checked = window.Prefs.trackOre;
     $('set-track-flowers').checked = window.Prefs.trackFlowers;
@@ -375,7 +373,6 @@
   $('set-track-ore').addEventListener('change', () => window.Prefs.set({ trackOre: $('set-track-ore').checked }));
   $('set-track-flowers').addEventListener('change', () => window.Prefs.set({ trackFlowers: $('set-track-flowers').checked }));
   $('set-quest-arrow').addEventListener('change', () => window.Prefs.set({ questArrow: $('set-quest-arrow').checked }));
-  figureStyle.addEventListener('change', () => window.Prefs.set({ models3d: figureStyle.value === 'models' }));
   $('set-low-graphics').addEventListener('change', () => window.Prefs.set({ lowGraphics: $('set-low-graphics').checked }));
   $('set-show-fps').addEventListener('change', () => window.Prefs.set({ showFps: $('set-show-fps').checked }));
   master.addEventListener('input', () => window.Prefs.set({ masterVol: master.value / 100 }));

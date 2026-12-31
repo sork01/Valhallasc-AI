@@ -211,9 +211,9 @@
     if (!on) return false; const F = FOES[kind], b = F ? null : window.Beasts3D?.extent(art), k = d?.scale || 1, w = F ? 64 * F[1] * k * (F[2] ? 1.15 : 1.5) : b && b[0] * k * 1.24, h = F ? 64 * F[1] * k * (kind === 'big' ? 1.2 : F[2] ? 1 : 1.1) : b && b[1] * k; if (!w) { window.Beasts3D?.want(art); return false; }
     const z = min(S * .80 / w, S * .86 / h); g.save(); g.translate(S / 2, S / 2 + h * z * .47); g.scale(z, z); const ok = alone(() => foe(g, { kind, d: d || {}, dir: -1, x: -99, y: -99, hop: 0, hopV: 0, landT: 0, hurtT: 0, recT: 0, state: 'idle', hp: 1, maxHp: 1 }, .4, art)); g.restore(); return ok;
   }
-  // The choice lives in Settings > Video (Prefs.models3d). figures3d.js loads before game.js, so it reads it once the page is up.
-  const follow = () => { const want = !!window.Prefs?.models3d; if (want !== on) set(want); };
-  if (window.WORLD_MAP) { addEventListener('load', follow); addEventListener('prefs-change', follow); }
+  // The choice lives in Settings > Video > Models (look.js); until somebody chooses, a graphics chip decides.
+  const follow = () => { const want = window.Look?.models ?? quick(); if (want !== on) set(want); };
+  if (window.WORLD_MAP) { addEventListener('load', follow); addEventListener('models-change', follow); }
   // Is there a graphics chip? Browsers without one fall back to a software renderer, which takes most of a second per figure.
   let chip = null;
   const quick = () => { if (chip === null) { chip = false; const c = document.createElement('canvas'), G = c.getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (G) { const x = G.getExtension('WEBGL_debug_renderer_info'); chip = !/swiftshader|llvmpipe|software|basic render/i.test(String(G.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : G.RENDERER))); G.getExtension('WEBGL_lose_context')?.loseContext(); } } return chip; };

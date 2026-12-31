@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en" data-world="old">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<title>Valhalla Saga · Multiplayer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a1230' stroke='%23f5c542' stroke-width='4'/%3E%3Cpath d='M14 22h36l-6 10 6 10H14z' fill='%2359d9ff'/%3E%3C/svg%3E">
+<link rel="manifest" href="valhallasc.webmanifest">
+<link rel="apple-touch-icon" href="assets/install-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="classic/online.css">
+<link rel="stylesheet" href="gm-island.css">
+<link rel="stylesheet" href="whatsnew.css">
+<link rel="stylesheet" href="classic/touch.css">
+<link rel="stylesheet" href="dpsmeter.css">
+<link rel="stylesheet" href="mail.css">
+<link rel="stylesheet" href="money.css">
+<link rel="stylesheet" href="transmog.css">
+<link rel="stylesheet" href="enchanting.css">
+<link rel="stylesheet" href="blacksmithing.css">
+<link rel="stylesheet" href="activity.css">
+<link rel="stylesheet" href="achievements.css">
+<link rel="stylesheet" href="rested.css">
+<script src="look.js"></script>
+<script src="compat.js"></script>
+<script src="loadgate.js"></script>
+<link rel="stylesheet" href="festival.css">
+<link rel="stylesheet" href="fishing.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<main id="stage" class="stage" data-scene="splash">
+  <!-- Key art (assets/splash.webp) with light-and-glow overlays; shared by every scene -->
+  <div id="art" class="art" aria-hidden="true"></div>
+  <div class="fx fx-aurora" aria-hidden="true"></div>
+  <div class="fx fx-roots" aria-hidden="true"></div>
+  <div class="fx fx-fire" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- TITLE SCREEN -->
+  <section id="scene-splash" class="scene" aria-label="Valhalla Saga title screen">
+    <svg id="logo" class="logo" viewBox="0 0 1000 440" role="img" aria-label="Valhalla Saga, 발할라 사가"></svg>
+
+    <p class="cta"><span class="cta-en">[ Touch to Awaken the Horn ]</span><span class="cta-ko" lang="ko">터치하여 시작</span></p>
+    <p class="version">1.19.2</p>
+
+    <button class="start" id="start" type="button" aria-label="Touch to awaken the horn"></button>
+  </section>
+
+  <!-- SIGN IN: guest, game account, or gunning.se SSO -->
+  <section id="scene-login" class="scene" aria-label="Sign in" hidden>
+    <div class="pause login-wrap">
+      <div class="panel pause-panel login-panel" role="group" aria-labelledby="login-title">
+        <h3 id="login-title">Enter Valhalla</h3>
+        <div id="login-account" class="login-account" hidden>
+          <p>Signed in as <b id="login-name"></b> <span id="login-kind"></span></p>
+          <button class="btn primary" id="login-continue" type="button">Continue</button>
+          <button class="btn ghost" id="login-logout" type="button">Log out</button>
+        </div>
+        <form id="login-form" class="login-form" autocomplete="on">
+          <label>Username<input id="login-user" type="text" name="username" maxlength="30" autocomplete="username" spellcheck="false" autocapitalize="off"></label>
+          <label>Password<input id="login-pass" type="password" name="password" maxlength="128" autocomplete="current-password"></label>
+          <div class="login-row">
+            <button class="btn primary" id="login-submit" type="submit">Log in</button>
+            <button class="btn ghost" id="login-register" type="button">Create account</button>
+          </div>
+        </form>
+        <button class="btn ghost" id="login-sso" type="button">Sign in with gunning.se</button>
+        <button class="btn ghost" id="login-guest" type="button">Play as guest</button>
+        <p id="login-msg" class="login-msg" role="status" aria-live="polite"></p>
+        <p id="login-retry" class="login-msg" role="timer" aria-live="off" hidden></p>
+        <p class="world-menu-note">Accounts keep their characters on the server. A guest character is saved on the server too, but only this browser holds its key.</p>
+        <button class="btn ghost" id="login-back" type="button" data-i18n="back">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT CHARACTERS -->
+  <section id="scene-chars" class="scene" aria-label="Your characters" hidden>
+    <div class="pause login-wrap">
+      <div class="panel pause-panel login-panel" role="group" aria-labelledby="chars-title">
+        <h3 id="chars-title">Your characters</h3>
+        <p id="chars-who" class="login-who"></p>
+        <div id="chars-list" class="character-list chars-list"></div>
+        <button class="btn primary" id="chars-new" type="button">New character</button>
+        <button class="btn ghost" id="chars-gm" type="button" hidden>Create [GM]Sork (game master)</button>
+        <p id="chars-msg" class="login-msg" role="status" aria-live="polite"></p>
+        <button class="btn ghost" id="chars-back" type="button">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTER CREATION -->
+  <section id="scene-create" class="scene" aria-label="Character creation" hidden>
+    <h2 class="cc-title" data-t="Assemble Your Warband!"><span data-i18n="ccTitle">Assemble Your Warband!</span></h2>
+
+    <aside class="panel cc-classes" aria-label="Class">
+      <p class="ph"><b>[Select Class]</b><span lang="ko">클래스 선택</span></p>
+      <div class="class-list">
+        <button class="class-ico on" id="cls-warrior" type="button" aria-pressed="true" aria-label="Warrior">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M10 54 L46 12 M54 54 L18 12" stroke="#6a4326" stroke-width="5" stroke-linecap="round"/>
+            <path d="M40 8 q10 2 12 12 q-8 2 -14 -4 z M24 8 q-10 2 -12 12 q8 2 14 -4 z" fill="#d3dcee" stroke="#1c1428" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M18 38 q0 -20 14 -20 q14 0 14 20 v6 h-9 v-8 h-10 v8 h-9 z" fill="#535b77" stroke="#1c1428" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M14 34 q-8 -2 -8 -12 M50 34 q8 -2 8 -12" stroke="#efe6d6" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M22 30 h20" stroke="#f0c040" stroke-width="3"/>
+          </svg></button>
+        <button class="class-ico" id="cls-mage" type="button" aria-pressed="false" aria-label="Mage">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M24 20 L38 56" stroke="#d6ab79" stroke-width="5" stroke-linecap="round"/><path d="M23 5 L32 16 L25 29 L14 17 Z" fill="#8acfff" stroke="#dfb64e" stroke-width="3"/><path d="M45 10 L47 18 L55 20 L47 22 L45 30 L43 22 L35 20 L43 18 Z" fill="#e6f8ff"/><path d="M16 37 L18 43 L24 45 L18 47 L16 53 L14 47 L8 45 L14 43 Z" fill="#c29ddc"/></svg></button>
+        <button class="class-ico" id="cls-assassin" type="button" aria-pressed="false" aria-label="Assassin">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 8 L30 30 L26 38 L18 31 Z M51 8 L34 30 L38 38 L46 31 Z" fill="#d2daef" stroke="#756992" stroke-width="2"/><path d="M22 34 L39 54 M42 34 L25 54" stroke="#d4667f" stroke-width="5" stroke-linecap="round"/><path d="M16 35 L29 25 M48 35 L35 25" stroke="#b5a3cc" stroke-width="3"/></svg></button>
+        <button class="class-ico" id="cls-priest" type="button" aria-pressed="false" aria-label="Priest">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="10" rx="13" ry="4.5" fill="none" stroke="#e8b840" stroke-width="3"/><path d="M20 58 Q18 34 32 24 Q46 34 44 58 Z" fill="#dcd6e8" stroke="#7a7490" stroke-width="2.5" stroke-linejoin="round"/><path d="M29 28 H35 V58 H29 Z" fill="#b585d8"/><path d="M32 33 V45 M27 38 H37" stroke="#e8b840" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="19" r="6" fill="#f0bfac" stroke="#465278" stroke-width="2.5"/></svg></button>
+        <button class="class-ico" id="cls-hunter" type="button" aria-pressed="false" aria-label="Hunter">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 6 Q54 32 22 58" fill="none" stroke="#a8703f" stroke-width="5" stroke-linecap="round"/><path d="M22 6 L22 58" stroke="#f2f7f2" stroke-width="1.8"/><path d="M8 32 H50" stroke="#dca66a" stroke-width="3" stroke-linecap="round"/><path d="M50 32 l-9 -5 v10 z" fill="#aebdd2" stroke="#1c1428" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 32 l7 -5 M8 32 l7 5 M12 32 l6 -4 M12 32 l6 4" stroke="#d2394a" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        <button class="class-ico locked" type="button" disabled aria-label="Paladin, coming soon">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 L52 16 V34 Q52 50 32 58 Q12 50 12 34 V16 Z" fill="#6b7088" stroke="#8a8fa8" stroke-width="3"/><path d="M32 20 V46 M22 30 H42" stroke="#c9cddc" stroke-width="4" stroke-linecap="round"/></svg>
+          <i class="lock" aria-hidden="true"></i></button>
+      </div>
+    </aside>
+
+    <div class="cc-showcase">
+      <div class="cc-preview">
+        <canvas id="wcv" aria-label="Warrior preview. Click the axe, mug, head, beard or fish to interact."></canvas>
+        <canvas id="magecv" aria-label="Mage preview. Click to cast a spell." hidden></canvas>
+        <p id="mage-status" class="mage-status" role="status" hidden></p>
+        <div class="cc-turn" role="group" aria-label="Rotate character">
+          <button class="arrow" id="create-turn-left" type="button" aria-label="Turn left">↶</button>
+          <span id="create-facing" aria-live="polite">Front</span>
+          <button class="arrow" id="create-turn-right" type="button" aria-label="Turn right">↷</button>
+        </div>
+      </div>
+
+      <div class="panel cc-desc">
+        <div class="cc-desc-text">
+          <h3 id="class-name">WARRIOR <span lang="ko">(워리어)</span></h3>
+          <p id="class-desc" data-i18n="warriorDesc">A furious vanguard who thrives on the front lines. High health and crushing melee power.</p>
+        </div>
+        <dl class="stats" id="stats"></dl>
+      </div>
+    </div>
+
+    <aside class="panel cc-custom" id="custom-panel" aria-label="Customize Warrior">
+      <p class="ph"><b id="custom-title">[Customize Warrior]</b><span lang="ko">커스터마이징</span></p>
+      <div id="custom"></div>
+    </aside>
+
+    <button class="btn ghost cc-back" id="back" type="button" data-i18n="back">Back</button>
+    <button class="confirm" id="go" type="button"><b data-i18n="forged">Forged in Battle!</b><span lang="ko">(시작하기)</span></button>
+  </section>
+
+  <!-- THE FIELD: first map (isometric, Field in field.js) -->
+  <section id="scene-game" class="scene" aria-label="Greenmeadow Field" hidden>
+    <canvas id="fieldcv"></canvas>
+    <div id="touch-stick" class="touch-only" aria-label="Movement stick"><div class="stick-disc"><i></i></div></div>
+    <div id="touch-skills" class="touch-only" role="group" aria-label="Touch skills"></div>
+    <div id="touch-actions" class="touch-only" role="group" aria-label="Touch actions"></div>
+    <div id="touch-quickuse" class="touch-only" role="group" aria-label="Touch quick slots"></div>
+    <div class="area-title" id="area-title"><b data-i18n="areaName">Greenmeadow Field</b><span lang="ko">푸른 초원</span></div>
+
+    <div id="zone-journey" class="zone-journey" role="status" aria-live="polite" hidden><b></b><span></span></div>
+
+    <div class="hud hud-tl">
+      <div class="hud-portrait" id="hud-portrait"></div>
+      <div class="hud-bars">
+        <p class="hud-name"><b id="hud-name"></b><span id="hud-lv"></span><span id="hud-reborn" class="hud-reborn" hidden></span><span id="gm-visibility" hidden></span><button id="gmtest-open" class="gmtest-open" type="button" hidden>Test</button><button id="activity-open" class="gmtest-open" type="button" hidden>Activity</button></p>
+        <div class="bar hp"><i id="hp-fill"></i><span id="hp-text"></span></div>
+        <div class="bar resource" id="resource-bar" role="progressbar" aria-label="Class resource" aria-valuemin="0"><i id="resource-fill"></i><span id="resource-text"></span></div>
+        <div id="xp-meter" tabindex="0" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-describedby="xp-tooltip">
+          <div class="bar xp"><i id="xp-fill"></i><i id="xp-rested"></i></div>
+          <div id="xp-tooltip" role="tooltip"></div>
+        </div>
+      </div>
+      <div class="hud-target" id="hud-target" hidden>
+        <div class="hud-target-portrait">
+          <canvas class="hud-target-face" id="hud-target-face" width="96" height="96" aria-hidden="true"></canvas>
+          <img class="hud-elite-dragon" src="assets/elite-dragon.svg" alt="" aria-hidden="true">
+        </div>
+        <div class="hud-target-bars">
+          <p class="hud-name"><b id="hud-target-name" aria-live="polite"></b><span id="hud-target-level"></span></p>
+          <div class="bar hp" role="progressbar" aria-label="Target health" aria-valuemin="0" id="hud-target-hp"><i id="hud-target-fill"></i><span id="hud-target-text"></span></div>
+        </div>
+      </div>
+      <div class="portrait-menu" id="portrait-menu" role="menu" aria-label="Player actions" hidden>
+        <p class="pm-name" aria-hidden="true"></p>
+        <button type="button" role="menuitem" data-act="trade" aria-disabled="false"><span class="pm-label">Trade</span><small class="pm-reason"></small></button>
+        <button type="button" role="menuitem" data-act="duel" aria-disabled="false"><span class="pm-label">Duel</span><small class="pm-reason"></small></button>
+        <button type="button" role="menuitem" data-act="inspect" aria-disabled="false"><span class="pm-label">Inspect</span><small class="pm-reason"></small></button>
+      </div>
+    </div>
+    <div id="buff-bar" class="buff-bar" role="group" aria-label="Active effects"></div>
+    <div id="pvp-duel-warning" class="pvp-duel-warning" role="status" aria-live="polite" hidden></div>
+    <aside id="low-gfx-suggestion" hidden aria-label="Graphics suggestion">
+      <span>For smoother play on this device, try Low graphics.</span>
+      <button id="low-gfx-accept" type="button" class="btn">Use Low graphics</button>
+      <button id="low-gfx-dismiss" type="button" class="btn ghost">Keep current graphics</button>
+    </aside>
+    <div id="gauntlet-banner" class="gauntlet-banner" role="status" aria-live="polite" hidden><strong id="gauntlet-title"></strong><span id="gauntlet-line"></span><button id="gauntlet-leave" type="button" class="btn ghost">Leave the gauntlet</button></div>
+    <div class="hud hud-tr">
+      <div class="minimap-wrap">
+        <canvas id="minimap" width="144" height="144" aria-label="Minimap"></canvas>
+        <button id="mini-zoom-in" class="mini-zoom" type="button" title="Zoom the minimap in" aria-label="Zoom the minimap in">+</button>
+        <button id="mini-zoom-out" class="mini-zoom" type="button" title="Zoom the minimap out" aria-label="Zoom the minimap out">&minus;</button>
+        <button id="wm-open" class="wm-open" type="button" title="World map (M)" aria-label="Open the world map (M)"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5.2" ry="12"/><path d="M4.5 12h23M4.5 20h23M16 4v24"/></svg></button>
+        <button id="mail-open" class="mail-open" type="button" hidden title="Mail" aria-label="Mail" data-unread="false"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="16" rx="2.5"/><path d="M4.8 9.6 16 18.4l11.2-8.8"/></svg><i id="mail-unread" class="mail-dot" aria-hidden="true" hidden></i></button>
+        <p id="fps-counter" class="fps-counter" translate="no" hidden>FPS <output>–</output></p>
+      </div>
+      <p id="network-status" class="network-status" role="status">Valhalla · Shared world</p>
+      <p id="world-clock" class="world-clock" title="World time">☀ 12:00</p>
+      <p id="zone-altitude" class="zone-altitude" hidden></p>
+      <p id="world-weather" class="world-weather" title="Current weather">☀ Clear</p>
+      <button id="mount-toggle" class="mount-toggle" type="button" title="Buy a horse from Stable-hand Greta in Skaldholm at level 50" aria-label="Mount or dismount (H)" disabled>Horse · H</button>
+    </div>
+    <button id="inventory-open" class="bags-open" type="button" aria-label="Open bags (B or I)"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M18 20c0-17 28-17 28 0M12 21h40l3 31H9z"/><path d="M10 32h44M25 26v12h14V26" stroke-width="3"/></svg><kbd>B</kbd></button>
+    <button id="social-open" class="social-open" type="button" aria-label="Friends and party (O)"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><circle cx="24" cy="21" r="8"/><path d="M9 50c0-12 8-17 15-17s15 5 15 17z"/><circle cx="44" cy="25" r="6" stroke-width="4"/><path d="M42 36c9-1 14 5 14 14H46" stroke-width="4"/></svg><kbd>O</kbd></button>
+    <aside id="party-frame" class="party-frame" aria-label="Your party" hidden></aside>
+    <aside id="dps-meter" class="dps-meter" aria-label="DPS meter" hidden>
+      <header><b>DPS meter</b><button id="dps-close" type="button" aria-label="Hide DPS meter">×</button></header>
+      <p id="dps-status">Waiting for combat</p>
+      <div class="dps-scroll"><table><thead><tr><th>Fighter</th><th>DPS</th><th>Damage</th></tr></thead><tbody id="dps-rows"></tbody></table></div>
+    </aside>
+    <div id="loot-rolls" class="loot-rolls" role="group" aria-label="Loot rolls" aria-live="polite"></div>
+    <div id="announce" class="announce" role="status" aria-live="polite"></div>
+    <div id="quest-progress" class="quest-progress" role="status" aria-live="polite"></div>
+    <div id="error-messages" class="error-messages" role="status" aria-live="polite"></div>
+    <div id="rare-pickup" class="rare-pickup" role="status" aria-live="polite" hidden><b></b><span></span></div>
+    <div id="social-invites" class="social-invites" role="group" aria-label="Invitations" aria-live="polite"></div>
+    <button id="city-travel" class="city-travel" type="button">Visit Alderhaven ↓</button>
+    <section id="quest-tracker" class="quest-tracker" aria-label="Quest objectives"></section>
+    <div class="dead-msg" id="dead-msg" hidden><b data-i18n="defeated">Defeated!</b><span id="dead-sub" data-i18n="defeatedSub">Releasing your spirit…</span><span id="dead-wait" data-i18n="defeatedWait" hidden>You have fallen. Wait for the fight to end.</span><span id="dead-cause" hidden></span></div>
+    <div class="ghost-msg" id="ghost-msg" hidden><b data-i18n="ghostForm">Spirit Form</b><span id="ghost-sub" data-i18n="ghostSub">Return to your body to resurrect</span><button id="ghost-resurrect" class="ghost-resurrect" type="button" data-i18n="ghostResurrect" disabled>Resurrect</button></div>
+
+    <div class="pause" id="quest-journal" hidden>
+      <section class="panel quest-panel" role="dialog" aria-modal="true" aria-labelledby="quest-title">
+        <header class="journal-titlebar">
+          <span class="journal-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 10 32 6 40 13 35 38 13 43 6 35Z" fill="#62559a" stroke="#d8b65b" stroke-width="2"/><path d="m13 13 21-4-5 25-20 4Z" fill="#353b73" stroke="#c7a75b"/><path d="m8 35 21-4 7 5-22 5Z" fill="#dfca8d"/><path d="m18 16 10-2-1 4-10 2Zm-2 9 10-2-1 4-10 2Z" fill="#dfc56b"/></svg></span>
+          <h3 id="quest-title">Quest Journal</h3>
+          <button class="window-close" id="quest-x" type="button" aria-label="Close quest journal">×</button>
+        </header>
+        <div class="journal-toolbar"><span class="journal-tab">All quests</span><div class="quest-mobile-tabs"><button class="gossip-button" type="button" data-quest-pane="list" aria-controls="quest-list" aria-pressed="true">Quest list</button><button class="gossip-button" type="button" data-quest-pane="detail" aria-controls="quest-page" aria-pressed="false">Details</button></div><span id="quest-count"></span></div>
+        <div class="journal-pages">
+          <nav id="quest-list" aria-label="Your quests"></nav>
+          <div id="quest-page" class="journal-parchment" role="region" aria-label="Quest details" tabindex="0"></div>
+        </div>
+        <footer class="journal-footer">
+          <div id="quest-controls"></div>
+          <button class="gossip-button" id="quest-close" type="button">Close</button>
+        </footer>
+      </section>
+    </div>
+    <div class="pause" id="npc-dialogue" hidden>
+      <section class="panel npc-panel gossip-window" role="dialog" aria-modal="true" aria-labelledby="npc-name" aria-describedby="npc-text">
+        <header class="gossip-titlebar">
+          <canvas id="npc-portrait" class="npc-portrait" width="128" height="128" aria-hidden="true"></canvas>
+          <h3 id="npc-name"></h3>
+          <button class="window-close" id="npc-x" type="button" aria-label="Close conversation">×</button>
+        </header>
+        <div class="npc-quest-toolbar journal-toolbar" hidden><span class="journal-tab">Quests</span><div class="quest-mobile-tabs"><button class="gossip-button" type="button" data-quest-pane="list" aria-controls="npc-quest-list" aria-pressed="true">Quest list</button><button class="gossip-button" type="button" data-quest-pane="detail" aria-controls="npc-quest-page" aria-pressed="false">Details</button></div><span id="npc-quest-count"></span></div>
+        <div id="npc-quest-layout" class="npc-quest-layout">
+          <div class="gossip-parchment" id="npc-quest-page" tabindex="-1">
+          <p id="npc-role" class="npc-role"></p>
+          <p id="npc-text"></p>
+          <nav id="npc-quest-list" class="npc-quest-nav gossip-list" aria-label="Quests from this person" hidden></nav>
+          <div id="npc-quests" class="gossip-list"></div>
+          <div id="npc-offers" class="npc-offers gossip-list"></div>
+          <div id="npc-inventory"></div>
+          <p id="npc-notice" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <footer class="gossip-footer">
+          <span id="npc-gold"></span>
+          <div id="npc-quest-actions" class="quest-actions" hidden></div>
+          <button class="gossip-button" id="npc-back" type="button" hidden>Back</button>
+          <button class="gossip-button" id="npc-quest-close" type="button" hidden>Goodbye</button>
+          <button class="window-tool" id="npc-smith-resize" type="button"
+            title="Drag to resize · double-click for the normal size"
+            aria-label="Resize the workshop. Use arrow keys to resize or 0 to reset.">Drag to resize</button>
+        </footer>
+      </section>
+    </div>
+    <div class="pause" id="worldmap" hidden>
+      <section class="panel wm-panel" role="dialog" aria-modal="true" aria-labelledby="wm-title">
+        <header class="social-head wm-head">
+          <h3 id="wm-title">World Map<span id="wm-title-zone"></span></h3>
+          <button class="window-tool" id="wm-back" type="button" hidden>← World</button>
+          <button class="window-close" id="wm-close" type="button" aria-label="Close the world map">×</button>
+        </header>
+        <div class="wm-body" id="wm-body" data-view="world">
+          <div class="wm-world" id="wm-world" role="group" aria-label="Zones of the world"></div>
+          <div class="wm-zone" id="wm-zone" hidden>
+            <div class="wm-stage">
+              <canvas id="wm-ground" width="768" height="768" role="img" aria-label="Map of the zone"></canvas>
+              <canvas id="wm-dots" width="768" height="768" aria-hidden="true"></canvas>
+              <canvas id="wm-fog" width="768" height="768" aria-hidden="true"></canvas>
+              <div class="wm-markers" id="wm-markers"></div>
+            </div>
+            <aside class="wm-side" id="wm-side" aria-label="Zone details"></aside>
+          </div>
+        </div>
+        <p class="wm-foot wm-foot-travel" id="wm-foot-travel" hidden>Choose a station to fly to · Esc closes<span class="wm-connection-key">Scroll to zoom · Bright: stations you can fly to · Dim: not reachable yet</span></p>
+        <p class="wm-foot" id="wm-foot"><span id="wm-here"></span> Press a zone to zoom in · Esc steps back · M closes<span class="wm-connection-key">Scroll to zoom · Purple: entrance maps</span></p>
+      </section>
+    </div>
+    <div class="pause" id="social-panel" hidden>
+      <section class="panel social-panel" role="dialog" aria-modal="true" aria-labelledby="social-title">
+        <header class="social-head">
+          <h3 id="social-title">Social</h3>
+          <button class="window-close" id="social-close" type="button" aria-label="Close social">×</button>
+        </header>
+        <div class="social-tabs" role="tablist" aria-label="Social sections">
+          <button id="social-tab-friends" role="tab" type="button" data-tab="friends" aria-selected="true">Friends</button>
+          <button id="social-tab-party" role="tab" type="button" data-tab="party" aria-selected="false">Party</button>
+          <button id="social-tab-online" role="tab" type="button" data-tab="online" aria-selected="false">Online</button>
+          <button id="social-tab-pvp" role="tab" type="button" data-tab="pvp" aria-selected="false" hidden>PvP</button>
+        </div>
+        <form id="social-add" class="social-add">
+          <input id="social-name" type="text" maxlength="16" placeholder="Player name" aria-label="Player name" autocomplete="off">
+          <button id="social-add-friend" class="window-tool" type="button">Add friend</button>
+          <button id="social-add-party" class="window-tool" type="button" hidden>Invite to party</button>
+        </form>
+        <p id="social-notice" class="social-notice" role="status" aria-live="polite"></p>
+        <div id="social-body" class="social-body"></div>
+      </section>
+    </div>
+    <div id="trade-request" class="trade-request" hidden role="group" aria-label="Trade request">
+      <span id="trade-request-text"></span>
+      <button id="trade-accept" class="btn primary" type="button">Accept</button>
+      <button id="trade-decline" class="btn ghost" type="button">Decline</button>
+    </div>
+    <div class="pause" id="inspect-panel" hidden>
+      <section class="rpg-window inspect-window" role="dialog" aria-modal="true" aria-labelledby="inspect-title">
+        <header class="rpg-titlebar">
+          <span class="window-emblem" aria-hidden="true">♜</span>
+          <h3 id="inspect-title">Inspect</h3>
+          <button class="window-close" id="inspect-close" type="button" aria-label="Close inspect window">×</button>
+        </header>
+        <p id="inspect-subtitle" class="character-subtitle"></p>
+        <p id="inspect-note" class="inspect-note" role="status"></p>
+        <div id="inspect-body" class="inspect-body" hidden>
+          <div class="paper-doll inspect-doll">
+            <div class="portrait-plinth" aria-hidden="true"></div>
+            <canvas id="inspect-cv" aria-label="Inspected character"></canvas>
+            <div id="inspect-slots" class="inspect-slots"></div>
+          </div>
+          <div class="inspect-sheet">
+            <dl id="inspect-stats" class="inspect-list"></dl>
+            <h4>Attributes</h4>
+            <dl id="inspect-attributes" class="inspect-list"></dl>
+            <section id="inspect-sets" class="character-sets" hidden></section>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="pause" id="trade-panel" hidden>
+      <section class="panel trade-panel" role="dialog" aria-modal="true" aria-labelledby="trade-title">
+        <h3 id="trade-title">Trade</h3>
+        <p id="trade-status" role="status"></p>
+        <div id="trade-offers" class="trade-offers" hidden>
+          <section>
+            <h4>Your offer</h4>
+            <ul id="trade-mine"></ul>
+            <label>Item <select id="trade-item" aria-label="Item to offer"></select></label>
+            <label>Quantity <input id="trade-quantity" type="number" min="1" step="1" value="1"></label>
+            <button id="trade-set-item" class="window-tool" type="button">Set item</button>
+            <label>Copper <input id="trade-gold" type="number" min="0" step="1" value="0"></label>
+            <button id="trade-set-gold" class="window-tool" type="button">Set copper</button>
+            <p id="trade-my-ready"></p>
+          </section>
+          <section><h4 id="trade-partner-heading">Their offer</h4><ul id="trade-theirs"></ul><p id="trade-their-ready"></p></section>
+        </div>
+        <div class="trade-actions"><button id="trade-confirm" class="btn primary" type="button" hidden>Confirm trade</button><button id="trade-cancel" class="btn ghost" type="button">Cancel</button></div>
+        <p class="social-note">Changing either offer clears both confirmations. The exchange finishes only after both players confirm.</p>
+      </section>
+    </div>
+    <div class="pause" id="rebirth-dialog" hidden>
+      <section class="panel rebirth-dialog" role="dialog" aria-modal="true" aria-labelledby="rebirth-title">
+        <header class="gossip-titlebar">
+          <h3 id="rebirth-title">Rebirth</h3>
+          <span id="rebirth-timer" class="rebirth-timer" aria-live="off"></span>
+        </header>
+        <div class="rebirth-body">
+          <p>You start again from level 1 and keep what you have earned. Every rebirth adds permanent perks.</p>
+          <h4>This rebirth adds</h4>
+          <ul id="rebirth-adds"></ul>
+          <div class="rebirth-columns">
+            <section>
+              <h4>What resets</h4>
+              <ul>
+                <li>Level and experience</li>
+                <li>Trained stat points and the stat reset price</li>
+                <li>Quest progress, so every quest can be done again</li>
+                <li>The fog of war on the map</li>
+                <li>You return to Greenmeadow</li>
+              </ul>
+            </section>
+            <section>
+              <h4>What stays</h4>
+              <ul>
+                <li>Friends, gold, items, the bank and your bags</li>
+                <li>Gear, mounts, Spark Travel stops and looks</li>
+                <li>Every perk you have earned</li>
+              </ul>
+            </section>
+          </div>
+          <p id="rebirth-gear" class="rebirth-gear" hidden></p>
+          <label class="rebirth-confirm-row" for="rebirth-type">Type REBIRTH to confirm
+            <input id="rebirth-type" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="rebirth-error">
+          </label>
+          <p id="rebirth-error" class="rebirth-error" role="alert"></p>
+        </div>
+        <footer class="rebirth-footer">
+          <button id="rebirth-cancel" class="btn ghost" type="button">Cancel</button>
+          <button id="rebirth-confirm" class="btn primary" type="button" disabled>Rebirth</button>
+        </footer>
+      </section>
+    </div>
+    <div class="pause" id="recommended-dialog" hidden>
+      <section class="panel recommended-dialog" role="dialog" aria-modal="true" aria-labelledby="recommended-title">
+        <header class="gossip-titlebar">
+          <h3 id="recommended-title">Spend stat points?</h3>
+        </header>
+        <div class="recommended-body">
+          <p id="recommended-note" class="recommended-note"></p>
+          <ul id="recommended-list" class="recommended-list"></ul>
+          <p id="recommended-empty" class="recommended-empty" hidden>No eligible stats.</p>
+        </div>
+        <footer class="recommended-footer">
+          <button id="recommended-cancel" class="btn ghost attribute-recommend-cancel" type="button">Cancel</button>
+          <button id="recommended-confirm" class="btn primary attribute-recommend-confirm" type="button">Confirm recommended</button>
+        </footer>
+      </section>
+    </div>
+    <div id="rebirth-banner" class="rebirth-banner" role="status" aria-live="assertive" hidden>
+      <b class="rebirth-banner-title">REBORN</b>
+      <span id="rebirth-banner-tier" class="rebirth-banner-tier"></span>
+      <small class="rebirth-banner-hint">Your journey starts again, and your perks stay</small>
+    </div>
+    <div id="sign-panel" class="sign-panel" role="dialog" aria-labelledby="sign-title" hidden>
+      <header class="sign-head">
+        <h3 id="sign-title"></h3>
+        <button class="window-close" id="sign-x" type="button" aria-label="Close the sign">×</button>
+      </header>
+      <div id="sign-pictures" class="sign-pictures"></div>
+      <section class="sign-part" data-part="what"><h4>What it does</h4><p id="sign-what"></p></section>
+      <section class="sign-part" data-part="todo"><h4>What to do</h4><p id="sign-todo"></p></section>
+      <section class="sign-part" data-part="tip"><h4>Good to know</h4><p id="sign-tip"></p></section>
+      <footer class="sign-foot"><button id="sign-close" class="gossip-button" type="button">Close</button></footer>
+    </div>
+    <div class="pause" id="mail-panel" hidden>
+      <section class="panel mail-window" role="dialog" aria-modal="true" aria-labelledby="mail-title">
+        <header><h3 id="mail-title">Mailbox</h3><button class="window-close" id="mail-close" type="button" aria-label="Close mailbox">×</button></header>
+        <nav class="mail-tabs" aria-label="Mail views"><button class="btn ghost" id="mail-inbox-tab" type="button">Inbox</button><button class="btn ghost" id="mail-compose-tab" type="button">Compose letter</button></nav>
+        <div class="mail-content">
+          <div id="mail-inbox-view"><div id="mail-letters" aria-label="Letters"></div><article id="mail-reader" hidden>
+            <p id="mail-returned" hidden>Returned letter</p><h4 id="mail-subject-view" translate="no"></h4><p id="mail-sender" translate="no"></p><p id="mail-body-view" translate="no"></p>
+            <div id="mail-contents"></div><div class="mail-tools"><button class="btn ghost" id="mail-collect" type="button">Collect attachments</button><button class="btn ghost" id="mail-return" type="button">Return letter</button><button class="btn ghost" id="mail-delete" type="button">Delete letter</button></div>
+          </article></div>
+          <div id="mail-compose-view" hidden><form id="mail-compose-form">
+            <label>Recipient name<input id="mail-recipient" maxlength="40" required autocomplete="off" spellcheck="false"></label>
+            <div class="mail-tools"><button class="btn ghost" id="mail-lookup" type="button">Find character</button><output id="mail-recipient-result" translate="no"></output></div>
+            <label>Subject<input id="mail-subject" maxlength="80" required></label>
+            <label>Message<textarea id="mail-body" maxlength="2000" rows="5"></textarea></label>
+            <label>Attach copper<input id="mail-gold" type="number" min="0" max="4294967295" step="1" value="0" required></label>
+            <p>Up to six attachments. Bound and worn items cannot be mailed.</p>
+            <div class="mail-attachment-controls"><label>Item or gear copy<select id="mail-item"></select></label><label>Quantity<input id="mail-quantity" type="number" min="1" step="1" value="1"></label><button class="btn ghost" id="mail-add" type="button">Add attachment</button></div>
+            <div id="mail-attached"></div><button class="btn primary" id="mail-review" type="submit">Review letter</button>
+          </form>
+          <div id="mail-confirm" hidden><h4>Send this letter?</h4><p id="mail-confirm-recipient" translate="no"></p><p id="mail-confirm-subject" translate="no"></p><div id="mail-confirm-attachments"></div><p>Delivery is free and instant. Letters do not expire.</p><div class="mail-tools"><button class="btn primary" id="mail-send-confirm" type="button">Send letter</button><button class="btn ghost" id="mail-confirm-cancel" type="button">Back</button></div></div>
+          </div>
+        </div>
+        <footer><p id="mail-notice" role="status" aria-live="polite"></p></footer>
+      </section>
+    </div>
+    <div class="pause" id="bank-panel" hidden>
+      <section class="panel bank-panel" role="dialog" aria-modal="true" aria-labelledby="bank-title">
+        <header class="gossip-titlebar">
+          <img class="bank-icon" src="assets/bank_icon.png" alt="" width="48" height="48" aria-hidden="true">
+          <h3 id="bank-title">Bank</h3>
+          <button class="window-close" id="bank-x" type="button" aria-label="Close the bank">×</button>
+        </header>
+        <div class="bank-body">
+          <section class="bank-side" aria-labelledby="bank-bank-heading">
+            <header class="bank-head"><h4 id="bank-bank-heading">Bank</h4><span id="bank-capacity"></span></header>
+            <div id="bank-grid" class="bank-grid"></div>
+            <div class="bank-gold">
+              <p>Money in the bank: <b id="bank-gold"></b></p>
+              <div class="bank-gold-row">
+                <input id="bank-gold-amount" type="number" min="1" step="1" value="100" aria-label="Amount of copper">
+                <button id="bank-gold-deposit" class="btn ghost" type="button">Deposit</button>
+                <button id="bank-gold-withdraw" class="btn ghost" type="button">Withdraw</button>
+              </div>
+            </div>
+            <div class="bank-expansion">
+              <p id="bank-expand-text"></p>
+              <button id="bank-expand" class="btn ghost" type="button"></button>
+              <p id="bank-expand-short" class="bag-empty-note"></p>
+            </div>
+          </section>
+          <section class="bank-side" aria-labelledby="bank-bags-heading">
+            <header class="bank-head"><h4 id="bank-bags-heading">Bags</h4><span id="bank-bag-capacity"></span></header>
+            <div id="bank-bag-grid" class="bank-grid"></div>
+            <p id="bank-purse" class="bank-purse"></p>
+          </section>
+        </div>
+        <div class="bank-tools">
+          <label>Quantity <input id="bank-quantity" type="number" min="1" step="1" value="1"></label>
+          <button id="bank-sort" class="btn ghost" type="button" aria-pressed="false">Sort by kind, level and name</button>
+        </div>
+        <div id="bank-details" class="bank-details"></div>
+        <p id="bank-notice" role="status" aria-live="polite"></p>
+        <footer class="bank-footer"><button id="bank-close" class="gossip-button" type="button">Close</button></footer>
+      </section>
+    </div>
+    <div class="pause" id="pause" hidden>
+      <div class="panel pause-panel" role="dialog" aria-modal="true" aria-label="Menu">
+        <h3>World Menu</h3>
+        <p class="world-menu-note">The world keeps running while this menu is open.</p>
+        <button class="btn primary" id="p-resume" type="button" data-i18n="resume">Resume</button>
+        <button class="btn ghost" id="p-settings" type="button">Settings</button>
+        <button class="btn ghost" id="fishing-open" type="button">Fishing log</button>
+        <button class="btn ghost" id="p-characters" type="button">Your Characters</button>
+        <div id="character-list" class="character-list" hidden></div>
+        <button class="btn ghost" id="p-new" type="button" data-i18n="newChar">New Character</button>
+        <button class="btn ghost" id="p-title" type="button" data-i18n="toTitle">Back to Title</button>
+      </div>
+    </div>
+    <div class="pause" id="activity-panel" hidden>
+      <section class="panel rpg-window activity-window" role="dialog" aria-modal="true" aria-labelledby="activity-title">
+        <header class="rpg-titlebar"><h3 id="activity-title">Activity log</h3><button id="activity-close" class="window-close" type="button" aria-label="Close activity log">×</button></header>
+        <form id="activity-filter" class="activity-filter">
+          <input id="activity-query" type="search" maxlength="80" placeholder="Search player or event" aria-label="Search player or event">
+          <select id="activity-category" aria-label="Activity type"><option value="">All activity</option><option value="login">Logins</option><option value="logout">Logouts</option><option value="level">Level changes</option><option value="travel">Travel</option><option value="death">Deaths</option><option value="trade">Trades</option><option value="gm">GM commands</option><option value="security">Warnings</option></select>
+          <label><input id="activity-warnings" type="checkbox">Warnings only</label>
+          <button id="activity-refresh" class="btn ghost" type="submit">Refresh</button>
+        </form>
+        <div id="activity-scroll"><table><thead><tr><th>Time</th><th>Player</th><th>Activity</th><th>Details</th></tr></thead><tbody id="activity-rows"></tbody></table></div>
+        <footer class="activity-footer"><p id="activity-status" role="status">Loading…</p><button id="activity-more" class="btn ghost" type="button" hidden>Load older</button></footer>
+      </section>
+    </div>
+    <div class="pause" id="settings-panel" hidden>
+      <section class="panel pause-panel settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <h3 id="settings-title">Settings</h3>
+        <div class="settings-tabs" role="tablist" aria-label="Settings categories">
+          <button class="settings-tab" id="set-tab-sound" type="button" role="tab" aria-controls="set-section-sound" aria-selected="true">Sound</button>
+          <button class="settings-tab" id="set-tab-video" type="button" role="tab" aria-controls="set-section-video" aria-selected="false" tabindex="-1">Video</button>
+          <button class="settings-tab" id="set-keys" type="button" role="tab" aria-controls="keys-panel" aria-selected="false" tabindex="-1">Keybinds</button>
+          <button class="settings-tab" id="set-tab-interface" type="button" role="tab" aria-controls="set-section-interface" aria-selected="false" tabindex="-1">Interface</button>
+          <button class="settings-tab" id="set-tab-floating" type="button" role="tab" aria-controls="set-section-floating" aria-selected="false" tabindex="-1">Floating Text</button>
+          <button class="settings-tab" id="set-tab-general" type="button" role="tab" aria-controls="set-section-general" aria-selected="false" tabindex="-1">General</button>
+        </div>
+        <div class="settings-content">
+          <div class="settings-section" id="set-section-sound" role="tabpanel" aria-labelledby="set-tab-sound">
+            <label class="setting-row" for="set-master"><span>Master volume</span><input id="set-master" type="range" min="0" max="100" step="1"><output id="set-master-out" for="set-master"></output></label>
+            <label class="setting-row" for="set-music"><span>Music</span><input id="set-music" type="range" min="0" max="100" step="1"><output id="set-music-out" for="set-music"></output></label>
+            <label class="setting-row" for="set-sfx"><span>Sound effects</span><input id="set-sfx" type="range" min="0" max="100" step="1"><output id="set-sfx-out" for="set-sfx"></output></label>
+            <label class="setting-row" for="set-weather-audio"><span>Weather sound</span><input id="set-weather-audio" type="range" min="0" max="100" step="1"><output id="set-weather-audio-out" for="set-weather-audio"></output></label>
+            <label class="setting-row" for="set-combat-sounds"><span>Combat sounds</span><select id="set-combat-sounds"><option value="recorded">Recorded</option><option value="synthesized">Synthesized</option></select></label>
+            <label class="setting-check" id="set-sound-row"><input id="set-sound" type="checkbox"> Sound on <kbd>M / N</kbd></label>
+          </div>
+          <div class="settings-section" id="set-section-video" role="tabpanel" aria-labelledby="set-tab-video" hidden>
+            <label class="setting-check"><input id="set-low-graphics" type="checkbox"> Low graphics</label>
+            <label class="setting-check"><input id="set-show-fps" type="checkbox"> Show FPS</label>
+            <label class="setting-row" for="set-night"><span>Night darkening</span><input id="set-night" type="range" min="0" max="100" step="1"><output id="set-night-out" for="set-night"></output></label>
+            <label class="setting-row" for="set-weather"><span>Weather effects</span><input id="set-weather" type="range" min="0" max="100" step="1"><output id="set-weather-out" for="set-weather"></output></label>
+            <button class="btn ghost" id="set-fullscreen" type="button" hidden>Fullscreen</button>
+          </div>
+          <div class="settings-section" id="keys-panel" role="tabpanel" aria-labelledby="set-keys" hidden>
+            <p class="world-menu-note">Click a key box, then press the new key. Backspace clears the box and Esc cancels. A key that another action uses is moved to this one.</p>
+            <p class="world-menu-note keys-message" id="keys-message" role="status" aria-live="polite"></p>
+            <div class="keys-list" id="keys-list"></div>
+            <button class="btn ghost" id="keys-reset-all" type="button">Reset all keys</button>
+          </div>
+          <div class="settings-section" id="set-section-interface" role="tabpanel" aria-labelledby="set-tab-interface" hidden>
+            <label class="setting-row" for="set-uiscale"><span>UI size</span><input id="set-uiscale" type="range" min="60" max="150" step="5"><output id="set-uiscale-out" for="set-uiscale"></output></label>
+            <label class="setting-check"><input id="dps-toggle" type="checkbox" checked> DPS meter</label>
+            <label class="setting-check" title="Point toward the tracked quest objective."><input id="set-quest-arrow" type="checkbox"> Quest arrow</label>
+            <label class="setting-check"><input id="set-track-ore" type="checkbox" checked> Track ore veins on the minimap</label>
+            <label class="setting-check"><input id="set-track-flowers" type="checkbox" checked> Track flower patches on the minimap</label>
+            <button class="btn ghost" id="set-edit-ui" type="button">Edit UI</button>
+            <p class="world-menu-note">Edit UI lets you drag the skillbar, quest tracker, chat and the other panels where you want them.</p>
+            <button class="btn ghost" id="set-win-reset" type="button">Reset window sizes</button>
+            <p class="world-menu-note">UI size scales the whole interface. Drag the corner grip of a window to resize it; double-click the grip to reset it.</p>
+          </div>
+          <div class="settings-section" id="set-section-floating" role="tabpanel" aria-labelledby="set-tab-floating" hidden>
+            <p class="world-menu-note">Choose the text shown above characters. Changes apply immediately.</p>
+            <div class="floating-text-actions"><button class="btn ghost" id="set-floating-all" type="button">All on</button><button class="btn ghost" id="set-floating-none" type="button">All off</button></div>
+            <div class="floating-text-options">
+            <label class="setting-check"><input id="set-floating-damage" data-floating-text="damage" type="checkbox"> Damage dealt</label>
+            <label class="setting-check"><input id="set-floating-incoming" data-floating-text="incoming" type="checkbox"> Damage taken</label>
+            <label class="setting-check"><input id="set-floating-healing" data-floating-text="healing" type="checkbox"> Healing and resources</label>
+            <label class="setting-check"><input id="set-floating-misses" data-floating-text="misses" type="checkbox"> Misses and dodges</label>
+            <label class="setting-check"><input id="set-floating-loot" data-floating-text="loot" type="checkbox"> Items and coins</label>
+            <label class="setting-check"><input id="set-floating-xp" data-floating-text="xp" type="checkbox"> Experience gains</label>
+            <label class="setting-check"><input id="set-floating-professions" data-floating-text="professions" type="checkbox"> Profession skill gains</label>
+            <label class="setting-check"><input id="set-floating-combat" data-floating-text="combat" type="checkbox"> Entering and leaving combat</label>
+            <label class="setting-check"><input id="set-floating-skills" data-floating-text="skills" type="checkbox"> Skill names and set bonuses</label>
+            <label class="setting-check"><input id="set-floating-levels" data-floating-text="levels" type="checkbox"> Level ups and rebirth</label>
+            <label class="setting-check"><input id="set-floating-notices" data-floating-text="notices" type="checkbox"> Other floating notices</label>
+            </div>
+          </div>
+          <div class="settings-section" id="set-section-general" role="tabpanel" aria-labelledby="set-tab-general" hidden>
+            <label class="setting-row" for="set-language"><span>Language</span><select id="set-language"><option value="en">English</option><option value="sv">Svenska</option><option value="ko">한국어</option></select></label>
+            <button class="btn ghost" id="set-whats-new" type="button" lang="en" translate="no">What's new</button>
+            <button class="btn ghost" id="set-replay-intro" type="button">Replay intro</button>
+            <button class="btn ghost" id="set-reset-tutorial" type="button">Reset / Replay tutorial</button>
+            <details id="set-profession-guide"><summary class="btn ghost">Profession guide</summary><dl id="profession-guide-list"></dl></details>
+          </div>
+        </div>
+        <button class="btn primary" id="set-back" type="button">Back to menu</button>
+      </section>
+    </div>
+    <div id="fishing-panel" class="pause" hidden>
+      <section class="panel rpg-window fishing-window" role="dialog" aria-modal="true" aria-labelledby="fishing-title" tabindex="-1">
+        <header><h2 id="fishing-title">Fishing log</h2><button id="fishing-close" type="button" aria-label="Close fishing log">×</button></header>
+        <p id="fishing-hint">Face the water with a rod, then press ‹fish› to cast. Press again when a fish bites.</p>
+        <p id="fishing-records"></p>
+        <p id="fishing-training" hidden></p>
+        <label>Habitat <select id="fishing-filter"><option value="">All habitats</option><option value="Shore">Shore</option><option value="Cold">Cold</option><option value="Swamp">Swamp</option><option value="Forest">Forest</option><option value="Jungle">Jungle</option><option value="Oasis">Oasis</option><option value="Spring">Spring</option><option value="Lava">Lava</option><option value="Cloudwater">Cloudwater</option><option value="Glasswater">Glasswater</option><option value="Moonwater">Moonwater</option><option value="Greenwater">Greenwater</option><option value="Deep Springs">Deep Springs</option></select></label>
+        <ul id="fishing-species"></ul>
+      </section>
+    </div>
+    <div id="picking-status" role="status" aria-live="polite" hidden></div>
+    <div id="mining-status" role="status" aria-live="polite" hidden></div>
+    <div id="fishing-catch" role="status" aria-live="polite" hidden></div>
+    <div id="achievement-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <div class="achievement-burst" aria-hidden="true"><i>◆</i><i>✦</i><i>◆</i><i>✦</i><i>◆</i><i>✦</i></div>
+      <div class="achievement-emblem" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none"><path d="m40 2 11 9 14 2 2 14 11 13-11 13-2 14-14 2-11 9-11-9-14-2-2-14L2 40l11-13 2-14 14-2Z" fill="#bd9346" stroke="#ffe7a0" stroke-width="2"/><circle cx="40" cy="40" r="28" fill="#123c36" stroke="#f3cf7c" stroke-width="2"/><path d="M29 23h22v14c0 16-22 16-22 0ZM29 27H19v7q0 10 13 10m19-17h10v7q0 10-13 10M40 49v11m-11 0h22" stroke="#ffe49a" stroke-width="3" stroke-linejoin="round"/><path d="m40 28 2 5 5 1-4 4 1 5-4-2-4 2 1-5-4-4 5-1Z" fill="#ffe49a"/></svg>
+      </div>
+      <div class="achievement-ribbon"><small id="achievement-toast-heading"></small><b id="achievement-toast-name"></b><small id="achievement-toast-extra"></small><strong id="achievement-toast-points"></strong></div>
+    </div>
+    <div id="levelup-flash" class="levelup-flash" aria-hidden="true"></div>
+    <div id="levelup-banner" class="levelup" role="status" aria-live="assertive" hidden>
+      <div class="lu-rays" aria-hidden="true"></div>
+      <b class="lu-title">LEVEL UP!</b>
+      <span class="lu-level" id="lu-level"></span>
+      <div class="lu-skills" id="lu-skills"></div>
+      <small class="lu-hint" id="lu-hint"></small>
+    </div>
+    <div id="skillbar" class="skillbar" role="group" aria-label="Skillbar, keys 1 to 9, 0, minus and equals">
+      <div id="skillbar-slots" class="skillbar-slots"></div>
+      <button id="skills-open" class="skills-open" type="button">Skills <kbd>K</kbd></button>
+      <div id="quickuse" class="quickuse" role="group" aria-label="Quick use, Z food, X health potion, C mana potion"></div>
+    </div>
+    <div class="pause" id="skills-panel" hidden>
+      <section class="panel skills-panel" role="dialog" aria-modal="true" aria-labelledby="skills-title" aria-describedby="skills-help">
+        <p class="npc-role">Your abilities</p>
+        <h3 id="skills-title">Skills &amp; Skillbar</h3>
+        <p id="skills-help">Select a numbered slot, then choose a skill. You can also drag skills onto the bar or drag slots to swap them.</p>
+        <div id="skill-library" class="skill-library"></div>
+        <p id="skill-selection" role="status" aria-live="polite"></p>
+        <div id="skill-editor-slots" class="skillbar-slots"></div>
+        <div class="skill-editor-actions">
+          <button id="skill-clear" class="btn ghost" type="button">Clear slot</button>
+          <button id="skill-reset" class="btn ghost" type="button">Reset layout</button>
+        </div>
+        <p class="world-menu-note">The world keeps running while you arrange skills.</p>
+        <button id="skills-close" class="btn primary" type="button">Back to adventure</button>
+      </section>
+    </div>
+    <div class="pause" id="equipment" hidden>
+      <div class="equipment-workspace" role="dialog" aria-modal="true" aria-labelledby="equipment-title" data-view="both">
+        <section class="rpg-window character-window" data-tab="stats">
+          <header class="rpg-titlebar">
+            <span class="window-emblem" aria-hidden="true">♜</span>
+            <h3 id="equipment-title">Character</h3>
+            <button class="window-close" id="equipment-close" type="button" aria-label="Close equipment and bags">×</button>
+          </header>
+          <p id="character-subtitle" class="character-subtitle"></p>
+          <div class="character-tabs" role="tablist" aria-label="Character sections">
+            <button id="character-tab-stats" class="character-tab" type="button" role="tab" data-tab="stats" aria-selected="true" aria-controls="character-pane-stats">Character &amp; stats</button>
+            <button id="character-tab-sets" class="character-tab" type="button" role="tab" data-tab="sets" aria-selected="false" aria-controls="character-sets" tabindex="-1">Dungeon sets</button>
+            <button id="character-tab-achievements" class="character-tab" type="button" role="tab" data-tab="achievements" aria-selected="false" aria-controls="character-achievements" tabindex="-1">Achievements</button>
+            <button id="character-tab-professions" class="character-tab" type="button" role="tab" data-tab="professions" aria-selected="false" aria-controls="character-professions" tabindex="-1">Professions</button>
+            <button id="character-tab-mounts" class="character-tab" type="button" role="tab" data-tab="mounts" aria-selected="false" aria-controls="character-mounts" tabindex="-1">Mounts</button>
+            <button id="character-tab-rebirth" class="character-tab" type="button" role="tab" data-tab="rebirth" aria-selected="false" aria-controls="character-rebirth" tabindex="-1">Rebirth</button>
+          </div>
+          <div id="character-pane-stats" class="character-tabpanel" role="tabpanel" aria-labelledby="character-tab-stats">
+            <div class="paper-doll">
+              <div class="portrait-plinth" aria-hidden="true"></div>
+              <canvas id="equipmentcv" aria-label="Equipped character"></canvas>
+              <div id="equipped-slots"></div>
+            </div>
+            <p class="character-instructions">Drag gear onto a slot · Right-click a slot to unequip</p>
+            <p id="equipment-stats" class="character-stats"></p>
+            <p id="character-racial-passive" class="character-stats racial-passive"></p>
+            <section id="character-attributes" class="character-attributes" aria-label="Train character stats"></section>
+          </div>
+          <section id="character-sets" class="character-sets character-tabpanel" role="tabpanel" aria-labelledby="character-tab-sets" aria-label="Dungeon set bonuses" hidden></section>
+          <section id="character-achievements" class="character-achievements character-tabpanel" role="tabpanel" aria-labelledby="character-tab-achievements" aria-label="Achievements" hidden>
+            <h4 id="achievements-heading">Achievements</h4>
+            <div class="achievement-summary">
+              <div><span>Achievement points</span> <b id="achievement-total" role="status">…</b></div>
+              <label for="achievement-title-select">Title <select id="achievement-title-select"><option value="">No title</option></select></label>
+              <label for="achievements-filter">Show <select id="achievements-filter"><option value="">All achievements</option><option value="complete">Completed</option><option value="incomplete">In progress</option></select></label>
+            </div>
+            <nav id="achievement-categories" aria-label="Achievement categories"></nav>
+            <div id="achievement-list" tabindex="0"></div>
+          </section>
+          <section id="character-professions" class="character-professions character-tabpanel" role="tabpanel" aria-labelledby="character-tab-professions" tabindex="0" hidden>
+            <p id="profession-skills-unavailable">Profession skills are unavailable.</p>
+            <ul id="profession-skills" class="profession-skills" hidden>
+              <li data-profession="fishing"><span>Fishing</span><b></b><progress value="0" aria-hidden="true"></progress></li>
+              <li data-profession="blacksmithing"><span>Blacksmithing and Mining</span><b></b><progress value="0" aria-hidden="true"></progress></li>
+              <li data-profession="enchanting"><span>Enchanting</span><b></b><progress value="0" aria-hidden="true"></progress></li>
+              <li data-profession="alchemy"><span>Alchemy</span><b></b><progress value="0" aria-hidden="true"></progress></li>
+            </ul>
+          </section>
+          <section id="character-mounts" class="character-mounts character-tabpanel" role="tabpanel" aria-labelledby="character-tab-mounts" aria-label="Mounts" hidden></section>
+          <section id="character-rebirth" class="character-rebirth character-tabpanel" role="tabpanel" aria-labelledby="character-tab-rebirth" aria-label="Rebirth" hidden></section>
+        </section>
+        <section class="rpg-window bag-window">
+          <header class="rpg-titlebar">
+            <span class="window-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M18 20c0-17 28-17 28 0M12 21h40l3 31H9z"/><path d="M10 32h44M25 26v12h14V26" stroke-width="3"/></svg></span>
+            <h3 id="bag-title">Backpack</h3>
+            <button id="bag-character" class="window-tool" type="button">Character</button>
+            <button class="window-close" id="bags-close" type="button" aria-label="Close bags">×</button>
+          </header>
+          <div id="bag-tabs" class="bag-tabs" role="group" aria-label="Choose bag"></div>
+          <div class="bag-toolbar">
+            <input id="bag-search" type="search" maxlength="60" placeholder="Search bags…" aria-label="Search bags" autocomplete="off">
+            <button id="bag-sort" class="window-tool" type="button">Sort</button>
+            <button id="bag-expand" class="window-tool" type="button">Buy Bags</button>
+            <button id="enchanting-toggle" class="window-tool" type="button" aria-expanded="false" aria-controls="enchanting-panel">Enchanting</button>
+          </div>
+          <section id="enchanting-panel" class="enchanting-panel" aria-label="Enchanting" hidden></section>
+          <div id="inventory-list" class="bag-grid" role="group" aria-label="Bag slots"></div>
+          <div id="bag-details" class="bag-details" aria-live="polite"></div>
+          <footer class="bag-footer"><span id="bag-capacity"></span><span id="bag-gold" class="bag-gold"></span></footer>
+          <p class="bag-instructions">Right-click gear to equip · Drag to move · Six-slot bags: 5 silver at Linden</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="chat" class="chat" aria-label="World chat" hidden>
+    <div class="chat-tabs">
+      <div id="chat-tab-list" class="chat-tab-list" role="tablist" aria-label="Chat tabs">
+        <button id="tab-chat" class="on" type="button" role="tab" aria-selected="true" aria-controls="chat-log">Chat</button>
+        <button id="tab-system" type="button" role="tab" aria-selected="false" aria-controls="system-log">System</button>
+      </div>
+      <button id="chat-filter-open" type="button" aria-controls="chat-filters" aria-expanded="false" hidden>Filter</button>
+      <button id="chat-tab-add" type="button" aria-label="New chat tab" title="New chat tab" aria-controls="chat-filters" aria-expanded="false">+</button>
+    </div>
+    <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+    <div id="system-log" class="chat-log system-log" role="log" aria-live="off" hidden></div>
+    <div id="custom-chat-log" class="chat-log system-log" role="log" aria-live="off" hidden></div>
+    <form id="chat-filters" class="chat-log chat-filters" aria-labelledby="chat-filter-title" hidden>
+      <b id="chat-filter-title">Chat filters</b>
+      <label id="chat-tab-label">Tab name <input id="chat-tab-name" type="text" maxlength="24" autocomplete="off"></label>
+      <div id="chat-filter-options"></div>
+      <div class="chat-filter-actions">
+        <button type="submit">Save</button>
+        <button id="chat-filter-cancel" type="button">Cancel</button>
+        <button id="chat-tab-delete" type="button" hidden>Delete tab</button>
+      </div>
+    </form>
+    <form id="chat-form"><input id="chat-input" type="text" maxlength="240" placeholder="Enter to chat…" aria-label="Chat message" autocomplete="off" disabled><button type="submit">Send</button></form>
+  </section>
+  <div id="layout-bar" class="layout-bar" role="toolbar" aria-label="Edit UI" hidden>
+    <b>Edit UI</b>
+    <span>Drag the highlighted pieces · arrow keys nudge (Shift: bigger) · Esc to finish</span>
+    <select id="layout-window" class="layout-window" aria-label="Open a window to resize it">
+      <option value="">Resize a window…</option>
+      <option value="equipment">Character and bags</option>
+      <option value="skills-panel">Skills</option>
+      <option value="quest-journal">Quest journal</option>
+      <option value="worldmap">World map</option>
+      <option value="social-panel">Social</option>
+      <option value="whats-new">What's new</option>
+    </select>
+    <button id="layout-reset" class="btn ghost" type="button">Reset layout</button>
+    <button id="layout-done" class="btn primary" type="button">Done</button>
+  </div>
+  <div id="connection-overlay" class="connection-overlay" hidden>
+    <h2 id="loading-title" class="loading-title">Veyrheim awaits</h2>
+    <section class="panel connection-panel" role="dialog" aria-modal="true" aria-label="World connection">
+      <p id="connection-text"></p>
+      <button id="connection-retry" class="btn primary" type="button">Retry now</button>
+      <form id="name-change-form" hidden>
+        <label for="new-character-name">Choose a unique character name</label>
+        <input id="new-character-name" minlength="2" maxlength="16" required autocomplete="off" aria-label="New character name">
+        <button class="btn" type="submit">Use this name</button>
+      </form>
+      <button id="connection-new" class="btn ghost" type="button">New Character</button>
+      <button id="connection-title" class="btn ghost" type="button">Back to Title</button>
+    </section>
+    <p id="loading-tip" class="loading-tip" aria-live="off"></p>
+  </div>
+  <div class="pause" id="whats-new" lang="en" translate="no" hidden>
+    <section class="panel news-panel" role="dialog" aria-modal="true" aria-labelledby="news-title" aria-describedby="news-label">
+      <header><p id="news-label">What's new</p><h2 id="news-title"></h2></header>
+      <div id="news-body" tabindex="0"></div>
+      <footer><button class="btn primary" id="news-close" type="button">Close</button></footer>
+    </section>
+  </div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</main>
+
+<div class="rotate" role="status">
+  <div class="rotate-icon">⟳</div>
+  <p>Rotate your device<br>회전하여 플레이하세요</p>
+</div>
+
+<script src="logo.js"></script>
+<script src="classic/music_player.js"></script>
+<script src="music_intro.js"></script>
+<script src="music.js"></script>
+<script src="music_night.js"></script>
+<script src="music_meadow_night.js"></script>
+<script src="music_crags_night.js"></script>
+<script src="music_rime_night.js"></script>
+<script src="music_fen_night.js"></script>
+<script src="music_city_night.js"></script>
+<script src="music_wyrd_night.js"></script>
+<script src="music_sky_night.js"></script>
+<script src="music_deep_night.js"></script>
+<script src="music_nacre_night.js"></script>
+<script src="music_astral_night.js"></script>
+<script src="music_prism_night.js"></script>
+<script src="music_orrery_night.js"></script>
+<script src="music_moonspore_night.js"></script>
+<script src="music_asterion_night.js"></script>
+<script src="music_stormglass_night.js"></script>
+<script src="music_sunward_night.js"></script>
+<script src="music_ribbonwild_night.js"></script>
+<script src="music_tanglecrown_night.js"></script>
+<script src="music_veyrroot_night.js"></script>
+<script src="music_lapis_night.js"></script>
+<script src="music_frostwake_night.js"></script>
+<script src="music_cairn_night.js"></script>
+<script src="music_yearwheel_night.js"></script>
+<script src="music_field.js"></script>
+<script src="music_crags.js"></script>
+<script src="music_rime.js"></script>
+<script src="music_fen.js"></script>
+<script src="music_city.js"></script>
+<script src="music_vault.js"></script>
+<script src="music_nornroot.js"></script>
+<script src="music_wyrd.js"></script>
+<script src="music_sky.js"></script>
+<script src="music_deep.js"></script>
+<script src="music_nacre.js"></script>
+<script src="music_astral.js"></script>
+<script src="music_prism.js"></script>
+<script src="music_orrery.js"></script>
+<script src="music_moonspore.js"></script>
+<script src="music_moonwell.js"></script>
+<script src="music_asterion.js"></script>
+<script src="music_stormglass.js"></script>
+<script src="music_sunward.js"></script>
+<script src="music_ribbonwild.js"></script>
+<script src="music_tanglecrown.js"></script>
+<script src="music_worldheart.js"></script>
+<script src="music_lapis.js"></script>
+<script src="music_frostwake.js"></script>
+<script src="music_cairn.js"></script>
+<script src="music_yearwheel.js"></script>
+<script src="music_cathedral.js"></script>
+<script src="music_eyebelow.js"></script>
+<script src="music_elderhollow.js"></script>
+<script src="music_pavilion.js"></script>
+<script src="music_raincrown.js"></script>
+<script src="music_seedvault.js"></script>
+<script src="music_sunken.js"></script>
+<script src="music_thunderheart.js"></script>
+<script src="music_blooming_labyrinth.js"></script>
+<script src="music_solar_crucible.js"></script>
+<script src="music_amber_archive.js"></script>
+<script src="music_silent_solstice.js"></script>
+<script src="music_nornroot.js"></script>
+<script src="music_skybridge.js"></script>
+<script src="music_longship.js"></script>
+<script src="music_blackhour.js"></script>
+<script src="music_emberwake.js"></script>
+<script src="music_raid.js"></script>
+<script src="warriorview.js"></script>
+<script src="classic/weapon-enchant-art.js"></script>
+<script src="magesprite.js"></script>
+<script src="mountart.js"></script>
+<script src="assassinsprite.js"></script>
+<script src="priestsprite.js"></script>
+<script src="huntersprite.js"></script>
+<script src="warriorsprite.js"></script>
+<script src="world.js"></script>
+<script src="items.js"></script>
+<script src="itemicons.js"></script>
+<script src="fishingicons.js"></script>
+<script src="skills.js"></script>
+<script src="setbonuses.js"></script>
+<script src="passives.js"></script>
+<script src="sv-data.js"></script>
+<script src="locale.js"></script>
+<script src="money.js"></script>
+<script src="keymap.js"></script>
+<script src="whatsnew.js"></script>
+<script src="raidrewards.js"></script>
+<script src="classic/inventory.js"></script>
+<script src="enchanting-data.js"></script>
+<script src="classic/enchanting.js"></script>
+<script src="transmog.js"></script>
+<script src="gearservices.js"></script>
+<script src="fisher-workshop.js"></script>
+<script src="fishing-skill-data.js"></script>
+<script src="classic/fishing.js"></script>
+<script src="blacksmithing-data.js"></script>
+<script src="blacksmithing-art.js"></script>
+<script src="classic/blacksmithing.js"></script>
+<script src="alchemy-data.js"></script>
+<script src="alchemy-art.js"></script>
+<script src="classic/alchemy.js"></script>
+<script src="gathering-map.js"></script>
+<script src="attributes.js"></script>
+<script src="mounts.js"></script>
+<script src="rebirth.js"></script>
+<script src="achievements.js"></script>
+<script src="syslog.js"></script>
+<script src="announce.js"></script>
+<script src="dpsmeter.js"></script>
+<script src="pako_inflate.min.js"></script>
+<script src="online.js"></script>
+<script src="account.js"></script>
+<script src="social.js"></script>
+<script src="pvp.js"></script>
+<script src="trade.js"></script>
+<script src="portrait-menu.js"></script>
+<script src="inspect.js"></script>
+<script src="rolls.js"></script>
+<script src="gm.js"></script>
+<script src="gmtest.js"></script>
+<script src="activity.js"></script>
+<script src="classic/spark.js"></script>
+<script src="classic/shop.js"></script>
+<script src="npc-art.js"></script>
+<script src="escort-look.js"></script>
+<script src="classic/city.js"></script>
+<script src="bank.js"></script>
+<script src="classic/mail.js"></script>
+<script src="classic/cityart.js"></script>
+<script src="asterionart.js"></script>
+<script src="moonwellart.js"></script>
+<script src="classic/vaultart.js"></script>
+<script src="classic/wyrdart.js"></script>
+<script src="skyart.js"></script>
+<script src="deepart.js"></script>
+<script src="nacreart.js"></script>
+<script src="astralart.js"></script>
+<script src="prismart.js"></script>
+<script src="orreryart.js"></script>
+<script src="classic/moonsporeart.js"></script>
+<script src="stormglassart.js"></script>
+<script src="classic/sunwardart.js"></script>
+<script src="classic/meadowart.js"></script>
+<script src="classic/meadowdock.js"></script>
+<script src="ribbonwildart.js"></script>
+<script src="tanglecrownart.js"></script>
+<script src="worldheartart.js"></script>
+<script src="veyrrootart.js"></script>
+<script src="heartwoodart.js"></script>
+<script src="lapisart.js"></script>
+<script src="frostwakeart.js"></script>
+<script src="classic/cairnart.js"></script>
+<script src="yearwheelart.js"></script>
+<script src="classic/cathedralart.js"></script>
+<script src="dungeonvisual.js"></script>
+<script src="eyebelowart.js"></script>
+<script src="elderhollowart.js"></script>
+<script src="nornrootart.js"></script>
+<script src="classic/skybridgeart.js"></script>
+<script src="classic/longshipart.js"></script>
+<script src="classic/chainedforgeart.js"></script>
+<script src="blackhourart.js"></script>
+<script src="classic/emberwakeart.js"></script>
+<script src="rimeveilart.js"></script>
+<script src="pavilionart.js"></script>
+<script src="raincrownart.js"></script>
+<script src="seedvaultart.js"></script>
+<script src="sunkenart.js"></script>
+<script src="thunderart.js"></script>
+<script src="seasonDungeonArt.js"></script>
+<script src="quest-sources.js"></script>
+<script src="classic/seasonal.js"></script>
+<script src="classic/halloween.js"></script>
+  <script src="classic/christmas.js"></script>
+  <script src="classic/easter.js"></script>
+  <script src="classic/solstice.js"></script>
+  <script src="classic/valentines.js"></script>
+  <script src="classic/newyear.js"></script>
+  <script src="festival.js"></script>
+<script src="classic/exitpaths.js"></script>
+<script src="quest-guidance.js"></script>
+<script src="quests.js"></script>
+<script src="cathedral.js"></script>
+<script src="classic/daynight.js"></script>
+<script src="classic/weather.js"></script>
+<script src="damagenumbers.js"></script>
+<script src="actormotion.js"></script>
+<script src="classic/bossmech.js"></script>
+<script src="bosssign.js"></script>
+<script src="classic/raidkey.js"></script>
+<script src="empty-seat-data.js"></script>
+<script src="classic/emptyseat.js"></script>
+<script src="classic/zonejourney.js"></script>
+<script src="classic/cutscene.js"></script>
+<script src="classic/intro.js"></script>
+<script src="worldfeedback.js"></script>
+<script src="classic/gm-island.js"></script>
+<script src="figures3d.js"></script>
+<script src="folk3d.js"></script>
+<script src="beasts3d.js"></script>
+<script src="classic/field.js"></script>
+<script src="classic/worldmap.js"></script>
+<script src="skillbar.js"></script>
+<script src="quickuse.js"></script>
+<script src="rested.js"></script>
+<script src="combat-audio.js"></script>
+<script src="tutorial.js"></script>
+<script src="classic/game.js"></script>
+<script src="touch.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

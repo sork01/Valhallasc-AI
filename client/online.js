@@ -66,7 +66,7 @@
       // Only paintings that are already decoded are picked, so the screen appears at once; all five are fetched when the page starts.
       const pool = window.LoadGate?.art.ready.length ? window.LoadGate.art.ready : Array.from({ length: LOADING_ART }, (_, i) => i + 1);
       const n = [...pool].sort((a, b) => a - b)[Math.floor(Math.random() * pool.length)];
-      if (screen.dataset) screen.dataset.art = String(n); screen.style?.setProperty?.('--loading-art', `url("assets/loading_${n}.webp")`);
+      if (screen.dataset) screen.dataset.art = String(n); screen.style?.setProperty?.('--loading-art', `url("${new URL(`assets/loading_${n}.webp`, document.baseURI || location.href).href}")`);
       showTip();
     }
     if (!tipTimer) tipTimer = setInterval(() => { if (screen.hidden) { clearInterval(tipTimer); tipTimer = 0; } else showTip(); }, 7000);

@@ -3,6 +3,7 @@
 import json,gzip,struct,os,sys
 A=os.path.expanduser('~/dev/valhalla-dev/client/assets/beasts3d/'); R=json.load(open(sys.argv[1])); n=0
 for k,r in R.items():
+    if k=="wisp": continue      # sculpted by hand, with a death of its own (wisp.mjs)
     d=[v if v is not None else 0 for v in r['die']]; ok=[v for v in r['idle'] if v]; base=sum(ok)/len(ok); bad=[i for i,v in enumerate(d) if v<base-.19]; p=A+k+'.bin'; b=gzip.decompress(open(p,'rb').read()); hl=struct.unpack('<I',b[:4])[0]; m=json.loads(b[4:4+hl]); was=(m.pop('fall',None),m.pop('use',None))
     if bad: m['fall']=max(0,bad[0]-1); n+=1
     use={}

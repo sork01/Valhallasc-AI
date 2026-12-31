@@ -9,6 +9,8 @@ Every enemy is built from its own SpriteMaker script, so each solid follows the 
 1. `bash all.sh list.json` builds all of them, 7 at a time (about 10 minutes on 8 cores). `python3 pick.py wolf,yeti && bash all.sh some.json` builds only those.
    - `record.mjs` runs a script and notes every shape it paints. `build.mjs` matches the shapes from pose to pose, inflates them to solids (`shape.mjs`), melts what belongs together, keeps apart what moves apart, and paints the skins. `reduce.mjs` brings the triangles down.
    - The inside of a mouth and opened wings are only drawn in some poses. They are built from the picture where they are largest.
+   - Then the drawing itself goes onto the side that faces the viewer, so faces, teeth and seams are exactly as drawn: `bash smoothall.sh` takes the first standing picture of each creature at four times the size (`smooth.cjs`), and `node face.mjs <kinds or all>` lays it on every surface seen in that pose. Run it once after each build.
+   - The Cinder Wisp is not built from its script: flames came out as a mop. `node wisp.mjs wisp out` sculpts, paints and moves it by hand. `batch.mjs`, `face.mjs` and `falls.py` leave it alone. A good pattern for any other creature that is worth more than the automatic way gives.
 2. `python3 skins.py` turns the skins into WebP.
 3. `node pack.mjs ../../../client/assets/beasts3d <kinds or all>` makes the files the game loads.
    Then `python3 tone.py` compares light and colour of every solid with its drawing (`tone.json`); run steps 2 and 3 once more and the skins are brought to it.

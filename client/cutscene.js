@@ -214,9 +214,9 @@
       if (pose.abs) g.translate(pose.abs.x, pose.abs.y), g.scale(pose.abs.k, pose.abs.k);
       else g.translate(hx + (pose.dx || 0), hy + (pose.dy || 0)), g.scale(zoom * (pose.sx ?? 1), zoom * (pose.sy ?? 1)), g.translate(0, -45), g.rotate(pose.rot || 0), g.translate(0, 45);
       g.globalAlpha = pose.alpha ?? 1;
-      if (pose.walk) { hero.moving = true; hero.fx = pose.walk[0]; hero.fy = pose.walk[1]; legPhase += dt * 11 * (pose.speed == null ? 1 : pose.speed / RUN_SPEED); hero.walk = legPhase; }
+      if (pose.walk) { hero.moving = true; hero.fx = pose.walk[0]; hero.fy = pose.walk[1]; legPhase += dt * 11 * (pose.speed == null ? 1 : pose.speed / RUN_SPEED); hero.walk = legPhase; hero.striding = true; }
       else if (pose.abs) { hero.moving = false; if (pose.face) { hero.fx = pose.face[0]; hero.fy = pose.face[1]; } }
-      hero.air = pose.air || null; shoeState = hold; try { paintHero(g, t); } finally { hero.air = null; hero.mounted = mounted; hero.walk = walk; hero.moving = moving; hero.fx = fx; hero.fy = fy; }
+      hero.air = pose.air || null; shoeState = hold; try { paintHero(g, t); } finally { hero.air = null; hero.striding = false; hero.mounted = mounted; hero.walk = walk; hero.moving = moving; hero.fx = fx; hero.fy = fy; }
     } else hero.mounted = mounted;
     g.restore();
     // Scenery that stands in front of the hero (the opening's sail) is painted again over them.

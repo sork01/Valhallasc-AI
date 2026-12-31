@@ -88,5 +88,5 @@
   }
   // How wide and tall a creature is drawn, in screen pixels (null until it is in), and whether it is still on its way.
   const extent = kind => { const m = want(kind) && bodies.get(kind); return m ? measure(m).size.map(v => v * K * UP) : null; }, coming = kind => { const ready = want(kind); return !ready && !asked.get(kind).missing; };
-  window.Beasts3D = { add, picture, bodies, moment, foe, want, asked, extent, coming, version: '8d062504a0' };
+  window.Beasts3D = { add, picture, bodies, moment, foe, want, asked, extent, coming, version: 'c90227b8ea' };
 })();

@@ -75,7 +75,9 @@
   const ids = new WeakMap(), cache = new Map(); const last = new WeakMap(); let left = 6, spent = 0, soft = false, nextId = 1, bytes = 0, read = null; let LIMIT = (navigator.deviceMemory || 8) <= 4 ? 48e6 : 110e6;
   // One finished frame: { c, x, y, w, h } in the source's own pixels, or null when it cannot be painted (then the caller shows the plain picture, smoothed).
   function get(src, sx, sy, sw, sh, k) {
-    const plain = !api.fine && !!window.Water?.software; soft = plain || soft; if (plain) LIMIT = 16e6; k = soft && !api.fine ? 2 : k > 3.2 ? 4 : k > 2.3 ? 3 : 2; let id = ids.get(src); if (!id) ids.set(src, id = nextId++); const key = id + ',' + sx + ',' + sy + ',' + sw + ',' + sh + ',' + k; let p = cache.get(key); if (p) { cache.delete(key); cache.set(key, p); last.set(src, p); return p; } if (!plain && (!start() || gl.isContextLost())) return null; const was = last.get(src); if ((left <= 0 || spent > (soft ? 14 : 5)) && was && was.sw === sw && was.sh === sh && was.row === sy) return was; if (plain && spent > 40) return null; const t0 = performance.now(); left--;      // too much new in one picture: hold the last pose for a moment
+    if (!api.on) return null;
+    const plain = !api.fine, slow = !!window.Water?.software; soft = slow || soft; if (plain) LIMIT = slow ? 16e6 : 48e6;      // (the chip's own painter garbled the figures on a real graphics card; it is only used to prepare pictures)
+     k = soft && !api.fine ? 2 : k > 3.2 ? 4 : k > 2.3 ? 3 : 2; let id = ids.get(src); if (!id) ids.set(src, id = nextId++); const key = id + ',' + sx + ',' + sy + ',' + sw + ',' + sh + ',' + k; let p = cache.get(key); if (p) { cache.delete(key); cache.set(key, p); last.set(src, p); return p; } if (!plain && (!start() || gl.isContextLost())) return null; const was = last.get(src); if ((left <= 0 || spent > (soft ? 14 : 5)) && was && !was.gone && was.sw === sw && was.sh === sh && was.row === sy) return was; if (plain && spent > 40) return null; const t0 = performance.now(); left--;      // too much new in one picture: hold the last pose for a moment
     if (!read) { read = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); } const R = read.canvas; if (R.width < sw || R.height < sh) { R.width = Math.max(R.width, sw); R.height = Math.max(R.height, sh); } read.globalCompositeOperation = 'copy'; read.imageSmoothingEnabled = false; read.save(); read.beginPath(); read.rect(0, 0, sw, sh); read.clip(); read.drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh); read.restore(); const D = read.getImageData(0, 0, sw, sh), A = new Uint32Array(D.data.buffer);
     let x0 = sw, y0 = sh, x1 = -1, y1 = -1; for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) if (A[y * sw + x] >>> 24 > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     if (x1 < 0) p = { c: null, x: 0, y: 0, w: 0, h: 0, bytes: 64 }; else {
@@ -83,12 +85,13 @@
       const w = x1 - x0 + 5, h = y1 - y0 + 5, B = new Uint32Array(w * h); for (let y = y0; y <= y1; y++) B.set(A.subarray(y * sw + x0, y * sw + x1 + 1), (h - 1 - (y - y0 + 2)) * w + 2);      // (rows from the bottom up, as WebGL counts them)
       const [W, H] = repaint(new Uint8Array(B.buffer), w, h, k, [x0 - 2, sh - 3 - y1, sh]), c = Flora.sheet(); c.width = W; c.height = H; c.getContext('2d').drawImage(gl.canvas, 0, gl.canvas.height - H, W, H, 0, 0, W, H); p = { c, x: x0 - 2, y: y0 - 2, w, h, bytes: W * H * 4 };
     } }
-    Landscape.gone(A); p.sw = sw; p.sh = sh; p.row = sy; last.set(src, p); spent += performance.now() - t0; cache.set(key, p); bytes += p.bytes; for (const [q, o] of cache) { if (bytes <= LIMIT || q === key) break; cache.delete(q); bytes -= o.bytes; if (o.c) Flora.free(o.c); } return p;
+    Landscape.gone(A); p.sw = sw; p.sh = sh; p.row = sy; last.set(src, p); spent += performance.now() - t0; cache.set(key, p); bytes += p.bytes; for (const [q, o] of cache) { if (bytes <= LIMIT || q === key) break; cache.delete(q); bytes -= o.bytes; if (o.c) { o.gone = true; Flora.free(o.c); } } return p;
   }
   // Like g.drawImage(src, sx, sy, sw, sh, dx, dy, dw, dh), but painted.
   function draw(g, src, sx, sy, sw, sh, dx, dy, dw, dh) {
-    const M = g.getTransform(), k = Math.hypot(M.a, M.b) * Math.abs(dw / sw), p = api.on && (src.naturalWidth || src.width) > 0 ? get(src, sx, sy, sw, sh, k) : null; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; if (!p) { g.drawImage(src, sx, sy, sw, sh, dx, dy, dw, dh); return; } if (!p.c) return;
+    if (!api.on) { g.imageSmoothingEnabled = false; g.drawImage(src, sx, sy, sw, sh, dx, dy, dw, dh); return; }      // (old models: the original sprite, untouched)
+    const M = g.getTransform(), k = Math.hypot(M.a, M.b) * Math.abs(dw / sw), p = (src.naturalWidth || src.width) > 0 ? get(src, sx, sy, sw, sh, k) : null; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; if (!p) { g.drawImage(src, sx, sy, sw, sh, dx, dy, dw, dh); return; } if (!p.c) return;
     const u = dw / sw, v = dh / sh; g.drawImage(p.c, dx + p.x * u, dy + p.y * v, p.w * u, p.h * v);
   }
-  const api = window.Figures = { on: true, fine: false, get, draw, start, tick() { left = 6; spent = 0; }, get info() { return { frames: cache.size, mb: Math.round(bytes / 1e6), gl: !!gl, dead }; } };
+  const api = window.Figures = { get on() { return window.Look?.models !== false; }, fine: false, get, draw, start, tick() { left = 6; spent = 0; }, get info() { return { frames: cache.size, mb: Math.round(bytes / 1e6), gl: !!gl, dead }; } };
 })();
