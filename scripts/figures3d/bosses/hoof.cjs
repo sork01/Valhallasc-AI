@@ -1,0 +1,4 @@
+// node hoof.cjs : where the horse's hooves are through a stride: asked for and got
+const fs=require('fs');const src=fs.readFileSync('low.cjs','utf8');const pre=src.slice(src.indexOf('const fs'),src.indexOf('const K=4/32767')).replace("const fs=require('fs');",'');eval(pre.replace('const B=','globalThis.BB='));const B=globalThis.BB||window.Bosses3D,S=B.SK.hollow_rider.h;
+for(const c of ['run'])for(let i=0;i<=10;i++){const p=i/10,P=B.full('hollow_rider',B.MOVE.hollow_rider[c](p)),o=B.rig('hollow_rider',P);const y=(b,j)=>{const m=o[b],q=[(b<11||(b>14&&b<19)?-1:1)*j[0],j[1],j[2]];return [0,1,2].map(r=>+(m[r]*q[0]+m[4+r]*q[1]+m[8+r]*q[2]+m[12+r]).toFixed(3));};
+console.log(p,'want',JSON.stringify(P.hoof.map(h=>h.map(v=>+v.toFixed(2)))),'| fore',y(10,S.fh).slice(1),y(14,S.fh).slice(1),'hind',y(18,S.hh).slice(1),y(22,S.hh).slice(1));}

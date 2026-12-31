@@ -5081,7 +5081,7 @@
   function fetchAhead() {
     const F = window.Figures3D, now = performance.now(), slow = !!window.Water?.software; if (!F?.on || now - fetchAt < (slow ? 2500 : 500)) return; fetchAt = now;
     let kinds = aheadOf.get(zdef); if (!kinds) { kinds = new Map(); for (const s of zdef.slimes || []) { if (s.kind === 'gmi_dummy') continue; let l = kinds.get(s.kind); if (!l) kinds.set(s.kind, l = []); l.push(s.x, s.y); } aheadOf.set(zdef, kinds); }
-    const near = []; for (const [kind, l] of kinds) { let d = 1e9; for (let i = 0; i < l.length; i += 2) { const q = Math.hypot(l[i] - hero.x, l[i + 1] - hero.y); if (q < d) d = q; } if (d < (slow ? 16 : AHEAD)) near.push([d, kind]); }
+    const near = []; for (const [kind, l] of kinds) { if (window.Bosses3D?.due(kind) === false) continue; let d = 1e9; for (let i = 0; i < l.length; i += 2) { const q = Math.hypot(l[i] - hero.x, l[i + 1] - hero.y); if (q < d) d = q; } if (d < (slow ? 16 : AHEAD)) near.push([d, kind]); }
     near.sort((a, b) => a[0] - b[0]); let busy = 0; for (const [, kind] of near) if (F.coming(kind, ART_FROM.get(kind) || kind) && ++busy >= (slow ? 1 : 2)) return;
     const who = (zdef.npcs || []).filter(n => Math.hypot(n.x - hero.x, n.y - hero.y) < (slow ? 12 : 32)).sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y)); for (const n of who) if (window.NpcArt?.fetchModel?.(n) === false) return;
   }

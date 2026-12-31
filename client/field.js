@@ -5332,7 +5332,7 @@
   function fetchAhead() {
     const F = window.Figures3D, now = performance.now(), slow = !!window.Water?.software; if (!F?.on || now - fetchAt < (slow ? 2500 : 500) || arrival) return; fetchAt = now;
     let kinds = aheadOf.get(zdef); if (!kinds) { kinds = new Map(); for (const s of zdef.slimes || []) { if (s.kind === 'gmi_dummy') continue; let l = kinds.get(s.kind); if (!l) kinds.set(s.kind, l = []); l.push(s.x, s.y); } aheadOf.set(zdef, kinds); }
-    const near = []; for (const [kind, l] of kinds) { let d = 1e9; for (let i = 0; i < l.length; i += 2) { const q = Math.hypot(l[i] - hero.x, l[i + 1] - hero.y); if (q < d) d = q; } if (d < (slow ? 16 : AHEAD)) near.push([d, kind]); }
+    const near = []; for (const [kind, l] of kinds) { if (window.Bosses3D?.due(kind) === false) continue; let d = 1e9; for (let i = 0; i < l.length; i += 2) { const q = Math.hypot(l[i] - hero.x, l[i + 1] - hero.y); if (q < d) d = q; } if (d < (slow ? 16 : AHEAD)) near.push([d, kind]); }
     near.sort((a, b) => a[0] - b[0]); let busy = 0; for (const [, kind] of near) if (F.coming(kind, ART_FROM.get(kind) || kind) && ++busy >= (slow ? 1 : 2)) return;
     const who = (zdef.npcs || []).filter(n => Math.hypot(n.x - hero.x, n.y - hero.y) < (slow ? 12 : 32)).sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y)); for (const n of who) if (window.NpcArt?.fetchModel?.(n) === false) return;
   }
@@ -5591,7 +5591,7 @@
     const nightFocus = { hero: [hsx, hsy], target: hero.target && !hero.target.dead ? w2s(hero.target.x, hero.target.y) : null };
     const across = map.ghosts?.length ? (map.ghostLights?.of === map.ghosts && map.ghostLights.n === map.ghosts.length ? map.ghostLights : (map.ghostLights = Object.assign(map.ghosts.filter(burns), { of: map.ghosts, n: map.ghosts.length }))) : null;      // lamps beyond the border shine too
     const own = map.vlights?.length ? nightLights.filter(o => !ownHidden(o)).concat(map.vlights) : nightLights;
-    window.DayNight?.draw(g, VW, VH, across?.length ? own.concat(across) : own, w2s, nightFocus, wardBands().concat(enchantFields.filter(f => f.radius > 1).map(f => { const [x, y] = w2s(f.x, f.y); return { x, y, rx: f.radius * TW / Math.SQRT2, ry: f.radius * TH / Math.SQRT2, f: 1, c: f.enchant === 'heartwood_grove' ? [120, 214, 110] : f.enchant === 'moonstep' ? [168, 146, 240] : [120, 178, 255] }; }).filter(b => b.x > -b.rx && b.x < VW + b.rx && b.y > -b.ry && b.y < VH + b.ry)));
+    const bossLamps = window.Figures3D?.on && window.Bosses3D?.lights() || []; window.DayNight?.draw(g, VW, VH, bossLamps.concat(across?.length ? own.concat(across) : own), w2s, nightFocus, wardBands().concat(enchantFields.filter(f => f.radius > 1).map(f => { const [x, y] = w2s(f.x, f.y); return { x, y, rx: f.radius * TW / Math.SQRT2, ry: f.radius * TH / Math.SQRT2, f: 1, c: f.enchant === 'heartwood_grove' ? [120, 214, 110] : f.enchant === 'moonstep' ? [168, 146, 240] : [120, 178, 255] }; }).filter(b => b.x > -b.rx && b.x < VW + b.rx && b.y > -b.ry && b.y < VH + b.ry)));
     { const n = (window.DayNight?.nightMix || 0) * (window.DayNight?.outdoorBlend ?? 1); if (n > .05) window.EmberwakeArt?.nightShine(g, VW, VH, zdef, ...camS(), n); }
     window.Wilds?.night(g);
     spreadNames(g, plates);

@@ -3,11 +3,11 @@
 // as the landscape (upper left) with their own shadows, then laid into the painted world in the usual order, back to front.
 (() => {
   const { sin, cos, PI, max, min, abs, hypot, atan2, sqrt, exp, floor } = Math, TAU = PI * 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, ease = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }, step = (a, b, v) => ease((v - a) / (b - a));
-  const BONES = 24, SM = 1024, PX = 64;      // PX: how many game pixels one metre is
+  const BONES = 40, SM = 1024, PX = 64;      // PX: how many game pixels one metre is
   const VS = `#version 300 es
   layout(location=0) in vec4 P; layout(location=1) in vec4 N; layout(location=2) in vec4 C; layout(location=3) in uvec4 J;
-  uniform mat4 V, S; uniform mat4 B[${BONES}]; uniform vec4 squash; out vec3 vn, vp, vo; out vec4 vc, vs; flat out uint mat;
-  void main(){ vec3 p=P.xyz*4.; float w=float(J.z)/255.; mat4 m=B[J.x]*w+B[J.y]*(1.-w); vec4 q=m*vec4(p,1.); mat3 q3=mat3(m); vec3 n=normalize(q3*(N.xyz/vec3(dot(q3[0],q3[0]),dot(q3[1],q3[1]),dot(q3[2],q3[2])))); vo=p; vc=C; mat=J.w; vs=S*q; vn=mat3(V)*n*vec3(1.,1.,-2.); vp=(V*q).xyz; gl_Position=V*q; }`;
+  uniform mat4 V, S; uniform mat4 B[${BONES}]; uniform float T; out vec3 vn, vp, vo, wp, wn; out float fw; out vec4 vc, vs; flat out uint mat;
+  void main(){ vec3 p=P.xyz*4.; float w=float(J.z)/255.; mat4 m=B[J.x]*w+B[J.y]*(1.-w); vec4 q=m*vec4(p,1.); if((J.w&15u)==12u){ float k=N.w; q.xyz+=vec3(sin(T*9.+p.y*21.+p.z*9.),sin(T*7.3+p.x*17.+p.z*13.)*.6,sin(T*8.1+p.y*19.+p.x*11.))*.016*k; } mat3 q3=mat3(m); vec3 n=normalize(q3*(N.xyz/vec3(dot(q3[0],q3[0]),dot(q3[1],q3[1]),dot(q3[2],q3[2])))); vo=p; vc=C; mat=J.w; vs=S*q; vn=mat3(V)*n*vec3(1.,1.,-2.); vp=(V*q).xyz; wp=q.xyz; wn=n; fw=(J.w&15u)==12u?N.w:0.; gl_Position=V*q; }`;
   const LIB = `  precision highp float; precision highp sampler2DShadow; in vec3 vn, vp, vo; in vec4 vc, vs; flat in uint mat; uniform sampler2DShadow SH; uniform vec3 L, UP; uniform vec4 flash, glow; uniform float night, T; uniform vec3 bounce; out vec4 o;
   float h(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
   float ns(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -17,8 +17,9 @@
 `;
   const FS = `#version 300 es
   ${LIB}
-  void main(){
-    vec3 n=normalize(vn), v=vec3(0,0,1), a=pow(vc.rgb,vec3(2.2)); uint m=mat&15u; float ao=vc.a, sh=shade(n);
+  in vec3 wp, wn; in float fw; uniform float fire; uniform vec4 LP[3]; uniform vec3 LC[3];
+  void main(){ if((mat&15u)==12u&&fw>fire) discard;
+    vec3 n=normalize(vn), v=vec3(0,0,1); if(n.z<.04) n=normalize(vec3(n.xy,.04)); vec3 a=pow(vc.rgb,vec3(2.2)); uint m=mat&15u; float ao=vc.a, sh=shade(n);
     if(m==0u){ float f1=fine(230.), f2=fine(95.), w=mix(.5,ns(vo*230.),f1)*.5+mix(.5,ns(vo*95.),f2)*.3+ns(vo*13.)*.2; a*=.86+w*.28; n=normalize(n+(vec3(ns(vo*160.),ns(vo*160.+9.),ns(vo*160.+21.))-.5)*.16*fine(160.)); }
     if(m==3u||m==8u) n=normalize(n+(vec3(ns(vo*70.),ns(vo*70.+9.),ns(vo*70.+21.))-.5)*.26*fine(70.));
     if(m==4u){ float s=mix(.5,ns(vec3(vo.x*150.,vo.y*14.,vo.z*150.)),fine(120.))*.7+ns(vec3(vo.x*46.,vo.y*6.,vo.z*46.))*.3; a*=.84+s*.32; n=normalize(n+vec3(s-.5,0.,s-.5)*.14); }
@@ -35,21 +36,27 @@
       vec2 q=n.xy-H.xy-vec2(-.10,.24); q=vec2(q.x*.80+q.y*.60,q.y*.80-q.x*.60); float win=smoothstep(1.,.62,length(q/vec2(.20,.115))), dot2=smoothstep(1.,.5,length((q-vec2(-.27,-.05))/.050));
       c=mix(c,vec3(3.0,3.1,2.9),max(win*.80,dot2*.62)*sh); c+=vec3(.9,1.,.95)*(pow(nh,7.)*.13*sh+fr*.34*smoothstep(-.3,.6,n.y)); float ly=dot(c,vec3(.3,.59,.11)); c=max(vec3(0),mix(vec3(ly),c,.98))*.82; }
     else if(m==7u){ c=a*(sun*max(d,.62)*1.25+amb*1.9)+sun*pow(nh,90.)*.6; if(vc.r>.985&&vc.g>.985) c=vec3(1.); }
+    else if(m==9u){ float w=ns(vo*26.+vec3(0.,-T*1.1,T*.3)); c=a*(2.6+1.5*w+.35*sin(T*5.3+vo.x*9.)+.25*sin(T*11.7+vo.y*7.)); }      // embers and lamps: their own light
+    else if(m==12u) c=a*(2.7+.5*sin(T*13.+vo.y*30.+vo.x*12.));
+    else if(m==10u){ float wr=smoothstep(-.55,1.,nl), back=pow(max(0.,-nl),1.2); c=a*(sun*(mix(d,wr*mix(.45,1.,sh),.5)*1.02+back*.16)+amb*mix(.45,1.,ao)*1.05)+sun*pow(nh,20.)*.045*sh; }      // petals and leaves let some of the light through
+    else if(m==11u){ float g=ns(vec3(vo.x*60.,vo.y*9.,vo.z*60.)); c=a*(.86+.28*g)*(sun*d+amb*ao)*1.12; }
+    else if(m==14u){ float w=fwidth(vo.y)*85., b=ns(vec3(vo.x*13.,vo.y*88.,vo.z*13.)), b2=ns(vec3(vo.x*7.+3.,vo.y*27.,vo.z*7.)), g=ns(vec3(vo.x*34.,vo.y*120.,vo.z*34.)); float k=smoothstep(.69-w*.05,.72+w*.05,b)*.9*fine(60.), k2=smoothstep(.775,.80,b2); a=mix(a,vec3(.030,.024,.021),max(k,k2*.93)); a*=mix(1.,.90+.20*g,fine(110.)); float wr=smoothstep(-.4,1.,nl)*mix(.4,1.,sh); c=a*(sun*mix(d,wr,.35)+amb*mix(.3,1.,ao))*1.06+a*sun*pow(nh,10.)*.05*sh; }      // birch: thin dark lines across, black scars
+    else if(m==13u){ float st=ns(vec3(vo.x*74.,vo.y*8.,vo.z*74.)), s2=ns(vec3(vo.x*150.,vo.y*15.,vo.z*150.)); a*=mix(1.,.62+st*.72,fine(74.)); a*=mix(1.,.82+s2*.36,fine(150.)); float wr=smoothstep(-.3,1.,nl)*mix(.35,1.,sh); c=a*(sun*mix(d,wr,.35)+amb*mix(.25,1.,ao))*1.12+a*sun*pow(nh,7.)*.13*sh; }
     else c=a*(sun*d+amb*ao)*1.14+sun*pow(nh,m==3u?18.:30.)*(m==3u?.10:.05)*sh;
     c+=vec3(.72,.82,.92)*pow(1.-nv,3.)*max(0.,dot(n,normalize(vec3(-.6,.7,.1))))*(m==0u?.07:m==7u?0.:m==4u?.16:.30)*ao; c*=1.-smoothstep(.30,.02,nv)*.34*(m==6u?.2:m==7u?0.:1.); c*=.56;
     if((mat&16u)!=0u&&glow.a>0.){ float w=ns(vo*22.+vec3(0.,-T*1.6,T*.5)); c=c*.86+glow.rgb*glow.a*(.10+pow(1.-nv,2.5)*1.1+smoothstep(.56,.80,w)*.75); }
-    c=mix(c,c*vec3(.34,.42,.68),night); c=c*(1.+c*.10)/(1.+c*.62); c=pow(c,vec3(1./2.2)); float y=dot(c,vec3(.3,.59,.11)); c=mix(vec3(y),c,1.24); c=mix(c,flash.rgb,flash.a); o=vec4(c,1.); }`;
+    c=mix(c,c*vec3(.34,.42,.68),night*(m==9u||m==12u?.12:1.)); if(m!=9u&&m!=12u) for(int i=0;i<3;i++) if(LP[i].w>0.){ vec3 d=LP[i].xyz-wp; float q=length(d), f=max(0.,1.-q/LP[i].w); c+=(a+.03)*LC[i]*f*f*smoothstep(-.35,.9,dot(normalize(wn),d/max(q,.001)))*mix(.5,1.,ao); } c=c*(1.+c*.10)/(1.+c*.62); c=pow(c,vec3(1./2.2)); float y=dot(c,vec3(.3,.59,.11)); c=mix(vec3(y),c,1.24); c=mix(c,flash.rgb,flash.a); o=vec4(c,1.); }`;
   const FLAT = `#version 300 es
   precision mediump float; uniform vec4 K; out vec4 o; void main(){ o=K; }`;
   const GROW = n => `if(grow!=0.){ vec3 e=(V*vec4(${n},0.)).xyz; gl_Position.xy+=e.xy/max(length(e.xy),1e-5)*abs(grow); if(grow<0.) gl_Position.z+=.0105+.8*smoothstep(.16,.52,abs(e.z)*2./max(length(vec3(e.xy,e.z*2.)),1e-5)); }`      // the inner line lies a little behind its part; what faces the viewer goes far behind, or it would come through as specks
     ;      // a silhouette a little larger than the figure: its ink line
   const VF = `#version 300 es
-  layout(location=0) in vec4 P; layout(location=1) in vec4 N; layout(location=3) in uvec4 J; uniform float grow; uniform mat4 V; uniform mat4 B[${BONES}]; void main(){ float w=float(J.z)/255.; mat4 m=B[J.x]*w+B[J.y]*(1.-w); gl_Position=V*(m*vec4(P.xyz*4.,1.)); ${GROW('mat3(m)*N.xyz')} }`;
+  layout(location=0) in vec4 P; layout(location=1) in vec4 N; layout(location=3) in uvec4 J; uniform float grow, T; uniform mat4 V; uniform mat4 B[${BONES}]; void main(){ float w=float(J.z)/255.; mat4 m=B[J.x]*w+B[J.y]*(1.-w); vec3 p=P.xyz*4.; vec4 q=m*vec4(p,1.); if((J.w&15u)==12u){ float k=N.w; q.xyz+=vec3(sin(T*9.+p.y*21.+p.z*9.),sin(T*7.3+p.x*17.+p.z*13.)*.6,sin(T*8.1+p.y*19.+p.x*11.))*.016*k; } gl_Position=V*q; if((J.w&15u)==12u) gl_Position=vec4(3.,3.,3.,1.); ${GROW('mat3(m)*N.xyz')} }`;
   // Mounts: every corner is stored for every step, and the card blends two steps
   const HEAD = `#version 300 es
   layout(location=0) in vec3 P; layout(location=1) in vec4 N; layout(location=2) in vec4 C; layout(location=3) in uint J; layout(location=4) in vec3 P2; layout(location=5) in vec4 N2; uniform mat4 V, R; uniform float mixed, grow;`;
   const MS = HEAD + `
-  uniform mat4 S; out vec3 vn, vp, vo; out vec4 vc, vs; flat out uint mat; void main(){ vec4 q=R*vec4(mix(P,P2,mixed)*16.,1.); vo=P*16.; vc=C; mat=J; vs=S*q; vn=mat3(V)*(mat3(R)*mix(N.xyz,N2.xyz,mixed))*vec3(1.,1.,-2.); vp=(V*q).xyz; gl_Position=V*q; }`;
+  uniform mat4 S; out float fw; out vec3 vn, vp, vo, wp, wn; out vec4 vc, vs; flat out uint mat; void main(){ vec4 q=R*vec4(mix(P,P2,mixed)*16.,1.); vo=P*16.; vc=C; mat=J; vs=S*q; vn=mat3(V)*(mat3(R)*mix(N.xyz,N2.xyz,mixed))*vec3(1.,1.,-2.); vp=(V*q).xyz; fw=0.; wp=q.xyz; wn=mat3(R)*mix(N.xyz,N2.xyz,mixed); gl_Position=V*q; }`;
   const MF = HEAD + ` void main(){ gl_Position=V*(R*vec4(mix(P,P2,mixed)*16.,1.)); ${GROW('mat3(R)*mix(N.xyz,N2.xyz,mixed)')} }`;
   // ---- matrices, column by column -------------------------------------------------------------------------------------------------------------
   const M = { id: () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], mul: (a, b) => { const o = Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; }, move: (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1], size: (x, y, z) => [x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1],
@@ -119,23 +126,23 @@
     const { px = 128, reach = 1.55, base = .30 } = o, S = Math.ceil(min(1100, px * reach * 2)), job = at => render(o, S, at, cast, show);
     if (o.who && live && !direct) { const r = ask({ ...o, px }, S, job); if (r !== undefined) return r; } const at = room(S); if (!at) return null; job(at); at.free(); return { c: cv, x: at.x, y: W - at.y - S, S, foot: S * (1 - base / 2), k: 1 };
   }
-  function render({ yaw = 0, px = 128, flash = [1, 1, 1, 0], night = 0, bounce = [.10, .13, .05], reach = 1.55, base = .30, lift = 0, t = 0, glow = [0, 0, 0, 0], shadow = .40, mid = .9, flip = false, line = 1.05, inner = false, tip = null }, S, at, cast, show) {
+  function render({ yaw = 0, px = 128, flash = [1, 1, 1, 0], night = 0, bounce = [.10, .13, .05], reach = 1.55, base = .30, lift = 0, t = 0, glow = [0, 0, 0, 0], shadow = .40, mid = .9, flip = false, line = 1.05, inner = false, tip = null, lamps = [], fire = 2 }, S, at, cast, show) {
     const g = gl; let root = M.mul(M.move(0, lift, 0), flip ? M.mul([-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], M.rot(0, yaw, 0)) : M.rot(0, yaw, 0)); if (tip) root = M.mul(root, tip); const k = 1 / reach, view = M.mul([k, 0, 0, 0, 0, k, 0, 0, 0, 0, -k * .5, 0, 0, base - 1, 0, 1], cam);      // feet `base` above the bottom edge of the square (in half heights)
     const f = sunW, r0 = [f[2], 0, -f[0]], rl = hypot(...r0), r = r0.map(v => v / rl), u = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]], q = 1 / max(1.75, reach * 1.13), SV = [r[0] * q, u[0] * q, -f[0] * q * .5, 0, r[1] * q, u[1] * q, -f[1] * q * .5, 0, r[2] * q, u[2] * q, -f[2] * q * .5, 0, 0, -mid * q * u[1], mid * .5 * q * f[1], 1];      // the sun's own view of the figure
     g.enable(g.DEPTH_TEST); g.disable(g.BLEND); g.disable(g.CULL_FACE); g.bindFramebuffer(g.FRAMEBUFFER, shFb); g.viewport(0, 0, SM, SM); g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false); cast(SV, null, root); g.colorMask(true, true, true, true);
     const B = buffer(S); g.bindFramebuffer(g.FRAMEBUFFER, B.a); g.viewport(0, 0, S, S); g.enable(g.SCISSOR_TEST); g.scissor(0, 0, S, S); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.depthFunc(g.LESS);
     if (shadow) { cast(M.mul(view, [1, 0, 0, 0, .40, 0, .30, 0, 0, 0, 1, 0, 0, .002, 0, 1]), [.035 * shadow, .045 * shadow, .07 * shadow, shadow], root); g.clear(g.DEPTH_BUFFER_BIT); }      // thrown the way the trees' shadows fall
     if (line && flash[3] < 1) { cast(view, [.052, .040, .040, .92], root, 2 * max(.9, line * px / PX) / S); g.clear(g.DEPTH_BUFFER_BIT); }      // drawn round like everything else in the world
-    const v3 = p => M.at(M.rot(PITCH, 0, 0), p); show(view, SV, root, u => { g.uniformMatrix4fv(u.V, false, view); g.uniformMatrix4fv(u.S, false, SV); g.uniform3fv(u.L, v3(f)); g.uniform3fv(u.UP, v3([0, 1, 0])); g.uniform4fv(u.flash, flash); if (u.glow) g.uniform4fv(u.glow, glow); g.uniform1f(u.night, night); g.uniform3fv(u.bounce, bounce); if (u.T) g.uniform1f(u.T, t); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, shTex); g.uniform1i(u.SH, 0); });
+    const v3 = p => M.at(M.rot(PITCH, 0, 0), p); show(view, SV, root, u => { g.uniformMatrix4fv(u.V, false, view); g.uniformMatrix4fv(u.S, false, SV); g.uniform3fv(u.L, v3(f)); g.uniform3fv(u.UP, v3([0, 1, 0])); g.uniform4fv(u.flash, flash); if (u.fire) g.uniform1f(u.fire, fire); if (u.LP) { const a = new Float32Array(12), b = new Float32Array(9); lamps.forEach((l, i) => { a.set([...M.at(root, l.at), l.far], i * 4); b.set(l.col, i * 3); }); g.uniform4fv(u.LP, a); g.uniform3fv(u.LC, b); } if (u.glow) g.uniform4fv(u.glow, glow); g.uniform1f(u.night, night); g.uniform3fv(u.bounce, bounce); if (u.T) g.uniform1f(u.T, t); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, shTex); g.uniform1i(u.SH, 0); });
     // Where one part passes in front of another, the same ink line: the grown outline once more, set a little back, so that it shows only over what lies well behind. (Creatures only: the triangles of the people are as small as the picture elements, and the line would come through as specks.)
     if (inner && line && flash[3] < 1) { g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); const a = .66; cast(view, [.052 * a, .036 * a, .036 * a, a], root, -2 * max(.62, line * .72 * px / PX) / S); g.disable(g.BLEND); }
     g.bindVertexArray(null); g.disable(g.SCISSOR_TEST);
     g.bindFramebuffer(g.READ_FRAMEBUFFER, B.a); g.bindFramebuffer(g.DRAW_FRAMEBUFFER, B.b); g.blitFramebuffer(0, 0, S, S, 0, 0, S, S, g.COLOR_BUFFER_BIT, g.NEAREST); g.bindFramebuffer(g.READ_FRAMEBUFFER, B.b); g.bindFramebuffer(g.DRAW_FRAMEBUFFER, null); g.blitFramebuffer(0, 0, S, S, at.x, at.y, at.x + S, at.y + S, g.COLOR_BUFFER_BIT, g.NEAREST); g.bindFramebuffer(g.FRAMEBUFFER, null);
   }
   function picture(name, bones, o = {}) {
-    const m = models.get(name); if (!m || !start()) return null; const g = gl, B = new Float32Array(BONES * 16), light1 = models.get(name + '_lo') || m;      // shadows are thrown by a light copy of the figure
-    return stage(o, (V, ink, root, grow = 0) => { const lo = grow ? m : light1; if (!ink) for (let i = 0; i < BONES; i++) B.set(M.mul(root, bones[i] || bones[0]), i * 16); g.bindVertexArray(lo.va); g.useProgram(dark); g.uniformMatrix4fv(U.d.V, false, V); g.uniformMatrix4fv(U.d.B, false, B); if (ink) g.uniform4fv(U.d.K, ink); g.uniform1f(U.d.grow, grow); g.drawElements(g.TRIANGLES, lo.n, g.UNSIGNED_INT, 0); if (o.steed) drawSteed(o.steed, V, root, ink, null, grow); },
-      (view, SV, root, light) => { g.bindVertexArray(m.va); g.useProgram(prog); light(U.p); g.uniformMatrix4fv(U.p.B, false, B); g.drawElements(g.TRIANGLES, m.n, g.UNSIGNED_INT, 0); if (o.steed) drawSteed(o.steed, view, root, null, light); });
+    const m = o.light && models.get(name + '_lo') || models.get(name); if (!m || !start()) return null; const g = gl, B = new Float32Array(BONES * 16), light1 = models.get(name + '_lo') || m;      // shadows are thrown by a light copy of the figure
+    return stage(o, (V, ink, root, grow = 0) => { const lo = grow ? m : light1; if (!ink) for (let i = 0; i < bones.length; i++) B.set(M.mul(root, bones[i]), i * 16); g.bindVertexArray(lo.va); g.useProgram(dark); g.uniformMatrix4fv(U.d.V, false, V); g.uniform1f(U.d.T, o.t || 0); g.uniformMatrix4fv(U.d.B, false, B, 0, bones.length * 16); if (ink) g.uniform4fv(U.d.K, ink); g.uniform1f(U.d.grow, grow); g.drawElements(g.TRIANGLES, lo.n, g.UNSIGNED_INT, 0); if (o.steed) drawSteed(o.steed, V, root, ink, null, grow); },
+      (view, SV, root, light) => { g.bindVertexArray(m.va); g.useProgram(prog); light(U.p); g.uniformMatrix4fv(U.p.B, false, B, 0, bones.length * 16); g.drawElements(g.TRIANGLES, m.n, g.UNSIGNED_INT, 0); if (o.steed) drawSteed(o.steed, view, root, null, light); });
   }
 
   // ---- people: the skeleton in numbers (the same as in human.mjs) and how they move --------------------------------------------------------------
@@ -198,7 +205,7 @@
   // Whoever had to wait does not pop up: it fades in over a third of a second.
   const arriving = fn => (g, who, ...rest) => { const w = who && waited.get(who); if (!w) return fn(g, who, ...rest); const k = (performance.now() - w) / 330; if (k >= 1) { waited.delete(who); return fn(g, who, ...rest); } const q = g.globalAlpha; g.globalAlpha = q * clamp(k, .02, 1); const r = fn(g, who, ...rest); g.globalAlpha = q; return r; };
   function foe(g, s, t, art) {
-    const F = FOES[s.kind]; if (on && !F) return !!window.Beasts3D?.foe(g, s, t, art); if (!on || !F) return false; if (!want(F[0])) return !lost.has(F[0]) && hold(s); const a = actor(s, t), H = window.Field?.hero, near = H && !H.dead && hypot(H.x - s.x, H.y - s.y) < 7 && (s.state === 'windup' || s.state === 'lunge' || s.recT > 0 || s.target || s.aggro || s.hp < s.maxHp);
+    const F = FOES[s.kind]; if (on && !F) return window.Bosses3D?.has(s.kind) ? Bosses3D.foe(g, s, t) : !!window.Beasts3D?.foe(g, s, t, art); if (!on || !F) return false; if (!want(F[0])) return !lost.has(F[0]) && hold(s); const a = actor(s, t), H = window.Field?.hero, near = H && !H.dead && hypot(H.x - s.x, H.y - s.y) < 7 && (s.state === 'windup' || s.state === 'lunge' || s.recT > 0 || s.target || s.aggro || s.hp < s.maxHp);
     if (near && !s.dead) face(a, yawOf(H.x - s.x, H.y - s.y), 9); else if (a.step > .004) face(a, yawOf(a.dx, a.dy), 7); else face(a, a.yaw ?? (s.dir < 0 ? -.9 : .9), 5);
     if (F[2]) a.show = clamp(turnTo(0, a.yaw, 1), -1.0, 1.0);      // its face is half its charm: it never turns it quite away
     const hit = s.hurtT > 0 && !s.dead ? 1 - s.hurtT / .4 : -1, u = s.state === 'windup' ? (1 - s.st / (s.windupTime || .45)) * .36 : s.state === 'lunge' ? .36 + (1 - s.st / .3) * .30 : s.recT > 0 ? .66 + (1 - s.recT / .22) * .34 : -1; let B, name = 'idle';
@@ -206,9 +213,9 @@
     else { a.phase += a.step * TILE / (.44 * 1.45); if (s.dead) { name = 'die'; B = beetle('die', clamp(s.dieT / .8, 0, 1)); } else if (u >= 0) { name = 'slash'; B = beetle('slash', u); } else if (hit >= 0) { name = 'hurt'; B = beetle('hurt', hit); } else if (a.v > .25) { name = 'run'; B = beetle('run', a.phase); } else B = beetle('idle', t, s.seed || 0); const k = blend(a, name, t); if (k < 1 && a.from?.length === B.length) B = B.map((m, i) => m.map((v, j) => lerp(a.from[i][j], v, k))); a.last = B; }
     const q = g.globalAlpha; if (s.dead) g.globalAlpha = q * clamp((1.7 - s.dieT) / .5, 0, 1); paint(g, F[0], B, a, { size: F[1] * (s.d?.scale || 1), reach: F[2] ? 1.12 : 1.7, base: F[2] ? .5 : .56, flash: [1, 1, .95, s.hurtT > .3 ? .5 : 0] }); g.globalAlpha = q; return true;
   }
-  const coming = (kind, art) => { const F = FOES[kind]; return on && (F ? !want(F[0]) && !lost.has(F[0]) : !!window.Beasts3D?.coming(art)); };      // is its model still on the way?
+  const coming = (kind, art) => { const F = FOES[kind]; return on && (F ? !want(F[0]) && !lost.has(F[0]) : window.Bosses3D?.has(kind) ? Bosses3D.coming(kind) : !!window.Beasts3D?.coming(art)); };      // is its model still on the way?
   function likeness(g, kind, d, art, S) {      // the target portrait: the whole creature, fitted to a square; false until its model is in
-    if (!on) return false; const F = FOES[kind], b = F ? null : window.Beasts3D?.extent(art), k = d?.scale || 1, w = F ? 64 * F[1] * k * (F[2] ? 1.15 : 1.5) : b && b[0] * k * 1.24, h = F ? 64 * F[1] * k * (kind === 'big' ? 1.2 : F[2] ? 1 : 1.1) : b && b[1] * k; if (!w) { window.Beasts3D?.want(art); return false; }
+    if (!on) return false; const F = FOES[kind], b = F ? null : window.Bosses3D?.has(kind) ? Bosses3D.extent(kind) : window.Beasts3D?.extent(art), k = d?.scale || 1, w = F ? 64 * F[1] * k * (F[2] ? 1.15 : 1.5) : b && b[0] * k * 1.24, h = F ? 64 * F[1] * k * (kind === 'big' ? 1.2 : F[2] ? 1 : 1.1) : b && b[1] * k; if (!w) { if (!window.Bosses3D?.has(kind)) window.Beasts3D?.want(art); return false; }
     const z = min(S * .80 / w, S * .86 / h); g.save(); g.translate(S / 2, S / 2 + h * z * .47); g.scale(z, z); const ok = alone(() => foe(g, { kind, d: d || {}, dir: -1, x: -99, y: -99, hop: 0, hopV: 0, landT: 0, hurtT: 0, recT: 0, state: 'idle', hp: 1, maxHp: 1 }, .4, art)); g.restore(); return ok;
   }
   // The choice lives in Settings > Video > Models (look.js); until somebody chooses, a graphics chip decides.

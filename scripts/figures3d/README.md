@@ -23,3 +23,12 @@ Every enemy is built from its own SpriteMaker script, so each solid follows the 
 
 ## People and gear (`folk/`), mounts (`mounts/`)
 `p3d/human.mjs` is the body, `folk/people.mjs`, `hair.mjs`, `gear.mjs`, `wear.mjs`, `cloak.mjs` and `race.mjs` what is put on it, and `folk/pack.mjs` writes the files. `p3d/sdf.mjs` does the sculpting. `mounts/export.py` and `mounts/build.mjs` do the same for the mounts.
+
+## Festival bosses (`bosses/`)
+The six seasonal bosses are sculpted from scratch and moved by code (`client/bosses3d.js`), so they do not follow their old sprites.
+
+1. One file per boss (`yulebuck.mjs` is the Grinch: a straw goat with a stolen tree). `kit.mjs` holds what they share: limbs, fists, leaves, roses, straw, cloaks. The skeletons, poses and lamps are in `client/bosses3d.js`.
+2. `LO=1 COARSE=1.4 node build.mjs yulebuck,briarheart` writes `out/<name>.bin` and the light copy `out/<name>_lo.bin`, which the game uses at normal size and for shadows. Two at a time, about 30 s on 8 cores.
+3. `node pack.mjs ../../../client/assets/bosses3d yulebuck` makes the file the game loads. Then run `python3 ../stamp.py`.
+4. To look: copy `client/figures3d.js` and `client/bosses3d.js` here, then `node see.cjs out.jpg 300 3 'yulebuck,idle,0,.5;yulebuck,slash,.52,1'` (name, movement, moment, turn; `LIGHT=1`, `NIGHT=1`).
+   `node act.cjs yulebuck out.jpg 0 10 80 0:5 12` plays a whole fight through the game's own drawing and names frames that jump. `node low.cjs yulebuck` measures how far body and weapon are from the ground.

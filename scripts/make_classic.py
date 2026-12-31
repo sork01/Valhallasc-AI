@@ -60,6 +60,6 @@ assert page.count('<html lang="en">') == 1 and page.count('<script src="compat.j
 page = page.replace('<html lang="en">', '<html lang="en" data-world="old">').replace('<script src="compat.js"></script>', '<script src="look.js"></script>\n<script src="compat.js"></script>')
 at = '<script src="classic/field.js"></script>'
 assert page.count(at) == 1
-page = page.replace(at, ''.join(f'<script src="{n}3d.js"></script>\n' for n in ('figures', 'folk', 'beasts')) + at)
+page = page.replace(at, ''.join(f'<script src="{n}3d.js"></script>\n' for n in ('figures', 'folk', 'beasts', 'bosses')) + at)
 (ROOT / 'client/classic.html').write_text(page)
 print(len(names), 'original files,', sum((out / n).stat().st_size for n in names) // 1024, 'KB')
