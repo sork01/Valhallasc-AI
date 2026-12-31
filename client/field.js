@@ -942,7 +942,8 @@
 
   // ---------- ground chunks ----------
   // Pixels are given back at once: left for the collector, a few seconds of walking or one jump can hold a hundred megabytes too long.
-  const freeChunk = ch => { ch.c.width = ch.c.height = 1; if (ch.fringe) ch.fringe.width = ch.fringe.height = 1; }, dropJobs = () => { for (const j of making.values()) if (!j.ch.partial) freeChunk(j.ch); making.clear(); };
+  let groundFreed = 0;      // pieces of ground given up (the cache test: none, while the hero stands still)
+  const freeChunk = ch => { groundFreed++; ch.c.width = ch.c.height = 1; if (ch.fringe) ch.fringe.width = ch.fringe.height = 1; }, dropJobs = () => { for (const j of making.values()) if (!j.ch.partial) freeChunk(j.ch); making.clear(); };
   let chunks = new Map(); const making = new Map(); let chunkScale = 1, chunkCacheLimit = 32;
   function clearGroundChunks() {
     dropJobs(); for (const ch of chunks.values()) freeChunk(ch);
@@ -6430,7 +6431,7 @@
       return null;
     }, get arriving() { return !!arrival || waiting > 0; }, get zoneTheme() { return zdef.theme; }, get yearCentre() { return zdef.yearCentre || null; }, place: id => (zdef.places || []).find(p => p.id === id) || null,
     vista, vistaThings, vistaSoon,
-    _debug: { get floaters() { return floaters; }, get chests() { return chests; }, get chestSprites() { return chestSrc; }, get drops() { return drops; }, get pendingChest() { return pendingChest; }, get cityRoute() { return cityRoute; }, expirePendingNpc() { if (pendingNpc) pendingNpc.until = -1; return !!pendingNpc; }, get effects() { return effects; }, get bolts() { return bolts; }, get ebolts() { return ebolts; }, get cleared() { return instanceCleared; }, event: networkEvent, get objects() { return objects; }, get zones() { return ZONES; }, w2s, s2w, routeTo, pickPortal, visitPortal, drawLootPillar, drawFrame(t) { arrival = null; draw(t); }, drawPlayerStun, drawMageWardShell, enemyFrame: s => slimeFrame(s, tAll), enemyHitbox, drawSlimeSprite, enemyCullMargin, enemyShadowK, enemySource },
+    _debug: { get groundFreed() { return groundFreed; }, get floaters() { return floaters; }, get chests() { return chests; }, get chestSprites() { return chestSrc; }, get drops() { return drops; }, get pendingChest() { return pendingChest; }, get cityRoute() { return cityRoute; }, expirePendingNpc() { if (pendingNpc) pendingNpc.until = -1; return !!pendingNpc; }, get effects() { return effects; }, get bolts() { return bolts; }, get ebolts() { return ebolts; }, get cleared() { return instanceCleared; }, event: networkEvent, get objects() { return objects; }, get zones() { return ZONES; }, w2s, s2w, routeTo, pickPortal, visitPortal, drawLootPillar, drawFrame(t) { arrival = null; draw(t); }, drawPlayerStun, drawMageWardShell, enemyFrame: s => slimeFrame(s, tAll), enemyHitbox, drawSlimeSprite, enemyCullMargin, enemyShadowK, enemySource },
   };
   window.Field = Field;
 })();
