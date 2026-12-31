@@ -74,7 +74,12 @@
   }
   const HOMES = /(?<!lamp)house$|^chapel$|cottage|lodge|_mill$|watchhall/, hollow = [];
   function hole() { if (hollow[0]) return hollow[0]; const c = document.createElement('canvas'); c.width = c.height = 128; const q = c.getContext('2d'), G = q.createRadialGradient(64, 64, 4, 64, 64, 64); G.addColorStop(0, 'rgba(0,0,0,1)'); G.addColorStop(.5, 'rgba(0,0,0,.52)'); G.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = G; q.fillRect(0, 0, 128, 128); return hollow[0] = c; }
-  function draw(g, width, height, lights, project, focus) {
+  // Light along part of a ring on the ground (a ward that is being held): soft puffs that overlap into one even glow, never a line, since it falls on figures too.
+  function along(g, { x, y, rx, ry, f }, puff, alpha, r) {
+    const n = Math.round(rx * 4.8 / (r * .5) * f); g.globalAlpha = alpha; for (let i = 0; i < n; i++) { const a = (i + .5) / n * f * 6.2832 - 1.5708; g.drawImage(puff, x + Math.cos(a) * rx - r, y + Math.sin(a) * ry - r * .6, 2 * r, 1.2 * r); }
+    g.globalAlpha = 1;
+  }
+  function draw(g, width, height, lights, project, focus, bands = []) {
     const homes = (window.City?.glowing || []).splice(0);
     if (!clock.synced || outdoorBlend < .002) return;
     const h = hour(), n = night(h), w = warm(h), amount = window.Prefs?.night ?? 1;
@@ -128,7 +133,7 @@
       vig.addColorStop(0, `rgba(${darkColor},0)`);
       vig.addColorStop(1, `rgba(${darkColor},${(.24 * nightDepth).toFixed(4)})`);
       v.fillStyle = vig; v.fillRect(0, 0, vw, vh);
-      if (visibleLights.length || homes.length || focus?.hero || focus?.target) {
+      if (visibleLights.length || homes.length || bands.length || focus?.hero || focus?.target) {
         v.globalCompositeOperation = 'destination-out';
         const cut = (sx, sy, r, peak) => {
           const cx = sx * .5, cy = sy * .5, cr = r * .5;
@@ -142,7 +147,7 @@
         const open = (x, y, rx, ry, a) => { v.globalAlpha = a; v.drawImage(hole(), (x - rx) * .5, (y - ry) * .5, rx, ry); };
         for (const { x, y, cutRadius, gx, gy, pool, under } of visibleLights) { open(x, y, cutRadius, cutRadius, lightCut); open(gx, gy, pool, pool * .5, lightCut * .8 * under); }      // round the flame, and the pool it throws on the ground, weaker under a raised fire: its own bowl or post is in the way
         for (const h of homes) { open(h.x, h.y, 64, 64, lightCut * .9 * h.k); open(h.gx, h.gy, 92, 46, lightCut * .7 * h.k); }
-        v.globalAlpha = 1;
+        v.globalAlpha = 1; for (const b of bands) { v.save(); v.scale(.5, .5); along(v, b, hole(), lightCut * (b.c ? .22 : .42), 92); v.restore(); }
         if (focus?.hero) cut(focus.hero[0], focus.hero[1] - 34, 195, .36);
         if (focus?.target) cut(focus.target[0], focus.target[1] - 24, 95, .36);
       }
@@ -167,13 +172,13 @@
     if (sb) nightGlow(sb.theme, wN);
     // No sun or moon crosses the sky any more (they were hard to read); the time of day is the clock under the minimap.
     const glowAlpha = Math.max(0, n * outdoorBlend * (.58 + .27 * amount));
-    if (glowAlpha > .01 && (visibleLights.length || homes.length)) {
+    if (glowAlpha > .01 && (visibleLights.length || homes.length || bands.length)) {
       const sprite = glowSprite();
       g.globalCompositeOperation = 'lighter';
       g.globalAlpha = glowAlpha;
       for (const { x, y, glowRadius: r, gx, gy, pool, hue, under } of visibleLights) { const q = hue ? Craft.puff(hue) : sprite, k = hue ? .62 : 1; g.globalAlpha = glowAlpha * k; g.drawImage(q, x - r, y - r, 2 * r, 2 * r); g.globalAlpha = glowAlpha * .60 * k * under; g.drawImage(q, gx - pool, gy - pool * .5, 2 * pool, pool); }
       for (const h of homes) { g.globalAlpha = glowAlpha * .42 * h.k; g.drawImage(sprite, h.x - 44, h.y - 44, 88, 88); g.globalAlpha = glowAlpha * .48 * h.k; g.drawImage(sprite, h.gx - 92, h.gy - 46, 184, 92); }
-      g.globalAlpha = 1;
+      g.globalAlpha = 1; for (const b of bands) { along(g, b, Craft.puff(b.c || [255, 158, 62]), glowAlpha * (b.c ? .09 : .17), 62); along(g, b, Craft.puff(b.c || [255, 190, 96]), glowAlpha * .20, 20); }
       g.globalCompositeOperation = 'source-over';
     }
     g.restore();

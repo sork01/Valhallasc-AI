@@ -243,37 +243,8 @@
       const rx = field.radius * tileWidth / Math.SQRT2;
       const ry = field.radius * tileHeight / Math.SQRT2;
       if (x + rx < 0 || x - rx > width || y + ry < 0 || y - ry > height) continue;
-      const grove = field.enchant === 'heartwood_grove';
-      const decoy = field.enchant === 'moonstep';
-      const mark = field.enchant === 'passing_spark';
       context.save();
-      context.strokeStyle = grove ? '#a7e791' : decoy || mark ? '#c9a8ee' : '#b6dcff';
-      context.fillStyle = grove ? 'rgba(74,170,78,.22)' : decoy || mark ? 'rgba(142,96,183,.14)' : 'rgba(80,155,210,.14)';
-      context.lineWidth = 2;
-      context.beginPath();
-      context.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-      context.fill(); context.stroke();
-      if (grove) {
-        for (let n = 0; n < 10; n++) {
-          const angle = n * Math.PI / 5;
-          const lx = x + Math.cos(angle) * rx * .83, ly = y + Math.sin(angle) * ry * .83;
-          context.beginPath();
-          context.ellipse(lx, ly - 4, 4, 8, angle, 0, Math.PI * 2);
-          context.fill(); context.stroke();
-        }
-      } else if (decoy) {
-        context.beginPath();
-        context.arc(x, y - 29, 6, 0, Math.PI * 2);
-        context.moveTo(x, y - 23); context.lineTo(x, y - 10);
-        context.moveTo(x - 10, y - 14); context.lineTo(x, y - 19); context.lineTo(x + 10, y - 14);
-        context.moveTo(x - 6, y); context.lineTo(x, y - 10); context.lineTo(x + 6, y);
-        context.stroke();
-      } else if (!mark) {
-        context.beginPath();
-        context.moveTo(x, y); context.lineTo(x, y - 26);
-        context.lineTo(x + 5, y - 20); context.moveTo(x, y - 26); context.lineTo(x - 5, y - 20);
-        context.stroke();
-      }
+      window.Moments.field(context, field.enchant, x, y, rx, ry);
       context.restore();
     }
   }

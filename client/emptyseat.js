@@ -32,29 +32,17 @@ window.EmptySeat = (() => {
     return out;
   }
   function scene() { return EMPTY_SEAT_SCENES.find(s => s.id === hero?.storyMemory?.id); }
+  let asked = false;
   function giant(g, x, y, visual) {
-    // Memory actors borrow the editable Eldmarr atlas. They are echoes, outside the combat actor list.
+    // Memory actors borrow the editable Eldmarr atlas, fetched when the first memory begins. They are echoes, outside the combat actor list.
     const src = window.Field?.cathedralSprites, img = src?.img.cf_eldmarr;
-    g.save(); g.translate(x, y); g.globalAlpha = .5;
+    if (!img && !asked) { asked = true; window.Field?.needCathedral?.(['cf_eldmarr']); }
+    g.save(); g.translate(x, y); g.globalAlpha = .92; Moments.memory(g, visual); g.globalAlpha = .62;
     if (img?.complete && img.naturalWidth) {
-      const { w, h, ax, ay } = window.Field.frameOf(src, 'cf_eldmarr');
-      g.drawImage(img, 0, src.meta.clips.idle.row*h, w, h, -ax*2.6, -ay*2.6, w*2.6, h*2.6);
-    } else {
-      g.fillStyle = '#f2bd80'; g.beginPath(); g.ellipse(0,-90,43,70,0,0,Math.PI*2);g.fill();
-      g.beginPath();g.arc(0,-176,26,0,Math.PI*2);g.fill();
+      const { w, h, ax, ay } = window.Field.frameOf(src, 'cf_eldmarr'), C = src.meta.clips.idle, calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, n = calm ? 0 : Math.floor(performance.now() / 1000 * (C.fps || 5)) % (C.n || 1);
+      Figures.draw(g, img, n*w, C.row*h, w, h, -ax*2.6, -ay*2.6, w*2.6, h*2.6);
     }
-    g.globalAlpha = .85;g.strokeStyle='#b9e8e0';g.lineWidth=3;
-    if (visual === 'chains') {
-      for(let i=0;i<9;i++) {const a=i*Math.PI*2/9;g.beginPath();g.moveTo(0,-90);g.lineTo(Math.cos(a)*145,-75+Math.sin(a)*50);g.stroke();}
-    } else if (visual === 'table') {
-      g.fillStyle='#7d5450';g.fillRect(-65,12,130,12);
-      for(let i=0;i<10;i++){g.strokeRect(-62+i*13,2,7,11);}
-      g.strokeRect(80,-30,30,40);g.strokeRect(80,-70,30,35);
-    } else {
-      g.strokeStyle='#9ed9b5';
-      for(let i=0;i<6;i++){g.beginPath();g.moveTo(0,0);g.quadraticCurveTo((i-2.5)*22,20,(i-2.5)*42,36);g.stroke();}
-      g.fillStyle='#ffcf78';g.beginPath();g.ellipse(0,3,26,14,0,0,Math.PI*2);g.fill();
-    }
+    g.globalAlpha = .92; Moments.memoryFront(g, visual);
     g.restore();
   }
   // Ring stones: a few small cut stones round a place, laid out from the place's seed so every ring sits a little differently.
@@ -185,7 +173,7 @@ window.EmptySeat = (() => {
       g.save();g.textAlign='left';g.textBaseline='alphabetic';g.font=`${15*unit}px "Jua", sans-serif`;
       const text=lines(g,tr(s.description),w-2*pad),h=(70+text.length*21)*unit;
       const y=Math.max(10*unit,Math.min(vh*.13,vh-h-20*unit));
-      g.fillStyle='rgba(24,19,32,.94)';g.fillRect(x,y,w,h);g.strokeStyle='#d8b27c';g.lineWidth=2*unit;g.strokeRect(x,y,w,h);
+      {const back=g.createLinearGradient(0,y,0,y+h);back.addColorStop(0,'rgba(44,34,54,.95)');back.addColorStop(1,'rgba(22,17,30,.95)');g.fillStyle=back;g.beginPath();g.roundRect(x,y,w,h,10*unit);g.fill();g.strokeStyle='#d8b27c';g.lineWidth=2*unit;g.stroke();g.strokeStyle='rgba(255,226,170,.28)';g.lineWidth=unit;g.beginPath();g.roundRect(x+4*unit,y+4*unit,w-8*unit,h-8*unit,7*unit);g.stroke();}
       g.fillStyle='#ffe0a6';g.font=`${17*unit}px "Jua", sans-serif`;g.fillText(tr(s.label),x+pad,y+25*unit,w-2*pad);
       g.font=`${15*unit}px "Jua", sans-serif`;g.fillStyle='#f3ebe2';text.forEach((line,i)=>g.fillText(line,x+pad,y+(50+i*21)*unit));
       const progress=Math.min(1,hero.storyMemory.elapsed/s.seconds);g.fillStyle='#6a5262';g.fillRect(x+pad,y+h-16*unit,w-2*pad,4*unit);g.fillStyle='#ffd59d';g.fillRect(x+pad,y+h-16*unit,(w-2*pad)*progress,4*unit);

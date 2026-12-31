@@ -2677,30 +2677,9 @@
   }
   function drawLevelFx(g, e) {
     const [sx, sy] = w2s(e.x, e.y), p = e.t / e.life;
-    g.save(); g.globalCompositeOperation = 'lighter';
-    if (e.kind === 'rbPillar') {
-      const rise = Math.min(1, e.t / .3), top = 1000 * rise, fade = p < .5 ? 1 : 1 - (p - .5) / .5, w = 70 * (1 - p * .3) * (.94 + .06 * Math.sin(e.t * 30));
-      const gr = g.createLinearGradient(0, sy - top, 0, sy); gr.addColorStop(0, `rgba(${e.rgb},0)`); gr.addColorStop(.5, `rgba(${e.rgb},.45)`); gr.addColorStop(1, 'rgba(255,255,255,.9)');
-      g.globalAlpha = fade; g.fillStyle = gr; g.fillRect(sx - w / 2, sy - top, w, top);
-      const gl = g.createRadialGradient(sx, sy, 4, sx, sy, 130); gl.addColorStop(0, `rgba(${e.rgb},.8)`); gl.addColorStop(1, `rgba(${e.rgb},0)`);
-      g.fillStyle = gl; g.beginPath(); g.ellipse(sx, sy, 130, 65, 0, 0, 6.283); g.fill();
-    } else if (e.kind === 'luPillar') {
-      const rise = Math.min(1, e.t / .22), top = 1000 * rise, fade = p < .55 ? 1 : 1 - (p - .55) / .45, flick = .92 + .08 * Math.sin(e.t * 38), w = 84 * (1 - p * .35) * flick;
-      const gr = g.createLinearGradient(0, sy - top, 0, sy); gr.addColorStop(0, 'rgba(255,214,90,0)'); gr.addColorStop(.5, 'rgba(255,230,140,.5)'); gr.addColorStop(1, 'rgba(255,255,255,.95)');
-      g.globalAlpha = fade; g.fillStyle = gr; g.fillRect(sx - w / 2, sy - top, w, top);
-      g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(sx - w * .16, sy - top, w * .32, top);
-      const gl = g.createRadialGradient(sx, sy, 4, sx, sy, 150); gl.addColorStop(0, 'rgba(255,240,170,.85)'); gl.addColorStop(1, 'rgba(255,200,60,0)');
-      g.fillStyle = gl; g.beginPath(); g.ellipse(sx, sy, 150, 75, 0, 0, 6.283); g.fill();
-    } else if (e.kind === 'luRays') {
-      const fade = 1 - p, n = 16, r = 120 + 700 * Math.min(1, e.t / .5), spin = e.t * .9;
-      g.translate(sx, sy - 46); g.scale(1, .62); g.globalAlpha = fade * .55;
-      for (let i = 0; i < n; i++) {
-        const ang = spin + i * 6.283 / n, wid = .07 + (i % 2) * .05;
-        const gr = g.createLinearGradient(0, 0, Math.cos(ang) * r, Math.sin(ang) * r); gr.addColorStop(0, 'rgba(255,240,170,.9)'); gr.addColorStop(1, 'rgba(255,200,60,0)');
-        g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(ang - wid) * r, Math.sin(ang - wid) * r); g.lineTo(Math.cos(ang + wid) * r, Math.sin(ang + wid) * r); g.closePath(); g.fill();
-      }
-    }
-    g.restore();
+    if (e.kind === 'rbPillar') Moments.pillar(g, sx, sy, String(e.rgb), Math.min(1, e.t / .3), 70 * (1 - p * .3) * (.96 + .04 * Math.sin(e.t * 9)), p < .5 ? 1 : 1 - (p - .5) / .5, e.t);
+    else if (e.kind === 'luPillar') Moments.pillar(g, sx, sy, '255,206,92', Math.min(1, e.t / .22), 84 * (1 - p * .35) * (.95 + .05 * Math.sin(e.t * 9)), p < .55 ? 1 : 1 - (p - .55) / .45, e.t);
+    else if (e.kind === 'luRays') Moments.rays(g, sx, sy - 46, '255,204,90', 120 + 700 * Math.min(1, e.t / .5), e.t * .5, (1 - p) * .85);
   }
   // Strokes are drawn as [width, colour, alpha, additive]: a dark outline keeps them readable on bright grass, additive
   // glow gives the light, and an opaque core carries the colour.
@@ -3685,15 +3664,7 @@
   }
   function drawPlayerStun(g, who, t) {
     if (who.dead || !(who.stun > 0 || who.daze > 0)) return;
-    const calm = reducedMotion(), turn = calm ? 0 : t * 2.8;
-    g.save(); g.strokeStyle = '#ffe9a2'; g.lineWidth = 2; g.fillStyle = '#ffe181';
-    g.globalAlpha = .8; g.beginPath(); g.ellipse(0, -154, 34, 10, 0, 0, Math.PI * 2); g.stroke();
-    for (let n = 0; n < 3; n++) {
-      const a = turn + n * Math.PI * 2 / 3, x = Math.cos(a) * 34, y = -154 + Math.sin(a) * 10;
-      g.beginPath(); for (let i = 0; i < 10; i++) { const b = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 3 : 8;
-        i ? g.lineTo(x + Math.cos(b) * r, y + Math.sin(b) * r) : g.moveTo(x + Math.cos(b) * r, y + Math.sin(b) * r); }
-      g.closePath(); g.strokeStyle = '#3a2e4b'; g.lineWidth = 3; g.stroke(); g.fill();
-    }
+    const calm = reducedMotion(); g.save(); Moments.stars(g, -154, t);
     const hit = tAll - (who.stunHitAt ?? -99);
     if (hit >= 0 && hit < .3) {
       const r = calm ? 47 : 38 + hit * 80;
@@ -4741,27 +4712,56 @@
     g.restore();
   }
   // Active hold objectives show the same boundary the server checks. Bifrost's wardstones also show idle and completed circles.
+  // A band of light lies in a groove in the ground exactly on that boundary, with runes inside it that catch light one by one as the time counts.
+  const WARD_RUNES = ['M-4 9V-9L5-4L-4 1', 'M0 9V-9M-6-3L0-9L6-3', 'M-5 9V-9L5 0L-5 0', 'M-5 9V-9M5 9V-9M-5-3L5 3', 'M0 9V-9M-5-4L5 4', 'M4-9L-4 0L4 9', 'M-5 9V-9L0-3L5-9V9', 'M0 9V-9L6-4M0-2L6 3', 'M0-9L6 0L0 9L-6 0Z', 'M-5 9L5-9M-5-9L5 9'], wardWobble = Array.from({ length: 180 }, (_, i) => .80 + .13 * Math.sin(i * .2094) + .07 * Math.sin(i * .5585 + 1));
+  let wardPaths = null;
+  function wardBand(g, R, half, from, to) {
+    const n = Math.max(2, Math.ceil(180 * (to - from))), at = (i, side) => { const u = from + (to - from) * i / n, a = u * 6.2832 - 1.5708, r = R + side * half * wardWobble[Math.floor(u * 180 + .001) % 180]; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); };
+    g.beginPath(); for (let i = 0; i <= n; i++) at(i, 1); for (let i = n; i >= 0; i--) at(i, -1); g.closePath(); g.fill();
+  }
+  // At night the lit part of a ring shines: DayNight lifts the dark along it and lays a glow there.
+  function wardBands() {
+    const out = []; for (const place of zdef.places || []) {
+      if (!place.holdRadius || place.ring) continue; const h = window.Quests?.hold?.(place.id); if (h?.state !== 'active' && !(zdef.theme === 'sky' && h?.state === 'done')) continue;
+      const [x, y] = w2s(place.x, place.y), rx = place.holdRadius * TW / Math.SQRT2, ry = place.holdRadius * TH / Math.SQRT2; if (x + rx < -60 || x - rx > VW + 60 || y + ry < -60 || y - ry > VH + 60) continue;
+      out.push({ x, y, rx, ry, f: h.state === 'done' ? 1 : clamp(h.have / h.need, 0, 1) });
+    } return out;
+  }
   function drawWardRings(g, t) {
     for (const place of zdef.places || []) {
       if (!place.holdRadius || place.ring) continue;  // Empty Seat draws its own stone circles.
       const radius = place.holdRadius, rx = radius * TW / Math.SQRT2, ry = radius * TH / Math.SQRT2;
       const [sx, sy] = w2s(place.x, place.y);
-      if (sx + rx * 1.04 + 10 < 0 || sx - rx * 1.04 - 10 > VW || sy + ry * 1.04 + 50 < 0 || sy - ry * 1.04 - 10 > VH) continue;
+      if (sx + rx * 1.06 + 10 < 0 || sx - rx * 1.06 - 10 > VW || sy + ry * 1.06 + 50 < 0 || sy - ry * 1.06 - 10 > VH) continue;
       const h = window.Quests?.hold?.(place.id) || { state: 'none', have: 0, need: 1 };
       if (h.state !== 'active' && !(zdef.theme === 'sky' && objects.some(o => o.kind === 'wardstone' && o.place === place.id))) continue;
-      const inside = Math.hypot(hero.x - place.x, hero.y - place.y) <= radius;
-      const col = h.state === 'done' ? '255,215,90' : h.state === 'active' ? (inside ? '255,170,60' : '255,200,120') : '110,200,255';
-      g.save(); g.translate(sx, sy);
-      const fill = g.createRadialGradient(0, 0, 4, 0, 0, rx); fill.addColorStop(0, `rgba(${col},${h.state === 'active' && inside ? .26 : .1})`); fill.addColorStop(1, `rgba(${col},.02)`);
-      g.fillStyle = fill; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 6.283); g.fill();
-      g.lineWidth = 3; g.strokeStyle = `rgba(${col},${.45 + .25 * Math.sin(t * 2)})`; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 6.283); g.stroke();
-      g.lineWidth = 1.6; g.strokeStyle = `rgba(${col},.5)`; g.beginPath(); g.ellipse(0, 0, rx * .8, ry * .8, 0, 0, 6.283); g.stroke();
-      for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283 + t * (h.state === 'active' ? .5 : .1); g.fillStyle = `rgba(${col},.8)`; g.fillRect(Math.cos(a) * rx * .9 - 2, Math.sin(a) * ry * .9 - 2, 4, 3); }
-      if (h.state === 'active' || h.state === 'done') {
-        const f = h.state === 'done' ? 1 : clamp(h.have / h.need, 0, 1);
-        g.lineWidth = 6; g.lineCap = 'round'; g.strokeStyle = `rgba(${col},.95)`; g.shadowColor = `rgb(${col})`; g.shadowBlur = 12; g.beginPath(); g.ellipse(0, 0, rx * 1.04, ry * 1.04, 0, -Math.PI / 2, -Math.PI / 2 + 6.283 * f); g.stroke(); g.shadowBlur = 0;
-        if (h.state === 'active' && inside) { g.font = '700 22px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#2a2040'; const text = `${h.have} / ${h.need} s`; g.strokeText(text, 0, ry + 34); g.fillStyle = '#fff2c8'; g.fillText(text, 0, ry + 34); }
+      const active = h.state === 'active', done = h.state === 'done', inside = Math.hypot(hero.x - place.x, hero.y - place.y) <= radius;
+      const col = done ? '255,200,56' : active ? (inside ? '255,166,48' : '255,190,96') : '96,186,240', f = done ? 1 : active ? clamp(h.have / h.need, 0, 1) : 0, pulse = .5 + .5 * Math.sin(t * 1.8);
+      g.save(); g.translate(sx, sy); g.save(); g.scale(1, ry / rx);
+      const fill = g.createRadialGradient(0, 0, rx * .3, 0, 0, rx); fill.addColorStop(0, `rgba(${col},0)`); fill.addColorStop(.8, `rgba(${col},${active && inside ? .09 + pulse * .04 : .04})`); fill.addColorStop(1, `rgba(${col},${active || done ? .24 : .13})`);
+      g.fillStyle = fill; g.beginPath(); g.arc(0, 0, rx, 0, 6.2832); g.fill();
+      g.lineWidth = 15; g.strokeStyle = `rgba(${col},${active || done ? .15 : .09})`; g.beginPath(); g.arc(0, 0, rx, 0, 6.2832); g.stroke();
+      g.fillStyle = 'rgba(38,26,18,.42)'; g.save(); g.translate(0, -2.4); wardBand(g, rx, 5.4, 0, 1); g.restore();                                    // the groove the light lies in
+      g.fillStyle = `rgba(${col},${active ? .5 : done ? .95 : .62})`; wardBand(g, rx, 4.2, 0, 1);
+      if (active && f > 0) { g.fillStyle = `rgba(${col},.98)`; wardBand(g, rx, 5.4, 0, f); }
+      if (done || f > 0) { g.fillStyle = `rgba(255,244,206,${.55 + pulse * .3})`; wardBand(g, rx + 3.6, 1.3, 0, f); }
+      g.lineWidth = 1.5; g.strokeStyle = `rgba(${col},.5)`; g.beginPath(); g.arc(0, 0, rx * .84, 0, 6.2832); g.stroke();
+      wardPaths ||= WARD_RUNES.map(d => new Path2D(d)); const n = Math.round(radius * 4), size = radius > 6 ? 1.25 : 1; g.lineJoin = g.lineCap = 'round';
+      for (let i = 0; i < n; i++) {
+        const u = (i + .5) / n, lit = done || (active && u <= f), next = active && !lit && u - 1 / n <= f, rune = wardPaths[(i * 7 + Math.floor(place.x)) % wardPaths.length];
+        g.save(); g.rotate(u * 6.2832); g.translate(0, -rx * .92); g.scale(size, size);
+        g.save(); g.translate(0, -1.6); g.lineWidth = 3.2; g.strokeStyle = 'rgba(38,26,18,.40)'; g.stroke(rune); g.restore();
+        if (lit) { g.lineWidth = 6.5; g.strokeStyle = `rgba(${col},.30)`; g.stroke(rune); }
+        g.lineWidth = lit ? 2.6 : 2; g.strokeStyle = lit ? `rgba(255,236,172,${.86 + .12 * Math.sin(t * 2 + i)})` : `rgba(${col},${next ? .45 + pulse * .45 : active ? .42 : .55 + .2 * Math.sin(t * .9 + i * .8)})`; g.stroke(rune); g.restore();
       }
+      g.restore();
+      if (active && f > 0) {   // where the light has come to
+        const a = f * 6.2832 - 1.5708, x = Math.cos(a) * rx, y = Math.sin(a) * ry, r = 15 + pulse * 4, s = g.createRadialGradient(x, y, 0, x, y, r); s.addColorStop(0, 'rgba(255,250,226,.95)'); s.addColorStop(.3, `rgba(${col},.6)`); s.addColorStop(1, `rgba(${col},0)`); g.fillStyle = s; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+      }
+      if (active || done) for (let i = 0; i < 16; i++) {   // sparks that rise from the lit part
+        const u = (i * .618 + .07) % 1; if (u > f) continue; const k = (t * (.22 + i % 5 * .03) + i * .37) % 1, a = u * 6.2832 - 1.5708; g.fillStyle = `rgba(${i % 3 ? col : '255,240,200'},${Math.sin(k * 3.1416) * .8})`; g.beginPath(); g.arc(Math.cos(a) * rx + Math.sin(t + i * 2) * 5, Math.sin(a) * ry - k * 34, 1.7 - k * .8, 0, 6.2832); g.fill();
+      }
+      if (active && inside) { g.font = '700 22px "Jua", sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#2a2040'; const text = `${h.have} / ${h.need} s`; g.strokeText(text, 0, ry + 34); g.fillStyle = '#fff2c8'; g.fillText(text, 0, ry + 34); }
       g.restore();
     }
   }
@@ -5238,9 +5238,7 @@
     // Keep an uphill pointer clear of the character's head as well as their feet.
     const distance = 80 + Math.max(0, -uy)*90;
     g.save(); g.translate(sx+ux*distance, sy+uy*distance); g.rotate(angle);
-    g.fillStyle = '#a6ffcf'; g.strokeStyle = '#173e2b'; g.lineWidth = 3; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(22, 0); g.lineTo(-2, -15); g.lineTo(-2, -6); g.lineTo(-20, -6);
-    g.lineTo(-20, 6); g.lineTo(-2, 6); g.lineTo(-2, 15); g.closePath(); g.fill(); g.stroke(); g.restore();
+    Moments.arrow(g); g.restore();
   }
   // The hero as the world draws them, at the origin: shells, aura, mount, the rig, lead shoes, stun. The crossing cutscenes paint the same.
   function paintHeroBody(g, t) {
@@ -5593,7 +5591,7 @@
     const nightFocus = { hero: [hsx, hsy], target: hero.target && !hero.target.dead ? w2s(hero.target.x, hero.target.y) : null };
     const across = map.ghosts?.length ? (map.ghostLights?.of === map.ghosts && map.ghostLights.n === map.ghosts.length ? map.ghostLights : (map.ghostLights = Object.assign(map.ghosts.filter(burns), { of: map.ghosts, n: map.ghosts.length }))) : null;      // lamps beyond the border shine too
     const own = map.vlights?.length ? nightLights.filter(o => !ownHidden(o)).concat(map.vlights) : nightLights;
-    window.DayNight?.draw(g, VW, VH, across?.length ? own.concat(across) : own, w2s, nightFocus);
+    window.DayNight?.draw(g, VW, VH, across?.length ? own.concat(across) : own, w2s, nightFocus, wardBands().concat(enchantFields.filter(f => f.radius > 1).map(f => { const [x, y] = w2s(f.x, f.y); return { x, y, rx: f.radius * TW / Math.SQRT2, ry: f.radius * TH / Math.SQRT2, f: 1, c: f.enchant === 'heartwood_grove' ? [120, 214, 110] : f.enchant === 'moonstep' ? [168, 146, 240] : [120, 178, 255] }; }).filter(b => b.x > -b.rx && b.x < VW + b.rx && b.y > -b.ry && b.y < VH + b.ry)));
     { const n = (window.DayNight?.nightMix || 0) * (window.DayNight?.outdoorBlend ?? 1); if (n > .05) window.EmberwakeArt?.nightShine(g, VW, VH, zdef, ...camS(), n); }
     window.Wilds?.night(g);
     spreadNames(g, plates);
@@ -5678,7 +5676,7 @@
       const p = e.still ? .25 : e.t / (e.life ?? .9), [sx, sy] = w2s(e.x, e.y), m = e.grow || 1;
       g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - p; g.strokeStyle = e.col || '#ffe066'; g.lineWidth = 6 * (1 - p) + 1; g.beginPath(); g.ellipse(sx, sy, 30 + p * 120 * m, 14 + p * 56 * m, 0, 0, 6.283); g.stroke(); g.restore();
     }, true);
-    for (const e of effects) if (e.kind === 'luPillar' || e.kind === 'luRays' || e.kind === 'rbPillar') Craft.soft(g, () => drawLevelFx(g, e), true); else if (e.kind.startsWith('sk') && meleeHeight(e) == null) Craft.soft(g, () => drawSkillFx(g, e), true);
+    for (const e of effects) if (e.kind === 'luPillar' || e.kind === 'luRays' || e.kind === 'rbPillar') drawLevelFx(g, e); else if (e.kind.startsWith('sk') && meleeHeight(e) == null) Craft.soft(g, () => drawSkillFx(g, e), true);
     Craft.soft(g, () => {
     for (const b of bolts) {
       const [sx, sy] = w2s(b.x, b.y, 42), [tx, ty] = w2s(b.x - b.fx * .45, b.y - b.fy * .45, 42), [ux, uy] = projDir(b.fx, b.fy);
@@ -6409,6 +6407,7 @@
     get hunterSprites() { return isHunter() ? mageSpr : null; },
     get hero() { return hero; }, get corpses() { return corpses; }, get signs() { return signs; }, get slimes() { return slimes; }, get drops() { return drops; }, get meadowPaths() { return PATHS; },
     get explored() { return explored; }, fog: { grid: FOG, seen, paint: paintFog, cell: fogCell },
+    needCathedral(kinds) { return loadCathedralSprites(kinds); },
     get beetleSprites() { return beetleSrc; }, get cragSprites() { return cragSrc; }, get rimeSprites() { return rimeSrc; }, get fenSprites() { return fenSrc; }, get wyrdSprites() { return wyrdSrc; }, get skySprites() { return skySrc; }, get deepSprites() { return deepSrc; }, get astralSprites() { return astralSrc; }, get prismSprites() { return prismSrc; }, get orrerySprites() { return orrerySrc; }, get moonsporeSprites() { return moonsporeSrc; }, get stormglassSprites() { return stormglassSrc; }, get sunwardSprites() { return sunwardSrc; }, get ribbonwildSprites() { return ribbonwildSrc; }, get tanglecrownSprites() { return tanglecrownSrc; }, get worldheartSprites() { return worldheartSrc; }, get lapisSprites() { return lapisSrc; }, get frostwakeSprites() { return frostwakeSrc; }, get cairnSprites() { return cairnSrc; }, get bankSprites() { return bankSrc; }, get yearSprites() { return yearSrc; }, get moonwellSprites() { return moonwellSrc; }, get moonwellGardenSprites() { return moonwellGardenSrc; }, get cathedralSprites() { return cathedralSrc; }, get vaultSprites() { return vaultSrc; },
     get instanceCleared() { return instanceCleared; },
     get inInstance() { return !!(zdef.copies > 0 || zdef.raid); },
