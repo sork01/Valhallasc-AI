@@ -1,0 +1,71 @@
+// What every creature is made with: solids (../p3d/sdf.mjs, ../bosses/kit.mjs) become one light mesh that knows its bones, its colour, which way its coat lies and where it is dark.
+import * as K from '../bosses/kit.mjs'; export * from '../bosses/kit.mjs';
+const { sin, cos, abs, min, max, PI, hypot, floor, sqrt, pow, clamp, lerp, smooth, rnd, noise, mix, mul, hex, egg, rod, limb, tubeOf, many, mesh, grad, sub, add, scl, dot, cross, unit, side } = K;
+export const join = K.join, TAU = PI * 2, X = p => [-p[0], p[1], p[2]];
+export const MAT = { skin: 0, fur: 1, scale: 2, feather: 3, chitin: 4, metal: 5, horn: 6, eye: 7, rock: 8, glow: 9, ice: 10, bark: 11, flame: 12, cloth: 13, leaf: 14, wet: 15, ghost: 16, glass: 17 };
+
+// ---- thinning: edges that matter least go first (quadric error, with the colour counted in) --------------------------------------------------------
+export function simplify(V, I, target, C, cw = .02) {
+  const nv = V.length, P = new Float64Array(nv * 3), Q = new Float64Array(nv * 10); V.forEach((v, i) => P.set(v, i * 3)); let nt = I.length / 3; const T = Int32Array.from(I), N = new Float64Array(nt * 3), del = new Uint8Array(nt), dirty = new Uint8Array(nt), err = new Float64Array(nt * 4);
+  const nrm = (a, b, c) => { const ux = P[b * 3] - P[a * 3], uy = P[b * 3 + 1] - P[a * 3 + 1], uz = P[b * 3 + 2] - P[a * 3 + 2], vx = P[c * 3] - P[a * 3], vy = P[c * 3 + 1] - P[a * 3 + 1], vz = P[c * 3 + 2] - P[a * 3 + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+  for (let t = 0; t < nt; t++) { const a = T[t * 3], n = nrm(a, T[t * 3 + 1], T[t * 3 + 2]), d = -(n[0] * P[a * 3] + n[1] * P[a * 3 + 1] + n[2] * P[a * 3 + 2]), q = [n[0] * n[0], n[0] * n[1], n[0] * n[2], n[0] * d, n[1] * n[1], n[1] * n[2], n[1] * d, n[2] * n[2], n[2] * d, d * d]; N.set(n, t * 3); for (let k = 0; k < 3; k++) { const o = T[t * 3 + k] * 10; for (let j = 0; j < 10; j++) Q[o + j] += q[j]; } }
+  const best = [0, 0, 0], q = new Float64Array(10), verr = (x, y, z) => q[0] * x * x + 2 * q[1] * x * y + 2 * q[2] * x * z + 2 * q[3] * x + q[4] * y * y + 2 * q[5] * y * z + 2 * q[6] * y + q[7] * z * z + 2 * q[8] * z + q[9];
+  const cost = (i, j) => { for (let k = 0; k < 10; k++) q[k] = Q[i * 10 + k] + Q[j * 10 + k]; const a = P.subarray(i * 3, i * 3 + 3), b = P.subarray(j * 3, j * 3 + 3), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, mz = (a[2] + b[2]) / 2, e1 = verr(...a), e2 = verr(...b), e3 = verr(mx, my, mz); let e = min(e1, e2, e3); const s = e === e3 ? [mx, my, mz] : e === e1 ? a : b; best[0] = s[0]; best[1] = s[1]; best[2] = s[2]; const dc = C ? (C[i * 3] - C[j * 3]) ** 2 + (C[i * 3 + 1] - C[j * 3 + 1]) ** 2 + (C[i * 3 + 2] - C[j * 3 + 2]) ** 2 : 0, len = hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); return abs(e) + cw * cw * dc * min(1, len * 30) + len * len * len * .0006; };
+  const terr = t => { let m = 1e9; for (let k = 0; k < 3; k++) { const e = cost(T[t * 3 + k], T[t * 3 + (k + 1) % 3]); err[t * 4 + k] = e; if (e < m) m = e; } err[t * 4 + 3] = m; }; for (let t = 0; t < nt; t++) terr(t);
+  let start = new Int32Array(nv), cnt = new Int32Array(nv), refs = [], left = nt;
+  for (let it = 0; it < 120 && left > target; it++) {
+    if (it % 4 === 0) { if (it) { let o = 0; for (let t = 0; t < nt; t++) if (!del[t]) { if (o !== t) { for (let k = 0; k < 3; k++) { T[o * 3 + k] = T[t * 3 + k]; N[o * 3 + k] = N[t * 3 + k]; } for (let k = 0; k < 4; k++) err[o * 4 + k] = err[t * 4 + k]; } del[o] = 0; o++; } nt = o; } cnt.fill(0); for (let t = 0; t < nt * 3; t++) cnt[T[t]]++; let s = 0; for (let i = 0; i < nv; i++) { start[i] = s; s += cnt[i]; cnt[i] = 0; } refs = Array(s); for (let t = 0; t < nt; t++) for (let k = 0; k < 3; k++) { const v = T[t * 3 + k]; refs[start[v] + cnt[v]++] = t * 4 + k; } }
+    dirty.fill(0); const lim = 1e-10 * pow(it + 3, 5.2);
+    const flips = (p, i0, i1, out) => { for (let k = 0; k < cnt[i0]; k++) { const r = refs[start[i0] + k], t = r >> 2, s = r & 3; if (del[t]) continue; const a = T[t * 3 + (s + 1) % 3], b = T[t * 3 + (s + 2) % 3]; if (a === i1 || b === i1) { out[k] = 1; continue; } out[k] = 0; const d1 = unit([P[a * 3] - p[0], P[a * 3 + 1] - p[1], P[a * 3 + 2] - p[2]]), d2 = unit([P[b * 3] - p[0], P[b * 3 + 1] - p[1], P[b * 3 + 2] - p[2]]); if (abs(dot(d1, d2)) > .995) return true; const n = unit(cross(d1, d2)); if (n[0] * N[t * 3] + n[1] * N[t * 3 + 1] + n[2] * N[t * 3 + 2] < .35) return true; } return false; };
+    for (let t = 0; t < nt && left > target; t++) { if (del[t] || dirty[t] || err[t * 4 + 3] > lim) continue; for (let k = 0; k < 3; k++) if (err[t * 4 + k] < lim) {
+      const i0 = T[t * 3 + k], i1 = T[t * 3 + (k + 1) % 3]; cost(i0, i1); const p = [...best], d0 = [], d1 = []; if (flips(p, i0, i1, d0) || flips(p, i1, i0, d1)) continue; P.set(p, i0 * 3); for (let j = 0; j < 10; j++) Q[i0 * 10 + j] += Q[i1 * 10 + j]; if (C) for (let j = 0; j < 3; j++) C[i0 * 3 + j] = (C[i0 * 3 + j] + C[i1 * 3 + j]) / 2; const s0 = refs.length;
+      for (const [i, d] of [[i0, d0], [i1, d1]]) for (let m = 0; m < cnt[i]; m++) { const r = refs[start[i] + m], u = r >> 2; if (del[u]) continue; if (d[m]) { del[u] = 1; left--; continue; } T[u * 3 + (r & 3)] = i0; dirty[u] = 1; N.set(nrm(T[u * 3], T[u * 3 + 1], T[u * 3 + 2]), u * 3); terr(u); refs.push(r); }
+      start[i0] = s0; cnt[i0] = refs.length - s0; break; } }
+  }
+  const id = new Int32Array(nv).fill(-1), oV = [], oI = []; for (let t = 0; t < nt; t++) if (!del[t]) for (let k = 0; k < 3; k++) { const v = T[t * 3 + k]; if (id[v] < 0) { id[v] = oV.length; oV.push([P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]); } oI.push(id[v]); } return { V: oV, I: oI };
+}
+
+// ---- a creature being put together -------------------------------------------------------------------------------------------------------------------
+export class Rig {
+  constructor(plan, o = {}) { this.plan = plan; this.bones = [{ n: 'root', at: [0, 0, 0], to: [0, .01, 0], up: -1, fl: [0, -1, 0] }]; this.id = { root: 0 }; this.parts = []; this.legs = []; this.arms = []; this.chains = {}; this.mv = o.mv || {}; this.o = o; }
+  bone(n, at, to, up = 'root', fl) { if (!(up in this.id)) throw Error(`${n}: no bone ${up}`); this.id[n] = this.bones.length; this.bones.push({ n, at, to: to || at, up: this.id[up], fl: fl || (to && hypot(...sub(to, at)) > 1e-4 ? unit(sub(to, at)) : [0, -1, 0]) }); return n; }
+  chain(n, pts, up) { const q = []; pts.slice(0, -1).forEach((p, i) => { q.push(this.bone(n + i, p, pts[i + 1], i ? n + (i - 1) : up)); }); this.chains[n] = q.map(b => this.id[b]); return q; }
+  // f: the solid (with lo, hi); o: { col, res, tris, flow, w, emit, soft, sharp, occlude }
+  add(name, mat, f, col, bones, o = {}) { const b = [bones].flat().map(n => { if (!(n in this.id)) throw Error(`${name}: no bone ${n}`); return this.id[n]; }); this.parts.push({ name, mat: MAT[mat] | (o.noink ? 32 : 0), f, col: tone(col) || f.col, bones: b, res: o.res || .012, lo: o.lo || f.lo, hi: o.hi || f.hi, ...o }); return this; }
+  both(name, mat, f, col, bones, o = {}) {      // bones: names with # for the side
+    const b = [bones].flat(), lo = o.lo || f.lo, hi = o.hi || f.hi, C = tone(col) || f.col, m = v => v && [-v[0], v[1], v[2]]; this.add(name + 'L', mat, f, C, b.map(n => n.replace('#', 'L')), { ...o, lo, hi });
+    const g = (x, y, z) => f(-x, y, z); g.mesh = f.mesh && (q => f.mesh(q).map(s => ({ V: s.V.map(m), N: s.N.map(m), C: s.C, I: flip(s.I) }))); return this.add(name + 'R', mat, g, (p, n, ...r) => C(m(p), m(n), ...r), b.map(n => n.replace('#', 'R')), { ...o, lo: [-hi[0], lo[1], lo[2]], hi: [-lo[0], hi[1], hi[2]], flow: o.flow && ((p, n) => m(o.flow(m(p), m(n)))) });
+  }
+}
+const tone = c => typeof c === 'string' ? (k => () => k)(hex(c)) : Array.isArray(c) ? () => c : c;
+const flip = I => { const o = []; for (let i = 0; i < I.length; i += 1) { const t = I[i]; if (Array.isArray(t)) o.push([t[0], t[2], t[1]]); else { o.push(I[i], I[i + 2], I[i + 1]); i += 2; } } return o; };
+
+// ---- from the parts to a file ---------------------------------------------------------------------------------------------------------------------------
+const G = .022;
+export function sculpt(R, coarse = 1, log) {
+  if (R.bones.length > 52) throw Error('too many bones: ' + R.bones.length);
+  const clear = p => (p.mat & 31) === 16 ? 1 : (p.mat & 31) === 17 ? 2 : 0; R.parts.sort((a, b) => clear(a) - clear(b));   // see-through skins go over what is inside them
+  const B = R.bones, segs = B.map(b => { const f = rod(b.at, b.to, 0); return f; }), out = []; let tris = 0;
+  for (const p of R.parts) {
+    const t0 = Date.now(), res = p.res * (p.fine ? 1 : coarse); let S = [], solid = !p.f.mesh || p.solid;
+    if (!solid) S = p.f.mesh(1).map(g => ({ V: g.V, N: g.N, I: g.I.flat(), C: g.C })); else { const pad = res * 2.5, m = mesh(p.f, p.lo.map(v => v - pad), p.hi.map(v => v + pad), res); if (!m.V.length) { log?.(`EMPTY ${p.name}`); continue; }
+      const fit = (V, n) => { for (const v of V) for (let k = 0; k < n; k++) { const d = p.f(...v), g = grad(p.f, v, res * .25), s = clamp(d / max(.35, g[3]), -res, res); for (let j = 0; j < 3; j++) v[j] -= g[j] * s; } }; fit(m.V, 2); const want = round(p.tris || clamp(m.I.length / 3 * .22, 120, 4200)); let r = m; if (m.I.length / 3 > want) { const C = new Float32Array(m.V.length * 3); m.V.forEach((v, i) => C.set(p.col(v, [0, 1, 0]).slice(0, 3), i * 3)); r = simplify(m.V, m.I, want, C, p.cw ?? .02); fit(r.V, 1); }
+      S = [{ V: r.V, I: r.I, N: r.V.map(v => { const g = grad(p.f, v, p.soft || res * .7); return g.slice(0, 3); }) }]; }
+    for (const s of S) {      // a point on a crease takes its slope from the faces round it
+      const A = s.V.map(() => [0, 0, 0]); for (let t = 0; t < s.I.length; t += 3) { const [a, b, c] = [s.I[t], s.I[t + 1], s.I[t + 2]], n = cross(sub(s.V[b], s.V[a]), sub(s.V[c], s.V[a])); for (const i of [a, b, c]) for (let k = 0; k < 3; k++) A[i][k] += n[k]; } s.N = s.N.map((n, i) => { const g = unit(A[i]); return hypot(...n) < .5 || !Number.isFinite(n[0]) ? g : dot(n, g) < .1 ? unit(add(n, scl(g, 1.2))) : n; });
+      s.A = s.V.map((v, i) => { const n = s.N[i], c = s.C ? (p.recol ? p.col(v, n, s.C[i]) : s.C[i]) : p.col(v, n), ids = p.bones; let j = [ids[0], ids[0]], w = 1; if (ids.length > 1) { const D = ids.map(k => [max(segs[k](...v), 1e-3), k]).sort((x, y) => x[0] - y[0]), e = p.sharp || 5, w0 = D[0][0] ** -e, w1 = D[1][0] ** -e; j = [D[0][1], D[1][1]]; w = w0 / (w0 + w1); }
+        let f = p.flow ? p.flow(v, n) : add(scl(B[j[0]].fl, w), scl(B[j[1]].fl, 1 - w)); if (!p.raw) { f = sub(f, scl(n, dot(f, n))); f = unit(hypot(...f) < 1e-3 ? side(n) : f); } const em = c[3] ?? (typeof p.emit === 'function' ? p.emit(v, n) : p.emit || 0); return { c, j, w, f, em: clamp(em, 0, 1), k: typeof p.k === 'function' ? p.k(v, n) : p.k || 0 }; });
+      s.mat = p.mat; s.clear = clear(p); tris += s.I.length / 3; out.push(s); }
+    p.ms = Date.now() - t0; p.got = S.reduce((n, s) => n + s.I.length / 3, 0);
+  }
+  // how much of the sky each point sees: read from one coarse field of everything
+  const solids = R.parts.filter(p => p.occlude !== false), lo = [0, 1, 2].map(k => floor((min(...solids.map(p => p.lo[k])) - .2) / G)), hi = [0, 1, 2].map(k => Math.ceil((max(...solids.map(p => p.hi[k])) + .2) / G)), D = lo.map((v, k) => hi[k] - v + 1), F = new Float32Array(D[0] * D[1] * D[2]).fill(.3), b = 4;
+  for (const p of solids) { const a = p.lo.map((v, k) => max(0, floor((v - .16) / G) - lo[k])), e = p.hi.map((v, k) => min(D[k], Math.ceil((v + .16) / G) - lo[k] + 1)); for (let z = a[2]; z < e[2]; z += b) for (let y = a[1]; y < e[1]; y += b) for (let x = a[0]; x < e[0]; x += b) { const c = p.f((lo[0] + x + b / 2) * G, (lo[1] + y + b / 2) * G, (lo[2] + z + b / 2) * G); if (c > .24) continue; const deep = c < -.10; for (let k = z; k < min(e[2], z + b); k++) for (let j = y; j < min(e[1], y + b); j++) for (let i = x; i < min(e[0], x + b); i++) { const o = (k * D[1] + j) * D[0] + i, v = deep ? c : p.f((lo[0] + i) * G, (lo[1] + j) * G, (lo[2] + k) * G); if (v < F[o]) F[o] = v; } } }
+  const at = (x, y, z) => { x = x / G - lo[0]; y = y / G - lo[1]; z = z / G - lo[2]; if (x < 0 || y < 0 || z < 0 || x >= D[0] - 1 || y >= D[1] - 1 || z >= D[2] - 1) return .3; const X = x | 0, Y = y | 0, Z = z | 0, a = x - X, c = y - Y, e = z - Z, i = (Z * D[1] + Y) * D[0] + X, dy = D[0], dz = D[0] * D[1], q = j => (F[j] * (1 - a) + F[j + 1] * a) * (1 - c) + (F[j + dy] * (1 - a) + F[j + dy + 1] * a) * c; return q(i) * (1 - e) + q(i + dz) * e; };
+  const nv = out.reduce((n, s) => n + s.V.length, 0), st = new Uint8Array(nv * 24), dv = new DataView(st.buffer), I = []; let o = 0, base = 0; if (nv > 65535) throw Error('too many corners');
+  for (const s of out) { s.V.forEach((v, i) => { const n = s.N[i], a = s.A[i]; let occ = 0, w = 0; for (const q of [.03, .06, .11, .19]) { const d = at(v[0] + n[0] * q, v[1] + n[1] * q, v[2] + n[2] * q), k = 1 / (1 + q * 8); occ += clamp(1 - d / q, 0, 1) * k; w += k; } const ground = smooth(.0, .16, v[1] + n[1] * .06);
+      for (let k = 0; k < 3; k++) dv.setInt16(o + k * 2, round(clamp(v[k] / 4, -1, 1) * 32767), true); dv.setInt16(o + 6, 0, true); for (let k = 0; k < 3; k++) dv.setInt8(o + 8 + k, round(n[k] * 127)); dv.setInt8(o + 11, round(a.em * 127)); for (let k = 0; k < 3; k++) st[o + 12 + k] = round(clamp(a.c[k], 0, 1) * 255); st[o + 15] = round(clamp((1 - occ / w * 1.15) * lerp(.72, 1, ground), 0, 1) * 255); st[o + 16] = a.j[0]; st[o + 17] = a.j[1]; st[o + 18] = round(a.w * 255); st[o + 19] = s.mat; for (let k = 0; k < 3; k++) dv.setInt8(o + 20 + k, round(clamp(a.f[k], -1, 1) * 127)); dv.setInt8(o + 23, round(clamp(a.k, 0, 1) * 127)); o += 24; }); for (const i of s.I) I.push(i + base); base += s.V.length; }
+  const r3 = p => p.map(v => +v.toFixed(4)), head = { v: 1, nv, ni: I.length, nc: out.some(s => s.clear) ? out.reduce((n, s) => n + (s.clear ? 0 : s.I.length), 0) : undefined, plan: R.plan, b: B.map(b => [b.n, r3(b.at), r3(b.to), b.up]), legs: R.legs, arms: R.arms, chains: R.chains, mv: R.mv, tint: R.tint };
+  log?.(`${nv} corners ${tris} triangles; ` + [...R.parts].sort((a, b) => b.ms - a.ms).slice(0, 7).map(p => `${p.name} ${p.ms}ms ${p.got}`).join(' | ')); return { head, st, I: Uint16Array.from(I) };
+}
+const { round } = Math;

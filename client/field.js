@@ -2067,7 +2067,7 @@
   function headAt(x, y, kindOf) {
     let best = null, bd = 1.6;
     for (const s of slimes) { if (s.dead || (kindOf && s.kind !== kindOf)) continue; const d = Math.hypot(s.x - x, s.y - y); if (d < bd) { bd = d; best = s; } }
-    if (best) return Math.round((enemySource(best) ? (best.d.top ?? (best.kind === 'big' ? 36 : best.kind === 'beetle' ? 40 : 28)) * SLIME_K * best.d.scale : 62 * best.d.scale) + 8);
+    if (best) return Math.round((tallOf(best) ? tallOf(best)[1] * best.d.scale : enemySource(best) ? (best.d.top ?? (best.kind === 'big' ? 36 : best.kind === 'beetle' ? 40 : 28)) * SLIME_K * best.d.scale : 62 * best.d.scale) + 8);
     return Math.hypot(hero.x - x, hero.y - y) < 1.2 || [...remotePlayers.values()].some(r => Math.hypot(r.x - x, r.y - y) < 1.2) ? 118 : 60;
   }
   // Match the actor draw bounds before clamping a tall actor's number to the top edge.
@@ -4069,9 +4069,12 @@
     return f;
   }
   // Cull margin and shadow follow a kind's OWN frame; every other kind keeps the old fixed values exactly.
-  const enemyCullMargin = s => { const src = enemySource(s), f = src && frameOf(src, s.kind); return f?.own ? Math.max(100, Math.ceil(f.h * SLIME_K * s.d.scale)) : 100; };
+  // With models on, a sculpted creature says itself how wide and tall it stands (screen pixels at scale 1).
+  const tallOf = s => window.Figures3D?.on && window.Creatures3D?.has(ART_FROM.get(s.kind) || s.kind) ? window.Creatures3D.extent(ART_FROM.get(s.kind) || s.kind) : null;
+  const enemyCullMargin = s => { const T = tallOf(s); if (T) return Math.max(100, Math.ceil(Math.max(T[1], T[0]) * 1.3 * s.d.scale)); const src = enemySource(s), f = src && frameOf(src, s.kind); return f?.own ? Math.max(100, Math.ceil(f.h * SLIME_K * s.d.scale)) : 100; };
   const enemyShadowK = s => { const src = enemySource(s); return src ? frameOf(src, s.kind).shadow : 1; };
   function enemyHitbox(s) {
+    const T = tallOf(s); if (T) return { x0: -T[0] * .8 / SLIME_K, x1: T[0] * .8 / SLIME_K, y0: -T[1] / SLIME_K, y1: 6 };
     const src = enemySource(s), img = src?.img[s.kind];
     if (!img) return { x0: -16, x1: 16, y0: -(s.d.top || 28), y1: 5 };
     let b = enemyBounds.get(img);
@@ -5558,7 +5561,7 @@
       } else if (it.s) {
         const s = it.s, src = enemySource(s); g.save(); g.translate(it.sx, it.sy); if (s.kind === 'gmi_dummy') GMIsland.dummy(g, s, t); else if (window.Figures3D?.foe(g, s, t, ART_FROM.get(s.kind) || s.kind)) {} else if (src) drawSlimeSprite(g, s, t); else drawSlime(g, s, t); g.restore();
         if (!s.dead && (s.hp < s.maxHp || hero.target === s || Math.hypot(hero.x - s.x, hero.y - s.y) < 7)) {
-          const barY = s.kind === 'gmi_dummy' ? -145 : src ? -(s.d.top ?? (s.kind === 'big' ? 36 : s.kind === 'beetle' ? 40 : 28)) * SLIME_K * s.d.scale : -62 * s.d.scale - s.hop * 16;
+          const tall = tallOf(s), barY = s.kind === 'gmi_dummy' ? -145 : tall ? -tall[1] * s.d.scale - 6 : src ? -(s.d.top ?? (s.kind === 'big' ? 36 : s.kind === 'beetle' ? 40 : 28)) * SLIME_K * s.d.scale : -62 * s.d.scale - s.hop * 16;
           plates.push({ s, sx: it.sx, sy: it.sy, barY });
         }
       } else if (it.drop) {
