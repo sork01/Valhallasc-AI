@@ -50,7 +50,7 @@ const receipt = [];
       const page = await browser.newPage({ viewport: { width: 960, height: 600 } });
       page.on('pageerror', e => errors.push(e.message));
       await page.route('**/field.js*', r => r.fulfill({ body: field, contentType: 'application/javascript' }));
-      await page.addInitScript(() => { window.AudioContext = window.webkitAudioContext = undefined; });
+      await page.addInitScript(() => { window.AudioContext = window.webkitAudioContext = undefined; localStorage.setItem("valhalla.models", "old"); });
       await page.goto(world.url);
       await page.waitForFunction(() => !!window.Field?._debug.loadSceneEnemyArt);
       await page.evaluate(kinds => Field._debug.loadSceneEnemyArt(kinds.map(kind => ({ kind, state: 'idle' }))), batch.map(e => e.kind));

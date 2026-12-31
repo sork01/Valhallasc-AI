@@ -76,7 +76,7 @@ const COUNTS = Object.values(LIVE.clips).map(c => c.n);                         
     w.startLevel = 20; w.godMode = true; await w.start();
     const setup = async (page, mutate, name) => {
       page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'warning') warnings.push(m.text()); });
-      await page.addInitScript(() => { window.AudioContext = window.webkitAudioContext = undefined; localStorage.setItem('valhallasc.save.v1', JSON.stringify({ lang: 'en', sound: false, dpsMeter: false, lowGraphics: true, lowGraphicsSet: true, touchGraphicsSuggested: true })); });
+      await page.addInitScript(() => { window.AudioContext = window.webkitAudioContext = undefined; localStorage.setItem("valhalla.models", "old"); /* the sprites as they are: pixels are compared */ localStorage.setItem('valhallasc.save.v1', JSON.stringify({ lang: 'en', sound: false, dpsMeter: false, lowGraphics: true, lowGraphicsSet: true, touchGraphicsSuggested: true })); });
       if (mutate) await page.route(/\/field\.js(\?.*)?$/, async r => {
         const text = await (await r.fetch()).text();
         const edits = {
