@@ -216,7 +216,7 @@
     const at = !window.Loot ? null : i ? Loot.place(i) : emptyKind && Loot.place(plainOf(emptyKind) || {});      // painted pictures (assets/icons); everything without one keeps the glyph
     if (at) {
       const t = at.tint, tint = t ? `;filter:hue-rotate(${t.hue}deg) saturate(${t.saturate}) brightness(${t.brightness}) drop-shadow(1px 2px 1px #000b)` : '';
-      return `<span class="${/^orange_/.test(i?.id || '') ? 'orange-item-art' : 'item-art'}" role="img" aria-hidden="true" data-icon="${i?.id || ''}" style="background-image:url(${at.url});background-size:1000% ${at.rows * 100}%;background-position:${at.x / 9 * 100}% ${at.rows > 1 ? at.y / (at.rows - 1) * 100 : 0}%${tint}"></span>`;
+      return `<span class="${/^orange_[0-9]+$/.test(i?.id || '') ? 'orange-item-art' : 'item-art'}" role="img" aria-hidden="true" data-icon="${i?.id || ''}" style="background-image:url(${at.url});background-size:1000% ${at.rows * 100}%;background-position:${at.x / 9 * 100}% ${at.rows > 1 ? at.y / (at.rows - 1) * 100 : 0}%${tint}"></span>`;
     }
     if (kind === 'enchant_recipe' || kind === 'enchant_scroll') {
       return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 12h29l-6 35H13z" fill="#e5ca9a" stroke="#482e1b" stroke-width="3"/><path d="M21 21h20M19 28h17M17 35h10" stroke="#97744e" stroke-width="2"/><path d="m43 31 10 8-6 12-9-6-8 6 1-12z" fill="${kind === 'enchant_recipe' ? '#b15148' : '#8160bf'}" stroke="#482e1b" stroke-width="2"/></svg>`;

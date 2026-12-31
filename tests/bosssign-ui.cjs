@@ -95,6 +95,7 @@ async function call(name, args = {}) {
   // The arrival banner ("Ashore at Saltby") stacks over the top of the field and tints the board: hide it for this pixel read.
   await page.addStyleTag({ content: '#announce{display:none !important}' });
   await page.waitForTimeout(300);
+  await page.waitForFunction(() => !Field.arriving, null, { timeout: 60000 });      // (without a graphics chip the room is filled in little by little)
   const drawn = await board();
   await page.screenshot({ path: path.join(world.artifacts, 'bosssign-board.png') });
   const where = await page.evaluate(() => { const s = Field.signs[0]; return { sign: [s.x, s.y], hero: [Field.hero.x, Field.hero.y], screen: Field._debug.w2s(s.x, s.y), cv: [document.getElementById('fieldcv').width, document.getElementById('fieldcv').height] }; });

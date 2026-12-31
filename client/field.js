@@ -1002,6 +1002,7 @@
     if (setts) for (const hub of yards) { const town = cells.filter(c => c[5] && (!map.floor || map.floor[c[2]]) && stoneIn(hub, c[0], c[1])); if (town.length) Landscape.pave(g, G, { ...E, trees: objects.filter(o => stoneIn(hub, o.x - .5, o.y - .5) && (o.kind === 'tree' || PLANT[o.kind] && !Flora.isBush(PLANT[o.kind]))).map(o => ({ x: o.x, y: o.y, r: 30 })) }, town.map(c => [c[3], c[4]]), hub); }
     if (landscaped() && zdef.theme === 'emberwake') { EmberwakeArt.shine(g, G, CH, TW, TH, zdef); EmberwakeArt.molten(g, G, CH, TW, TH, zdef); }
     if (window.City && !zdef.players) builtShade(g, G, cells);
+    seaRim(g, cells);
     if (!creeps()) return;
     // Along a border you can cross, the grass runs on over the neighbour's floor and thins out there (drawn after that floor, see drawFringes).
     // Only one of two neighbours does this, the same one from either side: when both did, they changed places along the line.
@@ -5050,8 +5051,35 @@
     }
     g.globalAlpha = 1;
   }
+  // Where the sea does not move: one painted piece of open sea, laid side by side. (left, top: the corner in world pixels.)
+  let seaTile = null, seaBlot = null, seaJob = null;
+  const seaCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  function* seaSteps() {      // painted a little too large; what sticks out on one side is faded over the other side, so the piece meets itself without a line
+    const tw = 1024, th = 512, a = 224, b = 112, n = 80, open = { n, sd: new Int16Array(n * n).fill(-14000), pond: new Uint8Array(n * n), any: true, sea: true }, [big, o] = seaCanvas(tw + a, th + b), [side, q] = seaCanvas(a, th + b);
+    o.fillStyle = SEA_COLOR; o.fillRect(0, 0, tw + a, th + b); for (let k = 0; k < 13; k++) { Water.still(o, open, -(tw + a) / 2, 7 * TH, tw + a, th + b, TW, TH, n / 2, 1, k / 13, 1 / 13); yield; }
+    const over = (sx, sy, w, h, x1, y1) => { side.width = w; side.height = h; q.drawImage(big, sx, sy, w, h, 0, 0, w, h); const f = q.createLinearGradient(0, 0, x1, y1); f.addColorStop(0, '#000'); f.addColorStop(.5, 'rgba(0,0,0,.5)'); f.addColorStop(1, 'rgba(0,0,0,0)'); q.globalCompositeOperation = 'destination-in'; q.fillStyle = f; q.fillRect(0, 0, w, h); };
+    over(tw, 0, a, th + b, a, 0); o.drawImage(side, 0, 0); over(0, th, tw, b, 0, b); o.drawImage(side, 0, 0);
+    const [c, r] = seaCanvas(tw, th); r.drawImage(big, 0, 0); seaTile = c; big.width = side.width = 1;
+  }
+  function seaPiece(g, left, top, W, H) {
+    if (!seaTile) { seaJob ||= seaSteps(); const t0 = performance.now(); while (!seaTile && !seaJob.next().done && performance.now() - t0 < 30); if (!seaTile) return; seaJob = null; }
+    const tw = seaTile.width, th = seaTile.height; for (let y = -(((top % th) + th) % th); y < H; y += th) for (let x = -(((left % tw) + tw) % tw); x < W; x += tw) g.drawImage(seaTile, x, y);
+  }
+  // The ground's own sea thins out over its last tiles, so that it passes into that piece without a line.
+  function seaRim(g, cells) {
+    if (!painted() || backdrop() !== SEA_COLOR || !stillWater() || !map.edge || !cells.length) return; const [x0, y0, , px, py] = cells[0], R = 3.6, inside = (x, y) => x >= 0 && y >= 0 && x < MAP && y < MAP, wet = (x, y) => { const i = y * MAP + x; return inside(x, y) && map.edge[i] === 99 && !map.nbFloor?.[i]; }, none = (x, y) => { const i = y * MAP + x; return !inside(x, y) || !map.floor[i] && !map.edge[i] && !map.nbFloor?.[i]; };
+    let ax = 1e9, ay = 1e9, bx = -1e9, by = -1e9; for (const c of cells) { ax = Math.min(ax, c[0]); bx = Math.max(bx, c[0]); ay = Math.min(ay, c[1]); by = Math.max(by, c[1]); }
+    if (!seaBlot) { const [c, q] = seaCanvas(64, 64), f = q.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, 'rgba(0,0,0,.62)'); f.addColorStop(.35, 'rgba(0,0,0,.42)'); f.addColorStop(.7, 'rgba(0,0,0,.12)'); f.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = f; q.fillRect(0, 0, 64, 64); seaBlot = c; }
+    g.save(); g.globalCompositeOperation = 'destination-out'; const w = R * TW * 1.414, h = R * TH * 1.414;
+    for (let y = ay - 4; y <= by + 4; y++) for (let x = ax - 4; x <= bx + 4; x++) if (none(x, y) && (wet(x + 1, y) || wet(x - 1, y) || wet(x, y + 1) || wet(x, y - 1))) g.drawImage(seaBlot, px + (x - x0 - y + y0) * TW / 2 - w / 2, py + (x - x0 + y - y0 + 1) * TH / 2 - h / 2, w, h);
+    g.restore();
+  }
+  // Does the view reach the open sea, past the shallows that are part of the ground?
+  function seaInView(S, left, top) {
+    for (let j = 0; j <= 6; j++) for (let i = 0; i <= 8; i++) { const a = (left + VW * i / 8) / TW, b = (top + VH * j / 6) / TH, x = a + b, y = b - a; if (x < 0 || y < 0 || x >= MAP || y >= MAP || Landscape.sdAt(S, x, y) < -9) return true; } return false;
+  }
   function drawSky(g, t) {
-    if (zdef.shapeFloor && zdef.theme !== 'heartwood') { g.fillStyle = backdrop(); g.fillRect(0, 0, VW, VH); return; }   // beyond the drawn shallows (and the grid) lies open sea
+    if (zdef.shapeFloor && zdef.theme !== 'heartwood') { g.fillStyle = backdrop(); g.fillRect(0, 0, VW, VH); if (painted() && backdrop() === SEA_COLOR && stillWater()) { const S = Landscape.shore(map, MAP, objects, zdef.dock), [cx, cy] = camS(), left = cx - VW / 2, top = cy - VH / 2; if (S.sea && seaInView(S, left, top)) seaPiece(g, left, top, VW, VH); } return; }   // beyond the drawn shallows (and the grid) lies open sea
     if (window.Depths?.LOOK[zdef.theme]) { const [cx, cy] = camS(); Depths.draw(g, zdef.theme, VW, VH, t, cx, cy); return; }
     if (zdef.theme === 'emberwake') { EmberwakeArt.background(g,VW,VH,t); return; }
     if (zdef.theme === 'chained_forge') { const [cx,cy]=camS(); ChainedForgeArt.background(g,VW,VH,t,zdef,cx,cy,TW,TH); return; }
@@ -5226,7 +5254,7 @@
   // it in slices behind the zone's backdrop, which then fades, so that the game never stands still.
   let arrival = null;
   function settle() {
-    const now = performance.now(), slow = !!window.Water?.software, until = now + (slow ? 220 : arrival.frames ? 34 : 110), late = () => { const n = performance.now(); if (n <= until) return false; arrival.spent += n - now; return true; }, press = c => { if (slow) c?.getContext('2d').getImageData(0, 0, 1, 1); };      // (press: without a graphics chip the painting is put off until it is looked at, and would come all at once)
+    const now = performance.now(), slow = !!window.Water?.software, until = now + (window.Cutscene?.active ? 24 : slow ? 220 : arrival.frames ? 34 : 110), late = () => { const n = performance.now(); if (n <= until) return false; arrival.spent += n - now; return true; }, press = c => { if (slow) c?.getContext('2d').getImageData(0, 0, 1, 1); };      // (press: without a graphics chip the painting is put off until it is looked at, and would come all at once)
     arrival.frames++; if (arrival.spent > (inSteps() ? 1500 : 5000) || now - arrival.from > (inSteps() ? 2200 : 9000)) { arrival.done = now; return true; }
     if (painted() && !inSteps()) for (const [cx, cy] of visibleChunks()) {
       const at = cy * 100 + cx, k = zone + '|' + at; if (chunks.has(at)) continue; const G = chunkGeom(cx, cy), [sx, sy] = camS(); if (G.ox > sx + VW / 2 || G.oy > sy + VH / 2 || G.ox + G.w < sx - VW / 2 || G.oy + G.h < sy - VH / 2) continue; let job = making.get(k); if (!job) making.set(k, job = { ...landJob(cx, cy), at: [cx, cy] });
@@ -5245,13 +5273,13 @@
     arrival.done = performance.now(); return true;
   }
   function veil() {      // the last of it, over the finished picture
-    if (!arrival?.done) return; const a = arrival.shown ? 1 - (performance.now() - arrival.done) / 280 : 0; if (a <= 0) { arrival = null; return; }
+    if (!arrival?.done) return; const a = arrival.shown && !window.Cutscene?.active ? 1 - (performance.now() - arrival.done) / 280 : 0; if (a <= 0) { arrival = null; return; }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
   }
   // The world from any camera, for the opening (intro.js): sea, shore, trees and houses, without the people. A point (x, y, z) lands where the scene's
   // own camera puts it: f = { x, y, z: height in px, k: zoom }, (fx, fy) a last nudge in screen px. Ground that is not painted yet is made one chunk a
   // frame, the nearest first; until then the sea lies there.
-  let vistaAt = 0, vistaKeep = 0, seaTile = null;
+  let vistaAt = 0, vistaKeep = 0;
   function vistaChunks(W, H, left, topY, S) {      // the pieces of ground in a view: painted ones, and those still to be made (the nearest first)
     const back = (sx, sy) => { const rx = sx + left, ry = sy + topY; return [rx / TW + ry / TH, ry / TH - rx / TW]; }, cs = [back(0, 0), back(W, 0), back(0, H), back(W, H)], lo = q => Math.max(0, Math.floor(Math.min(...cs.map(c => c[q])) / CH) - 1), hi = q => Math.min(Math.ceil(MAP / CH) - 1, Math.ceil(Math.max(...cs.map(c => c[q])) / CH) + 1), have = [], want = [];
     for (let by = lo(1); by <= hi(1); by++) for (let bx = lo(0); bx <= hi(0); bx++) {
@@ -5278,8 +5306,7 @@
     const at = (x, y) => [(x - y) * TW / 2 - left, (x + y) * TH / 2 - topY], back = (sx, sy) => { const rx = sx + left, ry = sy + topY; return [rx / TW + ry / TH, ry / TH - rx / TW]; };
     g.save(); g.scale(k, k); g.fillStyle = SEA_COLOR; g.fillRect(0, 0, W, H); const moving = !stillWater() && Water.moving(!!window.Prefs?.lowGraphics || reducedMotion(), 0);
     if (!moving && S.any) {      // where the sea does not move: one painted piece of it, mirrored so that it goes on without a seam
-      if (!seaTile) { const [tw, th] = [704, 352]; seaTile = document.createElement('canvas'); seaTile.width = tw * 2; seaTile.height = th * 2; const q = seaTile.getContext('2d'), one = document.createElement('canvas'); one.width = tw; one.height = th; const o = one.getContext('2d'); o.fillStyle = SEA_COLOR; o.fillRect(0, 0, tw, th); const [ax, ay] = [(200 - 420) * TW / 2, (200 + 420) * TH / 2]; Water.still(o, S, ax, ay, tw, th, TW, TH, MAP, 1); for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { q.save(); q.translate(tw, th); q.scale(sx, sy); q.drawImage(one, 0, 0); q.restore(); } }
-      const [tw, th] = [seaTile.width, seaTile.height]; for (let y = -(((topY % th) + th) % th); y < H; y += th) for (let x = -(((left % tw) + tw) % tw); x < W; x += tw) g.drawImage(seaTile, x, y);
+      seaPiece(g, left, topY, W, H);
     }
     const [have, want] = vistaChunks(W, H, left, topY, S); for (const [ch, dx, dy, G] of have) { drawGroundChunk(g, ch.c, dx, dy, G); if (ch.fringe) drawFringe(g, ch.fringe, dx, dy); }
     vistaKeep = Math.max(vistaKeep * .99, have.length + want.length + 24); vistaAt = performance.now(); vistaWork(want.length ? want : vistaLater, want.length ? 9 : 4);
@@ -5313,7 +5340,7 @@
   function draw(t) {
     Figures.tick();
     window.Figures3D?.frame?.(); fetchAhead();
-    if (arrival && !arrival.done && !settle()) { arrival.shown = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); return; }
+    if (arrival && !arrival.done && !settle()) { arrival.shown = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); if (window.Cutscene?.active) { const q = dpr * zoom; ctx.setTransform(q, 0, 0, q, 0, 0); const [x, y] = w2s(hero.x, hero.y); window.Cutscene.draw(ctx, VW, VH, t, paintHeroBody, x, y, hero, reducedMotion()); } return; }      // (a scene plays on while the place behind it is made)
     const k = dpr * zoom;
     if (window.Cutscene?.covers) { ctx.setTransform(k, 0, 0, k, 0, 0); const [x, y] = w2s(hero.x, hero.y); window.Cutscene.draw(ctx, VW, VH, t, paintHeroBody, x, y, hero, reducedMotion()); return; }      // a scene hides the whole world: nothing under it is worth drawing
     const ghostMode = !!(hero.dead && hero.ghost);
@@ -6184,7 +6211,7 @@
     fpsSince = now; fpsFrames = 0;
   }
   // A spell, a blow or a shot is on the screen: it must be seen, whatever is still being painted.
-  const lively = () => effects.length > 0 || bolts.length > 0 || ebolts.length > 0;
+  const lively = () => !!window.Cutscene?.active || effects.length > 0 || bolts.length > 0 || ebolts.length > 0;
   let rest = 0, slowFrame = false, paintedAt = [0, 0];      // slowFrame: a full frame takes over a tenth of a second (no graphics chip, one weak core)
   function loop(now) {
     if (!running) return; raf = requestAnimationFrame(loop);
@@ -6192,16 +6219,17 @@
     const elapsed = Math.max(0, (now - last) / 1000), dt = clamp(elapsed, 0, .05); last = now;
     update(dt, elapsed);
     City.update(serverNow());
-    window.DayNight?.tick(dt);
-    window.Weather?.tick(dt, hero.x, hero.y, !!hero.inside);
+    const real = Math.min(elapsed, 3);      // fades keep to the clock, however few frames there are
+    window.DayNight?.tick(real);
+    window.Weather?.tick(real, hero.x, hero.y, !!hero.inside);
     if (!document.hidden && (!window.Prefs?.lowGraphics || now - lastPaint >= 1000 / 30 - .5)) {
       // While the ground is being filled in, such a machine paints ground and shows the result now and then: drawing the same view over and over took more time than the painting.
       if (waiting && slowFrame && inSteps() && !lively() && (!arrival || arrival.done) && now - lastPaint < 700 && Math.hypot(hero.x - paintedAt[0], hero.y - paintedAt[1]) < .05) { paintAhead(); return breathe(); }
-      slowFrame = elapsed > .12 && !!window.Water?.software; paintedAt = [hero.x, hero.y]; lastPaint = now; draw(now / 1000); veil(); if (!arrival || arrival.done) paintAhead(); else aheadAt = [hero.x, hero.y]; countFrame(now); if (slowFrame && (elapsed > .3 || (waiting || arrival && !arrival.done) && !lively())) breathe();
+      slowFrame = elapsed > .12 && !!window.Water?.software; paintedAt = [hero.x, hero.y]; lastPaint = now; draw(now / 1000); veil(); if (!arrival || arrival.done) paintAhead(); else aheadAt = [hero.x, hero.y]; countFrame(now); if (slowFrame && !window.Cutscene?.active) breathe((waiting || arrival && !arrival.done) && !lively() ? 45 : Math.min(45, elapsed * 120));
     }
   }
   // Frames laid end to end leave the browser no time for what the server sends, and the game falls further and further behind: a short gap after each slow one.
-  function breathe() { cancelAnimationFrame(raf); clearTimeout(rest); rest = setTimeout(() => { if (running) raf = requestAnimationFrame(loop); }, 45); }
+  function breathe(ms = 45) { cancelAnimationFrame(raf); clearTimeout(rest); rest = setTimeout(() => { if (running) raf = requestAnimationFrame(loop); }, ms); }
   const cancelHeldInput = () => {
     const held = touchDirection.some(Boolean) || keys?.size || pointer?.down;
     Field.clearInput(); if (held && Online.connected) Online.send({ type: 'input', dx: 0, dy: 0 });

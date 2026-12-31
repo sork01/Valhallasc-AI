@@ -238,7 +238,7 @@
   function mount() {
     $('npc-dialogue').classList.add('merchant-mode'); dock.hidden=false; dock.append(bag);
     Settings.registerWindow('merchant-bags','.bag-window','Merchant bags',true);
-    portrait.hidden=false; const g=portrait.getContext('2d');g.clearRect(0,0,128,128);g.save();g.beginPath();g.arc(64,64,62,0,Math.PI*2);g.clip();g.fillStyle='#263546';g.fillRect(0,0,128,128);City.drawNpc(g,npc,64,City.nameplateTop(npc)+24,0,false,true);g.restore();
+    portrait.hidden=false; const face=()=>{if(npc&&!portrait.hidden&&!City.portraitTo(npc,portrait))setTimeout(face,400);}; face();      // the same face as in the conversation; painted again until its art is here
     Settings.applyScale();
   }
   for (const type of ['click','contextmenu','dblclick']) $('inventory-list').addEventListener(type,event=>{

@@ -72,7 +72,7 @@
     g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
     return glow;
   }
-  const HOMES = /house$|^chapel$|cottage|lodge|_mill$|watchhall/, hollow = [];
+  const HOMES = /(?<!lamp)house$|^chapel$|cottage|lodge|_mill$|watchhall/, hollow = [];
   function hole() { if (hollow[0]) return hollow[0]; const c = document.createElement('canvas'); c.width = c.height = 128; const q = c.getContext('2d'), G = q.createRadialGradient(64, 64, 4, 64, 64, 64); G.addColorStop(0, 'rgba(0,0,0,1)'); G.addColorStop(.5, 'rgba(0,0,0,.52)'); G.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = G; q.fillRect(0, 0, 128, 128); return hollow[0] = c; }
   function draw(g, width, height, lights, project, focus) {
     const homes = (window.City?.glowing || []).splice(0);
@@ -96,7 +96,7 @@
         const cutRadius = greatBeacon ? 320 : 120;
         const glowRadius = greatBeacon ? 240 : 64;
         if (lx > -cutRadius - 20 && lx < width + cutRadius + 20 && ly > -cutRadius - 20 && ly < height + cutRadius + 20) {
-          visibleLights.push({ hue: r === undefined ? null : [r, gr, bl], x: lx, y: ly, cutRadius, glowRadius, gx: bx, gy: by, pool: greatBeacon ? 380 : light.kind.includes('campfire') ? 210 : 170 });
+          visibleLights.push({ hue: r === undefined ? null : [r, gr, bl], x: lx, y: ly, cutRadius, glowRadius, gx: bx, gy: by, pool: greatBeacon ? 380 : light.kind?.includes('campfire') ? 210 : 170, under: ay < -40 ? .74 : 1 });
           if (visibleLights.length >= 32) break;
         }
       }
@@ -140,7 +140,7 @@
         };
         const lightCut = .92 * Math.min(1, n * 1.15);
         const open = (x, y, rx, ry, a) => { v.globalAlpha = a; v.drawImage(hole(), (x - rx) * .5, (y - ry) * .5, rx, ry); };
-        for (const { x, y, cutRadius, gx, gy, pool } of visibleLights) { open(x, y, cutRadius, cutRadius, lightCut); open(gx, gy, pool, pool * .5, lightCut * .8); }      // round the flame, and the pool it throws on the ground
+        for (const { x, y, cutRadius, gx, gy, pool, under } of visibleLights) { open(x, y, cutRadius, cutRadius, lightCut); open(gx, gy, pool, pool * .5, lightCut * .8 * under); }      // round the flame, and the pool it throws on the ground, weaker under a raised fire: its own bowl or post is in the way
         for (const h of homes) { open(h.x, h.y, 64, 64, lightCut * .9 * h.k); open(h.gx, h.gy, 92, 46, lightCut * .7 * h.k); }
         v.globalAlpha = 1;
         if (focus?.hero) cut(focus.hero[0], focus.hero[1] - 34, 195, .36);
@@ -171,7 +171,7 @@
       const sprite = glowSprite();
       g.globalCompositeOperation = 'lighter';
       g.globalAlpha = glowAlpha;
-      for (const { x, y, glowRadius: r, gx, gy, pool, hue } of visibleLights) { const q = hue ? Craft.puff(hue) : sprite, k = hue ? .62 : 1; g.globalAlpha = glowAlpha * k; g.drawImage(q, x - r, y - r, 2 * r, 2 * r); g.globalAlpha = glowAlpha * .60 * k; g.drawImage(q, gx - pool, gy - pool * .5, 2 * pool, pool); }
+      for (const { x, y, glowRadius: r, gx, gy, pool, hue, under } of visibleLights) { const q = hue ? Craft.puff(hue) : sprite, k = hue ? .62 : 1; g.globalAlpha = glowAlpha * k; g.drawImage(q, x - r, y - r, 2 * r, 2 * r); g.globalAlpha = glowAlpha * .60 * k * under; g.drawImage(q, gx - pool, gy - pool * .5, 2 * pool, pool); }
       for (const h of homes) { g.globalAlpha = glowAlpha * .42 * h.k; g.drawImage(sprite, h.x - 44, h.y - 44, 88, 88); g.globalAlpha = glowAlpha * .48 * h.k; g.drawImage(sprite, h.gx - 92, h.gy - 46, 184, 92); }
       g.globalAlpha = 1;
       g.globalCompositeOperation = 'source-over';

@@ -94,8 +94,8 @@ const taskSeconds = async cdp => (await cdp.send('Performance.getMetrics')).metr
       yearLanternOffBase: sample('yearwheel', 0, 1, false, [{ kind: 'year_lantern', x: 120, y: 310 }], [120, 116], [240, 160]),
       lamphouseRoof: sample('moonspore', 0, 1, false, [{ kind: 'lamphouse', x: 120, y: 210 }], [120, 46], [240, 240]),
       lamphouseWall: sample('moonspore', 0, 1, false, [{ kind: 'lamphouse', x: 120, y: 210 }], [120, 164], [240, 240]),
-      cottageWindow: sample('meadow', 0, 1, false, [{ kind: 'meadow_cottage', x: 120, y: 120 }], [120, 104], [240, 240]),
-      cottageRoof: sample('meadow', 0, 1, false, [{ kind: 'meadow_cottage', x: 120, y: 120 }], [120, 30], [240, 240]),
+      cottageWindow: (City.glowing.push({ x: 120, y: 104, gx: 120, gy: 140, k: 1 }), sample('meadow', 0, 1, false, [{ kind: 'meadow_cottage', x: 120, y: 120 }], [120, 104], [240, 240])),      // (a house is lit through the windows it was drawn with: City.glowing)
+      cottageRoof: (City.glowing.push({ x: 120, y: 104, gx: 120, gy: 140, k: 1 }), sample('meadow', 0, 1, false, [{ kind: 'meadow_cottage', x: 120, y: 120 }], [120, 30], [240, 240])),
     };
     Prefs.set({ night: 1, lowGraphics: false });
     return { byTheme, lit, unlit, anchors };
@@ -137,6 +137,7 @@ const taskSeconds = async cdp => (await cdp.send('Performance.getMetrics')).metr
     await page.waitForFunction(o => o ? DayNight.outdoorBlend > .95 : DayNight.outdoorBlend < .05, outdoor, { timeout: 15000 });
     await page.evaluate(h => Online.send({ type: 'debug', command: { op: 'set_time', hour: h, freeze: true } }), hour);
     await page.waitForFunction(h => Math.abs(DayNight.hour - h) < .05 || (h === 0 && DayNight.hour > 23.95), hour, { timeout: 10000 });
+    await page.waitForFunction(() => !Field.arriving, null, { timeout: 60000 });      // (without a graphics chip the ground is filled in little by little)
     await page.waitForTimeout(800);
     return canvasBrightness(page);
   };

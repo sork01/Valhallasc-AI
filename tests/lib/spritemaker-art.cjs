@@ -48,6 +48,7 @@ module.exports = async function run(banks = [], kinds = [], scales = {}) {
       await page.addInitScript(() => { window.AudioContext = window.webkitAudioContext = undefined; });
       await page.goto(`http://127.0.0.1:${server.address().port}/`);
       await page.waitForFunction(() => !!window.Field?._debug.loadSceneEnemyArt);
+      await page.evaluate(() => { if (window.Figures) Figures.draw = (g, ...a) => g.drawImage(...a); });      // the raw sheet: which frame is drawn, and where (the game paints every frame over smoothly)
       await page.evaluate(async entries => {
         if (entries.some(e => e.bank === 'slimes')) await Field._debug.loadSlimeSprites({ png: 'assets/slimes_%k.png', json: 'assets/slimes.txt' });
         await Field._debug.loadSceneEnemyArt(entries.map(e => ({ kind: e.kind, state: 'idle' })));

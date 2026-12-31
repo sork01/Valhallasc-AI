@@ -160,7 +160,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await page.waitForFunction(() => Shop.open && !document.querySelector('#merchant-portrait').hidden);
     const portraitPixels = await page.locator('#merchant-portrait').evaluate(canvas => {
       const p = canvas.getContext('2d').getImageData(0,0,128,128).data; let painted = 0;
-      for (let i=0;i<p.length;i+=4) if(p[i+3] && (p[i]!==38 || p[i+1]!==53 || p[i+2]!==70)) painted++;
+      for (let i=0;i<p.length;i+=4) if(p[i+3] && p[i]>p[i+2]+12) painted++;      // skin, hair and cloth; the frame behind is blue
       return painted;
     });
     check(portraitPixels > 1000, 'real merchant portrait contains the NPC artwork inside its circular crop');

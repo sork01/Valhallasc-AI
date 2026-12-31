@@ -129,7 +129,7 @@ const look = (page, [x0, y0, x1, y1] = [.3, .35, .7, .65]) => page.evaluate(([x0
   check(await page.locator('#city-travel').isHidden(), 'The travel button is hidden inside the hub');
   // Pin midday and clear skies: the world clock runs in real time, and Bifrost weather (thunderstorm, fog) and night darken the plaza.
   await debug({ op: 'set_time', hour: 12, freeze: true }); await debug({ op: 'set_weather', kind: 'clear' });
-  await page.waitForTimeout(500);
+  await page.waitForFunction(() => !Field.arriving, null, { timeout: 60000 }); await page.waitForTimeout(500);
   // Sample the open plaza ring (radius 3 about the plaza centre (187,194)); the houses and their dark roofs stand outside it.
   const marble = await page.evaluate(() => { const pts = []; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; pts.push([187 + Math.cos(a) * 3, 194 + Math.sin(a) * 3]); }
     const cs = pts.map(([x, y]) => { const [sx, sy] = Field._debug.w2s(x, y), cv = document.getElementById('fieldcv'), k = cv.width / 1600, d = cv.getContext('2d').getImageData(Math.max(0, Math.round((sx - 2) * k)), Math.max(0, Math.round((sy - 2) * k)), Math.max(1, Math.round(4 * k)), Math.max(1, Math.round(4 * k))).data; let r = 0, g = 0, b = 0; for (let j = 0; j < d.length; j += 4) { r += d[j]; g += d[j + 1]; b += d[j + 2]; } const n = d.length / 4; return { r: r / n, g: g / n, b: b / n }; });

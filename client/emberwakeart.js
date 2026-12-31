@@ -199,18 +199,18 @@
   function moltenMotion(g,w,h,t,z,cx,cy,tw=88,th=44,calm=false){
     if(calm)return;
     const ox=w/2-cx,oy=h/2-cy;
-    const x0=Math.floor(((cx-w/2)/tw+(cy-h/2)/th)/MOTION_CHUNK),
-      x1=Math.floor(((cx+w/2)/tw+(cy+h/2)/th)/MOTION_CHUNK),
-      y0=Math.floor(((cy-h/2)/th-(cx+w/2)/tw)/MOTION_CHUNK),
-      y1=Math.floor(((cy+h/2)/th-(cx-w/2)/tw)/MOTION_CHUNK);
-    let saved=false;
+    const x0=Math.floor(((cx-w/2)/tw+(cy-h/2)/th-2.5)/MOTION_CHUNK),
+      x1=Math.floor(((cx+w/2)/tw+(cy+h/2)/th+2.5)/MOTION_CHUNK),
+      y0=Math.floor(((cy-h/2)/th-(cx+w/2)/tw-2.5)/MOTION_CHUNK),
+      y1=Math.floor(((cy+h/2)/th-(cx-w/2)/tw+2.5)/MOTION_CHUNK);
+    let saved=false;const E=z.theme==='ember'||broad(z)?110:20;      // the glow reaches far beyond its middle: skipped too early it winks at the edge of the screen
     for(let iy=y0;iy<=y1;iy++)for(let ix=x0;ix<=x1;ix++){
       const left=(ix-iy-1)*MOTION_CHUNK*tw/2+ox,top=(ix+iy)*MOTION_CHUNK*th/2+oy;
-      if(left>w+20||left+MOTION_CHUNK*tw< -20||top>h+20||top+MOTION_CHUNK*th< -20)continue;
+      if(left>w+E||left+MOTION_CHUNK*tw< -E||top>h+E||top+MOTION_CHUNK*th< -E)continue;
       for(const p of motionChunk(z,ix,iy)){
         const phase=p.seed*TAU,drift=Math.sin(t*.24+phase)*.12,
-          sx=(p.x-p.y+drift)*tw/2+ox,sy=(p.x+p.y+drift)*th/2+oy;
-        if(sx< -20||sx>w+20||sy< -12||sy>h+12)continue;
+          sx=Math.round(((p.x-p.y+drift)*tw/2+ox)*8)/8,sy=Math.round(((p.x+p.y+drift)*th/2+oy)*8)/8;
+        if(sx< -E||sx>w+E||sy< -E||sy>h+E)continue;
         if(!saved){g.save();g.lineCap='round';saved=true;}
         if(z.theme==='ember'||broad(z)){      // slow breaths of heat welling up; at night they light the river
           const q=heat(),a=.5+.5*Math.sin(t*(.5+p.seed*.5)+phase),w=70+p.seed*44;g.globalCompositeOperation='lighter';g.globalAlpha=.10+.20*a;g.drawImage(q,sx-w/2,sy-w/4,w,w/2);g.globalCompositeOperation='source-over';window.Wilds?.ember(q,sx,sy,w*1.7,.06+.07*a);

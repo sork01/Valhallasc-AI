@@ -85,7 +85,8 @@ const call=async(name,args={})=>{const r=await client.callTool({name,arguments:a
     },{zone,x:zone===46?18:x,y});
     check(isolated.painted>1000&&isolated.leaks===0,'Overlay stays inside the lava footprint in '+name+': '+JSON.stringify(isolated));
     check(isolated.bubbleFrames>0&&isolated.bubbleFrames<60&&isolated.maxBubbles<=8,'Small bubbles appear occasionally in '+name+': '+JSON.stringify(isolated));
-    check(isolated.anchorPainted>10&&isolated.anchorDifferences===0,'Motion stays anchored when the camera moves in '+name+': '+JSON.stringify(isolated));
+    // (the heat is a soft picture now: scaled at another place on the canvas a few of its 1.6 million values round differently)
+    check(isolated.anchorPainted>10&&isolated.anchorDifferences<=8,'Motion stays anchored when the camera moves in '+name+': '+JSON.stringify(isolated));
     check(isolated.calm,'Reduced motion is static across clocks in '+name);
     results.push({name,isolated});
   }
