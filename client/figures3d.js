@@ -37,7 +37,7 @@
     else if(m==7u){ c=a*(sun*max(d,.62)*1.25+amb*1.9)+sun*pow(nh,90.)*.6; if(vc.r>.985&&vc.g>.985) c=vec3(1.); }
     else c=a*(sun*d+amb*ao)*1.14+sun*pow(nh,m==3u?18.:30.)*(m==3u?.10:.05)*sh;
     c+=vec3(.72,.82,.92)*pow(1.-nv,3.)*max(0.,dot(n,normalize(vec3(-.6,.7,.1))))*(m==0u?.07:m==7u?0.:m==4u?.16:.30)*ao; c*=1.-smoothstep(.30,.02,nv)*.34*(m==6u?.2:m==7u?0.:1.); c*=.56;
-    if((mat&16u)!=0u&&glow.a>0.){ float w=ns(vo*22.+vec3(0.,-T*1.6,T*.5)); c=c*.75+glow.rgb*glow.a*(.22+pow(1.-nv,2.)*1.5+smoothstep(.52,.78,w)*1.3); }
+    if((mat&16u)!=0u&&glow.a>0.){ float w=ns(vo*22.+vec3(0.,-T*1.6,T*.5)); c=c*.86+glow.rgb*glow.a*(.10+pow(1.-nv,2.5)*1.1+smoothstep(.56,.80,w)*.75); }
     c=mix(c,c*vec3(.34,.42,.68),night); c=c*(1.+c*.10)/(1.+c*.62); c=pow(c,vec3(1./2.2)); float y=dot(c,vec3(.3,.59,.11)); c=mix(vec3(y),c,1.24); c=mix(c,flash.rgb,flash.a); o=vec4(c,1.); }`;
   const FLAT = `#version 300 es
   precision mediump float; uniform vec4 K; out vec4 o; void main(){ o=K; }`;
@@ -194,7 +194,7 @@
   const paint = (g, name, bones, a, o = {}) => { const T = g.getTransform(), k = hypot(T.a, T.b) || 1, size = o.size || 1, px = PX * size * k, r = picture(name, bones, { yaw: a.show ?? a.yaw, px, night: (window.DayNight?.nightMix || 0) * .0, who: a, ...o }); if (!r) return false; lay(g, r, 1 / k); return true; };
   const FOES = { green: ['slime', 1.32, 1], blue: ['slime_blue', 1.32, 1], pink: ['slime_pink', 1.32, 1], yellow: ['slime_yellow', 1.32, 1], big: ['slime_king', 1.32, 1], beetle: ['beetle', 1.14, 0] };      // model, size, a jelly?
   // A figure whose model is still on its way is held back for a moment, so nobody sees the old picture turn into the new one; if it takes longer, the picture stands in.
-  const firstAsk = new WeakMap(), waited = new WeakMap(); function hold(who) { const n = performance.now(), s = firstAsk.get(who); waited.set(who, n); if (s === undefined) firstAsk.set(who, n); return on && !direct && n - (s ?? n) < 5000 ? 'soon' : false; }
+  const firstAsk = new WeakMap(), waited = new WeakMap(); function hold(who) { const n = performance.now(), s = firstAsk.get(who); waited.set(who, n); if (s === undefined) firstAsk.set(who, n); const H = window.Field?.hero, fights = who.kind && who.maxHp && H && !H.dead && hypot((who.x ?? 1e9) - H.x, (who.y ?? 1e9) - H.y) < 6; return on && !direct && n - (s ?? n) < (fights ? 600 : 5000) ? 'soon' : false; }      // (a creature close enough to bite is shown almost at once, as whatever there is)
   // Whoever had to wait does not pop up: it fades in over a third of a second.
   const arriving = fn => (g, who, ...rest) => { const w = who && waited.get(who); if (!w) return fn(g, who, ...rest); const k = (performance.now() - w) / 330; if (k >= 1) { waited.delete(who); return fn(g, who, ...rest); } const q = g.globalAlpha; g.globalAlpha = q * clamp(k, .02, 1); const r = fn(g, who, ...rest); g.globalAlpha = q; return r; };
   function foe(g, s, t, art) {

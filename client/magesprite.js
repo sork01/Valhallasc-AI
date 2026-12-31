@@ -1112,7 +1112,7 @@
       if (h.dead && h.ghost) g.globalAlpha *= .45;
       g.scale(scale, scale);
       // Move the dressed figure as one unit; equipment stays fitted at every step/turn.
-      if (dance) { g.translate(dance.x, dance.y); g.rotate(dance.lean); g.scale(1, dance.stretch); }
+      if (dance && !window.Figures3D?.on) { g.translate(dance.x, dance.y); g.rotate(dance.lean); g.scale(1, dance.stretch); }
       const mark = !h.dead && dungeonMark(this.equipment);
       if (mark) dungeonAura(g, mark, t, dir);
       if (window.Folk3D?.draw(this, g, h, t, scale, dance)) { g.restore(); return; }      // the same person as a 3D figure (Settings > Video > Character style)

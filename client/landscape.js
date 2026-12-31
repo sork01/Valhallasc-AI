@@ -83,9 +83,9 @@
     frost: { whole: true, camps: true, frosty: true, calm: .70, kinds: [7, 7, 8, 6, 6, 7, 8, 7], bank: [150, 170, 188], setts: ['#8c99a6', '#97a4b0', '#7f8c9a', '#a3afb9', '#8a96a2', '#76838f', '#9caab5'], joint: '#d7e4ee', moss: 'rgba(240,248,255,.75)' },
     wyrd: { whole: true, camps: true, kinds: [4, 4, 5, 0, 6, 6, 3, 6], setts: ['#7a6856', '#85725e', '#6d5d4e', '#8f7c68', '#776654', '#64564a', '#897761'], joint: '#3f342a' },
     astral: { whole: true, camps: true, natural: true, own: true, kinds: [0, 0, 4, 5, 0, 6, 3, 0, 4, 6], setts: ['#7484a0', '#8090ab', '#687893', '#8d9cb6', '#7888a3', '#5f6e89', '#8594ae'], joint: '#3b465c', moss: 'rgba(150,220,214,.40)' },
-    prismwaste: { whole: true, camps: true, bare: true, dry: true, kinds: [9, 9, 9, 6, 9, 9, 6, 6, 9, 8], bank: [176, 150, 132], setts: ['#bda996', '#c8b5a2', '#af9b8a', '#d3c1ae', '#b9a594', '#a59184', '#c4ad9e'], joint: '#77645a', moss: 'rgba(210,150,190,.35)' },
+    prismwaste: { marks: 'mirror', whole: true, camps: true, bare: true, dry: true, kinds: [9, 9, 9, 6, 9, 9, 6, 6, 9, 8], bank: [176, 150, 132], setts: ['#bda996', '#c8b5a2', '#af9b8a', '#d3c1ae', '#b9a594', '#a59184', '#c4ad9e'], joint: '#77645a', moss: 'rgba(210,150,190,.35)' },
     orrery: { whole: true, camps: true, own: true, neutral: true, dry: true, kinds: [6, 3, 6, 6, 6, 3, 6, 6, 6, 6], bank: [84, 78, 74], setts: ['#69605a', '#736a62', '#5e5651', '#7d736a', '#6a615c', '#544d4a', '#766c64'], joint: '#2b2726', moss: 'rgba(206,160,84,.35)' },
-    stormglass: { whole: true, camps: true, own: true, neutral: true, dry: true, kinds: [6, 6, 9, 9, 3, 8, 6, 6, 6, 9], bank: [92, 104, 108], setts: ['#5c6a72', '#67757c', '#525f67', '#717f86', '#5e6c74', '#4a565e', '#6b7980'], joint: '#263036', moss: 'rgba(150,210,220,.34)' },
+    stormglass: { marks: 'strike', whole: true, camps: true, own: true, neutral: true, dry: true, kinds: [6, 6, 9, 9, 3, 8, 6, 6, 6, 9], bank: [92, 104, 108], setts: ['#5c6a72', '#67757c', '#525f67', '#717f86', '#5e6c74', '#4a565e', '#6b7980'], joint: '#263036', moss: 'rgba(150,210,220,.34)' },
     ribbonwild: { whole: true, camps: true, common: true, blossoms: true, neutral: true, calm: .62, natural: true, kinds: [0, 0, 3, 0, 0, 0, 5, 9, 9, 3], setts: ['#e2c7cb', '#cfd9d6', '#e9dcbc', '#d5cbe0', '#e6d2c4', '#c9dcd0', '#eadfd2'], joint: '#a08f8a' },
     tanglecrown: { whole: true, camps: true, common: true, blossoms: true, natural: true, calm: .82, kinds: [4, 4, 6, 0, 6, 5, 5, 3, 9, 4], setts: ['#a98d68', '#b49873', '#9b805d', '#bfa37e', '#a58964', '#8f7655', '#b3966f'], joint: '#5c4932' },
     worldtree: { whole: true, camps: true, common: true, blossoms: true, natural: true, calm: .80, kinds: [4, 4, 6, 3, 3, 3, 6, 0, 4, 5], setts: ['#ac9168', '#b79c73', '#9f845d', '#c2a77e', '#a88d64', '#937a56', '#b69a6f'], joint: '#5f4d33' },
@@ -123,12 +123,14 @@
       wrap(x, y, 12, (X, Y) => { g.beginPath(); g.moveTo(X, Y); g.quadraticCurveTo(X + lean * .25, Y - len * .6, X + lean, Y - len); g.stroke(); });
     } else if (name === 'snow') { for (let i = 0; i < 900; i++) { const x = r() * N, y = r() * N, w = 2 + r() * r() * 11; g.fillStyle = r() < .5 ? `rgba(112,146,186,${.03 + r() * .05})` : `rgba(255,255,255,${.06 + r() * .12})`; wrap(x, y, 14, (X, Y) => { g.beginPath(); g.ellipse(X, Y, w, w * (.24 + r() * .14), -.2 + r() * .3, 0, TAU); g.fill(); }); }
       for (let i = 0; i < 520; i++) { const x = r() * N, y = r() * N, w = .4 + r() * .7; g.fillStyle = `rgba(255,255,255,${.35 + r() * .6})`; wrap(x, y, 3, (X, Y) => { g.beginPath(); g.arc(X, Y, w, 0, TAU); g.fill(); }); }
+    } else if (name === 'grit') { for (let i = 0; i < 2300; i++) { const x = r() * N, y = r() * N, w = .8 + r() * r() * r() * 9; g.fillStyle = r() < .6 ? `rgba(16,14,30,${.08 + r() * .13})` : `rgba(232,232,246,${.05 + r() * .10})`; wrap(x, y, 12, (X, Y) => { g.beginPath(); g.ellipse(X, Y, w, w * (.3 + r() * .2), (r() - .5) * .5, 0, TAU); g.fill(); }); }      // the same without a colour of its own
     } else if (name === 'dirt') { for (let i = 0; i < 2600; i++) { const x = r() * N, y = r() * N, w = 1 + r() * r() * 9; g.fillStyle = r() < .55 ? `rgba(82,54,32,${.06 + r() * .10})` : `rgba(240,212,160,${.06 + r() * .11})`; wrap(x, y, 12, (X, Y) => { g.beginPath(); g.ellipse(X, Y, w, w * (.3 + r() * .2), (r() - .5) * .5, 0, TAU); g.fill(); }); }
     } else for (let i = 0; i < 3000; i++) { const x = r() * N, y = r() * N, w = .6 + r() * 1.1; g.fillStyle = r() < .5 ? `rgba(136,104,60,${.10 + r() * .16})` : `rgba(255,246,214,${.14 + r() * .22})`; wrap(x, y, 4, (X, Y) => { g.beginPath(); g.ellipse(X, Y, w * 1.3, w * .8, 0, 0, TAU); g.fill(); }); }
     brushes.set(name, cv); return cv;
   }
 
   // ---------- one chunk ----------
+  const PATCH = .0075;      // how slowly pebbly ground changes into bare ground, for all that lies loose
   const css = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`, shade = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
   // Paints one chunk. With E.fringe the clip is the land's own cells grown by two, faded out by an uneven mask: laid over the neighbour's ground.
   function chunk(g, G, E) { const it = steps(g, G, E); while (!it.next().done); }
@@ -199,7 +201,7 @@
           if (s < .1) { const d = -s, q = smooth(.1, -.3, s), z = smooth(0, 4.5, d), y2 = smooth(3, 13, d); r = lerp(r, lerp(lerp(186, 48, z), 22, y2), q); gg = lerp(gg, lerp(lerp(192, 134, z), 60, y2), q); bb = lerp(bb, lerp(lerp(152, 158, z), 82, y2), q); sandW *= 1 - q; grass = 0; }
         }
       }
-      const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; const nr = near ? (near[k] * w00 + near[k + 1] * w10 + near[k + N] * w01 + near[k + N + 1] * w11) : 1, al = near ? smooth(.0, .17, nr - .60 + (n2 - .5) * 1.5 + (n1 - .5) * .7 + (n3 - .5) * .5 - smooth(.34, .04, nr) * 1.2 + smooth(.74, .90, nr) * 1.8) : 1; D[o + 3] = al * 255; const so = (soil[k] * w00 + soil[k + 1] * w10 + soil[k + N] * w01 + soil[k + N + 1] * w11), gA = grass * (1 - sandW) * (1 - so) * (1 - Math.min(1, white * 1.6)); if (LAND.frosty) sandW = Math.max(0, white * (1 - pathW * .6)); grassM.data[o + 3] = gA * al * 255; dirtM.data[o + 3] = Math.max(pathW, so * grass) * al * 255; sandM.data[o + 3] = sandW * al * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
+      const o = (py * w + px) * 4; D[o] = r; D[o + 1] = gg; D[o + 2] = bb; const nr = near ? (near[k] * w00 + near[k + 1] * w10 + near[k + N] * w01 + near[k + N + 1] * w11) : 1, al = near ? smooth(.0, .17, nr - .60 + (n2 - .5) * 1.5 + (n1 - .5) * .7 + (n3 - .5) * .5 - smooth(.34, .04, nr) * 1.2 + smooth(.74, .90, nr) * 1.8) : 1; D[o + 3] = al * 255; const so = (soil[k] * w00 + soil[k + 1] * w10 + soil[k + N] * w01 + soil[k + N + 1] * w11), gA = grass * (1 - sandW) * (1 - so) * (1 - Math.min(1, white * 1.6)); if (LAND.frosty) sandW = Math.max(0, white * (1 - pathW * .6)); grassM.data[o + 3] = gA * al * 255; dirtM.data[o + 3] = Math.max(pathW * (LAND.marks ? .75 : 1), so * grass * (LAND.marks ? .10 + .90 * smooth(.44, .66, noise(wx * PATCH + 33, wy * PATCH + 5)) : 1)) * al * 255; sandM.data[o + 3] = sandW * al * 255; info[(py * w + px) * 2] = pw; info[(py * w + px) * 2 + 1] = s;
     } } };
     for (let py = 0; py < h;) { const to = Math.min(h, py - py % 24 + (py % 24 < 23 ? 23 : 47)); rows(py, to); py = to; if (py < h) yield; }
     yield;
@@ -208,7 +210,7 @@
     g.save(); g.beginPath(); { const A = P(G.x0, G.y0), B = P(x1, G.y0), C = P(x1, y1), F = P(G.x0, y1); g.moveTo(A[0], A[1] - e); g.lineTo(B[0] + e * 2, B[1]); g.lineTo(C[0], C[1] + e); g.lineTo(F[0] - e * 2, F[1]); g.closePath(); g.clip(); }
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low'; g.drawImage(low, 0, 0, w * Q, h * Q);
     const lw = Math.ceil(G.w * scale), lh = Math.ceil(G.h * scale); if (layer.width !== lw || layer.height !== lh) { layer.width = lw; layer.height = lh; }
-    for (const [name, m] of [[LAND.neutral ? 'blades' : 'grass', grassM], ['dirt', dirtM], [LAND.frosty ? 'snow' : 'sand', sandM]]) {
+    for (const [name, m] of [[LAND.neutral ? 'blades' : 'grass', grassM], [LAND.marks ? 'grit' : 'dirt', dirtM], [LAND.frosty ? 'snow' : 'sand', sandM]]) {
       let any = false; for (let i = 3; i < m.data.length; i += 64) if (m.data[i]) { any = true; break; } if (!any) continue;
       maskG.putImageData(m, 0, 0); const q = layerG, bc = brush(name); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, lw, lh);
       const ox = -(((G.ox % 512) + 512) % 512), oy = -(((G.oy % 512) + 512) % 512); q.setTransform(scale, 0, 0, scale, 0, 0); for (let yy = oy; yy < G.h; yy += 512) for (let xx = ox; xx < G.w; xx += 512) q.drawImage(bc, xx, yy, 512, 512);
@@ -266,6 +268,48 @@
   // Tufts, stones and flower drifts: placed by noise, coloured from the ground they stand in.
   const FLOWERS = [['#ffffff', '#f2c94a'], ['#f6d24b', '#e09a24'], ['#8fa8e8', '#5c74c4'], ['#e79ac0', '#b75a8a'], ['#f3efe0', '#c9b98a']];
   // A small stone, painted straight into the ground (a stored picture of each, in every size and colour, made hundreds of canvases). It has the colour of the ground, a shade paler.
+  // What a bare land has that is larger than a pebble: flat marks some tiles wide, far apart, never on a path, a yard or a shore. They lie on a grid of their own over the
+  // whole zone, so two pieces of ground that share one draw the same. Nothing here blocks a step.
+  const C = Math.cos, S = Math.sin, MARKS = {
+    // Black sand struck by lightning: a scorched ring, a pool of glass, and the roots of the strike as raised glass veins.
+    strike(g, P, x, y, R, r, free) {
+      const [X, Y] = P(x, y), U = 62;
+      for (let i = 0; i < 7; i++) { const a = r() * TAU, z = r() * R * .42, [bx, by] = P(x + C(a) * z, y + S(a) * z), w = R * U * (.42 + r() * .34), q = g.createRadialGradient(0, 0, 0, 0, 0, w); q.addColorStop(0, 'rgba(5,7,16,.26)'); q.addColorStop(.6, 'rgba(5,7,16,.12)'); q.addColorStop(1, 'rgba(5,7,16,0)'); g.save(); g.translate(bx, by); g.scale(1, .5); g.fillStyle = q; g.fillRect(-w, -w, w * 2, w * 2); g.restore(); }
+      const veins = [], grow = (px, py, a, w, left) => { const L = [[px, py]]; let wide = w; while (left > 0 && wide > .5) { a += (r() - .5) * 1.15; const st = .16 + r() * .26; px += C(a) * st; py += S(a) * st; left -= st; if (!free(px, py)) break; L.push([px, py]); if (r() < .24 && wide > 1.2) grow(px, py, a + (r() < .5 ? -1 : 1) * (.5 + r() * .7), wide * .62, left * .6); wide *= .93; } if (L.length > 2) veins.push([L.map(p => P(p[0], p[1])), w]); }, n = 5 + r() * 4 | 0, a0 = r() * TAU;
+      for (let i = 0; i < n; i++) grow(x, y, a0 + (i + r() * .7) / n * TAU, 3.2 + r() * 2.2, R * (.55 + r() * .5));
+      const lay = (dx, dy, col, m, add) => { g.strokeStyle = col; g.lineCap = g.lineJoin = 'round'; for (const [L, w] of veins) for (let i = 1; i < L.length; i++) { const k = 1 - (i - 1) / L.length * .75, a = L[i - 1], b = L[i], c = L[i + 1] || b, u = i > 1 ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] : a, v = L[i + 1] ? [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2] : b; g.lineWidth = Math.max(.5, w * k * m + add); g.beginPath(); g.moveTo(u[0] + dx, u[1] + dy); g.quadraticCurveTo(b[0] + dx, b[1] + dy, v[0] + dx, v[1] + dy); g.stroke(); } };
+      lay(1.6, 2, 'rgba(3,5,12,.62)', 1.1, 1.6); lay(0, 0, '#3f6474', 1, .4); lay(-.3, -.5, '#7fb0bd', .62, 0); lay(-.6, -1, 'rgba(226,248,252,.85)', .24, 0);
+      const pool = (k, dx, dy) => { g.beginPath(); for (let i = 0; i <= 14; i++) { const a = i / 14 * TAU, z = R * .17 * k * (1 + .30 * Math.sin(a * 3 + a0) + .16 * Math.sin(a * 5 + a0 * 2)), [px, py] = P(x + C(a) * z, y + S(a) * z); i ? g.lineTo(px + dx, py + dy) : g.moveTo(px + dx, py + dy); } g.closePath(); };
+      pool(1.22, 1.5, 2); g.fillStyle = 'rgba(3,5,12,.6)'; g.fill(); pool(1.1, 0, 0); g.fillStyle = '#6f9caa'; g.fill(); pool(.94, .6, .8); const w = R * U * .17, q = g.createLinearGradient(X - w, Y - w * .5, X + w, Y + w * .5); q.addColorStop(0, '#9fd0da'); q.addColorStop(.35, '#2f5466'); q.addColorStop(.62, '#16283a'); q.addColorStop(1, '#4b7f90'); g.fillStyle = q; g.fill();
+      g.strokeStyle = 'rgba(236,252,255,.8)'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(X - w * .22, Y - w * .14, w * .42, w * .15, -.25, 3.3, 5.3); g.stroke();
+      for (let i = 0; i < 9; i++) { const a = r() * TAU, z = R * (.25 + r() * .7), bx = x + C(a) * z, by = y + S(a) * z; if (!free(bx, by)) continue; const [px, py] = P(bx, by), w = 1.4 + r() * 2.6; g.fillStyle = 'rgba(3,5,12,.5)'; g.beginPath(); g.ellipse(px + 1, py + 1, w * 1.2, w * .7, 0, 0, TAU); g.fill(); g.fillStyle = '#6d9dab'; g.beginPath(); g.ellipse(px, py, w, w * .66, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(236,252,255,.85)'; g.beginPath(); g.ellipse(px - w * .3, py - w * .2, w * .3, w * .2, 0, 0, TAU); g.fill(); }
+    },
+    // A sheet of mirror broken by one blow: long splinters round the place it was hit, each holding another piece of the sky, the outer ones sunk and thrown wide.
+    mirror(g, P, x, y, R, r, free) {
+      const n = 8 + r() * 4 | 0, rings = [.10, .34, .66, 1], A = Array.from({ length: n }, (_, i) => (i + r() * .62) / n * TAU), Z = A.map(() => rings.map((z, i) => z * (i ? .80 + r() * .42 : 1))), SKY = [['#a9d8ea', '#e8f6fb'], ['#d9a9d4', '#f7e2f2'], ['#f0c79c', '#fdf0dc'], ['#a7a2df', '#dedcf8'], ['#b4e0d0', '#effaf4'], ['#8fb4dc', '#dcecfa']], flat = r() * 6;
+      const at = (i, k) => { const a = A[i % n] + (i >= n ? TAU : 0), z = Z[i % n][k] * R; return [x + C(a) * z, y + S(a) * z]; };
+      const Q = []; for (let k = 0; k < 3; k++) for (let i = 0; i < n; i++) { const v = r(), t = r(), m = r(); if (v < [.04, .12, .34][k]) continue; let q = [at(i, k), at(i + 1, k), at(i + 1, k + 1), at(i, k + 1)]; if (m < .4) q = t < .5 ? [q[0], q[2], q[3]] : [q[0], q[1], q[2]]; const mx = q.reduce((p, c) => p + c[0], 0) / q.length, my = q.reduce((p, c) => p + c[1], 0) / q.length, out = k === 2 ? .10 + t * .34 : k * .05, l = Math.hypot(mx - x, my - y) || 1, dx = (mx - x) / l * out * R * .5, dy = (my - y) / l * out * R * .5, turn = k === 2 ? (t - .5) * .7 : (t - .5) * .05, cs = C(turn), sn = S(turn), sh = .965 - k * .03;
+        q = q.map(([a, b]) => { const u = (a - mx) * sh, w = (b - my) * sh; return [mx + dx + u * cs - w * sn, my + dy + u * sn + w * cs]; }); if (q.every(p => free(p[0], p[1]))) Q.push([q.map(p => P(p[0], p[1])), (flat + v * 2.4 + k * .8) % 6 | 0, m, k]); }
+      const path = (q, dx, dy) => { g.beginPath(); q.forEach((p, i) => i ? g.lineTo(p[0] + dx, p[1] + dy) : g.moveTo(p[0] + dx, p[1] + dy)); g.closePath(); };
+      Q.sort((a, b) => a[0][0][1] - b[0][0][1]); for (const [q, c, m, k] of Q) { path(q, 2, 3); g.fillStyle = 'rgba(52,28,44,.30)'; g.fill(); path(q, .4, 1.6); g.fillStyle = '#6d5f7c'; g.fill(); const xs = q.map(p => p[0]), ys = q.map(p => p[1]), l = Math.min(...xs), t = Math.min(...ys), e = Math.max(...xs), b = Math.max(...ys), f = g.createLinearGradient(l, t, e, b), z = .25 + m * .4; f.addColorStop(0, SKY[c][0]); f.addColorStop(z, SKY[c][1]); f.addColorStop(Math.min(.99, z + .06), SKY[c][0]); f.addColorStop(1, SKY[(c + 1) % 6][0]); path(q, 0, 0); g.globalAlpha = k === 2 ? .80 : .92; g.fillStyle = f; g.fill(); g.globalAlpha = 1; g.strokeStyle = 'rgba(255,255,255,.78)'; g.lineWidth = .9; g.stroke(); }
+    },
+  };
+  const markArt = new Map();
+  function marks(g, G, E, F, kindAt) {
+    const now = performance.now(), drop = k => { Flora.free(markArt.get(k).c); markArt.delete(k); }; for (const [k, p] of markArt) if (now - p.at > 4000) drop(k);      // (kept only while the pieces of ground round it are being painted)
+    const draw = MARKS[F.LAND.marks]; if (!draw || E.fringe) return; const { map, MAP, CH, TW, TH } = E, P = (x, y) => [(x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy], N = 12, reach = 6, sea = E.shoreline, x1 = Math.min(MAP, G.x0 + CH), y1 = Math.min(MAP, G.y0 + CH);
+    const free = (x, y) => { const a = Math.floor(x), b = Math.floor(y); return kindAt(a, b) >= 0 && !map.dirt[b * MAP + a] && !E.paved(a, b) && !(sea?.any && sdAt(sea, x, y) < .5); };
+    g.save(); g.globalCompositeOperation = 'source-atop'; g.imageSmoothingEnabled = true;      // (only onto the ground just laid, taking its soft edge: with a clip, shadow, side and face each left half their edge and a dotted line crossed every mark)
+    for (let j = Math.floor((G.y0 - reach) / N); j * N < y1 + reach; j++) for (let i = Math.floor((G.x0 - reach) / N); i * N < x1 + reach; i++) {
+      const r = rngf((i + 40) * 7919 + (j + 40) * 104729 + 3), gone = r(), x = (i + .12 + r() * .76) * N, y = (j + .12 + r() * .76) * N, big = r(), R = big > .82 ? 3.4 + r() * 1.3 : big > .45 ? 1.8 + r() * .9 : .8 + r() * .5;
+      if (gone < .24 || x + R * 1.5 < G.x0 || x - R * 1.5 > x1 || y + R * 1.5 < G.y0 || y - R * 1.5 > y1) continue; if (![[0, 0], [.5, 0], [-.5, 0], [0, .5], [0, -.5]].every(([a, b]) => free(x + a * R, y + b * R))) continue;
+      const k = F.LAND.marks + i + ',' + j + '@' + E.scale; let p = markArt.get(k);      // painted once, for the up to four pieces of ground it lies on: hundreds of strokes kept in each cost too much memory
+      if (!p) { const Z = E.scale || 1, far = F.LAND.marks === 'strike' ? 1.12 : 1.45, w = Math.ceil(R * far * TW * .7072 / 8 + 1) * 16, h = Math.ceil(R * far * TH * .7072 / 8 + 1) * 16, X = Math.round((x - y) * TW / 16) * 8 - w / 2, Y = Math.round((x + y) * TH / 16) * 8 - h / 2, [c, q] = Flora.canvas(w, h, Z); draw(q, (a, b) => [(a - b) * TW / 2 - X, (a + b) * TH / 2 - Y], x, y, R, r, free); Flora.settle(c); markArt.set(k, p = { c, X, Y, w, h }); if (markArt.size > 4) drop(markArt.keys().next().value); }
+      else { markArt.delete(k); markArt.set(k, p); }
+      p.at = now; g.drawImage(p.c, p.X - G.ox, p.Y - G.oy, p.w, p.h);
+    }
+    g.restore();
+  }
   function pebble(g, x, y, s, v, c) {
     const r = rngf(v * 99991 | 0), Y = (c[0] + c[1] + c[2]) / 3, tone = (k, q) => css([0, 1, 2].map(a => clamp((c[a] * .6 + Y * .4) * k + q, 0, 255))), n = 7, P = [], H = s * (.80 + r() * .45), W = s * (1.05 + r() * .35), path = pts => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); };
     g.fillStyle = 'rgba(14,18,22,.28)'; g.beginPath(); g.ellipse(x + s * .55, y + s * .22, s * 1.5, s * .55, 0, 0, TAU); g.fill();
@@ -275,6 +319,7 @@
   function* plant(g, G, E, F) {
     const { map, MAP, CH, TW, TH } = E, tufts = [[], [], [], []], tall = [], wrack = [], blossoms = [], stones = [], lumps = [], leaves = [];
     const kindAt = (x, y) => x < 0 || y < 0 || x >= MAP || y >= MAP || map.floor && !map.floor[y * MAP + x] ? -1 : E.cls ? E.cls(x, y) : map.gk ? map.gk[y * MAP + x] : 0;
+    marks(g, G, E, F, kindAt); yield;
     for (let ty = 0; ty < CH; ty++) for (let tx = 0; tx < CH; tx++) {
       if (!tx && ty % 3 === 2) yield;
       const x = G.x0 + tx, y = G.y0 + ty; if (x >= MAP || y >= MAP || map.floor && !map.floor[y * MAP + x] && !E.fringe || E.fringe && map.floor[y * MAP + x] || E.paved(x, y)) continue; const cls = F.LAND.kinds[E.cls ? E.cls(x, y) : map.gk ? map.gk[y * MAP + x] : 0] || 0, r = rngf(x * 7919 + y * 104729);
@@ -297,9 +342,9 @@
         const wx = x + r(), wy = y + r(), px = (wx - wy) * TW / 2 - G.ox, py = (wx + wy) * TH / 2 - G.oy, q = (clamp(py / F.Q | 0, 0, F.h - 1) * F.w + clamp(px / F.Q | 0, 0, F.w - 1)), pw = F.info[q * 2], s = F.info[q * 2 + 1], k = r(), o = q * 4, c = [F.D[o], F.D[o + 1], F.D[o + 2]];
         if (F.D[o + 3] < (E.fringe ? 90 + k * 150 : 1)) continue;
         const wetEdge = s > .14 && s < .75, verge = pw > .36 && pw < .50 || wetEdge;
-        if (F.LAND.bare || cls > 6) { if (k < (cls === 8 || cls === 7 ? .012 : cls === 9 ? .03 : .10)) stones.push([px, py, 1.6 + r() * r() * 6, r(), c]); continue; }
-        if (i >= n && !verge) { if (pw > .55 && k < .30 && s > .5) stones.push([px, py, 1.4 + r() * 2.6, r()]); continue; }
-        if (pw > .50 || s < .30 || cls === 1) { if (cls === 1 && s > .5 && k < .05) stones.push([px, py, 1.2 + r() * 2.4, r()]); continue; }
+        if (F.LAND.bare || cls > 6) { if (k < (cls === 8 || cls === 7 ? .012 : cls === 9 ? .03 : .10) * (.05 + 3.1 * smooth(.50, .72, noise(wx * PATCH + 33, wy * PATCH + 5)))) stones.push([px, py, 1.6 + r() * r() * 6, r(), c]); continue; }
+        if (i >= n && !verge) { if (pw > .55 && k < .30 && s > .5) stones.push([px, py, 1.4 + r() * 2.6, r(), F.LAND.marks ? c : undefined]); continue; }
+        if (pw > .50 || s < .30 || cls === 1) { if (cls === 1 && s > .5 && k < .05) stones.push([px, py, 1.2 + r() * 2.4, r(), F.LAND.marks ? c : undefined]); continue; }
         if (c[0] > 176 && c[2] > 112 && cls !== 1 && k < .85) continue;      // bare sand between turf and tide
         const size = (verge ? 8 : 4 + lush * 6) * (.7 + r() * .6); tufts[k < .55 ? 0 : 1].push([px, py, size, c, r()]);
         if (!verge && pw < .30 && cls !== 2 && cls !== 6 && s > .6) { const stand = noise(wx * .15 + 60, wy * .15 + 13); if (!F.LAND.mown && stand > (F.LAND.own ? .64 : .575) && k < (stand - .56) * 5) { tall.push([px, py, 10 + r() * 9 + (stand - .57) * 40, c, r(), 0]); continue; } }

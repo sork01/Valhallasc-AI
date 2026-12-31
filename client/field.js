@@ -481,6 +481,13 @@
   function dropCtx(k, cc) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); dropBegun(cc); cc.empty.clear(); ctxs.delete(k); ctxDrops++; }
   const snapCtx = () => ({ z: zone, def: zdef, MAP, map, objects, nightLights, SHIFT, SPAWN, chunks });
   function adoptCtx(c) { zone = c.z; zdef = c.def; MAP = c.MAP; map = c.map; objects = c.objects; nightLights = c.nightLights; SHIFT = c.SHIFT; SPAWN = c.SPAWN; chunks = c.chunks; }
+  // Neighbours are built one at a time, each a while after the last one was DONE: timers all set at the crossing fall due together on a slow machine, and then there is no picture at all until every one is built.
+  let nbQueue = [], nbTimer = 0;
+  function nbPump() {
+    nbTimer = 0; const to = nbQueue.shift(); if (to === undefined) return;
+    if (ZONES[to] && ctxNear.has(to)) { ctxFor(to); loadSceneEnemyArt(ZONES[to].slimes || []); }      // (a flight may have carried the hero on: only what is still a neighbour)
+    if (nbQueue.length) nbTimer = setTimeout(nbPump, ctxs.has(nbQueue[0]) ? 0 : 300);
+  }
   function ctxFor(z) {
     let c = ctxs.get(z); if (c) return c;
     c = { z, def: ZONES[z], MAP: ZONES[z].size, map: { dirt: new Uint8Array(0), tone: new Float32Array(0) }, objects: [], nightLights: [], SHIFT: [0, 0], SPAWN: ZONES[z].spawn, chunks: new Map(), empty: new Set(), limit: 40 };
@@ -602,12 +609,11 @@
     // At one tile scale the grids are big (up to ~420 tiles): building a neighbour's map arrays is the cost of a frame or more, so the
     // neighbours are built one per timer tick right after the crossing instead of inside it. A neighbour's and a recently left zone's
     // context is kept (only its ground canvases are released), so crossing back and forth rebuilds nothing; the rest are dropped.
-    let nbi = 0;
+    nbQueue = [];
     for (const p of zdef.portals || []) if (p.seam || p.vault) {
-      keepZones.add(p.to); const to = p.to;
-      // (the timer may fire after a flight has already carried the hero on: build only what is still a neighbour)
-      setTimeout(() => { if (ZONES[to] && ctxNear.has(to)) { ctxFor(to); loadSceneEnemyArt(ZONES[to].slimes || []); } }, ctxs.has(to) ? 0 : 150 + 300 * nbi++);
+      keepZones.add(p.to); if (!nbQueue.includes(p.to)) nbQueue.push(p.to);
     }
+    nbQueue.sort((a, b) => ctxs.has(b) - ctxs.has(a)); clearTimeout(nbTimer); nbTimer = setTimeout(nbPump, ctxs.has(nbQueue[0]) ? 0 : 150);
     ctxNear = keepZones;
     const held = new Set([...keepZones, ...ctxRecent]);
     for (const [k, cc] of [...ctxs]) {
@@ -1215,7 +1221,7 @@
     if (!onto && window.Floors?.has(zdef)) {      // halls, vaults, islands: laid with real material (floors.js)
       const hub = zdef.city || (zone > 0 ? WORLD_MAP.zones[zone - 1] : WORLD_MAP).city, yards = [hub, ...(zdef.camps || [])].filter(Boolean), theirs = i => map.nbFloor?.[i] && (zdef.theme === 'deep' || zdef.theme === 'nacre' || ctxs.has(map.nbFloor[i] - 1));
       const open = (x, y) => { const i = y * MAP + x; return !theirs(i) && (vault ? !!map.dirt[i] : sky || moonwell || map.floor && zdef.theme !== 'deep' && zdef.theme !== 'nacre' ? !!map.floor[i] : true); };
-      Floors.paint(g, { G, CH, MAP, map, zdef, open, arenas, objects, flat: (x, y) => { const i = y * MAP + x; return flat(x, y, i, map.tone[i], map.dirt[i], 0); }, town: (x, y) => yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1), paved: (x, y) => !!map.dirt[y * MAP + x] && sky || yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1) });
+      Floors.paint(g, { G, CH, MAP, map, zdef, open, arenas, objects, flat: (x, y) => { const i = y * MAP + x; return flat(x, y, i, map.tone[i], map.dirt[i], 0); }, town: (x, y) => yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1), paved: (x, y) => zdef.theme === 'nacre' ? !!map.dirt[y * MAP + x] : !!map.dirt[y * MAP + x] && sky || yards.some(h => x + .5 >= h.x0 && x + .5 <= h.x1 && y + .5 >= h.y0 && y + .5 <= h.y1) });
       if (zdef.theme === 'chained_forge') for (let y = G.y0; y < Math.min(MAP, G.y0 + CH); y++) for (let x = G.x0; x < Math.min(MAP, G.x0 + CH); x++) if (open(x, y)) ChainedForgeArt.detail(g, (x - y) * TW / 2 - G.ox, (x + y) * TH / 2 - G.oy, x, y, TW, TH, zdef);
       return { c, G, standIn: null };
     }
@@ -5294,9 +5300,19 @@
       else if (!set[o.kind]) { City.drawObject(g, o, sx, sy, 1); City.animateObject(g, o, sx, sy, t); }
     }
   }
+  // The solid figures of whoever lives near by are fetched before they come into view, nearest first and two at a time: nobody should be met as a name without a body.
+  // (Drawing on the processor, every figure built is a stop of its own: only what is all but in view, one at a time.)
+  let fetchAt = 0; const AHEAD = 44, aheadOf = new WeakMap();
+  function fetchAhead() {
+    const F = window.Figures3D, now = performance.now(), slow = !!window.Water?.software; if (!F?.on || now - fetchAt < (slow ? 2500 : 500) || arrival) return; fetchAt = now;
+    let kinds = aheadOf.get(zdef); if (!kinds) { kinds = new Map(); for (const s of zdef.slimes || []) { if (s.kind === 'gmi_dummy') continue; let l = kinds.get(s.kind); if (!l) kinds.set(s.kind, l = []); l.push(s.x, s.y); } aheadOf.set(zdef, kinds); }
+    const near = []; for (const [kind, l] of kinds) { let d = 1e9; for (let i = 0; i < l.length; i += 2) { const q = Math.hypot(l[i] - hero.x, l[i + 1] - hero.y); if (q < d) d = q; } if (d < (slow ? 16 : AHEAD)) near.push([d, kind]); }
+    near.sort((a, b) => a[0] - b[0]); let busy = 0; for (const [, kind] of near) if (F.coming(kind, ART_FROM.get(kind) || kind) && ++busy >= (slow ? 1 : 2)) return;
+    const who = (zdef.npcs || []).filter(n => Math.hypot(n.x - hero.x, n.y - hero.y) < (slow ? 12 : 32)).sort((a, b) => Math.hypot(a.x - hero.x, a.y - hero.y) - Math.hypot(b.x - hero.x, b.y - hero.y)); for (const n of who) if (window.NpcArt?.fetchModel?.(n) === false) return;
+  }
   function draw(t) {
     Figures.tick();
-    window.Figures3D?.frame?.();
+    window.Figures3D?.frame?.(); fetchAhead();
     if (arrival && !arrival.done && !settle()) { arrival.shown = true; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = backdrop(); ctx.fillRect(0, 0, cv.width, cv.height); return; }
     const k = dpr * zoom;
     if (window.Cutscene?.covers) { ctx.setTransform(k, 0, 0, k, 0, 0); const [x, y] = w2s(hero.x, hero.y); window.Cutscene.draw(ctx, VW, VH, t, paintHeroBody, x, y, hero, reducedMotion()); return; }      // a scene hides the whole world: nothing under it is worth drawing
@@ -5969,7 +5985,7 @@
   function miniPump() {
     miniTimer = 0; if (arrival && !arrival.done || waiting && inSteps() || window.Water?.software && lively() && (miniHeld ||= performance.now()) > performance.now() - 15000) { miniTimer = setTimeout(miniPump, 250); return; } miniHeld = 0;      // what the hero stands in comes first
     const z = miniQueue.shift();
-    if (z !== undefined && !miniCache.has(z) && worldZone(z) && worldZone(zone)) { const c = miniCtx(z); miniCache.set(z, miniRenderOf(c)); if (ctxs.get(z) !== c) Landscape.gone(...Object.values(c.map).filter(a => ArrayBuffer.isView(a))); trimMini(); }
+    if (z !== undefined && !miniCache.has(z) && worldZone(z) && worldZone(zone)) { const c = ctxNear.has(z) ? ctxFor(z) : miniCtx(z); miniCache.set(z, miniRenderOf(c)); if (ctxs.get(z) !== c) Landscape.gone(...Object.values(c.map).filter(a => ArrayBuffer.isView(a))); trimMini(); }
     if (miniQueue.length) miniTimer = setTimeout(miniPump, 250);   // a build is a hitch of its own: leave real frames between two of them
   }
   function buildMini() {
@@ -6181,7 +6197,7 @@
     if (!document.hidden && (!window.Prefs?.lowGraphics || now - lastPaint >= 1000 / 30 - .5)) {
       // While the ground is being filled in, such a machine paints ground and shows the result now and then: drawing the same view over and over took more time than the painting.
       if (waiting && slowFrame && inSteps() && !lively() && (!arrival || arrival.done) && now - lastPaint < 700 && Math.hypot(hero.x - paintedAt[0], hero.y - paintedAt[1]) < .05) { paintAhead(); return breathe(); }
-      slowFrame = elapsed > .12 && !!window.Water?.software; paintedAt = [hero.x, hero.y]; lastPaint = now; draw(now / 1000); veil(); if (!arrival || arrival.done) paintAhead(); else aheadAt = [hero.x, hero.y]; countFrame(now); if (slowFrame && (waiting || arrival && !arrival.done) && !lively()) breathe();
+      slowFrame = elapsed > .12 && !!window.Water?.software; paintedAt = [hero.x, hero.y]; lastPaint = now; draw(now / 1000); veil(); if (!arrival || arrival.done) paintAhead(); else aheadAt = [hero.x, hero.y]; countFrame(now); if (slowFrame && (elapsed > .3 || (waiting || arrival && !arrival.done) && !lively())) breathe();
     }
   }
   // Frames laid end to end leave the browser no time for what the server sends, and the game falls further and further behind: a short gap after each slow one.
