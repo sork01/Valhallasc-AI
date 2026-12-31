@@ -105,9 +105,9 @@
   function ask(o, S, job) {
     const s = slots.get(o.who); if (!s) { slots.set(o.who, { cell: null, job, S, asked: beat, at: -1e9, o }); return null; } if (s.asked === beat && s.o.px !== o.px) return undefined; s.job = job; s.want = S; s.o = o; s.asked = beat; return seen(s, o.px);
   }
-  const seen = (s, px) => s.cell && { c: cv, x: s.cell.x, y: W - s.cell.y - s.S, S: s.S, foot: s.S * (1 - s.base / 2), k: px / s.px };
+  const seen = (s, px) => s.cell && { c: cv, x: s.cell.x, y: W - s.cell.y - s.S, S: s.S, foot: s.S * (1 - s.base / 2), k: px / s.px * s.over, ox: s.cx * px };
   const still = (who, px) => { const s = live && !direct && slots.get(who); if (!s || !s.cell || s.px !== px || performance.now() - s.at > 62) return null; s.asked = beat; s.job = null; return seen(s, px); };      // standing about: some fourteen pictures a second will do
-  function put(s) { const S = s.want ?? s.S; if (s.cell && s.cell.n !== Math.ceil((S + 2) / CELL) * CELL) { s.cell.free(); s.cell = null; } if (!s.cell) { const at = room(S); if (!at) { s.job = null; return; } s.cell = at; } s.S = S; s.px = s.o.px; s.base = s.o.base ?? .30; s.again = s.job ||= s.again; s.job(s.cell); s.at = performance.now() + (s.o.calm ? Math.random() * 20 : 0); s.job = null; }
+  function put(s) { const S = s.want ?? s.S; if (s.cell && s.cell.n !== Math.ceil((S + 2) / CELL) * CELL) { s.cell.free(); s.cell = null; } if (!s.cell) { const at = room(S); if (!at) { s.job = null; return; } s.cell = at; } s.S = S; s.px = s.o.px; s.over = max(1, s.px * (s.o.reach ?? 1.55) * 2 / S); s.base = s.o.base ?? .30; s.cx = s.o.cx || 0; s.again = s.job ||= s.again; s.job(s.cell); s.at = performance.now() + (s.o.calm ? Math.random() * 20 : 0); s.job = null; }
   function frame() {
     if (!on || !gl) return; const now = performance.now(), dt = now - last; if (dt < 900) pace += (dt - pace) * .12; last = now; beat++; live = true; queueMicrotask(() => { live = false; });
     for (const [who, s] of slots) if (beat - s.asked > 90) { s.cell?.free(); slots.delete(who); }
@@ -115,7 +115,7 @@
     for (let i = 0; i < todo.length && i < most; i++) put(todo[i]);
     for (const s of slots.values()) if (!s.cell && s.again) put(s);      // the sheet was laid out anew
   }
-  const lay = (g, r, u, lift = 0) => { const k = r.k * u; const e = 1.5; g.drawImage(r.c, r.x + e, r.y + e, r.S - e * 2, r.S - e * 2, (e - r.S / 2) * k, (e - r.foot) * k - lift, (r.S - e * 2) * k, (r.S - e * 2) * k); };      // e: stay clear of the next figure on the sheet, or a hairline of it comes along      // u: canvas units per device pixel
+  const lay = (g, r, u, lift = 0) => { const k = r.k * u; const e = 1.5; g.drawImage(r.c, r.x + e, r.y + e, r.S - e * 2, r.S - e * 2, (e - r.S / 2) * k + (r.ox || 0) * u, (e - r.foot) * k - lift, (r.S - e * 2) * k, (r.S - e * 2) * k); };      // e: stay clear of the next figure on the sheet, or a hairline of it comes along      // u: canvas units per device pixel
   const alone = fn => { const was = direct; direct = true; try { return fn(); } finally { direct = was; } };      // a portrait: not the figure in the world
   function buffer(S) {      // figures are painted with smooth edges to the side, then moved to the sheet
     const g = gl; if (ms && ms.S >= S) return ms; const n = Math.ceil(max(S, 256) / 128) * 128; if (ms) { for (const b of ms.rb) g.deleteRenderbuffer(b); g.deleteFramebuffer(ms.a); g.deleteFramebuffer(ms.b); }
@@ -124,11 +124,11 @@
   }
   function stage(o, cast, show) {
     const { px = 128, reach = 1.55, base = .30 } = o, S = Math.ceil(min(1100, px * reach * 2)), job = at => render(o, S, at, cast, show);
-    if (o.who && live && !direct) { const r = ask({ ...o, px }, S, job); if (r !== undefined) return r; } const at = room(S); if (!at) return null; job(at); at.free(); return { c: cv, x: at.x, y: W - at.y - S, S, foot: S * (1 - base / 2), k: 1 };
+    if (o.who && live && !direct) { const r = ask({ ...o, px }, S, job); if (r !== undefined) return r; } const at = room(S); if (!at) return null; job(at); at.free(); return { c: cv, x: at.x, y: W - at.y - S, S, foot: S * (1 - base / 2), k: max(1, px * reach * 2 / S), ox: (o.cx || 0) * px };
   }
-  function render({ yaw = 0, px = 128, flash = [1, 1, 1, 0], night = 0, bounce = [.10, .13, .05], reach = 1.55, base = .30, lift = 0, t = 0, glow = [0, 0, 0, 0], shadow = .40, mid = .9, flip = false, line = 1.05, inner = false, tip = null, lamps = [], fire = 2 }, S, at, cast, show) {
-    const g = gl; let root = M.mul(M.move(0, lift, 0), flip ? M.mul([-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], M.rot(0, yaw, 0)) : M.rot(0, yaw, 0)); if (tip) root = M.mul(root, tip); const k = 1 / reach, view = M.mul([k, 0, 0, 0, 0, k, 0, 0, 0, 0, -k * .5, 0, 0, base - 1, 0, 1], cam);      // feet `base` above the bottom edge of the square (in half heights)
-    const f = sunW, r0 = [f[2], 0, -f[0]], rl = hypot(...r0), r = r0.map(v => v / rl), u = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]], q = 1 / max(1.75, reach * 1.13), SV = [r[0] * q, u[0] * q, -f[0] * q * .5, 0, r[1] * q, u[1] * q, -f[1] * q * .5, 0, r[2] * q, u[2] * q, -f[2] * q * .5, 0, 0, -mid * q * u[1], mid * .5 * q * f[1], 1];      // the sun's own view of the figure
+  function render({ yaw = 0, px = 128, flash = [1, 1, 1, 0], night = 0, bounce = [.10, .13, .05], reach = 1.55, base = .30, lift = 0, t = 0, glow = [0, 0, 0, 0], shadow = .40, mid = .9, flip = false, cx = 0, sun = 0, line = 1.05, inner = false, tip = null, lamps = [], fire = 2 }, S, at, cast, show) {
+    const g = gl; let root = M.mul(M.move(0, lift, 0), flip ? M.mul([-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], M.rot(0, yaw, 0)) : M.rot(0, yaw, 0)); if (tip) root = M.mul(root, tip); const k = 1 / reach, view = M.mul([k, 0, 0, 0, 0, k, 0, 0, 0, 0, -k * .5, 0, -cx * k, base - 1, 0, 1], cam);      // feet `base` above the bottom edge of the square (in half heights)
+    const f = sunW, r0 = [f[2], 0, -f[0]], rl = hypot(...r0), r = r0.map(v => v / rl), u = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]], q = 1 / max(1.75, (sun || reach) * 1.13), SV = [r[0] * q, u[0] * q, -f[0] * q * .5, 0, r[1] * q, u[1] * q, -f[1] * q * .5, 0, r[2] * q, u[2] * q, -f[2] * q * .5, 0, 0, -mid * q * u[1], mid * .5 * q * f[1], 1];      // the sun's own view of the figure
     g.enable(g.DEPTH_TEST); g.disable(g.BLEND); g.disable(g.CULL_FACE); g.bindFramebuffer(g.FRAMEBUFFER, shFb); g.viewport(0, 0, SM, SM); g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false); cast(SV, null, root); g.colorMask(true, true, true, true);
     const B = buffer(S); g.bindFramebuffer(g.FRAMEBUFFER, B.a); g.viewport(0, 0, S, S); g.enable(g.SCISSOR_TEST); g.scissor(0, 0, S, S); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.depthFunc(g.LESS);
     if (shadow) { cast(M.mul(view, [1, 0, 0, 0, .40, 0, .30, 0, 0, 0, 1, 0, 0, .002, 0, 1]), [.035 * shadow, .045 * shadow, .07 * shadow, shadow], root); g.clear(g.DEPTH_BUFFER_BIT); }      // thrown the way the trees' shadows fall

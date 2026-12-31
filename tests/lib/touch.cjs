@@ -16,10 +16,12 @@ function requireMemoryLimit() {
   if (!entry) throw Error('Touch tests require a cgroup v2 memory limit. Use scripts/test-touch-bounded.sh.');
   let dir = path.join('/sys/fs/cgroup', entry.slice(3));
   let bounded = false;
+  // 1.5 GiB, unless the run was given more on purpose (BOUNDED_MEMORY_MAX=4096M, for a machine without live services).
+  const allowed = BigInt(/^(\d+)M$/.exec(process.env.BOUNDED_MEMORY_MAX || '')?.[1] || 1536);
   while (dir.startsWith('/sys/fs/cgroup')) {
     try {
       const limit = fs.readFileSync(path.join(dir, 'memory.max'), 'utf8').trim();
-      if (/^\d+$/.test(limit) && BigInt(limit) <= 1536n * 1024n ** 2n) bounded = true;
+      if (/^\d+$/.test(limit) && BigInt(limit) <= allowed * 1024n ** 2n) bounded = true;
     } catch (_) {}
     if (dir === '/sys/fs/cgroup') break;
     dir = path.dirname(dir);

@@ -247,7 +247,7 @@
     return map.country ? out.filter(o => !map.country.lost(o) && !onWall(o)) : out;
   }
   function vaultSeason(R) {
-    const src = [window.Seasonal?.decor(R.to), window.Halloween?.objects(R.to), window.Christmas?.objects(R.to), window.Easter?.objects(R.to), window.Solstice?.objects(R.to), window.Valentines?.objects(R.to)];
+    const src = [window.Seasonal?.decor(R.to), window.Festival?.objects(R.to), window.Halloween?.objects(R.to), window.Christmas?.objects(R.to), window.Easter?.objects(R.to), window.Solstice?.objects(R.to), window.Valentines?.objects(R.to)];
     const key = src.map(a => (a?.length || 0) + ':' + (a?.[0]?.kind || '')).join('|');
     if (R.seasonKey !== key) { R.seasonKey = key; R.season = vaultGhosts(R, src); }
     return R.season;
@@ -5459,7 +5459,7 @@
     const list = [], onScreen = (sx, sy, m) => sx > -m && sx < VW + m && sy > -m * 1.6 && sy < VH + m * 1.6;
     const set = spriteSet(), plants = [], stones = [];
     const L = landView(); if (L) { const S = Landscape.shore(L.map, L.MAP, L.objects, L.def.dock), [ax, ay] = L.shift; if (S.ponds) { const W = Landscape.waterside(S, L.def.fishingSpots); for (const r of W.reeds) { const [sx, sy] = w2s(r.x - ax, r.y - ay); if (onScreen(sx, sy, 60)) list.push({ d: r.x - ax + r.y - ay, o: r, sx, sy, grown: ['reeds'] }); } for (const r of W.stones) { const [sx, sy] = w2s(r.x - ax, r.y - ay); if (onScreen(sx, sy, 40)) list.push({ d: r.x - ax + r.y - ay, o: r, sx, sy, grown: ['shorestone', Landscape.land(L.def.theme)] }); } } }
-    for (const source of [objects,window.Seasonal?.decor(zone)||[],window.Halloween?.objects(zone)||[],window.Christmas?.objects(zone)||[],window.Easter?.objects(zone)||[],window.Solstice?.objects(zone)||[],window.Valentines?.objects(zone)||[]]) for (const o of source) {
+    for (const source of [objects,window.Seasonal?.decor(zone)||[],window.Festival?.objects(zone)||[],window.Halloween?.objects(zone)||[],window.Christmas?.objects(zone)||[],window.Easter?.objects(zone)||[],window.Solstice?.objects(zone)||[],window.Valentines?.objects(zone)||[]]) for (const o of source) {
       if (o.kind === 'ew_lava' || o.kind === 'lava' || o.kind === 'water' || o.kind === 'post' || o.kind === 'void') continue;
       if (City.art[o.kind]?.ground) continue;
       if (ownHidden(o)) continue;
@@ -5591,7 +5591,7 @@
     const nightFocus = { hero: [hsx, hsy], target: hero.target && !hero.target.dead ? w2s(hero.target.x, hero.target.y) : null };
     const across = map.ghosts?.length ? (map.ghostLights?.of === map.ghosts && map.ghostLights.n === map.ghosts.length ? map.ghostLights : (map.ghostLights = Object.assign(map.ghosts.filter(burns), { of: map.ghosts, n: map.ghosts.length }))) : null;      // lamps beyond the border shine too
     const own = map.vlights?.length ? nightLights.filter(o => !ownHidden(o)).concat(map.vlights) : nightLights;
-    const bossLamps = window.Figures3D?.on && window.Bosses3D?.lights() || []; window.DayNight?.draw(g, VW, VH, bossLamps.concat(across?.length ? own.concat(across) : own), w2s, nightFocus, wardBands().concat(enchantFields.filter(f => f.radius > 1).map(f => { const [x, y] = w2s(f.x, f.y); return { x, y, rx: f.radius * TW / Math.SQRT2, ry: f.radius * TH / Math.SQRT2, f: 1, c: f.enchant === 'heartwood_grove' ? [120, 214, 110] : f.enchant === 'moonstep' ? [168, 146, 240] : [120, 178, 255] }; }).filter(b => b.x > -b.rx && b.x < VW + b.rx && b.y > -b.ry && b.y < VH + b.ry)));
+    const bossLamps = window.Figures3D?.on && window.Bosses3D?.lights() || []; window.DayNight?.draw(g, VW, VH, bossLamps.concat(across?.length ? own.concat(across) : own, window.Seasonal?.lights(zone) || []), w2s, nightFocus, wardBands().concat(enchantFields.filter(f => f.radius > 1).map(f => { const [x, y] = w2s(f.x, f.y); return { x, y, rx: f.radius * TW / Math.SQRT2, ry: f.radius * TH / Math.SQRT2, f: 1, c: f.enchant === 'heartwood_grove' ? [120, 214, 110] : f.enchant === 'moonstep' ? [168, 146, 240] : [120, 178, 255] }; }).filter(b => b.x > -b.rx && b.x < VW + b.rx && b.y > -b.ry && b.y < VH + b.ry)));
     { const n = (window.DayNight?.nightMix || 0) * (window.DayNight?.outdoorBlend ?? 1); if (n > .05) window.EmberwakeArt?.nightShine(g, VW, VH, zdef, ...camS(), n); }
     window.Wilds?.night(g);
     spreadNames(g, plates);

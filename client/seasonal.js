@@ -76,7 +76,14 @@
   // Lamps and candles that glow at night. The public set is unchanged; the island adds every season's lamps (all year, so all lit).
   const GLOW=new Set(['festivalPumpkins','festivalLantern','festivalCandles','christmasTree','christmasGrandTree','christmasLantern','christmasCandles','christmasLights','easterLantern','easterCandles','easterLights','easterEgg','easterGrandEgg','solsticeLantern']);
   const ISLAND_GLOW=new Set([...GLOW,'valentineLantern','valentineCandles','solsticeLights','valentineLights','newyearLantern','newyearLights','newyearClock']);
+  // Where each of them burns, for the night (daynight.js): sideways and up from its foot, colour, how far it reaches.
+  const WARM=[255,190,104],candles=[[0,-70,...WARM,.72]],string=(r,g,b)=>[[-38,-108,r,g,b,.55],[38,-108,r,g,b,.55]];
+  const BURNS={festivalPumpkins:[[-2,-32,255,146,44,.62]],festivalLantern:[[35,-112,255,158,62,.85]],festivalCandles:candles,christmasCandles:candles,easterCandles:candles,valentineCandles:candles,
+    christmasTree:[[0,-62,255,206,120,.95],[0,-165,255,222,140,.72]],christmasGrandTree:[[0,-80,255,206,120,1.5],[0,-220,255,222,140,1.2]],christmasLights:string(255,214,170),easterLights:string(255,226,190),solsticeLights:string(255,222,130),valentineLights:string(255,170,180),newyearLights:string(214,220,255),
+    christmasLantern:[[35,-112,...WARM,.85]],easterLantern:[[35,-118,255,208,132,.85]],solsticeLantern:[[35,-120,255,214,92,.95]],valentineLantern:[[35,-118,255,146,170,.85]],newyearLantern:[[35,-122,156,214,255,.85]],
+    valentineHeart:[[0,-150,255,112,140,.6]],valentineGrandHeart:[[0,-150,255,112,140,1.2]],newyearClock:[[-22,-180,255,228,170,.7]]};let burning=[],burnsFor=null;
   window.Seasonal={
+    lights(zone){const L=this.decor(zone),F=window.Festival?.objects(zone)||[],id=zone+key+L.length+F.length;if(id!==burnsFor){burnsFor=id;burning=[...L,...F].flatMap(o=>(BURNS[o.kind]||[]).map(([x,y,r,g,b,far])=>({kind:'festive',x:o.x,y:o.y,at:[x,y,r,g,b],far,body:.9})));}return burning;},
     update(next,nextClaims){const signature=JSON.stringify([next||[],nextClaims||{}]);if(signature===key)return;
       key=signature;events=next||[];claims=nextClaims||{};window.Quests?.seasonChanged();window.WorldMap?.seasonChanged();return true;},
     get active(){return events.length>0;},
@@ -106,6 +113,6 @@
       g.restore();
     },
     glow(g,zone,w2s){const own=zone===island&&island>0;if(!this.active&&!own)return;g.save();g.globalCompositeOperation='screen';
-      for(const o of this.decor(zone)){if(!(own?ISLAND_GLOW:GLOW).has(o.kind))continue;const [x,y]=w2s(o.x,o.y,o.kind==='festivalLantern'?88:20);g.globalAlpha=.30;g.drawImage(Craft.puff([255,191,108]),x-64,y-36,128,72);}g.restore();}
+      for(const o of this.decor(zone)){if(!(own?ISLAND_GLOW:GLOW).has(o.kind)||BURNS[o.kind]&&!window.Prefs?.lowGraphics)continue;const [x,y]=w2s(o.x,o.y,o.kind==='festivalLantern'?88:20);g.globalAlpha=.30;g.drawImage(Craft.puff([255,191,108]),x-64,y-36,128,72);}g.restore();}
   };
 })();

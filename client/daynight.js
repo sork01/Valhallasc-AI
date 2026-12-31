@@ -99,10 +99,10 @@
         const [bx, by] = project(light.x, light.y);
         const lx = bx + ax, ly = by + ay;
         const greatBeacon = light.kind === 'beacon' && light.great;
-        const cutRadius = greatBeacon ? 320 : 120;
-        const glowRadius = greatBeacon ? 240 : 64;
+        const far = light.far || 1, cutRadius = greatBeacon ? 320 : 120 * far;
+        const glowRadius = greatBeacon ? 240 : 64 * far;
         if (lx > -cutRadius - 20 && lx < width + cutRadius + 20 && ly > -cutRadius - 20 && ly < height + cutRadius + 20) {
-          visibleLights.push({ hue: r === undefined ? null : [r, gr, bl], x: lx, y: ly, cutRadius, glowRadius, gx: bx, gy: by, pool: greatBeacon ? 380 : light.kind?.includes('campfire') ? 210 : 170, under: ay < -40 ? .74 : 1, body: light.at ? .34 : 1 });
+          visibleLights.push({ hue: r === undefined ? null : [r, gr, bl], x: lx, y: ly, cutRadius, glowRadius, gx: bx, gy: by, pool: greatBeacon ? 380 : light.kind?.includes('campfire') ? 210 : 170 * far, under: ay < -40 ? .74 : 1, body: light.body ?? (light.at ? .34 : 1) });
           if (visibleLights.length >= 32) break;
         }
       }
@@ -146,7 +146,7 @@
         };
         const lightCut = .92 * Math.min(1, n * 1.15);
         const open = (x, y, rx, ry, a) => { v.globalAlpha = a; v.drawImage(hole(), (x - rx) * .5, (y - ry) * .5, rx, ry); };
-        for (const { x, y, cutRadius, gx, gy, pool, under, body } of visibleLights) { open(x, y, cutRadius, cutRadius, lightCut * (body < 1 ? .72 : 1)); open(gx, gy, pool, pool * .5, lightCut * .8 * under); }      // round the flame, and the pool it throws on the ground, weaker under a raised fire: its own bowl or post is in the way
+        for (const { x, y, cutRadius, gx, gy, pool, under, body } of visibleLights) { open(x, y, cutRadius, cutRadius, lightCut * (body < .5 ? .72 : 1)); open(gx, gy, pool, pool * .5, lightCut * .8 * under); }      // round the flame, and the pool it throws on the ground, weaker under a raised fire: its own bowl or post is in the way
         for (const h of homes) { open(h.x, h.y, 64, 64, lightCut * .9 * h.k); open(h.gx, h.gy, 92, 46, lightCut * .7 * h.k); }
         v.globalAlpha = 1; for (const b of bands) { v.save(); v.scale(.5, .5); along(v, b, hole(), lightCut * (b.c ? .22 : .42), 92); v.restore(); }
         if (focus?.hero) cut(focus.hero[0], focus.hero[1] - 34, 195, .36);
