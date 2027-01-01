@@ -53,7 +53,7 @@ window.MapInk = (() => {
     const st = styleOf(kind), disc = (a, b, q, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(a, b, q, 0, 6.283); g.fill(); };
     if (w) {
       const a = x - w / 2, b = y - d / 2; g.fillStyle = 'rgba(16,12,20,.34)'; g.fillRect(a + r * .5, b + r * .5, w, d);
-      if (st === 'house') { const wide = w >= d; g.fillStyle = tone(colour, -.22); g.fillRect(a, b, w, d); g.fillStyle = tone(colour, .16); wide ? g.fillRect(a, b, w, d / 2) : g.fillRect(a, b, w / 2, d); g.strokeStyle = tone(colour, -.55); g.lineWidth = Math.max(.6, r * .16); g.strokeRect(a, b, w, d); g.beginPath(); wide ? (g.moveTo(a, y), g.lineTo(a + w, y)) : (g.moveTo(x, b), g.lineTo(x, b + d)); g.stroke(); }
+      if (st === 'house') { const wide = w >= d, v = rgb(colour), m = (v[0] + v[1] + v[2]) / 3; colour = `rgb(${v.map(e => Math.max(0, Math.min(255, Math.round(m + (e - m) * 1.35))))})`; g.fillStyle = tone(colour, -.10); g.fillRect(a, b, w, d); g.fillStyle = tone(colour, .05); wide ? g.fillRect(a, b, w, d / 2) : g.fillRect(a, b, w / 2, d); g.strokeStyle = tone(colour, -.5); g.lineWidth = Math.max(.45, r * .14); g.strokeRect(a, b, w, d); g.strokeStyle = tone(colour, -.3); g.beginPath(); wide ? (g.moveTo(a, y), g.lineTo(a + w, y)) : (g.moveTo(x, b), g.lineTo(x, b + d)); g.stroke(); }
       else { g.fillStyle = tone(colour, -.10); g.fillRect(a, b, w, d); g.fillStyle = tone(colour, .22); const e = Math.max(.6, Math.min(w, d) * .3); w >= d ? g.fillRect(a, b, w, e) : g.fillRect(a, b, e, d); }
       return;
     }

@@ -37,6 +37,8 @@ const context = vm.createContext({
   Money:{html:amount => String(amount)},
 });
 context.window = context;
+// The picture itself comes from loot.js in the game; here it only has to be asked for at the right place and size.
+context.Loot = {stand:(g,sheet,art,id,x,y,S) => { assert(art.at[id],id); g.drawImage(sheet,x-S/2,y-S,S,S); return true; }};
 for (const file of ['sv-data.js','locale.js','world.js','items.js','blacksmithing-data.js','blacksmithing-art.js'])
   vm.runInContext(read(file),context,{filename:file});
 const items = new Map(context.WORLD_ITEMS.map(item => [item.id,item]));

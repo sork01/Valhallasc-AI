@@ -8,17 +8,23 @@
   const sheet = name => { let i = sheets.get(name); if (!i) { i = new Image(); i.src = name; sheets.set(name, i); } return i.complete && i.naturalWidth ? i : null; };
   // Where an item's picture is: { url, x, y (its cell on a page of ten across), rows, tint }, or null when it has none. The pages in assets/icons are
   // painted by scripts/bake_icons.cjs from the pixel sheets and from the 3D gear; a sheet's cell n is on page n / 100.
-  const ART = '03c4a1afd9';
+  const ART = 'c13ecc1d9e';
   const page = (name, art, c) => { const n = c[1] * art.cols + c[0], p = Math.floor(n / 100), k = n % 100; return { url: `assets/icons/${name}-${p}.webp?v=${ART}`, x: k % 10, y: Math.floor(k / 10), rows: Math.ceil(Math.min(100, art.cols * art.rows - p * 100) / 10) }; };
+  const CLASSES = ['warrior', 'mage', 'priest', 'hunter', 'assassin'], SLOT = { headgear: 'head', armor: 'armor', gloves: 'gloves', shoulders: 'shoulders', weapon: 'weapon', pants: 'pants', necklace: 'necklace', accessory: 'accessory', cloak: 'cloak' }, shared = new Set(['pants', 'necklace', 'accessory', 'cloak']);
+  // gear of a level, a cloak of a level, a smithing piece: painted from its own model; `over` is the part that takes the item's colour
+  function made(item) {
+    const G = window.GEAR_ICONS, s = G && item.rarity !== 'hierloom' && window.Folk3D?.ownArt && SLOT[item.kind]; if (!s) return null; const n = `${shared.has(s) ? 'any' : item.class}_${s}_${Folk3D.ownArt(s, item.variant, item.art || item.variant)}`, c = G.at[n]; if (!c) return null;
+    const p = page('gear', G, c), h = G.hue[n], t = h === undefined ? null : item.tint; return t && (((t.hue - h) % 360 || t.saturate !== 1 || t.brightness !== 1)) ? { ...p, over: { ...page('geardye', G, c), tint: { hue: Math.round((t.hue - h + 720) % 360), saturate: t.saturate, brightness: t.brightness } } } : p;
+  }
   function place(item) {
-    const o = /^orange_(\d\d)$/.exec(item.id); if (o && +o[1] >= 1 && +o[1] <= 50) return page('orange', { cols: 10, rows: 5 }, [(o[1] - 1) % 10, Math.floor((o[1] - 1) / 10)]);
+    const o = /^orange_(\d\d)$/.exec(item.id); if (o && +o[1] >= 1 && +o[1] <= 50) return page('orange', { cols: 10, rows: 25 }, [(o[1] - 1) % 10, Math.floor((o[1] - 1) / 10) + 5 * Math.max(0, CLASSES.indexOf(window.Field?.hero?.look?.class))]);      // as your own class wears it
     for (const [art, name] of [[window.ALCHEMY_ART, 'alchemy'], [window.BLACKSMITHING_ART, 'blacksmithing'], [window.FISHING_ICONS, 'fishing-icons']]) if (art?.at[item.id]) return page(name, art, art.at[item.id]);
-    const small = window.SMALL_ICONS?.at[item.id]; if (small) return page('small', SMALL_ICONS, small);
+    const own = made(item); if (own) return own; const small = window.SMALL_ICONS?.at[item.id]; if (small) return page('small', SMALL_ICONS, small);
     const at = item.rarity === 'hierloom' ? null : window.ITEM_ICONS?.at; if (!at) return null; let c = at[item.id];
     if (!c && item.art) { const base = WORLD_ITEMS.find(o => o.kind === item.kind && o.class === item.class && o.variant === item.art); c = base && at[base.id]; }      // a recoloured piece shows its base piece through the colour filter the worn art gets
     return c ? { ...page('items', ITEM_ICONS, c), tint: item.tint } : null;
   }
-  const cut = p => { if (!p) return null; const s = sheet(p.url); if (!s) return false; const w = s.naturalWidth / 10, h = s.naturalHeight / p.rows; return [s, p.x * w, p.y * h, w, h, p.tint]; };
+  const cut = p => { if (!p) return null; const s = sheet(p.url); if (!s) return false; const w = s.naturalWidth / 10, h = s.naturalHeight / p.rows; return [s, p.x * w, p.y * h, w, h, p.tint, p.over && cut(p.over)]; };
   const icon = item => cut(place(item));
   // a cell of a craft sheet drawn straight into the world (an ore vein, a tuft of herbs), S wide with its foot at (x, y); false while it loads
   function stand(g, name, art, id, x, y, S) { const c = art?.at[id] && cut(page(name, art, art.at[id])); if (!c) return false; const q = g.imageSmoothingQuality; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(c[0], c[1], c[2], c[3], c[4], x - S / 2, y - S * .97, S, S); g.imageSmoothingQuality = q; return true; }
@@ -91,7 +97,7 @@
     if (item.kind === 'bag') { put(g, satchel(bag, item.bagSlots)); g.restore(); return; }
     const jelly = GEL[item.id] || GEL[item.questMaterial] || GEL[item.family]; const at = jelly ? null : icon(item);
     if (jelly) put(g, gel(jelly));
-    else if (at) { const [s, x, y, w, h, tint] = at, S = 34; g.rotate(Math.sin(seed * 9) * .16); if (tint) g.filter = `hue-rotate(${tint.hue}deg) saturate(${tint.saturate}) brightness(${tint.brightness})`; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(s, x, y, w, h, -S / 2, -S + 8, S, S); g.filter = 'none'; }
+    else if (at) { const [s, x, y, w, h, tint, over] = at, S = 34; g.rotate(Math.sin(seed * 9) * .16); if (tint) g.filter = `hue-rotate(${tint.hue}deg) saturate(${tint.saturate}) brightness(${tint.brightness})`; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(s, x, y, w, h, -S / 2, -S + 8, S, S); if (over) { const o = over[5]; g.filter = `hue-rotate(${o.hue}deg) saturate(${o.saturate}) brightness(${o.brightness})`; g.drawImage(...over.slice(0, 5), -S / 2, -S + 8, S, S); } g.filter = 'none'; }
     else if (at === null && /potion|elixir|flask/.test(item.kind + item.id)) put(g, flask(POTION[item.id] || (/mana/.test(item.id) ? '#4f86f0' : /health|heal/.test(item.id) ? '#e0476b' : '#58b77a')));
     else if (at === null && /recipe|scroll/.test(item.kind)) put(g, scroll(d.col?.length === 7 ? d.col : '#8d6cc4'));
     else if (at === null) put(g, pouch(d.col && d.col[0] === '#' && d.col.length === 7 ? d.col : '#c9b48c'));

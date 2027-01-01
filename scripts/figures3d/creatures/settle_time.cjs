@@ -1,0 +1,4 @@
+// node settle_time.cjs kinds : how long the first death of a kind takes to work out (ms), and the second
+const fs=require('fs'),{chromium}=require(process.env.HOME+'/dev/valhalla-dev/tests/lib/playwright.cjs'),C=process.env.HOME+'/dev/valhalla-dev/client/';
+(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.setContent('<body></body>');await p.addScriptTag({path:C+'figures3d.js'});await p.addScriptTag({path:'creatures3d.js'});
+for(const n of process.argv[2].split(',')){const r=await p.evaluate(async([n,k])=>{const b=Uint8Array.from(atob(k),c=>c.charCodeAt(0)).buffer;Creatures3D.add(n,await Creatures3D.unpack(b));const m=Creatures3D.bodies.get(n),t=performance.now();Creatures3D.pose(m,'die',.5,1,{sd:1});const a=performance.now();Creatures3D.pose(m,'die',.6,1,{sd:1});return [m.B.length,+(a-t).toFixed(1),+(performance.now()-a).toFixed(2)];},[n,fs.readFileSync('out/'+n+'.bin').toString('base64')]);console.log(n,r.join(' '));}await b.close();})();

@@ -235,7 +235,7 @@
     if (!art) return;
     const flower = data.flowers[patch.flower];
     g.save();
-    g.globalAlpha = .4; g.drawImage(Craft.puff([18, 14, 22]), x - 20, y - 8, 48, 16); g.globalAlpha = 1;
+    if (window.Craft) { g.globalAlpha = .4; g.drawImage(Craft.puff([18, 14, 22]), x - 20, y - 8, 48, 16); g.globalAlpha = 1; }
     Loot.stand(g, 'alchemy', art, 'patch_' + flower.item, x, y + 3, 46);
     if (active?.id === patch.id) {
       const fraction = Math.min(1, (performance.now() - active.start) / active.duration);

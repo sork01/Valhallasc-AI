@@ -98,7 +98,8 @@
     moonspore: { kinds: [0], own: true, setts: ['#6f8683', '#7a918c', '#678079', '#88a098', '#728a84', '#5e7672', '#7f968e'], joint: '#34494a', moss: 'rgba(150,226,170,.42)' },
   };
   function land(theme, look) {      // look(class, tone, dirt): the zone's own flat colour
-    const L = LANDS[theme]; if (!L || L.tones || !look) return L; L.tones = {}; for (let k = 0; k < 10; k++) L.tones[k] = [parse(look(k, 0, 0)), parse(look(k, 1, 0))]; L.path = [parse(look(0, 0, 1)), parse(look(0, 1, 1))]; Object.assign(L.tones, L.scorch); if (L.bog) for (const T of Object.values(L.tones)) for (const c of T) if (c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .80, .62); c[1] = g * .93; c[2] = lerp(c[2], g * .42, .62); }      // (a bog's green is never emerald)
+    const L = LANDS[theme]; if (!L || L.tones || !look) return L; L.tones = {}; for (let k = 0; k < 10; k++) L.tones[k] = [parse(look(k, 0, 0)), parse(look(k, 1, 0))]; L.path = [parse(look(0, 0, 1)), parse(look(0, 1, 1))]; Object.assign(L.tones, L.scorch); if (L.bog) for (const T of Object.values(L.tones)) for (const c of T) if (c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .74, .66); c[1] = g * .98; c[2] = lerp(c[2], g * .42, .62); } else if (c[0] > c[1]) { c[0] *= .90; c[1] *= .99; c[2] *= .93; }      // (wet peat leans to olive; a bog's green is never emerald)
+    if (L.bog) for (const c of L.path) { c[0] *= .88; c[1] *= .97; c[2] *= .92; }      // wet peat, not dry earth
     for (const T of [...Object.values(L.tones), L.path]) for (const c of T) {
       if (L.natural && c[2] > c[0] * 1.25 && c[1] > c[0] * 1.25) { const g = c[1]; c[0] = lerp(c[0], g * .70, .55); c[1] = g * .92; c[2] = lerp(c[2], g * .58, .60); }      // turquoise turf
       if (L.natural && c[1] > c[0] * 1.12 && c[1] > c[2] * 1.06) { const g = c[1]; c[0] = lerp(c[0], g * .76, .66); c[1] = g * .94; c[2] = lerp(c[2], g * .44, .60); }

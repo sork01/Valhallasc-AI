@@ -335,6 +335,8 @@
       return sidecar.version === 1 && sidecar.frames === frames ? sidecar.parts : {};
     } catch (error) { return {}; }
   }
+  // People are shown as 3D figures: their drawings are not needed unless somebody asks for a frame (client/folk3d.js).
+  const solid = () => !!(window.Figures3D?.on && window.Folk3D && window.Figures3D.ok);
   async function loadSource(url, job) {
     const response = await fetch(url);
     if (!response.ok) throw new Error('Character sprite metadata could not be loaded');
@@ -345,7 +347,7 @@
     if (job.slicer.due()) await job.slicer.yield();
     const boundsOf = part => { const text = sidecar[part]; const bytes = text ? bytesOf(text) : null; return bytes && bytes.length === frames * 4 ? bytes : null; };
     const lazy = new Set([...LAZY, ...(meta.lazyParts || [])]);
-    const names = Object.keys(meta.parts).filter(part => !lazy.has(part));
+    const names = solid() ? [] : Object.keys(meta.parts).filter(part => !lazy.has(part));
     // Your own character's next atlas downloads while this one is copied; background loads stay one atlas at a time.
     let next = null;
     try {
@@ -955,6 +957,29 @@
   ]);
   class MageSprite {
     constructor(source, look = {}, background = false) { this.source = source; this.background = background; this.meta = source.meta; this.cache = new Map(); this.set(look); }
+    fetchArt() {
+      this.artLater = false;
+      for (const slot of SLOT_ORDER) {      // a layer still being decoded appears (and the frames are rebuilt) as soon as it arrives
+        const part = slot + '_' + this.equipment[slot];
+        if (this.equipment[slot] !== 'none' && !this.source.parts[part]) this.source.ensure?.(part, this.background).then(() => { if (this.source.parts[part]) this.cache.clear(); });
+      }
+      if (this.raceBody) for (const slot of SLOT_ORDER) {      // death art for what is worn, fetched before it is needed
+        if (this.equipment[slot] === 'none') continue;
+        const part = slot + '_' + this.equipment[slot], key = this.raceFall + '_die/' + part;
+        if (!this.source.parts[key]) this.source.ensureDie?.(this.raceFall, part, this.background).then(() => { if (this.source.parts[key]) this.cache.clear(); });
+      }
+      // `arriving` settles once the drawn body (and for the Gnome its fit) is in: a portrait painted earlier is repainted then.
+      const arriving = [];
+      if (!this.source.parts.body) arriving.push(this.source.ensure('body', this.background).then(() => this.cache.clear()));
+      const moves = this.raceBody, fits = raceArt(this.look.race)?.fit;
+      if (fits && !this.source.fits?.[moves]) arriving.push(this.source.ensureFit?.(moves).then(() => { if (this.source.fits[moves]) this.cache.clear(); }));
+      if (this.raceBody) for (const name of raceParts(this.raceBody)) {
+        const part = this.raceBody + '_' + name;
+        if (this.source.meta.parts[part] && !this.source.parts[part]) arriving.push(this.source.ensure?.(part, this.background).then(() => { if (this.source.parts[part]) this.cache.clear(); }));
+      }
+      this.arriving = arriving.length ? Promise.all(arriving) : null;
+      if (this.equipment.head !== 'none' && this.source.meta.parts.body_hat && !this.source.parts.body_hat) this.source.ensure?.('body_hat', this.background).then(() => { if (this.source.parts.body_hat) this.cache.clear(); });
+    }
     set(look) {
       this.look = { ...look }; this.cache.clear();
       // `worn` holds catalog variants; `equipment` holds the pose-matched atlas drawings.
@@ -971,27 +996,10 @@
           this.tintLut.set(key, { paint, colours: new Map() });
         }
       }
-      for (const slot of SLOT_ORDER) {      // a layer still being decoded appears (and the frames are rebuilt) as soon as it arrives
-        const part = slot + '_' + this.equipment[slot];
-        if (this.equipment[slot] !== 'none' && !this.source.parts[part]) this.source.ensure?.(part, this.background).then(() => { if (this.source.parts[part]) this.cache.clear(); });
-      }
       this.raceBody = raceArt(look.race)?.body;
       this.raceFall = raceArt(look.race)?.fall;
-      if (this.raceBody) for (const slot of SLOT_ORDER) {      // death art for what is worn, fetched before it is needed
-        if (this.equipment[slot] === 'none') continue;
-        const part = slot + '_' + this.equipment[slot], key = this.raceFall + '_die/' + part;
-        if (!this.source.parts[key]) this.source.ensureDie?.(this.raceFall, part, this.background).then(() => { if (this.source.parts[key]) this.cache.clear(); });
-      }
-      // `arriving` settles once the drawn body (and for the Gnome its fit) is in: a portrait painted earlier is repainted then.
-      const arriving = [];
-      const moves = this.raceBody, fits = raceArt(look.race)?.fit;
-      if (fits && !this.source.fits?.[moves]) arriving.push(this.source.ensureFit?.(moves).then(() => { if (this.source.fits[moves]) this.cache.clear(); }));
-      if (this.raceBody) for (const name of raceParts(this.raceBody)) {
-        const part = this.raceBody + '_' + name;
-        if (this.source.meta.parts[part] && !this.source.parts[part]) arriving.push(this.source.ensure?.(part, this.background).then(() => { if (this.source.parts[part]) this.cache.clear(); }));
-      }
-      this.arriving = arriving.length ? Promise.all(arriving) : null;
-      if (this.equipment.head !== 'none' && this.source.meta.parts.body_hat && !this.source.parts.body_hat) this.source.ensure?.('body_hat', this.background).then(() => { if (this.source.parts.body_hat) this.cache.clear(); });
+      // As a 3D figure nobody looks at the drawings of what is worn, some tens of megabytes a person: they are fetched when a frame of them is asked for.
+      this.arriving = null; this.artLater = window.__valhallaTestSprites !== true && solid(); if (!this.artLater) this.fetchArt();
       this.tint = new Map();
       const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
       this.hairColours = new Set((this.meta.ramps.hair || []).map(c => { const v = hex(c); return v[0] * 65536 + v[1] * 256 + v[2]; }));
@@ -1012,6 +1020,8 @@
       }
     }
     frame(clip = 'idle', dir = 0, i = 0, seated = false) {
+      if (this.artLater && (this.noModel || !solid())) this.fetchArt();
+      if (!this.source.parts.body) return this.empty ||= Object.assign(document.createElement('canvas'), { width: this.meta.frame[0], height: this.meta.frame[1], _scale: this.bodyScale });      // on its way: one and the same, for painters keep what they are given
       const C = this.meta.clips[clip]; i = Math.max(0, Math.min(C.n - 1, i)); dir = ((dir % 8) + 8) % 8;
       const tuck = seated && !!RACE_APPEARANCE[this.look.race]?.tucked;
       const key = `${clip}/${dir}/${i}`, stored = tuck ? key + '/seated' : key;
@@ -1113,9 +1123,11 @@
       g.scale(scale, scale);
       // Move the dressed figure as one unit; equipment stays fitted at every step/turn.
       if (dance && !window.Figures3D?.on) { g.translate(dance.x, dance.y); g.rotate(dance.lean); g.scale(1, dance.stretch); }
-      const mark = !h.dead && dungeonMark(this.equipment);
+      const mark = !h.dead && !window.Figures3D?.on && dungeonMark(this.equipment);      // the 3D figures have the set's light on the ground instead
       if (mark) dungeonAura(g, mark, t, dir);
       if (window.Folk3D?.draw(this, g, h, t, scale, dance)) { g.restore(); return; }      // the same person as a 3D figure (Settings > Video > Character style)
+      // Its pieces are on their way: nothing yet. The drawings are fetched when the models are switched off, or when the body itself will not load.
+      if (this.artLater && (this.noModel || !solid())) this.fetchArt(); if (!this.source.parts.body) { g.restore(); return; }
       if (h.mounted && !h.dead && window.MountArt?.ready(h.mount)) {   // seated on the saddle: the rider's idle frame laid into the mount's frame
         const art = window.MountArt, moving = !!h.moving, mclip = art.clipFor(h.mount, moving), M = art.meta(h.mount), MC = M.clips[mclip];
         const mi = moving ? Math.floor(h.walk) % MC.n : Math.floor(t * MC.fps) % MC.n, ri = moving && this.equipment.cloak !== 'none' ? Math.floor(h.walk) % C.idle.n : moving ? 0 : Math.floor(t * C.idle.fps) % C.idle.n;

@@ -37,6 +37,8 @@ const context = vm.createContext({
   Field:{zone:6},
 });
 context.window = context;
+// The picture itself comes from loot.js in the game; here it only has to be asked for at the right place and size.
+context.Loot = {stand:(g,sheet,art,id,x,y,S) => { assert(art.at[id],id); g.drawImage(sheet,x-S/2,y-S,S,S); return true; }};
 for (const name of ['sv-data.js','locale.js','world.js','items.js','alchemy-data.js','alchemy-art.js']) {
   vm.runInContext(read(name),context,{filename:name});
 }

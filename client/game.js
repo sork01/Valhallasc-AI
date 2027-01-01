@@ -1241,7 +1241,7 @@
     const p = $('hud-portrait'), draw = () => { p.style.backgroundImage = `url(${sprite.portrait()})`; }, arriving = sprite.arriving;
     draw();
     // A 3D head can still be on its way: painted over the drawn one as soon as it is in.
-    for (const ms of [250, 700, 1500, 3000, 6000]) setTimeout(() => { if (window.Figures3D?.on && !sprite.modelled && portraitOf === sprite) draw(); }, ms);
+    for (const ms of [250, 700, 1500, 3000, 6000, 12000, 25000]) setTimeout(() => { if (window.Figures3D?.on && !sprite.modelled && portraitOf === sprite) draw(); }, ms);
     arriving?.then(() => { if (sprite.arriving === arriving) draw(); });
   }
   function enterGame() {
@@ -1313,7 +1313,7 @@
   function renderEquipment() {
     const c = save.char, mage = c && currentSprite(c); if (!c || !mage) return;
     mage.set(c);
-    const artKey=JSON.stringify(c),missing=Object.entries(mage.equipment).filter(([slot,art])=>art&&art!=='none'&&!mage.source.parts[slot+'_'+art]).map(([slot,art])=>slot+'_'+art);
+    const artKey=JSON.stringify(c),missing=mage.artLater?[]:Object.entries(mage.equipment).filter(([slot,art])=>art&&art!=='none'&&!mage.source.parts[slot+'_'+art]).map(([slot,art])=>slot+'_'+art);
     if(missing.length&&equipmentArtPending!==artKey){
       equipmentArtPending=artKey;
       Promise.all(missing.map(part=>mage.source.ensure(part))).then(()=>{

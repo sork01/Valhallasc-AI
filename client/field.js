@@ -509,8 +509,10 @@
       while (!job.it.next().done) if (performance.now() > until) return WAIT; jobs.delete(k); job.ch.partial = false; return job.ch;
     } finally { adoptCtx(keep); }
   }
+  // The small map draws a marsh's water blue and its banks as pale sand. As a stand-in for the ground it is laid over with the marsh's own brown-green.
+  const murky = new WeakMap(), murk = (base, z) => { if (!base || !Landscape.of(ZONES[z].theme)?.bog) return base; let c = murky.get(base); if (!c) { c = document.createElement('canvas'); c.width = base.width; c.height = base.height; const q = c.getContext('2d'); q.drawImage(base, 0, 0); q.globalCompositeOperation = 'multiply'; q.fillStyle = '#7c7c58'; q.fillRect(0, 0, c.width, c.height); q.globalCompositeOperation = 'destination-in'; q.drawImage(base, 0, 0); murky.set(base, c); } return c; };
   function standIn(g, c, cx, cy, ox, oy) {
-    const base = miniCache.get(c.z)?.base, w = Math.min(CH, c.MAP - cx * CH), h = Math.min(CH, c.MAP - cy * CH); g.save(); g.transform(TW / 2, TH / 2, -TW / 2, TH / 2, ox, oy);
+    const base = murk(miniCache.get(c.z)?.base, c.z), w = Math.min(CH, c.MAP - cx * CH), h = Math.min(CH, c.MAP - cy * CH); g.save(); g.transform(TW / 2, TH / 2, -TW / 2, TH / 2, ox, oy);
     if (!base) { const [H, S, L] = BORDER_LOOK[ZONES[c.z].theme] || [100, 30, 34], F = c.map.floor; g.fillStyle = `hsl(${H}, ${S}%, ${L}%)`; for (let y = cy * CH; y < cy * CH + h; y++) for (let x = cx * CH; x < cx * CH + w; x++) if (!F || F[y * c.MAP + x]) g.fillRect(x, y, 1.02, 1.02); g.restore(); return; }
     const q = base.width / c.MAP; g.imageSmoothingEnabled = true; g.drawImage(base, cx * CH * q, cy * CH * q, w * q, h * q, cx * CH, cy * CH, w, h); g.restore();
   }
@@ -3802,7 +3804,7 @@
     for (const p of parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vz -= p.g * dt; p.z = Math.max(0, p.z + p.vz * dt * 6); }
     parts = parts.filter(p => p.t < p.life);
     floaters = DamageNumbers.step(floaters, textDt);
-    for (const e of effects) e.t += dt; effects = effects.filter(e => e.t < (e.life ?? (e.kind === 'ring' ? .9 : .32)));
+    const aged = Math.max(dt, Math.min(textDt, .12)); for (const e of effects) e.t += aged; effects = effects.filter(e => e.t < (e.life ?? (e.kind === 'ring' ? .9 : .32)));      // on a slow machine too the bow and its arrows, which fly by the clock, stay together
     if (marker) { marker.t += dt; if (marker.t > 1.2) marker = null; }
     // A teleport or a zone change moves the hero far from the camera: jump there instead of gliding across the map.
     if (Math.hypot(hero.x - cam.x, hero.y - cam.y) > 4) { cam.x = hero.x; cam.y = hero.y; }

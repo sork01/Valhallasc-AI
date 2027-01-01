@@ -235,7 +235,7 @@
 
   const sprite = (g, id, x, y, size) => Loot.stand(g, 'blacksmithing', window.BLACKSMITHING_ART, id, x, y, size);
   function drawVein(g, vein, sx, sy) {
-    g.save(); g.globalAlpha = .5; g.drawImage(Craft.puff([18, 14, 22]), sx - VEIN_SIZE * .44, sy - VEIN_SIZE * .20, VEIN_SIZE * 1.14, VEIN_SIZE * .36); g.restore();
+    if (window.Craft) { g.save(); g.globalAlpha = .5; g.drawImage(Craft.puff([18, 14, 22]), sx - VEIN_SIZE * .44, sy - VEIN_SIZE * .20, VEIN_SIZE * 1.14, VEIN_SIZE * .36); g.restore(); }
     sprite(g, 'vein_' + vein.tier, sx, sy + VEIN_BASE, VEIN_SIZE);
     if (active?.vein === vein.id) {
       const fraction = Math.min(1, Math.max(0, (performance.now() - active.start) / (1000 * active.duration)));

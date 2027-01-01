@@ -48,9 +48,10 @@
   }
   // Fixed hashes keep particle positions stable across frames without allocations or randomness.
   const hash = n => { const v = Math.sin(n * 127.1 + 53.7) * 43758.5453; return v - Math.floor(v); };
-  // Small soft pictures, made once: a drop's trail (bright at the falling end) and a speck.
+  // Small soft pictures, made once.
   const pics = new Map(), pic = (k, w, h, fn) => { let c = pics.get(k); if (!c) { c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'), I = q.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const [r, g, b, a] = fn((x + .5) / w, (y + .5) / h), o = (y * w + x) * 4; I.data[o] = r; I.data[o + 1] = g; I.data[o + 2] = b; I.data[o + 3] = Math.max(0, a) * 255; } q.putImageData(I, 0, 0), window.giveBack?.(I); pics.set(k, c); } return c; };
-  const trail = (L = [206, 228, 250]) => pic('t' + L, 8, 48, (u, v) => { const x = (u - .5) * 2; return [...L, Math.exp(-x * x * 5) * Math.pow(v, 1.7) * (v > .94 ? (1 - v) / .06 : 1)]; });
+  // Many trails in a few strokes: the whole length faint, the falling end brighter and brighter. Segments lie in D as x, y, dx, dy (from the head back to the tail).
+  const D = []; function streaks(g, colour, w, alpha) { g.strokeStyle = colour; g.lineCap = 'butt'; for (const [part, k, m] of [[1, .26, .62], [.58, .36, .8], [.26, .5, 1]]) { g.globalAlpha = alpha * k; g.lineWidth = w * m; g.beginPath(); for (let i = 0; i < D.length; i += 4) { g.moveTo(D[i] + D[i + 2] * part, D[i + 1] + D[i + 3] * part); g.lineTo(D[i], D[i + 1]); } g.stroke(); } D.length = 0; }
   const speck = (L, soft = 1) => pic('s' + L + soft, 24, 24, (u, v) => { const d = Math.hypot(u - .5, v - .5) * 2; return [...L, soft ? Math.pow(Math.max(0, 1 - d), 1.25) : Math.min(1, Math.max(0, (1 - d) * 4))]; });
   const hexRgb = h => { const n = h.length === 4 ? h.slice(1).split('').map(c => c + c) : h.slice(1).match(/../g); return n.map(c => parseInt(c, 16)); };
   const wrap = (v, n) => ((v % n) + n) % n;
@@ -71,21 +72,22 @@
       g.fillStyle = `rgba(17,37,70,${.12*a})`; g.fillRect(0,0,width,height);
       haze([40, 58, 88], 3, .22, 1900, 980, -T * 34, -T * 9);      // the shade of the clouds, crossing the land
       // Three depths. A drop's trail is relative to the camera: walking into the rain makes it pass faster, walking with it slower.
-      const wind = 115, S = trail(), t0 = g.getTransform();
+      const wind = 115;
       for (const [n, sp, len, w, alpha, seed] of low ? [[16, 300, 22, 2, .5, 7]] : [[Math.round(40 + a * 130), 520, 24, 2.2, .62, 7], [Math.round(24 + a * 80), 760, 44, 3, .78, 401], [Math.round(4 + a * 14), 1150, 92, 5.5, .42, 811]]) {
-        g.globalAlpha = alpha * a;
         for (let i = 0; i < n; i++) {
           const speed = sp * (.86 + hash(i * 3 + seed) * .28), x = wrap(hash(i + seed) * width + T * wind * sp / 520 - vx0, width), y = wrap(hash(i + seed + 71) * (height + 90) + T * speed - vy0, height + 90) - 45;
           const vx = wind * sp / 520 - (moving ? view.vx : 0), vy = Math.max(60, speed - (moving ? view.vy : 0)), v = Math.hypot(vx, vy), L = len * Math.min(1.7, v / sp) * (.75 + a * .3);
-          g.setTransform(t0); g.transform(vy / v, -vx / v, vx / v, vy / v, x, y); g.drawImage(S, -w / 2, -L, w, L);
+          D.push(x, y, -vx / v * L, -vy / v * L);
         }
+        streaks(g, 'rgb(206,228,250)', w * .5, alpha * a);
       }
-      g.setTransform(t0);
       // Where drops land: a ring opening on the ground and a few beads thrown up. Each stays where it fell while the camera moves on.
-      const hits = low ? 0 : Math.round(10 + a * 34); g.lineWidth = 1;
+      const hits = low ? 0 : Math.round(10 + a * 34), rings = [[], [], []], beads = [[], []]; g.lineWidth = 1;
       for (let i = 0; i < hits; i++) { const life = .42 + hash(i + 31) * .2, c = T / life + hash(i + 77), k = Math.floor(c), u = c - k, x = wrap(hash(k * 13 + i * 7.7) * width - vx0, width), y = wrap(hash(k * 29 + i * 3.1) * height - vy0, height), r = 1.5 + u * (5 + a * 4);
-        g.globalAlpha = (1 - u) * .7 * a; g.strokeStyle = '#d6e8fb'; g.beginPath(); g.ellipse(x, y, r, r * .48, 0, 0, 6.283); g.stroke();
-        if (u < .6) { const q = u / .6; g.fillStyle = '#eef7ff'; g.globalAlpha = (1 - q) * .75 * a; for (const d of [-1, .25, 1]) { g.beginPath(); g.arc(x + d * q * 6, y - Math.sin(q * 3.14) * (6 - Math.abs(d) * 2), .9, 0, 6.283); g.fill(); } } }
+        rings[Math.floor(u * 3)].push(x, y, r); if (u < .6) { const q = u / .6; for (const d of [-1, .25, 1]) beads[Math.floor(q * 2)].push(x + d * q * 6, y - Math.sin(q * 3.14) * (6 - Math.abs(d) * 2)); } }
+      g.strokeStyle = '#d6e8fb'; g.fillStyle = '#eef7ff';
+      rings.forEach((R, b) => { if (!R.length) return; g.globalAlpha = (1 - (b + .5) / 3) * .7 * a; g.beginPath(); for (let i = 0; i < R.length; i += 3) { g.moveTo(R[i] + R[i + 2], R[i + 1]); g.ellipse(R[i], R[i + 1], R[i + 2], R[i + 2] * .48, 0, 0, 6.283); } g.stroke(); });
+      beads.forEach((B, b) => { if (!B.length) return; g.globalAlpha = (1 - (b + .5) / 2) * .75 * a; g.beginPath(); for (let i = 0; i < B.length; i += 2) g.rect(B[i] - .8, B[i + 1] - .8, 1.6, 1.6); g.fill(); });
       g.globalAlpha = 1;
     } else if (type === 'snow') {
       g.fillStyle = `rgba(202,228,248,${.055*a})`; g.fillRect(0,0,width,height);
@@ -113,7 +115,7 @@
       const palette=sand?colors.dust:(colors[variant]||colors.leaves), rgb=palette.map(hexRgb), flat=variant==='leaves'||variant==='petals';
       if (sand) { haze([214, 172, 108], 3, .44, 1500, 520, -T * 210, -T * 16); haze([236, 200, 140], 4, .30, 820, 300, -T * 330, -T * 24); }
       else haze(['ash', 'dust', 'cloud', 'snow'].includes(variant) ? rgb[0] : [236, 240, 236], 3, variant === 'cloud' ? .26 : .11, 1500, 420, -T * 120, -T * 8);
-      if (sand) { const S = trail([255, 226, 172]), t0 = g.getTransform(), n = low ? 14 : Math.round(30 + a * 110); for (let i = 0; i < n; i++) { const h = hash(i + 91), v = 420 + h * 520, L = 12 + h * 30, x = wrap(hash(i + 19) * (width + 80) + T * v - vx0, width + 80) - 40, y = wrap(hash(i + 633) * height + Math.sin(T * 1.7 + i) * 14 + T * 26 - vy0, height); g.globalAlpha = (.22 + h * .34) * a; g.setTransform(t0); g.transform(.08, -1, 1, .08, x, y); g.drawImage(S, -.9 - h * .5, -L, 1.8 + h, L); } g.setTransform(t0); }
+      if (sand) { const n = low ? 14 : Math.round(30 + a * 110); for (let b = 0; b < 3; b++) { for (let i = b; i < n; i += 3) { const h = (b + hash(i + 91)) / 3, v = 420 + h * 520, L = 12 + h * 30, x = wrap(hash(i + 19) * (width + 80) + T * v - vx0, width + 80) - 40, y = wrap(hash(i + 633) * height + Math.sin(T * 1.7 + i) * 14 + T * 26 - vy0, height); D.push(x, y, -L, -L * .08); } streaks(g, 'rgb(255,226,172)', 1.2 + b * .35, (.26 + b * .10) * a); } }
       else { const n = low ? 12 : Math.round(16 + a * (flat ? 30 : 46));
         for (let i = 0; i < n; i++) { const h = hash(i + 91), near = i % 6 === 0, v = (90 + h * 110) * (near ? 1.5 : 1), gust = Math.sin(T * .6 + i) * 30, x = wrap(hash(i + 19) * (width + 60) + T * v + gust - vx0 * (near ? 1.3 : 1), width + 60) - 30, y = wrap(hash(i + 633) * (height + 40) + Math.sin(T * (1.2 + h) + i) * (16 + h * 18) + T * 16 - vy0 * (near ? 1.3 : 1), height + 40) - 20, s = (flat ? 4.6 + h * 3.4 : 2.4 + h * 3) * (near ? 1.7 : 1);
           g.globalAlpha = (flat ? .95 : .75) * (near ? .8 : 1) * a;
