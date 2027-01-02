@@ -44,22 +44,23 @@
   // ---- joining ------------------------------------------------------------------------------------------------------------------------------------
   // Her build: narrower shoulders and waist, wider hips, slimmer limbs; clothes and armour follow because every corner is moved the same way.
   function her(p, i) { const x = p[i], y = p[i + 1], z = p[i + 2], s = Math.sign(x), a = abs(x); if (y > 1.36) return; const arm = a > .20 ? 1 : 0, sh = clamp((y - 1.02) / .22, 0, 1), waist = Math.exp(-(((y - 1.02) / .10) ** 2)), hip = Math.exp(-(((y - .84) / .10) ** 2)); if (y > .70 && a < .235) p[i] = s * a * (1 - .075 * sh - .115 * waist + .055 * hip); else if (a >= .235 && y > .55) p[i] = s * (a - .0175); if (a < .22 && y > .92) p[i + 2] = z * (1 - .10 * waist) + (z > 0 ? .020 * Math.exp(-(((y - 1.205) / .062) ** 2)) * Math.exp(-(((a - .062) / .060) ** 2)) : 0); }
-  // Fit the shirt and armour together in bind space. Two overlapping lobes
-  // fade to zero slope at their edges, including at the sides of the chest.
+  // Rounded profile shared by the tunic and the armour. Smooth the centre
+  // seam and taper both the displacement and its slope to zero at the rim.
   function fitWarriorChest(p, i, out, o) {
-    const x = p[i], y = p[i + 1] - 1.195, z = p[i + 2];
-    if (z <= 0 || abs(y) >= .14 || abs(x) >= .18) return;
-    const rx = .109, ry = .14, depth = .054;
-    const left = max(0, 1 - ((x + .062) / rx) ** 2 - (y / ry) ** 2);
-    const right = max(0, 1 - ((x - .062) / rx) ** 2 - (y / ry) ** 2);
-    if (!left && !right) return;
+    const x = p[i], y = p[i + 1] - 1.185, z = p[i + 2];
+    const rx = .115, ry = .145, depth = .104, offset = .074;
+    if (z <= 0 || abs(y) >= ry || abs(x) >= offset + rx) return;
+    const ax = hypot(x, .025), u = ax - offset;
+    const t = (u / rx) ** 2 + (y / ry) ** 2;
+    if (t >= 1) return;
     const front = min(1, z / .09), gain = depth * ease(front);
-    const shape = left * left + right * right;
+    const shape = (1 - t) ** 2 * (1 + 1.3 * t);
     p[i + 2] += gain * shape;
 
     // Transform the packed normal by the inverse transpose of the same warp.
-    const dx = -4 * gain * ((x + .062) * left + (x - .062) * right) / (rx * rx);
-    const dy = -4 * gain * y * (left + right) / (ry * ry);
+    const slope = -2 * gain * (1 - t) * (.7 + 3.9 * t);
+    const dx = slope * u * x / (ax * rx * rx);
+    const dy = slope * y / (ry * ry);
     const dz = depth * shape * 6 * front * (1 - front) / .09;
     const nz = (out[o + 10] << 24 >> 24) / (1 + dz);
     const nx = (out[o + 8] << 24 >> 24) - dx * nz, ny = (out[o + 9] << 24 >> 24) - dy * nz;
@@ -121,8 +122,9 @@
     g.save(); g.globalAlpha *= Math.min(1, .25 + n * .09) * (.84 + .16 * sin(t * 1.7)); g.imageSmoothingEnabled = true; g.drawImage(c, -41, -20.5, 82, 41); g.globalCompositeOperation = 'lighter'; g.globalAlpha *= .30; g.drawImage(c, -41, -20.5, 82, 41);      // the colour itself first, then its light: light alone turns orange and pink grey on green grass
     g.restore();
   }
+  const warriorFit = (cls, look) => cls === 'warrior' && look.gender === 'female' && (look.race || 'human') === 'human';
   function recipe(cls, look, worn) {
-    const f = look.gender === 'female' ? 'f' : 'm', L = [`body_head_${f}`], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => [s, `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`]); if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', 'body_shirt', 'body_boots', 'body_hands'); return { body: L, hair: `body_hair_${cls}_${f}`, hat: f === 'f' ? 'body_hair_hat_f' : 'body_hair_hat', gear };
+    const f = look.gender === 'female' ? 'f' : 'm', L = [`body_head_${f}`], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => [s, `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`]); if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', warriorFit(cls, look) ? 'body_shirt_warrior_f' : 'body_shirt', 'body_boots', 'body_hands'); return { body: L, hair: `body_hair_${cls}_${f}`, hat: f === 'f' ? 'body_hair_hat_f' : 'body_hair_hat', gear };
   }
   const built = new Map(), RIGHT = 8, LEFT = 11, GRIP = [.446, .752, .040]; let turnNo = 0;
   function model(key, cls, look, worn, paintOf, colours) {      // the name of the finished model, or null while a piece is still on its way
@@ -130,7 +132,7 @@
     const list = r.body.map(n => ({ d: want(n).d })), helm = r.gear.find(g => g[0] === 'head'), kind = helm && want(helm[1]).d?.kind; list.push({ d: want(kind && kind !== 'band' ? r.hat : r.hair).d }); if (top && !(kind && kind !== 'band')) list.push({ d: want(top).d }); for (const [slot, n] of r.gear) { const p = want(n); if (p.d) list.push({ d: slot === 'armor' && r.gear.some(g => g[0] === 'cloak' && want(g[1]).d) ? caped(p.d) : p.d, ...paintOf(slot) }); }
     const w = r.gear.find(g => g[0] === 'weapon'), arm = w && want(w[1]).d; if (arm) list.find(p => p.d === arm).arm = cls === 'warrior' ? [RIGHT] : [RIGHT, LEFT]; const lines = arm ? blades(arm, cls) : [];
     const held = [8, 11, 7, 10].map(b => slab(list.filter(p => p.d === arm).map(p => p.d), b)).filter(Boolean);
-    const name = 'folk ' + key; F3.add(name, join(list, { ...(o => ({ hem: o?.hem, over: o }))(r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d)[0]), knees: r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d).find(d => d?.knees), her: look.gender === 'female', warriorFit: cls === 'warrior' && (look.race || 'human') === 'human', colours, cover: cover(r.gear.filter(g => /armor|pants|shoulders/.test(g[0])).map(g => want(g[1]).d).filter(Boolean)) })); built.set(key, { name, lines, held, seen: ++turnNo }); if (built.size > 40) { const [k, e] = [...built].sort((a, c) => a[1].seen - c[1].seen)[0]; if (e.seen < turnNo - 400 || built.size > 160) { F3.drop?.(e.name); built.delete(k); } }      // never one that is still on the screen: a crowd of fifty would be made again in every frame
+    const name = 'folk ' + key; F3.add(name, join(list, { ...(o => ({ hem: o?.hem, over: o }))(r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d)[0]), knees: r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d).find(d => d?.knees), her: look.gender === 'female', warriorFit: warriorFit(cls, look), colours, cover: cover(r.gear.filter(g => /armor|pants|shoulders/.test(g[0])).map(g => want(g[1]).d).filter(Boolean)) })); built.set(key, { name, lines, held, seen: ++turnNo }); if (built.size > 40) { const [k, e] = [...built].sort((a, c) => a[1].seen - c[1].seen)[0]; if (e.seen < turnNo - 400 || built.size > 160) { F3.drop?.(e.name); built.delete(k); } }      // never one that is still on the screen: a crowd of fifty would be made again in every frame
     return name;
   }
   // What is held by bone `b` as a flat slab: its middle, and the direction it is thinnest in. A fallen hero's weapons come to rest on that side.
