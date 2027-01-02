@@ -35,9 +35,9 @@
     if (note) { glyph.dataset.transmog = id; glyph.dataset.appearance = note; }
     else { delete glyph.dataset.transmog; delete glyph.dataset.appearance; }
   }
-  let key = '', packet = null, selected = {}, hair = 0, picker = null, host = null, sprite = null, generation = 0, raf = 0, sending = false;
+  let key = '', packet = null, selected = {}, hair = 0, face = 0, picker = null, facePicker = null, lookTab = 'hair', host = null, sprite = null, generation = 0, raf = 0, sending = false;
   function stop() { cancelAnimationFrame(raf); raf = 0; }
-  function close() { key = ''; host = null; packet = null; sprite = null; picker = null; generation++; sending = false; stop(); }
+  function close() { key = ''; host = null; packet = null; sprite = null; picker = facePicker = null; generation++; sending = false; stop(); }
   function paint(time) {
     const cv = host?.querySelector('canvas'); if (!cv || !sprite) return;
     const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.save();
@@ -47,10 +47,10 @@
     const mine = ++generation;
     stop(); sprite = null;
     const cv = host?.querySelector('canvas'); cv?.getContext('2d').clearRect(0, 0, cv.width, cv.height);
-    const look = { ...preview(packet.look, packet.equipment || {}, selected), hairStyle: hair };
+    const look = { ...preview(packet.look, packet.equipment || {}, selected), hairStyle: hair, faceStyle: face };
     window.Field?.loadSprite(look).then(s => {
       if (mine !== generation || !host) return;
-      sprite = s; picker?.update(s.constructor, look); let last = 0;
+      sprite = s; picker?.update(s.constructor, look); facePicker?.update(s.constructor, look); let last = 0;
       const frame = t => {
         if (!host?.isConnected || host.closest('[hidden]')) { stop(); return; }
         raf = requestAnimationFrame(frame);
@@ -59,18 +59,22 @@
       raf = requestAnimationFrame(frame);
     }).catch(() => {});
   }
-  const ownHair = p => p?.look?.hairStyle || 0, restyled = () => hair !== ownHair(packet);      // hair costs nothing
+  const ownHair = p => p?.look?.hairStyle || 0, ownFace = p => p?.look?.faceStyle || 0, restyled = () => hair !== ownHair(packet) || face !== ownFace(packet);      // hair and face cost nothing
   function render(npc, next, container) {
     const signature = JSON.stringify([npc.id, next.transmogs, next.look, next.equipment, next.wardrobe, next.transmogPrice]);
-    if (signature !== key) { key = signature; selected = { ...(next.transmogs || {}) }; hair = ownHair(next); }
+    if (signature !== key) { key = signature; selected = { ...(next.transmogs || {}) }; hair = ownHair(next); face = ownFace(next); }
     packet = next; host = container; sending = false;
     const form = node('div', null, 'transmog-layout'), controls = node('div', null, 'transmog-controls');
     const figure = node('div', null, 'transmog-figure'), cv = node('canvas'); cv.width = 240; cv.height = 320;
     cv.setAttribute('aria-label', tr('Appearance preview')); figure.append(cv);
     controls.append(node('h4', 'Transmogrify'), node('p', 'Choose appearances for your equipment slots. Upgrades keep the chosen look. Empty slots show nothing.'));
-    picker = window.Hairstyles?.picker({ label: tr('Hairstyle (free)'), names: Object.fromEntries(Object.entries(Hairstyles.NAMES).map(([g, all]) => [g, all.map(tr)])), pick: n => { if (n === hair) return; hair = n; picker.set(n); updateQuote(); updatePreview(); } });
+    const chooser = (kind, label, all, get, put) => window.Hairstyles?.picker({ kind, label: tr(label), names: Object.fromEntries(Object.entries(all).map(([g, names]) => [g, names.map(tr)])), pick: n => { if (n === get()) return; put(n); (kind === 'face' ? facePicker : picker).set(n); updateQuote(); updatePreview(); } });
+    picker = chooser('hair', 'Hairstyle (free)', window.Hairstyles?.NAMES || {}, () => hair, n => { hair = n; }); facePicker = chooser('face', 'Face (free)', window.Hairstyles?.FACES || {}, () => face, n => { face = n; });
     const side = node('div', null, 'transmog-side');
-    if (picker) { const box = node('div', null, 'transmog-hair'); box.append(node('b', 'Hairstyle (free)'), picker.root); picker.set(hair); (matchMedia('(pointer: coarse)').matches ? side : figure).append(box); }      // under the figure where there is room, else above the other choices
+    if (picker) { const box = node('div', null, 'transmog-hair'); const tabs = node('div', null, 'transmog-tabs'); tabs.setAttribute('role', 'tablist');
+      const both = [['hair', 'Hairstyle (free)', picker], ['face', 'Face (free)', facePicker]].map(([kind, label, p]) => { const b = node('button', label); b.type = 'button'; b.dataset.look = kind; b.setAttribute('role', 'tab'); b.addEventListener('click', () => show(kind)); tabs.append(b); return [kind, b, p]; });
+      function show(kind) { lookTab = kind; for (const [k, b, p] of both) { b.setAttribute('aria-selected', String(k === kind)); p.root.hidden = k !== kind; } }      // one at a time: both would not fit under the figure
+      show(lookTab); box.append(tabs, picker.root, facePicker.root); picker.set(hair); facePicker.set(face); (matchMedia('(pointer: coarse)').matches ? side : figure).append(box); }      // under the figure where there is room, else above the other choices
     const price = node('p'); price.innerHTML = tr('Price per changed slot:') + ' ' + Money.html(next.transmogPrice || 0); controls.append(price);
     const search = node('input'); search.type = 'search'; search.placeholder = tr('Search unlocked appearances'); search.setAttribute('aria-label', search.placeholder); controls.append(search);
     const list = node('div', null, 'transmog-slots'); controls.append(list);
@@ -101,7 +105,7 @@
     search.addEventListener('input', renderChoices);
     apply.addEventListener('click', () => {
       if (apply.disabled) return;
-      if (Online.send({ type: 'transmogrify', npc: npc.id, changes: changes(next.transmogs || {}, selected), ...(restyled() ? { hair } : {}) })) {
+      if (Online.send({ type: 'transmogrify', npc: npc.id, changes: changes(next.transmogs || {}, selected), ...(hair !== ownHair(next) ? { hair } : {}), ...(face !== ownFace(next) ? { face } : {}) })) {
         sending = true; updateQuote();
       }
     });

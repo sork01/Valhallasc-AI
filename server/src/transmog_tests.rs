@@ -321,3 +321,30 @@ fn transmog_hair_is_the_class_style_for_characters_saved_before_it() {
     let look: Look = serde_json::from_value(saved).unwrap();
     assert_eq!(look.hair_style, 0);
 }
+
+#[test]
+fn transmog_face_is_free_bounded_and_kept_apart_from_gear_and_hair() {
+    let mut c = hero();
+    let gold = c.gold;
+    assert_eq!(c.look.face_style, 0);
+    for style in 1..=crate::model::FACE_STYLES {
+        c.restyle_face(Some(style)).unwrap();
+        assert_eq!(c.appearance_look().face_style, style);
+        assert!(c.look.validate().is_ok());
+    }
+    c.restyle_face(None).unwrap();
+    assert!(c.restyle_face(Some(crate::model::FACE_STYLES + 1)).is_err());
+    assert_eq!(c.look.face_style, crate::model::FACE_STYLES);
+    assert_eq!((c.look.hair_style, c.gold), (0, gold));
+    c.look.face_style = crate::model::FACE_STYLES + 1;
+    assert!(c.look.validate().is_err());
+}
+
+#[test]
+fn transmog_face_is_the_original_for_characters_saved_before_it() {
+    let mut saved = serde_json::to_value(hero().look).unwrap();
+    assert_eq!(saved["faceStyle"], 0);
+    saved.as_object_mut().unwrap().remove("faceStyle");
+    let look: Look = serde_json::from_value(saved).unwrap();
+    assert_eq!(look.face_style, 0);
+}

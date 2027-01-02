@@ -141,6 +141,18 @@ impl Character {
         }
         look
     }
+    /// Another face, or none asked for: free and part of the real look, like the hair.
+    pub fn restyle_face(&mut self, style: Option<u8>) -> Result<(), &'static str> {
+        match style {
+            Some(style) if style > crate::model::FACE_STYLES => Err("Invalid face."),
+            Some(style) => {
+                self.look.face_style = style;
+                Ok(())
+            }
+            None => Ok(()),
+        }
+    }
+
     /// Another hairstyle, or none asked for. Hair costs nothing and is part of the real look.
     pub fn restyle_hair(&mut self, style: Option<u8>) -> Result<(), &'static str> {
         match style {

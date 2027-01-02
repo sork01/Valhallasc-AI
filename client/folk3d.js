@@ -200,17 +200,24 @@
     const n = look.hairStyle | 0, own = n > 0 && n < 6 ? `s${n}_${f}` : '';
     return own ? { hair: 'body_hair_' + own, hat: 'body_hair_' + (HATTED[own] || 'hat') } : { hair: `body_hair_${cls}_${f}`, hat: f === 'f' ? 'body_hair_hat_f' : 'body_hair_hat' };
   }
+  // The chosen face, or the plain one; its beard is a piece of its own, left out under whatever covers the mouth (a mask, a closed helmet).
+  const faceOf = look => { const n = look.faceStyle | 0; return n > 0 && n < 6 ? n : 0; }, BEARDED = new Set([2, 4, 5]), masks = new WeakMap();
+  const faceFor = (look, f) => faceOf(look) ? `body_face${faceOf(look)}_${f}` : 'body_head_' + f, beardFor = (look, f) => f === 'm' && BEARDED.has(faceOf(look)) ? `body_face${faceOf(look)}_m_beard` : null;
+  // 0: the mouth is free, 1: only its middle is (a helmet with cheek plates: a narrow beard hangs out), 2: covered.
+  function coversMouth(d) {
+    let n = masks.get(d); if (n === undefined) { let side = 0, mid = 0; for (let i = 0; i < d.nv; i++) if (d.P[i * 3 + 1] > 1.43 && d.P[i * 3 + 1] < 1.50 && d.P[i * 3 + 2] > .09) { const x = Math.abs(d.P[i * 3]); if (x < .05) side++; if (x < .018) mid++; } masks.set(d, n = side < 4 ? 0 : mid ? 2 : 1); } return n;
+  }
   const shirtFor = fitted => fitted ? 'body_shirt_f' : 'body_shirt';
   function recipe(cls, look, worn) {
-    const f = look.gender === 'female' ? 'f' : 'm', L = [`body_head_${f}`], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => [s, `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`]);
+    const f = look.gender === 'female' ? 'f' : 'm', L = [faceFor(look, f)], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => [s, `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`]);
     if (f === 'f' && cls === 'warrior' && worn.armor === 'crimson') {
       gear.find(([slot]) => slot === 'armor')[1] += '_f';
     }
-    if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', shirtFor(f === 'f'), 'body_boots', 'body_hands'); return { body: L, ...hairFor(cls, look, f), gear };
+    if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', shirtFor(f === 'f'), 'body_boots', 'body_hands'); return { body: L, beard: beardFor(look, f), ...hairFor(cls, look, f), gear };
   }
   const built = new Map(), RIGHT = 8, LEFT = 11, GRIP = [.446, .752, .040]; let turnNo = 0;
   function model(key, cls, look, worn, paintOf, colours) {      // the name of the finished model, or null while a piece is still on its way
-    const b = built.get(key); if (b) { b.seen = ++turnNo; return b.name; } const r = recipe(cls, look, worn), top = look.race === 'mothkin' || look.race === 'tidekin' ? 'body_race_' + look.race + '_top' : null, parts = [...r.body, r.hair, r.hat, ...(top ? [top] : []), ...r.gear.map(g => g[1])].map(want); if (parts.some(p => !p.state)) return null; if (parts.slice(0, 8).some(p => p.state < 0)) return undefined;
+    const b = built.get(key); if (b) { b.seen = ++turnNo; return b.name; } const r = recipe(cls, look, worn), top = look.race === 'mothkin' || look.race === 'tidekin' ? 'body_race_' + look.race + '_top' : null, parts = [...r.body, ...(r.beard ? [r.beard, r.beard + '_slit'] : []), r.hair, r.hat, ...(top ? [top] : []), ...r.gear.map(g => g[1])].map(want); if (parts.some(p => !p.state)) return null; if (parts.slice(0, 8).some(p => p.state < 0)) return undefined;
     // Keep the ordinary shirt and sleeves as a fallback if the armour failed to load.
     const armor = r.gear.find(([slot]) => slot === 'armor');
     const base = armor && want(armor[1]).d;
@@ -219,7 +226,7 @@
     const over = fit ? fit.lower : base;
     const body = base?.upperBody || fit
       ? r.body.filter(n => n !== 'body_sleeves' && n !== 'body_shirt_f') : r.body;
-    const list = body.map(n => ({ d: want(n).d })), helm = r.gear.find(g => g[0] === 'head'), kind = helm && want(helm[1]).d?.kind; list.push({ d: want(kind && kind !== 'band' ? r.hat : r.hair).d }); if (top && !(kind && kind !== 'band')) list.push({ d: want(top).d });
+    const list = body.map(n => ({ d: want(n).d })), helm = r.gear.find(g => g[0] === 'head'), kind = helm && want(helm[1]).d?.kind; list.push({ d: want(kind && kind !== 'band' ? r.hat : r.hair).d }); if (r.beard) { const shut = Math.max(0, ...r.gear.map(([slot, n]) => (slot === 'head' || slot === 'armor') && want(n).d ? coversMouth(want(n).d) : 0)), q = shut < 2 && want(shut ? r.beard + '_slit' : r.beard).d; if (q) list.push({ d: q }); } if (top && !(kind && kind !== 'band')) list.push({ d: want(top).d });
     for (const [slot, n] of r.gear) {
       const d = slot === 'armor' ? over : want(n).d;
       if (!d) continue;
@@ -302,7 +309,7 @@
   function draw(sprite, g, h, t, scale, dance) {      // g stands at the feet, already scaled by `scale` as for the sprite
     if (!F3.on) return false; const cls = CLASS(sprite); if (!cls) return false; const look = sprite.look, worn = dressed(sprite), C = sprite.constructor;
     let a = acts.get(sprite); if (!a) acts.set(sprite, a = { t, x: h.x, y: h.y, yaw: null, phase: 0, was: '', since: t, sway: 0, vs: 0 });
-    if (a.worn !== worn || a.lookAt !== look) { a.worn = worn; a.lookAt = look; const race = look.race || 'human', skin = C.skinPalette(look), colours = { shirt: SHIRT[cls], skin: skin[look.skin || 0] || skin[0], hair: C.HAIR[look.hairColor || 0] || C.HAIR[0], iris: EYES[cls] }; a.key = [cls, look.gender, race, look.hairStyle | 0, colours.skin, colours.hair, ...SLOTS.map(s => worn[s] + '~' + (sprite.worn?.[s] || ''))].join('|'); a.colours = colours; }
+    if (a.worn !== worn || a.lookAt !== look) { a.worn = worn; a.lookAt = look; const race = look.race || 'human', skin = C.skinPalette(look), colours = { shirt: SHIRT[cls], skin: skin[look.skin || 0] || skin[0], hair: C.HAIR[look.hairColor || 0] || C.HAIR[0], iris: EYES[cls] }; a.key = [cls, look.gender, race, look.hairStyle | 0, look.faceStyle | 0, colours.skin, colours.hair, ...SLOTS.map(s => worn[s] + '~' + (sprite.worn?.[s] || ''))].join('|'); a.colours = colours; }
     const colourOf = slot => ({ paint: sprite.tintLut?.get(`${slot}_${sprite.equipment[slot]}`)?.paint, tint: C.resolveGear?.(slot, sprite.worn?.[slot])?.tint });
     const fallen = (h.dead || h.isCorpse) && worn.wings && (a.fallen?.from === worn ? a.fallen : a.fallen = { from: worn, worn: { ...worn, wings: '' } });      // the wings are gone once the wearer falls
     const bare = fallen || dance && worn.weapon && (a.bare?.from === worn ? a.bare : a.bare = { from: worn, worn: { ...worn, weapon: '' } });      // weapons are put away for a dance (until that model is in, they are not)
@@ -362,8 +369,8 @@
   function bust(sprite, S) {      // head and shoulders on a square canvas, or null while the model is still coming in
     if (!F3.on || !CLASS(sprite)) return null; const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), z = S / 56, up = sprite.look.race === 'gnome' ? 74 : 101; g.translate(S / 2, S / 2 + up * z); g.scale(z * 1.3, z * 1.3); return apart(sprite, () => draw(sprite, g, { fx: 1, fy: .62 }, 1.2, 1.3)) ? c : null;
   }
-  function hairdo(C, look, S) {      // the same for a hairstyle in the picker: a bare head, and room for what stands up from it
-    if (!F3.on || !TIME[look.class]) return null; const sprite = { constructor: C, look, equipment: {}, worn: {} }, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), z = S / 53, up = look.race === 'gnome' ? 74 : 101; g.translate(S / 2, S / 2 + up * z); g.scale(z * 1.3, z * 1.3);
+  function hairdo(C, look, S, near) {      // the same for a hairstyle in the picker: a bare head, and room for what stands up from it; `near`: only the face
+    if (!F3.on || !TIME[look.class]) return null; const sprite = { constructor: C, look, equipment: {}, worn: {} }, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), z = S / (near ? 34 : 53), up = look.race === 'gnome' ? (near ? 64 : 74) : near ? 87 : 101; g.translate(S / 2, S / 2 + up * z); g.scale(z * 1.3, z * 1.3);
     return apart(sprite, () => draw(sprite, g, { fx: 1, fy: .62 }, 1.2, 1.3)) ? c : null;
   }
   // ---- townspeople: who they are comes from people.json (one short list of pieces and colours each, made from their own drawings' descriptions) ---------
@@ -473,5 +480,5 @@
     const d = souls.get(n)?.drawn; if (!d || !F3.on) return null; const c = Math.cos(d.yaw), s = sin(d.yaw), at = p => { const [x, y, z] = F3.M.at(d.bone, p); return [(x * c + z * s) * d.k, -(y * .866 - (z * c - x * s) * .5) * d.k - d.lift]; };
     const crown = at([0, 1.775, -.02]), brow = at([0, 1.625, .135]), neck = at([0, 1.355, .10]), w = d.child ? .86 : 1; return { x: crown[0], y: crown[1], width: 17 * w, hair: 16 * w, collar: neck[1], top: crown[0], brow: brow[1], mirrored: sin(d.yaw) < 0 };
   }
-  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, hairdo, get on() { return F3.on; }, want, files, model, recipe, pose, riding, steed, decode, version: '29dd56aa08' };
+  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, hairdo, get on() { return F3.on; }, want, files, model, recipe, pose, riding, steed, decode, version: 'd70ab934ee' };
 })();

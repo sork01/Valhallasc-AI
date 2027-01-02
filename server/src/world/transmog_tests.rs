@@ -38,6 +38,7 @@ fn apply(w: &mut World, id: &str) {
             npc: "city_transmog".into(),
             changes: BTreeMap::from([("chest".into(), id.into())]),
             hair: None,
+            face: None,
         },
     );
 }
@@ -178,6 +179,7 @@ fn transmog_world_refuses_wrong_npc_range_life_combat_mount_and_trade_without_ch
                 "city_smith",
                 BTreeMap::from([("chest".into(), id.clone())]),
                 None,
+                None,
             );
         } else {
             apply(&mut w, &id);
@@ -259,17 +261,38 @@ fn transmog_world_four_city_masters_are_real_and_reachable() {
 fn transmog_world_restyles_hair_for_free_beside_the_master_only() {
     let (mut w, mut rx, token, _) = fixture();
     let gold = w.players[&1].character.gold;
-    w.transmogrify(1, "city_smith", BTreeMap::new(), Some(3));
+    w.transmogrify(1, "city_smith", BTreeMap::new(), Some(3), None);
     assert_eq!(w.players[&1].character.look.hair_style, 0);
-    w.transmogrify(1, "city_transmog", BTreeMap::new(), Some(200));
+    w.transmogrify(1, "city_transmog", BTreeMap::new(), Some(200), None);
     assert_eq!(w.players[&1].character.look.hair_style, 0);
-    w.transmogrify(1, "city_transmog", BTreeMap::new(), Some(3));
+    w.transmogrify(1, "city_transmog", BTreeMap::new(), Some(3), None);
     assert_eq!(w.players[&1].character.look.hair_style, 3);
     assert_eq!(w.players[&1].character.gold, gold);
     assert_eq!(
         w.store.load(&token).unwrap().unwrap().look.hair_style,
         3,
         "the new hair is saved at once"
+    );
+    drain(&mut rx);
+}
+
+#[test]
+fn transmog_world_changes_the_face_for_free_beside_the_master_only() {
+    let (mut w, mut rx, token, _) = fixture();
+    let gold = w.players[&1].character.gold;
+    w.transmogrify(1, "city_smith", BTreeMap::new(), None, Some(2));
+    assert_eq!(w.players[&1].character.look.face_style, 0);
+    // A bad face leaves the hair alone too: nothing of the order is done.
+    w.transmogrify(1, "city_transmog", BTreeMap::new(), Some(3), Some(200));
+    let look = &w.players[&1].character.look;
+    assert_eq!((look.hair_style, look.face_style), (0, 0));
+    w.transmogrify(1, "city_transmog", BTreeMap::new(), None, Some(2));
+    assert_eq!(w.players[&1].character.look.face_style, 2);
+    assert_eq!(w.players[&1].character.gold, gold);
+    assert_eq!(
+        w.store.load(&token).unwrap().unwrap().look.face_style,
+        2,
+        "the new face is saved at once"
     );
     drain(&mut rx);
 }

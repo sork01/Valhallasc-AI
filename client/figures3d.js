@@ -48,10 +48,11 @@
     c=mix(c,c*vec3(.34,.42,.68),night*(m==9u||m==12u?.12:1.)); if(m!=9u&&m!=12u) for(int i=0;i<3;i++) if(LP[i].w>0.){ vec3 d=LP[i].xyz-wp; float q=length(d), f=max(0.,1.-q/LP[i].w); c+=(a+.03)*LC[i]*f*f*smoothstep(-.35,.9,dot(normalize(wn),d/max(q,.001)))*mix(.5,1.,ao); } c=c*(1.+c*.10)/(1.+c*.62); c=pow(c,vec3(1./2.2)); float y=dot(c,vec3(.3,.59,.11)); c=mix(vec3(y),c,1.24); c=mix(c,flash.rgb,flash.a); o=vec4(c,1.); }`;
   const FLAT = `#version 300 es
   precision mediump float; uniform vec4 K; out vec4 o; void main(){ o=K; }`;
+  // Material + 32: painted on the skin (lips, freckles, scars), so neither outlined nor casting a shadow.
   const GROW = n => `if(grow!=0.){ vec3 e=(V*vec4(${n},0.)).xyz; gl_Position.xy+=e.xy/max(length(e.xy),1e-5)*abs(grow); if(grow<0.) gl_Position.z+=.0105+.8*smoothstep(.16,.52,abs(e.z)*2./max(length(vec3(e.xy,e.z*2.)),1e-5)); }`      // the inner line lies a little behind its part; what faces the viewer goes far behind, or it would come through as specks
     ;      // a silhouette a little larger than the figure: its ink line
   const VF = `#version 300 es
-  layout(location=0) in vec4 P; layout(location=1) in vec4 N; layout(location=3) in uvec4 J; uniform float grow, T; uniform mat4 V; uniform mat4 B[${BONES}]; void main(){ float w=float(J.z)/255.; mat4 m=B[J.x]*w+B[J.y]*(1.-w); vec3 p=P.xyz*4.; vec4 q=m*vec4(p,1.); if((J.w&15u)==12u){ float k=N.w; q.xyz+=vec3(sin(T*9.+p.y*21.+p.z*9.),sin(T*7.3+p.x*17.+p.z*13.)*.6,sin(T*8.1+p.y*19.+p.x*11.))*.016*k; } gl_Position=V*q; if((J.w&15u)==12u) gl_Position=vec4(3.,3.,3.,1.); ${GROW('mat3(m)*N.xyz')} }`;
+  layout(location=0) in vec4 P; layout(location=1) in vec4 N; layout(location=3) in uvec4 J; uniform float grow, T; uniform mat4 V; uniform mat4 B[${BONES}]; void main(){ float w=float(J.z)/255.; mat4 m=B[J.x]*w+B[J.y]*(1.-w); vec3 p=P.xyz*4.; vec4 q=m*vec4(p,1.); if((J.w&15u)==12u){ float k=N.w; q.xyz+=vec3(sin(T*9.+p.y*21.+p.z*9.),sin(T*7.3+p.x*17.+p.z*13.)*.6,sin(T*8.1+p.y*19.+p.x*11.))*.016*k; } gl_Position=V*q; if((J.w&15u)==12u||(J.w&32u)!=0u) gl_Position=vec4(3.,3.,3.,1.); ${GROW('mat3(m)*N.xyz')} }`;
   // Mounts: every corner is stored for every step, and the card blends two steps
   const HEAD = `#version 300 es
   layout(location=0) in vec3 P; layout(location=1) in vec4 N; layout(location=2) in vec4 C; layout(location=3) in uint J; layout(location=4) in vec3 P2; layout(location=5) in vec4 N2; uniform mat4 V, R; uniform float mixed, grow;`;

@@ -62,3 +62,7 @@ The manual `valhalla-transmog-test.service` is stopped and its separate Apache I
 ## Hairstyles
 
 The same window changes a character's hairstyle, free of charge: `transmogrify` carries an optional `hair` (0 = the class's own hair, 1 to 5 = one of the styles of the character's gender). It is stored in the real look (`hairStyle`), not in the wardrobe, and is also chosen on the creation screen. Names and the picker are in `client/hairstyles.js`, the sculptures in `scripts/figures3d/folk/hairdos.mjs` (`node pack.mjs body <folder> 0 1 hair_s1_m`), and what is seen of them under a helmet in the same file (`HATS`). Only the 3D figures wear them: the old sprites have their hair drawn in.
+
+## Faces
+
+The second tab beside the hairstyles changes the face, also free: `transmogrify` carries an optional `face` (0 = the original face, 1 to 5 = one of the faces of the character's gender), stored as `faceStyle` in the real look and chosen on the creation screen too. The faces are sculpted in `scripts/figures3d/folk/faces.mjs` (`node pack.mjs body <outdir> 0 1 face1_m face2_m_beard ...`, then `stamp.py`). A beard is a piece of its own: `folk3d.js` leaves it out where headgear covers the mouth, and uses the narrow `_slit` version under helmets that leave only the middle of the mouth free. Lips, freckles, scars and paint carry material + 32, which the renderer does not outline.

@@ -8,6 +8,7 @@ impl World {
         npc: &str,
         changes: BTreeMap<String, String>,
         hair: Option<u8>,
+        face: Option<u8>,
     ) {
         let Some(p) = self.players.get(&session) else {
             return;
@@ -33,6 +34,7 @@ impl World {
             let mut next = c.clone();
             match next
                 .restyle_hair(hair)
+                .and_then(|()| next.restyle_face(face))
                 .and_then(|()| next.apply_transmogs(&changes))
             {
                 Err(e) => Err(e),

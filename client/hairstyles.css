@@ -1,3 +1,5 @@
+/* The blurred picture behind the screens reaches a little outside the stage: nothing, keyboard focus included, may scroll to it. */
+.stage { overflow: clip; }
 .hair-picks { flex: 1; min-width: 0; }
 .hair-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
 .hair-pick { position: relative; min-width: 0; padding: 0; aspect-ratio: 1; overflow: hidden; cursor: pointer; border-radius: 8px; border: 2px solid rgba(245, 197, 66, .45); background: radial-gradient(circle at 50% 38%, #5a78ab, #1d2f5f 78%); }
@@ -10,7 +12,12 @@
 .hair-picks.plain .hair-pick::after { content: attr(data-v); position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 700; }
 .transmog-side { min-width: 0; }
 .transmog-hair { margin: 6px 0 10px; }
-.transmog-hair > b { display: block; margin-bottom: 4px; }
+.transmog-tabs { display: flex; gap: 4px; margin-bottom: 6px; }
+#npc-inventory .transmog-tabs button, .transmog-tabs button { flex: 1; min-width: 0; margin: 0; padding: 4px 3px; font: inherit; font-size: .86em; line-height: 1.15; color: #dfe6ff; cursor: pointer; border: 1px solid rgba(245, 197, 66, .45); border-radius: 7px; background: rgba(20, 34, 74, .9); }
+#npc-inventory .transmog-tabs button[aria-selected="true"], .transmog-tabs button[aria-selected="true"] { color: #2a1a00; font-weight: 700; background: linear-gradient(#ffd866, #c08a1c); }
+.transmog-tabs button:focus-visible { outline: 3px solid var(--cyan, #7fe3ff); outline-offset: 2px; }
+@media (pointer: coarse) { .transmog-tabs button { min-height: 44px; } }
+.hair-picks[hidden] { display: none; }
 #npc-inventory .transmog-figure .hair-grid, .transmog-figure .hair-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .transmog-hair .hair-name { font-size: inherit; }
 @media (max-width: 700px) {
@@ -19,6 +26,14 @@
 }
 /* Creation screen on a computer: the pictures take the whole width of the panel, with the name on the line above. */
 @media (min-width: 701px) and (pointer: fine) {
+  .cc-custom:has(.hair-picks) { top: 7cqw; }
+  .cc-custom:has(.hair-picks) .row { margin: .28cqw 0; }
+  #stage .cc-custom:has(.hair-picks) .cc-no-gear { min-height: 0; margin-top: .3cqw; padding-block: .45cqw; }
+  .cc-custom:has(.hair-picks) .tip { margin-top: .3cqw; }
+  .cc-custom:has(.hair-picks) #create-racial-passive { margin: .2cqw 0 .3cqw; }
+  #custom .hair-pick { aspect-ratio: 1 / .86; }
+  #custom .hair-pick canvas { object-fit: cover; object-position: 50% 10%; }
+  #custom .face-picks .hair-pick canvas { object-position: 50% 75%; }
   #custom .row:has(.hair-picks) { display: block; position: relative; }
   #custom .row:has(.hair-picks) .ctl { margin-top: .35cqw; }
   #custom .hair-name { position: absolute; top: .15cqw; right: 0; margin: 0; }
