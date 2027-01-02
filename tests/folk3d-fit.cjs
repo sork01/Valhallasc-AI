@@ -48,6 +48,34 @@ async function build(name, get) {
       }
     }
   }
+  // The cut-down Crimson piece replaces two layers and must carry the
+  // correct skin tint and arm bindings, even when worn without gauntlets.
+  const crimson = { armor: 'crimson' };
+  const armorName = (gender, armor) => folk.recipe('warrior', { gender }, { armor }).gear[0][1];
+  assert.equal(armorName('male', 'crimson'), 'warrior_armor_crimson');
+  assert.equal(armorName('female', 'azure'), 'warrior_armor_azure');
+  assert.equal(armorName('female', 'crimson'), 'warrior_armor_crimson_f');
+  const female = { gender: 'female', race: 'human' };
+  const equip = skin => folk.model(skin, 'warrior', female, crimson, () => null, { skin });
+  await build('Crimson', () => equip('#f0bd98'));
+  const armor = folk.files.get('warrior_armor_crimson_f').d;
+  assert(armor.upperBody && armor.K.includes(1) && armor.K.includes(200));
+  const armBones = new Set();
+  for (let i = 0; i < armor.nv; i++) {
+    const j = armor.J[0][i];
+    if (armor.K[i] !== 1 || ![6, 7, 9, 10].includes(j)) continue;
+    armBones.add(j);
+    assert.equal(armor.P[3 * i] > 0, j >= 9, 'Arm attached to opposite shoulder');
+  }
+  assert(armBones.size >= 2);
+  const first = mesh;
+  await build('Crimson recolor', () => equip('#559d86'));
+  const start = 8 + 20 * (mesh.readUInt32LE(0) - armor.nv);
+  for (let i = 0; i < armor.nv; i++) {
+    const rgb = start + i * 20 + 12;
+    const same = first.subarray(rgb, rgb + 3).equals(mesh.subarray(rgb, rgb + 3));
+    assert.equal(same, armor.K[i] !== 1, 'Only skin should follow the player palette');
+  }
   const child = Object.keys(cast).find(k => cast[k].child && cast[k].f && cast[k].hold !== 'tray');
   assert(child);
   assert(await build(child, () => folk.person(child)) < .21);

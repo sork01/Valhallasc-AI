@@ -1,5 +1,6 @@
 // stock.mjs : who wears which shape in which material: the 50 named sets, 14 level families (plain and fine), starter outfits, smithing, legendaries, cloaks.
 // Every piece is one entry of STOCK: file name -> { T, make }. `dye`: these colours follow the item's own tint in the game (folk3d.js), everything else (metal, leather, bone) stays.
+import { crimson } from './crimson.mjs';
 import * as K from './kit.mjs'; import { SHAPES, CLOAKS } from './shapes.mjs'; import { onHead, stone, range, plume, tail } from './sets.mjs';
 const { SH, C, mul, mix, pt, on, hy, HD, flat, headP, headPair, part, tube, ball, ring, rod, U, S, turn, un, at2, mir2, round2, poly, sym, soften, grow, both, laid, HEAD0, BOWL, TAU, sin, cos, abs, max, min, PI, clamp, lerp, smooth, hypot, hood, circlet, spike, egg, rim2, W, gemAt, band, less } = K;
 export const STOCK = new Map(), CL = ['warrior', 'mage', 'priest', 'hunter', 'assassin'], put = (n, T, make) => STOCK.set(n, { T, make });
@@ -103,6 +104,9 @@ const B0 = {
   assassin: [['shadow', 'daggers', th('shadow', '#8c8e9a', '#a8a8b8', '#4a4460', '#a8a0b0', '#24222e', '#3c3234', '#b080f0', '#3c3440', 'smooth', 'tatter', 'fang', null), { head: browBand, armor: 2, shoulders: 2, gloves: 2, weapon: 0 }], ['moon', 'moonfang', th('moon', '#b4bcd8', '#e4e8ff', '#4a52a0', '#d4d8f0', '#22264a', '#3a3850', '#c0d8ff', '#4a4a70', 'smooth', 'point', 'moon', null, { gm: 9 }), { head: moonlet, armor: 1, shoulders: crescents, gloves: 3, weapon: 8 }]],
 };
 for (const c of CL) B0[c].forEach(([art, wp, t, P]) => { const T = { ...t, dye: DYE }; for (const s in P) put(`${c}_${s}_${s === 'weapon' ? wp : art}`, T, q => from(s, c, P[s])(q)); });
+const starter = STOCK.get('warrior_armor_crimson');
+put('warrior_armor_crimson_f', starter.T, T => crimson(T, starter.make(T)));
+
 { const P = { ...B0.warrior[0][2], dye: DYE }; put('any_pants_wayfarer', { ...P, c: '#5c6a7c', A: '#9a968c', t: '#b89858', name: 'wayfarer' }, q => K.legs(q)); put('any_necklace_moonstone', { ...P, g: '#b8d0ff', t: '#dde2ea', emb: E.drop }, q => K.necklace(q, q.emb, .036)); put('any_accessory_amber', { ...P, g: '#ffae3a', t: '#e8c060' }, q => K.seal(q)); }
 const iron = { ...th('ironhide', '#6c7480', '#c0a070', '#4a5564', '#c8c0b0', '#2c3038', '#4e4038', '#ffb050', '#54463a', 'lames', 'plain', 'diamond', X.horn('#3c4048'), { horn: '#3c4048' }), dye: ['c', 'A', 'g'] }, duel = { ...th('duelist', '#c4c8d0', '#e4c068', '#8c2438', '#f0e6d4', '#4c1626', '#5c2c28', '#ff7a8a', '#6a4a2c', 'smooth', 'scallop', 'star4', null), dye: ['c', 'l', 'g', 'D'] };
 for (const c of CL) { put(`${c}_head_ironhide`, iron, q => HE.warrior[3](q)); put(`${c}_shoulders_ironhide`, iron, q => SD.warrior[2](q)); put(`${c}_gloves_duelist`, duel, q => SHAPES.gloves[c][0](q)); }
@@ -139,7 +143,7 @@ ORANGE.forEach((T, f) => { for (const c of CL) for (const s in OP[c]) { const L 
 // ---- what build.mjs asks for -------------------------------------------------------------------------------------------------------------------------------------------
 const KEEP = { mage: .06, priest: .065 };
 export function stock(n) {
-  const e = STOCK.get(n); if (!e) return null; const cls = n.split('_')[0], slot = n.split('_')[1], go = T => { const r = e.make({ ...T, _c: cls }), h = Array.isArray(r) ? { parts: r } : r; return { kind: h.kind, parts: h.parts.flat().filter(Boolean) }; }, { parts, kind } = go(e.T), head = {}; if (slot === 'head') head.kind = kind || 'dome'; if (slot === 'armor' && KEEP[cls]) head.hem = KEEP[cls];
+  const e = STOCK.get(n); if (!e) return null; const cls = n.split('_')[0], slot = n.split('_')[1], go = T => { const r = e.make({ ...T, _c: cls }), h = Array.isArray(r) ? { parts: r } : r; return { kind: h.kind, parts: h.parts.flat().filter(Boolean) }; }, { parts, kind } = go(e.T), head = {}; if (parts.some(p => p.skin)) head.upperBody = true; if (slot === 'head') head.kind = kind || 'dome'; if (slot === 'armor' && KEEP[cls]) head.hem = KEEP[cls];
   if (e.T.dye) { const Q = { ...e.T }; for (const k of e.T.dye) if (Q[k]) Q[k] = C(Q[k]).map((v, i) => i === 1 ? 255 - v * .5 : v * .4); const other = go(Q).parts; if (other.length !== parts.length) throw Error('dye: other parts'); parts.forEach((p, i) => { p.alt = other[i].col; }); head.dye = e.T.hue || 0; }
   return { parts, head };
 }

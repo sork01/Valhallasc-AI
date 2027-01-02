@@ -141,12 +141,20 @@
   }
   const shirtFor = fitted => fitted ? 'body_shirt_f' : 'body_shirt';
   function recipe(cls, look, worn) {
-    const f = look.gender === 'female' ? 'f' : 'm', L = [`body_head_${f}`], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => [s, `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`]); if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', shirtFor(f === 'f'), 'body_boots', 'body_hands'); return { body: L, hair: `body_hair_${cls}_${f}`, hat: f === 'f' ? 'body_hair_hat_f' : 'body_hair_hat', gear };
+    const f = look.gender === 'female' ? 'f' : 'm', L = [`body_head_${f}`], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => [s, `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`]);
+    if (f === 'f' && cls === 'warrior' && worn.armor === 'crimson') {
+      gear.find(([slot]) => slot === 'armor')[1] += '_f';
+    }
+    if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', shirtFor(f === 'f'), 'body_boots', 'body_hands'); return { body: L, hair: `body_hair_${cls}_${f}`, hat: f === 'f' ? 'body_hair_hat_f' : 'body_hair_hat', gear };
   }
   const built = new Map(), RIGHT = 8, LEFT = 11, GRIP = [.446, .752, .040]; let turnNo = 0;
   function model(key, cls, look, worn, paintOf, colours) {      // the name of the finished model, or null while a piece is still on its way
     const b = built.get(key); if (b) { b.seen = ++turnNo; return b.name; } const r = recipe(cls, look, worn), top = look.race === 'mothkin' || look.race === 'tidekin' ? 'body_race_' + look.race + '_top' : null, parts = [...r.body, r.hair, r.hat, ...(top ? [top] : []), ...r.gear.map(g => g[1])].map(want); if (parts.some(p => !p.state)) return null; if (parts.slice(0, 8).some(p => p.state < 0)) return undefined;
-    const list = r.body.map(n => ({ d: want(n).d })), helm = r.gear.find(g => g[0] === 'head'), kind = helm && want(helm[1]).d?.kind; list.push({ d: want(kind && kind !== 'band' ? r.hat : r.hair).d }); if (top && !(kind && kind !== 'band')) list.push({ d: want(top).d }); for (const [slot, n] of r.gear) { const p = want(n); if (p.d) list.push({ d: slot === 'armor' && r.gear.some(g => g[0] === 'cloak' && want(g[1]).d) ? caped(p.d) : p.d, ...paintOf(slot) }); }
+    // Keep the ordinary shirt and sleeves as a fallback if the armour failed to load.
+    const armor = r.gear.find(([slot]) => slot === 'armor');
+    const body = armor && want(armor[1]).d?.upperBody
+      ? r.body.filter(n => n !== 'body_sleeves' && n !== 'body_shirt_f') : r.body;
+    const list = body.map(n => ({ d: want(n).d })), helm = r.gear.find(g => g[0] === 'head'), kind = helm && want(helm[1]).d?.kind; list.push({ d: want(kind && kind !== 'band' ? r.hat : r.hair).d }); if (top && !(kind && kind !== 'band')) list.push({ d: want(top).d }); for (const [slot, n] of r.gear) { const p = want(n); if (p.d) list.push({ d: slot === 'armor' && r.gear.some(g => g[0] === 'cloak' && want(g[1]).d) ? caped(p.d) : p.d, ...paintOf(slot) }); }
     const w = r.gear.find(g => g[0] === 'weapon'), arm = w && want(w[1]).d; if (arm) list.find(p => p.d === arm).arm = cls === 'warrior' ? [RIGHT] : [RIGHT, LEFT]; const lines = arm ? blades(arm, cls) : [];
     const held = [8, 11, 7, 10].map(b => slab(list.filter(p => p.d === arm).map(p => p.d), b)).filter(Boolean);
     const name = 'folk ' + key; F3.add(name, join(list, { ...(o => ({ hem: o?.hem, over: o }))(r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d)[0]), knees: r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d).find(d => d?.knees), her: look.gender === 'female', colours, cover: cover(r.gear.filter(g => /armor|pants|shoulders/.test(g[0])).map(g => want(g[1]).d).filter(Boolean)) })); built.set(key, { name, lines, held, seen: ++turnNo }); if (built.size > 40) { const [k, e] = [...built].sort((a, c) => a[1].seen - c[1].seen)[0]; if (e.seen < turnNo - 400 || built.size > 160) { F3.drop?.(e.name); built.delete(k); } }      // never one that is still on the screen: a crowd of fifty would be made again in every frame
@@ -327,5 +335,5 @@
     const d = souls.get(n)?.drawn; if (!d || !F3.on) return null; const c = Math.cos(d.yaw), s = sin(d.yaw), at = p => { const [x, y, z] = F3.M.at(d.bone, p); return [(x * c + z * s) * d.k, -(y * .866 - (z * c - x * s) * .5) * d.k - d.lift]; };
     const crown = at([0, 1.775, -.02]), brow = at([0, 1.625, .135]), neck = at([0, 1.355, .10]), w = d.child ? .86 : 1; return { x: crown[0], y: crown[1], width: 17 * w, hair: 16 * w, collar: neck[1], top: crown[0], brow: brow[1], mirrored: sin(d.yaw) < 0 };
   }
-  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, want, files, model, recipe, pose, riding, steed, decode, version: 'b52c21acf0' };
+  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, want, files, model, recipe, pose, riding, steed, decode, version: 'a35692fe83' };
 })();
