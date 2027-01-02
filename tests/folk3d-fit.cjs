@@ -116,18 +116,42 @@ async function build(name, get) {
     dyed++;
   }
   assert(dyed > 100);
-  const child = Object.keys(cast).find(k => cast[k].child && cast[k].f && cast[k].hold !== 'tray');
-  assert(child);
-  assert(await build(child, () => folk.person(child)) < .21);
-  assert(loaded.has('p_' + cast[child].p.find(n => n.startsWith('coat_'))));
+  for (const [id, d] of Object.entries(cast)) {
+    if (!d.child) continue;
+    await build(id, () => folk.person(id));
+    const coat = d.p.find(n => n.startsWith('coat_'));
+    if (coat) assert(loaded.has('p_' + coat), id);
+  }
+  assert(![...loaded].some(name => name.endsWith('_waist') || name.endsWith('_open')));
   for (const part of ['coat_tunic', 'coat_dress', 'coat_armor', 'coat_robe', 'coat_gown',
-    'coat_long', 'coat_vest', 'apron_long', 'apron_short', 'over_tabard']) {
+    'coat_long', 'coat_vest', 'apron_long', 'apron_short', 'over_tabard', 'neck_mantle', 'over_cloak']) {
     const id = Object.keys(cast).find(k => cast[k].p.includes(part) && cast[k].f &&
       !cast[k].child && !folk.crowd.has('soul ' + k));
     assert(id, part);
     const front = await build(id, () => folk.person(id));
-    assert(loaded.has('p_' + part + '_f'), part);
+    const suffix = ['neck_mantle', 'over_cloak'].includes(part) ? '_open' : '_waist';
+    assert(loaded.has('p_' + part + suffix), part);
     assert(front > .21, id);
+  }
+  // An NPC can be recoloured without changing the shared player top.
+  const owner = 'spritemaker_meadow_innkeeper';
+  const swatches = folk.files.get('fit_petal').d.K.slice();
+  const custom = cloth => folk.person(owner, { skin: '#9e7052', hair: '#493428', cloth });
+  await build('Innkeeper green', () => custom('#527955'));
+  const green = mesh;
+  await build('Innkeeper blue', () => custom('#305588'));
+  assert(!mesh.equals(green));
+  assert.deepEqual(folk.files.get('fit_petal').d.K, swatches);
+
+  // With the top missing, load the former outfit including the apron bib.
+  const fallback = { Figures3D: window.Figures3D };
+  vm.runInNewContext(fs.readFileSync(path.join(client, 'folk3d.js'), 'utf8'), {
+    window: fallback, TextDecoder, fetch: async url => url.includes('fit_petal.bin') ? { ok: false, status: 404 } : fetch(url)
+  });
+  const town = fallback.Folk3D;
+  await build('NPC outfit fallback', () => town.person(owner));
+  for (const part of ['body_shirt_f', 'body_sleeves', 'p_coat_dress_f', 'p_apron_long_f']) {
+    assert.equal(town.files.get(part)?.state, 1, part);
   }
   console.log('Player fits and NPC clothing passed.');
 })().catch(err => { console.error(err); process.exitCode = 1; });

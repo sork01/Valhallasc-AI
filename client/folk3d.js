@@ -175,6 +175,9 @@
       I: Uint32Array.from(indices), P, N: armor.N.map(take), C: armor.C.map(take),
       K: take(armor.K), A: take(armor.A), J: armor.J.map(take) };
 
+    return { lower, upper: paintTop(top, palette, armor.dye) };
+  }
+  function paintTop(top, palette, dye) {
     // Packed swatches start at 201. Leave skin (1) to the player palette.
     const colors = palette.map(([rgb]) => hex(rgb));
     const C = top.C.map(a => a.slice()), K = top.K.slice();
@@ -184,7 +187,7 @@
       for (let k = 0; k < 3; k++) C[k][i] = min(255, round(colors[s][k] * C[k][i] / 160));
       K[i] = palette[s][1] ? DYED : 0;
     }
-    return { lower, upper: { ...top, C, K, dye: armor.dye } };
+    return { ...top, C, K, dye };
   }
   const shirtFor = fitted => fitted ? 'body_shirt_f' : 'body_shirt';
   function recipe(cls, look, worn) {
@@ -352,14 +355,75 @@
   const FIX = { wood: ['#33221a', '#5e4030', '#8c6344', '#bd9268'], gold: ['#6e4a12', '#a87820', '#deb045', '#fff0b0'], steel: ['#3a4452', '#66727f', '#a4b0bc', '#eef4fa'], leather: ['#2c1d16', '#4e3426', '#7a5438', '#a87e58'], paper: ['#9a8a6c', '#cbbc9c', '#efe5cb', '#fffbf0'], fur: ['#7c7468', '#aaa294', '#d8d0c2', '#f8f4ea'], red: ['#5a1a18', '#8e2c26', '#c44638', '#f08c76'], green: ['#23401e', '#3a662c', '#5f9446', '#a4cc7c'], coal: ['#15161c', '#2a2c36', '#454856', '#747888'], blue: ['#1c3060', '#2e4e8e', '#5078c0', '#98b6ec'], bread: ['#5e3c1c', '#8f6430', '#c4934e', '#eccb8c'], shirt: ['#8c806a', '#bcb098', '#e6dcc6', '#fffaee'], plume: ['#7a7e8c', '#b4b8c6', '#e8ebf4', '#ffffff'] };
   let cast = null; const crowd = new Map(), souls = new WeakMap(), IRIS = ['#5a7ca8', '#6a5038', '#4f7a52', '#7a6a9a', '#8a6a34', '#4a4a56'], sum = s => { let h = 7; for (const c of s) h = h * 31 + c.charCodeAt(0) >>> 0; return h; };
   function casting() { if (!cast) { cast = {}; const v = window.Folk3D.version; fetch(DIR + 'people.json' + (v ? '?v=' + v : '')).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { cast = j; }).catch(() => { cast = { people: {} }; }); } return cast.people; }
+  // Match cuts to the garment and what is worn over it. Only explicitly
+  // adult female designs can use a top that replaces the shirt and sleeves.
+  function townCut(d) {
+    if (!d.f || d.child !== 0) return;
+    const has = n => d.p.includes(n);
+    const apron = has('apron_short') || has('apron_long');
+    switch (d.p.find(n => n.startsWith('coat_'))) {
+      case 'coat_armor': return has('over_tabard') ? 'vanguard' : 'scallop';
+      case 'coat_gown': return has('neck_fur') || has('neck_mantle') ? 'star' : 'crescent';
+      case 'coat_robe': return has('hat_veil') || apron ? 'dawn' : 'star';
+      case 'coat_dress': return apron ? 'petal' : 'crescent';
+      case 'coat_vest': return has('back_quiver') ? 'twin' : 'duelist';
+      case 'coat_long': return has('back_cape') ? 'shadow' : 'ranger';
+      case 'coat_tunic':
+        if (has('over_tabard')) return 'vanguard';
+        if (has('back_quiver') || has('chest_strap')) return 'ranger';
+        return apron ? 'duelist' : 'leaf';
+    }
+  }
+  // The shared tops include a lining for player belts. Town skirts already
+  // fill that space. Omit the low accent disc without changing player indices.
+  const townTops = new WeakMap();
+  function townTop(top) {
+    if (townTops.has(top)) return townTops.get(top);
+    const keep = [];
+    const lining = i => top.K[i] === 202 && top.P[3 * i + 1] < .99;
+    for (let i = 0; i < top.ni; i += 3) {
+      const a = top.I[i], b = top.I[i + 1], c = top.I[i + 2];
+      if (!lining(a) || !lining(b) || !lining(c)) keep.push(a, b, c);
+    }
+    const result = { ...top, ni: keep.length, I: Uint32Array.from(keep) };
+    townTops.set(top, result);
+    return result;
+  }
+  const townLayer = n => /^(coat_|apron_|over_tabard$)/.test(n);
+  function townParts(d, cut) {
+    const fitted = d.f && !d.child;
+    const piece = n => {
+      if (cut && (n === 'neck_mantle' || n === 'over_cloak')) return 'p_' + n + '_open';
+      const suffix = cut ? '_waist' : '_f';
+      return 'p_' + n + (fitted && townLayer(n) ? suffix : '');
+    };
+    const names = ['body_kind_' + (d.f ? 'f' : 'm'),
+      ...(cut ? ['fit_' + cut] : ['body_sleeves', shirtFor(fitted)]), 'body_hands',
+      ...(d.tail ? [] : ['body_trousers', 'body_boots']),
+      ...(d.top ? ['body_hair_' + (d.top === 'part' ? 'neat' : d.top)] : []), ...d.p.map(piece)];
+    return names.map(want);
+  }
   function person(design, own) {      // the model of one design (recoloured for `own` = { skin, hair, cloth }), null while pieces are on their way, undefined when there is none
     const who = casting(); if (!who) return null; const d = who[design]; if (!d) return undefined; const key = 'soul ' + design + (own ? '|' + own.skin + own.hair + own.cloth : ''), b = crowd.get(key); if (b) { b.seen = ++turnNo; return b; }
-    const fitted = d.f && !d.child;
-    const piece = n => 'p_' + n + (fitted && /^(coat_|apron_|over_tabard$)/.test(n) ? '_f' : '');
-    const names = ['body_kind_' + (d.f ? 'f' : 'm'), 'body_sleeves', shirtFor(fitted), 'body_hands', ...(d.tail ? [] : ['body_trousers', 'body_boots']), ...(d.top ? ['body_hair_' + (d.top === 'part' ? 'neat' : d.top)] : []), ...d.p.map(piece)], parts = names.map(want); if (parts.some(p => !p.state)) return null; if (parts[0].state < 0) return undefined;
+    let cut = townCut(d), parts = townParts(d, cut);
+    // Fall back to the entire old outfit if a fitted layer is unavailable.
+    if (cut && parts.some(p => p.state < 0)) {
+      cut = null;
+      parts = townParts(d);
+    }
+    if (parts.some(p => !p.state)) return null;
+    if (parts[0].state < 0) return undefined;
     const R = {}; for (const k in d.r) R[k] = cast.ramps[d.r[k]]; const shades = (c, l) => l.map(q => '#' + hex(c).map(v => min(255, round(q < 1 ? v * q : v + (255 - v) * (q - 1))).toString(16).padStart(2, '0')).join('')); if (own?.skin) R.skin = shades(own.skin, [.62, .82, 1, 1.25]); if (own?.hair) R.hair = shades(own.hair, [.5, .75, 1, 1.3]); if (own?.cloth) R.cloth = shades(own.cloth, [.45, .7, 1, 1.45]);
-    const colours = { skin: R.skin[2], hair: R.hair[2], iris: IRIS[sum(design) % IRIS.length], pants: d.pants, shirt: d.sh, boots: d.boots }, list = parts.filter(p => p.d).map(p => ({ d: p.d.named || !p.d.ramps ? p.d : p.d })), covers = list.filter(l => /^(coat|over)/.test(l.d.part)).map(l => l.d);
-    const filled = list.map(({ d: q }) => q.ramps && typeof q.ramps[0] === 'string' ? { d: { ...q, ramps: q.ramps.map(n => R[n] || FIX[n] || R.cloth) } } : { d: q }), name = 'folk ' + key; F3.add(name, join(filled, { her: !!d.f, child: d.child, rigid: d.p.includes('coat_armor'), colours, cover: cover(covers) })); const o = { name, d, seen: ++turnNo }; crowd.set(key, o);
+    const colours = { skin: R.skin[2], hair: R.hair[2], iris: IRIS[sum(design) % IRIS.length], pants: d.pants, shirt: d.sh, boots: d.boots };
+    const list = parts.filter(p => p.d).map(p => ({ d: p.d }));
+    if (cut) {
+      const primary = d.p.includes('coat_armor') ? 'armor' : 'cloth';
+      const palette = [primary, 'sash', 'trim', 'accent'].map(k => [(R[k] || R.cloth)[2], false]);
+      const torso = list.find(q => q.d.upperBody);
+      torso.d = paintTop(townTop(torso.d), palette);
+    }
+    const covers = list.filter(l => /^(coat|over)/.test(l.d.part)).map(l => l.d);
+    const filled = list.map(({ d: q }) => q.ramps && typeof q.ramps[0] === 'string' ? { d: { ...q, ramps: q.ramps.map(n => R[n] || FIX[n] || R.cloth) } } : { d: q }), name = 'folk ' + key; F3.add(name, join(filled, { her: !!d.f, child: d.child, rigid: !!cut || d.p.includes('coat_armor'), colours, cover: cover(covers) })); const o = { name, d, seen: ++turnNo }; crowd.set(key, o);
     if (crowd.size > 90) { const [k, e] = [...crowd].sort((a, c) => a[1].seen - c[1].seen)[0]; F3.drop?.(e.name); crowd.delete(k); } return o;
   }
   const HOLD = {
@@ -394,5 +458,5 @@
     const d = souls.get(n)?.drawn; if (!d || !F3.on) return null; const c = Math.cos(d.yaw), s = sin(d.yaw), at = p => { const [x, y, z] = F3.M.at(d.bone, p); return [(x * c + z * s) * d.k, -(y * .866 - (z * c - x * s) * .5) * d.k - d.lift]; };
     const crown = at([0, 1.775, -.02]), brow = at([0, 1.625, .135]), neck = at([0, 1.355, .10]), w = d.child ? .86 : 1; return { x: crown[0], y: crown[1], width: 17 * w, hair: 16 * w, collar: neck[1], top: crown[0], brow: brow[1], mirrored: sin(d.yaw) < 0 };
   }
-  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, want, files, model, recipe, pose, riding, steed, decode, version: 'cb639ce09d' };
+  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, want, files, model, recipe, pose, riding, steed, decode, version: 'de735f4bdc' };
 })();

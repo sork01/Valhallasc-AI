@@ -34,6 +34,19 @@ python3 scripts/figures3d/stamp.py
 node tests/folk3d-fit.cjs
 ```
 
+### Fitted NPC clothing
+
+Adult female NPCs use the same cuts with their own cloth, sash, trim and accent colours. The wardrobe in `folk/people.mjs` supplies the skirt, sleeves, waist apron and open outer layers. Keep the full `_f` outfits for fallback. After preparing the ground cache above, rebuild the NPC layers with the following commands.
+
+```sh
+node scripts/figures3d/folk/people.mjs client/assets/folk3d 0 1 \
+  coat_tunic_waist coat_long_waist coat_robe_waist coat_dress_waist coat_gown_waist \
+  coat_vest_waist coat_armor_waist apron_long_waist apron_short_waist over_tabard_waist \
+  neck_mantle_open over_cloak_open
+python3 scripts/figures3d/stamp.py
+node tests/folk3d-fit.cjs
+```
+
 ## Festival bosses (`bosses/`)
 The six seasonal bosses are sculpted from scratch and moved by code (`client/bosses3d.js`), so they do not follow their old sprites.
 
