@@ -7,6 +7,7 @@ impl World {
         session: u64,
         npc: &str,
         changes: BTreeMap<String, String>,
+        hair: Option<u8>,
     ) {
         let Some(p) = self.players.get(&session) else {
             return;
@@ -30,7 +31,10 @@ impl World {
             Err("Stand beside a Transmog Master, out of combat and dismounted.")
         } else {
             let mut next = c.clone();
-            match next.apply_transmogs(&changes) {
+            match next
+                .restyle_hair(hair)
+                .and_then(|()| next.apply_transmogs(&changes))
+            {
                 Err(e) => Err(e),
                 Ok(fee) => match self.store.save_many([&next].into_iter()) {
                     Err(e) => {

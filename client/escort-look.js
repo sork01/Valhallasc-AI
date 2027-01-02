@@ -5,7 +5,7 @@
 // tests/fixtures/escort-looks.txt.
 (() => {
   const DEFAULT = {
-    race: 'human',
+    race: 'human', hairStyle: 0,
     warriorArmor: 'crimson', warriorWeapon: 'sword', mageArmor: 'apprentice', mageWeapon: 'ash',
     assassinArmor: 'shadow', assassinWeapon: 'daggers', priestArmor: 'pilgrim', priestWeapon: 'mace',
     hunterArmor: 'scout', hunterWeapon: 'shortbow',

@@ -141,6 +141,17 @@ impl Character {
         }
         look
     }
+    /// Another hairstyle, or none asked for. Hair costs nothing and is part of the real look.
+    pub fn restyle_hair(&mut self, style: Option<u8>) -> Result<(), &'static str> {
+        match style {
+            Some(style) if style > crate::model::HAIR_STYLES => Err("Invalid hairstyle."),
+            Some(style) => {
+                self.look.hair_style = style;
+                Ok(())
+            }
+            None => Ok(()),
+        }
+    }
     /// Validate the whole batch before charging. Reverting ("real") is always free, even on empty slots.
     pub fn apply_transmogs(
         &mut self,

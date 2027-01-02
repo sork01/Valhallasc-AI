@@ -26,7 +26,7 @@
       warriorLoading: 'Calling the Warrior…', warriorError: 'Warrior sprites could not load. Select Warrior again to retry.',
       warriorArmorNames: ['Simple cloth', 'Crimson guard', 'Azure guard'], warriorWeaponNames: ['Empty hands', 'Sword & shield', 'Royal sword & shield'],
       mageDesc: 'A rune caster with powerful ranged spells. Equip robes and staffs to change your look and strength.',
-      equipment: 'Character (E)', gender: 'Body', male: 'Male', female: 'Female', hair: 'Hair', weapon: 'Staff', mageTip: 'Click the Mage to cast. Robes and staffs can be changed in the field with E.',
+      equipment: 'Character (E)', gender: 'Body', male: 'Male', female: 'Female', hair: 'Hair', hairStyle: 'Hairstyle', hairNames: Hairstyles.NAMES, weapon: 'Staff', mageTip: 'Click the Mage to cast. Robes and staffs can be changed in the field with E.',
       mageLoading: 'Summoning the Mage…', mageError: 'Mage sprites could not load. Select Mage again to retry.',
       mageArmorNames: ['Simple cloth', 'Apprentice', 'Runic'], mageWeaponNames: ['Empty hands', 'Ash staff', 'Crystal staff'],
       assassinDesc: 'A swift duelist with twin blades and deadly critical strikes. Shadowstep through danger with ‹dash›.',
@@ -63,7 +63,7 @@
       warriorLoading: '워리어 소환 중…', warriorError: '워리어를 불러오지 못했습니다. 다시 선택해 주세요.',
       warriorArmorNames: ['기본 옷', '진홍 갑옷', '청람 갑옷'], warriorWeaponNames: ['맨손', '검과 방패', '왕실 검과 방패'],
       mageDesc: '강력한 원거리 주문을 사용하는 마법사. 로브와 지팡이를 바꾸면 외형과 능력이 달라집니다.',
-      equipment: '장비 (E)', gender: '체형', male: '남성', female: '여성', hair: '머리', weapon: '지팡이', mageTip: '마법사를 눌러 주문을 시전하세요. 필드에서 E 키로 장비를 바꿀 수 있습니다.',
+      equipment: '장비 (E)', gender: '체형', male: '남성', female: '여성', hair: '머리', hairStyle: '머리 모양', hairNames: { male: ['직업 기본', '모히칸', '상투', '사자 갈기', '곱슬머리', '전사의 땋은 머리'], female: ['직업 기본', '양갈래', '쌍둥이 만두머리', '픽시 컷', '땋은 왕관', '옆으로 땋은 머리'] }, weapon: '지팡이', mageTip: '마법사를 눌러 주문을 시전하세요. 필드에서 E 키로 장비를 바꿀 수 있습니다.',
       mageLoading: '마법사 소환 중…', mageError: '마법사를 불러오지 못했습니다. 다시 선택해 주세요.',
       mageArmorNames: ['기본 옷', '견습 로브', '룬 로브'], mageWeaponNames: ['맨손', '나무 지팡이', '수정 지팡이'],
       assassinDesc: '쌍검과 치명타를 사용하는 민첩한 암살자. ‹dash› 키로 위험을 뚫고 질주하세요.',
@@ -414,7 +414,7 @@
   const equipmentKeys = c => [c.class + 'Armor', c.class + 'Weapon'];
   const NAMES = ['Bjorn', 'Ragna', 'Thora', 'Ulfar', 'Freya', 'Gunnar', 'Sunwoo', 'Haneul', 'Minjae', 'Dolgi', 'Eirik', 'Seoyun', 'Astrid', 'Jihoon'];
   const randName = () => NAMES[Math.floor(Math.random() * NAMES.length)];
-  const defaultCfg = () => ({ name: randName(), class: 'warrior', gender: 'male', race: 'human', hairColor: 0, skin: 0, armor: 0, rune: 0, warriorArmor: 'crimson', warriorWeapon: 'sword', mageArmor: 'apprentice', mageWeapon: 'ash', assassinArmor: 'shadow', assassinWeapon: 'daggers', priestArmor: 'pilgrim', priestWeapon: 'mace', hunterArmor: 'scout', hunterWeapon: 'shortbow' });
+  const defaultCfg = () => ({ name: randName(), class: 'warrior', gender: 'male', race: 'human', hairStyle: 0, hairColor: 0, skin: 0, armor: 0, rune: 0, warriorArmor: 'crimson', warriorWeapon: 'sword', mageArmor: 'apprentice', mageWeapon: 'ash', assassinArmor: 'shadow', assassinWeapon: 'daggers', priestArmor: 'pilgrim', priestWeapon: 'mace', hunterArmor: 'scout', hunterWeapon: 'shortbow' });
   const idx = (v, n) => { v = Math.floor(+v); return v >= 0 && v < n ? v : 0; };
   let cfg = defaultCfg();
   const load = c => {
@@ -423,7 +423,7 @@
     cfg.hairColor = idx(cfg.hairColor, OPT.hairColors.length); cfg.skin = idx(cfg.skin, OPT.skinColors.length);
     cfg.armor = idx(cfg.armor, OPT.armors); cfg.rune = idx(cfg.rune, OPT.runeHues.length);
     cfg.class = ['mage', 'assassin', 'priest', 'hunter'].includes(cfg.class) ? cfg.class : 'warrior';
-    cfg.gender = cfg.gender === 'female' ? 'female' : 'male';
+    cfg.gender = cfg.gender === 'female' ? 'female' : 'male'; cfg.hairStyle = Hairstyles.valid(cfg.hairStyle);
     cfg.race = MageSprite.RACES.includes(cfg.race) ? cfg.race : 'human';
     if (modular(cfg)) { cfg.hairColor = idx(cfg.hairColor, spriteClass(cfg).HAIR.length); cfg.skin = idx(cfg.skin, spriteClass(cfg).skinPalette(cfg).length); }
     const warriorGear = WarriorSprite.equipment(cfg); cfg.warriorArmor = warriorGear.armor; cfg.warriorWeapon = warriorGear.weapon;
@@ -578,8 +578,9 @@
     select.value = selected; select.addEventListener('change', () => change(select.value));
     return row(label, select);
   }
+  let hairPicker = null; const hairOf = {};      // the style last chosen for each body
   function buildControls() {
-    custom.replaceChildren();
+    custom.replaceChildren(); hairPicker = null;
     const input = el('input', { class: 'field', id: 'name', type: 'text', maxlength: '16', autocomplete: 'off', placeholder: t('namePh'), 'aria-label': t('name') });
     input.value = cfg.name;
     input.addEventListener('input', () => { cfg.name = input.value; saveDraft(); input.classList.remove('bad'); });
@@ -601,7 +602,7 @@
       const seg = el('div', { class: 'seg', role: 'group', 'aria-label': t('gender') });
       for (const g of ['male', 'female']) {
         const b = el('button', { class: 'segb', type: 'button', id: 'gender-' + g, 'data-gender': g, 'aria-pressed': String(cfg.gender === g), text: t(g) });
-        b.addEventListener('click', () => { if (cfg.gender === g) return; cfg.gender = g; buildControls(); refresh(); updateClass(); castPreview(); blip(760); });
+        b.addEventListener('click', () => { if (cfg.gender === g) return; hairOf[cfg.gender] = cfg.hairStyle; cfg.gender = g; cfg.hairStyle = hairOf[g] || 0; buildControls(); refresh(); updateClass(); castPreview(); blip(760); });
         seg.append(b);
       }
       custom.append(row(t('gender'), seg));
@@ -609,6 +610,7 @@
     const sw = (k, list, labelKey) => { const d = el('div', { class: 'swatches' }); list.forEach((c, i) => d.append(opt(k, i, 'sw', `${t(labelKey)} ${i + 1}`, c))); return d; };
     const isModular = modular(cfg), C = spriteClass(cfg);
     custom.append(row(t(isModular ? 'hair' : 'hairBeard'), sw('hairColor', isModular ? C.HAIR : OPT.hairSwatch, isModular ? 'hair' : 'hairBeard')));
+    if (isModular) { hairPicker = Hairstyles.picker({ label: t('hairStyle'), names: t('hairNames') }); custom.append(row(t('hairStyle'), hairPicker.root)); hairPicker.set(cfg.hairStyle); hairPicker.update(C, cfg); }
     custom.append(row(t('skin'), sw('skin', isModular ? C.skinPalette(cfg) : OPT.skinSwatch, 'skin')));
     if (isModular) {
       for (const key of equipmentKeys(cfg)) custom.append(gearSelect(key, cfg[key], value => { cfg[key] = value; refresh(); blip(760); }));
@@ -634,6 +636,7 @@
   }
   function refresh() {
     custom.querySelectorAll('button[data-k]').forEach(b => b.setAttribute('aria-pressed', String(String(cfg[b.dataset.k]) === b.dataset.v)));
+    hairPicker?.set(cfg.hairStyle); hairPicker?.update(spriteClass(cfg), cfg);
     view.set(cfg); const sprite = currentSprite(cfg); if (sprite) { sprite.set(cfg); paintMage(performance.now()); } saveDraft();
   }
   function updateClass() {

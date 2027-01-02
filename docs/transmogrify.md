@@ -58,3 +58,7 @@ The isolated release passed all 13 transmogrify Rust tests, the retained achieve
 Receipt: `/home/serveperry/webserver/www/Valhalla/transmog-release-receipt.json`. Executable and consistent running/stopped database backups, validation scripts and journal: `/media/raid/valhallasc-data/backups/transmog-release-20261120T203841Z/`. Main’s unrelated hat/hair work was preserved byte-for-byte and excluded.
 
 The manual `valhalla-transmog-test.service` is stopped and its separate Apache Include was removed. Its frozen client/executable, independent DB, five class characters with 21 dungeon sets each and private credentials remain under `/media/raid/valhallasc-data/transmogrify-test/`; preserve tester progress and restart only when requested. The independent fishing test service remains inactive. Public service restarts and future browser runs require their own authorization.
+
+## Hairstyles
+
+The same window changes a character's hairstyle, free of charge: `transmogrify` carries an optional `hair` (0 = the class's own hair, 1 to 5 = one of the styles of the character's gender). It is stored in the real look (`hairStyle`), not in the wardrobe, and is also chosen on the creation screen. Names and the picker are in `client/hairstyles.js`, the sculptures in `scripts/figures3d/folk/hairdos.mjs` (`node pack.mjs body <folder> 0 1 hair_s1_m`), and what is seen of them under a helmet in the same file (`HATS`). Only the 3D figures wear them: the old sprites have their hair drawn in.

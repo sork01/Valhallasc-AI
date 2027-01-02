@@ -128,6 +128,9 @@ impl Class {
     }
 }
 
+/// Hairstyles to choose from besides the class's own, for men and for women.
+pub const HAIR_STYLES: u8 = 5;
+
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Look {
@@ -136,6 +139,8 @@ pub struct Look {
     pub gender: Gender,
     pub race: Race,
     pub hair_color: u8,
+    /// 0 = the class's own hair, 1 to `HAIR_STYLES` = one of the styles of the character's gender (client/hairstyles.js).
+    pub hair_style: u8,
     pub skin: u8,
     pub warrior_armor: String,
     pub warrior_weapon: String,
@@ -170,6 +175,7 @@ impl Default for Look {
             gender: Gender::Male,
             race: Race::Human,
             hair_color: 0,
+            hair_style: 0,
             skin: 0,
             warrior_armor: "crimson".into(),
             warrior_weapon: "sword".into(),
@@ -216,7 +222,7 @@ impl Look {
         if !(2..=16).contains(&len) || self.name.chars().any(char::is_control) {
             return Err("Use a name of 2–16 characters.");
         }
-        if self.hair_color > 5 || self.skin > 3 {
+        if self.hair_color > 5 || self.hair_style > HAIR_STYLES || self.skin > 3 {
             return Err("Invalid appearance.");
         }
         // Every worn name must be a piece in the catalog: the class's own armor and weapon for each class, the class's
@@ -1552,6 +1558,9 @@ pub enum ClientMessage {
     Transmogrify {
         npc: String,
         changes: std::collections::BTreeMap<String, String>,
+        /// A new hairstyle, free of charge.
+        #[serde(default)]
+        hair: Option<u8>,
     },
     Fish {
         #[serde(default)]

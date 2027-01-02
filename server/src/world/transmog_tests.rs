@@ -37,6 +37,7 @@ fn apply(w: &mut World, id: &str) {
         ClientMessage::Transmogrify {
             npc: "city_transmog".into(),
             changes: BTreeMap::from([("chest".into(), id.into())]),
+            hair: None,
         },
     );
 }
@@ -176,6 +177,7 @@ fn transmog_world_refuses_wrong_npc_range_life_combat_mount_and_trade_without_ch
                 1,
                 "city_smith",
                 BTreeMap::from([("chest".into(), id.clone())]),
+                None,
             );
         } else {
             apply(&mut w, &id);
@@ -251,4 +253,23 @@ fn transmog_world_four_city_masters_are_real_and_reachable() {
             .count(),
         4
     );
+}
+
+#[test]
+fn transmog_world_restyles_hair_for_free_beside_the_master_only() {
+    let (mut w, mut rx, token, _) = fixture();
+    let gold = w.players[&1].character.gold;
+    w.transmogrify(1, "city_smith", BTreeMap::new(), Some(3));
+    assert_eq!(w.players[&1].character.look.hair_style, 0);
+    w.transmogrify(1, "city_transmog", BTreeMap::new(), Some(200));
+    assert_eq!(w.players[&1].character.look.hair_style, 0);
+    w.transmogrify(1, "city_transmog", BTreeMap::new(), Some(3));
+    assert_eq!(w.players[&1].character.look.hair_style, 3);
+    assert_eq!(w.players[&1].character.gold, gold);
+    assert_eq!(
+        w.store.load(&token).unwrap().unwrap().look.hair_style,
+        3,
+        "the new hair is saved at once"
+    );
+    drain(&mut rx);
 }

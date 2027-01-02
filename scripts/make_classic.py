@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'f62162ad'
-SHARED = {'sv-data.js', 'online.js',      # only gained lines; only a picture's full address
+SHARED = {'sv-data.js', 'online.js', 'transmog.js',      # only gained lines; only a picture's full address; only gained the hairstyles
           'magesprite.js', 'npc-art.js'}      # draw the plain sprites by themselves where figures.js is not loaded
 FIELD = (ROOT / 'client/field.js').read_text()
 AHEAD = FIELD[FIELD.index('  let fetchAt = 0; const AHEAD'):FIELD.index('  function draw(t) {')].replace(' || arrival)', ')')
@@ -32,6 +32,14 @@ HOOKS = {
         ('finally { hero.mounted = mounted;', 'finally { hero.striding = false; hero.mounted = mounted;'),
     ],
     'game.js': [
+        ("gender: 'male', race: 'human', hairColor: 0,", "gender: 'male', race: 'human', hairStyle: 0, hairColor: 0,"),
+        ("    cfg.gender = cfg.gender === 'female' ? 'female' : 'male';\n", "    cfg.gender = cfg.gender === 'female' ? 'female' : 'male'; cfg.hairStyle = Hairstyles.valid(cfg.hairStyle);\n"),
+        ("gender: 'Body', male: 'Male', female: 'Female', hair: 'Hair',", "gender: 'Body', male: 'Male', female: 'Female', hair: 'Hair', hairStyle: 'Hairstyle', hairNames: Hairstyles.NAMES,"),
+        ("gender: '체형', male: '남성', female: '여성', hair: '머리',", "gender: '체형', male: '남성', female: '여성', hair: '머리', hairStyle: '머리 모양', hairNames: { male: ['직업 기본', '모히칸', '상투', '사자 갈기', '곱슬머리', '전사의 땋은 머리'], female: ['직업 기본', '양갈래', '쌍둥이 만두머리', '픽시 컷', '땋은 왕관', '옆으로 땋은 머리'] },"),
+        ('if (cfg.gender === g) return; cfg.gender = g; buildControls();', 'if (cfg.gender === g) return; hairOf[cfg.gender] = cfg.hairStyle; cfg.gender = g; cfg.hairStyle = hairOf[g] || 0; buildControls();'),
+        ('  function buildControls() {\n    custom.replaceChildren();\n', '  let hairPicker = null; const hairOf = {};      // the style last chosen for each body\n  function buildControls() {\n    custom.replaceChildren(); hairPicker = null;\n'),
+        ("    custom.append(row(t('skin'), sw('skin', isModular", "    if (isModular) { hairPicker = Hairstyles.picker({ label: t('hairStyle'), names: t('hairNames') }); custom.append(row(t('hairStyle'), hairPicker.root)); hairPicker.set(cfg.hairStyle); hairPicker.update(C, cfg); }\n    custom.append(row(t('skin'), sw('skin', isModular"),
+        ('    view.set(cfg); const sprite = currentSprite(cfg); if (sprite)', '    hairPicker?.set(cfg.hairStyle); hairPicker?.update(spriteClass(cfg), cfg);\n    view.set(cfg); const sprite = currentSprite(cfg); if (sprite)'),
         ('  function paintPortrait(sprite) {\n', "  let portraitOf = null; addEventListener('models-change', () => { if (portraitOf) setTimeout(() => paintPortrait(portraitOf)); });\n  function paintPortrait(sprite) {\n    portraitOf = sprite;\n"),
         ('    draw();\n    arriving?.then', '    draw();\n    for (const ms of [250, 700, 1500, 3000, 6000]) setTimeout(() => { if (window.Figures3D?.on && !sprite.modelled && portraitOf === sprite) draw(); }, ms);\n    arriving?.then'),
     ],
@@ -58,6 +66,9 @@ for n in names:
     page = page.replace(f'src="{n}"', f'src="classic/{n}"').replace(f'href="{n}"', f'href="classic/{n}"')
 assert page.count('<html lang="en">') == 1 and page.count('<script src="compat.js"></script>') == 1
 page = page.replace('<html lang="en">', '<html lang="en" data-world="old">').replace('<script src="compat.js"></script>', '<script src="look.js"></script>\n<script src="compat.js"></script>')
+for old, new in (('<script src="transmog.js"></script>', '<script src="hairstyles.js"></script>\n'), ('<link rel="stylesheet" href="transmog.css">', '<link rel="stylesheet" href="hairstyles.css">\n')):
+    assert page.count(old) == 1
+    page = page.replace(old, new + old)
 at = '<script src="classic/field.js"></script>'
 assert page.count(at) == 1
 page = page.replace(at, ''.join(f'<script src="{n}3d.js"></script>\n' for n in ('figures', 'folk', 'creatures', 'bosses')) + at)

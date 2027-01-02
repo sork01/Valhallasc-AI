@@ -35,9 +35,9 @@
     if (note) { glyph.dataset.transmog = id; glyph.dataset.appearance = note; }
     else { delete glyph.dataset.transmog; delete glyph.dataset.appearance; }
   }
-  let key = '', packet = null, selected = {}, host = null, sprite = null, generation = 0, raf = 0, sending = false;
+  let key = '', packet = null, selected = {}, hair = 0, picker = null, host = null, sprite = null, generation = 0, raf = 0, sending = false;
   function stop() { cancelAnimationFrame(raf); raf = 0; }
-  function close() { key = ''; host = null; packet = null; sprite = null; generation++; sending = false; stop(); }
+  function close() { key = ''; host = null; packet = null; sprite = null; picker = null; generation++; sending = false; stop(); }
   function paint(time) {
     const cv = host?.querySelector('canvas'); if (!cv || !sprite) return;
     const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.save();
@@ -47,10 +47,10 @@
     const mine = ++generation;
     stop(); sprite = null;
     const cv = host?.querySelector('canvas'); cv?.getContext('2d').clearRect(0, 0, cv.width, cv.height);
-    const look = preview(packet.look, packet.equipment || {}, selected);
+    const look = { ...preview(packet.look, packet.equipment || {}, selected), hairStyle: hair };
     window.Field?.loadSprite(look).then(s => {
       if (mine !== generation || !host) return;
-      sprite = s; let last = 0;
+      sprite = s; picker?.update(s.constructor, look); let last = 0;
       const frame = t => {
         if (!host?.isConnected || host.closest('[hidden]')) { stop(); return; }
         raf = requestAnimationFrame(frame);
@@ -59,14 +59,18 @@
       raf = requestAnimationFrame(frame);
     }).catch(() => {});
   }
+  const ownHair = p => p?.look?.hairStyle || 0, restyled = () => hair !== ownHair(packet);      // hair costs nothing
   function render(npc, next, container) {
     const signature = JSON.stringify([npc.id, next.transmogs, next.look, next.equipment, next.wardrobe, next.transmogPrice]);
-    if (signature !== key) { key = signature; selected = { ...(next.transmogs || {}) }; }
+    if (signature !== key) { key = signature; selected = { ...(next.transmogs || {}) }; hair = ownHair(next); }
     packet = next; host = container; sending = false;
     const form = node('div', null, 'transmog-layout'), controls = node('div', null, 'transmog-controls');
     const figure = node('div', null, 'transmog-figure'), cv = node('canvas'); cv.width = 240; cv.height = 320;
     cv.setAttribute('aria-label', tr('Appearance preview')); figure.append(cv);
     controls.append(node('h4', 'Transmogrify'), node('p', 'Choose appearances for your equipment slots. Upgrades keep the chosen look. Empty slots show nothing.'));
+    picker = window.Hairstyles?.picker({ label: tr('Hairstyle (free)'), names: Object.fromEntries(Object.entries(Hairstyles.NAMES).map(([g, all]) => [g, all.map(tr)])), pick: n => { if (n === hair) return; hair = n; picker.set(n); updateQuote(); updatePreview(); } });
+    const side = node('div', null, 'transmog-side');
+    if (picker) { const box = node('div', null, 'transmog-hair'); box.append(node('b', 'Hairstyle (free)'), picker.root); picker.set(hair); (matchMedia('(pointer: coarse)').matches ? side : figure).append(box); }      // under the figure where there is room, else above the other choices
     const price = node('p'); price.innerHTML = tr('Price per changed slot:') + ' ' + Money.html(next.transmogPrice || 0); controls.append(price);
     const search = node('input'); search.type = 'search'; search.placeholder = tr('Search unlocked appearances'); search.setAttribute('aria-label', search.placeholder); controls.append(search);
     const list = node('div', null, 'transmog-slots'); controls.append(list);
@@ -74,7 +78,7 @@
     function updateQuote() {
       const diff = changes(next.transmogs || {}, selected), cost = fee(diff, next.transmogPrice || 0);
       quote.innerHTML = tr('Total fee:') + ' ' + Money.html(cost) + ' · ' + tr('Your purse:') + ' ' + Money.html(next.gold || 0);
-      apply.disabled = sending || !Object.keys(diff).length || cost > (next.gold || 0);
+      apply.disabled = sending || !Object.keys(diff).length && !restyled() || cost > (next.gold || 0);
       quote.dataset.cost = String(cost);
     }
     const unlocked = (next.wardrobe || []).map(item).filter(Boolean);
@@ -97,20 +101,20 @@
     search.addEventListener('input', renderChoices);
     apply.addEventListener('click', () => {
       if (apply.disabled) return;
-      if (Online.send({ type: 'transmogrify', npc: npc.id, changes: changes(next.transmogs || {}, selected) })) {
+      if (Online.send({ type: 'transmogrify', npc: npc.id, changes: changes(next.transmogs || {}, selected), ...(restyled() ? { hair } : {}) })) {
         sending = true; updateQuote();
       }
     });
-    controls.append(quote, apply); form.append(figure, controls); container.replaceChildren(form);
+    controls.append(quote, apply); side.append(controls); form.append(figure, side); container.replaceChildren(form);
     container.className = 'transmog-workshop'; renderChoices(); updateQuote(); updatePreview();
   }
   // A refusal must allow correcting/retrying the draft without discarding it.
   function error() {
     sending = false;
-    const b = host?.querySelector('button');
+    const b = host?.querySelector('[data-action="transmog-apply"]');
     if (b && packet) {
       const diff = changes(packet.transmogs || {}, selected);
-      b.disabled = !Object.keys(diff).length || fee(diff, packet.transmogPrice || 0) > (packet.gold || 0);
+      b.disabled = !Object.keys(diff).length && !restyled() || fee(diff, packet.transmogPrice || 0) > (packet.gold || 0);
     }
   }
   window.Transmog = { render, close, error, preview, eligible, changes, fee, description, mark };

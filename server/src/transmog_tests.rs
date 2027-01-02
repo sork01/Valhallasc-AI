@@ -293,3 +293,31 @@ fn transmog_guards_batch_atomically_and_scales_fees_with_free_noops() {
     c.gold = 100_000;
     assert!(c.apply_transmogs(&selection("chest", &gm.id)).is_ok());
 }
+
+#[test]
+fn transmog_hair_is_free_bounded_and_kept_apart_from_gear() {
+    let mut c = hero();
+    let gold = c.gold;
+    assert_eq!(c.look.hair_style, 0);
+    for style in 1..=crate::model::HAIR_STYLES {
+        c.restyle_hair(Some(style)).unwrap();
+        assert_eq!(c.appearance_look().hair_style, style);
+        assert!(c.look.validate().is_ok());
+    }
+    c.restyle_hair(None).unwrap();
+    assert_eq!(c.look.hair_style, crate::model::HAIR_STYLES);
+    assert!(c.restyle_hair(Some(crate::model::HAIR_STYLES + 1)).is_err());
+    assert_eq!(c.look.hair_style, crate::model::HAIR_STYLES);
+    assert_eq!(c.gold, gold);
+    c.look.hair_style = crate::model::HAIR_STYLES + 1;
+    assert!(c.look.validate().is_err());
+}
+
+#[test]
+fn transmog_hair_is_the_class_style_for_characters_saved_before_it() {
+    let mut saved = serde_json::to_value(hero().look).unwrap();
+    assert_eq!(saved["hairStyle"], 0);
+    saved.as_object_mut().unwrap().remove("hairStyle");
+    let look: Look = serde_json::from_value(saved).unwrap();
+    assert_eq!(look.hair_style, 0);
+}

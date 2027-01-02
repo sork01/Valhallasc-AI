@@ -194,13 +194,19 @@
     }
     return { ...top, C, K, dye };
   }
+  // The chosen hairstyle (client/hairstyles.js), or the class's own; and what is seen of it under a helmet, a hat or a hood.
+  const HATTED = { s3_m: 's3_m_hat', s5_m: 's5_m_hat', s1_f: 's1_f_hat', s2_f: 'hat_f', s5_f: 's5_f_hat' };
+  function hairFor(cls, look, f) {
+    const n = look.hairStyle | 0, own = n > 0 && n < 6 ? `s${n}_${f}` : '';
+    return own ? { hair: 'body_hair_' + own, hat: 'body_hair_' + (HATTED[own] || 'hat') } : { hair: `body_hair_${cls}_${f}`, hat: f === 'f' ? 'body_hair_hat_f' : 'body_hair_hat' };
+  }
   const shirtFor = fitted => fitted ? 'body_shirt_f' : 'body_shirt';
   function recipe(cls, look, worn) {
     const f = look.gender === 'female' ? 'f' : 'm', L = [`body_head_${f}`], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => [s, `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`]);
     if (f === 'f' && cls === 'warrior' && worn.armor === 'crimson') {
       gear.find(([slot]) => slot === 'armor')[1] += '_f';
     }
-    if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', shirtFor(f === 'f'), 'body_boots', 'body_hands'); return { body: L, hair: `body_hair_${cls}_${f}`, hat: f === 'f' ? 'body_hair_hat_f' : 'body_hair_hat', gear };
+    if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', shirtFor(f === 'f'), 'body_boots', 'body_hands'); return { body: L, ...hairFor(cls, look, f), gear };
   }
   const built = new Map(), RIGHT = 8, LEFT = 11, GRIP = [.446, .752, .040]; let turnNo = 0;
   function model(key, cls, look, worn, paintOf, colours) {      // the name of the finished model, or null while a piece is still on its way
@@ -296,7 +302,7 @@
   function draw(sprite, g, h, t, scale, dance) {      // g stands at the feet, already scaled by `scale` as for the sprite
     if (!F3.on) return false; const cls = CLASS(sprite); if (!cls) return false; const look = sprite.look, worn = dressed(sprite), C = sprite.constructor;
     let a = acts.get(sprite); if (!a) acts.set(sprite, a = { t, x: h.x, y: h.y, yaw: null, phase: 0, was: '', since: t, sway: 0, vs: 0 });
-    if (a.worn !== worn || a.lookAt !== look) { a.worn = worn; a.lookAt = look; const race = look.race || 'human', skin = C.skinPalette(look), colours = { shirt: SHIRT[cls], skin: skin[look.skin || 0] || skin[0], hair: C.HAIR[look.hairColor || 0] || C.HAIR[0], iris: EYES[cls] }; a.key = [cls, look.gender, race, colours.skin, colours.hair, ...SLOTS.map(s => worn[s] + '~' + (sprite.worn?.[s] || ''))].join('|'); a.colours = colours; }
+    if (a.worn !== worn || a.lookAt !== look) { a.worn = worn; a.lookAt = look; const race = look.race || 'human', skin = C.skinPalette(look), colours = { shirt: SHIRT[cls], skin: skin[look.skin || 0] || skin[0], hair: C.HAIR[look.hairColor || 0] || C.HAIR[0], iris: EYES[cls] }; a.key = [cls, look.gender, race, look.hairStyle | 0, colours.skin, colours.hair, ...SLOTS.map(s => worn[s] + '~' + (sprite.worn?.[s] || ''))].join('|'); a.colours = colours; }
     const colourOf = slot => ({ paint: sprite.tintLut?.get(`${slot}_${sprite.equipment[slot]}`)?.paint, tint: C.resolveGear?.(slot, sprite.worn?.[slot])?.tint });
     const fallen = (h.dead || h.isCorpse) && worn.wings && (a.fallen?.from === worn ? a.fallen : a.fallen = { from: worn, worn: { ...worn, wings: '' } });      // the wings are gone once the wearer falls
     const bare = fallen || dance && worn.weapon && (a.bare?.from === worn ? a.bare : a.bare = { from: worn, worn: { ...worn, weapon: '' } });      // weapons are put away for a dance (until that model is in, they are not)
@@ -355,6 +361,10 @@
   let apartNow = false; function apart(sprite, fn) { const was = acts.get(sprite); acts.delete(sprite); apartNow = true; try { return F3.alone(fn); } finally { apartNow = false; if (was) acts.set(sprite, was); else acts.delete(sprite); } }
   function bust(sprite, S) {      // head and shoulders on a square canvas, or null while the model is still coming in
     if (!F3.on || !CLASS(sprite)) return null; const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), z = S / 56, up = sprite.look.race === 'gnome' ? 74 : 101; g.translate(S / 2, S / 2 + up * z); g.scale(z * 1.3, z * 1.3); return apart(sprite, () => draw(sprite, g, { fx: 1, fy: .62 }, 1.2, 1.3)) ? c : null;
+  }
+  function hairdo(C, look, S) {      // the same for a hairstyle in the picker: a bare head, and room for what stands up from it
+    if (!F3.on || !TIME[look.class]) return null; const sprite = { constructor: C, look, equipment: {}, worn: {} }, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), z = S / 53, up = look.race === 'gnome' ? 74 : 101; g.translate(S / 2, S / 2 + up * z); g.scale(z * 1.3, z * 1.3);
+    return apart(sprite, () => draw(sprite, g, { fx: 1, fy: .62 }, 1.2, 1.3)) ? c : null;
   }
   // ---- townspeople: who they are comes from people.json (one short list of pieces and colours each, made from their own drawings' descriptions) ---------
   const FIX = { wood: ['#33221a', '#5e4030', '#8c6344', '#bd9268'], gold: ['#6e4a12', '#a87820', '#deb045', '#fff0b0'], steel: ['#3a4452', '#66727f', '#a4b0bc', '#eef4fa'], leather: ['#2c1d16', '#4e3426', '#7a5438', '#a87e58'], paper: ['#9a8a6c', '#cbbc9c', '#efe5cb', '#fffbf0'], fur: ['#7c7468', '#aaa294', '#d8d0c2', '#f8f4ea'], red: ['#5a1a18', '#8e2c26', '#c44638', '#f08c76'], green: ['#23401e', '#3a662c', '#5f9446', '#a4cc7c'], coal: ['#15161c', '#2a2c36', '#454856', '#747888'], blue: ['#1c3060', '#2e4e8e', '#5078c0', '#98b6ec'], bread: ['#5e3c1c', '#8f6430', '#c4934e', '#eccb8c'], shirt: ['#8c806a', '#bcb098', '#e6dcc6', '#fffaee'], plume: ['#7a7e8c', '#b4b8c6', '#e8ebf4', '#ffffff'] };
@@ -463,5 +473,5 @@
     const d = souls.get(n)?.drawn; if (!d || !F3.on) return null; const c = Math.cos(d.yaw), s = sin(d.yaw), at = p => { const [x, y, z] = F3.M.at(d.bone, p); return [(x * c + z * s) * d.k, -(y * .866 - (z * c - x * s) * .5) * d.k - d.lift]; };
     const crown = at([0, 1.775, -.02]), brow = at([0, 1.625, .135]), neck = at([0, 1.355, .10]), w = d.child ? .86 : 1; return { x: crown[0], y: crown[1], width: 17 * w, hair: 16 * w, collar: neck[1], top: crown[0], brow: brow[1], mirrored: sin(d.yaw) < 0 };
   }
-  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, want, files, model, recipe, pose, riding, steed, decode, version: 'de735f4bdc' };
+  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, hairdo, get on() { return F3.on; }, want, files, model, recipe, pose, riding, steed, decode, version: '29dd56aa08' };
 })();

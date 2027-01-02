@@ -1,0 +1,25 @@
+.hair-picks { flex: 1; min-width: 0; }
+.hair-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.hair-pick { position: relative; min-width: 0; padding: 0; aspect-ratio: 1; overflow: hidden; cursor: pointer; border-radius: 8px; border: 2px solid rgba(245, 197, 66, .45); background: radial-gradient(circle at 50% 38%, #5a78ab, #1d2f5f 78%); }
+.hair-pick canvas { display: block; width: 100%; height: 100%; }
+.hair-pick:hover { filter: brightness(1.2); }
+.hair-pick:focus-visible { outline: 3px solid var(--cyan, #7fe3ff); outline-offset: 2px; }
+.hair-pick[aria-pressed="true"] { border-color: #ffd866; box-shadow: 0 0 0 2px #0b1538, 0 0 9px #ffd866; }
+.hair-name { display: block; margin-top: 3px; text-align: center; font-size: max(11px, 1.05cqw); line-height: 1.2; }
+/* The old sprites cannot show the styles: numbers instead of empty pictures. */
+.hair-picks.plain .hair-pick::after { content: attr(data-v); position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 700; }
+.transmog-side { min-width: 0; }
+.transmog-hair { margin: 6px 0 10px; }
+.transmog-hair > b { display: block; margin-bottom: 4px; }
+#npc-inventory .transmog-figure .hair-grid, .transmog-figure .hair-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.transmog-hair .hair-name { font-size: inherit; }
+@media (max-width: 700px) {
+  .hair-grid { grid-template-columns: repeat(3, minmax(44px, 1fr)); max-width: 250px; }
+  .hair-name { max-width: 250px; font-size: 13px; }
+}
+/* Creation screen on a computer: the pictures take the whole width of the panel, with the name on the line above. */
+@media (min-width: 701px) and (pointer: fine) {
+  #custom .row:has(.hair-picks) { display: block; position: relative; }
+  #custom .row:has(.hair-picks) .ctl { margin-top: .35cqw; }
+  #custom .hair-name { position: absolute; top: .15cqw; right: 0; margin: 0; }
+}

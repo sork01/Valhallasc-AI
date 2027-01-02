@@ -3425,7 +3425,9 @@ impl World {
             ClientMessage::QuestAbandon { id } => self.abandon_quest(session, &id),
             ClientMessage::QuestRestore { id } => self.restore_quest(session, &id),
             ClientMessage::Enchanting { request } => self.enchanting_command(session, request),
-            ClientMessage::Transmogrify { npc, changes } => self.transmogrify(session, &npc, changes),
+            ClientMessage::Transmogrify { npc, changes, hair } => {
+                self.transmogrify(session, &npc, changes, hair)
+            }
             ClientMessage::Interact { npc, offer } => {
                 self.interact(session, &npc, offer.as_deref());
             }
