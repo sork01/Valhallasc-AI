@@ -14,6 +14,8 @@ Every enemy is sculpted from its own design: 302 of them, bosses included. Two w
 3. `node floor.cjs [kinds]` measures how every dead body lies: nothing may hover.
 4. `bash ship.sh` puts `out/` and `creatures3d.js` into the client and stamps the fingerprint (`stamp.py`).
 
+For selected adult enemies, `fit.mjs` adjusts the torso and its named clothing and ornaments during packing. The model keeps its original animation weights. The profile uses metres in the resting pose. Check the packed files and layer names with `node tests/creature-fit.mjs` from the repository root.
+
 Movement is code, one plan per body type (`PLAN` in `creatures3d.js`): quad crawl slug fly strut serpent octo man thing eldmarr. `look.cjs` does not pass through `foe()`, the function the game calls: after a change to the drawing code, look in the game as well.
 
 ## People and gear (`folk/`), mounts (`mounts/`)

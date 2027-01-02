@@ -296,5 +296,5 @@
     if (s.dead) g.globalAlpha = q * clamp((1.7 - s.dieT) / .5, 0, 1); contact(g, m, B, a.yaw, F3.PX * size, s.dead ? u : 0); F3.lay(g, r, 1 / z); g.globalAlpha = q; return true;
   }
   const extent = kind => { const m = want(kind) && bodies.get(kind); return m ? [m.wide * .56 * m.fit * F3.PX, m.tall * 1.04 * m.fit * F3.PX] : null; };      // half its width and its height on the screen
-  window.Creatures3D = { add, unpack, decode, bodies, drop, picture, pose, rig, frame, joints, mix, PLAN, lowest, has, want, coming, foe, extent, asked, version: '0796f695c5' };
+  window.Creatures3D = { add, unpack, decode, bodies, drop, picture, pose, rig, frame, joints, mix, PLAN, lowest, has, want, coming, foe, extent, asked, version: '2fdaac020d' };
 })();
