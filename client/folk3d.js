@@ -139,6 +139,53 @@
     g.save(); g.globalAlpha *= Math.min(1, .25 + n * .09) * (.84 + .16 * sin(t * 1.7)); g.imageSmoothingEnabled = true; g.drawImage(c, -41, -20.5, 82, 41); g.globalCompositeOperation = 'lighter'; g.globalAlpha *= .30; g.drawImage(c, -41, -20.5, 82, 41);      // the colour itself first, then its light: light alone turns orange and pink grey on green grass
     g.restore();
   }
+  // A cut is shared across sets. Keep the original gear intact for other
+  // characters and fall back to it if either optional file is unavailable.
+  let fits;
+  function fitFor(name, armor) {
+    if (!fits) {
+      fits = { loading: true };
+      fetch(DIR + 'fits.json?v=' + window.Folk3D.version)
+        .then(r => r.ok ? r.json() : {}).then(data => { fits = data; })
+        .catch(() => { fits = {}; });
+    }
+    if (fits.loading) return null;
+    const fit = fits[name];
+    if (!fit || armor.nv !== fit.nv || armor.ni !== fit.ni) return false;
+    const top = want('fit_' + fit.cut);
+    if (!top.state) return null;
+    if (!top.d) return false;
+    return armor._fit ??= separate(armor, top.d, fit);
+  }
+  function separate(armor, top, { ranges, palette }) {
+    // Drop unused corners too, so the former chest does not affect bounds
+    // or the renderer’s skinning work. End offsets are exclusive.
+    const remap = new Int32Array(armor.nv).fill(-1), corners = [], indices = [];
+    for (let r = 0; r < ranges.length; r += 2) {
+      for (let i = ranges[r]; i < ranges[r + 1]; i++) {
+        const j = armor.I[i];
+        if (remap[j] < 0) remap[j] = corners.push(j) - 1;
+        indices.push(remap[j]);
+      }
+    }
+    const take = a => Uint8Array.from(corners, i => a[i]);
+    const P = new Float32Array(3 * corners.length);
+    corners.forEach((v, i) => P.set(armor.P.subarray(3 * v, 3 * v + 3), 3 * i));
+    const lower = { ...armor, _cape: undefined, nv: corners.length, ni: indices.length,
+      I: Uint32Array.from(indices), P, N: armor.N.map(take), C: armor.C.map(take),
+      K: take(armor.K), A: take(armor.A), J: armor.J.map(take) };
+
+    // Packed swatches start at 201. Leave skin (1) to the player palette.
+    const colors = palette.map(([rgb]) => hex(rgb));
+    const C = top.C.map(a => a.slice()), K = top.K.slice();
+    for (let i = 0; i < top.nv; i++) {
+      if (K[i] < 201) continue;
+      const s = K[i] - 201;
+      for (let k = 0; k < 3; k++) C[k][i] = min(255, round(colors[s][k] * C[k][i] / 160));
+      K[i] = palette[s][1] ? DYED : 0;
+    }
+    return { lower, upper: { ...top, C, K, dye: armor.dye } };
+  }
   const shirtFor = fitted => fitted ? 'body_shirt_f' : 'body_shirt';
   function recipe(cls, look, worn) {
     const f = look.gender === 'female' ? 'f' : 'm', L = [`body_head_${f}`], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => [s, `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`]);
@@ -152,12 +199,24 @@
     const b = built.get(key); if (b) { b.seen = ++turnNo; return b.name; } const r = recipe(cls, look, worn), top = look.race === 'mothkin' || look.race === 'tidekin' ? 'body_race_' + look.race + '_top' : null, parts = [...r.body, r.hair, r.hat, ...(top ? [top] : []), ...r.gear.map(g => g[1])].map(want); if (parts.some(p => !p.state)) return null; if (parts.slice(0, 8).some(p => p.state < 0)) return undefined;
     // Keep the ordinary shirt and sleeves as a fallback if the armour failed to load.
     const armor = r.gear.find(([slot]) => slot === 'armor');
-    const body = armor && want(armor[1]).d?.upperBody
+    const base = armor && want(armor[1]).d;
+    const fit = look.gender === 'female' && base && !base.upperBody ? fitFor(armor[1], base) : false;
+    if (fit === null) return null;
+    const over = fit ? fit.lower : base;
+    const body = base?.upperBody || fit
       ? r.body.filter(n => n !== 'body_sleeves' && n !== 'body_shirt_f') : r.body;
-    const list = body.map(n => ({ d: want(n).d })), helm = r.gear.find(g => g[0] === 'head'), kind = helm && want(helm[1]).d?.kind; list.push({ d: want(kind && kind !== 'band' ? r.hat : r.hair).d }); if (top && !(kind && kind !== 'band')) list.push({ d: want(top).d }); for (const [slot, n] of r.gear) { const p = want(n); if (p.d) list.push({ d: slot === 'armor' && r.gear.some(g => g[0] === 'cloak' && want(g[1]).d) ? caped(p.d) : p.d, ...paintOf(slot) }); }
+    const list = body.map(n => ({ d: want(n).d })), helm = r.gear.find(g => g[0] === 'head'), kind = helm && want(helm[1]).d?.kind; list.push({ d: want(kind && kind !== 'band' ? r.hat : r.hair).d }); if (top && !(kind && kind !== 'band')) list.push({ d: want(top).d });
+    for (const [slot, n] of r.gear) {
+      const d = slot === 'armor' ? over : want(n).d;
+      if (!d) continue;
+      const paint = paintOf(slot);
+      const cloak = slot === 'armor' && r.gear.some(g => g[0] === 'cloak' && want(g[1]).d);
+      list.push({ d: cloak ? caped(d) : d, ...paint });
+      if (slot === 'armor' && fit) list.push({ d: fit.upper, ...paint });
+    }
     const w = r.gear.find(g => g[0] === 'weapon'), arm = w && want(w[1]).d; if (arm) list.find(p => p.d === arm).arm = cls === 'warrior' ? [RIGHT] : [RIGHT, LEFT]; const lines = arm ? blades(arm, cls) : [];
     const held = [8, 11, 7, 10].map(b => slab(list.filter(p => p.d === arm).map(p => p.d), b)).filter(Boolean);
-    const name = 'folk ' + key; F3.add(name, join(list, { ...(o => ({ hem: o?.hem, over: o }))(r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d)[0]), knees: r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d).find(d => d?.knees), her: look.gender === 'female', colours, cover: cover(r.gear.filter(g => /armor|pants|shoulders/.test(g[0])).map(g => want(g[1]).d).filter(Boolean)) })); built.set(key, { name, lines, held, seen: ++turnNo }); if (built.size > 40) { const [k, e] = [...built].sort((a, c) => a[1].seen - c[1].seen)[0]; if (e.seen < turnNo - 400 || built.size > 160) { F3.drop?.(e.name); built.delete(k); } }      // never one that is still on the screen: a crowd of fifty would be made again in every frame
+    const name = 'folk ' + key; F3.add(name, join(list, { hem: over?.hem, over, knees: over?.knees ? over : undefined, her: look.gender === 'female', colours, cover: cover(r.gear.filter(g => /armor|pants|shoulders/.test(g[0])).map(g => want(g[1]).d).filter(Boolean)) })); built.set(key, { name, lines, held, seen: ++turnNo }); if (built.size > 40) { const [k, e] = [...built].sort((a, c) => a[1].seen - c[1].seen)[0]; if (e.seen < turnNo - 400 || built.size > 160) { F3.drop?.(e.name); built.delete(k); } }      // never one that is still on the screen: a crowd of fifty would be made again in every frame
     return name;
   }
   // What is held by bone `b` as a flat slab: its middle, and the direction it is thinnest in. A fallen hero's weapons come to rest on that side.
@@ -335,5 +394,5 @@
     const d = souls.get(n)?.drawn; if (!d || !F3.on) return null; const c = Math.cos(d.yaw), s = sin(d.yaw), at = p => { const [x, y, z] = F3.M.at(d.bone, p); return [(x * c + z * s) * d.k, -(y * .866 - (z * c - x * s) * .5) * d.k - d.lift]; };
     const crown = at([0, 1.775, -.02]), brow = at([0, 1.625, .135]), neck = at([0, 1.355, .10]), w = d.child ? .86 : 1; return { x: crown[0], y: crown[1], width: 17 * w, hair: 16 * w, collar: neck[1], top: crown[0], brow: brow[1], mirrored: sin(d.yaw) < 0 };
   }
-  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, want, files, model, recipe, pose, riding, steed, decode, version: 'a35692fe83' };
+  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, want, files, model, recipe, pose, riding, steed, decode, version: 'cb639ce09d' };
 })();

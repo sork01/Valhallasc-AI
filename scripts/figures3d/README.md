@@ -19,6 +19,21 @@ Movement is code, one plan per body type (`PLAN` in `creatures3d.js`): quad craw
 ## People and gear (`folk/`), mounts (`mounts/`)
 `p3d/human.mjs` is the body, `folk/people.mjs`, `hair.mjs`, `gear.mjs`, `wear.mjs`, `cloak.mjs` and `race.mjs` what is put on it, and `folk/pack.mjs` writes the files. `p3d/sdf.mjs` does the sculpting. `mounts/export.py` and `mounts/build.mjs` do the same for the mounts.
 
+### Fitted player armour
+
+The female Crimson variant is self-contained. Other cuts in `gear/crimson.mjs` share tops and reuse whole lower components from the original armour. The four swatches carry the main colour, accent, trim and stone. The client uses the original outfit if the cut is missing or the mesh counts differ.
+
+From the repository root, rebuild the tops after editing the cuts. Regenerate `fits.json` after any armour repack, since its ranges refer to the original triangle order. Run the stamp and test last.
+
+```sh
+mkdir -p scripts/figures3d/folk/cache
+node scripts/figures3d/folk/pack.mjs ground client/assets/folk3d
+WORKERS=4 node scripts/figures3d/gear/build.mjs client/assets/folk3d fitted
+node scripts/figures3d/gear/fits.mjs client/assets/folk3d
+python3 scripts/figures3d/stamp.py
+node tests/folk3d-fit.cjs
+```
+
 ## Festival bosses (`bosses/`)
 The six seasonal bosses are sculpted from scratch and moved by code (`client/bosses3d.js`), so they do not follow their old sprites.
 

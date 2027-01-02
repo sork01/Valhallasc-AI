@@ -21,7 +21,7 @@ const folk = window.Folk3D;
 
 async function build(name, get) {
   mesh = null;
-  for (let attempt = 0; attempt < 4 && !mesh; attempt++) {
+  for (let attempt = 0; attempt < 8 && !mesh; attempt++) {
     get();
     await new Promise(resolve => setImmediate(resolve));
   }
@@ -76,6 +76,46 @@ async function build(name, get) {
     const same = first.subarray(rgb, rgb + 3).equals(mesh.subarray(rgb, rgb + 3));
     assert.equal(same, armor.K[i] !== 1, 'Only skin should follow the player palette');
   }
+  // Exercise each shared cut and check that switching gender still uses
+  // the original geometry after the fitted version has been cached.
+  const fits = require('../client/assets/folk3d/fits.json');
+  const tested = new Set();
+  for (const [name, fit] of Object.entries(fits)) {
+    if (tested.has(fit.cut)) continue;
+    const [cls, art] = name.split('_armor_');
+    const wear = gender => folk.model(name + gender, cls, { ...female, gender },
+      { armor: art }, () => null, {});
+    await build(name, () => wear('male'));
+    const original = mesh;
+    await build(name, () => wear('female'));
+    const d = folk.files.get(name).d;
+    assert.equal(d.nv, fit.nv);
+    assert.equal(d.ni, fit.ni);
+    const { upper, lower } = d._fit;
+    assert(upper.upperBody && upper.K.includes(1) && upper.K.every(k => k <= 200));
+    assert(lower.ni > 300 && lower.ni < d.ni && lower.I.every(i => i < lower.nv));
+    assert(loaded.has('fit_' + fit.cut));
+    await build(name, () => folk.model(name + 'again', cls, { ...female, gender: 'male' },
+      { armor: art }, () => null, {}));
+    assert(original.equals(mesh), name);
+    tested.add(fit.cut);
+  }
+  assert.equal(tested.size, 12);
+  const scout = hue => folk.model('scout' + hue, 'hunter', female, { armor: 'scout' },
+    () => hue ? { tint: { hue } } : null, {});
+  await build('Scout', () => scout(0));
+  const plain = mesh;
+  await build('Scout dyed', () => scout(126));
+  const { upper } = folk.files.get('hunter_armor_scout').d._fit;
+  const offset = 8 + 20 * (mesh.readUInt32LE(0) - upper.nv);
+  let dyed = 0;
+  for (let i = 0; i < upper.nv; i++) {
+    const pos = offset + 20 * i + 12;
+    if (plain.subarray(pos, pos + 3).equals(mesh.subarray(pos, pos + 3))) continue;
+    assert.equal(upper.K[i], 200);
+    dyed++;
+  }
+  assert(dyed > 100);
   const child = Object.keys(cast).find(k => cast[k].child && cast[k].f && cast[k].hold !== 'tray');
   assert(child);
   assert(await build(child, () => folk.person(child)) < .21);
