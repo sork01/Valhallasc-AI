@@ -97,6 +97,7 @@
     const packet = pendingSnapshot; clearSnapshot();
     if (packet) applySnapshot(packet);
   }
+  let cooling = 0;
   function applySnapshot(packet) {
     if (!connected) return;
     const character = packet.players.find(p => p.id === id);
@@ -116,6 +117,8 @@
     if (character) window.SystemLog?.snapshot?.(character);
     if (character && slot && JSON.stringify(slot.look) !== JSON.stringify(character.look)) { slot.look = character.look; persist(); }
     callbacks.onSnapshot?.(packet); window.DpsMeter?.update(packet.damageMeter);
+    // A cooldown that has just begun greys its button now: on a slow machine the next frame can be a while away.
+    const h = window.Field?.hero, now = (h?.atkCd > 0 ? 1 : 0) + (h?.dashCd > 0 ? 2 : 0); if (now !== cooling) { cooling = now; window.Skillbar?.update?.(); }
     if (character) window.Tutorial?.onSnapshot(character);
   }
   function connect() {

@@ -8,12 +8,12 @@
   const sheet = name => { let i = sheets.get(name); if (!i) { i = new Image(); i.src = name; sheets.set(name, i); } return i.complete && i.naturalWidth ? i : null; };
   // Where an item's picture is: { url, x, y (its cell on a page of ten across), rows, tint }, or null when it has none. The pages in assets/icons are
   // painted by scripts/bake_icons.cjs from the pixel sheets and from the 3D gear; a sheet's cell n is on page n / 100.
-  const ART = 'c13ecc1d9e';
+  const ART = '66b307ffeb';
   const page = (name, art, c) => { const n = c[1] * art.cols + c[0], p = Math.floor(n / 100), k = n % 100; return { url: `assets/icons/${name}-${p}.webp?v=${ART}`, x: k % 10, y: Math.floor(k / 10), rows: Math.ceil(Math.min(100, art.cols * art.rows - p * 100) / 10) }; };
   const CLASSES = ['warrior', 'mage', 'priest', 'hunter', 'assassin'], SLOT = { headgear: 'head', armor: 'armor', gloves: 'gloves', shoulders: 'shoulders', weapon: 'weapon', pants: 'pants', necklace: 'necklace', accessory: 'accessory', cloak: 'cloak' }, shared = new Set(['pants', 'necklace', 'accessory', 'cloak']);
-  // gear of a level, a cloak of a level, a smithing piece: painted from its own model; `over` is the part that takes the item's colour
+  // gear of a level, a cloak of a level or of a dungeon set, a smithing piece: painted from its own model; `over` is the part that takes the item's colour
   function made(item) {
-    const G = window.GEAR_ICONS, s = G && item.rarity !== 'hierloom' && window.Folk3D?.ownArt && SLOT[item.kind]; if (!s) return null; const n = `${shared.has(s) ? 'any' : item.class}_${s}_${Folk3D.ownArt(s, item.variant, item.art || item.variant)}`, c = G.at[n]; if (!c) return null;
+    const G = window.GEAR_ICONS, s = G && item.rarity !== 'hierloom' && window.Folk3D?.ownArt && SLOT[item.kind]; if (!s) return null; const n = `${shared.has(s) ? 'any' : item.class}_${s}_${s === 'cloak' && Folk3D.setCloak(item.variant) || Folk3D.ownArt(s, item.variant, item.art || item.variant)}`, c = G.at[n]; if (!c) return null;
     const p = page('gear', G, c), h = G.hue[n], t = h === undefined ? null : item.tint; return t && (((t.hue - h) % 360 || t.saturate !== 1 || t.brightness !== 1)) ? { ...p, over: { ...page('geardye', G, c), tint: { hue: Math.round((t.hue - h + 720) % 360), saturate: t.saturate, brightness: t.brightness } } } : p;
   }
   function place(item) {
@@ -22,7 +22,8 @@
     const own = made(item); if (own) return own; const small = window.SMALL_ICONS?.at[item.id]; if (small) return page('small', SMALL_ICONS, small);
     const at = item.rarity === 'hierloom' ? null : window.ITEM_ICONS?.at; if (!at) return null; let c = at[item.id];
     if (!c && item.art) { const base = WORLD_ITEMS.find(o => o.kind === item.kind && o.class === item.class && o.variant === item.art); c = base && at[base.id]; }      // a recoloured piece shows its base piece through the colour filter the worn art gets
-    return c ? { ...page('items', ITEM_ICONS, c), tint: item.tint } : null;
+    const ready = at[item.id] && /^regear/.test(item.art);      // a dungeon set's piece is painted in its own colours already: the item's filter belongs to the old pixel sheet
+    return c ? { ...page('items', ITEM_ICONS, c), tint: ready ? undefined : item.tint } : null;
   }
   const cut = p => { if (!p) return null; const s = sheet(p.url); if (!s) return false; const w = s.naturalWidth / 10, h = s.naturalHeight / p.rows; return [s, p.x * w, p.y * h, w, h, p.tint, p.over && cut(p.over)]; };
   const icon = item => cut(place(item));

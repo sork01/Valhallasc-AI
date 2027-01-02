@@ -486,7 +486,7 @@
   function nbPump() {
     nbTimer = 0; const to = nbQueue.shift(); if (to === undefined) return;
     if (ZONES[to] && ctxNear.has(to)) { ctxFor(to); loadSceneEnemyArt(ZONES[to].slimes || []); }      // (a flight may have carried the hero on: only what is still a neighbour)
-    if (nbQueue.length) nbTimer = setTimeout(nbPump, ctxs.has(nbQueue[0]) ? 0 : 300);
+    if (nbQueue.length) nbTimer = setTimeout(nbPump, ctxs.has(nbQueue[0]) ? 0 : window.Water?.software ? 700 : 300);
   }
   function ctxFor(z) {
     let c = ctxs.get(z); if (c) return c;
@@ -501,7 +501,7 @@
   // Painted ground is made a few milliseconds a frame here too: WAIT means it has been begun, and a piece of that zone's small map lies there until it is ready.
   const WAIT = {}; let nbUntil = Infinity, nbThen = 0;
   // Without a graphics chip the ground takes seconds to paint. The world is shown at once all the same: what is not ready lies there as a piece of the small map and is painted a little every frame.
-  const inSteps = () => !!window.Water?.software && painted() && !!miniCache.get(zone)?.base; let waiting = 0;
+  let miniLate = false; const inSteps = () => !!window.Water?.software && painted() && (miniLate || !!miniCache.get(zone)?.base); let waiting = 0;
   function neighbourSteps(c, cx, cy, until) {
     const k = cy * 100 + cx, jobs = c.jobs ||= new Map(), keep = snapCtx(); adoptCtx(c);
     try {
@@ -597,7 +597,7 @@
   // A chunk drawn before a seam neighbour's context existed holds a generic stand-in for the ground beyond the line. Seen as a neighbour from across the line, such a chunk
   // would paint the stand-in over the real ground, so the ground would change when you cross: a chunk is stale once any zone it stood in for has its context.
   const staleChunk = ch => ch.partial && unfinished(ch) || ch.standIn && ch.standIn.some(nb => ctxs.has(nb)) || ch.baked !== undefined && ch.baked !== stillWater();      // (or its water moves now and did not then, or the other way round)
-  function setZone(z) {
+  function setZone(z, walked) {
     window.Landscape?.repace(); window.Flora?.sweep(); window.Wilds?.sweep(); window.MeadowDock?.sweep(); dropJobs(); calmSince = strolled = 0;
     miniFade = null;
     { const left = ctxs.get(zone); if (left) left.usedAt = performance.now(); }     // the zone you leave is still on screen: keep its ground
@@ -615,7 +615,7 @@
     for (const p of zdef.portals || []) if (p.seam || p.vault) {
       keepZones.add(p.to); if (!nbQueue.includes(p.to)) nbQueue.push(p.to);
     }
-    nbQueue.sort((a, b) => ctxs.has(b) - ctxs.has(a)); clearTimeout(nbTimer); nbTimer = setTimeout(nbPump, ctxs.has(nbQueue[0]) ? 0 : 150);
+    nbQueue.sort((a, b) => ctxs.has(b) - ctxs.has(a)); clearTimeout(nbTimer); nbTimer = setTimeout(nbPump, ctxs.has(nbQueue[0]) ? 0 : walked && window.Water?.software ? 2600 : 150);      // a slow machine first gets the step across behind it: the next borders are not in sight yet
     ctxNear = keepZones;
     const held = new Set([...keepZones, ...ctxRecent]);
     for (const [k, cc] of [...ctxs]) {
@@ -625,7 +625,7 @@
     if (leftZone !== zone) City.sweepSprites?.();     // scenery sprites of zones left two stays ago
     window.DayNight?.setZone(zdef);
     window.Weather?.setZone(zdef);
-    if (mini) buildMini();
+    if (mini) buildMini(walked);
     if (hero) { pendingNpc = null; pendingChest = null; pendingGather = null; cityRoute = []; hero.target = null; hero.pvpTargetId = null; hero.goal = null; }
     floaters = []; parts = []; effects = []; bolts = []; ebolts = []; drops = []; chests = []; signs = []; marker = null; slimes = []; farDots = []; remotePlayers.clear(); guards.clear(); ghostSlimes.clear(); ghostPlayers.clear(); bubbles.clear();
     instanceCleared = false; clearedAt = -99;
@@ -2222,7 +2222,7 @@
     const leapt = !moved && !initial && hero && Math.hypot(own.x - hero.nx, own.y - hero.ny) > 18;      // set down far off in the same zone (Spark Travel): its ground is as new as another zone's
     // Set down somewhere that does not lie beside where you stood: the ground you left cannot be seen from here and goes at once (some 60 MB; walked away from, it stays a few seconds).
     const beside = moved && hero && (zdef.portals || []).some(p => { const s = p.to === (own.zone || 0) && (p.seam?.shift || p.vault); return s && Math.hypot(own.x - hero.nx - s[0], own.y - hero.ny - s[1]) < 18; });
-    if (moved) setZone(own.zone || 0); if (moved && hero && !beside) for (const [k, cc] of ctxs) if (k !== zone && (cc.chunks.size || cc.jobs?.size)) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); dropBegun(cc); } if (leapt) dropJobs(); if (moved || leapt) { arrival = { frames: 0, shown: false, done: 0, spent: 0, from: performance.now() }; for (const n of zdef.npcs || []) if (Math.hypot(n.x - own.x, n.y - own.y) < 22) window.NpcArt?.readyFor?.([n]); }      // the faces of the place are fetched while its ground is painted
+    if (moved) setZone(own.zone || 0, !!seamShift); if (moved && hero && !beside) for (const [k, cc] of ctxs) if (k !== zone && (cc.chunks.size || cc.jobs?.size)) { for (const ch of cc.chunks.values()) freeChunk(ch); cc.chunks.clear(); dropBegun(cc); } if (leapt) dropJobs(); if (moved || leapt) { arrival = { frames: 0, shown: false, done: 0, spent: 0, from: performance.now() }; for (const n of zdef.npcs || []) if (Math.hypot(n.x - own.x, n.y - own.y) < 22) window.NpcArt?.readyFor?.([n]); }      // the faces of the place are fetched while its ground is painted
     if (fadeOut) miniFade = { ...fadeOut, start: performance.now() };
     if (seamShift) {
       const [cxs, cys] = seamShift, mv = a => { a.x += cxs; a.y += cys; if (Number.isFinite(a.nx)) { a.nx += cxs; a.ny += cys; } return a; };
@@ -5896,22 +5896,24 @@
   // The colours of a zone's own kinds of ground (scree, marsh, blossom, ash …) on the maps, by the number in its groundSpans.
   const CITY_MINI = ['', '#6d6638', '#3b3230'];      // singed grass, scorched earth (burntfield.js)
   const groundPalette = theme => ({ city: CITY_MINI, emberwake: EMBERWAKE_MINI, ember: EMBER_MINI, frost: FROST_MINI, fen: FEN_MINI, wyrd: WYRD_MINI, astral: ASTRAL_MINI, orrery: ORRERY_MINI, prismwaste: PRISM_MINI, stormglass: STORM_MINI, sunward: SUNWARD_MINI, ribbonwild: RIBBON_MINI, tanglecrown: TANGLE_MINI, worldtree: VEYR_MINI, lapiserg: LAPIS_MINI, cairnspine: CAIRN_MINI, frostwake: FROSTWAKE_MINI })[theme] || MEADOW_MINI;
-  function renderMini() {
+  function* miniLand() {      // stops every so often (yield): a neighbour's small map is painted a little at a time
+
     const U = miniUnits(), [c, g] = canvasOf(U, U, 4), k = U / MAP, ember = zdef.theme === 'ember', frost = zdef.theme === 'frost', fen = zdef.theme === 'fen', city = zdef.theme === 'city' || zdef.theme === 'asterion', vault = zdef.theme === 'chained_forge' || zdef.theme === 'blackhour' || zdef.theme === 'longship' || zdef.theme === 'skybridge' || zdef.theme === 'nornroot' || zdef.theme === 'vault' || zdef.theme === 'eye_below' || zdef.theme === 'elder_hollow' || zdef.theme === 'thousandfold' || zdef.theme === 'rain_crown' || zdef.theme === 'seed_vault' || zdef.theme === 'sunken_astrolabe' || zdef.theme === 'thunderheart_gate' || SeasonDungeonArt.isTheme(zdef.theme) || CathedralArt.isTheme(zdef.theme), wyrd = zdef.theme === 'wyrd', sky = zdef.theme === 'sky', astral = zdef.theme === 'astral', prism = zdef.theme === 'prismwaste', orrery = zdef.theme === 'orrery', moonspore = zdef.theme === 'moonspore', stormglass = zdef.theme === 'stormglass', sunward = zdef.theme === 'sunward', ribbonwild = zdef.theme === 'ribbonwild', tanglecrown = zdef.theme === 'tanglecrown', worldtree = zdef.theme === 'worldtree', heartwood = zdef.theme === 'heartwood', lapis = zdef.theme === 'lapiserg', frostwake = zdef.theme === 'frostwake', cairn = zdef.theme === 'cairnspine', yearwheel = zdef.theme === 'yearwheel', moonwell = zdef.theme === 'moonwell', deep = zdef.theme === 'deep' || zdef.theme === 'nacre';
     g.fillStyle = zdef.theme === 'emberwake' ? '#49414d' : zdef.theme === 'chained_forge' ? '#6b302b' : zdef.theme === 'blackhour' ? '#181522' : zdef.theme === 'longship' ? '#123b46' : zdef.theme === 'skybridge' ? '#19223b' : zdef.theme === 'nornroot' ? '#273c32' : moonwell ? '#153d58' : CathedralArt.isTheme(zdef.theme) ? '#080e20' : deep ? '#0b3550' : sky ? (bigSky() ? '#4f88dc' : '#1a1838') : worldtree ? '#2d8866' : heartwood ? '#795b41' : frostwake ? '#c9e4ee' : cairn ? '#656b71' : lapis ? '#d5ac6c' : tanglecrown ? '#287a5b' : ribbonwild ? '#e58fb4' : sunward ? '#5baa49' : stormglass ? '#263b51' : zdef.theme === 'elder_hollow' ? '#192b1f' : zdef.theme === 'thousandfold' ? '#40264d' : zdef.theme === 'rain_crown' ? '#1c5251' : zdef.theme === 'seed_vault' ? '#415532' : zdef.theme === 'sunken_astrolabe' ? '#244653' : zdef.theme === 'thunderheart_gate' ? '#263e62' : zdef.theme === 'blooming_labyrinth' ? '#274531' : zdef.theme === 'solar_crucible' ? '#65402d' : moonspore ? '#1c4244' : orrery ? '#37394e' : prism ? '#ad887e' : astral ? '#39776f' : vault ? '#07080e' : city ? '#6a9440' : wyrd ? '#6a5430' : fen ? '#2f4a2c' : frost ? '#dce8f2' : ember ? '#6b4a34' : '#6a9440'; g.fillRect(0, 0, U, U);   // the whole canvas: a shaped zone's is bigger than 144 units, and the strip the fill missed was black on the minimap
-    if(zdef.gmOnly)for(let y=0;y<MAP;y++)for(let x=0;x<MAP;x++){g.fillStyle=GMIsland.ground(x,y,0,map.dirt[y*MAP+x],0);g.fillRect(x*k,y*k,k+.1,k+.1);}
+    if(zdef.gmOnly)for (let y = 0; (y & 7 || (yield), y < MAP); y++)for(let x=0;x<MAP;x++){g.fillStyle=GMIsland.ground(x,y,0,map.dirt[y*MAP+x],0);g.fillRect(x*k,y*k,k+.1,k+.1);}
     if (yearwheel) { const yc=zdef.yearCentre||[200,200], qx=yc[0]*k, qy=yc[1]*k; for(const [x,y,w,h,col] of [[0,0,qx,qy,'#d7edf5'],[qx,0,U-qx,qy,'#bd7951'],[0,qy,qx,U-qy,'#73bc77'],[qx,qy,U-qx,U-qy,'#dbb45a']]) {g.fillStyle=col;g.fillRect(x,y,w,h);} }
-    if (ribbonwild && !map.gk) for(let y=0;y<MAP;y++)for(let x=0;x<MAP;x++){const hue=[344,44,177,272][Math.floor(((Math.atan2(y-67,x-72)+Math.PI*2+Math.PI/4)%(Math.PI*2))/(Math.PI/2))];g.fillStyle=`hsl(${hue},57%,68%)`;g.fillRect(x*k,y*k,k+.5,k+.5);}
-    if (map.gk) for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) { const q = map.gk[y * MAP + x]; if (q) { g.fillStyle = groundPalette(zdef.theme)[q]; g.fillRect(x * k, y * k, k + .5, k + .5); } }
-    if (sky || moonwell) { for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) if (map.floor[y * MAP + x]) { g.fillStyle = moonwell ? MoonwellArt.minimap(x,y,map.dirt[y*MAP+x],zdef) : map.dirt[y * MAP + x] ? '#f0c8f4' : '#8ad4b8'; g.fillRect(x * k, y * k, k + .5, k + .5); } }
-    else for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) if (map.dirt[y * MAP + x]) { g.fillStyle = zdef.theme === 'emberwake' ? '#ae8a6e' : zdef.theme === 'chained_forge' ? '#bca69e' : zdef.theme === 'blackhour' ? '#82758d' : zdef.theme === 'longship' ? '#c5a475' : zdef.theme === 'skybridge' ? '#8dd8f2' : zdef.theme === 'nornroot' ? '#c29b59' : DungeonVisual.styles[zdef.theme] ? DungeonVisual.minimap(zdef.theme,x,y,zdef) : CathedralArt.isTheme(zdef.theme) ? CathedralArt.style(zdef.theme).left : yearwheel ? ['#e8c498','#e9bd7d','#bf8c6b','#b8d9e9'][yearSeason(x,y)] : deep ? '#c8c29a' : zdef.theme === 'elder_hollow' ? '#597251' : zdef.theme === 'thousandfold' ? '#ae779d' : zdef.theme === 'rain_crown' ? '#6aa895' : zdef.theme === 'seed_vault' ? '#b6a676' : zdef.theme === 'sunken_astrolabe' ? '#c0ac79' : zdef.theme === 'thunderheart_gate' ? '#b6d4e6' : zdef.theme === 'blooming_labyrinth' ? '#e2b7cf' : zdef.theme === 'solar_crucible' ? '#e8ba77' : zdef.theme === 'amber_archive' ? '#eac286' : zdef.theme === 'silent_solstice' ? '#b8d5e8' : zdef.theme === 'vault' ? VaultArt.minimap(x,y,zdef.rooms) : vault ? '#3a3f55' : city ? (map.dirt[y * MAP + x] === 2 ? '#ece2c8' : map.dirt[y * MAP + x] === 3 ? '#b8765a' : '#b6a98c') : worldtree ? '#c19a60' : heartwood ? '#b58a5b' : frostwake ? '#8fc6d8' : cairn ? '#b49a75' : lapis ? '#efd49b' : tanglecrown ? '#b99a62' : ribbonwild ? '#ffe2a2' : sunward ? '#d8bd83' : stormglass ? '#9ebdc1' : moonspore ? '#a5c4a8' : orrery ? '#ad907b' : prism ? '#ead7a8' : astral ? '#d7bc84' : wyrd ? '#b89860' : fen ? '#8a6a40' : frost ? '#9fb7cc' : ember ? '#a08468' : '#b48d5e'; g.fillRect(x * k, y * k, k + .5, k + .5); }
-    if (wyrd) { const rv = zdef.shape ? 226 / MAP : .5625, gr = g.createLinearGradient(0, 0, 0, U); gr.addColorStop(0, 'rgba(120,128,92,.95)'); gr.addColorStop(rv - .14, 'rgba(120,128,92,.9)'); gr.addColorStop(rv, 'rgba(120,128,92,0)'); g.fillStyle = gr; g.fillRect(0, 0, U, U); for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) if (map.dirt[y * MAP + x]) { g.fillStyle = '#c4b290'; if (y < MAP * (zdef.shape ? 226 / MAP : .5)) g.fillRect(x * k, y * k, k + .5, k + .5); } }
+    if (ribbonwild && !map.gk) for (let y = 0; (y & 7 || (yield), y < MAP); y++)for(let x=0;x<MAP;x++){const hue=[344,44,177,272][Math.floor(((Math.atan2(y-67,x-72)+Math.PI*2+Math.PI/4)%(Math.PI*2))/(Math.PI/2))];g.fillStyle=`hsl(${hue},57%,68%)`;g.fillRect(x*k,y*k,k+.5,k+.5);}
+    if (map.gk) for (let y = 0; (y & 7 || (yield), y < MAP); y++) for (let x = 0; x < MAP; x++) { const q = map.gk[y * MAP + x]; if (q) { g.fillStyle = groundPalette(zdef.theme)[q]; g.fillRect(x * k, y * k, k + .5, k + .5); } }
+    if (sky || moonwell) { for (let y = 0; (y & 7 || (yield), y < MAP); y++) for (let x = 0; x < MAP; x++) if (map.floor[y * MAP + x]) { g.fillStyle = moonwell ? MoonwellArt.minimap(x,y,map.dirt[y*MAP+x],zdef) : map.dirt[y * MAP + x] ? '#f0c8f4' : '#8ad4b8'; g.fillRect(x * k, y * k, k + .5, k + .5); } }
+    else for (let y = 0; (y & 7 || (yield), y < MAP); y++) for (let x = 0; x < MAP; x++) if (map.dirt[y * MAP + x]) { g.fillStyle = zdef.theme === 'emberwake' ? '#ae8a6e' : zdef.theme === 'chained_forge' ? '#bca69e' : zdef.theme === 'blackhour' ? '#82758d' : zdef.theme === 'longship' ? '#c5a475' : zdef.theme === 'skybridge' ? '#8dd8f2' : zdef.theme === 'nornroot' ? '#c29b59' : DungeonVisual.styles[zdef.theme] ? DungeonVisual.minimap(zdef.theme,x,y,zdef) : CathedralArt.isTheme(zdef.theme) ? CathedralArt.style(zdef.theme).left : yearwheel ? ['#e8c498','#e9bd7d','#bf8c6b','#b8d9e9'][yearSeason(x,y)] : deep ? '#c8c29a' : zdef.theme === 'elder_hollow' ? '#597251' : zdef.theme === 'thousandfold' ? '#ae779d' : zdef.theme === 'rain_crown' ? '#6aa895' : zdef.theme === 'seed_vault' ? '#b6a676' : zdef.theme === 'sunken_astrolabe' ? '#c0ac79' : zdef.theme === 'thunderheart_gate' ? '#b6d4e6' : zdef.theme === 'blooming_labyrinth' ? '#e2b7cf' : zdef.theme === 'solar_crucible' ? '#e8ba77' : zdef.theme === 'amber_archive' ? '#eac286' : zdef.theme === 'silent_solstice' ? '#b8d5e8' : zdef.theme === 'vault' ? VaultArt.minimap(x,y,zdef.rooms) : vault ? '#3a3f55' : city ? (map.dirt[y * MAP + x] === 2 ? '#ece2c8' : map.dirt[y * MAP + x] === 3 ? '#b8765a' : '#b6a98c') : worldtree ? '#c19a60' : heartwood ? '#b58a5b' : frostwake ? '#8fc6d8' : cairn ? '#b49a75' : lapis ? '#efd49b' : tanglecrown ? '#b99a62' : ribbonwild ? '#ffe2a2' : sunward ? '#d8bd83' : stormglass ? '#9ebdc1' : moonspore ? '#a5c4a8' : orrery ? '#ad907b' : prism ? '#ead7a8' : astral ? '#d7bc84' : wyrd ? '#b89860' : fen ? '#8a6a40' : frost ? '#9fb7cc' : ember ? '#a08468' : '#b48d5e'; g.fillRect(x * k, y * k, k + .5, k + .5); }
+    if (wyrd) { const rv = zdef.shape ? 226 / MAP : .5625, gr = g.createLinearGradient(0, 0, 0, U); gr.addColorStop(0, 'rgba(120,128,92,.95)'); gr.addColorStop(rv - .14, 'rgba(120,128,92,.9)'); gr.addColorStop(rv, 'rgba(120,128,92,0)'); g.fillStyle = gr; g.fillRect(0, 0, U, U); for (let y = 0; (y & 7 || (yield), y < MAP); y++) for (let x = 0; x < MAP; x++) if (map.dirt[y * MAP + x]) { g.fillStyle = '#c4b290'; if (y < MAP * (zdef.shape ? 226 / MAP : .5)) g.fillRect(x * k, y * k, k + .5, k + .5); } }
     if (zdef.city && !city && zdef.theme !== 'nacre') for (const c of [zdef.city, ...(zdef.camps || [])]) {
       g.fillStyle=yearwheel ? ['#a1d9a1','#ecc583','#d59468','#b7d9e8'][yearSeason(c.plaza.x,c.plaza.y)] : deep ? '#4a7a82' : sky ? '#cdd2f2' : worldtree ? '#77b475' : heartwood ? '#b18b5f' : frostwake ? '#aad9e7' : cairn ? '#bdab8e' : lapis ? '#e6bb78' : tanglecrown ? '#6dab70' : ribbonwild ? '#e9a8c7' : sunward ? '#76ad56' : stormglass ? '#55798a' : moonspore ? '#719b83' : orrery ? '#a58a77' : prism ? '#c5a58d' : astral ? '#8fa9b2' : wyrd ? '#8a6a44' : fen ? '#6a5238' : frost ? '#8fa6bd' : ember ? '#88705d' : '#d8cbb0'; g.fillRect(c.x0*k,c.y0*k,(c.x1-c.x0)*k,(c.y1-c.y0)*k);
       g.fillStyle=wyrd ? '#ffd9a0' : fen ? '#ffe08a' : frost ? '#ffd27a' : ember ? '#ffb65c' : '#68bcc6'; g.beginPath();g.arc(c.plaza.x*k,c.plaza.y*k,3,0,Math.PI*2);g.fill();
     }
     const late = [];      // what stands on the ground: drawn when the ground is painted
-    for (const o of objects) {
+    let count = 0; for (const o of objects) {
+      if (!(++count & 63)) yield;
       if (o.kind === 'post' || o.kind === 'void') continue;
       if (o.fishingWater) { g.fillStyle = '#65cce8'; g.beginPath(); g.arc(o.x * k, o.y * k, Math.max(2.5, o.r * k), 0, Math.PI * 2); g.fill(); continue; }
       if (o.kind === 'ew_lava') {g.fillStyle='#ed864a';g.beginPath();g.arc(o.x*k,o.y*k,o.r*k,0,Math.PI*2);g.fill();continue;}
@@ -5950,8 +5952,8 @@
       g.fillStyle = o.kind === 'lava' ? '#ff6a2a' : o.kind === 'ice' ? '#4f93c8' : o.kind === 'water' ? (zone === 0 ? '#4fa9c8' : wyrd ? '#2f6f9a' : frost ? '#2f77c0' : '#244f5c') : o.kind === 'crag' ? '#4a4a58' : o.kind === 'pine' ? '#1f4a3a' : o.kind === 'beacon' ? '#ff9a2e' : o.kind === 'gallows' || o.kind === 'ribcage' ? '#d8d0b8' : o.kind === 'elderash' ? '#8a5a2a' : o.kind === 'thicket' ? '#6a2f58' : o.kind === 'tree' ? (wyrd ? '#a8451e' : fen ? '#1b4a2a' : frost ? '#1f5a52' : ember ? '#150f13' : '#2f6334') : o.kind === 'spire' ? (wyrd ? '#d8d8c8' : fen ? '#b8c0b0' : frost ? '#8ccdf0' : '#4b3b5e') : o.kind === 'rock' ? (wyrd ? '#7a7a80' : fen ? '#6b7a68' : frost ? '#7f93aa' : ember ? '#6a6672' : '#8a93a8') : (fen ? '#3f6a35' : frost ? '#3a7a70' : ember ? '#5a3a30' : '#4c7d38');
       if (/^(lava|water|ice|thicket)$/.test(o.kind)) { g.beginPath(); g.arc(o.x * k, o.y * k, o.kind === 'lava' ? 2.2 : o.kind === 'water' ? 1.6 : o.kind === 'ice' || o.kind === 'thicket' ? 1.7 : o.kind === 'tree' ? 2.1 : 1.2, 0, 6.283); g.fill(); } else late.push([o, o.width ? o.color || (MapInk.styleOf(o.kind) === 'house' ? '#a8684a' : '#9a948c') : g.fillStyle, o.kind === 'tree' ? 2.1 : 1.25]);
     }
-    if (!window.Prefs?.lowGraphics) MapInk.finish(c, c.width / MAP, 7 + zone, zdef.players ? { warp: .25, relief: .7 } : { warp: .5 });      // the same hand as the zone map (mapink.js)
-    late.sort((a, b) => a[0].y - b[0].y); for (const [o, colour, r] of late) MapInk.mark(g, o.kind, o.x * k, o.y * k, o.width ? k : r * .92, colour, o.width ? Math.max(1.2, o.width * k) : 0, o.width ? Math.max(1.2, o.depth * k) : 0);
+    if (!window.Prefs?.lowGraphics) yield* MapInk.steps(c, c.width / MAP, 7 + zone, zdef.players ? { warp: .25, relief: .7 } : { warp: .5 });      // the same hand as the zone map (mapink.js)
+    late.sort((a, b) => a[0].y - b[0].y); for (const [o, colour, r] of late) if (++count & 31 || (yield), true) MapInk.mark(g, o.kind, o.x * k, o.y * k, o.width ? k : r * .92, colour, o.width ? Math.max(1.2, o.width * k) : 0, o.width ? Math.max(1.2, o.depth * k) : 0);
     for (const p of zdef.portals) { if (p.gmOnly && !hero?.gm || p.seam || p.vault || p.after_clear && !instanceCleared) continue; if (p.walk) { g.strokeStyle='#f1d89b';g.lineWidth=2;g.beginPath();g.moveTo((p.x-p.walk[0]*2)*k,(p.y-p.walk[1]*2)*k);g.lineTo((p.x+p.walk[0]*2)*k,(p.y+p.walk[1]*2)*k);g.stroke();continue; } g.strokeStyle = ZONES[p.to]?.theme === 'ember' ? '#ff8a3a' : ZONES[p.to]?.theme === 'frost' ? '#8fd8ff' : ZONES[p.to]?.theme === 'fen' ? '#b8e060' : ZONES[p.to]?.theme === 'wyrd' ? '#e0963a' : ZONES[p.to]?.theme === 'sky' ? '#9fc4ff' : ['deep','nacre'].includes(ZONES[p.to]?.theme) ? '#4fe0e8' : ZONES[p.to]?.theme === 'city' ? '#ffd36a' : '#7ae8c8'; g.lineWidth = 2; g.beginPath(); g.arc(p.x * k, p.y * k, 4, 0, 6.283); g.stroke(); }
     if (bigSky() && zdef.shape.outline) {                   // Bifrost: the sky shows between the islands, inside the outline only; beyond it the sea (or a neighbour) shows
       g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.rect(0, 0, U, U);
@@ -5961,11 +5963,12 @@
       g.globalCompositeOperation = 'destination-out';
       // Along a border with another province the cut keeps two tiles of this zone's own ground: the two edges are soft after the downscale, and with nothing under them the dark sea showed through as a black line (no such line exists on the real map).
       const ed = map.edgeDist, ec = map.edgeCoast;
-      for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) { const i = y * MAP + x; if (map.floor[i] || (ed && ed[i] && ed[i] <= 2 && ec && !ec[i])) continue; g.fillRect(x * k - .25, y * k - .25, k + .5, k + .5); }
+      for (let y = 0; (y & 7 || (yield), y < MAP); y++) for (let x = 0; x < MAP; x++) { const i = y * MAP + x; if (map.floor[i] || (ed && ed[i] && ed[i] <= 2 && ec && !ec[i])) continue; g.fillRect(x * k - .25, y * k - .25, k + .5, k + .5); }
       g.globalCompositeOperation = 'source-over';
     }
     return c;
   }
+  const atOnce = it => { let r; do r = it.next(); while (!r.done); return r.value; }, renderMini = () => atOnce(miniLand());
   // The minimap is centred on the hero and zoomable (1 = the whole zone, the widest view, up to 4 times closer). Layers, back to
   // front: water (the coast's shallows), each seam neighbour's land (docs/zone-shapes.md: the Crags show Greenmeadow beyond the
   // border), then this zone's land. Each layer carries its own fog of war.
@@ -6002,26 +6005,40 @@
     try { buildMap(); c.MAP = MAP; c.objects = objects; c.nightLights = nightLights; c.SHIFT = SHIFT; c.SPAWN = SPAWN; } finally { adoptCtx(keep); }
     return c;
   }
-  function miniRenderOf(c) {                  // land and shallows of the zone context `c`
-    const keep = snapCtx(); adoptCtx(c);
-    const set = c => window.Flora && c instanceof HTMLCanvasElement ? Flora.settle(c) : c;
-    try { return { base: set(renderMini()), water: set(renderShallows()), size: c.MAP, at: performance.now() }; } finally { adoptCtx(keep); }
+  function* miniSteps(c) {                  // land and shallows of the zone context `c`, which is in place only while a step runs
+    const settle = c => window.Flora && c instanceof HTMLCanvasElement ? Flora.settle(c) : c, land = miniLand(); let r;
+    const inside = f => { const keep = snapCtx(); adoptCtx(c); try { return f(); } finally { adoptCtx(keep); } };
+    while (!(r = inside(() => land.next())).done) yield;
+    const base = settle(r.value); yield; const water = settle(inside(renderShallows)); return { base, water, size: c.MAP, at: performance.now() };
   }
-  // One zone per timer tick (250 ms apart), so building the map arrays and the canvases of a far neighbour never lands inside a single frame or two builds back to back.
+  const miniRenderOf = c => atOnce(miniSteps(c));
+  // One zone at a time and a few milliseconds of it per tick, so a far neighbour's small map never holds up a frame. It used to be painted whole: over a second on a slow machine, soon after logging in.
   function miniWant(z) {
-    if (miniCache.has(z) || miniQueue.includes(z)) return;
+    if (miniCache.has(z) || miniJob?.z === z || miniQueue.includes(z)) return;
     miniQueue.push(z); if (!miniTimer) miniTimer = setTimeout(miniPump, 60);
   }
   let miniHeld = 0;      // a small map takes a slow machine a third of a second: not in the middle of a fight, but not put off for ever either
   function miniPump() {
-    miniTimer = 0; if (arrival && !arrival.done || waiting && inSteps() || window.Water?.software && lively() && (miniHeld ||= performance.now()) > performance.now() - 15000) { miniTimer = setTimeout(miniPump, 250); return; } miniHeld = 0;      // what the hero stands in comes first
-    const z = miniQueue.shift();
-    if (z !== undefined && !miniCache.has(z) && worldZone(z) && worldZone(zone)) { const c = ctxNear.has(z) ? ctxFor(z) : miniCtx(z); miniCache.set(z, miniRenderOf(c)); if (ctxs.get(z) !== c) Landscape.gone(...Object.values(c.map).filter(a => ArrayBuffer.isView(a))); trimMini(); }
-    if (miniQueue.length) miniTimer = setTimeout(miniPump, 250);   // a build is a hitch of its own: leave real frames between two of them
+    miniTimer = 0; if (!miniLate && (arrival && !arrival.done || window.Water?.software && performance.now() < seamlessUntil || waiting && inSteps() || window.Water?.software && lively() && (miniHeld ||= performance.now()) > performance.now() - 15000)) { miniTimer = setTimeout(miniPump, 250); return; } miniHeld = 0;      // what the hero stands in comes first
+    if (miniJob && (!worldZone(zone) || miniCache.has(miniJob.z) || miniJob.near && ctxs.get(miniJob.z) !== miniJob.c)) endMini(miniJob.near && !miniCache.has(miniJob.z));
+    if (!miniJob) {
+      const z = miniQueue.shift(); if (z === undefined) return;
+      if (!miniCache.has(z) && worldZone(z) && worldZone(zone)) { const c = ctxNear.has(z) ? ctxFor(z) : miniCtx(z); miniJob = { z, c, near: ctxs.get(z) === c, it: miniSteps(c) }; }
+    } else {
+      const t0 = performance.now(), end = t0 + Math.min(160, Math.max(8, (t0 - miniLast) * .7)); let r;      // a short turn where frames are quick, a longer one where they are slow: always less than the frame it follows
+      do r = miniJob.it.next(); while (!r.done && performance.now() < end);
+      if (r.done) { miniCache.set(miniJob.z, r.value); if (miniLate && miniJob.z === zone) { miniLate = false; miniBase = r.value.base; miniWater = r.value.water; } endMini(); trimMini(); }
+    }
+    miniLast = performance.now(); if (miniJob || miniQueue.length) miniTimer = setTimeout(miniPump, miniJob ? 12 : miniQueue.length > 1 ? 60 : 120);
   }
-  function buildMini() {
+  let miniJob = null, miniLast = 0;
+  function endMini(again) { const { z, c, near } = miniJob; miniJob = null; if (!near && ctxs.get(z) !== c) Landscape.gone(...Object.values(c.map).filter(a => ArrayBuffer.isView(a))); if (again) miniQueue.push(z); }
+  function buildMini(walked) {
+    miniLate = false;
     if (worldZone(zone)) {
-      if (!miniCache.has(zone)) miniCache.set(zone, miniRenderOf(snapCtx()));
+      // Walked over a border before its small map was ready: it comes in when it is painted (first in line), never all at once in the step across. The land left behind stays on the map.
+      if (walked && !miniCache.has(zone)) { miniLate = true; miniBase = miniWater = null; miniQueue = miniQueue.filter(z => z !== zone); if (miniJob?.z !== zone) miniQueue.unshift(zone); clearTimeout(miniTimer); miniTimer = setTimeout(miniPump, 12); return; }
+      if (!miniCache.has(zone)) { const begun = miniJob?.z === zone ? atOnce(miniJob.it) : null; miniCache.set(zone, begun || miniRenderOf(snapCtx())); if (begun) endMini(); }
       const e = miniCache.get(zone); e.at = performance.now(); miniBase = e.base; miniWater = e.water; return;
     }
     for (const [z, e] of miniCache) if (worldZone(z)) { releaseMini(e); miniCache.delete(z); }   // inside a place that is not on the atlas: free the world's canvases
@@ -6087,14 +6104,14 @@
       const T = ZONES[z].shape.T, size = ZONES[z].size, ox = T[0] - T0[0], oy = T[1] - T0[1], [bx0, by0, bx1, by1] = landBox(z), x0 = ox + bx0, y0 = oy + by0, x1 = ox + bx1, y1 = oy + by1;
       if (z !== zone && (x0 > vx + V + m || y0 > vy + V + m || x1 < vx - m || y1 < vy - m)) continue;
       miniReach.add(z);
-      const e = miniCache.get(z) || null; if (e) e.at = performance.now(); else want.push([Math.hypot((x0 + x1) / 2 - hero.x, (y0 + y1) / 2 - hero.y), z]);
+      const e = miniCache.get(z) || null; if (e) e.at = performance.now(); else want.push([Math.hypot(Math.max(x0 - hero.x, 0, hero.x - x1), Math.max(y0 - hero.y, 0, hero.y - y1)), z]);      // how far to its nearest edge: the land the hero is about to step into comes first
       if (z === zone || !(x0 > vx + V || y0 > vy + V || x1 < vx || y1 < vy)) out.push({ z, ox, oy, size, e });
     }
-    want.sort((a, b) => a[0] - b[0]); for (const [, z] of want) miniWant(z);
+    want.sort((a, b) => a[0] - b[0]); miniQueue.length = 0; for (const [, z] of want) miniWant(z);
     return out;
   }
   function drawMini() {
-    if (!mctx || !miniBase) return;
+    if (!mctx || !miniBase && !miniLate) return;
     const W = mini.width, V = miniSpan() / miniZoom, s = W / V, vx = hero.x - V / 2, vy = hero.y - V / 2;
     if (!miniTmp || miniTmp.width !== W) { miniTmp = document.createElement('canvas'); miniTmp.width = miniTmp.height = W; }
     const tg = miniTmp.getContext('2d');
@@ -6117,7 +6134,7 @@
       for (const n of near) if (n.e && n.e.water) { const pd = n.e.water.pad || 0; layer(n.e.water, n.size + 2 * pd, n.ox - pd, n.oy - pd, null); }
       for (const n of near) if (n.z !== zone && n.e) layer(n.e.base, n.size, n.ox, n.oy, n.z);
     } else if (miniWater) { const pd = miniWater.pad || 0; layer(miniWater, MAP + 2 * pd, -pd, -pd, null); }
-    layer(miniBase, MAP, 0, 0, zone);
+    if (miniBase) layer(miniBase, MAP, 0, 0, zone);
     mctx.restore();
     mctx.save(); mctx.translate(-vx * s, -vy * s);
     // The NPCs of every other world zone in view, and what the neighbours across a seam show: the view-only enemies and players already moved into this frame.

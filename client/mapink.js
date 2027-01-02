@@ -14,12 +14,13 @@ window.MapInk = (() => {
     fields.set(key, f); return f;
   }
   // c: the flat map; k: its pixels per tile; seed: any number that belongs to the place
-  function finish(c, k, seed = 1, { warp = .95, relief = 1, ink = 1 } = {}) {
+  function* steps(c, k, seed = 1, { warp = .95, relief = 1, ink = 1 } = {}) {
     const W = c.width, H = c.height, g = c.getContext('2d'), src = g.getImageData(0, 0, W, H), S = src.data, out = g.createImageData(W, H), O = out.data;
     const A = field(32, seed % 5 + 1), B = field(32, seed % 5 + 11), C = field(64, 3), D = field(16, seed % 7 + 21), F = field(128, 5), per = N / (32 * 2.6 * k), fine = N / (64 * .75 * k), land = N / (16 * 15 * k), M = N - 1;
     const S32 = new Uint32Array(S.buffer), O32 = new Uint32Array(O.buffer), near = Math.max(2, 2 * k), amp = warp * k, X1 = W - 1.001, Y1 = H - 1.001, col = (f, n) => { const v = new Uint16Array(n); for (let q = 0; q < n; q++) v[q] = ((q * f) | 0) & M; return v; };
     const xa = col(per, W), xb = col(fine, W), ya = col(per, H), yb = col(fine, H);
     for (let y = 0; y < H; y++) {
+      if (y % 12 === 11) yield;
       const ra = ya[y] * N, rb = yb[y] * N, rc = ((yb[y] + 38) & M) * N, vy = Math.min(1, y / near, (H - 1 - y) / near);
       for (let x = 0; x < W; x++) {
         const a = ra + xa[x], b = xb[x]; let h = vy; if (x < near) h = Math.min(h, x / near); else if (W - 1 - x < near) h = Math.min(h, (W - 1 - x) / near); h *= amp;   // the outer border stays put, so neighbours still meet
@@ -33,6 +34,7 @@ window.MapInk = (() => {
     const f = clamp(1 / (1.15 * k), .05, .6), s = document.createElement('canvas'), w = s.width = Math.max(4, Math.round(W * f)), hh = s.height = Math.max(4, Math.round(H * f)), sg = s.getContext('2d', { willReadFrequently: true }); g.putImageData(out, 0, 0); sg.imageSmoothingQuality = 'high'; sg.drawImage(c, 0, 0, w, hh); const low = sg.getImageData(0, 0, w, hh), L = low.data;
     const step = Math.max(1, Math.round(2.4 * k * land)), xl = col(land, W), xg = col(fine * 1.7, W), xs = new Uint16Array(W), xt = new Float32Array(W); for (let x = 0; x < W; x++) { const q = clamp((x + .5) * w / W - .5, 0, w - 1.001); xs[x] = q | 0; xt[x] = q - xs[x]; }
     for (let y = 0; y < H; y++) {
+      if (y % 12 === 11) yield;
       const ly = ((y * land) | 0) & M, l0 = ly * N, l1 = ((ly + step) & M) * N, f0 = ya[y] * N, f1 = ((ya[y] + 3) & M) * N, gr = (((y * fine * 1.7) | 0) & M) * N, q = clamp((y + .5) * hh / H - .5, 0, hh - 1.001), sy = q | 0, v = q - sy, row = sy * w;
       for (let x = 0; x < W; x++) {
         const i = (y * W + x) * 4; if (!O[i + 3]) continue;
@@ -45,6 +47,8 @@ window.MapInk = (() => {
     g.putImageData(out, 0, 0); window.giveBack?.(src, out, low);      // some 7 MB for every map: given back now, not at the next big clean-up
     s.width = s.height = 1; return c;
   }
+  // steps() stops every dozen rows, so a map can be painted a little at a time; finish() does it in one go
+  const finish = (...a) => { const it = steps(...a); let r; do r = it.next(); while (!r.done); return r.value; };
   const parts = new Map(), rgb = c => { let v = parts.get(c); if (!v) { const s = /^#([0-9a-f]{6})/i.exec(c), t = /(\d+)\D+(\d+)\D+(\d+)/.exec(c); v = s ? [0, 2, 4].map(i => parseInt(s[1].slice(i, i + 2), 16)) : t ? t.slice(1, 4).map(Number) : [140, 130, 110]; parts.set(c, v); } return v; };
   const tone = (c, f) => { const v = rgb(c); return f > 0 ? `rgb(${v.map(e => Math.round(e + (255 - e) * f))})` : `rgb(${v.map(e => Math.round(e * (1 + f)))})`; };
   const styleOf = kind => /pine|elderash|spruce|cypress/.test(kind) ? 'pine' : /tree|palm|kapok|fig|oak|birch|willow|apple|gloomstalk|thicket|kelp/.test(kind) ? 'tree' : /peak|crag$/.test(kind) ? 'peak' : /rock|boulder|stone|spire|crystal|obelisk|prism|geode/.test(kind) ? 'rock' : /bush|shrub|fern|flower|bloom|brush|reed|lily|coral|anemone|grass|caps|moss/.test(kind) ? 'bush' : /house|chapel|cottage|lodge|tent|pavilion|stall|mill|hall|hut/.test(kind) ? 'house' : 'post';
@@ -65,5 +69,5 @@ window.MapInk = (() => {
     else if (st === 'bush') { const q = /flower|bloom|lily|caps/.test(kind) ? .7 : 1; disc(x, y, r * .8 * q, tone(colour, -.22)); disc(x - r * .2 * q, y - r * .24 * q, r * .46 * q, tone(colour, .20)); }
     else { disc(x, y, r, tone(colour, -.5)); disc(x, y, r * .72, colour); disc(x - r * .2, y - r * .22, r * .3, tone(colour, .4)); }
   }
-  return { finish, mark, tone, rgb, styleOf };
+  return { finish, steps, mark, tone, rgb, styleOf };
 })();
