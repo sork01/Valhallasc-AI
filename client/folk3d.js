@@ -44,24 +44,33 @@
   // ---- joining ------------------------------------------------------------------------------------------------------------------------------------
   // Her build: narrower shoulders and waist, wider hips, slimmer limbs; clothes and armour follow because every corner is moved the same way.
   function her(p, i) { const x = p[i], y = p[i + 1], z = p[i + 2], s = Math.sign(x), a = abs(x); if (y > 1.36) return; const arm = a > .20 ? 1 : 0, sh = clamp((y - 1.02) / .22, 0, 1), waist = Math.exp(-(((y - 1.02) / .10) ** 2)), hip = Math.exp(-(((y - .84) / .10) ** 2)); if (y > .70 && a < .235) p[i] = s * a * (1 - .075 * sh - .115 * waist + .055 * hip); else if (a >= .235 && y > .55) p[i] = s * (a - .0175); if (a < .22 && y > .92) p[i + 2] = z * (1 - .10 * waist) + (z > 0 ? .020 * Math.exp(-(((y - 1.205) / .062) ** 2)) * Math.exp(-(((a - .062) / .060) ** 2)) : 0); }
-  // Rounded profile shared by the tunic and the armour. Smooth the centre
-  // seam and taper both the displacement and its slope to zero at the rim.
-  function fitWarriorChest(p, i, out, o) {
-    const x = p[i], y = p[i + 1] - 1.185, z = p[i + 2];
-    const rx = .115, ry = .145, depth = .104, offset = .074;
-    if (z <= 0 || abs(y) >= ry || abs(x) >= offset + rx) return;
-    const ax = hypot(x, .025), u = ax - offset;
-    const t = (u / rx) ** 2 + (y / ry) ** 2;
-    if (t >= 1) return;
-    const front = min(1, z / .09), gain = depth * ease(front);
-    const shape = (1 - t) ** 2 * (1 + 1.3 * t);
-    p[i + 2] += gain * shape;
+  // A gradual slope from collar to fullest point, then a tighter curve
+  // underneath. Cloth spans the middle and falls away towards the waist.
+  function warriorProfile(x, y, cloth) {
+    const h = y - 1.169, t = abs(h) / (h > 0 ? .161 : .134);
+    const across = 1 - ease((abs(x) - .054) / .123);
+    const crown = (1 - ease(t)) * (1 + 1.6 * t * t);
+    const drape = cloth && h < 0 ? ease((y - .92) / .249) : crown;
+    const spread = .120 * lerp(crown, drape, .60);
+    if (!cloth || y > 1.17 || y < .96) return spread * across;
+    // Shallow diagonal folds where the tunic pulls towards each side seam.
+    const u = y - .987 - .58 * hypot(x, .015);
+    const folds = .007 * sin(100 * u) * ease(u / .035) * (1 - ease((u - .023) / .048));
+    return (spread + folds) * across;
+  }
+  function fitWarriorChest(p, i, out, o, cloth) {
+    const x = p[i], y = p[i + 1], z = p[i + 2];
+    if (z <= 0 || y <= .92 || y >= 1.33 || abs(x) >= .177) return;
+    const height = warriorProfile(x, y, cloth);
+    if (!height) return;
+    const front = min(1, z / .09), gain = ease(front);
+    p[i + 2] += gain * height;
 
-    // Transform the packed normal by the inverse transpose of the same warp.
-    const slope = -2 * gain * (1 - t) * (.7 + 3.9 * t);
-    const dx = slope * u * x / (ax * rx * rx);
-    const dy = slope * y / (ry * ry);
-    const dz = depth * shape * 6 * front * (1 - front) / .09;
+    // Sample the same profile for the normal so highlights follow the folds.
+    const e = .001, scale = gain / (2 * e);
+    const dx = scale * (warriorProfile(x + e, y, cloth) - warriorProfile(x - e, y, cloth));
+    const dy = scale * (warriorProfile(x, y + e, cloth) - warriorProfile(x, y - e, cloth));
+    const dz = height * 6 * front * (1 - front) / .09;
     const nz = (out[o + 10] << 24 >> 24) / (1 + dz);
     const nx = (out[o + 8] << 24 >> 24) - dx * nz, ny = (out[o + 9] << 24 >> 24) - dy * nz;
     const k = 126 / (hypot(nx, ny, nz) || 1);
@@ -88,7 +97,7 @@
         if (look.her) {
           her(P, i * 3);
           const bone = d.J[0][i];
-          if (look.warriorFit && (bone === 2 || bone === 3)) fitWarriorChest(P, i * 3, out, o);
+          if (look.warriorFit && (bone === 2 || bone === 3)) fitWarriorChest(P, i * 3, out, o, !look.over);
         }
         for (let k = 0; k < 3; k++) dv.setInt16(o + k * 2, round(clamp(P[i * 3 + k] / 4, -1, 1) * 32767), true);
         if (ramps) { const r = ramps[d.C[0][i]] || ramps[0], t = clamp(d.C[1][i] / 75, 0, 3), j = min(2, t | 0), f = t - j; for (let k = 0; k < 3; k++) out[o + 12 + k] = lerp(r[j][k], r[j + 1][k], f); } else if (d.K[i] === DYED) { const q = dye ? dye(d.C[0][i], d.C[1][i], d.C[2][i]) : [d.C[0][i], d.C[1][i], d.C[2][i]]; out[o + 12] = q[0]; out[o + 13] = q[1]; out[o + 14] = q[2]; } else { const m = mult[d.K[i]]; for (let k = 0; k < 3; k++) out[o + 12 + k] = min(255, d.C[k][i] * m[k]); }
