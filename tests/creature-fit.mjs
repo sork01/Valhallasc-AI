@@ -13,7 +13,8 @@ for (const [kind, [y, w, depth, layers, z = 0]] of Object.entries(fits)) {
   for (const id of layers.split(' ')) assert(project.parts.some(p => p.id === id), kind + '/' + id);
 
   // Sample both sides, a point within the front fade, and the back and waist.
-  const V = [[-.36*w, y, z+w], [.36*w, y, z+w], [0, y, z+.2*w], [0, y, z-w], [0, y-w, z+w]];
+  const V = [[-.43*w, y, z+w], [.43*w, y, z+w], [0, y, z+.2*w], [0, y, z-w], [0, y-w, z+w],
+    [0, y, z+w], [.43*w, y+.14*w, z+w], [.43*w, y+.56*w, z+w]];
   const mesh = { V, N: V.map(() => [0, 0, 1]), I: [[0, 1, 2]] };
   const make = name => ({ name, hi: [w, y+w, z+w], f: Object.assign((x, y, z) => z, { mesh: () => [mesh] }) });
   const rig = { parts: layers.split(' ').map(make) };
@@ -27,6 +28,10 @@ for (const [kind, [y, w, depth, layers, z = 0]] of Object.entries(fits)) {
     assert.equal(m.I, mesh.I);
     for (const i of [0, 1]) assert(Math.abs(m.V[i][2] - V[i][2] - depth) < 1e-6);
     for (const i of [3, 4]) assert.deepEqual(m.V[i], V[i]);
+    const lift = i => m.V[i][2] - V[i][2];
+    assert(lift(5) > .3 * depth && lift(5) < .65 * depth, kind + ' centre seam');
+    // A round crown falls away more slowly near the peak than a cone.
+    assert(depth - lift(6) < (depth - lift(7)) / 8, kind + ' curvature');
     m.V.forEach((v, i) => {
       assert(Math.abs(part.f(...v) - V[i][2]) < .0003, kind);
       assert(Math.abs(Math.hypot(...m.N[i]) - 1) < 1e-6);

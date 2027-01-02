@@ -44,19 +44,24 @@
   // ---- joining ------------------------------------------------------------------------------------------------------------------------------------
   // Her build: narrower shoulders and waist, wider hips, slimmer limbs; clothes and armour follow because every corner is moved the same way.
   function her(p, i) { const x = p[i], y = p[i + 1], z = p[i + 2], s = Math.sign(x), a = abs(x); if (y > 1.36) return; const arm = a > .20 ? 1 : 0, sh = clamp((y - 1.02) / .22, 0, 1), waist = Math.exp(-(((y - 1.02) / .10) ** 2)), hip = Math.exp(-(((y - .84) / .10) ** 2)); if (y > .70 && a < .235) p[i] = s * a * (1 - .075 * sh - .115 * waist + .055 * hip); else if (a >= .235 && y > .55) p[i] = s * (a - .0175); if (a < .22 && y > .92) p[i + 2] = z * (1 - .10 * waist) + (z > 0 ? .020 * Math.exp(-(((y - 1.205) / .062) ** 2)) * Math.exp(-(((a - .062) / .060) ** 2)) : 0); }
-  // A gradual slope from collar to fullest point, then a tighter curve
-  // underneath. Cloth spans the middle and falls away towards the waist.
+  // Round each side independently. The softened absolute value gives the
+  // centre seam a smooth tangent, so the two highlights stay distinct.
   function chestProfile(x, y, cloth) {
-    const h = y - 1.169, t = abs(h) / (h > 0 ? .161 : .134);
+    const h = y - 1.169, t = abs(h) / (h > 0 ? .154 : .118);
+    const offset = Math.sqrt(x * x + .014 ** 2) - .074;
+    const dx = offset / (offset < 0 ? .092 : .103);
+    const r2 = dx * dx + t * t;
+    const cap = r2 >= 1 ? 0 : (1 - r2) ** 2 * (1 + 1.40 * r2);
+    // Cloth bridges part of the gap and hangs lower towards the waist.
     const across = 1 - ease((abs(x) - .054) / .123);
-    const crown = (1 - ease(t)) * (1 + 1.6 * t * t);
-    const drape = cloth && h < 0 ? ease((y - .92) / .249) : crown;
-    const spread = .120 * lerp(crown, drape, .60);
-    if (!cloth || y > 1.17 || y < .96) return spread * across;
+    const drape = h < 0 ? ease((y - .92) / .249) : 1 - ease(t);
+    const bridge = cloth ? .32 + .28 * ease(-h / .118) : .09;
+    const spread = .122 * lerp(cap, drape * across, bridge);
+    if (!cloth || y > 1.17 || y < .96) return spread;
     // Shallow diagonal folds where the tunic pulls towards each side seam.
     const u = y - .987 - .58 * hypot(x, .015);
     const folds = .007 * sin(100 * u) * ease(u / .035) * (1 - ease((u - .023) / .048));
-    return (spread + folds) * across;
+    return spread + folds * across;
   }
   function fitChest(p, i, out, o, cloth) {
     const x = p[i], y = p[i + 1], z = p[i + 2];

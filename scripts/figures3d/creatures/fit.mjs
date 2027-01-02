@@ -37,13 +37,15 @@ export function fitEnemy(kind, rig) {
   const fit = fits[kind];
   if (!fit) return;
   const [height, width, depth, layers, origin = 0] = fit;
-  // A soft ridge on either side of the centre seam, with a shallower
-  // slope to the collar than to the waist. Fade to zero at the side seams.
+  // Two elliptical caps. Round the distance at the centre seam so normals
+  // turn continuously across the sternum, including on metallic surfaces.
   const profile = (x, y) => {
-    const u = Math.abs(x) / width, v = (y - height) / width;
-    const crest = .84 + .16 * ease(u / .36);
-    const slope = Math.abs(v) / (v > 0 ? 1.08 : .89);
-    return depth * crest * ease((1 - u) / .64) * ease(1 - slope ** 1.35);
+    const u = x / width, v = (y - height) / width;
+    const dx = (Math.sqrt(u * u + .08 ** 2) - Math.hypot(.43, .08)) / .565;
+    const dy = v / (v > 0 ? 1.08 : .89);
+    const r2 = dx * dx + dy * dy;
+    // A broad crown with a horizontal tangent at the edge of the cap.
+    return r2 >= 1 ? 0 : depth * (1 - r2) ** 2 * (1 + r2);
   };
   const front = width * .48;
   const lift = (x, y, z) => profile(x, y) * ease((z - origin) / front);

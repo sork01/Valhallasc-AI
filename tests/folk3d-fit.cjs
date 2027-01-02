@@ -19,6 +19,23 @@ const window = { Figures3D: { arriving: fn => fn, add: (_, buf) => { mesh = Buff
 vm.runInNewContext(fs.readFileSync(path.join(client, 'folk3d.js'), 'utf8'), { window, fetch, TextDecoder });
 const folk = window.Folk3D;
 
+// Inspect the final vertex stream so armour, trim and base layers all count.
+function checkContour(name) {
+  let left = 0, middle = 0, right = 0;
+  for (let i = 8; i < 8 + 20 * mesh.readUInt32LE(0); i += 20) {
+    if (mesh[i + 16] !== 3) continue;
+    const x = mesh.readInt16LE(i) * 4 / 32767;
+    const y = mesh.readInt16LE(i + 2) * 4 / 32767;
+    const z = mesh.readInt16LE(i + 4) * 4 / 32767;
+    if (y < 1.15 || y > 1.19) continue;
+    if (Math.abs(x) < .009) middle = Math.max(middle, z);
+    if (x > -.084 && x < -.04) left = Math.max(left, z);
+    if (x < .084 && x > .04) right = Math.max(right, z);
+  }
+  assert(middle > 0 && Math.min(left, right) > middle + .012,
+    name + ' expected two distinct peaks, got ' + [left, middle, right]);
+}
+
 async function build(name, get) {
   mesh = null;
   for (let attempt = 0; attempt < 8 && !mesh; attempt++) {
@@ -44,6 +61,7 @@ async function build(name, get) {
       for (const gender of ['female', 'male']) {
         const key = [cls, race, gender].join('/');
         const front = await build(key, () => folk.model(key, cls, { race, gender }, {}, () => null, {}));
+        if (gender === 'female') checkContour(key);
         assert.equal(front > .21, gender === 'female', key);
       }
     }
@@ -58,6 +76,7 @@ async function build(name, get) {
   const female = { gender: 'female', race: 'human' };
   const equip = skin => folk.model(skin, 'warrior', female, crimson, () => null, { skin });
   await build('Crimson', () => equip('#f0bd98'));
+  checkContour('Crimson');
   const armor = folk.files.get('warrior_armor_crimson_f').d;
   assert(armor.upperBody && armor.K.includes(1) && armor.K.includes(200));
   const armBones = new Set();
@@ -88,6 +107,7 @@ async function build(name, get) {
     await build(name, () => wear('male'));
     const original = mesh;
     await build(name, () => wear('female'));
+    checkContour(name);
     const d = folk.files.get(name).d;
     assert.equal(d.nv, fit.nv);
     assert.equal(d.ni, fit.ni);
@@ -131,6 +151,7 @@ async function build(name, get) {
     const front = await build(id, () => folk.person(id));
     const suffix = ['neck_mantle', 'over_cloak'].includes(part) ? '_open' : '_waist';
     assert(loaded.has('p_' + part + suffix), part);
+    checkContour(id);
     assert(front > .21, id);
   }
   // An NPC can be recoloured without changing the shared player top.
