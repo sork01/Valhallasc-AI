@@ -170,6 +170,13 @@ put('tray_orb', 900, tray('glow', ball([0, .055, 0], .066), [-.09, -.03, -.09], 
 put('tray_jars', 1200, crate('wood', .034), ...[['glow', -.090, .0], ['red', -.028, .02], ['green', .035, -.01], ['blue', .096, .015]].map(([s, x, z]) => tray(s, S(.008, rod([x, .005, z], [x, .055, z], .025), rod([x, .07, z], [x, .09, z], .015)), [x - .04, -.03, z - .04], [x + .04, .115, z + .04], { mat: 5, tone: 2.1, res: .0058, slot: v => v[1] > .086 ? ['wood', 2] : null })));
 put('tray_doll', 900, tray('accent', S(.010, rod([0, -.05, 0], [0, .02, 0], .046, .026), mirror(rod([.02, .02, 0], [.060, -.015, .015], .013))), [-.09, -.11, -.06], [.09, .06, .06], {}), tray('skin', ball([0, .065, 0], .034), [-.05, .02, -.05], [.05, .11, .05], { tone: 2.4, slot: v => v[2] > .025 && hypot(abs(v[0]) - .012, v[1] - .066) < .005 ? ['coal', .6] : null }), tray('hair', cut(ball([0, .072, -.004], .038), box([0, .055, .05], [.04, .025, .045], .004), .004), [-.05, .02, -.05], [.05, .12, .05], { tone: 2 }));
 
+// Extra triangles keep the fitted layers smooth as they bend over the chest.
+for (const name of Object.keys(P)) {
+  if (/^(coat_|apron_|over_tabard$)/.test(name)) {
+    put(name + '_f', GOAL[name] * 3, ...P[name]);
+  }
+}
+
 // sizes that people come in are done when they are drawn. Build -------------------------------------------------------------------------------------------------
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [, , dir, a = 0, n = 1, ...names] = process.argv, g = JSON.parse(fs.readFileSync(new URL('cache/ground', import.meta.url)), (q, v) => q === 'F' ? Float32Array.from(v) : v), L0 = (names.length ? names : Object.keys(P)).filter((_, i) => i % +n === +a); fs.mkdirSync(dir, { recursive: true });
