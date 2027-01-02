@@ -43,7 +43,39 @@
   }
   // ---- joining ------------------------------------------------------------------------------------------------------------------------------------
   // Her build: narrower shoulders and waist, wider hips, slimmer limbs; clothes and armour follow because every corner is moved the same way.
-  function her(p, i, w) { const x = p[i], y = p[i + 1], z = p[i + 2], s = Math.sign(x), a = abs(x); if (y > 1.36) return; const sh = clamp((y - 1.02) / .22, 0, 1), waist = Math.exp(-(((y - 1.02) / .10) ** 2)), hip = Math.exp(-(((y - .84) / .10) ** 2)); p[i] = s * lerp(a * (1 - .075 * sh - .145 * waist + .085 * hip), a - .0175, w); if (w < .5 && a < .22 && y > .92) p[i + 2] = z * (1 - .10 * waist) + (z > 0 ? .034 * Math.exp(-(((y - 1.195) / .060) ** 2)) * Math.exp(-(((a - .064) / .050) ** 2)) : 0); }
+  function her(p, i) { const x = p[i], y = p[i + 1], z = p[i + 2], s = Math.sign(x), a = abs(x); if (y > 1.36) return; const arm = a > .20 ? 1 : 0, sh = clamp((y - 1.02) / .22, 0, 1), waist = Math.exp(-(((y - 1.02) / .10) ** 2)), hip = Math.exp(-(((y - .84) / .10) ** 2)); if (y > .70 && a < .235) p[i] = s * a * (1 - .075 * sh - .115 * waist + .055 * hip); else if (a >= .235 && y > .55) p[i] = s * (a - .0175); if (a < .22 && y > .92) p[i + 2] = z * (1 - .10 * waist) + (z > 0 ? .020 * Math.exp(-(((y - 1.205) / .062) ** 2)) * Math.exp(-(((a - .062) / .060) ** 2)) : 0); }
+  // A gradual slope from collar to fullest point, then a tighter curve
+  // underneath. Cloth spans the middle and falls away towards the waist.
+  function chestProfile(x, y, cloth) {
+    const h = y - 1.169, t = abs(h) / (h > 0 ? .161 : .134);
+    const across = 1 - ease((abs(x) - .054) / .123);
+    const crown = (1 - ease(t)) * (1 + 1.6 * t * t);
+    const drape = cloth && h < 0 ? ease((y - .92) / .249) : crown;
+    const spread = .120 * lerp(crown, drape, .60);
+    if (!cloth || y > 1.17 || y < .96) return spread * across;
+    // Shallow diagonal folds where the tunic pulls towards each side seam.
+    const u = y - .987 - .58 * hypot(x, .015);
+    const folds = .007 * sin(100 * u) * ease(u / .035) * (1 - ease((u - .023) / .048));
+    return (spread + folds) * across;
+  }
+  function fitChest(p, i, out, o, cloth) {
+    const x = p[i], y = p[i + 1], z = p[i + 2];
+    if (z <= 0 || y <= .92 || y >= 1.33 || abs(x) >= .177) return;
+    const height = chestProfile(x, y, cloth);
+    if (!height) return;
+    const front = min(1, z / .09), gain = ease(front);
+    p[i + 2] += gain * height;
+
+    // Sample the same profile for the normal so highlights follow the folds.
+    const e = .001, scale = gain / (2 * e);
+    const dx = scale * (chestProfile(x + e, y, cloth) - chestProfile(x - e, y, cloth));
+    const dy = scale * (chestProfile(x, y + e, cloth) - chestProfile(x, y - e, cloth));
+    const dz = height * 6 * front * (1 - front) / .09;
+    const nz = (out[o + 10] << 24 >> 24) / (1 + dz);
+    const nx = (out[o + 8] << 24 >> 24) - dx * nz, ny = (out[o + 9] << 24 >> 24) - dy * nz;
+    const k = 126 / (hypot(nx, ny, nz) || 1);
+    out[o + 8] = round(nx * k); out[o + 9] = round(ny * k); out[o + 10] = round(nz * k);
+  }
   // plain clothes give way a little under what is worn over them
   const IN = { shirt: .012, sleeves: .010, trousers: .012, boots: .005 }, cover = l => { const n = Array(24).fill(0); for (const d of l) for (let i = 0; i < d.nv; i++) n[d.J[0][i]]++; return n.map(v => v > 60); };
   const caped = d => d._cape ??= (() => { const I = []; for (let i = 0; i < d.ni; i += 3) if (![0, 1, 2].every(k => d.J[0][d.I[i + k]] >= 18 && d.J[0][d.I[i + k]] < 22)) I.push(d.I[i], d.I[i + 1], d.I[i + 2]); return I.length === d.ni ? d : { ...d, I: Uint32Array.from(I), ni: I.length }; })();      // armour without its own cape, for under a cloak
@@ -59,9 +91,23 @@
     let nv = 0, ni = 0; for (const p of parts) { nv += p.d.nv; ni += p.d.ni; } const buf = new ArrayBuffer(8 + nv * 20 + ni * 4), dv = new DataView(buf), out = new Uint8Array(buf); dv.setUint32(0, nv, true); dv.setUint32(4, ni, true); let o = 8, base = 0, q = 8 + nv * 20;
     const mult = ROLE.map(r => { if (!r) return [1, 1, 1]; const a = hex(PLAIN[r]), b = hex(look.colours[r] || PLAIN[r]); return b.map((v, k) => v / a[k]); });
     for (const { d, paint, tint, arm } of parts) { const dye = tint && d.dye !== undefined ? dyer(tint, d.dye) : null;
+      // Held objects use the chest bone too. Keep them rigid as the clothes move underneath.
+      const fitted = look.her && !look.child;
+      const tray = fitted && d.part?.startsWith('tray_');
+      const bib = fitted && d.part?.startsWith('apron_');
       const inset = !d.ramps && look.cover && IN[d.part], ramps = d.ramps?.map(r => r.map(c => paint ? paint(...hex(c)) : hex(c))), under = look.knees && look.knees !== d, slim = look.hem && !d.hem && (d.part === 'trousers' || (d.ramps || d.gear) && d !== look.over), P = look.her || inset || under || slim ? d.P.slice() : d.P; if (slim) for (let i = 0; i < d.nv; i++) { const j = d.J[0][i], y = d.P[i * 3 + 1]; if (j === 12 || j === 13 || j === 15 || j === 16) { const q = 1 - .34 * clamp((y - look.hem - .015) / .06, 0, 1) * clamp((.80 - y) / .1, 0, 1), c = d.P[i * 3] < 0 ? -.102 : .102; P[i * 3] = c + (P[i * 3] - c) * q; P[i * 3 + 2] = .012 + (P[i * 3 + 2] - .012) * q; } } if (under) for (let i = 0; i < d.nv; i++) { const j = d.J[0][i], y = d.P[i * 3 + 1]; if (j >= 12 && j <= 17 && y > .13 && y < .56) for (let k = 0; k < 3; k++) P[i * 3 + k] -= (d.N[k][i] << 24 >> 24) / 126 * .016; } if (inset) for (let i = 0; i < d.nv; i++) if (look.cover[d.J[0][i]]) for (let k = 0; k < 3; k++) { const n = d.N[k][i]; P[i * 3 + k] -= (n > 127 ? n - 256 : n) / 126 * inset; }
       for (let i = 0; i < d.nv; i++, o += 20) {
-        if (look.her) { const u = d.J[2][i] / 255, on = j => j > 5 && j < 12 ? 1 : 0; her(P, i * 3, on(d.J[0][i]) * u + on(d.J[1][i]) * (1 - u)); } for (let k = 0; k < 3; k++) dv.setInt16(o + k * 2, round(clamp(P[i * 3 + k] / 4, -1, 1) * 32767), true); out[o + 8] = d.N[0][i]; out[o + 9] = d.N[1][i]; out[o + 10] = d.N[2][i];
+        out[o + 8] = d.N[0][i]; out[o + 9] = d.N[1][i]; out[o + 10] = d.N[2][i];
+        if (look.her) {
+          her(P, i * 3);
+          const bone = d.J[0][i];
+          if (tray) P[i * 3 + 2] += .045;
+          else if (fitted && (bone === 2 || bone === 3)) {
+            fitChest(P, i * 3, out, o, !look.over && !look.rigid);
+            if (bib && P[i * 3 + 2] > 0) P[i * 3 + 2] += .012 * ease((P[i * 3 + 1] - .94) / .12);
+          }
+        }
+        for (let k = 0; k < 3; k++) dv.setInt16(o + k * 2, round(clamp(P[i * 3 + k] / 4, -1, 1) * 32767), true);
         if (ramps) { const r = ramps[d.C[0][i]] || ramps[0], t = clamp(d.C[1][i] / 75, 0, 3), j = min(2, t | 0), f = t - j; for (let k = 0; k < 3; k++) out[o + 12 + k] = lerp(r[j][k], r[j + 1][k], f); } else if (d.K[i] === DYED) { const q = dye ? dye(d.C[0][i], d.C[1][i], d.C[2][i]) : [d.C[0][i], d.C[1][i], d.C[2][i]]; out[o + 12] = q[0]; out[o + 13] = q[1]; out[o + 14] = q[2]; } else { const m = mult[d.K[i]]; for (let k = 0; k < 3; k++) out[o + 12 + k] = min(255, d.C[k][i] * m[k]); }
         out[o + 15] = d.A[i]; out[o + 16] = d.J[0][i]; out[o + 17] = d.J[1][i]; out[o + 18] = d.J[2][i]; out[o + 19] = d.J[3][i] | (arm?.includes(d.J[0][i]) ? 16 : 0);
       }
@@ -93,18 +139,87 @@
     g.save(); g.globalAlpha *= Math.min(1, .25 + n * .09) * (.84 + .16 * sin(t * 1.7)); g.imageSmoothingEnabled = true; g.drawImage(c, -41, -20.5, 82, 41); g.globalCompositeOperation = 'lighter'; g.globalAlpha *= .30; g.drawImage(c, -41, -20.5, 82, 41);      // the colour itself first, then its light: light alone turns orange and pink grey on green grass
     g.restore();
   }
-  // Pieces that are cut differently for women (scripts/figures3d/gear/her.mjs): the same name with _f behind it.
-  const HERS = (sets => { const o = new Set(sets.split(' ').flatMap(a => ['warrior', 'mage', 'priest', 'hunter', 'assassin'].map(c => `${c}_armor_${a}`))); for (const q of 'hunter_regearrain mage_fatewoven mage_regearamber mage_regearastro mage_regearbloom mage_regearchainforged mage_regearcloister mage_regearelder mage_regeareye mage_regearkeel mage_regearmoonwell mage_regearnave mage_regearnull mage_regearpavilion mage_regearrain mage_regearreliquary mage_regearseed mage_regearsolar mage_regearsolstice mage_regearspan mage_regearthunder mage_regearvault priest_fatewoven priest_regearamber priest_regearastro priest_regearbloom priest_regearchainforged priest_regearcloister priest_regearelder priest_regeareye priest_regearkeel priest_regearmoonwell priest_regearnave priest_regearnull priest_regearpavilion priest_regearrain priest_regearreliquary priest_regearseed priest_regearsolar priest_regearsolstice priest_regearspan priest_regearthunder priest_regearvault warrior_regearsolar'.split(' ')) o.add(q.replace('_', '_shoulders_')); return o; })('fatewoven regearamber regearastro regearbloom regearchainforged regearcloister regearelder regeareye regearkeel regearmoonwell regearnave regearnull regearpavilion regearrain regearreliquary regearseed regearsolar regearsolstice regearspan regearthunder regearvault');
+  // A cut is shared across sets. Keep the original gear intact for other
+  // characters and fall back to it if either optional file is unavailable.
+  let fits;
+  function fitFor(name, armor) {
+    if (!fits) {
+      fits = { loading: true };
+      fetch(DIR + 'fits.json?v=' + window.Folk3D.version)
+        .then(r => r.ok ? r.json() : {}).then(data => { fits = data; })
+        .catch(() => { fits = {}; });
+    }
+    if (fits.loading) return null;
+    const fit = fits[name];
+    if (!fit || armor.nv !== fit.nv || armor.ni !== fit.ni) return false;
+    const top = want('fit_' + fit.cut);
+    if (!top.state) return null;
+    if (!top.d) return false;
+    return armor._fit ??= separate(armor, top.d, fit);
+  }
+  function separate(armor, top, { ranges, palette }) {
+    // Drop unused corners too, so the former chest does not affect bounds
+    // or the renderer’s skinning work. End offsets are exclusive.
+    const remap = new Int32Array(armor.nv).fill(-1), corners = [], indices = [];
+    for (let r = 0; r < ranges.length; r += 2) {
+      for (let i = ranges[r]; i < ranges[r + 1]; i++) {
+        const j = armor.I[i];
+        if (remap[j] < 0) remap[j] = corners.push(j) - 1;
+        indices.push(remap[j]);
+      }
+    }
+    const take = a => Uint8Array.from(corners, i => a[i]);
+    const P = new Float32Array(3 * corners.length);
+    corners.forEach((v, i) => P.set(armor.P.subarray(3 * v, 3 * v + 3), 3 * i));
+    const lower = { ...armor, _cape: undefined, nv: corners.length, ni: indices.length,
+      I: Uint32Array.from(indices), P, N: armor.N.map(take), C: armor.C.map(take),
+      K: take(armor.K), A: take(armor.A), J: armor.J.map(take) };
+
+    return { lower, upper: paintTop(top, palette, armor.dye) };
+  }
+  function paintTop(top, palette, dye) {
+    // Packed swatches start at 201. Leave skin (1) to the player palette.
+    const colors = palette.map(([rgb]) => hex(rgb));
+    const C = top.C.map(a => a.slice()), K = top.K.slice();
+    for (let i = 0; i < top.nv; i++) {
+      if (K[i] < 201) continue;
+      const s = K[i] - 201;
+      for (let k = 0; k < 3; k++) C[k][i] = min(255, round(colors[s][k] * C[k][i] / 160));
+      K[i] = palette[s][1] ? DYED : 0;
+    }
+    return { ...top, C, K, dye };
+  }
+  const shirtFor = fitted => fitted ? 'body_shirt_f' : 'body_shirt';
   function recipe(cls, look, worn) {
-    const f = look.gender === 'female' ? 'f' : 'm', L = [`body_head_${f}`], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => { const n = `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`; return [s, f === 'f' && HERS.has(n) ? n + '_f' : n]; }); if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', 'body_shirt', 'body_boots', 'body_hands'); return { body: L, hair: `body_hair_${cls}_${f}`, hat: f === 'f' ? 'body_hair_hat_f' : 'body_hair_hat', gear };
+    const f = look.gender === 'female' ? 'f' : 'm', L = [`body_head_${f}`], gear = SLOTS.filter(s => worn[s] && worn[s] !== 'none').map(s => [s, `${ANY.has(s) ? 'any' : cls}_${s}_${worn[s]}`]);
+    if (f === 'f' && cls === 'warrior' && worn.armor === 'crimson') {
+      gear.find(([slot]) => slot === 'armor')[1] += '_f';
+    }
+    if (look.race && look.race !== 'human') L.push('body_race_' + look.race); L.push('body_trousers', 'body_sleeves', shirtFor(f === 'f'), 'body_boots', 'body_hands'); return { body: L, hair: `body_hair_${cls}_${f}`, hat: f === 'f' ? 'body_hair_hat_f' : 'body_hair_hat', gear };
   }
   const built = new Map(), RIGHT = 8, LEFT = 11, GRIP = [.446, .752, .040]; let turnNo = 0;
   function model(key, cls, look, worn, paintOf, colours) {      // the name of the finished model, or null while a piece is still on its way
     const b = built.get(key); if (b) { b.seen = ++turnNo; return b.name; } const r = recipe(cls, look, worn), top = look.race === 'mothkin' || look.race === 'tidekin' ? 'body_race_' + look.race + '_top' : null, parts = [...r.body, r.hair, r.hat, ...(top ? [top] : []), ...r.gear.map(g => g[1])].map(want); if (parts.some(p => !p.state)) return null; if (parts.slice(0, 8).some(p => p.state < 0)) return undefined;
-    const list = r.body.map(n => ({ d: want(n).d })), helm = r.gear.find(g => g[0] === 'head'), kind = helm && want(helm[1]).d?.kind; list.push({ d: want(kind && kind !== 'band' ? r.hat : r.hair).d }); if (top && !(kind && kind !== 'band')) list.push({ d: want(top).d }); for (const [slot, n] of r.gear) { const p = want(n); if (p.d) list.push({ d: slot === 'armor' && r.gear.some(g => g[0] === 'cloak' && want(g[1]).d) ? caped(p.d) : p.d, ...paintOf(slot) }); }
+    // Keep the ordinary shirt and sleeves as a fallback if the armour failed to load.
+    const armor = r.gear.find(([slot]) => slot === 'armor');
+    const base = armor && want(armor[1]).d;
+    const fit = look.gender === 'female' && base && !base.upperBody ? fitFor(armor[1], base) : false;
+    if (fit === null) return null;
+    const over = fit ? fit.lower : base;
+    const body = base?.upperBody || fit
+      ? r.body.filter(n => n !== 'body_sleeves' && n !== 'body_shirt_f') : r.body;
+    const list = body.map(n => ({ d: want(n).d })), helm = r.gear.find(g => g[0] === 'head'), kind = helm && want(helm[1]).d?.kind; list.push({ d: want(kind && kind !== 'band' ? r.hat : r.hair).d }); if (top && !(kind && kind !== 'band')) list.push({ d: want(top).d });
+    for (const [slot, n] of r.gear) {
+      const d = slot === 'armor' ? over : want(n).d;
+      if (!d) continue;
+      const paint = paintOf(slot);
+      const cloak = slot === 'armor' && r.gear.some(g => g[0] === 'cloak' && want(g[1]).d);
+      list.push({ d: cloak ? caped(d) : d, ...paint });
+      if (slot === 'armor' && fit) list.push({ d: fit.upper, ...paint });
+    }
     const w = r.gear.find(g => g[0] === 'weapon'), arm = w && want(w[1]).d; if (arm) list.find(p => p.d === arm).arm = cls === 'warrior' ? [RIGHT] : [RIGHT, LEFT]; const lines = arm ? blades(arm, cls) : [];
     const held = [8, 11, 7, 10].map(b => slab(list.filter(p => p.d === arm).map(p => p.d), b)).filter(Boolean);
-    const name = 'folk ' + key; F3.add(name, join(list, { ...(o => ({ hem: o?.hem, over: o }))(r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d)[0]), knees: r.gear.filter(g => g[0] === 'armor').map(g => want(g[1]).d).find(d => d?.knees), her: look.gender === 'female', colours, cover: cover(r.gear.filter(g => /armor|pants|shoulders/.test(g[0])).map(g => want(g[1]).d).filter(Boolean)) })); built.set(key, { name, lines, held, seen: ++turnNo }); if (built.size > 40) { const [k, e] = [...built].sort((a, c) => a[1].seen - c[1].seen)[0]; if (e.seen < turnNo - 400 || built.size > 160) { F3.drop?.(e.name); built.delete(k); } }      // never one that is still on the screen: a crowd of fifty would be made again in every frame
+    const name = 'folk ' + key; F3.add(name, join(list, { hem: over?.hem, over, knees: over?.knees ? over : undefined, her: look.gender === 'female', colours, cover: cover(r.gear.filter(g => /armor|pants|shoulders/.test(g[0])).map(g => want(g[1]).d).filter(Boolean)) })); built.set(key, { name, lines, held, seen: ++turnNo }); if (built.size > 40) { const [k, e] = [...built].sort((a, c) => a[1].seen - c[1].seen)[0]; if (e.seen < turnNo - 400 || built.size > 160) { F3.drop?.(e.name); built.delete(k); } }      // never one that is still on the screen: a crowd of fifty would be made again in every frame
     return name;
   }
   // What is held by bone `b` as a flat slab: its middle, and the direction it is thinnest in. A fallen hero's weapons come to rest on that side.
@@ -240,24 +355,88 @@
   const FIX = { wood: ['#33221a', '#5e4030', '#8c6344', '#bd9268'], gold: ['#6e4a12', '#a87820', '#deb045', '#fff0b0'], steel: ['#3a4452', '#66727f', '#a4b0bc', '#eef4fa'], leather: ['#2c1d16', '#4e3426', '#7a5438', '#a87e58'], paper: ['#9a8a6c', '#cbbc9c', '#efe5cb', '#fffbf0'], fur: ['#7c7468', '#aaa294', '#d8d0c2', '#f8f4ea'], red: ['#5a1a18', '#8e2c26', '#c44638', '#f08c76'], green: ['#23401e', '#3a662c', '#5f9446', '#a4cc7c'], coal: ['#15161c', '#2a2c36', '#454856', '#747888'], blue: ['#1c3060', '#2e4e8e', '#5078c0', '#98b6ec'], bread: ['#5e3c1c', '#8f6430', '#c4934e', '#eccb8c'], shirt: ['#8c806a', '#bcb098', '#e6dcc6', '#fffaee'], plume: ['#7a7e8c', '#b4b8c6', '#e8ebf4', '#ffffff'] };
   let cast = null; const crowd = new Map(), souls = new WeakMap(), IRIS = ['#5a7ca8', '#6a5038', '#4f7a52', '#7a6a9a', '#8a6a34', '#4a4a56'], sum = s => { let h = 7; for (const c of s) h = h * 31 + c.charCodeAt(0) >>> 0; return h; };
   function casting() { if (!cast) { cast = {}; const v = window.Folk3D.version; fetch(DIR + 'people.json' + (v ? '?v=' + v : '')).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { cast = j; }).catch(() => { cast = { people: {} }; }); } return cast.people; }
+  // Match cuts to the garment and what is worn over it. Only explicitly
+  // adult female designs can use a top that replaces the shirt and sleeves.
+  function townCut(d) {
+    if (!d.f || d.child !== 0) return;
+    const has = n => d.p.includes(n);
+    const apron = has('apron_short') || has('apron_long');
+    switch (d.p.find(n => n.startsWith('coat_'))) {
+      case 'coat_armor': return has('over_tabard') ? 'vanguard' : 'scallop';
+      case 'coat_gown': return has('neck_fur') || has('neck_mantle') ? 'star' : 'crescent';
+      case 'coat_robe': return has('hat_veil') || apron ? 'dawn' : 'star';
+      case 'coat_dress': return apron ? 'petal' : 'crescent';
+      case 'coat_vest': return has('back_quiver') ? 'twin' : 'duelist';
+      case 'coat_long': return has('back_cape') ? 'shadow' : 'ranger';
+      case 'coat_tunic':
+        if (has('over_tabard')) return 'vanguard';
+        if (has('back_quiver') || has('chest_strap')) return 'ranger';
+        return apron ? 'duelist' : 'leaf';
+    }
+  }
+  // The shared tops include a lining for player belts. Town skirts already
+  // fill that space. Omit the low accent disc without changing player indices.
+  const townTops = new WeakMap();
+  function townTop(top) {
+    if (townTops.has(top)) return townTops.get(top);
+    const keep = [];
+    const lining = i => top.K[i] === 202 && top.P[3 * i + 1] < .99;
+    for (let i = 0; i < top.ni; i += 3) {
+      const a = top.I[i], b = top.I[i + 1], c = top.I[i + 2];
+      if (!lining(a) || !lining(b) || !lining(c)) keep.push(a, b, c);
+    }
+    const result = { ...top, ni: keep.length, I: Uint32Array.from(keep) };
+    townTops.set(top, result);
+    return result;
+  }
+  const townLayer = n => /^(coat_|apron_|over_tabard$)/.test(n);
+  function townParts(d, cut) {
+    const fitted = d.f && !d.child;
+    const piece = n => {
+      if (cut && (n === 'neck_mantle' || n === 'over_cloak')) return 'p_' + n + '_open';
+      const suffix = cut ? '_waist' : '_f';
+      return 'p_' + n + (fitted && townLayer(n) ? suffix : '');
+    };
+    const names = ['body_kind_' + (d.f ? 'f' : 'm'),
+      ...(cut ? ['fit_' + cut] : ['body_sleeves', shirtFor(fitted)]), 'body_hands',
+      ...(d.tail ? [] : ['body_trousers', 'body_boots']),
+      ...(d.top ? ['body_hair_' + (d.top === 'part' ? 'neat' : d.top)] : []), ...d.p.map(piece)];
+    return names.map(want);
+  }
   function person(design, own) {      // the model of one design (recoloured for `own` = { skin, hair, cloth }), null while pieces are on their way, undefined when there is none
     const who = casting(); if (!who) return null; const d = who[design]; if (!d) return undefined; const key = 'soul ' + design + (own ? '|' + own.skin + own.hair + own.cloth : ''), b = crowd.get(key); if (b) { b.seen = ++turnNo; return b; }
-    const names = ['body_kind_' + (d.f ? 'f' : 'm'), 'body_sleeves', 'body_shirt', 'body_hands', ...(d.tail ? [] : ['body_trousers', 'body_boots']), ...(d.top ? ['body_hair_' + (d.top === 'part' ? 'neat' : d.top)] : []), ...d.p.map(n => 'p_' + n)], parts = names.map(want); if (parts.some(p => !p.state)) return null; if (parts[0].state < 0) return undefined;
+    let cut = townCut(d), parts = townParts(d, cut);
+    // Fall back to the entire old outfit if a fitted layer is unavailable.
+    if (cut && parts.some(p => p.state < 0)) {
+      cut = null;
+      parts = townParts(d);
+    }
+    if (parts.some(p => !p.state)) return null;
+    if (parts[0].state < 0) return undefined;
     const R = {}; for (const k in d.r) R[k] = cast.ramps[d.r[k]]; const shades = (c, l) => l.map(q => '#' + hex(c).map(v => min(255, round(q < 1 ? v * q : v + (255 - v) * (q - 1))).toString(16).padStart(2, '0')).join('')); if (own?.skin) R.skin = shades(own.skin, [.62, .82, 1, 1.25]); if (own?.hair) R.hair = shades(own.hair, [.5, .75, 1, 1.3]); if (own?.cloth) R.cloth = shades(own.cloth, [.45, .7, 1, 1.45]);
-    const colours = { skin: R.skin[2], hair: R.hair[2], iris: IRIS[sum(design) % IRIS.length], pants: d.pants, shirt: d.sh, boots: d.boots }, list = parts.filter(p => p.d).map(p => ({ d: p.d.named || !p.d.ramps ? p.d : p.d })), covers = list.filter(l => /^(coat|over)/.test(l.d.part)).map(l => l.d);
-    const filled = list.map(({ d: q }) => q.ramps && typeof q.ramps[0] === 'string' ? { d: { ...q, ramps: q.ramps.map(n => R[n] || FIX[n] || R.cloth) } } : { d: q }), name = 'folk ' + key; F3.add(name, join(filled, { her: !!d.f, colours, cover: cover(covers) })); const o = { name, d, seen: ++turnNo }; crowd.set(key, o);
+    const colours = { skin: R.skin[2], hair: R.hair[2], iris: IRIS[sum(design) % IRIS.length], pants: d.pants, shirt: d.sh, boots: d.boots };
+    const list = parts.filter(p => p.d).map(p => ({ d: p.d }));
+    if (cut) {
+      const primary = d.p.includes('coat_armor') ? 'armor' : 'cloth';
+      const palette = [primary, 'sash', 'trim', 'accent'].map(k => [(R[k] || R.cloth)[2], false]);
+      const torso = list.find(q => q.d.upperBody);
+      torso.d = paintTop(townTop(torso.d), palette);
+    }
+    const covers = list.filter(l => /^(coat|over)/.test(l.d.part)).map(l => l.d);
+    const filled = list.map(({ d: q }) => q.ramps && typeof q.ramps[0] === 'string' ? { d: { ...q, ramps: q.ramps.map(n => R[n] || FIX[n] || R.cloth) } } : { d: q }), name = 'folk ' + key; F3.add(name, join(filled, { her: !!d.f, child: d.child, rigid: !!cut || d.p.includes('coat_armor'), colours, cover: cover(covers) })); const o = { name, d, seen: ++turnNo }; crowd.set(key, o);
     if (crowd.size > 90) { const [k, e] = [...crowd].sort((a, c) => a[1].seen - c[1].seen)[0]; F3.drop?.(e.name); crowd.delete(k); } return o;
   }
   const HOLD = {
     '': (P, b) => ({ ...P, aR: [.04 + b * .012, .06, .13], fR: [-.24, .10, 0], hR: [0, 0, 0], aL: [.02 - b * .012, -.06, -.13], fL: [-.28, -.10, 0], hL: [0, 0, 0] }),
     pole: (P, b) => ({ ...P, aL: [-.32 - b * .010, .10, -.12], fL: [-1.16 + b * .01, -.05, 0], hL: [-.06, 0, 0], aR: [.04 + b * .012, .06, .13], fR: [-.24, .10, 0], hR: [0, 0, 0] }),
     tool: (P, b) => ({ ...P, aR: [-.10 - b * .012, -.08, .12], fR: [-1.32 + b * .014, .08, 0], hR: [-.12, 0, 0], aL: [.02 - b * .012, -.06, -.13], fL: [-.28, -.10, 0], hL: [0, 0, 0] }),
-    tray: (P, b) => ({ ...P, chest: [.02, 0, 0], spine: [.02, 0, 0], aR: [-.30, .16, .05], fR: [-1.06, .62, 0], hR: [-.20, 0, 0], aL: [-.30, -.16, -.05], fL: [-1.06, -.62, 0], hL: [-.20, 0, 0] }),
+    tray: (P, b, reach = 0) => ({ ...P, chest: [.02, 0, 0], spine: [.02, 0, 0], aR: [-.30 - reach, .16, .05], fR: [-1.06 + reach, .62, 0], hR: [-.20, 0, 0], aL: [-.30 - reach, -.16, -.05], fL: [-1.06 + reach, -.62, 0], hL: [-.20, 0, 0] }),
   };
   const GUARD = { L: P => ({ ...P, aL: [-.22, -.10, -.30], fL: [-1.05, -1.05, 0], hL: [0, 0, 0] }), R: P => ({ ...P, aR: [-.22, .10, .30], fR: [-1.05, 1.05, 0], hR: [0, 0, 0] }) }, guard = (d, P) => d.p.includes('arm_shieldL') ? GUARD.L(P) : d.p.includes('arm_shieldR') ? GUARD.R(P) : P;      // the shield held in front
   const gait = d => (d.p.some(q => /^coat_(dress|gown|robe)/.test(q)) ? .52 : 1);      // in a long skirt the steps are short and quick
   function stance(d, t, move, u, talk) {
-    const b = sin(t * 1.7), h = HOLD[d.hold] || HOLD['']; if (move === 'walk') { const P = BASE.run(u), c = u * TAU, w = gait(d), arm = .34 * lerp(.45, 1, w), W = { ...P, y: P.y * .45, z: 0, pel: P.pel.map(v => v * .4), spine: P.spine.map(v => v * .4), chest: P.chest.map(v => v * .4), head: [-.03, 0, 0], feet: P.feet.map(f => [f[0] * .62 * w, f[1] * .42 * w, f[2] * .5 * w, f[3]]), cape: P.cape.map(v => v * .5) }, Q = h(W, 0); if (d.hold !== 'tray') { if (d.hold !== 'tool') Q.aR = [Q.aR[0] + sin(c) * arm, Q.aR[1], Q.aR[2]]; if (d.hold !== 'pole') Q.aL = [Q.aL[0] - sin(c) * arm, Q.aL[1], Q.aL[2]]; } return guard(d, Q); }
+    const b = sin(t * 1.7), hold = HOLD[d.hold] || HOLD[''];
+    const h = (P, breath) => hold(P, breath, d.f && !d.child ? .20 : 0); if (move === 'walk') { const P = BASE.run(u), c = u * TAU, w = gait(d), arm = .34 * lerp(.45, 1, w), W = { ...P, y: P.y * .45, z: 0, pel: P.pel.map(v => v * .4), spine: P.spine.map(v => v * .4), chest: P.chest.map(v => v * .4), head: [-.03, 0, 0], feet: P.feet.map(f => [f[0] * .62 * w, f[1] * .42 * w, f[2] * .5 * w, f[3]]), cape: P.cape.map(v => v * .5) }, Q = h(W, 0); if (d.hold !== 'tray') { if (d.hold !== 'tool') Q.aR = [Q.aR[0] + sin(c) * arm, Q.aR[1], Q.aR[2]]; if (d.hold !== 'pole') Q.aL = [Q.aL[0] - sin(c) * arm, Q.aL[1], Q.aL[2]]; } return guard(d, Q); }
     const s = sin(t * .53), I = BASE.idle(t), P = h({ ...I, pel: [0, s * .03, .012 * s], spine: [.015 + b * .008, 0, 0], chest: [.01 + b * .014, 0, 0], head: [-.05 - b * .01, sin(t * .31) * .20, sin(t * .43) * .03], feet: [[-.02, 0, 0, -.20], [.03, 0, 0, .20]] }, b);
     if (talk) { P.head = [-.05 + sin(t * 5.1) * .045, sin(t * 1.3) * .10, sin(t * 2.3) * .05]; if (d.hold !== 'tray') { const g = .5 + .5 * sin(t * 2.6), q = d.hold === 'pole' ? 'R' : 'L', m = q === 'R' ? 1 : -1; P['a' + q] = [-.30 - g * .20, m * .05, m * .22]; P['f' + q] = [-1.05 - g * .45, m * -.15, 0]; P['h' + q] = [-.3, 0, m * .25 * g]; } }
     return guard(d, P);
@@ -279,5 +458,5 @@
     const d = souls.get(n)?.drawn; if (!d || !F3.on) return null; const c = Math.cos(d.yaw), s = sin(d.yaw), at = p => { const [x, y, z] = F3.M.at(d.bone, p); return [(x * c + z * s) * d.k, -(y * .866 - (z * c - x * s) * .5) * d.k - d.lift]; };
     const crown = at([0, 1.775, -.02]), brow = at([0, 1.625, .135]), neck = at([0, 1.355, .10]), w = d.child ? .86 : 1; return { x: crown[0], y: crown[1], width: 17 * w, hair: 16 * w, collar: neck[1], top: crown[0], brow: brow[1], mirrored: sin(d.yaw) < 0 };
   }
-  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, want, files, model, recipe, pose, riding, steed, decode, version: '708eef89b6' };
+  window.Folk3D = { ownArt, setCloak, dancing, settle, heldBy: key => built.get(key)?.held || [], head,  npc: F3.arriving(npc), person, stance, crowd, draw, bust, want, files, model, recipe, pose, riding, steed, decode, version: 'de735f4bdc' };
 })();

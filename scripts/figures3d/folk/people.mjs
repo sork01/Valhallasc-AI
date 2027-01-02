@@ -170,6 +170,49 @@ put('tray_orb', 900, tray('glow', ball([0, .055, 0], .066), [-.09, -.03, -.09], 
 put('tray_jars', 1200, crate('wood', .034), ...[['glow', -.090, .0], ['red', -.028, .02], ['green', .035, -.01], ['blue', .096, .015]].map(([s, x, z]) => tray(s, S(.008, rod([x, .005, z], [x, .055, z], .025), rod([x, .07, z], [x, .09, z], .015)), [x - .04, -.03, z - .04], [x + .04, .115, z + .04], { mat: 5, tone: 2.1, res: .0058, slot: v => v[1] > .086 ? ['wood', 2] : null })));
 put('tray_doll', 900, tray('accent', S(.010, rod([0, -.05, 0], [0, .02, 0], .046, .026), mirror(rod([.02, .02, 0], [.060, -.015, .015], .013))), [-.09, -.11, -.06], [.09, .06, .06], {}), tray('skin', ball([0, .065, 0], .034), [-.05, .02, -.05], [.05, .11, .05], { tone: 2.4, slot: v => v[2] > .025 && hypot(abs(v[0]) - .012, v[1] - .066) < .005 ? ['coal', .6] : null }), tray('hair', cut(ball([0, .072, -.004], .038), box([0, .055, .05], [.04, .025, .045], .004), .004), [-.05, .02, -.05], [.05, .12, .05], { tone: 2 }));
 
+// Extra triangles keep the fitted layers smooth as they bend over the chest.
+for (const name of Object.keys(P)) {
+  if (/^(coat_|apron_|over_tabard$)/.test(name)) {
+    put(name + '_f', GOAL[name] * 3, ...P[name]);
+  }
+}
+
+// Pair a shared fitted top with the original skirt, belts, cuffs and sleeves.
+// End joined solids inside the belt before meshing, so the seam stays closed.
+const waist = (part, height) => ({
+  ...part, f: both(part.f, (x, y) => y - height, .003),
+  hi: [part.hi[0], height + .02, part.hi[2]]
+});
+for (const name of ['coat_tunic', 'coat_long', 'coat_robe', 'coat_dress', 'coat_gown', 'coat_vest']) {
+  const [dress, ...trim] = P[name];
+  const keep = trim.filter(q => q.hi[1] <= 1.05 || q.bones.some(b => b === B.foreL || b === B.foreR));
+  put(name + '_waist', GOAL[name] * 1.6, waist(dress, name === 'coat_vest' ? .96 : .99), keep);
+}
+// Plate already has separate pauldrons and tassets. Only the cuirass changes.
+put('coat_armor_waist', 3500, P.coat_armor.slice(1));
+for (const name of ['apron_long', 'apron_short']) {
+  const [bib, , pocket] = P[name];
+  put(name + '_waist', 1450, waist(bib, .994), pocket, belt(.989, .013, 'apron', .158));
+}
+// Move the gold diamond from the breast to the hanging tabard.
+put('over_tabard_waist', 1600, waist(P.over_tabard[0], .99),
+  p('gold', laid(skirt(.42, .255, 9, .012).e, .022, .005,
+    (x, y, z) => max(abs(x) * 1.2 + abs(y - .76) - .052, -z)),
+    [-.07, .68, .08], [.07, .84, .30], LEG, { res: .0054, tone: 2.4 }));
+
+// Open the centre beneath the clasp, keeping the cape and mantle on the shoulders.
+for (const name of ['neck_mantle', 'over_cloak']) {
+  const [outer, ...clasp] = P[name];
+  const front = (x, y, z) => max(abs(x) - .015 - .130 * smooth(1.306, 1.16, y), -z);
+  // Let the collar clear the straps and shoulders before falling straight.
+  const drape = (x, y, z) => {
+    const ease = smooth(1.37, 1.26, y) * smooth(.93, 1.16, y);
+    const room = 1 + ease * (name === 'over_cloak' ? .26 : .09);
+    return outer.f(x / room, y, z / room);
+  };
+  put(name + '_open', GOAL[name] * 2, { ...outer, f: cut(drape, front, .006) }, clasp);
+}
+
 // sizes that people come in are done when they are drawn. Build -------------------------------------------------------------------------------------------------
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [, , dir, a = 0, n = 1, ...names] = process.argv, g = JSON.parse(fs.readFileSync(new URL('cache/ground', import.meta.url)), (q, v) => q === 'F' ? Float32Array.from(v) : v), L0 = (names.length ? names : Object.keys(P)).filter((_, i) => i % +n === +a); fs.mkdirSync(dir, { recursive: true });
